@@ -7,6 +7,7 @@ import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformR
 import { sicNeedId } from './need-identity.ts';
 import { chooseTransport } from './compose-transport.ts';
 import { composePlan } from './effect-composer.ts';
+import { minimumAssignment } from './minimum-assignment.ts';
 import { planConditionalAccess } from './access-policy.ts';
 import { observeTransport, poseId, readTransport, transportState, type TransportMemory, type TransportStep } from './transport-observations.ts';
 
@@ -51,6 +52,7 @@ type History = {
   terminalMovement?:{evidence:string;route:string};
   rejectedLossChoices?:string[];
   rejectedLossRoutes?:Record<string,string>;
+  objectTrialClasses?:Record<string,string>;
   transport?: TransportMemory;
   relayRefutations?:Record<string,string>;
   gateGlyphs?:Record<Cell,{closed:string;open:string;accent:number}>;
@@ -170,7 +172,7 @@ function hasObservedTransportRoles(h:History) {
 
 function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:string,o:NativeObservation) {
   const actor=before.active, moved=after.active;
-  if((!h.transport&&!h.roles[actor.ink]?.exchange)||actor.ink!==moved.ink||actor.cell===moved.cell)return;
+  if((before.actors.length<3&&!h.transport&&!h.roles[actor.ink]?.exchange)||actor.ink!==moved.ink||actor.cell===moved.cell)return;
   const dir=observedDirections(h,actor.ink).find(direction=>direction.action===action);
   if(!dir)return;
   let axis=dir.axis, bent=false;
@@ -673,6 +675,44 @@ function verifiedExtendedPush(before: Scene,after: Scene,first:Cell,axis:Point){
   return count>1;
 }
 
+function learnProbedCargo(h: History, before: Scene, after: Scene, step: Step, evidence: NativeObservation) {
+  const { active } = before, moved = after.active;
+  if (!step.contact || active.ink !== moved.ink || active.cell === moved.cell) return;
+  const direction = observedDirections(h, active.ink).find(dir => dir.action === step.action.action_ref);
+  if (!direction || next(active.cell, direction.axis) !== moved.cell) return;
+  const cargo = before.tiles.get(step.contact), role = h.roles[active.ink];
+  if (!cargo?.object || !role) return;
+  const sameBody = (initial: Tile, destination: Tile | undefined) => destination?.object
+    && inset(initial.pixels,h.shape!.pitch)===inset(destination.pixels,h.shape!.pitch);
+  if (step.contact === next(active.cell,[-direction.axis[0],-direction.axis[1]])
+    && sameBody(cargo,after.tiles.get(active.cell)) && !sameBody(cargo,after.tiles.get(step.contact))) {
+    if (!role.pull) {
+      role.pull=evidence.observation_ref;
+      delete h.relayField;
+      delete h.relay;
+      h.relayChecked=[];
+    }
+    return;
+  }
+  if (moved.cell !== step.contact) return;
+  let count=0;
+  for (let cell=step.contact; before.tiles.get(cell)?.object; cell=next(cell,direction.axis)) {
+    if (!sameBody(before.tiles.get(cell)!,after.tiles.get(next(cell,direction.axis)))) return;
+    count++;
+  }
+  if (!count) return;
+  const changed=!role.verifiedPush || count>role.capacity;
+  role.contact=true;
+  role.verifiedPush=evidence.observation_ref;
+  role.capacity=Math.max(role.capacity,count);
+  role.effects[step.action.action_ref]=evidence.observation_ref;
+  if (changed) {
+    delete h.relayField;
+    delete h.relay;
+    h.relayChecked=[];
+  }
+}
+
 const background = (tile: Tile | undefined, shape: Shape) => !tile || tile.uniform&&tile.pixels[0]===shape.backing;
 
 function rays(placement: Cell, stance: Cell, destination: Cell, axes: Point[]) {
@@ -1107,36 +1147,65 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
       &&(tile.passable||goals.has(cell)||occupants.has(cell)||supported(scene,h,cell));
   };
   const roster=scene.actors.map(({ink,cell})=>({ink,cell}));
-  type Placement={roster:typeof roster;active:number;steps:Step[]};
-  const pending:Placement[][]=[[{roster,active:scene.active.ink,steps:[]}]];
+  // The sum of shortest distances to distinct destinations underestimates
+  // the cost: it leaves out other actors, selecting controls and their limits.
+  const goalDistances=new Map<Cell,Map<number,number>>();
+  const useHeuristic=roster.length>2;
+  if(useHeuristic)for(const goal of goals){
+    const distances=new Map([[encode(goal),0]]);
+    for(const [cell,length] of distances)for(const axis of cardinal){
+      const adjacent=next(decodeCell(cell),axis), id=encode(adjacent);
+      if(floor(adjacent)&&!distances.has(id))distances.set(id,length+1);
+    }
+    goalDistances.set(goal,distances);
+  }
+  const estimate=(positions:typeof roster)=>{
+    if(!goalDistances.size)return 0;
+    const cells=positions.map(actor=>encode(actor.cell));
+    return Math.min(...candidates.map(group=>minimumAssignment(cells,group.map(goal=>goalDistances.get(goal)!))));
+  };
+  type Placement={roster:typeof roster;active:number;cost:number;parent?:Placement;step?:Step};
+  const lowest=estimate(roster);
+  if(!Number.isFinite(lowest))return;
+  const pending:Placement[][]=[];
+  pending[lowest]=[{roster,active:scene.active.ink,cost:0}];
   const stateKey=(positions:typeof roster,active:number)=>JSON.stringify([arrangementKey(positions),active]);
   const seen=new Map([[stateKey(roster,scene.active.ink),0]]);
   let inspected=0;
-  for(let cost=0;cost<pending.length&&inspected<6400;cost++)for(const current of pending[cost]??[]){
-    if(seen.get(stateKey(current.roster,current.active))!==cost)continue;
-    if(++inspected>6400)return;
-    const group=candidates.find(cells=>current.roster.every(actor=>cells.includes(actor.cell)));
-    if(current.steps.length&&group&&!h.arrangements?.[arrangementKey(current.roster)]){
-      const ink=current.steps[0]!.actor;
-      const actor=scene.actors.find(part=>part.ink===ink)!;
-      const boundary=current.steps.findIndex(step=>step.actor!==ink);
-      const steps=boundary<0?current.steps:current.steps.slice(0,boundary);
-      return {...atOpportunity(scene,h,actor,steps,'test_complete_destination_arrangement',960-steps.length,
-        arrangementKey(current.roster),steps.at(-1)!.to!),destinations:group};
-    }
-    for(const [index,actor] of current.roster.entries())for(const motor of observedDirections(h,actor.ink)){
-      const to=next(actor.cell,motor.axis);
-      if(!floor(to)||current.roster.some(peer=>peer.cell===to))continue;
-      if(h.roles[actor.ink]?.pull){
-        const rear=next(actor.cell,[-motor.axis[0],-motor.axis[1]]);
-        if(portable(scene.tiles.get(rear))||current.roster.some(peer=>peer.cell===rear))continue;
+  for(let rank=lowest;rank<pending.length&&inspected<6400;rank++){
+    const queue=pending[rank]??[];
+    for(let index=0;useHeuristic?queue.length>0:index<queue.length;index++){
+      const current=useHeuristic?queue.pop()!:queue[index]!;
+      if(seen.get(stateKey(current.roster,current.active))!==current.cost)continue;
+      if(++inspected>6400)return;
+      const group=candidates.find(cells=>current.roster.every(actor=>cells.includes(actor.cell)));
+      if(current.step&&group&&!h.arrangements?.[arrangementKey(current.roster)]){
+        const route:Step[]=[];
+        for(let node:Placement|undefined=current;node?.step;node=node.parent)route.push(node.step);
+        route.reverse();
+        const ink=route[0]!.actor;
+        const actor=scene.actors.find(part=>part.ink===ink)!;
+        const boundary=route.findIndex(step=>step.actor!==ink);
+        const steps=boundary<0?route:route.slice(0,boundary);
+        return {...atOpportunity(scene,h,actor,steps,'test_complete_destination_arrangement',960-steps.length,
+          arrangementKey(current.roster),steps.at(-1)!.to!),destinations:group};
       }
-      const moved=current.roster.map((part,id)=>id===index?{ink:part.ink,cell:to}:part);
-      const key=stateKey(moved,actor.ink), nextCost=cost+1+Number(actor.ink!==current.active);
-      if((seen.get(key)??Infinity)<=nextCost)continue;
-      seen.set(key,nextCost);
-      (pending[nextCost]??=[]).push({roster:moved,active:actor.ink,steps:[...current.steps,
-        {action:command(motor.action),actor:actor.ink,from:actor.cell,to,roster:current.roster}]});
+      for(const [index,actor] of current.roster.entries())for(const motor of observedDirections(h,actor.ink)){
+        const to=next(actor.cell,motor.axis);
+        if(!floor(to)||current.roster.some(peer=>peer.cell===to))continue;
+        if(h.roles[actor.ink]?.pull){
+          const rear=next(actor.cell,[-motor.axis[0],-motor.axis[1]]);
+          if(portable(scene.tiles.get(rear))||current.roster.some(peer=>peer.cell===rear))continue;
+        }
+        const moved=current.roster.map((part,id)=>id===index?{ink:part.ink,cell:to}:part);
+        const key=stateKey(moved,actor.ink), nextCost=current.cost+1+Number(actor.ink!==current.active);
+        if((seen.get(key)??Infinity)<=nextCost)continue;
+        const nextRank=nextCost+estimate(moved);
+        if(!Number.isFinite(nextRank))continue;
+        seen.set(key,nextCost);
+        (pending[nextRank]??=[]).push({roster:moved,active:actor.ink,cost:nextCost,parent:current,
+          step:{action:command(motor.action),actor:actor.ink,from:actor.cell,to,roster:current.roster}});
+      }
     }
   }
 }
@@ -1683,13 +1752,19 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
           const contact={action:command(ref),actor:actor.ink,from:stance,contact:object.cell,tile:object.glyph,
             ...(probeLanding?{probeLanding}:{})};
           if(refutedMovement(scene,h,contact))continue;
+          const repeated=scene.goals.length>0&&h.objectTrialClasses?.[objectTrialClass(scene,contact,motion)];
           opportunities.push(atOpportunity(scene,h,actor,[...approach.route,contact],'test_observed_object_interaction',
-            45+(object.kind==='undetermined'?20:0)-approach.route.length,test,object.cell));
+            45+(object.kind==='undetermined'?20:0)-approach.route.length-(repeated?24:0),test,object.cell));
         }
       }
     }
   }
   return opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
+}
+
+function objectTrialClass(scene: Scene, step: Step, motion: Point | undefined) {
+  const relative=point(step.contact!).map((value,i)=>value-point(step.from)[i]!);
+  return JSON.stringify([step.actor,step.action.action_ref,relative,motion,tileKey(scene.tiles.get(step.contact!)),step.probeLanding?.glyph]);
 }
 
 function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
@@ -1728,7 +1803,7 @@ function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
 function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly ObservedObject[]):RelayField|undefined {
   const traction=scene.actors.some(actor=>h.roles[actor.ink]?.pull);
   const pressureTrial=traction&&scene.plates.length===1;
-  if(scene.goals.length!==2||!h.trigger&&!pressureTrial)return;
+  if(scene.actors.length<2||scene.goals.length!==scene.actors.length||!h.trigger&&!pressureTrial)return;
   const mirrors=relayReflectors(scene);
   if(!mirrors.length)return;
   const law=h.transfer?.support;
@@ -2426,6 +2501,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         h.seenChain=true;
       if(p.offer.kind==='test_observed_object_interaction'&&step.contact&&p.offer.test){
         h.guarded.push(p.offer.test);
+        const motion=observedDirections(h,actor.ink).find(dir=>dir.action===step.action.action_ref)?.axis;
+        (h.objectTrialClasses??={})[objectTrialClass(before,step,motion)]=a.observation_ref;
+        learnProbedCargo(h,before,after,step,a);
       }else if(p.offer.test && step.contact && p.offer.target) {
         const delta=tileKey(before.tiles.get(step.contact))!==tileKey(after.tiles.get(step.contact));
         if(delta){ role.contact=true; role.effects[p.offer.kind+':'+action.action_ref]=a.observation_ref; }

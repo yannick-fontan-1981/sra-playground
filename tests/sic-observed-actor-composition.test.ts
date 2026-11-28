@@ -48,7 +48,7 @@ function habitat(pitch: number, inks: readonly number[], commands: readonly [str
     objects?:readonly {cell:Point;paint:(x:number,y:number)=>number}[] } = {}) {
   const span = 12, alignment = 1, floor = 2, background = 3, cargoInk = 5, inset = 6;
   const marker = 7, destination = 8;
-  const actorOrigins: Point[] = [[2,3],[2,7],[2,5]];
+  const actorOrigins: Point[] = [[2,3],[2,7],[2,5],[2,9]];
   const actors=actorOrigins.slice(0,inks.length).map(p=>add(p,options.offset??[0,0]));
   const cargoOrigins: Point[] = [[4,3],[4,7]];
   const cargo=(options.loadPositions??cargoOrigins).map(p=>add(p,options.offset??[0,0]));
@@ -350,6 +350,23 @@ test('treats the positions of three known actors as one common criterion',async(
   });
   await playArrangement(game,family,1);
   assert.equal(JSON.parse(Object.keys(family.state().arrangements!)[0]!).length,3);
+});
+
+test('plans a distant assignment of four actors and verifies each executed leg',async()=>{
+  const first=await study(habitat(3,[9,10],directions,'activation'),10);
+  for(const ink of [14,15]){
+    const additional=await study(habitat(3,[9,ink],directions,'activation'),14);
+    first.state.transfer!.roles[String(ink)]=additional.state.transfer!.roles[String(ink)]!;
+  }
+  const family=createObservedActorComposition();
+  family.restore(first.state);
+  const destinations=[[8,3],[8,7],[8,5],[8,9]] as const;
+  const game=habitat(3,[9,10,14,15],directions,'activation',{
+    level:2,loadPositions:[],destinationGroups:[destinations],
+  });
+  await playArrangement(game,family,1);
+  const [result]=Object.keys(family.state().arrangements!);
+  assert.deepEqual(JSON.parse(result!).map(([,cell]:[number,string])=>cell).sort(),destinations.map(point=>point.join(',')).sort());
 });
 
 const mirroredPresentations = [

@@ -199,6 +199,14 @@ Sur SS23, la répétition physique des 19 gestes identifie un `GAME_OVER` au der
 
 Les 17 reçus agrégés de `4737bb6a` donnent **0/136**. Toutes les parties épuisent les 160 commandes du niveau 1. Les deux rejeux ciblés EVAS N1–N3 sur cette révision terminent en 20 commandes nominales et 30 après retrait de la preuve P14. Le contrôle de continuité de cette révision est suivi séparément. [Continuité de la révision](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46201445207)
 
+### Réutiliser une composition hors de son témoin
+
+Les 98 démarches documentent les comportements de référence. Leur découpage donne les interfaces à préserver quand on remplace un préfixe spécialisé par des offres que P09 peut associer à la volée. La démarche ainsi produite peut suivre un ordre inédit. Elle part du besoin courant, choisit un sous-but dont l'effet manque, attache la preuve au vrai retour, puis rouvre le besoin parent. Le banc doit vérifier cet usage dans une mécanique distincte et montrer quelle décision change lorsqu'on retire la preuve. Une réussite du test de composition et un niveau gagné restent deux mesures distinctes.
+
+Le placement collectif affecte maintenant une destination distincte à chaque acteur connu. Pour trois acteurs ou plus, la somme des distances minimales guide la recherche jointe, qui tient aussi compte du coût de sélection, des collisions et des retours vérifiés. La même affectation est utilisable dans les estimations des plans de relais et d'accès hydraulique. Une sonde d'objet peut fournir un effet de poussée ou de traction lorsque le retour recale l'acteur et le motif intérieur du matériau. Le banc P13 varie le nombre d'acteurs et de destinations, l'ordre de présentation et les relations candidates manquantes. Un cas à quatre acteurs vérifie le préfixe exécuté dans le service de composition. Cette étape reste un test d'un contrat de placement et de son appelant.
+
+Pour P14, le réaudit des 14 épisodes encore échoués sur les deux lots historiques repère, dans chaque épisode, une fenêtre physique utilisable avant l'arrêt et aucune fenêtre ultérieure accessible avec les durées passives alors disponibles. La première action corrective est de chercher une preuve plus tôt ou de garder un embranchement qui permet de récupérer une fenêtre. Le banc devra également distinguer les fenêtres qu'une preuve publique pouvait faire prévoir de celles qui nécessitaient une expérience discriminante ou une hypothèse encore incertaine. Les 11 situations résiduelles gardent leur statut d'échec.
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic

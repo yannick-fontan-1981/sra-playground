@@ -1,5 +1,26 @@
 import { assessHypothesisPartition, compareSeparation } from '../src/sic/discriminating-experiment.ts';
+import { minimumAssignment } from '../src/sic/minimum-assignment.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from '../src/sic/strategy-agenda.ts';
+
+function placement(draw, partial) {
+  const actors = 3 + draw(4), goals = 2 + draw(actors - 1);
+  const costs = Array.from({ length: goals }, () => Array.from({ length: actors }, () =>
+    partial && !draw(3) ? null : draw(18)));
+  return { costs, actors };
+}
+
+function enumeratePlacement(costs, used = new Set()) {
+  if (!costs.length) return 0;
+  const [first, ...rest] = costs;
+  let best = Infinity;
+  for (const [actor, cost] of first.entries()) {
+    if (cost === null || used.has(actor)) continue;
+    used.add(actor);
+    best = Math.min(best, cost + enumeratePlacement(rest, used));
+    used.delete(actor);
+  }
+  return best;
+}
 
 function partitions(family, draw) {
   const rare = family === 'rare-outcome';
@@ -75,6 +96,22 @@ export const decisionAdapters = {
         if (compareSeparation(offers[i].eliminatedShare, offers[selected].eliminatedShare) > 0) selected = i;
       }
       return { pass: selected === oracle.indexOf(Math.min(...oracle)), offers: offers.length };
+    },
+  },
+  P13: {
+    development: ['strictly-observed-placement'],
+    qualification: ['partially-observed-placement'],
+    generate: (family, _seed, _index, draw) => placement(draw, family === 'partially-observed-placement'),
+    signature: ({ costs }) => costs,
+    certify: ({ costs }) => ({ exact: enumeratePlacement(costs),
+      approximate: enumeratePlacement(costs.map(row => row.map(cost => cost ?? 24))) }),
+    accepted: () => true,
+    evaluate({ actors, costs }, expected) {
+      const positions = Array.from({ length: actors }, (_, i) => 31 + i * 7).reverse();
+      const domains = costs.map(row => new Map(row.flatMap((cost, i) => cost === null ? [] : [[positions[i], cost]]))).reverse();
+      return { pass: minimumAssignment(positions, domains) === expected.exact
+        && minimumAssignment(positions, domains, 24) === expected.approximate,
+        actors, destinations: costs.length, insufficientEvidence: !Number.isFinite(expected.exact) };
     },
   },
   P15: {

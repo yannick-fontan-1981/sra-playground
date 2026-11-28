@@ -3,6 +3,26 @@ import test from 'node:test';
 import {detectTransportSelection,observeTransport,readTransport,transportState,type TransportForecast} from '../src/sic/transport-observations.ts';
 import {chooseTransport} from '../src/sic/compose-transport.ts';
 import {findRelayPlan,relayTransitionKey,type RelayModel,type RelayState} from '../src/sic/observed-relay-plan.ts';
+import {minimumAssignment} from '../src/sic/minimum-assignment.ts';
+
+test('matching distinct actors to destinations agrees with direct enumeration across layouts',()=>{
+  const positions=[0,1,2,3,4,5];
+  const exact=(actors:number[], targets:ReadonlyMap<number,number>[], fallback:number):number=>{
+    if(!targets.length)return 0;
+    const [target,...rest]=targets;
+    return Math.min(...actors.map((actor,index)=>(target!.get(actor)??fallback)+
+      exact(actors.filter((_,other)=>index!==other),rest,fallback)));
+  };
+  let random=0x643f3417;
+  const draw=()=>random=(Math.imul(random,1664525)+1013904223)>>>0;
+  for(let sample=0;sample<4096;sample++){
+    const actors=positions.slice(0,2+sample%5);
+    const targets=actors.slice(0,2+Math.floor(sample/5)%(actors.length-1)).map(()=>new Map(actors.flatMap(actor=>
+      draw()%5===0?[]:[[actor,draw()%20] as const])));
+    const missingCost=sample%2?Infinity:30;
+    assert.equal(minimumAssignment(actors,targets,missingCost),exact(actors,targets,missingCost),`sample ${sample}`);
+  }
+});
 
 test('a relay refutation excludes only the observed pose and command',async()=>{
   const start:RelayState={actors:[64],loads:[],reflectors:[],supports:[]};

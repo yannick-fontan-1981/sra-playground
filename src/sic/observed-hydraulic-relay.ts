@@ -1,3 +1,4 @@
+import { minimumAssignment } from './minimum-assignment.ts';
 import { findRelayPlan, relayPlatformAvailable, type RelayModel, type RelayPlatform, type RelayState, type RelayStep } from './observed-relay-plan.ts';
 import { planConditionalAccess } from './access-policy.ts';
 import { composePlan, type ComposableEffect } from './effect-composer.ts';
@@ -18,49 +19,6 @@ function bankFrom(floor:ReadonlySet<number>,start:number){
   const cells=new Set([start]);
   for(const cell of cells)for(const axis of axes)if(floor.has(cell+axis))cells.add(cell+axis);
   return cells;
-}
-
-function assignment(loads:number[],targets:readonly ReadonlyMap<number,number>[]):number{
-  if(loads.length<targets.length)return Infinity;
-  // Shortest augmenting paths give a minimum-cost matching. An unreachable
-  // target has no edge, and a load can be reserved for only one platform.
-  const targetPotential=Array<number>(targets.length+1).fill(0);
-  const loadPotential=Array<number>(loads.length+1).fill(0);
-  const owner=Array<number>(loads.length+1).fill(0);
-  for(let target=1;target<=targets.length;target++){
-    owner[0]=target;
-    let load=0;
-    const used=Array<boolean>(loads.length+1).fill(false);
-    const slack=Array<number>(loads.length+1).fill(Infinity);
-    const previous=Array<number>(loads.length+1).fill(0);
-    do{
-      used[load]=true;
-      const reserved=owner[load]!;
-      let step=Infinity, next=0;
-      for(let candidate=1;candidate<=loads.length;candidate++){
-        if(used[candidate])continue;
-        const cost=targets[reserved-1]!.get(loads[candidate-1]!)??Infinity;
-        const reduced=cost-targetPotential[reserved]!-loadPotential[candidate]!;
-        if(reduced<slack[candidate]!){slack[candidate]=reduced;previous[candidate]=load;}
-        if(slack[candidate]!<step){step=slack[candidate]!;next=candidate;}
-      }
-      if(!Number.isFinite(step))return Infinity;
-      for(let candidate=0;candidate<=loads.length;candidate++){
-        if(used[candidate]){
-          const row=owner[candidate]!;
-          targetPotential[row]=targetPotential[row]!+step;
-          loadPotential[candidate]=loadPotential[candidate]!-step;
-        }else slack[candidate]=slack[candidate]!-step;
-      }
-      load=next;
-    }while(owner[load]!==0);
-    while(load!==0){
-      const parent=previous[load]!;
-      owner[load]=owner[parent]!;
-      load=parent;
-    }
-  }
-  return -loadPotential[0]!;
 }
 
 type HydraulicPlan = { steps:RelayStep[]; purpose:string; trial?:number };
@@ -163,7 +121,7 @@ async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
       const signature=state.loads.join(',');
       const previous=estimates.get(signature);
       if(previous!==undefined)return previous;
-      const cost=assignment(state.loads,targets);
+      const cost=minimumAssignment(state.loads,targets);
       estimates.set(signature,cost);
       return cost;
     };

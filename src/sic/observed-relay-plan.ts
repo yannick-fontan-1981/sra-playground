@@ -1,3 +1,5 @@
+import { minimumAssignment } from './minimum-assignment.ts';
+
 /** Bounded counterfactual search for a movable relay and opposing gates.
  * This module receives a visible scene and control hypotheses. Only the caller
  * can release a command, after binding it to a fresh observation. */
@@ -231,11 +233,8 @@ function relayStances(model:RelayModel){
 
 function bridgeOrdering(model:RelayModel){
   const field=model.goals.map(goal=>distanceMap({...model,floor:new Set([...model.floor,...model.water])},goal));
-  const [left,right]=field;
   return (s:RelayState)=>{
-    const distance=(known:Map<number,number>,cell:number)=>known.get(cell)??50;
-    const [a,b]=s.actors as [number,number];
-    const total=Math.min(distance(left!,a)+distance(right!,b),distance(left!,b)+distance(right!,a));
+    const total=minimumAssignment(s.actors,field,50);
     // A new footing changes traversability. Cargo arriving on existing
     // footing remains a load and can subsequently be pushed farther.
     return total*2.6-Math.min(6,s.supports.length)*4;
@@ -251,7 +250,11 @@ function ordering(model: RelayModel, emphasis:number) {
   }
   // With independent gates, geometric progress can point through a closed
   // circuit. Use observed action costs, including selection, across relays.
-  if(model.linkedControls||model.settleSubjectOnControl)return ()=>0;
+  if(model.linkedControls||model.settleSubjectOnControl){
+    if(model.goals.length<=2||model.settleSubjectOnControl)return ()=>0;
+    const distances=model.goals.map(goal=>distanceMap({...model,floor:new Set([...model.floor,...model.water])},goal));
+    return (pose:RelayState)=>minimumAssignment(pose.actors,distances,50);
+  }
   if(model.keepSubjectOnControl){
     const goal=bridgeOrdering(model);
     // Once the infrastructure is held, favor command cost. A weak distance
@@ -265,12 +268,11 @@ function ordering(model: RelayModel, emphasis:number) {
   }
   if(model.pull?.some(Boolean))return bridgeOrdering(model);
   if(model.plate===null)return bridgeOrdering(model);
-  const [first,second]=model.goals.map(goal=>distanceMap(model,goal));
+  const goals=model.goals.map(goal=>distanceMap(model,goal));
   const dist=(map:Map<number,number>,p:number)=>map.get(p)??50;
-  const goal=(p:number,q:number)=>Math.min(dist(first!,p)+dist(second!,q),dist(first!,q)+dist(second!,p));
   const templates=relayStances(model).map(t=>({...t,mirrorDistance:distanceMap(model,t.mirror),loadDistance:distanceMap(model,t.load)}));
   return (s:RelayState)=>{
-    const total=goal(s.actors[0]!,s.actors[1]!);
+    const total=minimumAssignment(s.actors,goals,50);
     const logistics=Math.min(25,...templates.map(t=>dist(t.mirrorDistance,s.reflectors[0]!)*1.6+
       Math.min(...s.loads.map(load=>dist(t.loadDistance,load)),model.plate!==null&&s.loads.includes(model.plate)?1:25)));
     return total*0.45+logistics*emphasis;
