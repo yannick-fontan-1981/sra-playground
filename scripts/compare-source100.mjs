@@ -44,8 +44,11 @@ const packRevision = packPath ? (await load(solverRoot,'src/sic/recovery-pack.ts
   JSON.parse(await readFile(packPath,'utf8'))) : null;
 if (packRevision && packRevision.configuration.solver !== solver) throw Error('Pack and study solver do not match');
 // The strategy inventory uses the default native pack without a standalone solver override.
-const recoveryConfiguration = () => readWitnessResolution ? defaultRecoveryPack
+const nativeWitnessPack = process.env.SIC_STUDY_WITNESS_OPENING === 'active'
+  ? { ...defaultRecoveryPack, openingCuriosity: 'active' } : defaultRecoveryPack;
+const recoveryConfiguration = () => readWitnessResolution ? nativeWitnessPack
   : packRevision?.configuration ?? { ...defaultRecoveryPack, solver };
+const witnessSessionCap = process.env.SIC_STUDY_WITNESS_SESSION_CAP ?? String(cap);
 const declarationsRoot = join(
   environment,
   'reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6'
@@ -308,7 +311,7 @@ async function run(code, games) {
     transport,
     targetLevels: finish - start + 1,
     actionsPerLevel: cap,
-    ...(readWitnessResolution ? { maxSessionActions: cap } : {}),
+    ...(readWitnessResolution && witnessSessionCap !== 'none' ? { maxSessionActions: Number(witnessSessionCap) } : {}),
     parallelWorkers: Number(process.env.SIC_STUDY_WORKERS ?? 4),
     recoveryConfiguration,
     canDispatch: () => true,

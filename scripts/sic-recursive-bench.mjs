@@ -25,6 +25,13 @@ const extensions = {
   P15: ['sic-strategy-agenda.test.ts'],
 };
 const sealed = /^SS(?:09|1[0-9]|2[0-5])$/;
+// The three witnesses outside the regular catalogue have separate, documented sessions.
+const witnessProfiles = {
+  D96: { cap: 600, session: '24', opening: 'native', name: 'rooted-recovery' },
+  D97: { cap: 600, session: 'none', opening: 'native', name: 'action-coverage' },
+  D98: { cap: 600, session: 'none', opening: 'active', name: 'opening-curiosity' },
+};
+const catalogueProfile = { cap: 16, session: '16', opening: 'native', name: 'catalogue' };
 
 function catalog() {
   const matrix = read('docs/architecture/sic-v8-composition-des-98-strategies.md');
@@ -90,15 +97,17 @@ switch (mode) {
       const entry = registry.entries.find(row => row.id === id);
       if (!entry) throw new Error('Unknown witness ' + id);
       const { game, level, action, command } = entry.witness;
+      const profile = witnessProfiles[id] ?? catalogueProfile;
       const path = resolve(dirname(reportPath), id + '.source.jsonl');
       if (sealed.test(game)) throw new Error('Sealed game');
       mkdirSync(dirname(path), { recursive: true });
-      const run = spawnSync(process.execPath, ['scripts/compare-source100.mjs', '.', '.', path, 'source:' + game, '1', String(level), '16'],
+      const run = spawnSync(process.execPath, ['scripts/compare-source100.mjs', '.', '.', path, 'source:' + game, '1', String(level), String(profile.cap)],
         { cwd: root, encoding: 'utf8', timeout: 150000, env: { ...process.env,
-          SIC_STUDY_WORKERS: '1', SIC_STUDY_CONTINUITY: '1', SIC_STUDY_STRATEGY_WITNESSES: '1' } });
+          SIC_STUDY_WORKERS: '1', SIC_STUDY_CONTINUITY: '1', SIC_STUDY_STRATEGY_WITNESSES: '1',
+          SIC_STUDY_WITNESS_SESSION_CAP: profile.session, SIC_STUDY_WITNESS_OPENING: profile.opening } });
       if (run.status !== 0) return { id, pass: false, game, level, reason: run.error?.code ?? 'source-run-failed' };
       const capture = JSON.parse(readFileSync(path, 'utf8').trim().split(/\r?\n/).at(-1));
-      if (capture.error || capture.code !== game || capture.solver !== 'native' || capture.start !== 1 || capture.cap !== 16
+      if (capture.error || capture.code !== game || capture.solver !== 'native' || capture.start !== 1 || capture.cap !== profile.cap
         || capture.initialCompleted !== 0 || !Array.isArray(capture.executedTickets)) {
         return { id, pass: false, game, level, reason: 'invalid-native-capture' };
       }
@@ -106,7 +115,7 @@ switch (mode) {
       const expected = entry.witness.owners.slice(1).filter(value => value !== 'experiment');
       const matched = tickets.find(ticket => ticket.level === level && ticket.action === command && ticket.outcomeCount === 1
         && ticket.witness?.family === entry.witness.owners[0] && expected.every(owner => ticket.witness.identifiers.includes(owner)));
-      return { id, pass: !!matched, game, level, referenceAction: action, replayed: tickets.length,
+      return { id, pass: !!matched, game, level, profile: profile.name, referenceAction: action, replayed: tickets.length,
         ...(matched ? { matchedAction: tickets.indexOf(matched) + 1 } : { reason: 'witness-not-seen' }) };
     });
   }
