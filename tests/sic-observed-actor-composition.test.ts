@@ -930,6 +930,64 @@ for(const unresponsive of [false,true])test('a pressure experiment '+(unresponsi
   }
 });
 
+test('reuses a measured push to compose access through two sequential obstacles on a different level',async()=>{
+  const learned=await study(habitat(3,[9,10],directions,'activation'),10);
+  const family=createObservedActorComposition();
+  family.restore(learned.state);
+  const firstWall:Point[]=[[3,4],[3,5],...[1,2,6,7,8,9].map((y):Point=>[4,y])];
+  const training=habitat(3,[9,10],directions,'activation',{level:2,walls:firstWall,
+    loadPositions:[[4,3]],destinationGroups:[[[6,5],[6,7]]]});
+  const first=await training.observed();
+  const probe=await family.propose(first.observation,first.packet.frame_rows,[],30);
+  assert.ok(probe?.offer.testsAccessTo?.length);
+  for(const [i,action] of probe!.actions.entries()){
+    const b=await training.observed();
+    assert.ok((await family.before(probe!,i,b.packet,b.observation)).admitted);
+    training.perform(action);
+    const a=await training.observed();
+    await family.record(b.observation,a.observation,action,b.packet.frame_rows,a.packet.frame_rows,probe!,i,[]);
+  }
+  const acquired=family.state().roles[9]?.verifiedPush;
+  assert.ok(acquired);
+  const walls:Point[]=[...firstWall,[5,4],[5,6],...[1,2,3,4,7,8,9].map((y):Point=>[6,y])];
+  const target=habitat(3,[9,10],directions,'activation',{level:3,walls,
+    loadPositions:[[4,3],[6,5]],destinationGroups:[[[7,6],[7,8]]]});
+  const withoutPush=createObservedActorComposition();
+  const memory=structuredClone(family.state());
+  for(const role of [...Object.values(memory.roles),...Object.values(memory.transfer!.roles)])delete role.verifiedPush;
+  withoutPush.restore(memory);
+  const initial=await target.observed();
+  const unproven=await withoutPush.propose(initial.observation,initial.packet.frame_rows,[],45);
+  assert.ok(!unproven?.steps.some(step=>step.relay));
+  let result=false, movedLoads=0;
+  for(let attempt=0;attempt<20&&!result;attempt++){
+    const b=await target.observed();
+    const plan=await family.propose(b.observation,b.packet.frame_rows,[],45);
+    assert.ok(plan);
+    if(attempt===0){
+      assert.ok(plan.offer.evidence?.includes(acquired));
+      const obstructed=b.packet.frame_rows.map(row=>[...row]);
+      for(let y=10;y<13;y++)for(let x=16;x<19;x++)obstructed[y]![x]=3;
+      assert.equal((await family.before(plan,0,{...b.packet,frame_rows:obstructed},b.observation)).admitted,false);
+    }
+    for(const [i,action] of plan.actions.entries()){
+      const current=await target.observed();
+      assert.ok((await family.before(plan,i,current.packet,current.observation)).admitted);
+      target.perform(action);
+      const a=await target.observed();
+      const matched=await family.after(plan,i,current.observation,a.observation,current.packet.frame_rows,a.packet.frame_rows);
+      assert.equal(matched.matched,true);
+      await family.record(current.observation,a.observation,action,current.packet.frame_rows,a.packet.frame_rows,plan,i,[]);
+      const movement=plan.steps[i]?.relay;
+      if(movement&&movement.before.loads.some((load,index)=>load!==movement.after.loads[index]))movedLoads++;
+      result=!!Object.keys(family.state().arrangements??{}).length;
+      if(matched.seal_prefix)break;
+    }
+  }
+  assert.equal(movedLoads,2);
+  assert.ok(result);
+});
+
 test('a refused longer row does not overwrite an observed lower bound or consume other poses', async () => {
   const learned=await study(habitat(3,[9,10],directions,'activation'),10);
   const retained=learned.state.transfer!.roles['9']!;

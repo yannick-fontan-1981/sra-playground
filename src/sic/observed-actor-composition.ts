@@ -1217,7 +1217,7 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
 
 function accessEvidence(h:History,goal:Cell,route:readonly Step[]):string[] {
   const opening=h.accessTrials?.[goal];
-  if(!opening||!route.some(step=>step.actor===opening.actor&&step.to===goal))return [];
+  if(!opening||opening.holder||!route.some(step=>step.actor===opening.actor&&step.to===goal))return [];
   return route.some(step=>step.actor===opening.actor&&(step.from===opening.cleared||step.to===opening.cleared))
     ?[opening.reference]:[];
 }
@@ -1332,6 +1332,7 @@ type RelayField = {
   heldLoadControls?: number[];
   finishAtPlate?:boolean;
   learnedMobility?:boolean;
+  measuredGround?:boolean;
   linkedControls?:boolean;
   subjectPatterns?:{glyph:string;interior:string}[];
   settleSubjectOnControl?:boolean;
@@ -2020,9 +2021,33 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
 const relayPoseKey=(pose:RelayState)=>JSON.stringify([pose.actors,pose.loads,pose.reflectors,pose.supports,pose.subjects??[]]);
 const sameRelayPose=(a:RelayState|undefined,b:RelayState)=>!!a&&relayPoseKey(a)===relayPoseKey(b);
 
+function measuredGroundFloor(scene:Scene):number[] {
+  return [...scene.tiles].flatMap(([cell,tile])=>tile.passable||tile.object||scene.goals.includes(cell)
+    ||scene.actors.some(actor=>actor.cell===cell)?[encode(cell)]:[]);
+}
+
+function matchingMeasuredGround(scene:Scene,field:RelayField):boolean {
+  const floor=measuredGroundFloor(scene);
+  return floor.length===field.floor.length&&floor.every((cell,index)=>cell===field.floor[index]);
+}
+
+function canPlanOnFixedGround(scene:Scene,h:History):boolean {
+  return scene.actors.length>=2&&!scene.plates.length&&!Object.keys(h.gates).length&&!relayReflectors(scene).length;
+}
+
+function bindMeasuredGroundRelay(scene:Scene,h:History):void {
+  if(h.relayField||scene.goals.length!==scene.actors.length||!canPlanOnFixedGround(scene,h))return;
+  if(!scene.actors.some(actor=>h.roles[actor.ink]?.verifiedPush||h.roles[actor.ink]?.pull)
+    ||!Array.from(scene.tiles.values()).some(tile=>tile.object))return;
+  h.relayField={floor:measuredGroundFloor(scene),goals:scene.goals.map(encode),water:[],waterInks:{},arms:[],plate:null,gates:[],
+    measuredGround:true,learnedMobility:true};
+  h.relayChecked=[];
+}
+
 function relayAgreement(scene:Scene,h:History,expected:RelayState){
   if(!sameRelayPose(relayPose(scene,h),expected))return false;
   const field=h.relayField!;
+  if(field.measuredGround&&!matchingMeasuredGround(scene,field))return false;
   const platformsAgree=field.platforms?.every(mark=>{
     if(relayControlOccupied(expected,mark.cell)||expected.supports.includes(mark.cell))return true;
     const cell=decodeCell(mark.cell),tile=scene.tiles.get(cell),binding=h.hydraulic!.bindings[mark.cell]!;
@@ -2051,6 +2076,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       controls:h.shape!.inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
       capacity:h.shape!.inks.map(ink=>{
         const role=h.roles[ink];
+        if(field.measuredGround&&!role?.verifiedPush)return 0;
         if(observedRolePair&&field.platforms&&role?.exchange&&!role.verifiedPush)return 0;
         return role?.capacity||(field.learnedMobility&&!role?.pull?1:0);
       }),
@@ -2128,18 +2154,32 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       if(route?.length){h.circuitTarget=control;break;}
     }
     if(!route?.length&&!field.platforms&&!field.phaseControls){
-      const maxNodes=field.experimentControls?9000:field.settleSubjectOnControl?15000:field.plate===null?150000:75000;
+      const maxNodes=field.measuredGround?6000:field.experimentControls?9000:field.settleSubjectOnControl?15000:field.plate===null?150000:75000;
       route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,{...search,maxNodes});
     }
     if(execution?.signal?.aborted)return;
+    if(field.measuredGround&&route?.length){
+      let commands=route.length, active=h.shape!.inks.indexOf(scene.active.ink);
+      for(const step of route){
+        if(step.actor!==active)commands++;
+        active=step.actor;
+      }
+      if(commands>remaining)return;
+    }
     h.relayChecked.push(fingerprint);
     if(!route?.length)return;
     h.relay=route;
   }
   const line=h.relay;
   const initial=line[0]!, actor=scene.actors.find(a=>a.ink===h.shape!.inks[initial.actor])!;
+  const groundEvidence=field.measuredGround?line.flatMap(step=>{
+    if(step.before.loads.every((cell,i)=>step.after.loads[i]===cell))return [];
+    const role=h.roles[h.shape!.inks[step.actor]!];
+    return [role?.verifiedPush,role?.pull].filter(ref=>ref!==undefined);
+  }):[];
+  const evidence=groundEvidence.length?{evidence:[...new Set(groundEvidence)]}:{};
   if(scene.active.ink!==actor.ink)return {ink:actor.ink,steps:[actorSwitch(scene,h,actor)],kind:'select_actor_for_relay_plan',score:650,
-    ...(field.learnedMobility?{destinations:scene.goals}:{})};
+    ...(field.learnedMobility?{destinations:scene.goals}:{}),...evidence};
   const steps:Step[]=[];
   for(const predicted of line){
     if(predicted.actor!==initial.actor||steps.length>=remaining)break;
@@ -2162,7 +2202,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
   return {ink:actor.ink,steps,kind:h.relayPurpose??(h.circuitTarget!==undefined?'test_linked_control_effect':field.settleSubjectOnControl?'compose_subject_with_linked_control':field.finishAtPlate?'prepare_access_to_test_linked_control'
     :field.learnedMobility?'compose_group_destination_after_access'
     :field.plate===null?'compose_reflection_and_support_access':'compose_reflection_and_linked_gate_access'),score:800,
-    ...(field.learnedMobility?{destinations:scene.goals}:{})};
+    ...(field.learnedMobility?{destinations:scene.goals}:{}),...evidence};
 }
 
 function observeMirrorTraction(h:History,before:Scene,after:Scene,o:NativeObservation,action:string) {
@@ -2313,6 +2353,11 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         if(observed)h.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
       }
       const objects=observedObjects(scene,h,o);
+      if(h.relayField?.measuredGround&&!matchingMeasuredGround(scene,h.relayField)){
+        delete h.relayField;
+        delete h.relay;
+        h.relayChecked=[];
+      }
       if(!h.relayField){
         const field=relayField(scene,h,o,objects);
         if(field){
@@ -2331,15 +2376,18 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const planned=await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
-        ??await relayOffer(scene,h,o,remaining,execution)??continueMeasuredGateAccess(scene,h,remaining)??arrangeActors(scene,h);
+        ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution))
+        ??continueMeasuredGateAccess(scene,h,remaining)??arrangeActors(scene,h);
       const direct=planned?undefined:draft(scene,h,o);
       const directed=scene.goals.length&&direct&&direct.score>155?direct:undefined;
       const searchAccess=!planned&&directed?.kind!=='bring_actor_to_unoccupied_destination';
       const generic=searchAccess&&h.directions.length>=4?testObservedObjects(scene,h,o,objects,remaining):undefined;
       const pressure=searchAccess?pressureAccessTrial(scene,h,frontier,remaining):undefined;
       const experiment=pressure&&pressure.score>(generic?.testsAccessTo?generic.score:0)?pressure:generic?.testsAccessTo?generic:undefined;
+      if(searchAccess&&!experiment)bindMeasuredGroundRelay(scene,h);
+      const composed=searchAccess&&!experiment&&h.relayField?.measuredGround?await relayOffer(scene,h,o,remaining,execution):undefined;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
-      const offer=[planned,experiment,directed,interaction,...frontier,direct].find(candidate=>candidate
+      const offer=[planned,experiment,composed,directed,interaction,...frontier,direct].find(candidate=>candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       if(!offer || remaining<1) return null;
@@ -2588,7 +2636,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         else {
           const {before,actor,action}=step.relay;
           const key=relayTransitionKey(before,actor,action);
-          if(hasObservedTransportRoles(h)&&!h.relayRefutations?.[key]){
+          if((h.relayField?.measuredGround||hasObservedTransportRoles(h))&&!h.relayRefutations?.[key]){
             (h.relayRefutations??={})[key]=a.observation_ref;
             h.relayChecked=[];
           }
@@ -2632,6 +2680,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           if(p.offer.kind!=='test_extended_chain_capacity'||verifiedExtendedPush(before,after,cargo,dir.axis))
             role.capacity=Math.max(role.capacity,count);
           role.effects[action.action_ref]=a.observation_ref;
+          if(canPlanOnFixedGround(before,h))learnProbedCargo(h,before,after,{...step,contact:cargo},a);
           const trail=next(cargo,dir.axis);
           if(after.tiles.get(trail)?.object)h.lastPush={ink:actor.ink,direction:action.action_ref,object:trail};
           const prior=before.tiles.get(cursor), outcome=after.tiles.get(cursor);

@@ -219,6 +219,10 @@ Le fournisseur natif des acteurs peut proposer une expérience quand un but reco
 
 Pour une charge, le retour doit confirmer la translation et rendre le but accessible par la case libérée. Les tests varient l'échelle, les couleurs des acteurs et l'ordre des commandes. Une charge stationnaire n'établit aucune ouverture. Pour la pression, le retour doit montrer le passage ouvert après l'arrivée du premier acteur sur la marque. Le trajet suivant cite cette observation, fixe la position du porteur de la pression et vérifie que le passage reste ouvert avant de le franchir. Un passage fermé ou insensible à la marque suspend cette reprise. Les deux expériences sont rejouées sur des terrains construits par le service de composition natif.
 
+Le moteur `b33207f0` conserve le témoin EVAS à 20 gestes, contre 30 après retrait de la preuve temporelle, et les cinq premiers gains de SS08 en 241 gestes. Le rejeu complet de SS09 à SS25 sur ce moteur donne **0/136**, au plafond de 160 gestes par jeu. [Campagne complète](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46203628766)
+
+Sur un second terrain de test, deux charges bloquent successivement le trajet. Écarter l'une seule ne donne accès à aucune destination. Le moteur compose alors les deux déplacements à partir de la poussée mesurée au niveau précédent, et revalide le terrain, les poses et les charges à chaque commande. Le coût inclut les sélections d'acteurs. Retirer le reçu de poussée écarte ce plan. Remplacer une dalle libre par un obstacle le fait refuser au garde. Dans le témoin nominal, les deux charges sont déplacées et les deux acteurs occupent les destinations demandées.
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic
