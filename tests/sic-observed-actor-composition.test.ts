@@ -8,7 +8,7 @@ import { cellToPixel, compileLevel } from '../experiments/sinking-star-ss08/src/
 import { SS08_LEVELS } from '../experiments/sinking-star-ss08/src/levels.ts';
 import { createObservedActorComposition } from '../src/sic/observed-actor-composition.ts';
 import { relayGateClosed } from '../src/sic/observed-relay-plan.ts';
-import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
+import { sicObservedGameOver, sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
 type Point = readonly [number, number];
 const same = (a: Point,b: Point) => a[0]===b[0] && a[1]===b[1];
@@ -235,6 +235,14 @@ test('binds three distinct bodies on a cold start without assuming roles for the
     assert.deepEqual(family.state().roles, {});
     assert.deepEqual(family.state().directions, []);
   }
+});
+
+test('an ambiguous body color does not suppress the identifiable active and inactive bodies', async () => {
+  const variant = habitat(3, [9, 10, 14], directions, 'activation', { duplicatePeer: true });
+  const { observation, packet } = await variant.observed();
+  const family = createObservedActorComposition();
+  assert.ok(await family.propose(observation, packet.frame_rows, [], 20));
+  assert.deepEqual(family.state().shape?.inks, [9, 14]);
 });
 
 test('rebinds verified roles after the same motifs change positions on the next level', async () => {
@@ -720,6 +728,40 @@ test('invalidates the exact choice that unexpectedly consumed a movable load', a
   assert.equal((await family.before(offer,0,packet,observation)).admitted,false);
   assert.equal(family.requestedStopReason!(observation),null);
   assert.deepEqual(family.state().transfer,checkpoint.transfer);
+});
+
+for (const terminal of [false,true]) test('replans the approach around a refuted movement edge after '+(terminal?'game over':'material loss'), async () => {
+  const learned=await study(habitat(3,[9,10],directions,'activation'),10);
+  assert.ok(learned.state.transfer);
+  learned.state.transfer.support={medium:'13',pattern:Array<string>(9).fill('2'),evidence:'observed-support'};
+  const game=habitat(3,[9,10],directions,'activation',{level:2,loadPositions:[[7,8]],
+    destinationGroups:[[[6,3],[6,7]]],objects:[{cell:[7,5],paint:()=>13}]});
+  const family=createObservedActorComposition();
+  family.restore(learned.state);
+  const {packet,observation}=await game.observed();
+  const offer=await family.propose(observation,packet.frame_rows,[],30);
+  assert.ok(offer?.steps[0]?.to);
+  const checkpoint=structuredClone(family.state());
+  const rows=packet.frame_rows.map(row=>[...row]);
+  for(const [x,y] of [[7,8],[7,5]])for(let dy=0;dy<3;dy++)for(let dx=0;dx<3;dx++)rows[y!*3+1+dy]![x!*3+1+dx]=2;
+  if(terminal)for(const row of rows)for(let x=0;x<row.length;x++)if(row[x]===9||row[x]===10)row[x]=2;
+  const after=await measureNativeObservation({...packet,state:terminal?'GAME_OVER':packet.state,
+    frame_rows:rows,frame_hash:await publicFrameHash(rows)},1,'actor-fixture');
+  const action=offer.actions[0]!;
+  const cause=terminal?sicObservedGameOver:sicObservedUnplannedMaterialLoss;
+  if(!terminal)assert.equal((await family.after(offer,0,observation,after,packet.frame_rows,rows)).reason,cause);
+  await family.record(observation,after,action,packet.frame_rows,rows,offer,0,[]);
+  assert.equal(family.requestedStopReason!(after),cause);
+  const reset=family.stateAfterLevelReset!(observation,packet.frame_rows,checkpoint,cause);
+  assert.deepEqual(Object.values(reset?.rejectedLossRoutes ?? {}),[after.observation_ref]);
+  const recovered=terminal?{...checkpoint,rejectedLossRoutes:reset!.rejectedLossRoutes}:family.stateAfterActionUndo!(checkpoint);
+  assert.ok(recovered);
+  delete recovered.rejectedLossChoices;
+  family.restore(recovered);
+  assert.equal((await family.before(offer,0,packet,observation)).admitted,false);
+  const alternative=await family.propose(observation,packet.frame_rows,[],30);
+  assert.ok(alternative);
+  assert.notDeepEqual(alternative.actions[0],action);
 });
 
 test('tests each visible object instance with no mirror, pressure control or known objective', async () => {

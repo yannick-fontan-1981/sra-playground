@@ -1,6 +1,6 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
+import { sicObservedGameOver, sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, relayReflectionTargets, relayTransitionKey, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
 import { planHydraulicRelay, qualifyHydraulicPrefix } from './observed-hydraulic-relay.ts';
 import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformRelayModel, type PlatformStep } from './observed-platform-relay.ts';
@@ -47,8 +47,10 @@ type History = {
   linkedGateRules?:Record<Cell,{control:Cell;closedWhenPressed:boolean}>;
   hydraulic?:{bindings:Record<number,PlatformBinding>;platforms:RelayPlatform[];evidence?:string};
   relayPurpose?:string;
-  materialLoss?:{evidence:string;choice:string;test?:string};
+  materialLoss?:{evidence:string;choice:string;test?:string;route?:string};
+  terminalMovement?:{evidence:string;route:string};
   rejectedLossChoices?:string[];
+  rejectedLossRoutes?:Record<string,string>;
   transport?: TransportMemory;
   relayRefutations?:Record<string,string>;
   gateGlyphs?:Record<Cell,{closed:string;open:string;accent:number}>;
@@ -379,7 +381,7 @@ function occupiedControl(pixels: number[], mask: number[], pitch: number, floor:
   return gates.find(({ frame, accent }) => pigments.filter(ink => ink === frame).length === 3 && pigments.includes(accent));
 }
 
-function spotSelectableRoster(o: NativeObservation, rows: NativeRows): Shape | undefined {
+function spotSelectableRoster(o: NativeObservation, rows: NativeRows, expand: boolean): Shape | undefined {
   if (!o.available_action_refs.includes('ACTION6') || o.available_action_refs.length<5) return;
   const proposals = new Map<string, Shape>();
   const layered = new Map<string, Shape>();
@@ -423,17 +425,18 @@ function spotSelectableRoster(o: NativeObservation, rows: NativeRows): Shape | u
       }
     }
     if (anchors!==1 || peers.length!==1) continue;
-    if (unmarked.has(peers[0]!) || [...unmarked.values()].some(count=>count!==1)) continue;
+    if (expand && unmarked.has(peers[0]!)) continue;
     // Geometry establishes the candidate roster. A clicked selection and later
     // motion are still required before assigning a motor to another body.
-    const inks = [...unmarked.keys(),peers[0]!].sort((a,b)=>a-b);
+    const visibleInks = expand ? [...unmarked].filter(([, count])=>count===1).map(([ink])=>ink) : [anchor.ink];
+    const inks = [...visibleInks,peers[0]!].sort((a,b)=>a-b);
     const backing = backingColor(rows);
     proposals.set(JSON.stringify([pitch,phase,mask,inks]),{pitch,phase,mask,inks,floor:anchor.floor,backing});
   }
   const visible = proposals.size === 1 ? proposals.values().next().value : undefined;
   if (!layered.size) return visible;
   const covered = layered.size === 1 ? layered.values().next().value : undefined;
-  if (!visible || !covered || visible.pitch !== covered.pitch || visible.floor !== covered.floor
+  if (!expand || !visible || visible.inks.length<3 || !covered || visible.pitch !== covered.pitch || visible.floor !== covered.floor
     || visible.phase.join(',') !== covered.phase.join(',') || visible.mask.join(',') !== covered.mask.join(',')
     || !covered.inks.some(ink => visible.inks.includes(ink))) return covered;
   return { ...visible, inks: [...new Set([...visible.inks, ...covered.inks])].sort((a,b)=>a-b) };
@@ -578,6 +581,38 @@ function address(cell: Cell, shape: Shape): NativeCommand {
   return {action_ref:'ACTION6',data:{x:phase[0]+pitch*x+middle,y:phase[1]+pitch*y+middle}};
 }
 
+function lossRouteFootprint(scene: Scene, actor: number, from: Cell, to: Cell, action: string) {
+  return JSON.stringify([actor,from,to,action,tileKey(scene.tiles.get(to))])+':';
+}
+
+function lossRoute(scene: Scene, actor: number, from: Cell, to: Cell, action: string) {
+  const controls = [...scene.plates].sort().map(cell => [cell, pressureHeld(scene,cell), tileKey(scene.tiles.get(cell))]);
+  return lossRouteFootprint(scene,actor,from,to,action)+JSON.stringify(controls);
+}
+
+function routeLossWasObserved(scene: Scene, h: History, actor: number, from: Cell, to: Cell, action: string) {
+  if (!h.rejectedLossRoutes) return false;
+  if (scene.active.ink===actor && scene.active.cell===from) {
+    return Object.hasOwn(h.rejectedLossRoutes,lossRoute(scene,actor,from,to,action));
+  }
+  // A later step cannot assume that the pressure state at its origin is already revalidated.
+  const footprint = lossRouteFootprint(scene,actor,from,to,action);
+  return Object.keys(h.rejectedLossRoutes).some(key=>key.startsWith(footprint));
+}
+
+function refutedMovement(scene: Scene, h: History, step: Step) {
+  if (!h.rejectedLossRoutes) return false;
+  const action = step.action.action_ref;
+  const direction = step.to ? undefined : observedDirections(h,step.actor).find(dir=>dir.action===action);
+  const destination = step.to ?? (direction && next(step.from,direction.axis));
+  return destination !== undefined && routeLossWasObserved(scene,h,step.actor,step.from,destination,action);
+}
+
+function movementLossRoute(before: Scene, step: Step, action: NativeCommand) {
+  if (!step.to || step.loads || step.relay || step.platform || step.transport || step.supportAccess) return;
+  return lossRoute(before,step.actor,step.from,step.to,action.action_ref);
+}
+
 function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>): Map<Cell,Path> {
   const start = {cell:actor.cell,route:[]};
   const paths = new Map<Cell,Path>([[actor.cell,start]]);
@@ -588,6 +623,7 @@ function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>
     if (paths.has(dest) || !tile || bodies?.has(dest) || tile.object || tile.mirror || scene.actors.some(a=>a.cell===dest)
       || !tile.plate&&tile.plateAccent!==null
       || !(tile.passable||scene.goals.includes(dest)||supported(scene,h,dest))
+      || routeLossWasObserved(scene,h,actor.ink,cell,dest,direction.action)
       || h.guarded.includes(JSON.stringify([actor.ink,cell,direction.action,tileKey(tile)]))) continue;
     paths.set(dest,{cell:dest,route:[...route,{action:command(direction.action),from:cell,to:dest,actor:actor.ink,tile:tileKey(tile)}]});
   }
@@ -1120,9 +1156,11 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
     if(selection.length&&blockedSelection) continue;
     const bestKnown = h.roles[actor.ink];
     const paths = walks(scene,h,actor);
-    const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell)=>offers.push({
-      ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,...(test?{test}:{}),...(target?{target}:{}),
-    });
+    const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell)=>{
+      if(steps.some(step=>refutedMovement(scene,h,step)))return;
+      offers.push({ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,
+        ...(test?{test}:{}),...(target?{target}:{})});
+    };
     for(const goal of openGoals) {
       const route=paths.get(goal)?.route;
       if (route?.length) add(route,'bring_actor_to_unoccupied_destination',1000-route.length);
@@ -1644,6 +1682,7 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
           if(h.guarded.includes(test))continue;
           const contact={action:command(ref),actor:actor.ink,from:stance,contact:object.cell,tile:object.glyph,
             ...(probeLanding?{probeLanding}:{})};
+          if(refutedMovement(scene,h,contact))continue;
           opportunities.push(atOpportunity(scene,h,actor,[...approach.route,contact],'test_observed_object_interaction',
             45+(object.kind==='undetermined'?20:0)-approach.route.length,test,object.cell));
         }
@@ -1677,8 +1716,9 @@ function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
         const extending=n>1&&n>proved;
         if(extending&&(proved<2||!(landing?.passable||supported(scene,h,last))))continue;
         const kind=extending?'test_extended_chain_capacity':n>1?'test_reachable_chain_composition':'test_reachable_object_composition';
-        pending.push(atOpportunity(scene,h,actor,[...route,{action:command(dir.action),from:cell,actor:actor.ink,tile:tileKey(contact)}],
-          kind,(n>1?85:35)-route.length,test,cargo));
+        const step={action:command(dir.action),from:cell,actor:actor.ink,tile:tileKey(contact)};
+        if(refutedMovement(scene,h,step))continue;
+        pending.push(atOpportunity(scene,h,actor,[...route,step],kind,(n>1?85:35)-route.length,test,cargo));
       }
     }
   }
@@ -2050,7 +2090,10 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(h.trigger&&!h.available.includes(h.trigger))delete h.trigger;
       if(!h.trigger&&h.shape&&h.transfer?.trigger&&compatibleRoles(o,h.transfer)
         && h.available.includes(h.transfer.trigger))h.trigger=h.transfer.trigger;
-      let shape=h.shape??spotSelectableRoster(o,rows)??rebindKnownActors(o,rows,h.transfer);
+      // Re-enter a measured actor interface before extending it from geometry alone.
+      let shape=h.shape??(h.transfer
+        ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
+        : spotSelectableRoster(o,rows,true)??spotSelectableRoster(o,rows,false));
       if (!shape) return null;
       if(shape.inks.length===1&&h.transfer?.goalColor!==undefined){
         const ink=o.palette?o.palette.indexOf(h.transfer.goalColor):Number(h.transfer.goalColor);
@@ -2123,6 +2166,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const generic=!planned&&!directed&&h.directions.length>=4?testObservedObjects(scene,h,o,objects):undefined;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
       const offer=[planned,directed,interaction,...frontier,direct].find(candidate=>candidate
+        &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
@@ -2144,7 +2188,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
       const destination=step.contact??step.to??(step.tile&&observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)
         ?next(step.from,observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)!.axis):undefined);
-      const admitted=!!scene && !h.rejectedLossChoices?.includes(materialChoice(o,step.action))
+      const admitted=!!scene && !h.rejectedLossChoices?.includes(materialChoice(o,step.action)) && !refutedMovement(scene,h,step)
         && scene.active.ink===step.actor&&scene.active.cell===step.from
         && (step.tile===undefined||!!destination&&tileKey(scene.tiles.get(destination))===step.tile)
         && (!step.probeLanding||tileKey(scene.tiles.get(step.probeLanding.cell))===step.probeLanding.glyph
@@ -2211,14 +2255,22 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
     record(b,a,action,first,second,p,index) {
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
-      if(!before||!after) return {events:[]};
+      if(!before) return {events:[]};
+      if(a.state==='GAME_OVER' && b.state!=='GAME_OVER'){
+        const failedRoute = movementLossRoute(before,step,action);
+        if(failedRoute)h.terminalMovement={evidence:a.observation_ref,route:failedRoute};
+        return {events:[]};
+      }
+      if(!after) return {events:[]};
       learnTransport(h,before,after,first,second,action,b,a,step.transport);
       learnDirectionalExchange(h,before,after,action.action_ref,a);
       if(step.hydraulicTrial&&(after.active.cell===step.hydraulicTrial||step.hydraulicRelease))
         learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);
       if(!step.hydraulicTrial)bindObservedPlatformPhase(before,after,h,b,a);
       if(unplannedMaterialLoss(h,step,before,after,b,a)){
-        h.materialLoss={evidence:a.observation_ref,choice:materialChoice(b,action),...(p.offer.test?{test:p.offer.test}:{})};
+        const failedRoute = movementLossRoute(before,step,action);
+        h.materialLoss={evidence:a.observation_ref,choice:materialChoice(b,action),...(p.offer.test?{test:p.offer.test}:{}),
+          ...(failedRoute?{route:failedRoute}:{})};
         return {events:[]};
       }
       keepMotionEvidence(h,b,a,before,after);
@@ -2417,6 +2469,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
     },
     requestedStopReason(o) {
+      if(h.terminalMovement?.evidence===o.observation_ref)return sicObservedGameOver;
       if(h.materialLoss?.evidence===o.observation_ref)return sicObservedUnplannedMaterialLoss;
       const cycle=h.motion?.cycle;
       if(h.epoch===o.level_epoch&&h.motion?.last===o.observation_ref&&cycle
@@ -2424,20 +2477,28 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       return null;
     },
     stateAfterLevelReset(o,_rows,_entry,cause) {
+      if(cause===sicObservedGameOver&&h.terminalMovement){
+        return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
+          ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
+          rejectedLossRoutes:{...h.rejectedLossRoutes,[h.terminalMovement.route]:h.terminalMovement.evidence}};
+      }
       if(cause===sicObservedUnplannedMaterialLoss&&h.materialLoss){
         return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
           ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
+          rejectedLossRoutes:{...h.rejectedLossRoutes,...(h.materialLoss.route?{[h.materialLoss.route]:h.materialLoss.evidence}:{})},
           rejectedLossChoices:[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])]};
       }
       if(cause!==sicObservedMotionCycle||!h.motion?.cycle)return;
       return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
         ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
+        ...(h.rejectedLossRoutes?{rejectedLossRoutes:h.rejectedLossRoutes}:{}),
         recoveredCycles:[...(h.recoveredCycles??[]),h.motion.cycle]};
     },
     stateAfterActionUndo(entry){
       if(!h.materialLoss)return;
       const recovered=structuredClone(entry as unknown as History);
       recovered.rejectedLossChoices=[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])];
+      recovered.rejectedLossRoutes={...h.rejectedLossRoutes,...(h.materialLoss.route?{[h.materialLoss.route]:h.materialLoss.evidence}:{})};
       if(h.materialLoss.test)recovered.guarded.push(h.materialLoss.test);
       delete recovered.relay;
       recovered.relayChecked=[];

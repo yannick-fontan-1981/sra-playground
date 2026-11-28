@@ -191,6 +191,20 @@ Sur EVAS, le trajet nominal termine six niveaux en 86 commandes. En N3, les 17 p
 
 Le sondage de SS16 a trouvé une rupture distincte à l'initialisation du groupe d'acteurs. Le moteur reconnaît désormais plusieurs corps distincts sur la même maille et conserve un corps couvert quand sa géométrie et son repère de sélection concordent avec le groupe visible. La sélection et les mouvements restent à confirmer par leurs retours. Les premiers sondages ont redonné les décisions au fournisseur d'acteurs sur SS09 et SS16. Les deux restent au niveau 1 dans les essais courts, qui pointent vers la répétition des expériences d'objet après acquisition.
 
+Sur les 17 vues d'ouverture, le nouveau repérage retrouve six groupes de deux corps, huit de trois et trois de quatre. Douze vues ont autant de destinations candidates que de corps. Le rejeu strict de `20c31313` reste à **0/136** avec les budgets précédents. Le résultat des essais de repérage porte sur les correspondances visuelles. La réussite officielle demande encore une suite d'interactions qui maintienne les accès jusqu'à la destination commune. [Cohorte rejouée](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46200289653)
+
+Le contrôle de continuité de ce premier raccord a repéré une régression au premier geste de SS08 N4. Le groupe appris reprend la priorité lors d'un changement de niveau, avec élargissement si les méthodes déjà éprouvées ne reconnaissent pas la scène. Le rejeu ciblé retrouve les 256 commandes et les cinq gains.
+
+Sur SS23, la répétition physique des 19 gestes identifie un `GAME_OVER` au dernier déplacement. Une réfutation de la transition est désormais conservée lors du reset avec le retour officiel, la géométrie locale et l'état mesuré des contrôles. Le plan écarte la branche avant de recommencer son approche, et le service vérifie le contexte réel si le pas est de nouveau candidat. Deux cas de test couvrent la perte de matériau et le retour terminal.
+
+```powershell
+$env:SIC_STUDY_TEMPORAL_ABLATION = '1'
+node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic
+$env:SIC_STUDY_TEMPORAL_ABLATION = 'drop'
+node scripts/check-sic-chronological.mjs EVAS 3 sans-phase.jsonl 1 sic
+Remove-Item Env:SIC_STUDY_TEMPORAL_ABLATION
+```
+
 ## À quoi serviront les autres L2 de Custom 4 après le gel ?
 
 | Épreuve déjà observée | Question de transfert après gel |
