@@ -43,6 +43,9 @@ const packPath = process.env.SIC_STUDY_RECOVERY_PACK;
 const packRevision = packPath ? (await load(solverRoot,'src/sic/recovery-pack.ts')).readRecoveryRevision(
   JSON.parse(await readFile(packPath,'utf8'))) : null;
 if (packRevision && packRevision.configuration.solver !== solver) throw Error('Pack and study solver do not match');
+// The strategy inventory uses the default native pack without a standalone solver override.
+const recoveryConfiguration = () => readWitnessResolution ? defaultRecoveryPack
+  : packRevision?.configuration ?? { ...defaultRecoveryPack, solver };
 const declarationsRoot = join(
   environment,
   'reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6'
@@ -307,7 +310,7 @@ async function run(code, games) {
     actionsPerLevel: cap,
     ...(readWitnessResolution ? { maxSessionActions: cap } : {}),
     parallelWorkers: Number(process.env.SIC_STUDY_WORKERS ?? 4),
-    recoveryConfiguration: () => packRevision?.configuration ?? { ...defaultRecoveryPack, solver },
+    recoveryConfiguration,
     canDispatch: () => true,
     onState: collectPreparation,
     getObservation: observation,
@@ -535,10 +538,12 @@ async function run(code, games) {
       });
       if (!won || snapshot.status === 'stopped') break;
     }
-    if (issued !== sic) throw Error('Incomplete SIC authority: ' + sic + '/' + issued);
+    if (readWitnessResolution) {
+      if (issued !== executedTickets?.length) throw Error('Incomplete native witness returns');
+    } else if (issued !== sic) throw Error('Incomplete SIC authority: ' + sic + '/' + issued);
     return {
       code,
-      solver,
+      solver: readWitnessResolution ? 'native' : solver,
       start,
       finish,
       cap,

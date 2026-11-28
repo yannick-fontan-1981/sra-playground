@@ -94,11 +94,15 @@ switch (mode) {
       if (sealed.test(game)) throw new Error('Sealed game');
       mkdirSync(dirname(path), { recursive: true });
       const run = spawnSync(process.execPath, ['scripts/compare-source100.mjs', '.', '.', path, 'source:' + game, '1', String(level), '16'],
-        { cwd: root, encoding: 'utf8', timeout: 150000, env: { ...process.env, SIC_STUDY_SOLVER: 'sic-fallback',
+        { cwd: root, encoding: 'utf8', timeout: 150000, env: { ...process.env,
           SIC_STUDY_WORKERS: '1', SIC_STUDY_CONTINUITY: '1', SIC_STUDY_STRATEGY_WITNESSES: '1' } });
       if (run.status !== 0) return { id, pass: false, game, level, reason: run.error?.code ?? 'source-run-failed' };
       const capture = JSON.parse(readFileSync(path, 'utf8').trim().split(/\r?\n/).at(-1));
-      const tickets = capture.executedTickets ?? [];
+      if (capture.error || capture.code !== game || capture.solver !== 'native' || capture.start !== 1 || capture.cap !== 16
+        || capture.initialCompleted !== 0 || !Array.isArray(capture.executedTickets)) {
+        return { id, pass: false, game, level, reason: 'invalid-native-capture' };
+      }
+      const tickets = capture.executedTickets;
       const expected = entry.witness.owners.slice(1).filter(value => value !== 'experiment');
       const matched = tickets.find(ticket => ticket.level === level && ticket.action === command && ticket.outcomeCount === 1
         && ticket.witness?.family === entry.witness.owners[0] && expected.every(owner => ticket.witness.identifiers.includes(owner)));

@@ -5,6 +5,8 @@ on:
     branches: [experiment/sic-ss08-recursive-access]
     paths:
       - .github/workflows/sic-recursive-witnesses.yml
+      - scripts/compare-source100.mjs
+      - scripts/sic-recursive-bench.mjs
 permissions:
   contents: read
 jobs:
