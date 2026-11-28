@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17292d"><meta name="robots" content="noindex,nofollow">
+  <title>Atelier des tirages · SRA Playground</title>
+  <link rel="stylesheet" href="style.css"><script type="module" src="jeu.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="shell mast"><div class="wordmark"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>SRA <span>Playground</span></div><span class="version">Paire 01 · v1.0.0</span></div></header>
+<main class="shell">
+  <section class="heading"><div><h1>Atelier des tirages</h1><p id="intro">Manipule les plaques, observe le tirage, puis complète deux planches par jeu.</p></div>
+  <nav aria-label="Choisir un jeu"><button id="tabA" type="button">Jeu A</button><button id="tabB" type="button">Jeu B</button></nav></section>
+  <section class="bench" aria-labelledby="stage"><header class="bench-head"><div class="title-line"><span id="badge"></span><h2 id="stage" tabindex="-1"></h2></div><span id="steps" aria-label="Progression"></span></header>
+    <div id="play"></div>
+  </section>
+  <div class="foot"><span>Essai manuel · Sauvegarde dans ce navigateur</span><button id="reset" class="link" type="button">Recommencer la paire</button></div>
+  <dialog id="confirm"><h2>Recommencer la paire ?</h2><p>Les deux jeux reviendront au premier écran et ton carnet sera effacé sur cet appareil.</p><div class="actions"><button id="cancel">Annuler</button><button id="erase" class="primary">Recommencer</button></div></dialog>
+</main>
+<noscript>Active JavaScript dans ton navigateur pour jouer.</noscript>
+</body>
+</html>
