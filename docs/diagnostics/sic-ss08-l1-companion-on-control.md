@@ -35,12 +35,26 @@ Le premier rejeu actif apprend un échange au T51 et crée un appui au T55. Il a
 
 ## Chantiers récursifs pour Custom 4
 
+Le même trajet gagne le L3 en 59 commandes. Le moteur retrouve la forme de l’appui et le rôle d’échange appris au L2. Une transition contredite est exclue pour la disposition exacte des acteurs, charges, miroirs et appuis. La suite crée l’appui par réflexion au T54, y reçoit un acteur au T57 et obtient les deux occupations au T59.
+
+Le premier rejeu du L4 s’arrête à 80 gestes d’exploration. Le moteur apprend ensuite à distinguer une presse d’une charge et à suivre la création d’un appui lors de la fermeture. Il mesure la réouverture et la persistance de l’appui au relâchement. Pendant la traversée, le plan laisse le rôle de poussée libre et maintient l’autre acteur sur la commande hydraulique. Une projection publique départage les deux lois de réflexion lorsque les distances diffèrent. Le L4 est gagné en 66 commandes. Le L5 réutilise les effets d’échange et de poussée avec deux miroirs et une plateforme temporaire, puis gagne en 33 commandes.
+
+| Niveau | Commandes | Empreinte des effets |
+| --- | ---: | --- |
+| 1 | 32 | `c559f787c367` |
+| 2 | 66 | `7d87cdcad145` |
+| 3 | 59 | `baede65969ef` |
+| 4 | 66 | `f53059c133e3` |
+| 5 | 33 | `523b7fabe4f1` |
+
+Le rejeu chronologique unique autorise les 256 commandes en SIC strict, sans reset ni undo. Chaque niveau conserve le plafond de 80 commandes. Ces cinq niveaux sont protégés par le contrôle de continuité, qui vérifie les tickets et les effets physiques, dont l’utilisation des appuis et la traversée d’une plateforme active. SS09–SS25 restent sous scellés. Le résultat mesure SS08 L1–L5.
+
 1. **Identité et effets par rôle.** Réutiliser une marche, un échange ou une poussée seulement après rattachement au bon acteur et à la bonne cible. Entraîner les cas où un objet masque la marque de sélection, où un déplacement est causé à distance, et où une même commande change d’effet selon le rôle. Une contradiction retire le lien local et conserve les autres acquis.
 2. **Accès et choix d’une expérience utile.** Partir des destinations et remonter aux appuis, aux relais et aux positions qui permettraient de les atteindre. Départager deux expériences par le chemin qu’elles peuvent ouvrir et le coût pour obtenir leur retour. Un appui est créé, puis traversé, et chaque étape a sa preuve.
 3. **Composition avec conditions à maintenir.** Faire consommer à P09 les accès P07 et les conditions de phase P14. Conserver une occupation, une charge ou un passage pendant qu’un autre rôle agit. Exiger une nouvelle observation quand un effet retardé, un miroir ou une porte change les conditions de la suite.
 4. **Diversification guidée par le premier échec.** Construire des contrastes où une seule condition change, puis combiner ces contrastes entre familles. Pour chaque nouvelle règle, varier les acteurs, les commandes et l’ordre des acquisitions, avec des cas ambigus et contradictoires. Mesurer les victoires officielles, le premier choix divergent, les gestes dépensés et les preuves réemployées. SS09–SS25 restent sous scellés pour ce cycle.
 
 ```powershell
-node scripts/check-sic-chronological.mjs SS08 1 "$env:TEMP/sic-ss08-l1.jsonl" 1 sic
+node scripts/check-sic-chronological.mjs SS08 5 "$env:TEMP/sic-ss08-l1-l5.jsonl" 1 sic
 node --test --test-name-pattern "covered control" tests/sic-observed-actor-composition.test.ts
 ```

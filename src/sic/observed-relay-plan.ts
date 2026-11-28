@@ -9,7 +9,7 @@ type Gate = { cell: number; closedWhenPressed: boolean; control?: number };
 export type RelayModel = {
   floor: Set<number>; water: Set<number>; gates: Gate[]; plate: number | null;
   goals: number[]; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
-  exchanges?: ({actor?:string; cargo?:string}|undefined)[];
+  exchanges?: ({actor?:string; cargo?:string; bent?:string}|undefined)[];
   refuted?: ReadonlySet<string>;
   unoccupiedControls?: number[];
   heldLoadControls?: number[];
@@ -117,6 +117,8 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
   if(state)return {state,keys:[...transfers.values()]};
 }
 
+export const relayReflectionTargets=(model:RelayModel,state:RelayState)=>reflection(model,state)?.keys??[];
+
 function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch[] {
   const out:Branch[]=[];
   for(const [actor,start] of origin.actors.entries()){
@@ -142,9 +144,18 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
         if(blocked(model,s,dest))continue;
         const exchange=model.exchanges?.[actor];
         if(exchange){
-          let target:number|undefined;
-          for(let cell=dest;!blocked(model,s,cell);cell+=axis){
-            if(s.reflectors.includes(cell))break;
+          let target:number|undefined, ray=axis;
+          const visited=exchange.bent?new Set<string>():undefined;
+          for(let cell=dest;!blocked(model,s,cell);cell+=ray){
+            const mirror=s.reflectors.indexOf(cell);
+            if(mirror>=0){
+              if(!exchange.bent)break;
+              const mark=cell+':'+ray, arms=model.arms[mirror]!;
+              if(visited!.has(mark)||!arms.includes(-ray))break;
+              visited!.add(mark);
+              ray=arms.find(arm=>arm!==-ray)!;
+              continue;
+            }
             if(occupied(s,cell)){target=cell;break;}
           }
           if(target!==undefined){

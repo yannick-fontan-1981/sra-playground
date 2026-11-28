@@ -27,6 +27,8 @@ import { compileLevel as compileActorLevel, initialState as initialActorState, s
 import { SS06_LEVELS } from '../experiments/sinking-star-ss06/src/levels.ts';
 import { compileLevel as compileSetLevel, initialState as initialSetState, stepDetailed as stepSetWorld } from '../experiments/sinking-star-ss07/src/core.ts';
 import { SS07_LEVELS } from '../experiments/sinking-star-ss07/src/levels.ts';
+import { compileLevel as compileDuoLevel, initialState as initialDuoState, stepDetailed as stepDuoWorld, platformActive as duoPlatformActive } from '../experiments/sinking-star-ss08/src/core.ts';
+import { SS08_LEVELS } from '../experiments/sinking-star-ss08/src/levels.ts';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -54,7 +56,8 @@ const requiredPhysical = {
   7: ['crate', 'position'],
   8: ['crate', 'mirror', 'position'],
 };
-const sources = { SNAR: 'move', ETAG: 'move', SK48: 'mixed', LF52: 'mixed', AR25: 'move', CGWL: 'move', WEAV: 'move', HANO: 'click', DC22: 'mixed', GRAV: 'move', SIGN: 'move', GABA: 'move', LKEY: 'move', COLM: 'move', ESCT: 'move', VOIS: 'mixed', PORT: 'move', LS20: 'move', WA30: 'move', SS02: 'move', SS03: 'move', SS04: 'move', SS05: 'move', SS06: 'move', SS07: 'move' };
+const sources = { SNAR: 'move', ETAG: 'move', SK48: 'mixed', LF52: 'mixed', AR25: 'move', CGWL: 'move', WEAV: 'move', HANO: 'click', DC22: 'mixed', GRAV: 'move', SIGN: 'move', GABA: 'move', LKEY: 'move', COLM: 'move', ESCT: 'move', VOIS: 'mixed', PORT: 'move', LS20: 'move', WA30: 'move', SS02: 'move', SS03: 'move', SS04: 'move', SS05: 'move', SS06: 'move', SS07: 'move', SS08: 'move' };
+const duoLevels = 5;
 const markedFieldContinuity = [[15, 4], [44, 26], [56, 28], [22, 0], [53, 28], [81, 31]];
 const cargoContinuity = [[47, 38], [37, 34], [67, 62], [88, 82], [106, 99], [102, 93]];
 // Actual [commands, continued commands], chronological 165991ec, 2026-11-27.
@@ -1059,6 +1062,38 @@ function measureHydraulicCrossing(issued) {
     .map(([action, kind]) => ({ kind, first: action, last: action }));
 }
 
+function measureDuoTransport(level, issued) {
+  const world = compileDuoLevel(SS08_LEVELS[level - 1]);
+  let state = initialDuoState(world);
+  const facts = new Map();
+  const carriers = new Set();
+  for (const [index, ticket] of issued.entries()) {
+    const { state: after, phases } = stepDuoWorld(world, state, Number(ticket.action.slice(6)), ticket.data);
+    const acquire = kind => { if (!facts.has(kind)) facts.set(kind, index + 1); };
+    if (phases.some(phase => phase.kind === 'swap')) acquire('observed exchange');
+    if (phases.some(phase => phase.kind === 'reflect')) acquire('observed reflection');
+    if (phases.some(phase => phase.kind === 'piston' && phase.moves.length)) acquire('measured piston effect');
+    if (after.supports.length > state.supports.length) acquire('new permanent support');
+    for (const hero of after.heroes) {
+      if (state.supports.some(cell => equal(cell, hero.at))) carriers.add(hero.kind);
+    }
+    if (carriers.size === after.heroes.length) acquire('both actors used observed support');
+    if (phases.some(phase => phase.moves.some(move => move.actor === 'hero' && world.platforms.some((mark, slot) =>
+      equal(mark.at, move.to) && duoPlatformActive(world, phase.before, slot))))) acquire('cross an active platform');
+    state = after;
+  }
+  assert.ok(state.complete, 'SS08 physical replay must reach the joint destination');
+  const required = [
+    ['observed exchange', 'observed reflection'],
+    ['observed exchange', 'new permanent support', 'both actors used observed support'],
+    ['observed reflection', 'new permanent support'],
+    ['measured piston effect', 'new permanent support', 'cross an active platform'],
+    ['observed reflection', 'cross an active platform'],
+  ][level - 1];
+  for (const kind of required) assert.ok(facts.has(kind), 'SS08 L' + level + ' lost ' + kind);
+  return [...facts].map(([kind, action]) => ({ kind, first: action, last: action }));
+}
+
 export function checkRun(run) {
   const { code, executedTickets: tickets, levels } = run;
   const reference = code === 'SS01' ? campaign : null;
@@ -1067,7 +1102,7 @@ export function checkRun(run) {
   assert.ok(Array.isArray(tickets) && tickets.length > 0, 'Missing executed tickets');
   assert.equal(tickets.length, run.sic);
   assert.equal(tickets.length, run.issued);
-  const campaignLengths = { SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
+  const campaignLengths = { SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8, SS08: duoLevels };
   assert.equal(levels.length, reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
   if (code === 'WA30') {
     assert.equal(run.start, 1, 'WA30 must start at level one');
@@ -1085,7 +1120,7 @@ export function checkRun(run) {
     assert.equal(run.start, 1, 'ESCT must start at level one');
     assert.equal(run.initialCompleted, 0, 'ESCT must preserve one chronological session');
   }
-  if (['VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR'].includes(code)) {
+  if (['VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'SS08'].includes(code)) {
     assert.equal(run.start, 1, code + ' must start at level one');
     assert.equal(run.initialCompleted, 0, code + ' must preserve one chronological session');
     assert.equal(run.parallelWorkers, 1, code + ' must use one native worker');
@@ -1286,6 +1321,10 @@ export function checkRun(run) {
       assert.ok(issued.length<=cap&&continued>=(row.level===3?14:20)&&issued.every(ticket=>ticket.resets===0),
         'SS07 must prepare and complete the destination set in guarded series');
     }
+    if (code === 'SS08') {
+      assert.ok(issued.length<=80&&issued.every(ticket=>ticket.resets===0),
+        'SS08 must complete the chronological route under the original action budget');
+    }
     const physical = reference ? measureManipulation(row.level, issued)
       : code === 'SIGN' && markedFieldContinuity[i][1] > 0 ? measuredMotionSeries(run, issued, groups, 'marker walk',
         ['sic_verify_marked_lattice', 'sic_learn_marked_lattice'])
@@ -1310,7 +1349,8 @@ export function checkRun(run) {
       : code === 'SS06' ? [measureActorComposition,measureJointActorTransfer,measureLinkedGateRelay,measureBypassWithStackedSupport,measureSharedPressureTransport,measureReleasedControlCrossing,measureBridgeToReflector,measureWeightedPlatformCrossing][row.level-1](issued)
       : code === 'SS07' ? row.level<=3?[measureDestinationSet,measureReflectorWithdrawal,measureLinkedReflectorAccess][row.level-1](issued)
         :row.level===8?measureHydraulicCrossing(issued)
-        :row.level===7?measureLinkedCircuitTrials(issued):measureComposedAccess(row.level,issued) : [];
+        :row.level===7?measureLinkedCircuitTrials(issued):measureComposedAccess(row.level,issued)
+      : code === 'SS08' ? measureDuoTransport(row.level, issued) : [];
     if (reference) requireManipulation(physical, requiredPhysical[row.level] ?? [], row.level);
     if (code === 'COLM') {
       const [actions, preparations, contacts] = queueContinuity[i];
@@ -1404,6 +1444,7 @@ function main() {
       ['local-carry', 'SS05', '8', '155'],
       ['actor-composition', 'SS06', '8', '125'],
       ['destination-set', 'SS07', '8', '180'],
+      ['observed-duo-transport', 'SS08', String(duoLevels), '80'],
       ['marked-field', 'source:SIGN', '6', '98'],
       ['cargo-transport', 'source:GABA', String(cargoContinuity.length), '128'],
       ['profile-preparation', 'source:LKEY', String(profileContinuity.length), String(Math.max(...profileCeilings))],
@@ -1435,7 +1476,7 @@ function main() {
       .split(/\r?\n/)
       .map((line) => JSON.parse(line)),
   );
-  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'VOIS', 'WA30', 'WEAV']);
+  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'SS08', 'VOIS', 'WA30', 'WEAV']);
   console.table(runs.flatMap(checkRun));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
