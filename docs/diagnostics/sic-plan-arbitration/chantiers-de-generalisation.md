@@ -121,6 +121,37 @@ La cible est de 10 000 situations résolubles pour chacune des quinze primitives
 
 Les quotas se répartissent entre familles de dépendances et entre difficultés. Un changement de palette, de nom ou d’ordre d’énumération sert de test d’invariance. Il ne crée pas de situation structurelle supplémentaire. La réserve garde des structures et des graines hors développement. Des lots distincts testent ensuite les compositions de deux à plusieurs capacités et le réemploi d’une composition comme sous-but. Chaque lot publie séparément le nombre de cas qualifiés par l’oracle, les passages autonomes, le premier écart et la régression éventuelle. Une victoire sur un simulateur de composition et une victoire native ont chacune leur mesure.
 
+## Banc commun des 113 entrées
+
+Le [lanceur commun](../../../scripts/sic-recursive-bench.mjs) associe les quinze primitives et les 98 démarches à la [matrice canonique](../../architecture/sic-v8-composition-des-98-strategies.md). Chaque démarche garde ses propres références et sa suite de primitives. Le moteur actif des deux cycles est `b36c687c`. Chaque reçu lie résultats, graine, commit et arbre des sources. Le lanceur refuse une modification du moteur ou du banc pendant le rejeu. SS09 à SS25 sont exclus de la sélection et du rejeu.
+
+| Cycle | Preuve vérifiée | Développement avant → après | Qualification avant → après |
+| --- | --- | ---: | ---: |
+| 1. P05 → P14 | Deux répétitions indépendantes peuvent partager leur retour témoin sans action. Retirer ce retour fait perdre la preuve temporelle. | 0 → 1 024 / 1 024 | 0 → 1 024 / 1 024 |
+| 2. P14 → P07 avec P09 | Le reçu du cycle 1 est consommé dans un autre monde. Le détour aboutit et le raccourci est refusé quand l'ouverture commence après le départ. Changer le contrôleur coupe le réemploi. | 0 → 1 024 / 1 024 | 0 → 1 024 / 1 024 |
+
+Le cycle 2 contrôle l'ouverture dès le départ, sur la durée du passage et à l'arrivée. Les deux cycles utilisent des environnements construits et deux graines distinctes. Les résultats ci-dessous proviennent de bancs plus larges, avec des familles retirées du lot de développement.
+
+| Primitive | Développement | Qualification |
+| --- | ---: | ---: |
+| P05 | 1 024 / 1 024 | 1 024 / 1 024 |
+| P07 | 1 024 / 1 024 | 1 024 / 1 024 |
+| P14 | 1 020 / 1 024 | 1 006 / 1 024 |
+| P09 | 1 024 / 1 024 | 1 024 / 1 024 |
+
+P14 laisse quatre échecs de développement répartis entre périodes ambiguës, intervention de cycle et horloges indépendantes. Les dix-huit échecs de qualification relèvent de l'observation partielle. Ils fournissent le prochain lot de contre-exemples. Les onze autres primitives sont raccordées par 75 tests de contrats existants. Pour les 98 démarches, le premier raccord rejoue le témoin de l'inventaire et cherche sa famille, ses identifiants, sa commande et son retour enregistré. Un témoin absent au rejeu reste à examiner. La démarche pourra recevoir ensuite ses propres variantes générées et son oracle.
+
+Les commandes suivantes produisent des reçus locaux. Le second cycle prend le premier reçu en entrée avec la même graine et la même série.
+
+```sh
+node scripts/sic-recursive-bench.mjs catalog --out catalog.json
+node scripts/sic-recursive-bench.mjs pilot --primitive P14 --split qualification --count 1024 --seed 2769841 --out p14.json
+node scripts/sic-recursive-bench.mjs acquire --split qualification --count 1024 --seed 2769841 --out acquisition.json
+node scripts/sic-recursive-bench.mjs compose --split qualification --count 1024 --seed 2769841 --from acquisition.json --out composition.json
+node scripts/sic-recursive-bench.mjs extend --out contracts.json
+node scripts/sic-recursive-bench.mjs witness --ids D01,D02 --out witnesses.json
+```
+
 ## À quoi serviront les autres L2 de Custom 4 après le gel ?
 
 | Épreuve déjà observée | Question de transfert après gel |

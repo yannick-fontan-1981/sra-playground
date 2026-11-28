@@ -94,7 +94,7 @@ switch (mode) {
       if (sealed.test(game)) throw new Error('Sealed game');
       mkdirSync(dirname(path), { recursive: true });
       const run = spawnSync(process.execPath, ['scripts/compare-source100.mjs', '.', '.', path, 'source:' + game, '1', String(level), '16'],
-        { cwd: root, encoding: 'utf8', timeout: 150000, env: { ...process.env, SIC_STUDY_SOLVER: 'sic',
+        { cwd: root, encoding: 'utf8', timeout: 150000, env: { ...process.env, SIC_STUDY_SOLVER: 'sic-fallback',
           SIC_STUDY_WORKERS: '1', SIC_STUDY_CONTINUITY: '1', SIC_STUDY_STRATEGY_WITNESSES: '1' } });
       if (run.status !== 0) return { id, pass: false, game, level, reason: run.error?.code ?? 'source-run-failed' };
       const capture = JSON.parse(readFileSync(path, 'utf8').trim().split(/\r?\n/).at(-1));

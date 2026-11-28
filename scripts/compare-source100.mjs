@@ -35,6 +35,8 @@ const { BrowserV6Agent } = await load(solverRoot, 'src/runtime/v6-agent.ts');
 const { V6AgentService } = await load(solverRoot, 'src/runtime/v6-agent-service.ts');
 const { createNativeV6Runtime } = await load(solverRoot, 'src/logos-engine/v6-native-runtime.ts');
 const { defaultRecoveryPack } = await load(solverRoot, 'src/sic/active-recovery.ts');
+const readWitnessResolution = process.env.SIC_STUDY_STRATEGY_WITNESSES === '1'
+  ? (await load(solverRoot, 'src/sic/native-resolution.ts')).readNativeResolution : null;
 const solver = process.env.SIC_STUDY_SOLVER ?? 'sic-fallback';
 if (!['sic', 'sic-fallback'].includes(solver)) throw Error('SIC_STUDY_SOLVER must be sic or sic-fallback');
 const packPath = process.env.SIC_STUDY_RECOVERY_PACK;
@@ -167,7 +169,6 @@ async function run(code, games) {
   });
   // Count only commands acknowledged by the native service after dispatch.
   const executedTickets = process.env.SIC_STUDY_CONTINUITY === '1' ? [] : null;
-  const strategyWitnesses = process.env.SIC_STUDY_STRATEGY_WITNESSES === '1';
   let pendingWitness;
   let pendingTicket, pendingPlan, dispatchedActorPlan, dispatchedOriented, dispatchedQueued, dispatchedOpening, dispatchedPopulation, dispatchedPassage, dispatchedWorkshop, dispatchedEdge, dispatchedPanel, dispatchedPassenger, dispatchedCrossing, dispatchedSupportSelection, dispatchedCarrier, dispatchedSurface;
   let dispatchedGrid;
@@ -231,14 +232,6 @@ async function run(code, games) {
       }
       pendingTicket = result.ticket;
       pendingPlan = bindContinuityPlan(pendingTicket, result.snapshot.trace, pendingPlan);
-      if (strategyWitnesses && (!pendingTicket || pendingTicket.actionIndex === 0)) {
-        const plan = result.snapshot.trace.find(event => event.kind === 'sic_native_plan' && event.id === pendingPlan?.id);
-        const proposal = result.snapshot.proposal;
-        pendingWitness = plan ? { family: plan.family, identifiers: [
-          plan.strategy, plan.subquestion_kind, plan.plan_type, proposal?.kind, proposal?.type,
-          proposal?.subquestion_kind, proposal?.sicSituationCard?.strategy,
-        ].filter(value => typeof value === 'string') } : undefined;
-      }
     }
     return result;
   }, reset() {}, dispose() {} };
@@ -312,6 +305,7 @@ async function run(code, games) {
     transport,
     targetLevels: finish - start + 1,
     actionsPerLevel: cap,
+    ...(readWitnessResolution ? { maxSessionActions: cap } : {}),
     parallelWorkers: Number(process.env.SIC_STUDY_WORKERS ?? 4),
     recoveryConfiguration: () => packRevision?.configuration ?? { ...defaultRecoveryPack, solver },
     canDispatch: () => true,
@@ -327,6 +321,19 @@ async function run(code, games) {
         throw Error('Action after target level');
       const previous = board;
       const plan = agent.snapshot.trace.findLast((event) => event.kind === 'sic_native_plan');
+      if (readWitnessResolution) {
+        const snapshot = agent.snapshot;
+        const decision = readWitnessResolution(snapshot);
+        const release = snapshot.trace.findLast(event => event.kind === 'sic_native_plan' && event.family === decision?.family);
+        const proposal = snapshot.proposal;
+        const entry = proposal?.material_access_subquestion ?? proposal?.program_subquestion ?? proposal?.field_subquestion
+          ?? proposal?.goal_access_subquestion ?? proposal?.strategy_subquestion;
+        const opening = decision?.frontierStrategy?.opening;
+        const strategy = opening?.mode === 'active' && opening.command !== opening.baseline ? 'opening_curiosity' : release?.strategy;
+        pendingWitness = decision?.family && decision.proposalKind && typeof strategy === 'string'
+          ? { family: decision.family, identifiers: [strategy, entry, decision.proposalKind].filter(value => typeof value === 'string') }
+          : undefined;
+      }
       const orientedProposal = executedTickets && ['sic_oriented_delivery','sic_verify_oriented_delivery','sic_learn_oriented_delivery'].includes(pendingPlan?.family)
         ? agent.snapshot.proposal : null;
       const ownBefore = orientedProposal ? observeOrientedContinuity(previous.frame, orientedProposal, orientedScene) : null;

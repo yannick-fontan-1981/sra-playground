@@ -1,0 +1,79 @@
+name: SIC recursive source witnesses
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/sic-ss08-recursive-access]
+    paths:
+      - .github/workflows/sic-recursive-witnesses.yml
+permissions:
+  contents: read
+jobs:
+  witnesses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/prepare-python.mjs
+      - name: Replay source witnesses
+        run: |
+          ids=$(node -e "console.log(Array.from({length:14},(_,i)=>'D'+String(Number(process.env.SHARD)*14+i+1).padStart(2,'0')).join(','))")
+          node scripts/sic-recursive-bench.mjs witness --ids "$ids" --out "$RUNNER_TEMP/witnesses/report-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sic-source-witnesses-${{ matrix.shard }}
+          path: ${{ runner.temp }}/witnesses/report-*.json
+          if-no-files-found: error
+  reconcile:
+    needs: witnesses
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sic-source-witnesses-*
+          merge-multiple: true
+          path: receipts
+      - name: Verify the exact revision and the 98 distinct entries
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+          const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+          const reports = Array.from({ length: 7 }, (_, shard) =>
+            JSON.parse(readFileSync('receipts/report-' + shard + '.json', 'utf8')));
+          for (const report of reports) {
+            assert.equal(report.mode, 'witness');
+            assert.equal(report.sha, process.env.GITHUB_SHA);
+            assert.equal(report.sourceTree, reports[0].sourceTree);
+            assert.equal(report.dirty, false);
+            assert.equal(report.results.length, 14);
+            assert.equal(report.digest, digest(report.results));
+          }
+          const results = reports.flatMap(report => report.results);
+          assert.deepEqual(results.map(row => row.id), Array.from({ length: 98 }, (_, i) => 'D' + String(i + 1).padStart(2, '0')));
+          const matched = results.filter(row => row.pass).length;
+          const reasons = {};
+          for (const row of results) {
+            if (!row.pass) reasons[row.reason] = (reasons[row.reason] ?? 0) + 1;
+          }
+          const report = { sha: reports[0].sha, sourceTree: reports[0].sourceTree, matched, reasons, digest: digest(results), results };
+          writeFileSync('witnesses.json', JSON.stringify(report) + '\n');
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            'Matched ' + matched + '/98 historical witnesses. Other outcomes: ' + JSON.stringify(reasons) + '\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sic-recursive-witnesses-98
+          path: witnesses.json
+          if-no-files-found: error
