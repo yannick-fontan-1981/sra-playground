@@ -5,12 +5,12 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { acquisition, composition } from './sic-recursive-cycles.mjs';
-import { digest, pilotCases } from './sic-recursive-pilots.mjs';
+import { articulationCase } from './sic-recursive-articulation.mjs';
+import { digest, generatedPrimitives, pilotCases } from './sic-recursive-pilots.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 const read = path => readFileSync(resolve(root, path), 'utf8');
-const pilot = ['P05', 'P07', 'P14', 'P09'];
 const extensions = {
   P01: ['v6-native-observer.test.ts'],
   P02: ['sic-cursor-role-memory.test.ts'],
@@ -40,11 +40,12 @@ function catalog() {
     .map(([, title, owners, game, level, action, command]) => [title.trim(),
       { owners: [...owners.matchAll(/`([^`]+)`/g)].map(match => match[1]), game, level: +level, action: +action, command }]));
   const primitives = [...matrix.matchAll(/^\| (P\d{2}) \| ([^|]+) \|/gm)].map(([, id, title]) =>
-    ({ id, title: title.trim(), adapter: pilot.includes(id) ? 'certified-generated' : 'existing-contracts' }));
+    ({ id, title: title.trim(), adapter: generatedPrimitives.includes(id) ? 'certified-generated' : 'existing-contracts' }));
   const entries = [...matrix.matchAll(/^\| (\d+) \| ([^|]+) \| ([^|]+) \|/gm)].map(([, n, title, sequence]) => {
     const id = 'D' + n.padStart(2, '0'), witness = witnesses.get(title.trim());
     if (!witness || sealed.test(witness.game)) throw new Error('Unusable source witness for ' + id);
-    return { id, title: title.trim(), contracts: [...new Set(sequence.match(/P\d{2}/g))], witness, adapter: 'source-witness' };
+    const steps = sequence.match(/P\d{2}/g);
+    return { id, title: title.trim(), contracts: [...new Set(steps)], steps, witness, adapter: 'source-witness' };
   });
   assert.deepEqual(primitives.map(row => row.id), Array.from({ length: 15 }, (_, i) => 'P' + String(i + 1).padStart(2, '0')));
   assert.deepEqual(entries.map(row => row.id), Array.from({ length: 98 }, (_, i) => 'D' + String(i + 1).padStart(2, '0')));
@@ -58,9 +59,10 @@ const { positionals: [mode], values } = parseArgs({ allowPositionals: true, opti
   seed: { type: 'string', default: '1742901' }, ids: { type: 'string' }, 'allow-dirty': { type: 'boolean' },
 } });
 const count = Number(values.count), seed = Number(values.seed);
-if (!['catalog', 'pilot', 'acquire', 'compose', 'extend', 'witness'].includes(mode) || !values.out
+if (!['catalog', 'pilot', 'acquire', 'compose', 'extend', 'witness', 'articulate', 'mix'].includes(mode) || !values.out
+  || !['development', 'qualification'].includes(values.split)
   || !Number.isSafeInteger(count) || count < 1 || !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff)
-  throw new Error('Use catalog|pilot|acquire|compose|extend|witness with --out, and positive --count and uint32 --seed');
+  throw new Error('Use catalog|pilot|acquire|compose|extend|witness|articulate|mix with --out, positive --count and uint32 --seed');
 const reportPath = resolve(values.out);
 const dirty = () => git('status', '--porcelain', '--untracked-files=all', '--', 'src', 'scripts', 'tests', 'docs/architecture');
 const sha = git('rev-parse', 'HEAD'), sourceTree = git('rev-parse', 'HEAD:src'), dirtyStart = dirty();
@@ -71,6 +73,47 @@ let results;
 switch (mode) {
   case 'catalog': results = registry; break;
   case 'pilot': results = [...pilotCases(values.primitive, values.split, count, seed)]; break;
+  case 'articulate': {
+    const entries = [...registry.primitives.map(row => ({ ...row, steps: [row.id] })), ...registry.entries];
+    const requested = values.ids?.split(',') ?? entries.map(row => row.id);
+    results = requested.flatMap(id => {
+      const entry = entries.find(row => row.id === id);
+      if (!entry) throw new Error('Unknown contract ' + id);
+      const cases = [], seen = new Set();
+      for (let i = 0; cases.length < count; i++) {
+        if (i === count * 30) throw new Error('Structural cases exhausted for ' + id);
+        const row = articulationCase(id, entry.steps, values.split, seed, i);
+        if (seen.has(row.signature)) continue;
+        seen.add(row.signature);
+        cases.push(row);
+      }
+      return cases;
+    });
+    break;
+  }
+  case 'mix': {
+    const recipes = registry.entries.map(row => row.steps);
+    const known = new Set(recipes.map(steps => steps.join(',')));
+    const novel = new Map();
+    const split = values.split === 'development' ? 0 : 1;
+    for (const left of recipes) for (const right of recipes) {
+      for (let prefix = 1; prefix <= Math.min(4, left.length); prefix++) {
+        for (let suffix = 2; suffix <= Math.min(4, right.length); suffix++) {
+          const sequence = [...left.slice(0, prefix), ...right.slice(-suffix)];
+          const key = sequence.join(',');
+          if (!known.has(key) && !novel.has(key) && parseInt(digest(key).slice(-1), 16) % 2 === split) {
+            novel.set(key, sequence);
+          }
+        }
+      }
+    }
+    const shuffled = [...novel.keys()].map(key => ({ key, order: digest([seed, key]) }))
+      .sort((a, b) => a.order.localeCompare(b.order)).map(row => row.key);
+    if (shuffled.length < count) throw new Error('Not enough distinct novel mixes');
+    results = shuffled.slice(0, count).map((key, i) =>
+      articulationCase('mix-' + key, novel.get(key), values.split, seed, i));
+    break;
+  }
   case 'acquire': results = Array.from({ length: count }, (_, i) => acquisition(seed, i)); break;
   case 'compose': {
     if (!values.from) throw new Error('Supply --from with the acquisition receipt');

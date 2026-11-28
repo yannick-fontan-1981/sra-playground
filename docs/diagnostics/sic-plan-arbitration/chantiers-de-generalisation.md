@@ -154,6 +154,33 @@ node scripts/sic-recursive-bench.mjs extend --out contracts.json
 node scripts/sic-recursive-bench.mjs witness --ids D01,D02 --out witnesses.json
 ```
 
+### Composer à partir des besoins et des preuves
+
+Les 98 démarches restent le répertoire des témoins et des régressions. L'exécution visée part d'un besoin, récolte les offres des primitives, compose un préfixe admissible sous budget, le rejoue et réévalue ses obligations sur le vrai retour. Une chaîne observée peut devenir un sous-but réutilisable quand son entrée, sa sortie et la portée de sa preuve sont vérifiables. Les noms de démarches servent à retrouver les preuves et les contrats. Les fournisseurs V6 spécialisés produisent encore une partie des offres et des préfixes. Le prochain raccord natif consiste à faire émettre des effets courts à deux fournisseurs distincts sur une même situation, puis à faire assembler et revalider leur chaîne par le composeur commun.
+
+Le corpus d'articulation ajoute **57 856 situations abstraites** sur les 113 entrées, à raison de 256 cas par entrée et par lot. Le moteur reçoit des offres unitaires mélangées, des conditions et un objectif, puis cherche un préfixe. Le vérificateur redécompte indépendamment la longueur minimale, rejoue les choix et vérifie qu'un geste de moins ne suffit pas. Les situations font varier la durée de validité, le coût de réacquisition, l'ordre des dépendances, la portée et la persistance. Le lot de qualification combine deux fautes de preuve. Le lot `mix` ajoute **1 024 suites absentes des 98**, réparties en ensembles disjoints. Ce résultat couvre le contrat abstrait de composition. Le test d'une primitive sur ses entrées natives garde son propre oracle et son propre compteur.
+
+Trois sous-contrats réels ont aussi été ajoutés aux corpus générés. P03 mesure des groupes d'hypothèses selon leur retour observable, P04 compare exactement le pire résidu de plusieurs expériences, et P15 choisit parmi les offres dont la preuve est disponible avec un contre-rejeu où la preuve gagnante est retirée. Les trois passent chacun **2 048 cas**, dont 1 024 en qualification. Sept primitives disposent ainsi d'un corpus généré sur un comportement propre. Pour les huit autres, le premier raccord généré couvre leur articulation avec le composeur commun, en plus de leurs tests de contrat existants.
+
+### P14 en observation partielle et transfert natif
+
+P14 privilégie une inspection lorsqu'aucune route n'est prouvée, conserve les durées d'attente distinctes et exige un horizon d'observation suffisant avant de réutiliser une période. Si toutes les phases accessibles par les actions passives gardent au moins un passage fermé, il produit une preuve bornée au régime périodique observé. Une phase inconnue ne suffit pas à ce refus.
+
+| Lot P14 | Avant | Après | Échecs convertis en victoires |
+| --- | ---: | ---: | ---: |
+| Développement | 1 020 / 1 024 | 1 023 / 1 024 | 3 |
+| Qualification | 1 006 / 1 024 | 1 014 / 1 024 | 8 |
+
+Les 11 situations restantes donnent un arrêt motivé dans les 14 épisodes échoués. Dix de ces situations relèvent de l'observation partielle. Aucun cas auparavant gagné n'a été perdu sur les deux lots. Les victoires certifiées par les mondes du simulateur restent la borne de référence.
+
+Le moteur natif `c2a45d2a` a été rejoué depuis le niveau 1 sur SS09 à SS25, en SIC strict et avec un plafond de 160 commandes et 180 secondes actives par niveau. **Les 17 jeux font 0/8, soit 0/136.** Chaque partie consomme ses 160 commandes au premier niveau. Le nouveau choix entre inspection, attente et arrêt motivé est validé dans le pilote P14. Il attend son raccord à une offre native compatible. Les parties SS09 à SS25 n'alimentent pas le générateur ni les correctifs. [Rejeu natif et reçu agrégé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46196208776)
+
+```sh
+node scripts/sic-recursive-bench.mjs articulate --split qualification --seed 2769841 --count 256 --out articulation.json
+node scripts/sic-recursive-bench.mjs mix --split qualification --seed 2769841 --count 512 --out recombinaisons.json
+node scripts/sic-recursive-bench.mjs pilot --primitive P15 --split qualification --seed 2769841 --count 1024 --out p15.json
+```
+
 ## À quoi serviront les autres L2 de Custom 4 après le gel ?
 
 | Épreuve déjà observée | Question de transfert après gel |
