@@ -78,17 +78,20 @@ export function composition(seed, index, prior) {
     { command: 'cross', from: 'landing', to: 'exit', duration: spec.width - 1, timed: true },
   ];
   const controls = Object.fromEntries(['wait', 'approach', 'cross', 'straight'].map(command => [command, `preserved:${command}`]));
-  function propose(history, preserves, commands) {
+  function propose(history, preserves, commands, routes = edges) {
     const current = history.at(-1);
     return composeObservedTimedAccess({ observation: { tick: current.tick, ref: current.ref, remote: current.value,
       epoch: spec.id, selected: 'traveller', subjects: [], context: {}, reserve: 0 },
-    position: world.position(), target: 'exit', wait: 'wait', enabled: Object.keys(controls), edges,
+    position: world.position(), target: 'exit', wait: 'wait', enabled: Object.keys(controls), edges: routes,
     controlled: { law, returns: history, preserves },
     budget: { commands, states: 120, lastTick: returns[1].tick + law.delay + law.width - 1 } });
   }
   const changed = structuredClone(returns);
   changed[1].controllers[spec.keeper] = !changed[1].controllers[spec.keeper];
   const ablation = bindControlledPulse(law, changed) === undefined;
+  // A crossing of the entire width cannot both start on an observed opening
+  // and finish before closure. The same acquired pulse must reject this rival.
+  const unsafeShortcut = propose(returns, controls, spec.delay + 2, [edges[0]]).step?.command ?? null;
   const actions = [];
   let reused = false, blocked = null;
   for (let left = spec.delay + 2; left > 0 && world.position() !== 'exit'; left--) {
@@ -98,6 +101,7 @@ export function composition(seed, index, prior) {
     actions.push(step.command);
     returns.push(...world.execute(step.command));
   }
-  return { id: spec.id, family: spec.family, pass: world.position() === 'exit' && ablation && reused && actions.includes('approach'),
-    reused, ablation, actions, blocked, acquisitionDigest: digest(prior) };
+  return { id: spec.id, family: spec.family, pass: world.position() === 'exit' && ablation && reused
+      && actions.includes('approach') && unsafeShortcut === null,
+    reused, ablation, actions, blocked, unsafeShortcut, acquisitionDigest: digest(prior) };
 }
