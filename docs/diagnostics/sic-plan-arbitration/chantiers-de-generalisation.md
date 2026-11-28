@@ -213,6 +213,12 @@ Sur le moteur `ec616f1e`, les deux lots P13 passent chacun 1 024 cas. Ils réfut
 
 Sur SS08, le rejeu de continuité à budget identique de 80 gestes par niveau préserve N1–N5. Il passe de 256 à 241 gestes. Les 15 gestes sont économisés au N2, qui passe de 66 à 51. Le premier écart est le septième geste de N2, où `ACTION4` précède le test `ACTION5` de la référence. Les quatre autres niveaux conservent leur décompte. À budget égal, désactiver seulement la priorité donnée aux interactions encore non testées ramène N2 à 66 gestes. Désactiver seulement l'acquisition de poussée ou de traction laisse N2 à 51. Le gain est donc attribué au classement des sondes dans ce rejeu. [Contrôle de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46202591574)
 
+### Choisir une expérience qui débloque un trajet
+
+Le fournisseur natif des acteurs peut proposer une expérience quand un but reconnu demeure inaccessible. Il calcule le trajet dont il disposerait après un déplacement de charge ou l'ouverture d'un passage relié à une marque de pression. Il favorise l'expérience dont l'approche, le contact et la reprise projetée tiennent dans le budget propre à la question. Le ticket exécute l'expérience. Il reprend ensuite depuis la nouvelle observation.
+
+Pour une charge, le retour doit confirmer la translation et rendre le but accessible par la case libérée. Les tests varient l'échelle, les couleurs des acteurs et l'ordre des commandes. Une charge stationnaire n'établit aucune ouverture. Pour la pression, le retour doit montrer le passage ouvert après l'arrivée du premier acteur sur la marque. Le trajet suivant cite cette observation, fixe la position du porteur de la pression et vérifie que le passage reste ouvert avant de le franchir. Un passage fermé ou insensible à la marque suspend cette reprise. Les deux expériences sont rejouées sur des terrains construits par le service de composition natif.
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic
