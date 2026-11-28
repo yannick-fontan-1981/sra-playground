@@ -131,13 +131,17 @@ export function inferControlledPulse(trials: readonly (readonly ControlledPhaseS
   if (!nominal || new Set(pulses.map(pulse => pulse.samples[0]!.tick)).size < 2
     || pulses.some(({ response }) => response.delay !== nominal.delay || response.width !== nominal.width)) return;
   const refs: string[] = [];
+  const checkedStarts = new Set<number>();
   for (const { samples } of pulses) {
+    const start = samples[0]!.tick;
     const close = samples[1]!.tick + nominal.delay + nominal.width;
-    const controls = trialsForEdge.filter(control => control[0]!.tick === samples[0]!.tick
+    refs.push(...samples.filter(sample => sample.tick <= close).map(sample => sample.ref));
+    if (checkedStarts.has(start)) continue;
+    const controls = trialsForEdge.filter(control => control[0]!.tick === start
       && control.at(-1)!.tick >= close && phaseSamples(control) && control.every(sample => sameControllers(before, sample.controllers)));
     if (!controls.length || controls.some(control => control.some(sample => sample.tick <= close && sample.value !== 0))) return;
-    refs.push(...samples.filter(sample => sample.tick <= close).map(sample => sample.ref),
-      ...controls[0]!.filter(sample => sample.tick <= close).map(sample => sample.ref));
+    refs.push(...controls[0]!.filter(sample => sample.tick <= close).map(sample => sample.ref));
+    checkedStarts.add(start);
   }
   if (new Set(refs).size !== refs.length) return;
   return { controller, before: { ...before }, held, delay: nominal.delay, width: nominal.width, evidence: refs };
