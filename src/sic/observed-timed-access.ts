@@ -78,14 +78,15 @@ export function composeObservedTimedAccess(input: ObservedTimedAccess) {
       const ticks = edge.timed ? Array.from({ length: edge.duration }, (_, index) => state.tick + index + 1) : [];
       if (edge.timed && (state.readyAt === null || ticks[0]! < state.readyAt
         || state === initial && observation.remote <= 0)) continue;
-      const proofs = ticks.map(windowAt);
+      const guardedTicks = controlled && edge.timed ? [state.tick, ...ticks] : ticks;
+      const proofs = guardedTicks.map(windowAt);
       if (proofs.some(proof => proof?.value !== 1 || !proof.evidence.length)) continue;
       const arrival = state.tick + edge.duration;
       yield { action: { command: edge.command, destination: edge.to, end: arrival, openingTicks: ticks },
         after: { ...state, tick: arrival, position: edge.to },
         evidence: [...new Set([...proofs.flatMap(proof => proof!.evidence), ...(preservation(edge.command) ? [preservation(edge.command)!] : [])])],
         requires: edge.timed ? [{ relation: 'activation_and_window_cover_every_crossing_tick', holds: before =>
-          before.readyAt !== null && before.readyAt <= ticks[0]! && ticks.every(tick => windowAt(tick)?.value === 1) }] : [],
+          before.readyAt !== null && before.readyAt <= ticks[0]! && guardedTicks.every(tick => windowAt(tick)?.value === 1) }] : [],
         ensures: [{ relation: 'access_destination', holds: after => after.position === edge.to }] };
     }
     if (enabled(state, input.wait)) yield { action: { command: input.wait, destination: state.position, end, openingTicks: [] },
