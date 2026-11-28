@@ -224,6 +224,19 @@ test('equally plausible matches do not establish a unique second actor', async (
   assert.equal(await family.propose(observation,packet.frame_rows,[],20),null);
 });
 
+test('binds three distinct bodies on a cold start without assuming roles for their controls', async () => {
+  for (const [pitch, inks] of [[3, [9, 10, 14]], [5, [11, 13, 15]]] as const) {
+    const variant = habitat(pitch, inks, directions, 'activation', { offset: [1, -1] });
+    const { observation, packet } = await variant.observed();
+    const family = createObservedActorComposition();
+    const decision = await family.propose(observation, packet.frame_rows, [], 20);
+    assert.ok(decision);
+    assert.deepEqual(family.state().shape?.inks, inks);
+    assert.deepEqual(family.state().roles, {});
+    assert.deepEqual(family.state().directions, []);
+  }
+});
+
 test('rebinds verified roles after the same motifs change positions on the next level', async () => {
   const prior=await study(habitat(3,[9,10],directions,'activation'),10);
   const next=habitat(3,[9,10],directions,'activation',{level:2,offset:[1,-1]});

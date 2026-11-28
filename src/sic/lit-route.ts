@@ -1,7 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { collectLightTiming, exposureMask, sampledExposureSites, searchLightTiming } from './lit-route-timing.ts';
+import { collectLightTiming, composeObservedLightAccess, exposureMask, sampledExposureSites } from './lit-route-timing.ts';
 import type { LightTiming } from './lit-route-timing.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -14,7 +14,8 @@ type Scene = { actor: NativePoint; goal: NativePoint; stripe: [number, number]; 
 type Tile = { point: NativePoint; lit: number };
 type Recovery = { failedSites: NativePoint[]; exposedSites: string[]; seeking: boolean };
 type Memory = { epoch: number; refs: string[]; rejected: string[]; steps: number; recovery?: Recovery };
-type Plan = { target: NativePoint; route: NativePoint[]; lit: number; toward: number; wait?: true; timed?: true; refuge?: true };
+type Plan = { target: NativePoint; route: NativePoint[]; lit: number; toward: number; wait?: true; timed?: true; refuge?: true;
+  temporalComposition?: Omit<NonNullable<ReturnType<typeof composeObservedLightAccess>>, 'step'> };
 type Proposal = NativeProposal & { scene: Scene; plan: Plan; finish?: NativePoint[]; local: Memory; attempt: string; needId: string };
 const pitch = 4;
 const offsets = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
@@ -133,7 +134,7 @@ function nextRefuge(scene: Scene, recovery: Recovery): Plan | null {
   return path ? { target: path.point, route: path.route, lit: path.lit, toward: 0, refuge: true } : null;
 }
 
-function timingPlan(scene: Scene, local: Memory, timing: LightTiming | null, rows: NativeRows, remaining: number): Plan | null {
+function timingPlan(scene: Scene, local: Memory, timing: LightTiming | null, rows: NativeRows, remaining: number, ref: string): Plan | null {
   if (!scene.guards || timing?.stopped || remaining < 2 && !timing?.period) return null;
   const { actor, guards } = scene;
   if (!timing?.period) {
@@ -145,9 +146,13 @@ function timingPlan(scene: Scene, local: Memory, timing: LightTiming | null, row
     return (timing || (!local.steps && clearStart) || arrivedAtRefuge) ? { target: actor, route: [], lit: 0, toward: 0, wait: true } : null;
   }
   const tiles = new Map(scene.tiles.map(t => [key(t.point), t]));
-  const step = searchLightTiming(timing, { ...scene, guardInk: guards.ink }, pitch, rows[0]!.length,
-    rows.length - pitch, start => paths(tiles, start), remaining);
-  return step ? { target: step.point, route: step.route, lit: 0, toward: 0, timed: true, ...(step.wait ? { wait: true } : {}) } : null;
+  const view = { ...scene, guardInk: guards.ink };
+  const composition = composeObservedLightAccess(timing, view, pitch, rows[0]!.length, rows.length - pitch,
+    start => paths(tiles, start), remaining, ref, exposureMask(rows, view, pitch));
+  if (!composition) return null;
+  const { step, ...temporalComposition } = composition;
+  return { target: step.point, route: step.route, lit: 0, toward: 0, timed: true, temporalComposition,
+    ...(step.wait ? { wait: true } : {}) };
 }
 
 function checkedPhase(clock: LightTiming, { scene, plan }: Proposal, rows: NativeRows): LightTiming | null {
@@ -176,10 +181,14 @@ export function createSicLitRoute(family = litRouteId, allowWitnessedTransient =
       const scene = measure(rows, prior ? observation : null, !!(prior?.recovery && timing?.period));
       if (!scene) return null;
       const local = prior ?? { epoch: before.level_epoch, refs: [], rejected: [], steps: 0 };
-      const plan = timingPlan(scene, local, prior ? timing : null, rows, remaining) ?? choose(scene, local.rejected);
-      if (!plan) return null;
       const ref = before.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...local.refs.filter(v => v !== ref)];
+      const clock = prior ? timing : null;
+      const plan = timingPlan(scene, local, clock, rows, remaining, ref)
+        ?? (scene.guards && clock?.period ? null : choose(scene, local.rejected));
+      if (!plan) return null;
+      const evidence: [string, ...string[]] = [ref, ...new Set([
+        ...local.refs, ...plan.temporalComposition?.evidence ?? [],
+      ].filter(value => value !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const input = plan.wait ? 'ACTION5' : 'ACTION6';
       const offer = { input, expected: plan.target, evidence };
@@ -230,6 +239,8 @@ export function createSicLitRoute(family = litRouteId, allowWitnessedTransient =
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Reach the exit past the changing light', situation, evidence, agenda: navigation?.entries ?? [],
           ...(plan.timed && timing?.transientEvidence ? { witnessedTransientCycle: true } : {}),
+          ...(plan.temporalComposition ? { temporalComposition: { ...plan.temporalComposition,
+            primitives: ['P05', 'P14', 'P07', 'P09'] } } : {}),
           mode, triggerCard: navigation?.card ?? decision?.receipt.workflow, actor: box(scene.actor), focus: box(plan.target),
           goal: box(scene.goal), light: scene.litBox, ...(scene.guards ? { patrols: scene.guards.boxes } : {}) },
         question: { reason: situation, hypothesis_refs: evidence }, route_refs: evidence,
@@ -247,7 +258,13 @@ export function createSicLitRoute(family = litRouteId, allowWitnessedTransient =
           && proposal.finish.every(point => scene.tiles.some(tile => same(tile.point, point) && tile.lit === 0));
         return { admitted, reason: admitted ? 'retained_exit_corridor_is_unlit' : 'lit_route_observation_changed' };
       }
-      const admitted = index === 0 && proposal.binding?.observation_ref === before.observation_ref;
+      const admitted = index === 0 && proposal.binding?.observation_ref === before.observation_ref
+        && (!proposal.plan.timed || !!timing?.phaseProof && !!timing.waitProof && timing.currentProof === before.observation_ref
+          && proposal.plan.temporalComposition?.inputs.phase === timing.phaseProof
+          && proposal.plan.temporalComposition?.inputs.control === timing.waitProof
+          && proposal.plan.temporalComposition?.inputs.access === before.observation_ref
+          && !!proposal.scene.guards && timing.samples[timing.elapsed % timing.period] === exposureMask(packet.frame_rows,
+            { ...proposal.scene, guardInk: proposal.scene.guards.ink }, pitch));
       return { admitted, reason: admitted ? 'lit_route_action_bound' : 'lit_route_observation_changed' };
     },
     after(proposal, index, before, after, _first, second) {
@@ -277,7 +294,7 @@ export function createSicLitRoute(family = litRouteId, allowWitnessedTransient =
       let timingObserved = false, recovery = local.recovery;
       if (scene.guards && plan.wait && !plan.timed) {
         const view = { ...scene, guardInk: scene.guards.ink };
-        timing = reached ? collectLightTiming(clock, first, second, frames, view, pitch, allowWitnessedTransient) : null;
+        timing = reached ? collectLightTiming(clock, first, second, frames, view, pitch, allowWitnessedTransient, after.observation_ref) : null;
         timingObserved = timing !== null;
         if (!timing && (clock || frames.length > 0)) {
           const samples = [...(clock?.samples ?? []), ...frames.filter(rows => rows[1]?.[1] === scene.walls)
@@ -287,7 +304,8 @@ export function createSicLitRoute(family = litRouteId, allowWitnessedTransient =
             exposedSites: [...new Set([...(recovery?.exposedSites ?? []), ...exposed])] };
         }
       } else if (plan.timed && clock && reached) {
-        timing = checkedPhase(clock, proposal, second);
+        const confirmed = checkedPhase(clock, proposal, second);
+        timing = confirmed && { ...confirmed, currentProof: after.observation_ref };
         timingObserved = timing !== null;
       } else timing = null;
       if (plan.refuge && recovery) {

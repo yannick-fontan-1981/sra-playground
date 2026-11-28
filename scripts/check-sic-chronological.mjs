@@ -111,11 +111,41 @@ async function run(code,requestedTarget,parallelWorkers) {
   if (allowWitnessedTransient && (sourceArm !== 'active' || /^SS(?:0[89]|1\d|2[0-5])$/.test(code))) {
     throw new Error('Witnessed transient comparisons require an authorized source.');
   }
-  let solver;const service=new V6AgentService(async recovery=>(solver=await createNativeV6Runtime({common,strategy},{recovery,
+  const temporalMode = process.env.SIC_STUDY_TEMPORAL_ABLATION;
+  const temporalAblation = temporalMode === '1' || temporalMode === 'drop';
+  if (temporalAblation && /^SS(?:0[9]|1\d|2[0-5])$/.test(code)) throw new Error('Temporal ablation requires a source or development game');
+  const temporalAblations = [];
+  let solver;const service=new V6AgentService(async recovery=>{
+    solver=await createNativeV6Runtime({common,strategy},{recovery,
     ...(preferShorterCoverage ? { preferShorterCoverage: true } : {}),
     ...(allowUnframedContact ? { allowUnframedContact: true } : {}),
     ...(allowWitnessedTransient ? { allowWitnessedTransient: true } : {}),
-    ...(preferTransportUndo ? { preferTransportUndo: true } : {})})));
+    ...(preferTransportUndo ? { preferTransportUndo: true } : {})});
+    if (temporalAblation) for (const family of solver.families.filter(family =>
+      family.id === 'sic_lit_route' || family.id === 'sic_learn_route_from_exposure')) {
+      const propose = family.propose.bind(family);
+      family.propose = async (...args) => {
+        const plan = await propose(...args);
+        if (!plan?.plan?.temporalComposition) return plan;
+        const ref = args[0].observation_ref;
+        const recorded = temporalAblations[0];
+        if (recorded && (temporalMode !== 'drop' || recorded.observation !== ref || recorded.family !== family.id)) return plan;
+        const original = family.state();
+        const counterfactual = structuredClone(original);
+        delete counterfactual.timing.phaseProof;
+        try {
+          family.restore(counterfactual);
+          const removed = await propose(...args);
+          if (!recorded) temporalAblations.push({ level: args[0].level_epoch, observation: ref,
+            family: family.id, action: plan.actions[0], withoutPhase: removed?.actions?.[0] ?? null,
+            commandsInComposition: plan.plan.temporalComposition.commands,
+            witnessCount: plan.plan.temporalComposition.evidence.length });
+          return temporalMode === 'drop' ? removed : plan;
+        } finally { family.restore(original); }
+      };
+    }
+    return solver;
+  });
   const evidence = process.env.SIC_SOURCE_COMPOSER_EVIDENCE === '1' ? new Map() : null;
   const seenEvidence = new Set();
   const recoveryEvidence = new Map();
@@ -235,6 +265,7 @@ async function run(code,requestedTarget,parallelWorkers) {
     return {code,target,mode,parallelWorkers,...(sourceArm ? { sourceArm } : {}),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
       ...(snapshot.status==='error'?{message:snapshot.message}:{}),authority:snapshot.sicActionCoverage?.sicOnly??0,solverFamilies:snapshot.coverage?.registeredFamilies.length,
       levelStats,
+      ...(temporalAblation ? { temporalAblations } : {}),
       ...(contactView ? { sourceContactView: contactView.receipt() } : {}),
       ...(evidence ? { sourceComposerEvidence: [...evidence.values()], sourceRecoveryEvidence: [...recoveryEvidence.values()],
         sourceDecisions: [...sourceDecisions.values()] } : {}),

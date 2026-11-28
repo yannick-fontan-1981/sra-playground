@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { NativePoint } from '../src/logos-engine/v6-native-types.ts';
-import { collectLightTiming, exposureMask, searchLightTiming } from '../src/sic/lit-route-timing.ts';
+import { collectLightTiming, composeObservedLightAccess, exposureMask, searchLightTiming } from '../src/sic/lit-route-timing.ts';
 import type { LightRoute, LightTiming } from '../src/sic/lit-route-timing.ts';
 import { inferWitnessedSuffixCycle } from '../src/sic/witnessed-cycle.ts';
 
@@ -65,4 +65,26 @@ test('waits when an intermediate footprint is exposed even if the destination wi
     : new Map<string, LightRoute>([['4,2', { point: goal, route: [] }]]);
   assert.deepEqual(searchLightTiming(timing, view, pitch, width, height, routes, 2), { point: actor, route: [], wait: true });
   assert.deepEqual(searchLightTiming({ ...timing, elapsed: 2 }, view, pitch, width, height, routes, 2), { point: goal, route: [goal] });
+});
+
+test('P09 assembles the native patrol route only while its temporal proof is available', () => {
+  const rows = (tick: number) => frame(tick % 6 === 1 ? [4, 2] : undefined);
+  let clock: LightTiming | null = null;
+  for (let tick = 0; tick < 18; tick += 2) {
+    clock = collectLightTiming(clock, rows(tick), rows(tick + 2),
+      [rows(tick), rows(tick + 1), rows(tick + 2), rows(tick + 2)], view, pitch, false, 'wait:' + (tick + 2));
+    assert.ok(clock);
+  }
+  assert.equal(clock?.period, 6);
+  const routes = () => new Map<string, LightRoute>([['4,2', { point: goal, route: [goal] }]]);
+  const current = exposureMask(rows(18), view, pitch);
+  const offer = composeObservedLightAccess(clock!, view, pitch, width, height, routes, 2, 'wait:18', current);
+  assert.deepEqual(offer?.step, { point: actor, route: [], wait: true });
+  assert.equal(offer?.commands, 2);
+  assert.equal(offer?.inputs.control, 'wait:2');
+  assert.equal(offer?.inputs.access, 'wait:18');
+  assert.notEqual(offer?.inputs.phase, offer?.inputs.control);
+  const { phaseProof, ...counterfactual } = clock!;
+  assert.equal(composeObservedLightAccess(counterfactual, view, pitch, width, height, routes, 2, 'wait:18', current), null);
+  assert.equal(composeObservedLightAccess(clock!, view, pitch, width, height, routes, 2, 'wait:20', current), null);
 });

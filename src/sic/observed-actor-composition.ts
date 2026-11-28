@@ -379,7 +379,7 @@ function occupiedControl(pixels: number[], mask: number[], pitch: number, floor:
   return gates.find(({ frame, accent }) => pigments.filter(ink => ink === frame).length === 3 && pigments.includes(accent));
 }
 
-function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
+function spotSelectableRoster(o: NativeObservation, rows: NativeRows): Shape | undefined {
   if (!o.available_action_refs.includes('ACTION6') || o.available_action_refs.length<5) return;
   const proposals = new Map<string, Shape>();
   const layered = new Map<string, Shape>();
@@ -410,23 +410,33 @@ function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
     }
     if (anchor.marker!==null) continue;
     const phase: Point = [x%pitch,y%pitch], peers: number[] = [];
+    const unmarked = new Map<number,number>();
     let anchors = 0;
     for(let v=phase[1];v+pitch<=rows.length;v+=pitch) for(let u=phase[0];u+pitch<=rows[0]!.length;u+=pitch) {
       const other = motif(readTile(rows,u,v,pitch),mask);
       if (!other || other.floor!==anchor.floor) continue;
       if (other.ink===anchor.ink && other.marker===null) anchors++;
+      if (other.marker===null) unmarked.set(other.ink,(unmarked.get(other.ink)??0)+1);
       if (other.ink!==anchor.ink && other.marker!==null) {
         const [mx,my] = [other.marker%pitch,Math.floor(other.marker/pitch)], center = (pitch-1)/2;
         if ((mx===center)!==(my===center)) peers.push(other.ink);
       }
     }
     if (anchors!==1 || peers.length!==1) continue;
-    const inks = [anchor.ink,peers[0]!].sort((a,b)=>a-b);
+    if (unmarked.has(peers[0]!) || [...unmarked.values()].some(count=>count!==1)) continue;
+    // Geometry establishes the candidate roster. A clicked selection and later
+    // motion are still required before assigning a motor to another body.
+    const inks = [...unmarked.keys(),peers[0]!].sort((a,b)=>a-b);
     const backing = backingColor(rows);
     proposals.set(JSON.stringify([pitch,phase,mask,inks]),{pitch,phase,mask,inks,floor:anchor.floor,backing});
   }
-  if (layered.size) return layered.size === 1 ? layered.values().next().value : undefined;
-  return proposals.size===1 ? proposals.values().next().value : undefined;
+  const visible = proposals.size === 1 ? proposals.values().next().value : undefined;
+  if (!layered.size) return visible;
+  const covered = layered.size === 1 ? layered.values().next().value : undefined;
+  if (!visible || !covered || visible.pitch !== covered.pitch || visible.floor !== covered.floor
+    || visible.phase.join(',') !== covered.phase.join(',') || visible.mask.join(',') !== covered.mask.join(',')
+    || !covered.inks.some(ink => visible.inks.includes(ink))) return covered;
+  return { ...visible, inks: [...new Set([...visible.inks, ...covered.inks])].sort((a,b)=>a-b) };
 }
 
 function compatibleRoles(o:NativeObservation,previous:RoleTransfer) {
@@ -2040,7 +2050,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(h.trigger&&!h.available.includes(h.trigger))delete h.trigger;
       if(!h.trigger&&h.shape&&h.transfer?.trigger&&compatibleRoles(o,h.transfer)
         && h.available.includes(h.transfer.trigger))h.trigger=h.transfer.trigger;
-      let shape=h.shape??spotPair(o,rows)??rebindKnownActors(o,rows,h.transfer);
+      let shape=h.shape??spotSelectableRoster(o,rows)??rebindKnownActors(o,rows,h.transfer);
       if (!shape) return null;
       if(shape.inks.length===1&&h.transfer?.goalColor!==undefined){
         const ink=o.palette?o.palette.indexOf(h.transfer.goalColor):Number(h.transfer.goalColor);

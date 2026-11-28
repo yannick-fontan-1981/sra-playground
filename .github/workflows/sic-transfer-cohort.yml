@@ -3,7 +3,10 @@ name: SIC active transfer on SS09 to SS25
 on:
   push:
     branches: [experiment/sic-ss08-recursive-access]
-    paths: [.github/workflows/sic-transfer-cohort.yml]
+    paths:
+      - .github/workflows/sic-transfer-cohort.yml
+      - src/sic/lit-route*.ts
+      - src/sic/observed-actor-composition.ts
 
 permissions:
   contents: read

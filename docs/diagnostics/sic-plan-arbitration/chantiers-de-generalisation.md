@@ -183,6 +183,14 @@ node scripts/sic-recursive-bench.mjs mix --split qualification --seed 2769841 --
 node scripts/sic-recursive-bench.mjs pilot --primitive P15 --split qualification --seed 2769841 --count 1024 --out p15.json
 ```
 
+### Premier raccord natif des offres temporelles
+
+Le fournisseur des trajets sous éclairage publie le pas d'attente mesuré par P05, la phase et ses retours de P14, et les trajets accessibles de P07. P09 compose des effets d'attente ou de déplacement sur les couples position–phase. La condition de chaque trajet vérifie l'empreinte de l'acteur à chaque phase intermédiaire. Le service lie le premier pas à la vue courante, à la preuve d'attente et à la preuve de phase. Il consomme le vrai retour avant toute reprise.
+
+Sur EVAS, le trajet nominal termine six niveaux en 86 commandes. En N3, les 17 premières commandes globales concordent entre les deux rejeux. Au geste 18, le nominal propose un parcours en trois commandes et exécute ACTION6 en (27,47) via P07. À la même observation, retirer uniquement la preuve temporelle de cette offre fait exécuter ACTION5 via P05 d'un autre fournisseur. Cette intervention sort du trajet prévu, puis le service regagne N3.
+
+Le sondage de SS16 a trouvé une rupture distincte à l'initialisation du groupe d'acteurs. Le moteur reconnaît désormais plusieurs corps distincts sur la même maille et conserve un corps couvert quand sa géométrie et son repère de sélection concordent avec le groupe visible. La sélection et les mouvements restent à confirmer par leurs retours. Les premiers sondages ont redonné les décisions au fournisseur d'acteurs sur SS09 et SS16. Les deux restent au niveau 1 dans les essais courts, qui pointent vers la répétition des expériences d'objet après acquisition.
+
 ## À quoi serviront les autres L2 de Custom 4 après le gel ?
 
 | Épreuve déjà observée | Question de transfert après gel |
