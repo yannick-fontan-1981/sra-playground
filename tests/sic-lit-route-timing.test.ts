@@ -57,6 +57,22 @@ test('withheld observations leave competing futures unresolved until an observed
   assert.deepEqual(cycle?.phases, first);
 });
 
+test('the native timing learner dates a stable window after a longer transient', () => {
+  const phase = (tick: number) => tick < 10 ? frame([1 + tick % 10, 6])
+    : frame([3 + (tick - 10) % 5, 5]);
+  let timing: LightTiming | null = null;
+  for (let tick = 0; tick < 40; tick += 4) {
+    timing = collectLightTiming(timing, phase(tick), phase(tick + 4),
+      Array.from({ length: 6 }, (_, i) => phase(tick + Math.min(i, 4))), view, pitch, false, 'return:' + (tick + 4));
+    assert.ok(timing);
+    if (tick < 10) assert.equal(timing.period, 0);
+  }
+  assert.equal(timing?.period, 5);
+  assert.equal(timing?.currentProof, 'return:40');
+  assert.notEqual(timing?.phaseProof, timing?.waitProof);
+  assert.equal(timing?.samples[timing.elapsed % timing.period], exposureMask(phase(40), view, pitch));
+});
+
 test('waits when an intermediate footprint is exposed even if the destination will be clear', () => {
   const dark = exposureMask(frame(), view, pitch), blocked = exposureMask(frame([4, 2]), view, pitch);
   const timing = { elapsed: 0, period: 6, waitTicks: 2, samples: [dark, blocked, dark, dark, dark, dark], stopped: false };
