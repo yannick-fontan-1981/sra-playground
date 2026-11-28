@@ -9,6 +9,8 @@ type Gate = { cell: number; closedWhenPressed: boolean; control?: number };
 export type RelayModel = {
   floor: Set<number>; water: Set<number>; gates: Gate[]; plate: number | null;
   goals: number[]; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
+  exchanges?: ({actor?:string; cargo?:string}|undefined)[];
+  refuted?: ReadonlySet<string>;
   unoccupiedControls?: number[];
   heldLoadControls?: number[];
   pull?: boolean[];
@@ -40,6 +42,7 @@ const stands = (m:RelayModel,s:RelayState,p:number) => m.floor.has(p)||s.support
   ||!!m.platforms?.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,s));
 const sorted=(xs:number[])=>xs.sort((a,b)=>a-b);
 const signature=(s:RelayState)=>[...s.actors,-1,...s.reflectors,-1,...s.loads,-1,...s.supports,-1,...(s.subjects??[])].join(',');
+export const relayTransitionKey=(state:RelayState,actor:number,action:string)=>JSON.stringify([signature(state),actor,action]);
 const solved=(m:RelayModel,s:RelayState)=>m.trialControl!==undefined?(m.trialWeightOnly?relayControlWeighted(s,m.trialControl):occupied(s,m.trialControl))
   :m.settleSubjectOnControl&&m.plate!==null?!!s.subjects?.includes(m.plate)
   :m.finishAtPlate&&m.plate!==null?s.actors.includes(m.plate):m.goals.every(goal=>s.actors.includes(goal));
@@ -122,6 +125,7 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
     for(const [at,path] of paths) {
       const s=path.at(-1)?.after??origin;
       const emit=(action:string,after:RelayState,projected:number[]=[])=>{
+        if(model.refuted?.has(relayTransitionKey(s,actor,action)))return;
         out.push({state:after,steps:[...path,{actor,action,before:s,after,projected}]});
       };
       const pressureChanged=pressed(origin,model.plate)!==pressed(s,model.plate)||model.gates.some(gate=>
@@ -133,8 +137,24 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
       const reflected=model.trigger?reflection(model,s):undefined;
       if(reflected)emit(model.trigger,reflected.state,reflected.keys);
       for(const {action,axis} of controls){
+        if(model.refuted?.has(relayTransitionKey(s,actor,action)))continue;
         const dest=at+axis;
         if(blocked(model,s,dest))continue;
+        const exchange=model.exchanges?.[actor];
+        if(exchange){
+          let target:number|undefined;
+          for(let cell=dest;!blocked(model,s,cell);cell+=axis){
+            if(s.reflectors.includes(cell))break;
+            if(occupied(s,cell)){target=cell;break;}
+          }
+          if(target!==undefined){
+            if(s.actors.includes(target)?exchange.actor:s.loads.includes(target)&&exchange.cargo){
+              const exchanged=shift(model,s,new Map([[at,target],[target,at]]));
+              if(exchanged)emit(action,exchanged);
+            }
+            continue;
+          }
+        }
         if(occupied(s,dest)){
           const moves=new Map([[at,dest]]);
           let p=dest, count=0;

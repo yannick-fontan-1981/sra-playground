@@ -27,6 +27,19 @@ Les deux bras GitHub reproduisent sous Linux les commandes, les effets ordonnés
 
 La campagne ciblée repart du L1 sur les deux SHA et vérifie la couverture des commandes par SIC, le plafond commun et le score observé. Les contrôles sources de continuité sont séparés. [Comparatif SS08 L1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46157307879) · [Continuité des sources](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46157308304)
 
+## Récupération du L2 sur le moteur actif
+
+Le rejeu autonome en SIC strict atteint le L3 depuis le L1. Il gagne le L1 en 32 commandes et le L2 en 66, avec le plafond ordinaire de 80 par niveau. Pour le L2, c’est une récupération sur le moteur actif depuis le L1. Le précédent v95 gagnait en 70 commandes en entrée directe avec le pack expérimental de transport par régions. [Qualification v95](./sic-plan-arbitration/transports-par-region-v95.md)
+
+Le premier rejeu actif apprend un échange au T51 et crée un appui au T55. Il atteint le plafond sans gain. Dans le nouveau trajet, P07 prépare une expérience de contact depuis une case atteignable. Le retour T26 établit l’échange avec la charge. À partir du T27, P09 compose les préfixes de transport sous contrôle de la position des deux acteurs, de la charge et des appuis. Le T41 crée un appui sur le trajet utile. Le premier acteur l’utilise au T49, le second au T62. L’occupation conjointe donne le score officiel au T66.
+
+## Chantiers récursifs pour Custom 4
+
+1. **Identité et effets par rôle.** Réutiliser une marche, un échange ou une poussée seulement après rattachement au bon acteur et à la bonne cible. Entraîner les cas où un objet masque la marque de sélection, où un déplacement est causé à distance, et où une même commande change d’effet selon le rôle. Une contradiction retire le lien local et conserve les autres acquis.
+2. **Accès et choix d’une expérience utile.** Partir des destinations et remonter aux appuis, aux relais et aux positions qui permettraient de les atteindre. Départager deux expériences par le chemin qu’elles peuvent ouvrir et le coût pour obtenir leur retour. Un appui est créé, puis traversé, et chaque étape a sa preuve.
+3. **Composition avec conditions à maintenir.** Faire consommer à P09 les accès P07 et les conditions de phase P14. Conserver une occupation, une charge ou un passage pendant qu’un autre rôle agit. Exiger une nouvelle observation quand un effet retardé, un miroir ou une porte change les conditions de la suite.
+4. **Diversification guidée par le premier échec.** Construire des contrastes où une seule condition change, puis combiner ces contrastes entre familles. Pour chaque nouvelle règle, varier les acteurs, les commandes et l’ordre des acquisitions, avec des cas ambigus et contradictoires. Mesurer les victoires officielles, le premier choix divergent, les gestes dépensés et les preuves réemployées. SS09–SS25 restent sous scellés pour ce cycle.
+
 ```powershell
 node scripts/check-sic-chronological.mjs SS08 1 "$env:TEMP/sic-ss08-l1.jsonl" 1 sic
 node --test --test-name-pattern "covered control" tests/sic-observed-actor-composition.test.ts

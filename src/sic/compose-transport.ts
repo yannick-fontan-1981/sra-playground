@@ -27,7 +27,8 @@ export function chooseTransport(m:TransportMemory,rows:NativeRows,depth:number,l
   const view=readTransport(m,rows),initial=view&&transportState(m,view);if(!view||!initial||!initial.pieces.length)return;
   const floor=m.push?.floor??swap.floor,goals=m.goals??marks(view.tiles,floor);
   if(!goals)return;m.goals=goals;
-  const evidence=[m.selection,swap.ref,...Object.values(m.motors).map(o=>o.ref),...(m.push?[m.push.ref]:[]),...(m.supportRef?[m.supportRef]:[])];
+  const evidence=[m.selection,swap.ref,...Object.values(m.motors).map(o=>o.ref),...(m.push?[m.push.ref]:[]),
+    ...(m.supportRef?[m.supportRef]:[]),...(m.partnerExchange?[m.partnerExchange]:[])];
   const uncertain=[...(!m.push?['contact_can_displace_the_aligned_piece']:[]),...(!m.push?.support?['piece_can_make_a_new_support']:[]),
     ...(!m.supportRef?['subject_can_use_the_changed_surface']:[]),...(!m.partnerExchange?['other_subject_can_also_exchange']:[])];
   const offer=(s:TransportStep):TransportForecast=>({purpose:m.planReason??'prepare_access_to_both_marks',command:s.command,from:s.state,

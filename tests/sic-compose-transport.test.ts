@@ -2,6 +2,22 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {detectTransportSelection,observeTransport,readTransport,transportState,type TransportForecast} from '../src/sic/transport-observations.ts';
 import {chooseTransport} from '../src/sic/compose-transport.ts';
+import {findRelayPlan,relayTransitionKey,type RelayModel,type RelayState} from '../src/sic/observed-relay-plan.ts';
+
+test('a relay refutation excludes only the observed pose and command',async()=>{
+  const start:RelayState={actors:[64],loads:[],reflectors:[],supports:[]};
+  const model:RelayModel={floor:new Set([64,65,66,128,129,130]),water:new Set(),gates:[],plate:null,
+    goals:[66],arms:[],controls:[[{action:'east',axis:1},{action:'south',axis:64},{action:'north',axis:-64}]],
+    capacity:[0],trigger:''};
+  const budget={maxNodes:30,yieldControl:async()=>{},
+    objective:{accept:(state:RelayState)=>state.actors[0]===66,rank:()=>0}};
+  const nominal=await findRelayPlan(model,start,budget);
+  assert.deepEqual(nominal?.map(step=>step.action),['east','east']);
+  const refuted=new Set([relayTransitionKey(start,0,'east')]);
+  const detour=await findRelayPlan({...model,refuted},start,budget);
+  assert.deepEqual(detour?.map(step=>step.action),['south','east','east','north']);
+  assert.equal(detour?.[1]?.before.actors[0],128);
+});
 
 const columns=9,rows=7,pitch=3,floor=1,water=2,marker=8,inks=[7,9],token=4,marks=[1,10];
 const at=(x:number,y:number)=>y*columns+x;
