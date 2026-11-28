@@ -17,7 +17,7 @@ function claimCovers(claim, verdict, row) {
       || claim.receiver === 'selected' && row.receiver === row.selected);
 }
 
-function validateClaims(spec, history, claims, expected) {
+export function validateClaims(spec, history, claims, expected) {
   const verdicts = claims.map(claim => verifyP05Claim(spec, history, claim));
   const covered = expected.map(row => claims.some((claim, index) => claimCovers(claim, verdicts[index], row)));
   return { verdicts, covered, correctlyAcquired: covered.filter(Boolean).length,

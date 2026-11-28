@@ -192,7 +192,7 @@ export function oracleMechanic(spec) {
   return searchReplay(spec, false) ?? null;
 }
 
-export function compareMechanic(spec) {
+export function compareMechanic(spec, { includeBaseline = true } = {}) {
   const initial = start(spec);
   const certificate = composePlan({
     initial, key: state => projectionKey(spec, state),
@@ -200,7 +200,7 @@ export function compareMechanic(spec) {
     *choices(state) { for (const op of spec.operations) yield project(spec, state, op); },
     budget: { commands: maxActions, states: 70000 },
   });
-  const baseline = searchReplay(spec, true);
+  const baseline = includeBaseline ? searchReplay(spec, true) : null;
   const oracle = oracleMechanic(spec);
   const effects = certificate?.effects ?? [];
   let current = initial;

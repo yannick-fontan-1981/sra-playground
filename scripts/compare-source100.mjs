@@ -167,6 +167,8 @@ async function run(code, games) {
   });
   // Count only commands acknowledged by the native service after dispatch.
   const executedTickets = process.env.SIC_STUDY_CONTINUITY === '1' ? [] : null;
+  const strategyWitnesses = process.env.SIC_STUDY_STRATEGY_WITNESSES === '1';
+  let pendingWitness;
   let pendingTicket, pendingPlan, dispatchedActorPlan, dispatchedOriented, dispatchedQueued, dispatchedOpening, dispatchedPopulation, dispatchedPassage, dispatchedWorkshop, dispatchedEdge, dispatchedPanel, dispatchedPassenger, dispatchedCrossing, dispatchedSupportSelection, dispatchedCarrier, dispatchedSurface;
   let dispatchedGrid;
   const transport = { async request(operation) {
@@ -204,6 +206,7 @@ async function run(code, games) {
           () => continuityOwners?.get(gridOwner)?.state() ?? null, returned) : undefined;
         executedTickets.push({level,decisionRevision,actionIndex,action:actionRef,...(actionRef==='ACTION6'?{data:pendingTicket.data}:{}),resets,
           ...returned,
+          ...(pendingWitness ? { witness: pendingWitness } : {}),
           ...(dispatchedActorPlan?{actorPlan:dispatchedActorPlan}:{}), ...(dispatchedOriented!==undefined?{oriented:dispatchedOriented}:{}),
           ...(queued !== undefined ? {queued} : {}), ...(opening !== undefined ? {opening} : {}),
           ...(population !== undefined ? {population} : {}), ...(passage !== undefined ? {passage} : {}),
@@ -228,6 +231,14 @@ async function run(code, games) {
       }
       pendingTicket = result.ticket;
       pendingPlan = bindContinuityPlan(pendingTicket, result.snapshot.trace, pendingPlan);
+      if (strategyWitnesses && (!pendingTicket || pendingTicket.actionIndex === 0)) {
+        const plan = result.snapshot.trace.find(event => event.kind === 'sic_native_plan' && event.id === pendingPlan?.id);
+        const proposal = result.snapshot.proposal;
+        pendingWitness = plan ? { family: plan.family, identifiers: [
+          plan.strategy, plan.subquestion_kind, plan.plan_type, proposal?.kind, proposal?.type,
+          proposal?.subquestion_kind, proposal?.sicSituationCard?.strategy,
+        ].filter(value => typeof value === 'string') } : undefined;
+      }
     }
     return result;
   }, reset() {}, dispose() {} };
