@@ -78,6 +78,15 @@ Le pilote de transfert fournit la méthode de réduction. Regrouper les échecs 
 
 Le contraste source de SS01 montre que l’ordre compte. Le contact ouvre trois cases que l’actif utilise. Depuis le même préfixe, tester une autre commande avant l’approche modifie le retour de mouvement et fait perdre cette preuve d’ouverture. Le moteur qui déclenche cet essai après le vrai contact gagne dans les deux présentations redessinées, et la campagne passe de 11 à 13 niveaux sur 21. Les deux gains proviennent de la même mécanique. [Contact et retours source](../../../experiments/sic-blind-composition/UNFRAMED-CONTACT.md)
 
+### Suite sur le moteur actif après SS08
+
+SS08 a été ouvert pour le cycle de développement. Le moteur actif a gagné les niveaux 1 à 5 dans une même partie SIC. Les niveaux 2 à 5 apportent les quatre réussites attendues depuis le jalon L1. SS09–SS25 restent sous scellés. Les trajets déjà acquis servent de contrôles de continuité et les retraits ciblés vérifient les dépendances qui rendent une nouvelle action possible. [Rejeu, effets observés et plafonds](../sic-ss08-l1-companion-on-control.md#chantiers-récursifs-pour-custom-4)
+
+1. **P05 et identité réutilisable.** Présenter la même commande avec plusieurs receveurs possibles, varier marques, positions et alphabets. La première expérience doit départager rôles, effets de contact et déplacements indirects.
+2. **P14 et phases différées.** Enchaîner attente, ouverture, maintien et relâchement avec plusieurs contrôleurs. Faire constater la durée réelle, l’effet persistant après relâchement et les retours intermédiaires qui départagent les hypothèses.
+3. **P07 et P09 sous conditions concurrentes.** Remonter de la cible à un trajet utile et au rôle qui peut le préparer. Composer le franchissement avec la conservation d’une autre condition, comme une charge disponible ou une commande occupée. Introduire une contradiction locale, puis vérifier la reprise avec les autres acquis.
+4. **Transfert et suite récursive.** Confier les mécanismes combinés à un opérateur indépendant. Compter les niveaux gagnés, le premier choix qui change et la preuve réutilisée. Chaque échec reproductible devient le prochain chantier. Les premières familles réservées peuvent combiner un receveur à identifier, un appui qui dépend d’une phase et une cible encore cachée.
+
 ### Corpus de 10 000 situations résolubles par primitive
 
 La cible est de 10 000 situations résolubles pour chacune des quinze primitives. Chaque situation compte pour la primitive dont elle exige une décision observable. Un oracle indépendant du composeur établit l’existence d’une solution sous le plafond. Dans un second contrôle, on retire la preuve ou l’opération de la primitive testée. Les cas où l’inférence n’est plus possible, ainsi que les cas où l’abstention est correcte, restent dans des séries de contraste et ont leurs propres compteurs. Pour le moteur, la preuve de réussite vient du résultat rejoué, de la décision attendue et du coût sous le même plafond.
