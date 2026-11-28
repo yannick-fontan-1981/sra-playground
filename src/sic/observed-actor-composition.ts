@@ -2,7 +2,7 @@ import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, relayReflectionTargets, relayTransitionKey, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
-import { planHydraulicRelay } from './observed-hydraulic-relay.ts';
+import { planHydraulicRelay, qualifyHydraulicPrefix } from './observed-hydraulic-relay.ts';
 import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformRelayModel, type PlatformStep } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseTransport } from './compose-transport.ts';
@@ -54,6 +54,7 @@ type History = {
   gateGlyphs?:Record<Cell,{closed:string;open:string;accent:number}>;
   pendingHydraulic?:{control:Cell;gate:Cell;closed:string;support:Cell;evidence:string};
   nearestReflectionProof?:string;
+  maskedPressureCandidates?:Cell[];
 };
 type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boolean; plate: boolean;
   mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null };
@@ -63,7 +64,7 @@ type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark:
 type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
-  transport?: TransportStep; hydraulicTrial?:Cell; hydraulicRelease?:boolean; };
+  transport?: TransportStep; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; evidence?:string[] };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
@@ -1245,14 +1246,14 @@ type PlatformField = Omit<PlatformRelayModel,'floor'|'water'> & {
   floor:number[]; water:number[]; bindings:Record<number,PlatformBinding>;
 };
 
-function platformGlyph(tile:Tile|undefined,pitch:number,medium:number,accent:number):PlatformBinding|undefined{
+function platformGlyph(tile:Tile|undefined,pitch:number,medium:number,accent:number,previousFrame?:number):PlatformBinding|undefined{
   if(!tile||tile.preview||tile.pixels[Math.floor(tile.pixels.length/2)]!==accent)return;
   const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1],frame=tile.pixels[0]!;
-  if(frame===accent||frame===medium||corners.some(index=>tile.pixels[index]!==frame))return;
+  if(frame===medium||corners.some(index=>tile.pixels[index]!==frame))return;
   const mid=Math.floor(tile.pixels.length/2);
   const sides=tile.pixels.filter((_,index)=>index!==mid&&!corners.includes(index));
   if(sides.every(color=>color===medium))return {frame,accent,active:false};
-  if(sides.every(color=>color===frame))return {frame,accent,active:true};
+  if((frame!==accent||frame===previousFrame)&&sides.every(color=>color===frame))return {frame,accent,active:true};
 }
 
 function mediumInk(h:History,o:NativeObservation):number|undefined{
@@ -1349,8 +1350,26 @@ function observedPlatforms(scene:Scene,h:History,o:NativeObservation){
 }
 
 function traceSimilarPressureMarks(scene:Scene,h:History,o:NativeObservation) {
-  if(!h.shape||scene.actors.length!==2||!hasObservedTransportRoles(h)||!observedPlatforms(scene,h,o))return;
+  if(!h.shape||scene.actors.length!==2||!hasObservedTransportRoles(h))return;
   const center=Math.floor(h.shape.pitch**2/2);
+  const medium=mediumInk(h,o);
+  if(medium!==undefined&&!observedPlatforms(scene,h,o)){
+    const matches=new Map<number,number>();
+    for(const tile of scene.tiles.values()){
+      const accent=tile.pixels[center]!, glyph=platformGlyph(tile,h.shape.pitch,medium,accent);
+      if(glyph&&!glyph.active)matches.set(accent,(matches.get(accent)??0)+1);
+    }
+    const masked=[...scene.tiles].filter(([cell,tile])=>observedProjection(scene,h,cell)
+      &&tile.pixels[center]!==h.projectionInk&&(matches.get(tile.pixels[center]!)??0)>1
+      &&!scene.actors.some(actor=>actor.cell===cell));
+    if(masked.length===1){
+      const [cell,tile]=masked[0]!;
+      if(!scene.plates.includes(cell))scene.plates.push(cell);
+      h.switches[cell]=tile.pixels[center]!;
+      if(!h.maskedPressureCandidates?.includes(cell))(h.maskedPressureCandidates??=[]).push(cell);
+    }
+  }
+  if(!observedPlatforms(scene,h,o))return;
   const templates=scene.plates.flatMap(cell=>{
     const tile=scene.tiles.get(cell);
     return tile?.plate?[tile.pixels]:[];
@@ -1412,6 +1431,23 @@ function measuredPistonLoad(scene:Scene,after:Scene,h:History,b:NativeObservatio
   if(changes.length===1)return changes[0];
 }
 
+function bindObservedPlatformPhase(before:Scene,after:Scene,h:History,b:NativeObservation,a:NativeObservation) {
+  const hydraulic=h.hydraulic, medium=mediumInk(h,b);
+  if(!hydraulic||hydraulic.evidence||medium===undefined||!h.shape||!hasObservedTransportRoles(h))return;
+  const changed=before.plates.filter(cell=>pressureHeld(before,cell)!==pressureHeld(after,cell));
+  if(changed.length!==1)return;
+  const control=changed[0]!, affected=hydraulic.platforms.filter(mark=>mark.control===encode(control));
+  if(affected.length&&affected.every(mark=>{
+    const binding=hydraulic.bindings[mark.cell], cell=decodeCell(mark.cell);
+    if(!binding)return false;
+    const read=(scene:Scene)=>platformGlyph(scene.tiles.get(cell),h.shape!.pitch,medium,binding.accent,binding.frame);
+    const first=read(before), second=read(after);
+    return first?.frame===binding.frame&&second?.frame===binding.frame
+      &&first.active===(pressureHeld(before,control)===mark.activeWhenPressed)
+      &&second.active===(pressureHeld(after,control)===mark.activeWhenPressed)&&first.active!==second.active;
+  }))hydraulic.evidence=a.observation_ref;
+}
+
 function learnPlatformPhase(scene:Scene,after:Scene,h:History,b:NativeObservation,a:NativeObservation,control:Cell) {
   const pending=h.pendingHydraulic;
   if(pending?.control===control&&pressureHeld(scene,control)&&!pressureHeld(after,control)){
@@ -1430,28 +1466,27 @@ function learnPlatformPhase(scene:Scene,after:Scene,h:History,b:NativeObservatio
     return;
   }
   const piston=measuredPistonLoad(scene,after,h,b,a,control);
-  if(piston){
-    h.pendingHydraulic=piston;
-    h.supports[piston.support]=tileKey(after.tiles.get(piston.support));
-    (h.controlTrials??={})[control]={evidence:a.observation_ref,opens:false};
-    delete h.relay;
-    delete h.relayField;
-    h.relayChecked=[];
-    return;
-  }
   const model=observedPlatforms(scene,h,b);
-  if(!model||pressureHeld(scene,control)===pressureHeld(after,control))return;
-  const relays=model.platforms.filter(mark=>mark.control===encode(control));
-  const verified=relays.length>0&&relays.every(mark=>{
-    const id=decodeCell(mark.cell), prior=model.bindings[mark.cell]!;
+  if(pressureHeld(scene,control)===pressureHeld(after,control))return;
+  const relays=model?.platforms.filter(mark=>mark.control===encode(control))??[];
+  const verified=!!model&&relays.length>0&&relays.every(mark=>{
+    const id=decodeCell(mark.cell), prior=model!.bindings[mark.cell]!;
     const tile=after.tiles.get(id);
-    const next=tile&&platformGlyph(tile,h.shape!.pitch,model.medium,prior.accent);
+    const next=tile&&platformGlyph(tile,h.shape!.pitch,model!.medium,prior.accent,prior.frame);
     return !!next&&next.frame===prior.frame&&next.active!==prior.active
       &&next.active===(pressureHeld(after,control)===mark.activeWhenPressed);
   });
+  if(piston){
+    h.pendingHydraulic=piston;
+    h.supports[piston.support]=tileKey(after.tiles.get(piston.support));
+  }
+  if(!model&&!piston)return;
   (h.controlTrials??={})[control]={evidence:a.observation_ref,opens:verified};
-  if(verified)h.hydraulic={bindings:model.bindings,platforms:model.platforms,evidence:a.observation_ref};
-  else {
+  if(verified&&model){
+    h.hydraulic={bindings:model.bindings,platforms:model.platforms,evidence:a.observation_ref};
+    h.maskedPressureCandidates=h.maskedPressureCandidates?.filter(candidate=>candidate!==control);
+  }
+  else if(!piston){
     const pitch=h.shape!.pitch, mid=Math.floor(pitch*pitch/2), floor=h.shape!.floor;
     const transitions=[...scene.tiles].flatMap(([cell,prior])=>{
       const surface=after.tiles.get(cell), frame=prior.pixels[0]!;
@@ -1808,7 +1843,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       ...(h.relayRefutations?{refuted:new Set(Object.keys(h.relayRefutations))}:{}),
       ...(field.learnedMobility?{pull:h.shape!.inks.map(ink=>!!h.roles[ink]?.pull),nearestReflection:true,
         ...(field.plate===null||field.subjectPatterns||field.platforms?{activeActor:h.shape!.inks.indexOf(scene.active.ink)}:{})}: {})};
-  if((field.platforms||field.linkedControls)&&observedRolePair){
+  if((field.platforms||field.linkedControls||field.phaseControls)&&observedRolePair){
     const occupied=new Set([...pose.actors,...pose.loads,...pose.reflectors,...(pose.subjects??[])]);
     const visible=[...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)&&!occupied.has(encode(cell))).map(encode);
     const projection=(values:number[])=>values.filter(cell=>!occupied.has(cell)).sort((a,b)=>a-b).join();
@@ -1898,6 +1933,13 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       ...(circuitTrial!==undefined&&field.phaseControls?.includes(circuitTrial)?{hydraulicTrial:decodeCell(circuitTrial)}:{}),
       ...(circuitTrial!==undefined?{circuitTrial}:{})});
     if(predicted.projected.length||pressure||circuitTrial!==undefined)break;
+  }
+  const phaseEvidence=h.hydraulic?.evidence;
+  if(phaseEvidence&&field.platforms){
+    const planned=steps.map(step=>step.relay!);
+    const qualified=qualifyHydraulicPrefix(planned,field.platforms,phaseEvidence);
+    if(!qualified?.length){delete h.relay;return;}
+    if(qualified!==planned)for(const step of steps)step.phaseEvidence=phaseEvidence;
   }
   return {ink:actor.ink,steps,kind:h.relayPurpose??(h.circuitTarget!==undefined?'test_linked_control_effect':field.settleSubjectOnControl?'compose_subject_with_linked_control':field.finishAtPlate?'prepare_access_to_test_linked_control'
     :field.learnedMobility?'compose_group_destination_after_access'
@@ -2042,7 +2084,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
       traceSimilarPressureMarks(scene,h,o);
       h.plates=scene.plates;
-      if(!h.hydraulic&&scene.actors.length>1&&h.trigger&&h.transfer?.support&&h.transfer.gateReaction){
+      if(!h.hydraulic&&!h.maskedPressureCandidates?.length&&scene.actors.length>1&&h.trigger&&h.transfer?.support&&h.transfer.gateReaction){
         const observed=observedPlatforms(scene,h,o);
         if(observed)h.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
       }
@@ -2060,7 +2102,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const chain=learningRelay&&!h.seenChain?frontier.find(offer=>(offer.kind==='test_reachable_chain_composition'||offer.kind==='test_extended_chain_capacity')):undefined;
       const press=learningRelay&&!h.seenPlate?frontier.find(offer=>offer.kind==='test_reachable_pressure_composition'):undefined;
       const paired=scene.goals.length?pairedTransfer(scene,h,o):undefined;
-      const relay=h.relayField?.linkedControls||h.relayField?.platforms?await relayOffer(scene,h,o,remaining,execution):undefined;
+      const relay=!h.pendingHydraulic&&(h.relayField?.linkedControls||h.relayField?.platforms)
+        ?await relayOffer(scene,h,o,remaining,execution):undefined;
       const planned=await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
@@ -2099,6 +2142,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         && (!step.loads||scene.tiles.get(step.to!)?.gate?.open!==false
           && JSON.stringify(loadCells(scene))===JSON.stringify(step.loads.from));
       const modelBound=!step.relay||!!scene&&relayAgreement(scene,h,step.relay.before)
+        &&(!step.phaseEvidence||step.phaseEvidence===h.hydraulic?.evidence)
         &&!h.relayRefutations?.[relayTransitionKey(step.relay.before,step.relay.actor,step.relay.action)]
         && step.relay.projected.every(cell=>scene.tiles.get(decodeCell(cell))?.preview
           || step.relay!.before.actors.includes(cell)||step.relay!.before.loads.includes(cell));
@@ -2162,6 +2206,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       learnDirectionalExchange(h,before,after,action.action_ref,a);
       if(step.hydraulicTrial&&(after.active.cell===step.hydraulicTrial||step.hydraulicRelease))
         learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);
+      if(!step.hydraulicTrial)bindObservedPlatformPhase(before,after,h,b,a);
       if(unplannedMaterialLoss(h,step,before,after,b,a)){
         h.materialLoss={evidence:a.observation_ref,choice:materialChoice(b,action),...(p.offer.test?{test:p.offer.test}:{})};
         return {events:[]};

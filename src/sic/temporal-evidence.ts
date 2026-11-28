@@ -87,3 +87,77 @@ export function inferDelayedResponse(samples: readonly TemporalSample[], start: 
   }
   return { delay: opening.tick - start, width: closing.tick - opening.tick, evidence };
 }
+
+export type ControllerPose = Readonly<Record<string, boolean | null>>;
+export type ControlledPhaseSample = TemporalSample & { controllers: ControllerPose };
+export type ControlledPulse = DelayedResponse & {
+  controller: string;
+  before: ControllerPose;
+  held: ControllerPose;
+};
+
+function sameControllers(left: ControllerPose, right: ControllerPose) {
+  return Object.keys(left).length === Object.keys(right).length
+    && Object.entries(left).every(([id, value]) => typeof value === 'boolean'
+      && Object.hasOwn(right, id) && right[id] === value);
+}
+
+function phaseSamples(samples: readonly ControlledPhaseSample[]) {
+  const first = samples[0];
+  return !!first && new Set(samples.map(sample => sample.ref)).size === samples.length
+    && samples.every((sample, index) => Number.isSafeInteger(sample.tick) && sample.tick >= 0
+      && sample.tick === first.tick + index && sample.reliable && sample.ref.length > 0
+      && (sample.value === 0 || sample.value === 1));
+}
+
+/** An isolated transition must repeat, with a matched wait-only control at each start tick. */
+export function inferControlledPulse(trials: readonly (readonly ControlledPhaseSample[])[],
+  controller: string, before: ControllerPose): ControlledPulse | undefined {
+  const value = before[controller];
+  if (Object.keys(before).length < 2 || typeof value !== 'boolean' || !Object.hasOwn(before, controller)) return;
+  const held = { ...before, [controller]: !value };
+  const trialsForEdge = trials.filter(samples => samples.length >= 2 && sameControllers(before, samples[0]!.controllers));
+  const pulses = [];
+  for (const samples of trialsForEdge) {
+    if (!sameControllers(held, samples[1]!.controllers)) continue;
+    if (samples.slice(2).some(sample => !sameControllers(held, sample.controllers))) continue;
+    if (!phaseSamples(samples) || samples[0]!.value !== 0) return;
+    const response = inferDelayedResponse(samples, samples[1]!.tick);
+    if (!response || samples.slice(1).some(sample => sample.value !== Number(sample.tick >= samples[1]!.tick + response.delay
+      && sample.tick < samples[1]!.tick + response.delay + response.width))) return;
+    pulses.push({ samples, response });
+  }
+  const nominal = pulses[0]?.response;
+  if (!nominal || new Set(pulses.map(pulse => pulse.samples[0]!.tick)).size < 2
+    || pulses.some(({ response }) => response.delay !== nominal.delay || response.width !== nominal.width)) return;
+  const refs: string[] = [];
+  for (const { samples } of pulses) {
+    const close = samples[1]!.tick + nominal.delay + nominal.width;
+    const controls = trialsForEdge.filter(control => control[0]!.tick === samples[0]!.tick
+      && control.at(-1)!.tick >= close && phaseSamples(control) && control.every(sample => sameControllers(before, sample.controllers)));
+    if (!controls.length || controls.some(control => control.some(sample => sample.tick <= close && sample.value !== 0))) return;
+    refs.push(...samples.filter(sample => sample.tick <= close).map(sample => sample.ref),
+      ...controls[0]!.filter(sample => sample.tick <= close).map(sample => sample.ref));
+  }
+  if (new Set(refs).size !== refs.length) return;
+  return { controller, before: { ...before }, held, delay: nominal.delay, width: nominal.width, evidence: refs };
+}
+
+/** Bind forecasts to the current executed transition and every public return since it. */
+export function bindControlledPulse(law: ControlledPulse, samples: readonly ControlledPhaseSample[]) {
+  const before = samples[0], activation = samples[1], current = samples.at(-1);
+  const control = law.before[law.controller];
+  if (!before || !activation || !current || !phaseSamples(samples) || before.value !== 0
+    || typeof control !== 'boolean' || !Object.hasOwn(law.before, law.controller)
+    || !sameControllers(law.held, { ...law.before, [law.controller]: !control })
+    || !sameControllers(law.before, before.controllers) || !law.evidence.length
+    || !Number.isSafeInteger(law.delay) || !Number.isSafeInteger(law.width) || law.delay < 1 || law.width < 1) return;
+  const opens = activation.tick + law.delay, closes = opens + law.width;
+  const inside = (tick: number) => tick >= opens && tick < closes;
+  if (current.tick >= closes || samples.slice(1).some(sample =>
+    !sameControllers(law.held, sample.controllers) || sample.value !== Number(inside(sample.tick)))) return;
+  const evidence = [...new Set([...law.evidence, ...samples.map(sample => sample.ref)])];
+  return { opens, closes, current, predict(tick: number): TemporalPrediction {
+    return { value: Number(inside(tick)), evidence };
+  } };
+}

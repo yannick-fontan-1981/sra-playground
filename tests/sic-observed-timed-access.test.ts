@@ -2,8 +2,19 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { composeObservedTimedAccess, type ObservedTimedAccess } from '../src/sic/observed-timed-access.ts';
 import { P05AcquisitionLedger, type P05Observation, type P05PublicReturn } from '../src/sic/p05-acquisition.ts';
-import { createTemporalEvidence } from '../src/sic/temporal-evidence.ts';
+import { bindControlledPulse, createTemporalEvidence, inferControlledPulse, type ControlledPhaseSample } from '../src/sic/temporal-evidence.ts';
 import { createNativeBridge } from '../experiments/sic-blind-composition/native.mjs';
+import { qualifyHydraulicPrefix } from '../src/sic/observed-hydraulic-relay.ts';
+import type { RelayState } from '../src/sic/observed-relay-plan.ts';
+
+test('an observed hydraulic phase qualifies a crossing only while its controller remains held', () => {
+  const bank: RelayState = { actors: [10, 20], loads: [], reflectors: [], supports: [] };
+  const crossing = { actor: 0, action: 'step', before: bank, after: { ...bank, actors: [11, 20] }, projected: [] };
+  const platforms = [{ cell: 11, control: 20, activeWhenPressed: true }];
+  assert.deepEqual(qualifyHydraulicPrefix([crossing], platforms, 'measured-phase'), [crossing]);
+  assert.equal(qualifyHydraulicPrefix([{ ...crossing, after: { ...bank, actors: [11, 21] } }],
+    platforms, 'measured-phase'), undefined);
+});
 
 // The executor owns the cause and timing of the gate. The policy receives its returns only.
 function room(epoch: string) {
@@ -155,4 +166,102 @@ test('the composed crossing needs a real terminal return through V6 tickets', as
   assert.equal(world.position(), 'exit');
   assert.equal(actions, sealed);
   assert.ok(sealed > 1 && actions + 28 <= 64 && states <= 12_000);
+});
+
+for (const [driver, keeper, wait, cross, delay] of [
+  ['left', 'right', 'wait', 'step', 2],
+  ['copper', 'silver', 'look', 'advance', 3],
+] as const) test(`two-controller P14 window feeds guarded P07/P09 access with ${driver}`, async () => {
+  const before = { [driver]: false, [keeper]: true };
+  function terrain(start: number, session: string, held = true) {
+    let tick = start, position = 'bank', armedAt = Infinity;
+    let controllers = { ...before, [keeper]: held };
+    const read = (): ControlledPhaseSample => ({ tick, ref: `${session}:${tick}`, reliable: true, controllers: { ...controllers },
+      value: Number(controllers[driver] && controllers[keeper] && tick >= armedAt && tick < armedAt + 3) });
+    function execute(action: string) {
+      if (action === driver) { controllers[driver] = true; armedAt = tick + 1 + delay; }
+      if (action === keeper) controllers[keeper] = false;
+      const result = Array.from({ length: action === cross ? 2 : 1 }, () => { tick++; return read(); });
+      if (action === cross && result.every(sample => sample.value === 1)) position = 'exit';
+      return result;
+    }
+    return { read, execute, position: () => position };
+  }
+
+  function trial(start: number, tag: string, action: string, held = true) {
+    const world = terrain(start, tag, held);
+    return [world.read(), ...world.execute(action), ...Array.from({ length: delay + 3 }, () => world.execute(wait)[0]!)];
+  }
+  const trials = [trial(3, 'a', driver), trial(11, 'b', driver),
+    trial(3, 'quiet-a', wait), trial(11, 'quiet-b', wait),
+    trial(3, 'rival', keeper), trial(11, 'released', driver, false)];
+  const law = inferControlledPulse(trials, driver, before);
+  assert.ok(law);
+  assert.equal(law.delay, delay);
+  assert.equal(law.width, 3);
+  assert.equal(inferControlledPulse(trials, keeper, before), undefined);
+  assert.equal(inferControlledPulse(trials.slice(0, 3), driver, before), undefined);
+  const contradictory = trials[1]!.map((sample, index) => index === delay + 1 ? { ...sample, value: 0 } : sample);
+  assert.equal(inferControlledPulse([trials[0]!, contradictory, ...trials.slice(2)], driver, before), undefined);
+
+  const world = terrain(17, 'actual');
+  const returns = [world.read(), ...world.execute(driver)];
+  let observedPosition = 'bank';
+  const route = (history = returns, preserves: Record<string, string> = { [wait]: 'wait-keeps-both', [cross]: 'cross-keeps-both' }) => {
+    const { tick, ref, value } = history.at(-1)!;
+    return composeObservedTimedAccess({ observation: { ref, tick, remote: value!, epoch: 'actual', selected: 'body',
+      subjects: [], context: {}, reserve: 0 }, controlled: { law, returns: history, preserves },
+      position: observedPosition, target: 'exit', wait, enabled: [wait, cross, keeper],
+      edges: [{ command: keeper, from: 'bank', to: 'exit', duration: 1, timed: false },
+        { command: cross, from: 'bank', to: 'exit', duration: 2, timed: true }],
+      budget: { commands: 6, states: 128, lastTick: 25 },
+    });
+  };
+  assert.equal(route(returns, { [wait]: 'wait-keeps-both' }).step, null);
+  assert.equal(bindControlledPulse(law, [returns[0]!, { ...returns[1]!, controllers: { [driver]: true, [keeper]: false } }]), undefined);
+  const encode = (sample: ControlledPhaseSample, position: string, bits: number[]) =>
+    JSON.stringify([sample.tick, position, sample.controllers[driver], sample.controllers[keeper], bits]);
+  const views: Record<string, {view: string}> = {};
+  for (let tick = 18; tick <= 25; tick++) for (const position of ['bank', 'exit']) {
+    for (const held of [true, false]) for (const bits of [[0], [1], [0, 0], [0, 1], [1, 0], [1, 1]]) {
+      const view = JSON.stringify([tick, position, true, held, bits]);
+      views[view] = { view };
+    }
+  }
+  const bridge = createNativeBridge({ actions: [wait, cross, keeper], budget: {commands: 6, states: 128},
+    worlds: [{ start: encode(world.read(), observedPosition, [world.read().value!]), nodes: views }] }, {
+    decide() {
+      const choice = route();
+      if (!choice.step) return { stop: 'no_verified_route' };
+      assert.ok(choice.evidence.includes(returns[1]!.ref));
+      assert.ok(choice.evidence.includes('cross-keeps-both'));
+      return { action: choice.step.command };
+    },
+    expects: ({ view }: {view: string}) => Object.hasOwn(views, view),
+    record({ view }: {view: string}) {
+      const [tick, position, active, held, bits] = JSON.parse(view);
+      observedPosition = position;
+      for (const [index, value] of (bits as number[]).entries()){
+        const at = tick + index + 1 - bits.length;
+        returns.push({ tick: at, value, ref: `actual:${at}`, reliable: true, controllers: { [driver]: active, [keeper]: held } });
+      }
+      return { received: true };
+    },
+    checkpoint: () => null,
+    restore() { throw new Error('Unexpected rehydration of the fixture'); },
+  });
+  const commands = [];
+  let decision = await bridge.start();
+  while (decision?.action && commands.length < 6) {
+    assert.equal(decision.nativeTicket, true);
+    commands.push(decision.action);
+    const samples = world.execute(decision.action);
+    const result = await bridge.advance({ view: encode(samples.at(-1)!, world.position(), samples.map(sample => sample.value!)),
+      outcome: world.position() === 'exit' ? 'win' : null });
+    assert.equal(result.nativeSealed, true);
+    decision = result.decision;
+  }
+  assert.deepEqual(commands, [...Array(delay).fill(wait), cross]);
+  assert.equal(world.position(), 'exit');
+  assert.equal(bindControlledPulse(law, returns.filter((_, i) => i !== 2)), undefined);
 });

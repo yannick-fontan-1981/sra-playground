@@ -1,4 +1,6 @@
-import { findRelayPlan, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep } from './observed-relay-plan.ts';
+import { findRelayPlan, relayPlatformAvailable, type RelayModel, type RelayPlatform, type RelayState, type RelayStep } from './observed-relay-plan.ts';
+import { planConditionalAccess } from './access-policy.ts';
+import { composePlan, type ComposableEffect } from './effect-composer.ts';
 
 const axes=[-64,64,-1,1];
 const distance=(a:number,b:number)=>Math.abs(a%64-b%64)+Math.abs((a>>6)-(b>>6));
@@ -63,6 +65,29 @@ function assignment(loads:number[],targets:readonly ReadonlyMap<number,number>[]
 
 type HydraulicPlan = { steps:RelayStep[]; purpose:string; trial?:number };
 type Execution = { yieldControl:()=>Promise<void>; signal?:AbortSignal };
+
+/** Keep a measured temporary support available through each actor's use of it. */
+export function qualifyHydraulicPrefix(steps: readonly RelayStep[], platforms: readonly RelayPlatform[], evidence: string) {
+  const needs = (mark: RelayPlatform, pose: RelayState) =>
+    pose.actors.includes(mark.cell) && !pose.supports.includes(mark.cell);
+  const available = (step: RelayStep) => platforms.every(mark =>
+    (!needs(mark, step.before) || relayPlatformAvailable(mark, step.before))
+    && (!needs(mark, step.after) || relayPlatformAvailable(mark, step.before) && relayPlatformAvailable(mark, step.after)));
+  if (!steps.some(step => platforms.some(mark => needs(mark, step.before) || needs(mark, step.after)))) return steps;
+  const goal = (index: number) => index === steps.length, key = (index: number) => String(index);
+  const budget = { commands: steps.length, states: steps.length + 1 };
+  const effects = (index: number): ComposableEffect<number, RelayStep>[] => {
+    const step = steps[index];
+    return step ? [{ action: step, after: index + 1, evidence: [evidence],
+      requires: [{ relation: 'observed_platform_stays_held_during_crossing', holds: () => available(step) }] }] : [];
+  };
+  const access = planConditionalAccess({ initial: 0, key, goal, budget, choices: index =>
+    effects(index).filter(effect => available(effect.action)).map(effect =>
+      ({ action: effect.action, outcomes: [{ observation: key(effect.after), state: effect.after }] })) });
+  if (!access.policy) return;
+  return composePlan({ initial: 0, key, budget, goal: { relation: 'finish_guarded_platform_route', holds: goal },
+    choices: effects })?.effects.map(effect => effect.action);
+}
 
 /** Keep the occupied control, its dependent crossing, and the cargo needed to
  * replace that crossing in the same model. Physical changes at an untested

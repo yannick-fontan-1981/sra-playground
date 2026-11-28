@@ -87,6 +87,14 @@ SS08 a été ouvert pour le cycle de développement. Le moteur actif a gagné le
 3. **P07 et P09 sous conditions concurrentes.** Remonter de la cible à un trajet utile et au rôle qui peut le préparer. Composer le franchissement avec la conservation d’une autre condition, comme une charge disponible ou une commande occupée. Introduire une contradiction locale, puis vérifier la reprise avec les autres acquis.
 4. **Transfert et suite récursive.** Confier les mécanismes combinés à un opérateur indépendant. Compter les niveaux gagnés, le premier choix qui change et la preuve réutilisée. Chaque échec reproductible devient le prochain chantier. Les premières familles réservées peuvent combiner un receveur à identifier, un appui qui dépend d’une phase et une cible encore cachée.
 
+### P14 avec deux contrôleurs
+
+Le banc mesure une ouverture retardée pendant que le second contrôleur reste maintenu. Deux activations à des instants différents et leurs contre-épreuves sans activation établissent le délai. Les deux variantes donnent un délai de deux ou trois ticks et une ouverture de trois ticks. Les commandes et les noms des contrôleurs changent entre variantes. Un retour manquant, une contradiction ou le relâchement du second contrôleur suspendent l’usage de la preuve.
+
+P07 attend un retour qui montre l’ouverture et cherche un trajet dans la fenêtre mesurée. P09 vérifie que chaque commande du trajet préserve les deux contrôleurs. Les traversées de deux ticks sont exécutées par des tickets V6 et la position d’arrivée est confirmée par le terrain. [Contrat et rejeux](../../../tests/sic-observed-timed-access.test.ts)
+
+Sur SS08, le moteur conserve une preuve distincte issue des vrais changements de pression. Au L6, deux plateformes inactives permettent de proposer un essai sur un contrôleur couvert par une projection. Le moteur attend un retour physique pour attribuer le changement de phase. Les marches sur un appui temporaire utilisent la preuve du contrôle et vérifient sa disponibilité avant et après chaque geste. [Acquisition et garde natifs](../../../src/sic/observed-actor-composition.ts) · [Contrat de franchissement](../../../src/sic/observed-hydraulic-relay.ts)
+
 ### Corpus de 10 000 situations résolubles par primitive
 
 La cible est de 10 000 situations résolubles pour chacune des quinze primitives. Chaque situation compte pour la primitive dont elle exige une décision observable. Un oracle indépendant du composeur établit l’existence d’une solution sous le plafond. Dans un second contrôle, on retire la preuve ou l’opération de la primitive testée. Les cas où l’inférence n’est plus possible, ainsi que les cas où l’abstention est correcte, restent dans des séries de contraste et ont leurs propres compteurs. Pour le moteur, la preuve de réussite vient du résultat rejoué, de la décision attendue et du coût sous le même plafond.
