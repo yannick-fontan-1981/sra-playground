@@ -207,6 +207,12 @@ Le placement collectif affecte maintenant une destination distincte à chaque ac
 
 Pour P14, le réaudit des 14 épisodes encore échoués sur les deux lots historiques repère, dans chaque épisode, une fenêtre physique utilisable avant l'arrêt et aucune fenêtre ultérieure accessible avec les durées passives alors disponibles. La première action corrective est de chercher une preuve plus tôt ou de garder un embranchement qui permet de récupérer une fenêtre. Le banc devra également distinguer les fenêtres qu'une preuve publique pouvait faire prévoir de celles qui nécessitaient une expérience discriminante ou une hypothèse encore incertaine. Les 11 situations résiduelles gardent leur statut d'échec.
 
+Trois essais sur la même boucle temporelle font varier le nombre de répétitions par phase et l'étendue minimale des mesures. Trois répétitions sur 18 ticks et quatre sur 18 ne convertissent aucun échec sur les deux lots historiques et le lot de qualification neuf. Trois sur 12 ne convertit aucun échec et perd respectivement 1, 5 et 4 réussites. Les seuils du moteur ont été conservés.
+
+Sur le moteur `ec616f1e`, les deux lots P13 passent chacun 1 024 cas. Ils réfutent une relation de placement puis vérifient le nouveau minimum et la restauration. Le lot de qualification contient 335 changements de coût ou de faisabilité. Après retrait, 119 cas ont des relations insuffisantes pour attester une affectation complète. Les 35 tests ciblés passent. Le nouveau rejeu autonome SS09 à SS25 reste à **0/136**, avec 160 gestes au niveau 1 pour chacun des 17 jeux. [Rejeu sur le moteur actif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46202554696)
+
+Sur SS08, le rejeu de continuité à budget identique de 80 gestes par niveau préserve N1–N5. Il passe de 256 à 241 gestes. Les 15 gestes sont économisés au N2, qui passe de 66 à 51. Le premier écart est le septième geste de N2, où `ACTION4` précède le test `ACTION5` de la référence. Les quatre autres niveaux conservent leur décompte. À budget égal, désactiver seulement la priorité donnée aux interactions encore non testées ramène N2 à 66 gestes. Désactiver seulement l'acquisition de poussée ou de traction laisse N2 à 51. Le gain est donc attribué au classement des sondes dans ce rejeu. [Contrôle de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46202591574)
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic

@@ -6,7 +6,9 @@ function placement(draw, partial) {
   const actors = 3 + draw(4), goals = 2 + draw(actors - 1);
   const costs = Array.from({ length: goals }, () => Array.from({ length: actors }, () =>
     partial && !draw(3) ? null : draw(18)));
-  return { costs, actors };
+  const target = draw(goals), actor = draw(actors);
+  costs[target][actor] ??= draw(18);
+  return { costs, actors, target, actor };
 }
 
 function enumeratePlacement(costs, used = new Set()) {
@@ -99,19 +101,30 @@ export const decisionAdapters = {
     },
   },
   P13: {
-    development: ['strictly-observed-placement'],
-    qualification: ['partially-observed-placement'],
-    generate: (family, _seed, _index, draw) => placement(draw, family === 'partially-observed-placement'),
-    signature: ({ costs }) => costs,
-    certify: ({ costs }) => ({ exact: enumeratePlacement(costs),
-      approximate: enumeratePlacement(costs.map(row => row.map(cost => cost ?? 24))) }),
+    development: ['refuted-placement-relation'],
+    qualification: ['refuted-partially-observed-placement-relation'],
+    generate: (family, _seed, _index, draw) => placement(draw, family === 'refuted-partially-observed-placement-relation'),
+    signature: ({ costs, target, actor }) => [costs, target, actor],
+    certify: ({ costs, target, actor }) => {
+      const reduced = costs.map((row, i) => row.map((cost, j) => i === target && j === actor ? null : cost));
+      return { exact: enumeratePlacement(costs), revised: enumeratePlacement(reduced),
+        approximate: enumeratePlacement(reduced.map(row => row.map(cost => cost ?? 24))) };
+    },
     accepted: () => true,
-    evaluate({ actors, costs }, expected) {
+    evaluate({ actors, costs, target, actor }, expected) {
       const positions = Array.from({ length: actors }, (_, i) => 31 + i * 7).reverse();
       const domains = costs.map(row => new Map(row.flatMap((cost, i) => cost === null ? [] : [[positions[i], cost]]))).reverse();
-      return { pass: minimumAssignment(positions, domains) === expected.exact
-        && minimumAssignment(positions, domains, 24) === expected.approximate,
-        actors, destinations: costs.length, insufficientEvidence: !Number.isFinite(expected.exact) };
+      const initial = minimumAssignment(positions, domains);
+      const refuted = domains[costs.length - target - 1];
+      const prior = refuted.get(positions[actor]);
+      refuted.delete(positions[actor]);
+      const revised = minimumAssignment(positions, domains);
+      const approximate = minimumAssignment(positions, domains, 24);
+      refuted.set(positions[actor], prior);
+      return { pass: initial === expected.exact && revised === expected.revised && approximate === expected.approximate
+        && minimumAssignment(positions, domains) === initial,
+        actors, destinations: costs.length, revised: initial !== revised, insufficientEvidence: !Number.isFinite(revised),
+        lostAssignment: Number.isFinite(initial) && !Number.isFinite(revised) };
     },
   },
   P15: {
