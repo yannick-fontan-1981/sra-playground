@@ -175,6 +175,8 @@ Les 11 situations restantes donnent un arrêt motivé dans les 14 épisodes éch
 
 Le moteur natif `c2a45d2a` a été rejoué depuis le niveau 1 sur SS09 à SS25, en SIC strict et avec un plafond de 160 commandes et 180 secondes actives par niveau. **Les 17 jeux font 0/8, soit 0/136.** Chaque partie consomme ses 160 commandes au premier niveau. Le nouveau choix entre inspection, attente et arrêt motivé est validé dans le pilote P14. Il attend son raccord à une offre native compatible. Les parties SS09 à SS25 n'alimentent pas le générateur ni les correctifs. [Rejeu natif et reçu agrégé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46196208776)
 
+Les 28 tâches de continuité passent sur le même moteur. Le document et les corpus supplémentaires restent sur la branche de travail. [Continuité du lot P14](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46196209883)
+
 ```sh
 node scripts/sic-recursive-bench.mjs articulate --split qualification --seed 2769841 --count 256 --out articulation.json
 node scripts/sic-recursive-bench.mjs mix --split qualification --seed 2769841 --count 512 --out recombinaisons.json
