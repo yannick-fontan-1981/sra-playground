@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createTemporalEvidence, inferDelayedResponse } from '../src/sic/temporal-evidence.ts';
+import { createTemporalEvidence, inferDelayedResponse, periodicAccessObstruction } from '../src/sic/temporal-evidence.ts';
 import { inferWitnessedSuffixCycle } from '../src/sic/witnessed-cycle.ts';
 import { FAMILIES, generateCase, shiftOrigin, signature } from '../scripts/sic-p14/generator.mjs';
 import { createSubject } from '../scripts/sic-p14/subject.mjs';
@@ -112,4 +112,19 @@ test('ablation removes a consumed gate witness but preserves its game time and a
   assert.ok(Object.values(removedFrame.values).every(value => value === null));
   assert.ok(Object.values(removedFrame.reliable).every(value => value === false));
   assert.equal(world.ablation.clocksUnchanged, true);
+});
+
+test('a missed temporal window distinguishes an unreachable phase from an unknown or alignable phase', () => {
+  const gate = { periods: [4], predict: tick => ({ value: Number(tick % 4 === 0), evidence: ['observed-cycle'] }) };
+  const routes = [{ duration: 1, gates: [gate] }];
+  assert.deepEqual(periodicAccessObstruction(0, [2], routes), { period: 4, evidence: ['observed-cycle'] });
+  assert.equal(periodicAccessObstruction(0, [2, 3], routes), undefined);
+  assert.equal(periodicAccessObstruction(0, [2], [{ duration: 1, gates: [{ ...gate, predict: () => undefined }] }]), undefined);
+  const blocked = runEpisode(generateCase('partial_observation', 28, 2769841), 0, 'candidate', { meterSearch: true });
+  assert.equal(blocked.success, false);
+  assert.equal(blocked.supportedStop?.reason, 'no_supported_periodic_window');
+  assert.equal(blocked.metrics.mistimed, 0);
+  const recoverable = runEpisode(generateCase('partial_observation', 63, 2769841), 1, 'candidate', { meterSearch: true });
+  assert.equal(recoverable.success, true);
+  assert.equal(recoverable.metrics.mistimed, 0);
 });

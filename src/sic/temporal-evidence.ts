@@ -16,10 +16,12 @@ type PeriodState = { period: number; since: number; phases: Witness[][]; boundar
  * separately dated witnesses; constant suffixes cannot establish an opening cycle.
  * The bound is an explicit inductive capability, not knowledge of a world's period.
  */
-export function createTemporalEvidence(options: { maxPeriod?: number; witnesses?: number } = {}) {
+export function createTemporalEvidence(options: { maxPeriod?: number; witnesses?: number; minimumSpan?: number } = {}) {
   const maxPeriod = options.maxPeriod ?? 24, witnesses = options.witnesses ?? 3;
+  const minimumSpan = options.minimumSpan ?? 0;
   if (!Number.isInteger(maxPeriod) || maxPeriod < 2 || maxPeriod > 128
-    || !Number.isInteger(witnesses) || witnesses < 3) throw new Error('Invalid temporal inference bound');
+    || !Number.isInteger(witnesses) || witnesses < 3
+    || !Number.isSafeInteger(minimumSpan) || minimumSpan < 0) throw new Error('Invalid temporal inference bound');
   const periods: PeriodState[] = Array.from({ length: maxPeriod - 1 }, (_, index) => ({
     period: index + 2, since: 0, phases: Array.from({ length: index + 2 }, () => []), boundary: [],
   }));
@@ -49,6 +51,7 @@ export function createTemporalEvidence(options: { maxPeriod?: number; witnesses?
       if (accepted) return accepted;
       accepted = [];
       for (const state of periods) {
+        if (latest - state.since < minimumSpan) continue;
         if (state.phases.some(phase => phase.length < witnesses)) continue;
         const phases = state.phases.map(phase => phase.at(-1)!.value);
         if (phases.every(value => value === phases[0])) continue;
@@ -67,6 +70,51 @@ export function createTemporalEvidence(options: { maxPeriod?: number; witnesses?
       return { value: values[0]!, evidence: [...new Set(alternatives.flatMap(model => model.evidence))] };
     },
   };
+}
+
+type PeriodicWindowModel = { periods: readonly number[]; predict(tick: number): TemporalPrediction | undefined };
+type WindowRoute = { duration: number; gates: readonly PeriodicWindowModel[] };
+
+function gcd(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+
+/** Prove that passive actions cannot align any outgoing window in the current periodic regime. */
+export function periodicAccessObstruction(tick: number, passiveDurations: readonly number[],
+  routes: readonly WindowRoute[], phaseLimit = 512): { period: number; evidence: string[] } | undefined {
+  const positive = (value: number) => Number.isSafeInteger(value) && value > 0;
+  if (!Number.isSafeInteger(tick) || tick < 0 || !positive(phaseLimit) || !routes.length
+    || routes.some(route => !route.gates.length || !positive(route.duration))
+    || passiveDurations.some(duration => !positive(duration))) return;
+  let period = 1;
+  for (const route of routes) for (const gate of route.gates) {
+    if (!gate.periods.length) return;
+    for (const p of gate.periods) {
+      if (!positive(p)) return;
+      period *= p / gcd(period, p);
+      if (period > phaseLimit) return;
+    }
+  }
+  const queue = [0], visited = new Set(queue), evidence = new Set<string>();
+  for (const offset of queue) {
+    for (const route of routes) {
+      let closed: TemporalPrediction | undefined;
+      for (let dt = 1; dt <= route.duration && !closed; dt++) {
+        for (const gate of route.gates) {
+          const prediction = gate.predict(tick + offset + dt);
+          if (prediction?.value === 0 && prediction.evidence.length) { closed = prediction; break; }
+        }
+      }
+      if (!closed) return;
+      for (const ref of closed.evidence) evidence.add(ref);
+    }
+    for (const duration of passiveDurations) {
+      const next = (offset + duration) % period;
+      if (!visited.has(next)) { visited.add(next); queue.push(next); }
+    }
+  }
+  return { period, evidence: [...evidence] };
 }
 
 export type DelayedResponse = { delay: number; width: number; evidence: string[] };

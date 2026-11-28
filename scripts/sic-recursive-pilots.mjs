@@ -67,7 +67,8 @@ const adapters = {
     evaluate(spec) {
       const episodes = spec.worlds.map((_, world) => runEpisode(spec, world, 'candidate', { meterSearch: true }));
       return { pass: episodes.every(episode => episode.success), commands: Math.max(...episodes.map(e => e.metrics.gestures)),
-        temporalWitnesses: episodes.reduce((total, episode) => total + episode.metrics.confirmed, 0) };
+        temporalWitnesses: episodes.reduce((total, episode) => total + episode.metrics.confirmed, 0),
+        supportedStops: episodes.filter(episode => episode.supportedStop).length };
     },
   },
   P09: {

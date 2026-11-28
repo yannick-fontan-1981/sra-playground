@@ -1,14 +1,15 @@
 import { inferWitnessedSuffixCycle } from '../../src/sic/witnessed-cycle.ts';
 import { composePlan } from '../../src/sic/effect-composer.ts';
-import { createTemporalEvidence, inferDelayedResponse } from '../../src/sic/temporal-evidence.ts';
+import { createTemporalEvidence, inferDelayedResponse, periodicAccessObstruction } from '../../src/sic/temporal-evidence.ts';
 
 export const INFERENCE_LIMITS = Object.freeze({ maximumPeriod: 24, witnessesPerPhase: 4 });
 const unique = values => [...new Set(values)];
-const createClock = () => createTemporalEvidence({ witnesses: INFERENCE_LIMITS.witnessesPerPhase });
+const createClock = () => createTemporalEvidence({ witnesses: INFERENCE_LIMITS.witnessesPerPhase,
+  minimumSpan: INFERENCE_LIMITS.maximumPeriod });
 
 /**
- * Both subjects receive exactly this adapter. Only the inference implementation
- * changes; the frozen inference is the unmodified native SIC primitive at the base.
+ * Both subjects receive the same public adapter. The frozen arm preserves its
+ * original inference and passive action selection.
  */
 export function createSubject(publicTask, budget, variant = 'candidate', { chargeSearchState } = {}) {
   if (!['candidate', 'frozen'].includes(variant)) throw new Error('Unknown subject variant');
@@ -22,6 +23,8 @@ export function createSubject(publicTask, budget, variant = 'candidate', { charg
   const required = new Set(moves.flatMap(action => action.gates ?? []));
   const waitActions = actions.filter(action => action.kind === 'wait').sort((a, b) => a.duration - b.duration);
   const inspectActions = actions.filter(action => action.kind === 'inspect').sort((a, b) => b.duration - a.duration);
+  const passiveActions = (variant === 'candidate' ? [...inspectActions, ...waitActions] : [...waitActions, ...inspectActions])
+    .sort((a, b) => a.duration - b.duration);
   const memory = new Map(task.channels.map(channel => [channel, {
     epoch: 0, samples: [], learner: createClock(), model: undefined, dirty: true,
     pulseStart: null, pulseSamples: [], pulse: undefined, latest: undefined,
@@ -169,7 +172,6 @@ export function createSubject(publicTask, budget, variant = 'candidate', { charg
         && (initial.uses[action.id] ?? action.uses ?? 0) > 0
         && (action.targets ?? []).every(channel => observed(channel, initial.tick)?.value === 1));
     if (!canModel) return null;
-    const passiveActions = [...waitActions, ...inspectActions].sort((a, b) => a.duration - b.duration);
     const exhausted = Symbol('P14 route budget');
     function goal(state) {
       if (chargeSearchState && !chargeSearchState()) throw exhausted;
@@ -215,9 +217,11 @@ export function createSubject(publicTask, budget, variant = 'candidate', { charg
           yield { action: { id: action.id, guards: [] }, evidence: unique(evidence),
             after: { ...state, tick: state.tick + action.duration, holds, uses: { ...state.uses, [action.id]: uses - 1 } } };
         }
-        const passive = passiveActions.find(action => action.from === undefined || action.from === state.position);
-        if (passive && state.tick + passive.duration <= limits.ticks) yield {
-          action: { id: passive.id, guards: [] }, evidence: [], after: { ...state, tick: state.tick + passive.duration } };
+        for (const passive of passiveActions) {
+          if ((passive.from !== undefined && passive.from !== state.position) || state.tick + passive.duration > limits.ticks) continue;
+          yield { action: { id: passive.id, guards: [] }, evidence: [], after: { ...state, tick: state.tick + passive.duration } };
+          if (variant === 'frozen') break;
+        }
       },
     };
     let chosen;
@@ -228,6 +232,24 @@ export function createSubject(publicTask, budget, variant = 'candidate', { charg
     }
     if (!chosen?.effects.length) return null;
     return { effects: chosen.effects, explored: chosen.explored };
+  }
+
+  function unresolvedWindow(current) {
+    if (variant !== 'candidate' || Object.values(current.holds).some(hold => hold.until >= current.tick)
+      || actions.some(action => ['trigger', 'hold'].includes(action.kind)
+        && (action.from === undefined || action.from === current.position)
+        && (action.uses === undefined || current.uses[action.id] > 0))) return;
+    const outgoing = moves.filter(action => action.from === current.position);
+    const routes = outgoing.map(action => ({ duration: action.duration,
+      gates: (action.gates ?? []).map(channel => modelFor(channel)) }));
+    if (routes.some(route => route.gates.some(model => model?.kind !== 'cycle'))) return;
+    const durations = [...waitActions, ...inspectActions].filter(action => action.from === undefined || action.from === current.position)
+      .map(action => action.duration);
+    return periodicAccessObstruction(current.tick, durations, routes.map(route => ({
+      duration: route.duration, gates: route.gates.map(model => ({
+        periods: model.summary.map(item => item.period), predict: model.predict,
+      })),
+    })));
   }
 
   return {
@@ -260,12 +282,15 @@ export function createSubject(publicTask, budget, variant = 'candidate', { charg
         if (trigger) { chosen = trigger; reason = 'Observe a command-relative return before reusing its timing'; }
       }
       if (!chosen) {
+        const obstruction = unresolvedWindow(current);
+        if (obstruction) return { stop: 'no_supported_periodic_window', ...obstruction };
         const availableInspect = inspectActions.find(action => enabled.has(action.id)
           && current.tick + action.duration <= limits.ticks);
         const relevant = [...required].filter(channel => moves.some(action => action.from === current.position && action.gates?.includes(channel)));
         const unknown = relevant.some(channel => !modelFor(channel));
-        const unread = relevant.some(channel => !observed(channel, current.tick));
-        if (availableInspect && (unknown || unread)) { chosen = availableInspect; reason = 'Obtain dated reliable observations that distinguish temporal hypotheses'; }
+        if (availableInspect && (variant === 'candidate' || unknown || relevant.some(channel => !observed(channel, current.tick)))) {
+          chosen = availableInspect; reason = 'Obtain dated reliable observations that distinguish temporal hypotheses';
+        }
         else { chosen = waitActions.find(action => enabled.has(action.id)) ?? availableInspect;
           reason = unknown ? 'Abstain from an unsupported crossing and collect another return' : 'Wait for a jointly supported opening'; }
       }

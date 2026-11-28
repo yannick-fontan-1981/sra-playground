@@ -14,6 +14,16 @@ import { sourceContactView } from './sic-source-contact-view.mjs';
 const replayChild=process.env.SIC_REPLAY_CHILD==='1' && typeof process.send==='function';
 const load=file=>import(pathToFileURL(resolve(file)));
 const pinned=resolve('reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6');
+function comparisonBudget() {
+  const actions = process.env.SIC_COMPARISON_ACTION_CAP;
+  const activeTimeMs = process.env.SIC_COMPARISON_TIME_CAP_MS;
+  if (actions === undefined && activeTimeMs === undefined) return;
+  const budget = { actions: Number(actions), activeTimeMs: Number(activeTimeMs), source: 'matched_comparison' };
+  if (![budget.actions, budget.activeTimeMs].every(value => Number.isSafeInteger(value) && value > 0)) {
+    throw new Error('A matched comparison requires both positive budget limits');
+  }
+  return budget;
+}
 const json=async file=>JSON.parse(await readFile(resolve(pinned,file),'utf8'));
 let legacy;
 async function loadLegacy() {
@@ -136,7 +146,9 @@ async function run(code,requestedTarget,parallelWorkers) {
     ? sourceContactView(board, (await load('src/logos-engine/v6-native-observer.ts')).geometricComponents, contactStyle) : null;
   const present = raw => contactView ? contactView.present(raw) : raw;
   const target = requestedTarget ?? board.levelCount;
-  const levelBudgets = replayCampaignBudgets(code, target, historical, supplied);
+  const matchedBudget = comparisonBudget();
+  const levelBudgets = matchedBudget ? Array.from({ length: target }, () => matchedBudget)
+    : replayCampaignBudgets(code, target, historical, supplied);
   const recoveries = { reset: 0, undo: 0 };
   const trajectory=createHash('sha256');
   const start=performance.now();

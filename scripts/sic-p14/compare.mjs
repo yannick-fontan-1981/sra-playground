@@ -31,6 +31,7 @@ export function runEpisode(spec, worldIndex, variant, { removeFrame = null, veri
   let observation = environment.observation();
   let referenceObservation = reference?.observation();
   let firstError = null, inferenceMs = 0, oracleChecks = 0, oracleMismatch = null;
+  let supportedStop = null;
   const metrics = {
     gestures: 0, ticks: 0, predicted: 0, confirmed: 0, contradicted: 0,
     censored: 0, unresolved: 0, timedActions: 0, rightInstant: 0, mistimed: 0,
@@ -67,6 +68,10 @@ export function runEpisode(spec, worldIndex, variant, { removeFrame = null, veri
     const decision = copy(subject.decide(Object.freeze(history.slice())));
     inferenceMs += performance.now() - inferenceStart;
     if (!decision || typeof decision.action !== 'string') {
+      if (decision?.stop === 'no_supported_periodic_window' && decision.evidence.length
+        && decision.evidence.every(ref => frames.has(ref) && frames.get(ref).tick <= observation.tick)) {
+        supportedStop = { reason: decision.stop, period: decision.period, evidence: decision.evidence };
+      }
       firstError ??= { kind: 'no-decision', ordinal: actions.length, tick: observation.tick };
       break;
     }
@@ -161,7 +166,8 @@ export function runEpisode(spec, worldIndex, variant, { removeFrame = null, veri
   return { success, crossed, terminal: observation.terminal ?? 'budget', position: observation.position,
     ...(meterSearch ? { expanded } : {}),
     metrics, wallMs: performance.now() - started, inferenceMs, oracleChecks,
-    firstError, actions, decisions, history, traceHash: digest({ actions, history, decisions }) };
+    firstError, ...(supportedStop ? { supportedStop } : {}), actions, decisions, history,
+    traceHash: digest({ actions, history, decisions, ...(supportedStop ? { supportedStop } : {}) }) };
 }
 
 export function firstDifference(left, right) {
