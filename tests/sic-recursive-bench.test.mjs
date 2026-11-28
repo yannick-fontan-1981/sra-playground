@@ -23,7 +23,7 @@ test('P07 and P09 reuse that acquisition and refuse a crossing starting before t
 });
 
 test('the pilot adapters preserve certified and distinct receipts for every selected entry', () => {
-  for (const id of ['P03', 'P04', 'P05', 'P07', 'P09', 'P14', 'P15']) {
+  for (const id of ['P01', 'P03', 'P04', 'P05', 'P07', 'P09', 'P12', 'P14', 'P15']) {
     const receipts = [...pilotCases(id, 'development', 8, 1742901)];
     assert.equal(new Set(receipts.map(receipt => receipt.signature)).size, 8);
     assert.equal(receipts.every(receipt => receipt.primitive === id), true);

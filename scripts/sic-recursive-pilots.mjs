@@ -15,11 +15,13 @@ import { certifyPolicy } from './sic-p14/oracle.mjs';
 import { runEpisode } from './sic-p14/compare.mjs';
 import { compareMechanic, development, reserved, generateMechanic, mechanicSignature, oracleMechanic } from './sic-effect-mechanics.mjs';
 import { decisionAdapters } from './sic-recursive-decision-adapters.mjs';
+import { observationAdapters } from './sic-recursive-observation-adapters.mjs';
 
 export const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 const adapters = {
   ...decisionAdapters,
+  ...observationAdapters,
   P05: {
     development: P05_FAMILIES.slice(0, -2).map(item => item.id),
     qualification: P05_FAMILIES.slice(-2).map(item => item.id),
