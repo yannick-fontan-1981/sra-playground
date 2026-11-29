@@ -315,7 +315,8 @@ for(const fixture of [{pitch:3,inks:[9,10] as const,motors:directions},
   assert.equal(await family.propose(duplicate.observation,duplicate.packet.frame_rows,[],25),null);
 });
 
-async function playArrangement(game:ReturnType<typeof habitat>,family:ReturnType<typeof createObservedActorComposition>,until:number) {
+async function playArrangement(game:ReturnType<typeof habitat>,family:ReturnType<typeof createObservedActorComposition>,until:number,
+  expectPreparation=true) {
   for(let trial=0;trial<60;trial++){
     const first=await game.observed();
     const proposal=await family.propose(first.observation,first.packet.frame_rows,[],70);
@@ -333,7 +334,7 @@ async function playArrangement(game:ReturnType<typeof habitat>,family:ReturnType
       if(result.seal_prefix)break;
     }
     assert.ok(executed);
-    if(trial===0)assert.equal(Object.keys(family.state().arrangements??{}).length,0,'A partial position or a selection is not a set trial');
+    if(trial===0&&expectPreparation)assert.equal(Object.keys(family.state().arrangements??{}).length,0,'A partial position or a selection is not a set trial');
     if(Object.keys(family.state().arrangements??{}).length===until)return;
   }
   assert.fail('Reachable complete arrangements were not exhausted');
@@ -1055,6 +1056,18 @@ test('tests visible role-specific destinations before other assignments and reop
   const view=await extra.observed();
   await ambiguous.propose(view.observation,view.packet.frame_rows,[],30);
   assert.equal(ambiguous.state().destinationsByInk,undefined);
+  assert.equal(Object.hasOwn(ambiguous.state(),'destinationsByInk'),false);
+});
+
+test('tests an isolated destination with either actor without counting different spare positions as new outcomes',async()=>{
+  const prior=await study(habitat(3,[9,10],directions,'activation'),10);
+  const family=createObservedActorComposition();
+  family.restore(prior.state);
+  const game=habitat(3,[9,10],directions,'activation',{level:2,loadPositions:[],destinationGroups:[[[6,3]]],destinationColors:[12]});
+  await playArrangement(game,family,2,false);
+  const tried=Object.keys(family.state().arrangements??{}).map(key=>JSON.parse(key));
+  assert.deepEqual(tried,[[[9,'6,3']],[[10,'6,3']]]);
+  assert.equal(family.state().transfer?.goalColor,prior.state.transfer?.goalColor);
 });
 
 test('a refused longer row does not overwrite an observed lower bound or consume other poses', async () => {

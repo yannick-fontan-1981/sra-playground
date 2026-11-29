@@ -241,6 +241,8 @@ Le moteur `22610acb`, qui porte cette composition sous pression, reste à **0/13
 
 Quand aucun groupe de destinations de même couleur n'est reconnu, le moteur peut proposer une autre hypothèse. Chaque acteur doit correspondre à un seul contour libre de sa couleur, sur une surface qui n'est ni un passage, ni un réflecteur, ni une marque de pression. Le placement essaie d'abord cette affectation. Si elle est atteinte sans validation officielle, les autres configurations restent accessibles. Le test permute volontairement les deux destinations les plus proches. Ajouter un second contour compatible rend la correspondance ambiguë et empêche l'affectation par acteur.
 
+Une autre hypothèse locale autorise un ensemble de destinations qui couvre seulement une partie des acteurs. Elle exige un unique groupe de contours plausible dans la vue. Le test avec une destination et deux acteurs essaie chacun comme occupant. Déplacer seulement l'acteur qui n'occupe pas la destination ne compte pas comme un nouvel essai de cette hypothèse. Le pigment de cette destination n'est pas acquis comme règle à transférer au niveau suivant.
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic

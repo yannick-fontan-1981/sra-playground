@@ -575,9 +575,13 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     if(matches.every(match=>match.cells.length===1))destinationsByInk=Object.fromEntries(matches.map(match=>[match.ink,match.cells[0]!]));
   }
   const previousTypedBindingLost=history.destinationsByInk&&!destinationsByInk;
+  const partialGroups=actors.length>1&&!grouped.length?[...solidColors.keys()].map(outlineOf)
+    .filter(cells=>cells.length>0&&cells.length<actors.length):[];
+  const visibleGroups=grouped.length?grouped:partialGroups.length===1?partialGroups:[];
   const goals=destinationsByInk?actors.map(actor=>destinationsByInk![actor.ink]!)
-    :!previousTypedBindingLost&&history.goals.length?history.goals:candidateGoals.length===1?candidateGoals[0]!:[];
-  const destinationGroups=destinationsByInk?[goals]:!previousTypedBindingLost&&history.destinationGroups?history.destinationGroups:grouped;
+    :!previousTypedBindingLost&&history.goals.length?history.goals:candidateGoals.length===1?candidateGoals[0]!
+    :visibleGroups.length===1?visibleGroups[0]!:[];
+  const destinationGroups=destinationsByInk?[goals]:!previousTypedBindingLost&&history.destinationGroups?history.destinationGroups:visibleGroups;
   const gateMarks=[...tiles.values()].filter(tile=>tile.gate&&!tile.gate.open)
     .map(tile=>({frame:tile.pixels[0]!,accent:tile.gate!.accent}));
   const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
@@ -1161,6 +1165,8 @@ function linkedTransport(scene:Scene,h:History,o:NativeObservation):Offer|undefi
 
 const arrangementKey=(roster:readonly {ink:number;cell:Cell}[])=>
   JSON.stringify([...roster].sort((a,b)=>a.ink-b.ink).map(actor=>[actor.ink,actor.cell]));
+const destinationOccupancy=(roster:readonly {ink:number;cell:Cell}[], cells:readonly Cell[])=>
+  arrangementKey(roster.filter(actor=>cells.includes(actor.cell)));
 
 function untestedDestinationBinding(scene:Scene,h:History):Record<number,Cell>|undefined {
   const bound=scene.destinationsByInk;
@@ -1168,7 +1174,7 @@ function untestedDestinationBinding(scene:Scene,h:History):Record<number,Cell>|u
 }
 
 function arrangeActors(scene:Scene,h:History):Offer|undefined{
-  const candidates=scene.destinationGroups.filter(group=>group.length===scene.actors.length);
+  const candidates=scene.destinationGroups.filter(group=>group.length>0&&group.length<=scene.actors.length);
   if(scene.actors.length<2||!candidates.length||scene.actors.some(actor=>!observedDirections(h,actor.ink).length))return;
   const goals=new Set(candidates.flat()), occupants=new Set(scene.actors.map(actor=>actor.cell));
   const floor=(cell:Cell)=>{
@@ -1181,7 +1187,7 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
   // The sum of shortest distances to distinct destinations underestimates
   // the cost: it leaves out other actors, selecting controls and their limits.
   const goalDistances=new Map<Cell,Map<number,number>>();
-  const useHeuristic=roster.length>2||!!bound;
+  const useHeuristic=roster.length>2||!!bound||candidates.some(group=>group.length<roster.length);
   if(useHeuristic)for(const goal of goals){
     const distances=new Map([[encode(goal),0]]);
     for(const [cell,length] of distances)for(const axis of cardinal){
@@ -1210,8 +1216,9 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
       const current=useHeuristic?queue.pop()!:queue[index]!;
       if(seen.get(stateKey(current.roster,current.active))!==current.cost)continue;
       if(++inspected>6400)return;
-      const group=candidates.find(cells=>current.roster.every(actor=>bound?actor.cell===bound[actor.ink]:cells.includes(actor.cell)));
-      if(current.step&&group&&!h.arrangements?.[arrangementKey(current.roster)]){
+      const group=candidates.find(cells=>bound?current.roster.every(actor=>actor.cell===bound[actor.ink])
+        :cells.every(cell=>current.roster.some(actor=>actor.cell===cell)));
+      if(current.step&&group&&!h.arrangements?.[destinationOccupancy(current.roster,group)]){
         const route:Step[]=[];
         for(let node:Placement|undefined=current;node?.step;node=node.parent)route.push(node.step);
         route.reverse();
@@ -1221,7 +1228,7 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
         const steps=boundary<0?route:route.slice(0,boundary);
         const evidence=group.flatMap(goal=>accessEvidence(h,goal,route));
         return {...atOpportunity(scene,h,actor,steps,'test_complete_destination_arrangement',960-steps.length,
-          arrangementKey(current.roster),steps.at(-1)!.to!),destinations:group,...(evidence.length?{evidence}:{})};
+          destinationOccupancy(current.roster,group),steps.at(-1)!.to!),destinations:group,...(evidence.length?{evidence}:{})};
       }
       for(const [index,actor] of current.roster.entries())for(const motor of observedDirections(h,actor.ink)){
         const to=next(actor.cell,motor.axis);
@@ -2135,7 +2142,7 @@ function canPlanOnFixedGround(scene:Scene,h:History):boolean {
 }
 
 function bindMeasuredGroundRelay(scene:Scene,h:History):void {
-  if(h.relayField||scene.goals.length!==scene.actors.length||!canPlanOnFixedGround(scene,h))return;
+  if(h.relayField||!scene.goals.length||scene.goals.length>scene.actors.length||!canPlanOnFixedGround(scene,h))return;
   if(!scene.actors.some(actor=>h.roles[actor.ink]?.verifiedPush||h.roles[actor.ink]?.pull)
     ||!Array.from(scene.tiles.values()).some(tile=>tile.object))return;
   h.relayField={floor:measuredGroundFloor(scene,h),goals:scene.goals.map(encode),water:[],waterInks:{},arms:[],plate:null,gates:[],
@@ -2438,8 +2445,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       h.goals=scene.goals;
       if(scene.destinationGroups.length)h.destinationGroups=scene.destinationGroups;
       else if(h.destinationsByInk)delete h.destinationGroups;
-      h.destinationsByInk=scene.destinationsByInk;
-      if(h.transfer&&scene.goals.length>0&&!h.transfer.goalColor){
+      if(scene.destinationsByInk)h.destinationsByInk=scene.destinationsByInk;
+      else delete h.destinationsByInk;
+      if(h.transfer&&scene.goals.length===scene.actors.length&&!h.transfer.goalColor){
         const shades=new Set(scene.goals.map(cell=>scene.tiles.get(cell)!.pixels[0]!));
         if(shades.size===1)h.transfer.goalColor=color(o,[...shades][0]!);
       }
@@ -2624,7 +2632,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
       const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
       if(p.offer.destinations&&p.offer.destinations.every(cell=>after.actors.some(part=>part.cell===cell)))
-        (h.arrangements??={})[arrangementKey(after.actors)]=a.observation_ref;
+        (h.arrangements??={})[destinationOccupancy(after.actors,p.offer.destinations)]=a.observation_ref;
       const control=step.controlTransfer,reflector=step.reflectorMove;
       if(step.platform){
         if(h.platformField&&platformAgreement(after,h,a,h.platformField,step.platform.after))h.platformPlan?.shift();
