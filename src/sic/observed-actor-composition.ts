@@ -17,7 +17,7 @@ import { planConditionalAccess } from './access-policy.ts';
 import { observeTransport, poseId, readTransport, transportState, type TransportMemory, type TransportStep } from './transport-observations.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
-import { emptyBattery, inputKey, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
+import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
   type BatteryDecision, type BatteryMemory, type TestInput } from './element-test-battery.ts';
 
 export const observedActorCompositionId = 'sic_observed_actor_composition';
@@ -1364,6 +1364,7 @@ function recordBatteryOutcome(h: History, before: Scene, after: Scene, b: Native
   if (!h.battery && !decision) return;
   const memory = h.battery ??= observedBattery(h);
   if (!decision) {
+    if (memory.pending?.resumeInput && memory.pending.anchor===batteryState(b)) delete memory.pending;
     recordBatteryEdge(memory,batteryState(b),action,batteryState(a),a.observation_ref);
     return;
   }
@@ -2717,6 +2718,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     id:observedActorCompositionId,
     async propose(o,rows,_,remaining,execution) {
       if (h.epoch!==o.level_epoch) h={...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{})};
+      if(h.battery?.awaitingUndo)observeBatteryRecovery(h.battery,'undo',batteryState(o),o.observation_ref);
       h.available=[...o.available_action_refs];
       if(h.trigger&&!h.available.includes(h.trigger))delete h.trigger;
       if(!h.trigger&&h.shape&&h.transfer?.trigger&&compatibleRoles(o,h.transfer)
@@ -2845,8 +2847,18 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ?{...decision.choice,evidence:[...(decision.choice.evidence??[]),...decision.evidence]}:decision.choice;
       const repeated=usual && repeatedReturns(h.repeatedTransitions,transitionKey(o,usual.steps[0]!.action));
       const openExperiment=!usual || (usual.kind==='test_unmeasured_command_near_object' && usual.steps.length===1);
-      const offer=batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision,
-        repeated??revision?.evidence??[o.observation_ref])??usual;
+      const plannedContact=usual?.kind==='test_observed_object_interaction' && !usual.testsAccessTo?.length
+        && usual.steps.length===1 && usual.steps[0]!.contact!==undefined;
+      const pendingSurvey=h.battery?.pending;
+      const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
+      const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
+      const survey=resumeContact ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
+        repeated??revision?.evidence??[o.observation_ref]);
+      // Before an optional contact, do an outstanding comparison first when its
+      // observed return route preserves the opportunity to make that contact.
+      const preflight=!!survey && plannedContact && !surveyDue && survey.battery.returnCommands!==undefined;
+      if(preflight)survey.battery.resumeInput=inputKey(usual!.steps[0]!.action);
+      const offer=survey && (surveyDue || preflight) ? survey : usual;
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const evidence=[...new Set([o.observation_ref,...(offer.evidence??[]),...(h.relayField?.revisionRelay?h.revisionCause?.evidence??[]:[]),...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
@@ -3218,6 +3230,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       return null;
     },
     stateAfterLevelReset(o,_rows,_entry,cause) {
+      if(h.battery?.pending)observeBatteryRecovery(h.battery,'level_reset',batteryState(o),o.observation_ref);
       if(cause===sicObservedGameOver&&h.terminalMovement){
         return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
           ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
@@ -3238,7 +3251,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     stateAfterActionUndo(entry){
       if(!h.materialLoss)return;
       const recovered=structuredClone(entry as unknown as History);
-      if(h.battery)recovered.battery=structuredClone(h.battery);
+      if(h.battery)recovered.battery={...structuredClone(h.battery),awaitingUndo:true};
       recovered.rejectedLossChoices=[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])];
       recovered.rejectedLossRoutes={...h.rejectedLossRoutes,...(h.materialLoss.route?{[h.materialLoss.route]:h.materialLoss.evidence}:{})};
       if(h.materialLoss.test)recovered.guarded.push(h.materialLoss.test);

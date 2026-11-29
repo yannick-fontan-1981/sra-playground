@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { emptyBattery, inputKey, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
+import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
   type TestInput } from '../src/sic/element-test-battery.ts';
 
 const input = (action_ref:string,risk:TestInput['risk'],inverse?:string):TestInput => ({
@@ -15,6 +15,7 @@ test('plans the verifiably reversible test before a guessed inverse or a materia
   recordBatteryEdge(m,'A',use.command,'B','obs-1');
   recordBatteryEdge(m,'B',back.command,'A','obs-2');
   const first=planElementTest(m,'A',inputs,7,true,['start'])!;
+  assert.equal(planElementTest(m,'A',inputs,2,true,['start']),undefined);
   assert.deepEqual(first.command,use.command);
   assert.equal(first.alternatives,2);
   assert.equal(first.recovery,'witnessed_return_from_predicted_outcome');
@@ -32,6 +33,7 @@ test('plans the verifiably reversible test before a guessed inverse or a materia
   const last=planElementTest(m,'A',inputs,1,true,[])!;
   assert.deepEqual(last.command,push.command);
   assert.equal(last.recovery,'return_unproven_may_require_undo_or_level_reset');
+  assert.deepEqual(last.fallback,['undo_if_checkpoint_available','reset_and_replay_if_level_recoverable']);
   assert.deepEqual(JSON.parse(JSON.stringify(last)),last);
   assert.deepEqual(JSON.parse(JSON.stringify(m)),m);
 });
@@ -78,4 +80,16 @@ test('an unreadable return stays inconclusive when the scene is restored; a conf
   const result=m.rows.A!.results[inputKey(use.command)]!;
   assert.equal(result.evidence,'observed');
   assert.equal(result.counterexample,'conflicting');
+});
+
+test('a reset to level entry still requires a route back to the experiment; undo must restore the exact reference',()=>{
+  const m=emptyBattery(), inputs=[use,push], trial=planElementTest(m,'anchor',inputs,6,true,[])!;
+  recordElementTest(m,trial,'anchor','blocked','moved',['load'],inputs,['load:changed']);
+  recordBatteryEdge(m,'entry',move.command,'anchor','path');
+  observeBatteryRecovery(m,'level_reset','entry','reset');
+  assert.equal(m.lastRecovery!.restored,false);
+  assert.deepEqual(planElementTest(m,'entry',[move],4,false,[])!.command,move.command);
+  observeBatteryRecovery(m,'undo','anchor','restored');
+  assert.equal(m.lastRecovery!.restored,true);
+  assert.deepEqual(planElementTest(m,'anchor',inputs,4,false,[])!.command,push.command);
 });

@@ -20,7 +20,9 @@ type Row = {
 export type BatteryMemory = {
   rows: Record<string, Row>;
   edges: Record<string, Record<string, { command: NativeCommand; to: string; evidence: string; contradicted?: boolean }>>;
-  pending?: { anchor: string; inverse?: NativeCommand; at: string; recovery: string; condition?: Comparison['condition'] };
+  pending?: { anchor: string; inverse?: NativeCommand; at: string; recovery: string; condition?: Comparison['condition']; resumeInput?: string };
+  awaitingUndo?: true;
+  lastRecovery?: { method:'undo'|'level_reset'; anchor:string; reference:string; restored:boolean };
 };
 export type BatteryDecision = {
   phase: 'measure' | 'return';
@@ -32,9 +34,11 @@ export type BatteryDecision = {
   recovery: string;
   alternatives: number;
   returnCommands?: number;
+  fallback?: readonly ['undo_if_checkpoint_available','reset_and_replay_if_level_recoverable'];
   evidence: string[];
   inverse?: NativeCommand;
   comparison?: Comparison;
+  resumeInput?: string;
 };
 export const emptyBattery = (): BatteryMemory => ({ rows: {}, edges: {} });
 export const inputKey = (c: NativeCommand) => JSON.stringify([c.action_ref, Object.entries(c.data).sort()]);
@@ -69,7 +73,7 @@ export function planElementTest(m: BatteryMemory, state: string, inputs: TestInp
     const inverse = remaining > 1 && pending.at === state ? inputs.find(input =>
       pending.inverse && inputKey(input.command) === inputKey(pending.inverse)) : undefined;
     // Use the second condition only if we can also afford an attempted return.
-    const contrast = pending.condition && pending.at === state && remaining >= 3 &&
+    const contrast = !pending.resumeInput && pending.condition && pending.at === state && remaining >= 3 &&
       (route || inverse) && inputs.find(input => {
         const key = inputKey(input.command), predicted = m.edges[state]?.[key];
         return input.risk === 'clear_step' && anchorRow?.results[key] && !anchorRow.results[key]!.counterexample
@@ -97,29 +101,53 @@ export function planElementTest(m: BatteryMemory, state: string, inputs: TestInp
   const row = m.rows[state];
   const open = inputs.filter(input => {
     const key=inputKey(input.command);
-    return !row?.results[key] && !row?.inconclusive?.[key];
+    const previous=m.edges[state]?.[key];
+    return !row?.results[key] && !row?.inconclusive?.[key] && !(previous?.to===state && !previous.contradicted);
   }).map(input => {
     const edge = m.edges[state]?.[inputKey(input.command)];
     const route = edge && !edge.contradicted && (edge.to === state ? []
-      : returnPath(m,edge.to,state,remaining - 1));
+      : returnPath(m,edge.to,state,Infinity));
     return { input, cost:Array.isArray(route) ? route.length : undefined,
       refs:Array.isArray(route) ? [edge!.evidence,...route.map(e=>e.evidence)] : [] };
   });
   open.sort((a,b) => (a.cost ?? Infinity) - (b.cost ?? Infinity) || riskOrder[a.input.risk] - riskOrder[b.input.risk]);
   const chosen = open[0], next = chosen?.input;
   if (!chosen || !next || (open.length > 1 && remaining === 1)) return;
+  if (open.length > 1 && chosen.cost!==undefined && remaining < chosen.cost + 2) return;
   return {
     phase: 'measure', from:state, anchor: state, command: next.command, prediction: next.prediction,
     recovery: chosen.cost!==undefined ? 'witnessed_return_from_predicted_outcome' : next.inverse ? 'inverse_to_verify_against_reference'
       : 'return_unproven_may_require_undo_or_level_reset',
+    ...(chosen.cost===undefined && !next.inverse
+      ? {fallback:['undo_if_checkpoint_available','reset_and_replay_if_level_recoverable'] as const} : {}),
     ...(next.inverse ? {inverse:next.inverse} : {}), alternatives: open.length - 1,
     ...(chosen.cost!==undefined ? {returnCommands:chosen.cost} : {}), evidence:[...evidence,...chosen.refs],
   };
 }
 
+export function observeBatteryRecovery(m: BatteryMemory, method:'undo'|'level_reset', state:string, reference:string) {
+  delete m.awaitingUndo;
+  const p = m.pending;
+  if (!p) return;
+  const restored = state === p.anchor;
+  m.lastRecovery = {method,anchor:p.anchor,reference,restored};
+  m.pending = {anchor:p.anchor,at:state,...(p.resumeInput ? {resumeInput:p.resumeInput} : {}),recovery:restored ? 'reference_restored'
+    : method==='level_reset' ? 'reset_observed_replay_to_reference_still_needed' : 'undo_did_not_restore_reference'};
+}
+
+function batteryRow(m:BatteryMemory, state:string, elements:string[], inputs:TestInput[]):Row {
+  if (m.rows[state]) return m.rows[state];
+  const row:Row={elements,inputs:inputs.map(i=>inputKey(i.command)),results:{}};
+  for (const key of row.inputs) {
+    const edge=m.edges[state]?.[key];
+    if (edge?.to===state && !edge.contradicted) row.results[key]={after:state,evidence:edge.evidence,changes:[]};
+  }
+  return m.rows[state]=row;
+}
+
 export function recordInterruptedTest(m: BatteryMemory, decision: BatteryDecision,
   evidence: string, reason: string, elements: string[], inputs: TestInput[]) {
-  const row=m.rows[decision.from] ??= {elements,inputs:inputs.map(i=>inputKey(i.command)),results:{}};
+  const row=batteryRow(m,decision.from,elements,inputs);
   (row.inconclusive ??= {})[inputKey(decision.command)]={evidence,reason};
   m.pending={anchor:decision.anchor,at:decision.from,recovery:'reference_must_be_reobserved_after_undo_or_reset'};
 }
@@ -145,13 +173,14 @@ export function recordElementTest(m: BatteryMemory, decision: BatteryDecision, s
     }
     return;
   }
-  const row = m.rows[state] ??= { elements, inputs: inputs.map(i => inputKey(i.command)), results: {} };
+  const row = batteryRow(m,state,elements,inputs);
   const key = inputKey(decision.command), prior = row.results[key];
   const baseline = decision.comparison && m.rows[decision.comparison.anchor]?.results[key];
   row.results[key] = { after, evidence, changes, ...(prior && prior.after !== after ? { counterexample: prior.evidence } : {}),
     ...(baseline && decision.comparison ? {comparison:{...decision.comparison,
       sameVisibleChanges: changes.length===baseline.changes.length && changes.every(x=>baseline.changes.includes(x))}} : {}) };
   m.pending = { anchor: decision.anchor, at: after,
+    ...(decision.resumeInput ? {resumeInput:decision.resumeInput} : {}),
     ...(!decision.comparison && condition ? {condition,...(decision.inverse ? {inverse:decision.inverse} : {})} : {}),
     recovery: after === decision.anchor ? 'reference_preserved' : condition && decision.inverse && !decision.comparison
       ? 'inverse_requires_confirmation' : 'no_verified_return_may_require_undo_or_level_reset' };
