@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { composePlan } from '../../src/sic/effect-composer.ts';
+import { composePlan } from './frozen-effect-composer.ts';
 import { enabledActions, initialState, isGoal, observationKey, observe, predicate, publicProblem,
   stateKey, stepState } from './runtime.mjs';
 
@@ -12,7 +12,7 @@ export const frozenSource = Object.freeze({
 });
 
 // Fail closed if an experiment silently compares against a changed historical module.
-const source = readFileSync(new URL('../../src/sic/effect-composer.ts', import.meta.url));
+const source = readFileSync(new URL('./frozen-effect-composer.ts', import.meta.url));
 const blob = createHash('sha1').update(`blob ${source.length}\0`).update(source).digest('hex');
 if (blob !== frozenSource.gitBlob) throw new Error(`Frozen composePlan changed: ${blob}`);
 
