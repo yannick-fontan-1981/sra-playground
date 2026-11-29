@@ -8,22 +8,32 @@ const { values } = parseArgs({ options: {
   start: { type: 'string', default: '0' },
   count: { type: 'string', default: '10000' },
   mode: { type: 'string', default: 'guided' },
+  roles: { type: 'string', default: '5' },
+  effects: { type: 'string', default: '5' },
 } });
 const start = Number(values.start), count = Number(values.count), useBound = values.mode === 'guided';
-const roleCount = 5, consumerCount = 5;
+const roleCount = Number(values.roles), consumerCount = Number(values.effects);
+assert.ok(Number.isInteger(roleCount) && roleCount >= 3 && roleCount <= 6);
+assert.ok(Number.isInteger(consumerCount) && consumerCount >= 3 && consumerCount <= 6);
 const producers = (1 << roleCount) - 1, complete = (1 << (roleCount + consumerCount)) - 1;
 const signal = 1 << (roleCount + consumerCount), hold = signal << 1;
 const space = producers ** consumerCount;
 assert.ok(Number.isSafeInteger(start) && Number.isSafeInteger(count) && start >= 0 && count > 0 && start + count <= space);
 assert.ok(['guided', 'breadth'].includes(values.mode));
 
-const sourceRoles = ['control', 'actor', 'hold', 'support', 'reflector'];
-const consumerRoles = ['measure', 'cross', 'handoff', 'reorient', 'project'];
+const sourceRoles = ['control', 'actor', 'hold', 'support', 'reflector', 'material'].slice(0, roleCount);
+const consumerRoles = ['measure', 'cross', 'handoff', 'reorient', 'project', 'release'].slice(0, consumerCount);
 const families = ['support_during_motion', 'select_then_prove', 'delayed_return', 'release_after_transfer'];
+function gcd(a, b) {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+let stride = 51121;
+while (gcd(stride, producers) !== 1) stride++;
 function buildGraph(index) {
-  // Each digit changes a consumer's incoming dependencies. This permutation
-  // traverses all the matrices without replacement (51121 is coprime to 31).
-  let number = (17_336_129 + 51121 * index) % space;
+  // A coprime stride permutes the real dependency matrices without replacement.
+  assert.ok(Number.isSafeInteger(stride * index + 17_336_129));
+  let number = (17_336_129 + stride * index) % space;
   const requirements = consumerRoles.map(() => {
     const mask = 1 + (number % producers);
     number = Math.floor(number / producers);
@@ -124,7 +134,7 @@ function compare(spec) {
     let observed = initial;
     for (const { action, after } of plan.effects) {
       if (action.kind === 'use' && (observed & producers) !== producers) early = true;
-      const ordinal = action.kind === 'acquire' ? action.i : action.kind === 'use' ? roleCount + action.i : 10;
+      const ordinal = action.kind === 'acquire' ? action.i : action.kind === 'use' ? roleCount + action.i : roleCount + consumerCount;
       executionOrder = executionOrder * 16 + ordinal + 1;
       observed = play(spec, observed, action);
       if (observed !== after) { invalid = true; break; }
@@ -163,5 +173,5 @@ for (let i = start; i < start + count; ++i) {
   if (result.won) orders.add(result.executionOrder);
 }
 const source = createHash('sha256').update(readFileSync(new URL('../src/sic/effect-composer.ts', import.meta.url))).digest('hex');
-console.log(JSON.stringify({ start, count, mode: values.mode, source, matrixDigest: sha.digest('hex'),
+console.log(JSON.stringify({ start, count, roles: roleCount, effects: consumerCount, mode: values.mode, source, matrixDigest: sha.digest('hex'),
   unique: used.size, mustInterleave, uniqueOrders: orders.size, degreeDistribution, counts, wallMs: Math.round(performance.now() - began) }));
