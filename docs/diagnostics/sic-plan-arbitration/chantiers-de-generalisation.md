@@ -225,6 +225,10 @@ Sur un second terrain de test, deux charges bloquent successivement le trajet. �
 
 Le moteur `0db3c6fe` passe les 47 tests ciblés, le témoin EVAS et les cinq premiers niveaux de SS08 avec les mêmes résultats. La campagne autonome donne encore **0/136**. Dans un sondage de cinq parties arrêté à 32 commandes, 66 des 112 appels au fournisseur d'acteurs ont un but reconnu, 15 ont un effet de charge mesuré et un seul satisfait l'ancien critère de terrain fixe. Le nouveau calcul borne la composition à la partie ordinaire d'une scène. Il exclut les marques de pression, passages contrôlés et réflecteurs des déplacements qu'il projette. Le témoin aux deux charges est également rejoué avec un passage fermé et une marque sans rapport avec le trajet. [Campagne complète](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46204084832)
 
+Sur `2ae112d5`, le même sondage donne 82 appels admissibles au calcul du terrain fixe et 27 avec un effet de charge mesuré. Le nombre d'appels avec un but reconnu reste à 66 sur 112. Aucune des cinq parties ne propose encore un trajet complet au moyen de cette composition dans les 32 premiers gestes. Le travail suivant est de relier une expérience à l'effet qui manque encore à une composition, y compris quand une marque doit être tenue ou que sa réponse demande plusieurs observations. [Rejeu de la cohorte](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46204384968)
+
+Sur cette révision, TypeScript et les 48 tests ciblés passent. Le témoin EVAS reproduit la divergence à la dix-huitième commande et les 20 contre 30 gestes. Le rejeu SS08 depuis N1 reproduit les cinq gains en 241 gestes, avec un plafond égal de 80 gestes par niveau. Le reçu de la campagne SS09–SS25 confirme **0/136**. Les 17 jeux épuisent chacun 160 commandes au premier niveau.
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic
