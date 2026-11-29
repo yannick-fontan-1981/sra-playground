@@ -112,7 +112,8 @@ export function planElementTest(m: BatteryMemory, state: string, inputs: TestInp
     phase: 'measure', from:state, anchor: state, command: next.command, prediction: next.prediction,
     recovery: chosen.cost!==undefined ? 'witnessed_return_from_predicted_outcome' : next.inverse ? 'inverse_to_verify_against_reference'
       : 'return_unproven_may_require_undo_or_level_reset',
-    inverse: next.inverse, alternatives: open.length - 1, returnCommands:chosen.cost, evidence:[...evidence,...chosen.refs],
+    ...(next.inverse ? {inverse:next.inverse} : {}), alternatives: open.length - 1,
+    ...(chosen.cost!==undefined ? {returnCommands:chosen.cost} : {}), evidence:[...evidence,...chosen.refs],
   };
 }
 
@@ -150,8 +151,8 @@ export function recordElementTest(m: BatteryMemory, decision: BatteryDecision, s
   row.results[key] = { after, evidence, changes, ...(prior && prior.after !== after ? { counterexample: prior.evidence } : {}),
     ...(baseline && decision.comparison ? {comparison:{...decision.comparison,
       sameVisibleChanges: changes.length===baseline.changes.length && changes.every(x=>baseline.changes.includes(x))}} : {}) };
-  m.pending = { anchor: decision.anchor, at: after, inverse: !decision.comparison && condition ? decision.inverse : undefined,
-    condition: decision.comparison ? undefined : condition,
+  m.pending = { anchor: decision.anchor, at: after,
+    ...(!decision.comparison && condition ? {condition,...(decision.inverse ? {inverse:decision.inverse} : {})} : {}),
     recovery: after === decision.anchor ? 'reference_preserved' : condition && decision.inverse && !decision.comparison
       ? 'inverse_requires_confirmation' : 'no_verified_return_may_require_undo_or_level_reset' };
 }

@@ -32,6 +32,8 @@ test('plans the verifiably reversible test before a guessed inverse or a materia
   const last=planElementTest(m,'A',inputs,1,true,[])!;
   assert.deepEqual(last.command,push.command);
   assert.equal(last.recovery,'return_unproven_may_require_undo_or_level_reset');
+  assert.deepEqual(JSON.parse(JSON.stringify(last)),last);
+  assert.deepEqual(JSON.parse(JSON.stringify(m)),m);
 });
 
 test('rejects a contradicted path and a failed inverse without pretending the reference was restored',()=>{

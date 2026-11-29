@@ -201,11 +201,13 @@ for (const fixture of [
   assert.equal(trial?.offer.battery?.phase,'measure');
   assert.ok(trial.offer.battery.alternatives>0);
   assert.ok(trial.offer.battery.prediction);
+  assert.deepEqual(JSON.parse(JSON.stringify(trial.offer.battery)),trial.offer.battery);
   assert.ok((await family.before(trial,0,entry.packet,observation)).admitted);
   game.perform(trial.actions[0]!);
   const after=await game.observed();
   await family.record(observation,after.observation,trial.actions[0]!,entry.packet.frame_rows,after.packet.frame_rows,trial,0,[]);
   const memory=family.state().battery!;
+  assert.deepEqual(JSON.parse(JSON.stringify(memory)),memory);
   const row=memory.rows[trial.offer.battery.from]!;
   assert.ok(row.elements.filter(element=>element.startsWith('actor@')).length>=2);
   assert.ok(row.elements.some(element=>element.startsWith('load@')));
