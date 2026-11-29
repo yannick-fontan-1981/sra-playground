@@ -58,3 +58,11 @@ Le banc de géométrie appelle la même reconnaissance visuelle et le même plan
 | `e470714f` | 2/8 | 1/128, SS14 N1 |
 
 La version `e470714f` reproduit également SS08 **8/8 en 393 gestes**, avec la même empreinte cumulée que le cycle 6. Elle est qualifiée séparément sur les deux nouvelles familles simulées. Le gain natif de ce lot porte sur le jeu de développement. Les 16 jeux réservés conservent leurs scores. [Campagne de priorité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46291895226) · [Campagne de coopération](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46292370754) · [Continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46292684298)
+
+## Troisième articulation · Phases masquées et traversée par réflexion
+
+Dans SS09 N3, une politique de mouvement conjoint permet d’actionner successivement trois commandes. Le premier prototype s’arrête après trois gestes joués. Le contrôle est encore visible et la forme des acteurs concorde, mais une pièce couvre le pictogramme de la porte à mesurer. La reprise conserve ce qui a été effectivement observé. Elle compare toutes les commandes maintenues avant et après et mesure la seule phase de porte alors visible. L’état masqué antérieur reste une hypothèse dans le plan. Un autre essai sépare le matériau que peut traverser un rayon du support dont un corps a besoin pour atterrir.
+
+La révision `2c260612` gagne depuis N1 **130, 35 puis 49 gestes**. N4 atteint son plafond de 160 et le total est **3/8 en 374 gestes autorisés**. La préparation, la réflexion et le franchissement sont choisis par SIC. Un diagnostic hors moteur, exécuté sur la physique du jeu, a servi à isoler les interactions possibles. Il ne fournit aucune commande au moteur autonome.
+
+Le contrôle optique présente 4 096 cas composés, avec des rayons transparents ou obstrués, des arrivées sans support et des portes dans chacun des états. Les orientations, longueurs, positions et la dispersion des cases transparentes varient. Les 4 096 résultats du noyau correspondent au contrat de l’épreuve. Les transitions déjà vérifiées alimentent le prochain plan, dont la projection doit encore être compatible avec la vue courante. [Campagne du moteur à trois niveaux](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46293924297)
