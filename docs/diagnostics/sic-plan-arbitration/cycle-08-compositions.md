@@ -48,3 +48,18 @@ La révision resserrée d33719e9 confirme 4/8 depuis N1 et s'arrête au budget d
 Le contrôle de continuité a aussi exposé un défaut du banc historique P07/P09. Il vérifiait par empreinte un composeur censé rester figé, mais l'importait depuis les sources actives. Le banc pointe maintenant sur une copie vérifiée octet pour octet du blob historique f54a624a. Les 16 tests P07/P09 et du banc récursif passent. Cette correction ne touche aucune source d'exécution SIC.
 
 Les 53 tests locaux du composeur et des compositions d'acteurs passent sur le moteur resserré. [Nouvelle campagne de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46302894933)
+
+## Transfert sur SS10 à SS25
+
+Le moteur de résolution du cycle 8, fixé à `2f4176de`, a rejoué les 16 jeux depuis N1 en SIC avec un worker, 160 gestes et 180 secondes actives par niveau. Le catalogue, les actifs et le lanceur concordent avec la référence `c43756a9`. Le SHA de campagne `5ea64414` ajoute seulement le workflow d'évaluation. [Campagne du cycle 8](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46306056260) · [Campagne de référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46295490965)
+
+| Jeux | Niveaux gagnés avant | Niveaux gagnés après | Gestes joués par jeu |
+| --- | ---: | ---: | ---: |
+| SS10, SS11, SS12, SS13 | 0/8 chacun | 0/8 chacun | 160 chacun |
+| SS14 | 1/8 | 1/8 | 228 |
+| SS15, SS16, SS17, SS18, SS19, SS20, SS21, SS22, SS23, SS24, SS25 | 0/8 chacun | 0/8 chacun | 160 chacun |
+| **Total** | **1/128** | **1/128** | **2 628** |
+
+Aucune victoire ajoutée ou perdue. Les 16 empreintes de trajectoire exportées et les 16 nombres de gestes concordent avec la référence. SS14 gagne N1 en 68 gestes, puis atteint le plafond au N2. Tous les autres atteignent le plafond au N1. Les campagnes ont donc effectivement atteint 17 niveaux sur les 128 comptés. Les résultats n'établissent aucun gain de transfert natif sur cette réserve.
+
+La campagne termine ses 16 rejeux et son agrégat en 2 min 47 s, avec un pic de 16 lots et 14 min 32 s de rejeu cumulé. Le manifeste agrégé a pour SHA-256 `38136208fcd89e72910e66ef20ee81bc94a3d4adea4a2be5a84f5c098b26398a`. La continuité standard du même arbre de sources est verte à 28/28. [Continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46302894933)
