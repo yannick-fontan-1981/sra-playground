@@ -1,0 +1,414 @@
+{
+  "engine": "85f51694d105ea7104109df83ceae686737e2972",
+  "sourceTree": "3962d049cb2b6909b4086423f7d44bf75e582bb3",
+  "protocol": {
+    "game": "SS08",
+    "start": 1,
+    "target": 8,
+    "mode": "sic",
+    "workers": 1,
+    "actionsPerLevel": 160,
+    "activeTimeMsPerLevel": 180000
+  },
+  "referenceActive": {
+    "engine": "80d7c8a247969f962caac3c1068ac9442fd0ed17",
+    "levels": 7,
+    "actions": 490,
+    "reason": "level_wall_time_budget",
+    "stages": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 32,
+        "activeMs": 12706,
+        "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 51,
+        "activeMs": 20124,
+        "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 59,
+        "activeMs": 35303,
+        "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 66,
+        "activeMs": 28395,
+        "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 33,
+        "activeMs": 16800,
+        "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 46,
+        "activeMs": 29073,
+        "prefixHash": "9a5e768e7b4aceb9d2d389c3ceab41d3170668342b0d9cb26c2f90f57a87636f"
+      },
+      {
+        "level": 7,
+        "won": true,
+        "actions": 69,
+        "activeMs": 76719,
+        "prefixHash": "5cb4e578edf1218698f022fbce1f478590ed24eeef4b46dde4039fa359840cdc"
+      },
+      {
+        "level": 8,
+        "won": false,
+        "actions": 134,
+        "activeMs": null,
+        "prefixHash": null
+      }
+    ],
+    "trace": null
+  },
+  "referenceBattery": {
+    "engine": "6cf4e8761908104690c9aa0c5c70c028240617c7",
+    "historicalLevel7": {
+      "experiments": 32,
+      "configurations": 6,
+      "exactRestorations": 14
+    }
+  },
+  "initialMerge": {
+    "engine": "04e150a11230c38767d6a8e992ab28aebcecc2c0",
+    "levels": 6,
+    "actions": 449,
+    "authority": 449,
+    "recoveries": {
+      "reset": 2,
+      "undo": 3
+    },
+    "reason": "level_action_budget",
+    "trace": "912506b6f471629d1659078e264a2312d3ba75c24190621c4a9e472e44ff21ac",
+    "stages": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "activeMs": 8258,
+        "prefixHash": "aaba4fd56775d98af92c46417b3a77c89bdd161ac4cc18c2669d2f4d24451592"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 51,
+        "activeMs": 11163,
+        "prefixHash": "74273fdc5e76f683d233c8ce97a2ce75e5647c58cf0e72c0f15a85acd1715c5c"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 59,
+        "activeMs": 19220,
+        "prefixHash": "7b251fc1e5472ad06b2f7941a66cb9d7187df178954c3270da25af9dcdb24ee9"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 66,
+        "activeMs": 16365,
+        "prefixHash": "a4da24db12b7d201adf2a66b0644a892daf1390ceea7676e66911d15c4090a34"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 33,
+        "activeMs": 9103,
+        "prefixHash": "9f815090bda58ed1c0642e2c22c84655a32994449741d7c758609a8a9dcd5537"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 46,
+        "activeMs": 16453,
+        "prefixHash": "6ec6b1cb2e592d9244c70ba8fe17fa725fce143f864e17cc791f1e79360c7e0e"
+      },
+      {
+        "level": 7,
+        "won": false,
+        "actions": 160,
+        "activeMs": 99184,
+        "prefixHash": "912506b6f471629d1659078e264a2312d3ba75c24190621c4a9e472e44ff21ac"
+      }
+    ],
+    "executionSeries": {
+      "count": 56,
+      "commands": 258,
+      "largest": 16
+    }
+  },
+  "candidate": {
+    "levels": 8,
+    "actions": 393,
+    "authority": 393,
+    "recoveries": {
+      "reset": 1,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "trace": "287c88acf7c8d781b57a5ab7b9b63baa60efbf867a291a4629045841ad077d05",
+    "stages": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "activeMs": 12895,
+        "prefixHash": "aaba4fd56775d98af92c46417b3a77c89bdd161ac4cc18c2669d2f4d24451592"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 51,
+        "activeMs": 17984,
+        "prefixHash": "74273fdc5e76f683d233c8ce97a2ce75e5647c58cf0e72c0f15a85acd1715c5c"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 59,
+        "activeMs": 27546,
+        "prefixHash": "7b251fc1e5472ad06b2f7941a66cb9d7187df178954c3270da25af9dcdb24ee9"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 66,
+        "activeMs": 23606,
+        "prefixHash": "3df1b352ae70c611c6098ff9e9b2fa0b63dd6c0c9d018b9ac7acdb8e88a3304c"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 33,
+        "activeMs": 11978,
+        "prefixHash": "6bf2a675377f74f489a87d16b7ff46390196eb8ed83ae03b10f04be1ab36e751"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 46,
+        "activeMs": 20503,
+        "prefixHash": "278c67bc7c034b00a3edc81110434fd45d14b1d56c77ad8348787838874697ff"
+      },
+      {
+        "level": 7,
+        "won": true,
+        "actions": 66,
+        "activeMs": 67759,
+        "prefixHash": "d5f1b40430aea80dba77a168cc1b1dcf5f0f4f10ab4628f701c6ca325b29643a"
+      },
+      {
+        "level": 8,
+        "won": true,
+        "actions": 38,
+        "activeMs": 18211,
+        "prefixHash": "287c88acf7c8d781b57a5ab7b9b63baa60efbf867a291a4629045841ad077d05"
+      }
+    ],
+    "executionSeries": {
+      "count": 55,
+      "commands": 288,
+      "largest": 16
+    },
+    "matchingReplaysBeforeFinalMetadata": {
+      "6b21a7cc17160c275954f30310615a426d1f9c4b": "287c88acf7c8d781b57a5ab7b9b63baa60efbf867a291a4629045841ad077d05",
+      "92aa7a4203a6036bdabae31e6b7f47c5b94b5972": "287c88acf7c8d781b57a5ab7b9b63baa60efbf867a291a4629045841ad077d05",
+      "1103be696aac22d06c29235f292b4078d2035769": "287c88acf7c8d781b57a5ab7b9b63baa60efbf867a291a4629045841ad077d05"
+    }
+  },
+  "nativeContrast": {
+    "plan": {
+      "kind": "offer",
+      "r": 359,
+      "completed": 7,
+      "reason": "test_reachable_pressure_composition",
+      "usual": "test_reachable_pressure_composition",
+      "battery": false,
+      "comparison": "actor_position_planned",
+      "command": "ACTION3",
+      "gateLaws": 0,
+      "relay": true,
+      "pending": false,
+      "hypotheses": [
+        "effect_limited_to_the_actor",
+        "control_changes_a_distant_element"
+      ]
+    },
+    "reference": {
+      "kind": "reference",
+      "r": 360,
+      "completed": 7,
+      "command": "ACTION3",
+      "witnesses": 1,
+      "distant": 0,
+      "hypotheses": [
+        "effect_limited_to_the_actor",
+        "control_changes_a_distant_element"
+      ]
+    },
+    "comparison": {
+      "kind": "controlled_result",
+      "r": 361,
+      "completed": 7,
+      "command": "ACTION3",
+      "comparison": {
+        "anchor": "[\"84341c71c030271a\",[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+        "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:360:frame:a2ec7e765419ece2",
+        "condition": "actor_position",
+        "sameVisibleChanges": false
+      },
+      "witnesses": 7,
+      "distant": 6,
+      "hypotheses": [
+        "effect_limited_to_the_actor",
+        "control_changes_a_distant_element"
+      ]
+    },
+    "releaseDecision": {
+      "kind": "offer",
+      "r": 361,
+      "completed": 7,
+      "reason": "verify_distant_response_on_releasing_control",
+      "usual": "verify_distant_response_on_releasing_control",
+      "battery": false,
+      "command": "ACTION1",
+      "gateLaws": 0,
+      "relay": false,
+      "pending": true
+    },
+    "releaseResult": {
+      "kind": "physical_return",
+      "r": 362,
+      "completed": 7,
+      "method": "physical_return",
+      "restored": false,
+      "gateLaws": 1
+    },
+    "newSubgoal": {
+      "kind": "offer",
+      "r": 362,
+      "completed": 7,
+      "reason": "prepare_reserved_loads_and_hold_crossing",
+      "usual": "prepare_reserved_loads_and_hold_crossing",
+      "battery": false,
+      "command": "ACTION1",
+      "gateLaws": 1,
+      "relay": true,
+      "pending": true
+    },
+    "officialCommandLog": [
+      {
+        "levelAction": 3,
+        "globalAction": 358,
+        "action": 3,
+        "changedPixels": 10,
+        "frames": 3,
+        "levelsCompletedAfter": 7,
+        "strategy": "test_reachable_pressure_composition",
+        "proposalReason": "compare the same command at two distances to test local and distant effects, then verify what releasing the control restores"
+      },
+      {
+        "levelAction": 4,
+        "globalAction": 359,
+        "action": 3,
+        "changedPixels": 31,
+        "frames": 6,
+        "levelsCompletedAfter": 7,
+        "strategy": "test_reachable_pressure_composition",
+        "proposalReason": "compare the same command at two distances to test local and distant effects, then verify what releasing the control restores"
+      },
+      {
+        "levelAction": 5,
+        "globalAction": 360,
+        "action": 1,
+        "changedPixels": 16,
+        "frames": 4,
+        "levelsCompletedAfter": 7,
+        "strategy": "verify_distant_response_on_releasing_control",
+        "proposalReason": "verify distant response on releasing control"
+      },
+      {
+        "levelAction": 6,
+        "globalAction": 361,
+        "action": 1,
+        "changedPixels": 10,
+        "frames": 3,
+        "levelsCompletedAfter": 7,
+        "strategy": "prepare_reserved_loads_and_hold_crossing",
+        "proposalReason": "prepare reserved loads and hold crossing"
+      }
+    ]
+  },
+  "reserve": {
+    "scope": "battery_planner_simulator",
+    "resultSHA256": "e87ebc6b0c67e2ad2fa70b8ec8de467f3b5668004c65e262d070ef9a59b28022",
+    "seed": 1600812623,
+    "results": {
+      "selected_actor": {
+        "cases": 512,
+        "reference": 107,
+        "candidate": 257,
+        "gained": 150,
+        "lost": 0,
+        "referenceUnsafe": 0,
+        "candidateUnsafe": 0,
+        "referenceProbes": 107,
+        "candidateProbes": 257
+      },
+      "actor_position": {
+        "cases": 512,
+        "reference": 89,
+        "candidate": 235,
+        "gained": 146,
+        "lost": 0,
+        "referenceUnsafe": 0,
+        "candidateUnsafe": 0,
+        "referenceProbes": 89,
+        "candidateProbes": 235
+      }
+    }
+  },
+  "qualification": {
+    "typecheck": "passed",
+    "targeted": {
+      "tests": 51,
+      "pass": 51,
+      "fail": 0
+    },
+    "continuityRun": 46283049559,
+    "historicalCatalogueRun": 46283050254,
+    "excludedReservedGames": [
+      "SS09",
+      "SS10",
+      "SS11",
+      "SS12",
+      "SS13",
+      "SS14",
+      "SS15",
+      "SS16",
+      "SS17",
+      "SS18",
+      "SS19",
+      "SS20",
+      "SS21",
+      "SS22",
+      "SS23",
+      "SS24",
+      "SS25"
+    ]
+  }
+}

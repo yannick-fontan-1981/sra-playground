@@ -1,5 +1,9 @@
 # Quels chantiers de généralisation pour SIC Fallback ?
 
+## Cycle 6 · Expériences comparables et reprise après mesure
+
+SS08 est résolu depuis N1 sur `85f51694` avec 393 gestes. N7 passe de 69 à 66 gestes et N8 est gagné en 38. En N8, SIC prépare le contraste entre un effet local et un effet à distance, observe la différence, contrôle le retour partiel et exploite la relation appui–porte pour traverser. La réserve fraîche de deux familles passe de 196 à 492 contrastes conclus sur 1 024 à budget égal. L’articulation suivante porte sur les explications temporelles concurrentes à image finale identique. [Bilan et reproduction](cycle-06-batterie.md)
+
 ## Cycle 5 · Révision du sous-but et reprise d’un trajet réellement bloqué
 
 SS08 N7 gagné deux fois en 69 gestes sur `80d7c8a2`. N8 reste ouvert à chaud et à froid. La réserve fraîche passe de 1 024 à 2 957 réussites sur 3 072 situations. Les 107 et la continuité de ce SHA sont en qualification. [Rapport du cycle et reçus](cycle-05-revision.md)
