@@ -930,7 +930,8 @@ for(const unresponsive of [false,true])test('a pressure experiment '+(unresponsi
   }
 });
 
-test('reuses a measured push to compose access through two sequential obstacles on a different level',async()=>{
+for(const withControls of [false,true])test('reuses a measured push to compose access through two sequential obstacles '+
+  (withControls?'beside an unrelated pressure gate':'on a different level'),async()=>{
   const learned=await study(habitat(3,[9,10],directions,'activation'),10);
   const family=createObservedActorComposition();
   family.restore(learned.state);
@@ -951,6 +952,7 @@ test('reuses a measured push to compose access through two sequential obstacles 
   assert.ok(acquired);
   const walls:Point[]=[...firstWall,[5,4],[5,6],...[1,2,3,4,7,8,9].map((y):Point=>[6,y])];
   const target=habitat(3,[9,10],directions,'activation',{level:3,walls,
+    ...(withControls?{pressure:[8,9] as Point,pressureGate:{cell:[8,1] as Point}}:{}),
     loadPositions:[[4,3],[6,5]],destinationGroups:[[[7,6],[7,8]]]});
   const withoutPush=createObservedActorComposition();
   const memory=structuredClone(family.state());
@@ -966,6 +968,12 @@ test('reuses a measured push to compose access through two sequential obstacles 
     assert.ok(plan);
     if(attempt===0){
       assert.ok(plan.offer.evidence?.includes(acquired));
+      if(withControls){
+        assert.ok(family.state().plates.includes('8,9'));
+        assert.equal(family.state().gates['8,1']?.open,false);
+        assert.ok(!family.state().relayField?.floor.includes(8+9*64));
+        assert.ok(!family.state().relayField?.floor.includes(8+64));
+      }
       const obstructed=b.packet.frame_rows.map(row=>[...row]);
       for(let y=10;y<13;y++)for(let x=16;x<19;x++)obstructed[y]![x]=3;
       assert.equal((await family.before(plan,0,{...b.packet,frame_rows:obstructed},b.observation)).admitted,false);

@@ -1991,7 +1991,7 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
 function relayPose(scene: Scene,h:History):RelayState|undefined {
   if(!h.relayField)return;
   const field=h.relayField;
-  const mirrors=relayReflectors(scene);
+  const mirrors=field.measuredGround?[]:relayReflectors(scene);
   if(mirrors.length!==field.arms.length||mirrors.some((mirror,i)=>mirror.arms.join(',')!==field.arms[i]!.join(',')))return;
   const reflectors=mirrors.map(mirror=>mirror.cell);
   const actors=h.shape!.inks.map(ink=>encode(scene.actors.find(a=>a.ink===ink)!.cell));
@@ -1999,7 +1999,8 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
     isRelaySubject(scene,field,cell,tile,h.shape!.pitch)?[encode(cell)]:[])):undefined;
   const loads=sorted([...scene.tiles].filter(([cell,tile])=>{
     const id=encode(cell),binding=h.hydraulic?.bindings[id];
-    return tile.object&&!subjects?.includes(id)&&(!binding||!platformGlyph(tile,h.shape!.pitch,field.waterInks[id]!,binding.accent));
+    return tile.object&&(!field.measuredGround||field.floor.includes(id))&&!subjects?.includes(id)
+      &&(!binding||!platformGlyph(tile,h.shape!.pitch,field.waterInks[id]!,binding.accent));
   }).map(([cell])=>encode(cell)));
   for(const plate of scene.plates) {
     // The control's corner pixels remain on top of a load, not on top
@@ -2021,25 +2022,38 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
 const relayPoseKey=(pose:RelayState)=>JSON.stringify([pose.actors,pose.loads,pose.reflectors,pose.supports,pose.subjects??[]]);
 const sameRelayPose=(a:RelayState|undefined,b:RelayState)=>!!a&&relayPoseKey(a)===relayPoseKey(b);
 
-function measuredGroundFloor(scene:Scene):number[] {
-  return [...scene.tiles].flatMap(([cell,tile])=>tile.passable||tile.object||scene.goals.includes(cell)
-    ||scene.actors.some(actor=>actor.cell===cell)?[encode(cell)]:[]);
+function controlSites(scene:Scene,h:History):Set<Cell> {
+  const sites=new Set([...scene.plates,...Object.keys(h.gates)]);
+  for(const [cell,tile] of scene.tiles)if(tile.gate||tile.mirror)sites.add(cell);
+  return sites;
 }
 
-function matchingMeasuredGround(scene:Scene,field:RelayField):boolean {
-  const floor=measuredGroundFloor(scene);
+function measuredGroundFloor(scene:Scene,h:History):number[] {
+  const excluded=controlSites(scene,h);
+  return [...scene.tiles].flatMap(([cell,tile])=>!excluded.has(cell)&&(tile.passable||tile.object||scene.goals.includes(cell)
+    ||scene.actors.some(actor=>actor.cell===cell))?[encode(cell)]:[]);
+}
+
+function matchingMeasuredGround(scene:Scene,h:History,field:RelayField):boolean {
+  const floor=measuredGroundFloor(scene,h);
   return floor.length===field.floor.length&&floor.every((cell,index)=>cell===field.floor[index]);
 }
 
 function canPlanOnFixedGround(scene:Scene,h:History):boolean {
-  return scene.actors.length>=2&&!scene.plates.length&&!Object.keys(h.gates).length&&!relayReflectors(scene).length;
+  if(scene.actors.length<2)return false;
+  const excluded=controlSites(scene,h);
+  return !scene.actors.some(actor=>excluded.has(actor.cell))&&!scene.goals.some(goal=>excluded.has(goal))
+    && ![...excluded].some(cell=>{
+      const tile=scene.tiles.get(cell);
+      return tile?.object&&!tile.gate&&!tile.mirror;
+    });
 }
 
 function bindMeasuredGroundRelay(scene:Scene,h:History):void {
   if(h.relayField||scene.goals.length!==scene.actors.length||!canPlanOnFixedGround(scene,h))return;
   if(!scene.actors.some(actor=>h.roles[actor.ink]?.verifiedPush||h.roles[actor.ink]?.pull)
     ||!Array.from(scene.tiles.values()).some(tile=>tile.object))return;
-  h.relayField={floor:measuredGroundFloor(scene),goals:scene.goals.map(encode),water:[],waterInks:{},arms:[],plate:null,gates:[],
+  h.relayField={floor:measuredGroundFloor(scene,h),goals:scene.goals.map(encode),water:[],waterInks:{},arms:[],plate:null,gates:[],
     measuredGround:true,learnedMobility:true};
   h.relayChecked=[];
 }
@@ -2047,7 +2061,7 @@ function bindMeasuredGroundRelay(scene:Scene,h:History):void {
 function relayAgreement(scene:Scene,h:History,expected:RelayState){
   if(!sameRelayPose(relayPose(scene,h),expected))return false;
   const field=h.relayField!;
-  if(field.measuredGround&&!matchingMeasuredGround(scene,field))return false;
+  if(field.measuredGround&&(!canPlanOnFixedGround(scene,h)||!matchingMeasuredGround(scene,h,field)))return false;
   const platformsAgree=field.platforms?.every(mark=>{
     if(relayControlOccupied(expected,mark.cell)||expected.supports.includes(mark.cell))return true;
     const cell=decodeCell(mark.cell),tile=scene.tiles.get(cell),binding=h.hydraulic!.bindings[mark.cell]!;
@@ -2072,7 +2086,8 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
   if(h.relay?.length&&!sameRelayPose(pose,h.relay[0]!.before))delete h.relay;
   const fingerprint=JSON.stringify([relayPoseKey(pose),scene.active.ink]);
   const spare=h.available?.filter(ref=>ref!=='ACTION6'&&!h.directions.some(direction=>direction.action===ref))??[];
-  const model:RelayModel={...field,floor:new Set(field.floor),water:new Set(field.water),trigger:h.trigger??(spare.length===1?spare[0]!:'') ,
+  const model:RelayModel={...field,floor:new Set(field.floor),water:new Set(field.water),
+      trigger:field.measuredGround?'':h.trigger??(spare.length===1?spare[0]!:'') ,
       controls:h.shape!.inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
       capacity:h.shape!.inks.map(ink=>{
         const role=h.roles[ink];
@@ -2353,7 +2368,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         if(observed)h.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
       }
       const objects=observedObjects(scene,h,o);
-      if(h.relayField?.measuredGround&&!matchingMeasuredGround(scene,h.relayField)){
+      if(h.relayField?.measuredGround&&(!canPlanOnFixedGround(scene,h)||!matchingMeasuredGround(scene,h,h.relayField))){
         delete h.relayField;
         delete h.relay;
         h.relayChecked=[];

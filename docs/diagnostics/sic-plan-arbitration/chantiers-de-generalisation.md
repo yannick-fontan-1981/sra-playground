@@ -223,6 +223,8 @@ Le moteur `b33207f0` conserve le témoin EVAS à 20 gestes, contre 30 après ret
 
 Sur un second terrain de test, deux charges bloquent successivement le trajet. Écarter l'une seule ne donne accès à aucune destination. Le moteur compose alors les deux déplacements à partir de la poussée mesurée au niveau précédent, et revalide le terrain, les poses et les charges à chaque commande. Le coût inclut les sélections d'acteurs. Retirer le reçu de poussée écarte ce plan. Remplacer une dalle libre par un obstacle le fait refuser au garde. Dans le témoin nominal, les deux charges sont déplacées et les deux acteurs occupent les destinations demandées.
 
+Le moteur `0db3c6fe` passe les 47 tests ciblés, le témoin EVAS et les cinq premiers niveaux de SS08 avec les mêmes résultats. La campagne autonome donne encore **0/136**. Dans un sondage de cinq parties arrêté à 32 commandes, 66 des 112 appels au fournisseur d'acteurs ont un but reconnu, 15 ont un effet de charge mesuré et un seul satisfait l'ancien critère de terrain fixe. Le nouveau calcul borne la composition à la partie ordinaire d'une scène. Il exclut les marques de pression, passages contrôlés et réflecteurs des déplacements qu'il projette. Le témoin aux deux charges est également rejoué avec un passage fermé et une marque sans rapport avec le trajet. [Campagne complète](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46204084832)
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic
