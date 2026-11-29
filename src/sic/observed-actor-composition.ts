@@ -1497,13 +1497,14 @@ function opensAccessByPush(scene:Scene,h:History,actor:Actor,cargo:Cell,destinat
 
 function observedRevisionPiston(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
   const trial=step.revisionGate;
-  const composed=!!step.relay&&h.relayField?.revisionRelay;
+  const composed=!!(step.relay||step.controlTransfer)&&h.relayField?.revisionRelay;
   if(!composed&&(!trial||after.active.cell!==step.to
     ||!pressureHeld(before,trial.control)||pressureHeld(after,trial.control)))return;
   const accent=trial?h.switches[trial.control]:undefined;
   const changes=[...after.tiles].flatMap(([cell,tile])=>{
     const bound=h.revisionGateLaws?.[cell];
-    const sameCircuit=trial?tile.gate?.accent===accent:!!bound&&tile.gate?.accent===h.switches[bound.control];
+    const sameCircuit=trial?tile.gate?.accent===accent:!!bound&&tile.gate?.accent===h.switches[bound.control]
+      &&(!step.controlTransfer||step.controlTransfer.source===bound.control);
     if(!tile.gate||tile.gate.open||!sameCircuit||!portable(before.tiles.get(cell)))return [];
     const axis=bound?.axis??pistonAxis(tile.pixels,h.shape!.pitch,tile.gate.accent);
     if(axis===undefined)return [];
