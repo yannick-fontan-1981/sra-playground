@@ -1495,6 +1495,20 @@ function opensAccessByPush(scene:Scene,h:History,actor:Actor,cargo:Cell,destinat
   return supportOpensObjective({...scene,tiles,actors},h,[destination],destination);
 }
 
+function observedRevisionPiston(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
+  const trial=step.revisionGate;
+  if(!trial||after.active.cell!==step.to||!pressureHeld(before,trial.control)||pressureHeld(after,trial.control))return;
+  const accent=h.switches[trial.control];
+  const changes=[...after.tiles].flatMap(([cell,tile])=>{
+    if(!tile.gate||tile.gate.open||tile.gate.accent!==accent||!portable(before.tiles.get(cell)))return [];
+    const axis=pistonAxis(tile.pixels,h.shape!.pitch,tile.gate.accent);
+    if(axis===undefined)return [];
+    const support=decodeCell(encode(cell)+axis);
+    return isKnownMedium(before.tiles.get(support),h,b)&&matchesSupport(after,h,a,support)?[{cell,axis,support}]:[];
+  });
+  return changes.length===1?changes[0]:undefined;
+}
+
 function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
   if(!h.transfer?.support)return false;
   const expected=step.transport&&h.transport
@@ -1506,6 +1520,8 @@ function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:Na
       &&!matchesSupport(before,h,b,cell)&&matchesSupport(after,h,a,cell);
   });
   if(!unexpected.length)return false;
+  const revisionPiston=step.revisionGate&&observedRevisionPiston(h,step,before,after,b,a);
+  if(revisionPiston&&unexpected.length===1&&unexpected[0]===revisionPiston.support)return false;
   const phase=step.hydraulicTrial&&measuredPistonLoad(before,after,h,b,a,step.hydraulicTrial);
   if(phase&&unexpected.length===1&&unexpected[0]===phase.support)return false;
   const prior=relayPose(before,h)?.loads.length??loadCells(before).length;
@@ -2178,6 +2194,11 @@ function recordRevisionGate(h:History,step:Step,before:Scene,after:Scene,b:Nativ
     return prior&&result&&prior.accent===activeAccent&&prior.accent===result.accent&&prior.open!==result.open
       ?[{cell,closedWhenPressed:!prior.open,axis:pistonAxis(tile.pixels,h.shape!.pitch,prior.accent)}]:[];
   });
+  const piston=observedRevisionPiston(h,step,before,after,b,a);
+  if(piston&&!changed.some(gate=>gate.cell===piston.cell)){
+    changed.push({cell:piston.cell,closedWhenPressed:false,axis:piston.axis});
+    h.supports[piston.support]=tileKey(after.tiles.get(piston.support));
+  }
   if(!changed.length)return;
   const evidence=[b.observation_ref,a.observation_ref];
   const laws=h.revisionGateLaws??={};
