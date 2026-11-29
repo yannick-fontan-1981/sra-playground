@@ -3036,7 +3036,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
     return new NativeV6Runtime({ sourceDigest, groups, observeControlTrialShadow: options.observeControlTrialShadow,
       controlTrialAgenda: options.controlTrialAgenda, preferTransportUndo: options.preferTransportUndo, families: [
-      createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery), createCursorRoleMemory(), createObservedActorComposition(options.phaseResumePolicy,options.resumePeerAfterSupport),
+      createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery), createCursorRoleMemory(), createObservedActorComposition(options.phaseResumePolicy,options.resumePeerAfterSupport ?? true),
       createSicFieldRepair(symmetry), createSicVerifyContactOrder(policy, recovery), createSicVerifyContactOrder(policy, recovery, learnContactOrderId), createSicSupportTransfer(support), createSicLearnSupportMoves(), createSicLearnSupportMoves(learnObservedSupportsId),
       createSicVerifyParallelSymbolPrefixes(), createSicPeriodicProfileAlignment(),
       createSicLearnGridAccess(), createSicMoveMaskedPieces(learnSelectedAccessId), createSicTranslateCoupledPieces(learnContactAccessId),

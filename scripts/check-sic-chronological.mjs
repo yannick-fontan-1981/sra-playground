@@ -112,7 +112,9 @@ async function run(code,requestedTarget,parallelWorkers) {
   if (allowWitnessedTransient && (sourceArm !== 'active' || /^SS(?:0[89]|1\d|2[0-5])$/.test(code))) {
     throw new Error('Witnessed transient comparisons require an authorized source.');
   }
-  const resumePeer=process.env.SIC_RESUME_PEER==='1';
+  const handoffSetting=process.env.SIC_RESUME_PEER;
+  if(handoffSetting!==undefined&&!['0','1'].includes(handoffSetting))throw Error('Invalid handoff comparison setting');
+  const resumePeer=handoffSetting==='1';
   if(resumePeer&&(!comparisonBudget()||/^SS(?:0[9]|1\d|2[0-5])$/.test(code)))throw Error('Peer trials require a development game and explicit budgets');
   const phaseInput=process.env.SIC_PHASE_RESUME_POLICY;
   let phaseResumePolicy;
@@ -130,7 +132,7 @@ async function run(code,requestedTarget,parallelWorkers) {
   let solver;const service=new V6AgentService(async recovery=>{
     solver=await createNativeV6Runtime({common,strategy},{recovery,
     ...(phaseResumePolicy ? { phaseResumePolicy } : {}),
-    ...(resumePeer ? {resumePeerAfterSupport:true}:{}),
+    ...(handoffSetting!==undefined ? {resumePeerAfterSupport:resumePeer}:{}),
     ...(preferShorterCoverage ? { preferShorterCoverage: true } : {}),
     ...(allowUnframedContact ? { allowUnframedContact: true } : {}),
     ...(allowWitnessedTransient ? { allowWitnessedTransient: true } : {}),

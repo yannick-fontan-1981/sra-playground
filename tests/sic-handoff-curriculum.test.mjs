@@ -4,7 +4,7 @@ import { confirmRemoteBarrier } from '../src/sic/remote-phase-barrier.ts';
 import { handoffWorld, commuteHandoff, resumeHandoff } from '../src/sic/relay-handoff-search.ts';
 import { relaySingleSteps, relayTransitionKey } from '../src/sic/observed-relay-plan.ts';
 import { planCargoHandoff } from '../src/sic/relay-cargo-handoff.ts';
-import { grow, varyJunctions } from '../scripts/sic-handoff-curriculum.mjs';
+import { grow, phasePlateau, varyJunctions } from '../scripts/sic-handoff-curriculum.mjs';
 
 function lanes() {
   const controls=[[{action:'east',axis:1}],[{action:'east',axis:1}]];
@@ -62,4 +62,13 @@ test('a load-like mark needs two opposite measured returns from the same control
   for(const change of [{cell:18},{control:5},{to:'r2'},{solid:false},{after:'other'}])
     assert.equal(confirmRemoteBarrier(off,{...on,...change}),undefined);
   assert.deepEqual(confirmRemoteBarrier(off,on),{control:4,closedWhenPressed:true,closed:'striped',open:'empty',evidence:['r1','r2','r2','r3']});
+});
+
+test('open a new structural family only after the recorded phase plateau',()=>{
+  const before={policy:{before:'both',after:'both'}};
+  const after={...before,previousFailures:4,repaired:0,wins:75,total:80};
+  assert.equal(phasePlateau([before,after]),true);
+  for(const fields of [{repaired:2},{previousFailures:0},{wins:80},{policy:{before:'features'}}])
+    assert.equal(phasePlateau([before,{...after,...fields}]),false);
+  assert.equal(phasePlateau([after]),false);
 });

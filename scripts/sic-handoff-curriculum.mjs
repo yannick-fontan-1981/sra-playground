@@ -2,6 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { parseArgs } from 'node:util';
+import { trainPhasePolicies } from './sic-phase-training.mjs';
 import { seededDraw } from './p07-access/generator.mjs';
 import { relaySingleSteps } from '../src/sic/observed-relay-plan.ts';
 import { handoffWorld, scheduleHandoff, retainedHandoff, resumeHandoff, searchHandoff, handoffEvents } from '../src/sic/relay-handoff-search.ts';
@@ -102,13 +103,14 @@ export function varyJunctions(parents){
   }
   return [...variants.values()];
 }
-export function train(seed=498371,reserve=1000,mode='portfolio'){
+export function train(seed=498371,reserve=1000,mode='portfolio',catalogue){
   if(!['initial','mined','portfolio','retained','schedule'].includes(mode)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(reserve)||reserve<1)throw Error('Invalid curriculum');
   const mined=mode!=='initial'&&mode!=='schedule',screen=mode==='schedule'?128:mined?16:12;
   const dev=seed>>>0, ranking=(seed^0xa13f09)>>>0;
   let generation=[[]], enrolled=1, parents=[], plateau=false;
   const rounds=[], signatures=new Set(), decisions=new Set();
   function tournament(pool,name){
+    if(catalogue)for(const program of pool)catalogue.add(mode==='schedule'?'schedule/commute':JSON.stringify(program));
     const rows=evaluate([[],...pool], 'yard',dev,screen,mode,false,mined);
     for(const row of rows){signatures.add(hash([row.costs,row.first,row.expanded]));decisions.add(hash([row.costs,row.first]));}
     const ranked=ordered(rows,mined).filter(x=>x.program.length);
@@ -138,22 +140,38 @@ export function train(seed=498371,reserve=1000,mode='portfolio'){
 }
 /** Fresh transfer streams are used once per cycle. A failed gate can advance the
  * grammar/schedule, but its withheld examples are never used to rank programs. */
-export function trainToPlateau(seed,reserve,maxCycles=5) {
+export function trainToPlateau(seed,reserve,maxCycles=5,catalogue) {
   if(!Number.isSafeInteger(maxCycles)||maxCycles<1||maxCycles>5)throw Error('Use one to five structural cycles');
   const rounds=[];
   for(const [index,mode] of ['initial','mined','portfolio','retained','schedule'].slice(0,maxCycles).entries()){
-    const receipt=train((seed+100000*index)>>>0,reserve,mode);
+    const receipt=train((seed+100000*index)>>>0,reserve,mode,catalogue);
     rounds.push(receipt);
     if(receipt.accepted)break;
   }
   return {rounds,accepted:rounds.at(-1).accepted,reason:rounds.at(-1).accepted?'transfer_gate_passed':'structural_budget_exhausted'};
 }
+export function phasePlateau(history) {
+  const last=history.at(-1),previous=history.at(-2);
+  return !!(previous&&last&&last.previousFailures>0&&last.repaired===0&&last.wins<last.total
+    &&JSON.stringify(last.policy)===JSON.stringify(previous.policy));
+}
+export function trainPastPhasePlateau(seed,reserve,maxCycles=5){
+  const phaseSeed=133729,phase=trainPhasePolicies(10000,phaseSeed,11,3);
+  const predecessor={seed:phaseSeed,evaluated:phase.population.length,
+    previousFailures:phase.history.at(-1).previousFailures,repaired:phase.history.at(-1).repaired,
+    receiptHash:createHash('sha256').update(JSON.stringify({seed:phaseSeed,...phase},null,2)+'\n').digest('hex')};
+  if(!phasePlateau(phase.history))return {predecessor,rounds:[],accepted:false,reason:'phase_plateau_unconfirmed'};
+  const catalogue=new Set(['[]']);
+  const replay=trainToPlateau(seed,reserve,maxCycles,catalogue);
+  return {predecessor,uniqueDescriptions:catalogue.size,...replay};
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const {values}=parseArgs({options:{out:{type:'string'},mode:{type:'string',default:'loop'},seed:{type:'string',default:'298371'},
+  const {values}=parseArgs({options:{out:{type:'string'},mode:{type:'string',default:'closed'},seed:{type:'string',default:'298371'},
     count:{type:'string',default:'1000'},cycles:{type:'string',default:'5'}}});
   if(!values.out)throw Error('Supply --out');
   const seed=Number(values.seed),count=Number(values.count);
-  const report=values.mode==='loop'?trainToPlateau(seed,count,Number(values.cycles)):train(seed,count,values.mode);
+  const report=values.mode==='closed'?trainPastPhasePlateau(seed,count,Number(values.cycles)):
+    values.mode==='loop'?trainToPlateau(seed,count,Number(values.cycles)):train(seed,count,values.mode);
   writeFileSync(values.out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify({accepted:report.accepted,
     modes:('reason'in report?report.rounds:[report]).map(r=>({mode:r.mode,attempted:r.attempted,selected:r.selected}))}));
