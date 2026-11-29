@@ -1,5 +1,9 @@
 # Quels chantiers de généralisation pour SIC Fallback ?
 
+## Cycle 4 · Départager plusieurs explications d’un échec
+
+La famille native gagne onze situations supplémentaires sur 32. Sur 2 048 navigations simulées, le candidat gagne 421 cas et en perd un. Ce dernier cas écarte l’activation générale. SS08 N7 et N8 restent ouverts. Les deux campagnes historiques donnent 106 jeux complets sur 107, puis deux relectures isolées de WA30 retrouvent les neuf niveaux et les 613 gestes. Le prochain raccord à éprouver concerne la révision du sous-but après répétition d’un même retour public. [Rapport, généralité et articulation manquante](https://github.com/yannick-fontan-1981/sra-playground/blob/b89572db3110255af7be8525a8e1cd3dbe8114bc/docs/diagnostics/sic-plan-arbitration/cycle-04-explications.md)
+
 **La priorité actuelle est de composer plusieurs changements utiles et de savoir quand lancer cette expérience.** Sur LOGI L5, cette combinaison a produit une victoire autonome en 39 coups, depuis un départ où le témoin échoue à 90. Les deux autres priorités sont de déduire où déplacer un mécanisme pour ouvrir une possibilité, puis de retrouver une continuation depuis la situation obtenue. Une poussée, une permutation, une attente ou un changement de personnage peuvent rendre une commande ultérieure utile. Chacun des quatorze chantiers ci-dessous a une expérience sur les jeux sources et un critère pour juger le résultat.
 
 ## Les faits qui orientent le choix
