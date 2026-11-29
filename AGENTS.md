@@ -71,6 +71,12 @@ Ces exigences s’appliquent dès qu’une session Codex modifie l’apprentissa
 2. Conserver les essais de contact atteignables quand l'objectif terminal est inconnu. Considérer un essai comme effectué après la commande de contact et son retour. Un trajet préparatoire ou une sélection de curseur seuls ne suffisent pas.
 3. Pour qualifier la correction, vérifier dans les tickets le contact réel, les rôles réutilisés, la continuité de la préparation et l'effet physique. Ajouter au moins un cas avec une observation ambiguë ou manquante et un cas distinct du parcours corrigé. Annoncer les conditions et les limites de la preuve.
 
+## Bilan de chaque cycle d’entraînement du raisonnement
+
+Donner le gain de généralité mesuré à budget égal. Indiquer la famille, le point de départ, les nouvelles victoires, les victoires perdues et la portée du transfert sur le moteur natif. Distinguer les solutions trouvées par le moteur des hypothèses et des opérateurs fournis par les auteurs.
+
+Nommer la primitive, la démarche ou l’articulation qui manque encore, avec un échec observable et un test qui pourrait réfuter ce diagnostic. Pour les niveaux déjà réussis, indiquer lesquels ont été rejoués, les changements de coût ou de trajectoire et le statut de promotion. Quand deux situations demeurent indiscernables, préciser quelle observation permettrait de les départager.
+
 ## Publication
 
 ### Pendant le test d’un jeu précis
