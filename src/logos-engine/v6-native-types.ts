@@ -205,6 +205,10 @@ export const isSicLevelRecovery = (reason: string | null) =>
 
 export interface NativeFamily<P extends NativeProposal = NativeProposal> {
   readonly id: string;
+  /** Publicly witnessed single-command effects, including conditional offers.
+   * P09 composes these while preserving this owner's native guards/acquisition. */
+  effectOffers?(observation: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[], remaining: number,
+    execution?: NativeExecution): NativeMaybePromise<readonly import('../sic/native-effect-composer.ts').NativeEffectOffer[]>;
   attachPrograms?(registry: NativeProgramRegistry): NativeMaybePromise<void>;
   propose(observation: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[], remaining: number,
     execution?: NativeExecution): NativeMaybePromise<P | null>;

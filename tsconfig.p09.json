@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/sic/native-effect-composer.ts",
+    "src/logos-engine/v6-native-runtime.ts"
+  ]
+}

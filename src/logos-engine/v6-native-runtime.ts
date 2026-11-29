@@ -161,6 +161,8 @@ import { exposedViewValues } from './v6-occluded-catalogue-observation.ts';
 import { createSicReceptionAccess, learnReceptionAccessId } from '../sic/reception-access.ts';
 import { createSicVerifyMarkerPlacement } from '../sic/marker-coverage.ts';
 import { createObservedActorComposition } from '../sic/observed-actor-composition.ts';
+import { createNativeEffectComposer, nativeEffectComposerId, type NativeEffectComposerConfiguration,
+  type NativeEffectCompositionProposal } from '../sic/native-effect-composer.ts';
 import { standalonePlanningGroups } from '../sic/standalone-families.ts';
 import { createCompositionTrials, compositionFamily, compositionPrior, cycleGroup } from '../sic/test-observed-compositions.ts';
 import { createPreparedEffects, preparedEffectsId } from '../sic/test-prepared-effects.ts';
@@ -342,6 +344,8 @@ export interface NativeFeedbackFamily extends NativeFamily {
 }
 export interface NativeV6RuntimeConfiguration {
   sourceDigest: string; families: readonly NativeFamily[]; maxPointOccurrences: number; now?: () => number;
+  /** Opt-in public effect contracts. Existing undeclared families retain their order. */
+  effectComposition?: Omit<NativeEffectComposerConfiguration, 'families' | 'familyEnabled'>;
   observeControlTrialShadow?: NativeExecution['observeControlTrialShadow'];
   controlTrialAgenda?: NativeExecution['controlTrialAgenda'];
   preferTransportUndo?: boolean;
@@ -473,7 +477,11 @@ export class NativeV6Runtime implements NativeV6Backend {
     this.informationPreference = configuration.informationPreference;
     this.acquisitionFamilies = configuration.acquisitionFamilies;
     if (this.callerStrategy && !configuration.authorityPolicy) throw new TypeError('The common caller requires native WHY/ACT authority');
-    this.families = [...configuration.families, ...(this.callerStrategy ? nativeCallerFamilies(() => {
+    const effectComposer = configuration.effectComposition && createNativeEffectComposer({
+      ...configuration.effectComposition, families: configuration.families,
+      familyEnabled: id => objectValue(this.knowledge?.value(`family_activation:${id}`)).enabled === true,
+    });
+    this.families = [...(effectComposer ? [effectComposer] : []), ...configuration.families, ...(this.callerStrategy ? nativeCallerFamilies(() => {
       if (!this.caller) throw new Error('The common caller is not initialized'); return this.caller;
     }, () => this.acquisitionFamilies?.inventory?.callerMeterForecast() ?? null,
     observation => this.acquisitionFamilies?.morphology?.currentDecision(observation) ?? null) : [])];
@@ -556,6 +564,13 @@ export class NativeV6Runtime implements NativeV6Backend {
       targetMethod: () => this.caller?.targetMethod ?? null,
     });
     this.groups = structuredClone(configuration.groups ?? this.families.map(family => ({ id: family.id, families: [family.id] })));
+    if (effectComposer && configuration.groups) {
+      // Add no source group: the native limit and all former source priorities
+      // remain intact. The opt-in composition is checked before local offers.
+      const first = this.groups[0];
+      if (first) this.groups = [{ ...first, families: [effectComposer.id, ...first.families],
+        ...(first.entryPoints ? { entryPoints: [null, ...first.entryPoints] } : {}) }, ...this.groups.slice(1)];
+    }
     if (!this.groups.length || this.groups.length > 16 || new Set(this.groups.map(group => group.id)).size !== this.groups.length
       || this.groups.some(group => group.families.some(id => !this.families.some(family => family.id === id)))) throw new TypeError('Native selection requires 1–16 declared groups of registered families');
     if (this.groups.some(group => group.entryPoints && (group.entryPoints.length !== group.families.length
@@ -1879,9 +1894,11 @@ export class NativeV6Runtime implements NativeV6Backend {
     // A selected-family record must never be applied in an earlier separate pass.
     if (!this.caller) for (const transition of prefix.witnessed) {
       await recordSelected(transition);
-      if (prefix.sicPlan?.authority !== 'sicOnly') continue;
+      if (prefix.sicPlan?.authority !== 'sicOnly' && prefix.family.id !== nativeEffectComposerId) continue;
       for (const observer of this.families) {
         if (!observer.observePublicOutcome || observer.id === prefix.family.id
+          || prefix.family.id === nativeEffectComposerId
+            && (prefix.proposal as NativeEffectCompositionProposal).effectSteps[transition.index]?.owner === observer.id
           || objectValue(this.knowledge?.value(`family_activation:${observer.id}`)).enabled !== true) continue;
         await observer.observePublicOutcome(transition.before, transition.after, transition.command,
           transition.first.frame_rows, transition.second.frame_rows, transition.second.frame_packet);
@@ -2770,6 +2787,8 @@ function branchRoutingFamily(): NativeFamily {
 function subquestionFamily(family: NativeFamily<any>, field: string, subquestion: string): NativeFamily {
   return {
     id: family.id,
+    ...(family.effectOffers ? { effectOffers: async (...args: Parameters<NonNullable<NativeFamily['effectOffers']>>) =>
+      (await family.effectOffers!(...args)).map(offer => ({ ...offer, proposal: { ...offer.proposal, [field]: subquestion } })) } : {}),
     ...(family.attachPrograms ? { attachPrograms: (registry: Parameters<NonNullable<NativeFamily['attachPrograms']>>[0]) => family.attachPrograms!(registry) } : {}),
     propose: async (...args) => { const proposal = await family.propose(...args); if (proposal) proposal[field] = subquestion; return proposal; },
     ...(family.proposeInGroup ? { proposeInGroup: async (...args: Parameters<NonNullable<NativeFamily['proposeInGroup']>>) => {
