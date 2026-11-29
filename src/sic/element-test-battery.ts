@@ -169,6 +169,7 @@ export function recordElementTest(m: BatteryMemory, decision: BatteryDecision, s
       delete m.pending.inverse;
       m.pending.at = after;
       m.pending.recovery = after === decision.anchor ? 'reference_restored'
+        : after === decision.expectedAfter ? 'witnessed_return_in_progress'
         : 'reference_not_restored_replan_from_observed_state';
     }
     return;
@@ -182,6 +183,8 @@ export function recordElementTest(m: BatteryMemory, decision: BatteryDecision, s
   m.pending = { anchor: decision.anchor, at: after,
     ...(decision.resumeInput ? {resumeInput:decision.resumeInput} : {}),
     ...(!decision.comparison && condition ? {condition,...(decision.inverse ? {inverse:decision.inverse} : {})} : {}),
-    recovery: after === decision.anchor ? 'reference_preserved' : condition && decision.inverse && !decision.comparison
+    recovery: after === decision.anchor ? 'reference_preserved'
+      : returnPath(m,after,decision.anchor,Infinity) ? 'witnessed_return_path_available'
+      : condition && decision.inverse && !decision.comparison
       ? 'inverse_requires_confirmation' : 'no_verified_return_may_require_undo_or_level_reset' };
 }

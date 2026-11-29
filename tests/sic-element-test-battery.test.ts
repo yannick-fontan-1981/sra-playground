@@ -21,6 +21,7 @@ test('plans the verifiably reversible test before a guessed inverse or a materia
   assert.equal(first.recovery,'witnessed_return_from_predicted_outcome');
   assert.ok(first.evidence.includes('obs-2'));
   recordElementTest(m,first,'A','B','test-1',['actor','remote'],inputs,['remote:open']);
+  assert.equal(m.pending!.recovery,'witnessed_return_path_available');
   const route=planElementTest(m,'B',[back],6,false,[])!;
   assert.equal(route.phase,'return');
   assert.equal(route.expectedAfter,'A');
