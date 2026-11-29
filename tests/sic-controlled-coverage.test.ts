@@ -7,6 +7,7 @@ import {
   observeCoverage,
 } from '../src/sic/controlled-coverage.ts';
 import {
+  closeParallelTranslation,
   inferPieceLaw,
   proposeCoverage,
 } from '../src/sic/plan-controlled-coverage.ts';
@@ -14,7 +15,7 @@ import type { PieceRelation } from '../src/sic/controlled-coverage.ts';
 const width = 11,
   height = 8,
   pitch = 3;
-function scene(side: number, shift = 0) {
+function scene(side: number, shift = 0, peerShift = 0) {
   const rows = Array.from({ length: height * pitch }, () =>
     Array<number>(width * pitch).fill(0),
   );
@@ -33,7 +34,7 @@ function scene(side: number, shift = 0) {
     draw(5, y, [1, 6, 1, 6, 8, 6, 1, 6, 1]);
     draw(2 + shift, y, ring(9, 4));
   }
-  for (const [i, x] of [1, 3 + shift].entries()) {
+  for (const [i, x] of [1 + peerShift, 3 + shift].entries()) {
     const c = i === 0 ? 11 : 12;
     draw(x, 3, [1, c, 1, c, side === i ? 15 : c, c, 1, c, 1]);
   }
@@ -140,4 +141,20 @@ test('the first useful stance for a cornered piece belongs to a subject that can
     cost({ ...layout, subjects: [13, 4], active: 1 }) >
       cost({ ...layout, active: 1 }),
   );
+});
+
+test('measures a directional effect when the selected subject, its peer and the pieces move together', () => {
+  const before = scene(0), selected = scene(1);
+  const coverage = registerCoverage(before, selected, [3, 9, 5, 11], [9, 9, 11, 11], 'selection');
+  assert.ok(coverage);
+  observeCoverage(coverage, selected, scene(1, 1, 1), 'ACTION4', 'joint_motion');
+  assert.deepEqual(coverage.motors.ACTION4, { dx: 1, dy: 0, ref: 'joint_motion' });
+  assert.deepEqual(coverage.jointMotion?.[1], { radius: 2, refs: ['joint_motion'] });
+  assert.equal(coverage.observations[1].filter(item => item.moved).length, 2);
+});
+
+test('a stationary occupant stops every follower in its translation chain', () => {
+  const occupied = new Set([1, 2, 3, 7, 8]);
+  const proposed = new Map([[1, 2], [2, 3], [7, 8], [8, 9]]);
+  assert.deepEqual([...closeParallelTranslation(occupied, proposed)], [[7, 8], [8, 9]]);
 });

@@ -15,7 +15,9 @@ import { composePlan } from './effect-composer.ts';
 import { orderEffectOffers, recordEffectUsefulness, revisitedEffect, type EffectUsefulnessMemory } from './effect-usefulness.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { planConditionalAccess } from './access-policy.ts';
-import { observeTransport, poseId, readTransport, transportState, type TransportMemory, type TransportStep } from './transport-observations.ts';
+import { observeTransport, poseId, readTransport, transportState, type TransportMemory, type TransportStep, type TransportForecast } from './transport-observations.ts';
+import { observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
+import { proposeCoverage } from './plan-controlled-coverage.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
@@ -41,6 +43,7 @@ type History = {
   handoffTrial?:string;
   repeatedTransitions?: TransitionMemory;
   transportUsefulness?: EffectUsefulnessMemory;
+  cooperativeCoverage?: Coverage;
   battery?: BatteryMemory;
   revisionCause?: {signature:string;evidence:string[]};
   revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[];axis?:number}>;
@@ -103,7 +106,7 @@ type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark:
 type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
-  transport?: TransportStep; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
+  transport?: TransportStep; coverage?: TransportForecast; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; cargoDestinations?:Cell[];
   evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean; repeatedEffect?: string[] };
 type Proposal = ReturnType<typeof proposed>;
@@ -292,6 +295,94 @@ function learnTransport(h:History,before:Scene,after:Scene,first:NativeRows,seco
     if(visible&&poseId(visible)===poseId(step.after))m.plan.shift();
     else {m.denied[poseId(step.state)+'/'+op]=true;delete m.plan;}
   }
+}
+
+function learnCooperativeCoverage(h: History, before: Scene, after: Scene, first: NativeRows, second: NativeRows,
+  action: NativeCommand, reference: string, forecast?: TransportForecast) {
+  if (!h.cooperativeCoverage && action.action_ref === 'ACTION6' && before.active.ink !== after.active.ink
+    && before.actors.length === 2 && before.plates.length > 1 && [...before.tiles.values()].some(tile => tile.gate)) {
+    const [left, top] = h.shape!.phase;
+    const pitch = h.shape!.pitch;
+    const box = (cell: Cell): readonly [number, number, number, number] => {
+      const [x, y] = point(cell);
+      const x0 = left + x * pitch, y0 = top + y * pitch;
+      return [x0, y0, x0 + pitch - 1, y0 + pitch - 1];
+    };
+    const support = registerCoverage(first, second, box(before.active.cell), box(after.active.cell), reference);
+    if (support) {
+      support.testContacts = true;
+      h.cooperativeCoverage = support;
+    }
+  }
+  if (h.cooperativeCoverage) observeCoverage(h.cooperativeCoverage, first, second,
+    action.action_ref === 'ACTION6' ? 'ACTION6:' + [action.data.x, action.data.y].join(',') : action.action_ref, reference, forecast);
+}
+
+function cooperativeCoverageOffer(scene: Scene, h: History, o: NativeObservation, rows: NativeRows,
+  remaining: number): Offer | undefined {
+  const c = h.cooperativeCoverage;
+  if (!c) {
+    if (scene.actors.length !== 2 || scene.plates.length < 2 || !Object.values(h.gates).some(gate => !gate.open)
+      || [...scene.tiles.values()].some(tile => tile.mirror) || !o.available_action_refs.includes('ACTION6')) return;
+    const active = scene.active;
+    const peer = scene.actors.find(subject => subject.ink !== active.ink)!;
+    const test = JSON.stringify(['coverage_selection', transportUtilityContext(scene, o, active.ink), active.cell]);
+    if (h.guarded.includes(test)) return;
+    return { ink: active.ink, kind: 'verify_controller_for_cooperative_coverage', score: 0, test,
+      evidence:[o.observation_ref], steps:[{action:address(peer.cell,h.shape!),from:active.cell,actor:active.ink,select:peer.ink}] };
+  }
+  const forecast = proposeCoverage(c, rows, o.available_action_refs, remaining, 1500);
+  if (!forecast) {
+    const state = readCoverage(c, rows);
+    if (!state || c.discovery) return;
+    const actor = scene.active;
+    const otherSide = state.active === 0 ? 1 : 0;
+    const actorReturns = new Set(c.observations[state.active].map(sample => sample.ref));
+    const otherReturns = new Set(c.observations[otherSide].map(sample => sample.ref));
+    const peer = scene.actors.find(subject => subject.ink === c.inks[otherSide]);
+    const test = JSON.stringify(['coverage_comparison', poseId(state), otherSide]);
+    if (peer && actorReturns.size >= otherReturns.size + 2 && !h.guarded.includes(test)
+      && o.available_action_refs.includes('ACTION6')) {
+      return { ink: actor.ink, kind: 'compare_controller_for_cooperative_coverage', score: 0, test,
+        evidence: [c.selection, ...actorReturns],
+        steps: [{ action: address(peer.cell, h.shape!), from: actor.cell, actor: actor.ink, select: peer.ink }] };
+    }
+    const directions = observedDirections(h, actor.ink);
+    const inputs = o.available_action_refs.filter(ref => /^ACTION[1-4]$/.test(ref));
+    let candidate: Offer | undefined;
+    for (const path of walks(scene, h, actor).values()) {
+      if (path.route.length >= remaining) continue;
+      const [x, y] = point(path.cell);
+      const subjects = [...state.subjects] as [number, number];
+      subjects[state.active] = y * c.grid.columns + x;
+      const local = { ...state, subjects };
+      const nearby = state.pieces.filter(site => distance(path.cell, transportCell(c.grid, site)) <= 2);
+      for (const ref of inputs) {
+        if (c.tried[poseId(local) + '/' + ref]) continue;
+        const direction = directions.find(item => item.action === ref);
+        const destination = direction && next(path.cell, direction.axis);
+        const tile = destination && scene.tiles.get(destination);
+        if (tile && (!tile.passable && !tile.object || tile.gate?.open === false)) continue;
+        const score = 20 * nearby.length - 3 * path.route.length + (c.motors[ref] ? 0 : 10);
+        if (!candidate || score > candidate.score) {
+          candidate = { ink: actor.ink, kind: 'measure_motion_for_cooperative_coverage', score,
+            evidence: [c.selection, ...(direction ? [direction.evidence] : [])],
+            steps: [...path.route, {action: command(ref), from: path.cell, actor: actor.ink}] };
+        }
+      }
+    }
+    return candidate;
+  }
+  const [action_ref, site] = forecast.command.split(':');
+  if (!action_ref || !o.available_action_refs.includes(action_ref)) return;
+  const [x, y] = site?.split(',').map(Number) ?? [];
+  const select = action_ref === 'ACTION6' && forecast.from.active !== forecast.expected.active
+    ? c.inks[forecast.expected.active] : undefined;
+  if (action_ref === 'ACTION6' && (select === undefined || x === undefined || y === undefined)) return;
+  const action: NativeCommand = { action_ref, data: x === undefined || y === undefined ? {} : { x, y } };
+  return { ink: scene.active.ink, kind: 'maintain_measured_coverage_between_actors', score: 1000,
+    evidence: forecast.evidence, steps: [{ action, from: scene.active.cell, actor: scene.active.ink,
+      coverage: forecast, ...(select !== undefined ? { select } : {}) }] };
 }
 
 function witnessedTransport(scene:Scene,h:History,o:NativeObservation,rows:NativeRows,remaining:number):Offer|undefined {
@@ -3032,7 +3123,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       const planned=early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
-        ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
+        ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
+        ??cooperativeCoverageOffer(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution,handoff))
         ??continueMeasuredGateAccess(scene,h,remaining)??arrangeActors(scene,h);
       const directOffers=!planned||revision?draft(scene,h,o):[];
@@ -3127,7 +3219,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         && (!platform.projected.length||[...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)).map(encode).sort((a,b)=>a-b).join(',')===platform.projected.join(','));
       const transport=step.transport&&h.transport&&scene&&transportPose(h.transport,scene,packet.frame_rows);
       const transportBound=!step.transport||!!transport&&poseId(transport)===poseId(step.transport.state);
-      const valid=admitted&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound&&measurementBound;
+      const coverage=step.coverage&&h.cooperativeCoverage&&readCoverage(h.cooperativeCoverage,packet.frame_rows);
+      const coverageBound=!step.coverage||!!coverage&&poseId(coverage)===poseId(step.coverage.from);
+      const valid=admitted&&coverageBound&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound&&measurementBound;
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
     after(p,index,b,a,first,second) {
@@ -3142,6 +3236,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           reason:boundary?'official_boundary':matched?'transport_pose_confirmed':'transport_pose_contradicted'};
       }
       if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a))return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
+       if(step.coverage){
+         if (!boundary && step.coverage.purpose === 'measure_direction_for_coverage')
+           return { matched: null, seal_prefix: true, reason: 'measure_cooperative_control_effect' };
+         const actual=h.cooperativeCoverage&&readCoverage(h.cooperativeCoverage,second);
+         const matched=boundary||!!actual&&poseId(actual)===poseId(step.coverage.expected);
+         return {matched,seal_prefix:true,
+           reason:boundary?'official_boundary':matched?'cooperative_coverage_confirmed':'cooperative_coverage_refuted'};
+       }
       const moved=scene?.active.cell===step.to && scene?.active.ink===step.actor
         && (!step.supportAccess||matchesSupport(scene,h,a,step.supportAccess))
         && (!step.loads||JSON.stringify(loadCells(scene))===JSON.stringify(step.loads.to)
@@ -3189,6 +3291,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(!after) return {events:[]};
       learnTransport(h,before,after,first,second,action,b,a,step.transport);
+      learnCooperativeCoverage(h,before,after,first,second,action,a.observation_ref,step.coverage);
+      if (step.select !== undefined && p.offer.test && (p.offer.kind === 'compare_controller_for_cooperative_coverage'
+        || p.offer.kind === 'verify_controller_for_cooperative_coverage')) h.guarded.push(p.offer.test);
       learnDirectionalExchange(h,before,after,action.action_ref,a);
       if(step.hydraulicTrial&&(after.active.cell===step.hydraulicTrial||step.hydraulicRelease))
         learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);

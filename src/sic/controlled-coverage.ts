@@ -46,6 +46,7 @@ export type Coverage = {
   denied: Record<string, true>;
   discovery?: string;
   testContacts?: boolean;
+  jointMotion?: Partial<Record<TransportSide, { radius: number; refs: string[] }>>;
   prepareStance?: boolean;
   pullCandidate?: TransportSide;
   peerPush?: Partial<Record<TransportSide, string>>;
@@ -350,11 +351,18 @@ export function observeCoverage(
       )
         (c.refusedPeerPush ??= {})[side] = ref;
     }
-    if (
-      side === after.active &&
-      before.subjects[peer] === after.subjects[peer] &&
-      Math.abs(dx) + Math.abs(dy) === 1
-    ) {
+    const peerFrom = before.subjects[peer];
+    const peerTo = after.subjects[peer];
+    const peerStationary = peerFrom === peerTo;
+    const movedTogether = peerTo === neighbor(c.grid, peerFrom, dx, dy);
+    if (side === after.active && Math.abs(dx) + Math.abs(dy) === 1 && (peerStationary || movedTogether)) {
+      if (movedTogether && end !== peerFrom) {
+        const x = Math.abs(start % cols - peerFrom % cols);
+        const y = Math.abs(Math.floor(start / cols) - Math.floor(peerFrom / cols));
+        const samples = (c.jointMotion ??= {});
+        const previous = samples[side];
+        samples[side] = { radius: Math.max(previous?.radius ?? 0, x, y), refs: [...(previous?.refs ?? []).slice(-3), ref] };
+      }
       c.motors[op] = { dx, dy, ref };
       const data = c.observations[side];
       for (const p of before.pieces) {
