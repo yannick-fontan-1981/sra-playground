@@ -1,0 +1,42 @@
+# Cycle 7 · Ce qui se transfère de SS08 à SS14 et SS09
+
+## Attribution native sur SS14
+
+Les trois références rejouent depuis N1 en SIC strict, avec 160 gestes et 180 secondes actives par niveau. La variation retire de l'arbitrage les offres de composition locale d’un objet. Les vrais retours sont toujours produits par le jeu.
+
+| Moteur ou intervention | N1 SS14 | N2 SS14 |
+| --- | --- | --- |
+| `4c144fc2`, référence de la cohorte | Aucun gain en 160 gestes | Non atteint |
+| `80d7c8a2`, moteur qui gagne SS08 N7 | **Gagné en 79** | Aucun gain en 160 gestes |
+| `85f51694`, moteur qui termine SS08 | **Gagné en 68** | Aucun gain en 160 gestes |
+| Rejeu avec les offres `test_reachable_object_composition` retirées | **Gagné en 103** | Hors mesure |
+
+Le premier écart physique entre `4c144fc2` et `80d7c8a2` survient au geste 24. La référence tente `ACTION1` pour approcher un alignement de transfert. Les deux moteurs gagnants jouent `ACTION4` sous l’offre de composition locale. Le vrai retour modifie 104 pixels. Le SS14 du cycle 6 conserve cette décision et voit sa batterie infléchir les justifications au geste 35. Le premier geste physique différent entre les deux gagnants arrive au geste 39, `ACTION6` de la batterie à la place de `ACTION1` d’approche. Ce clic est stationnaire. La suite recompose un placement qui gagne en 68 gestes. Le cycle 6 économise 11 gestes sur la première victoire déjà obtenue en cycle 5.
+
+L’intervention ciblée diverge aussi au geste 24. Elle joue `ACTION2` pour éprouver la capacité d’un alignement d’objets, puis trouve une autre suite gagnante. L’offre initiale contribue à l’efficience et le moteur garde d’autres compositions utilisables. Les 35 gestes supplémentaires décrivent le coût total de cette intervention. L’étape terminale qui gagne sous contrôle nominal est un test de disposition complète des destinations. [Campagne historique](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46222257260) · [Campagne après SS08](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46283929213)
+
+## Limite mesurée du premier banc
+
+Les 1 024 tirages du cycle 6 donnent 279 vecteurs de paramètres distincts. Si on écarte le budget et le nom des commandes, il reste 12 profils résultant de deux conditions modifiées, trois configurations de retour et deux résultats physiques. La topologie de la scène reste unique. Le renommage utilise cinq rotations sur les 120 permutations possibles des cinq commandes. L’expérience atteste la comparaison et la restauration dans cet environnement. L’ordre causal, la cardinalité des dépendances, l’observation partielle et l’effet différé demandent des épreuves différentes.
+
+## Première articulation extraite de SS09
+
+Dans le témoin natif, 121 des 160 gestes de N1 préparent ou vérifient un alignement de transfert. Dans un préfixe contrôlé, 13 confirmations sur 14 atteignent la case prévue avec le même acteur, sans déplacer d’autre acteur ni objet. SIC sait produire un effet mais répète des arrivées auxquelles il n’a pas associé de résultat nouveau pour la résolution.
+
+La correction conserve l’effet physique appris. Deux arrivées confirmées sous la même disposition pertinente donnent une raison de comparer une autre approche ou un essai dont on peut nommer le résultat recherché. Un changement de sujet, d’objectif, d’appui ou de disposition rouvre la décision. Une attente et un essai sans résultat attendu restent disponibles quand ils sont les seules possibilités. Le premier écart physique du candidat arrive au geste 20. N1 est gagné en 130 gestes sur deux rejeux chronologiques. N2 atteint le plafond. Dans le premier de ces rejeux, 149 gestes de N2 sont attribués à des interactions isolées avec des objets.
+
+## Réserve de l’arbitrage
+
+La première règle privilégiait n’importe quelle alternative après deux effets répétés. Sur développement elle perd 210 réussites après un changement de contexte et 551 sur des effets différés. La variante retenue exige une alternative reliée à une obligation ou une observation pertinente. Les 761 pertes disparaissent sur cette série. Le moteur et le simulateur appellent le même classement. La qualification de l’arbitrage évalue ce raccord partiel avec des transitions simulées.
+
+| Famille réservée | Référence | Candidat | Gains | Pertes | Graphes et affectations par rôle |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Obligations indépendantes | 78 | 972 | 894 | 0 | 1 116 |
+| Dépendances ordonnées | 115 | 1 266 | 1 151 | 0 | 1 515 |
+| Relais entre contrôleurs | 108 | 961 | 853 | 0 | 1 653 |
+| Modification du contexte matériel | 438 | 2 019 | 1 581 | 0 | 1 462 |
+| Observation partielle | 118 | 1 049 | 931 | 0 | 1 501 |
+| Effet différé | 2 048 | 2 048 | 0 | 0 | 1 610 |
+| **Total sur 12 288** | **2 905** | **8 315** | **5 410** | **0** | **8 857** |
+
+Chaque graphe décrit ici des obligations et leurs dépendances dans un simulateur. Les couleurs, les commandes et les budgets sont comptés séparément dans les reçus. Le banc temporel conserve le geste quand aucune autre offre pertinente n’existe. Un délai invisible avec deux questions également utiles et un délai impératif reste une famille ouverte. [Protocole](cycle-07-protocole.md)
