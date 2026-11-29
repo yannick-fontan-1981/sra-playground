@@ -298,6 +298,52 @@ test('an ambiguous body color does not suppress the identifiable active and inac
   assert.deepEqual(family.state().shape?.inks, [9, 14]);
 });
 
+test('keeps a peer under a verified selection rim and rejects an unrelated rim', async () => {
+  const fixture=habitat(3,[9,10],directions,'activation',{loadPositions:[]});
+  const family=createObservedActorComposition();
+  const entry=await fixture.observed();
+  const plan=await family.propose(entry.observation,entry.packet.frame_rows,[],20);
+  assert.ok(plan);
+  const history=family.state();
+  family.restore({...history,relayField:{floor:[],water:[],waterInks:{},plate:null,gates:[],arms:[],goals:[],
+    measuredMobileSupport:true}});
+  const selection={action_ref:'ACTION6',data:{x:8,y:23}};
+  const proposed={...plan,actions:[selection],steps:[{action:selection,from:'2,3' as const,actor:9,select:10}]};
+  fixture.perform(selection);
+  const selected=await fixture.observed();
+  for(const [pigment,matched] of [[10,true],[11,false]] as const){
+    const rows=selected.packet.frame_rows.map(row=>row.slice());
+    rows[10]![9]=pigment;
+    rows[12]![9]=pigment;
+    const packet={...selected.packet,frame_rows:rows,frame_hash:await publicFrameHash(rows)};
+    const observation=await measureNativeObservation(packet,1,'actor-fixture');
+    const verdict=await family.after(proposed,0,entry.observation,observation,entry.packet.frame_rows,rows);
+    assert.equal(verdict.matched,matched);
+  }
+});
+
+test('retains the measured mobile support when its substrate is absent from the terrain map', async () => {
+  const site=[4,5] as const;
+  const support=[14,13,14,13,14,13,14,13,14];
+  const fixture=habitat(3,[9,11],directions,'activation',{
+    loadPositions:[],objects:[{cell:site,paint:(x,y)=>support[y*3+x]!}],
+  });
+  const {observation,packet}=await fixture.observed();
+  const family=createObservedActorComposition();
+  const plan=await family.propose(observation,packet.frame_rows,[],20);
+  assert.ok(plan);
+  family.restore({...family.state(),relayField:{floor:[],water:[],waterInks:{},plate:null,gates:[],arms:[],goals:[],
+    measuredMobileSupport:true,mobileSupportImprint:support.join(',')}});
+  const pose={actors:[3*64+2,7*64+2],loads:[],reflectors:[],supports:[site[1]*64+site[0]]};
+  const action={action_ref:'ACTION1',data:{}};
+  const proposed={...plan,actions:[action],steps:[{action,from:'2,3' as const,actor:9,
+    relay:{actor:0,action:'ACTION1',before:pose,after:pose,projected:[]}}]};
+  assert.equal((await family.before(proposed,0,packet,observation)).admitted,true);
+  const changed=packet.frame_rows.map(row=>row.slice());
+  changed[site[1]*3+1]![site[0]*3+1]=2;
+  assert.equal((await family.before(proposed,0,{...packet,frame_rows:changed},observation)).admitted,false);
+});
+
 test('rebinds verified roles after the same motifs change positions on the next level', async () => {
   const prior=await study(habitat(3,[9,10],directions,'activation'),10);
   const next=habitat(3,[9,10],directions,'activation',{level:2,offset:[1,-1]});

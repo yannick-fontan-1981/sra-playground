@@ -665,6 +665,7 @@ function diagonalAperture(pixels: number[], pitch: number, floor: number,
 function decode(rows: NativeRows, shape: Shape, history: History): Scene | null {
   const {pitch,phase,mask,floor,inks} = shape, actors: Actor[] = [], tiles = new Map<Cell,Tile>();
   const solidColors = new Map<number,Cell[]>();
+  const overlayOwners = history.relayField?.measuredMobileSupport ? new Set<number>() : undefined;
   const mid = Math.floor(pitch*pitch/2);
   const pressureCorners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
   let pigments: ReturnType<typeof gatePigments> | undefined;
@@ -676,7 +677,13 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     const candidate = !ordinaryBody ? motif(pixels, mask, floor) : null;
     const control = candidate && inks.includes(candidate.ink)
       ? occupiedControl(pixels, mask, pitch, floor, pigments ??= gatePigments(rows, pitch, phase, floor)) : undefined;
-    const body = ordinaryBody ?? (control ? candidate : null);
+    // Selection can repaint the rim of a peer without changing its body.
+    // Bind that rim to the uniquely selected actor before accepting the peer.
+    const rimInks=overlayOwners&&candidate&&candidate.marker===null&&inks.includes(candidate.ink)
+      ? [...new Set(pixels.filter((value,index)=>!mask.includes(index)&&value!==floor))] : undefined;
+    const overlayOwner=rimInks?.length===1&&rimInks[0]!==candidate?.ink&&inks.includes(rimInks[0]!) ? rimInks[0] : undefined;
+    const body = ordinaryBody ?? (control||overlayOwner!==undefined ? candidate : null);
+    if(!ordinaryBody&&!control&&body&&overlayOwner!==undefined)overlayOwners?.add(overlayOwner);
     const uniform=pixels.every(value=>value===pixels[0]);
     if(body && inks.includes(body.ink)) actors.push({ink:body.ink,cell,marker:body.marker});
     const edge = pixels.filter((_,i)=>i%pitch===0 || i%pitch===pitch-1 || i<pitch || i>=pitch*(pitch-1));
@@ -719,7 +726,8 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   }
   const active=actors.filter(actor=>actor.marker!==null);
   if(!active.length&&actors.length===1&&inks.length===1)active.push(actors[0]!);
-  if(actors.length!==inks.length || active.length!==1 || new Set(actors.map(a=>a.ink)).size!==inks.length) return null;
+  if(actors.length!==inks.length || active.length!==1 || new Set(actors.map(a=>a.ink)).size!==inks.length
+    || overlayOwners?.size&&(overlayOwners.size!==1||!overlayOwners.has(active[0]!.ink))) return null;
   const repeated=[...solidColors.values()].filter(cells=>cells.length===actors.length);
   const outlines=repeated.filter(cells=>cells.some(cell=>!tiles.get(cell)?.uniform));
   const soloGoal=history.goalInk===undefined?undefined:solidColors.get(history.goalInk);
@@ -1722,6 +1730,7 @@ type RelayField = {
   learnedMobility?:boolean;
   measuredJointMotion?:boolean;
   measuredMobileSupport?:boolean;
+  mobileSupportImprint?:string;
   measuredGround?:boolean;
   testedActorPlacement?:string;
   cargoHandoff?:boolean;
@@ -2473,6 +2482,10 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
   }
   const floor:number[]=[],water:number[]=[];
   const waterInks:Record<number,number>={};
+  const supportColors=measuredMobileSupport&&law
+    ? law.pattern.map(ink=>o.palette ? o.palette.indexOf(ink) : Number(ink)) : undefined;
+  const mobileSupportImprint=supportColors?.every(ink=>Number.isInteger(ink)&&ink>=0)
+    ? supportColors.join(',') : undefined;
   const subjectPatterns=!hydraulic&&(linkedControls||plate!==null&&gates.some(gate=>!gate.closedWhenPressed))&&traction&&h.trigger
     ?[...new Map(objects.filter(object=>object.kind==='undetermined'&&!scene.goals.includes(object.cell)&&!scene.plates.includes(object.cell))
       .map(object=>[object.glyph,{glyph:object.glyph,interior:inset(scene.tiles.get(object.cell)!.pixels,h.shape!.pitch)}])).values()]:[];
@@ -2508,7 +2521,7 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
     ...(phaseControls.length?{phaseControls}:{}),
     ...(linkedControls?{linkedControls:true}:{}),
     ...(measuredJointMotion?{measuredJointMotion:true}:{}),
-    ...(measuredMobileSupport?{measuredMobileSupport:true,observedLoadSupport:true}:{}),
+    ...(measuredMobileSupport?{measuredMobileSupport:true,mobileSupportImprint,observedLoadSupport:true}:{}),
     ...(traction||measuredJointMotion||measuredMobileSupport?{learnedMobility:true,...(!linkedControls&&pressureTrial&&!h.seenPlate&&!subjectPatterns.length?{finishAtPlate:true}:{})}:{}),
     ...(subjectPatterns.length?{subjectPatterns,...(plate!==null?{settleSubjectOnControl:true}:{})}:{}),
     ...(experimentControls.length?{experimentControls}:{}),
@@ -2854,7 +2867,16 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
     const center=Math.floor(target.pixels.length/2);
     if(h.relayLoads?.includes(target.pixels[center]!)||stock?.pixels[center]===target.pixels[center])loads.push(cell);
   }
-  const supports=field.water.filter(cell=>{
+  // The moving material can cross a cell whose substrate was not visible
+  // when we measured the terrain. Bind its imprint independently of that map.
+  const supports=field.mobileSupportImprint?[...scene.tiles].flatMap(([id,tile])=>{
+    const cell=encode(id);
+    const occupied=actors.includes(cell)||loads.includes(cell)||reflectors.includes(cell)||subjects?.includes(cell);
+    const visible=!occupied&&!tile.preview&&tileKey(tile)===field.mobileSupportImprint;
+    const knownUnderlay=h.supports[id]===field.mobileSupportImprint
+      && (occupied||supported(scene,h,id));
+    return visible||knownUnderlay?[cell]:[];
+  }):field.water.filter(cell=>{
     const id=decodeCell(cell), tile=scene.tiles.get(id);
     return !!tile&&!tile.uniform&&!tile.object&&!tile.preview&&!tile.mirror&&!actors.includes(cell)&&!subjects?.includes(cell)&&tile.pixels.every(ink=>ink!==field.waterInks[cell])
       ||!!h.supports[id]&&(actors.includes(cell)||loads.includes(cell)||reflectors.includes(cell)||supported(scene,h,id));
@@ -3839,6 +3861,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }else if(step.relay){
         if(handoff)learnRemoteBarrier(h,before,after,step.relay,b,a);
         if(relayAgreement(after,h,step.relay.after,policy,'after',step.relay)){
+          if(h.relayField?.mobileSupportImprint){
+            for(const site of step.relay.before.supports){
+              if(!step.relay.after.supports.includes(site))delete h.supports[decodeCell(site)];
+            }
+          }
           for(const support of step.relay.after.supports.filter(cell=>!step.relay!.before.supports.includes(cell))){
             const cell=decodeCell(support);
             h.supports[cell]=tileKey(after.tiles.get(cell));
