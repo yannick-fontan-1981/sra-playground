@@ -1,8 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inferRelayBindings, type RelayScene } from '../src/sic/relay-configuration.ts';
-import { findRelayPlan, relayTransitionKey, type RelayModel } from '../src/sic/observed-relay-plan.ts';
+import { findRelayPlan, relayTransitionKey, relayTranslationIndependentOfGate, type RelayModel, type RelayStep } from '../src/sic/observed-relay-plan.ts';
 import type { NativeBox, NativePoint } from '../src/logos-engine/v6-native-types.ts';
+
+test('a translation separates an unobserved gate from the proofs it consumes', () => {
+  const gate = { cell: 130, control: 68, closedWhenPressed: false };
+  const before = { actors: [66, 68], reflectors: [324], loads: [258], supports: [] };
+  const after = { ...before, actors: [67, 68] };
+  const step: RelayStep = { actor: 0, action: 'east', before, after, projected: [] };
+
+  assert.equal(relayTranslationIndependentOfGate(step, gate, null, 1), true);
+  assert.equal(relayTranslationIndependentOfGate(step, gate, null, undefined), false);
+  assert.equal(relayTranslationIndependentOfGate(step, gate, null, -1), false);
+  assert.equal(relayTranslationIndependentOfGate({ ...step, projected: [132] }, gate, null, 1), false);
+  assert.equal(relayTranslationIndependentOfGate({ ...step, after: { ...after, actors: [67, 69] } }, gate, null, 1), false);
+  assert.equal(relayTranslationIndependentOfGate({ ...step, after: { ...after, loads: [gate.cell] } }, gate, null, 1), false);
+});
 
 test('a refuted reflection or walk is excluded only from its exact pose and actor', async () => {
   const from = { actors: [65], reflectors: [66], loads: [], supports: [] };

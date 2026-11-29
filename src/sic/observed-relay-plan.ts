@@ -47,6 +47,16 @@ export { occupied as relayControlOccupied };
 export const relayControlWeighted = (s:RelayState,cell:number) => s.reflectors.includes(cell)||s.loads.includes(cell)||!!s.subjects?.includes(cell);
 const pressed = (s:RelayState,plate:number|null) => plate!==null&&occupied(s,plate);
 export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.closedWhenPressed===pressed(s,gate.control??plate);
+
+/** The gate can remain unmeasured only for a witnessed local translation that leaves it untouched. */
+export function relayTranslationIndependentOfGate(step:RelayStep,gate:Gate,plate:number|null,witnessedAxis:number|undefined):boolean {
+  const from=step.before.actors[step.actor], to=step.after.actors[step.actor];
+  if (witnessedAxis===undefined||![1,64].includes(Math.abs(witnessedAxis))||step.projected.length) return false;
+  if (from===undefined||to===undefined||to-from!==witnessedAxis) return false;
+  if (relayGateClosed(gate,step.before,plate)!==relayGateClosed(gate,step.after,plate)) return false;
+  return [step.before,step.after].every(pose=>!occupied(pose,gate.cell)&&!pose.supports.includes(gate.cell));
+}
+
 const closedGate = (m:RelayModel,s:RelayState,p:number) => m.gates.some(gate=>gate.cell===p&&relayGateClosed(gate,s,m.plate));
 const blocked = (m:RelayModel,s:RelayState,p:number) => !m.floor.has(p)&&!m.water.has(p) || closedGate(m,s,p);
 const blocksRay = (m:RelayModel,s:RelayState,p:number) =>
