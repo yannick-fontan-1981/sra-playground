@@ -29,7 +29,7 @@ function directionToGoal(world, start) {
   }
   throw Error('Disconnected goal');
 }
-function play(world, mode) {
+function play(world, mode, trajectory) {
   const overrides = new Map();
   let rivals, pos=world.start, probes=0, opened=0;
   for(let count=1;count<=budget;count++){
@@ -54,12 +54,13 @@ function play(world, mode) {
       for(const [a,v] of overrides)if(a===action||v===actual)overrides.delete(a);
       overrides.set(action,actual);
     }
+    trajectory?.push({count,pos,desired,action,actual,probe:probe!==undefined,survivors:rivals?.maps.length});
     if(actual>=0)pos+=axes[actual];
     if(pos===world.goal)return {won:true,actions:count,probes,opened};
   }
   return {won:false,actions:budget,probes,opened};
 }
-const seed=19570231, draw=seededDraw(seed), families={};
+const seed=19570231, draw=seededDraw(seed), families={}, witnesses={};
 function tally(){return {episodes:0,priorWins:0,wins:0,gained:0,lost:0,actions:0,priorActions:0,probes:0,opened:0,commonDelta:0};}
 for(let i=0;i<2048;i++){
   const world=episode(draw,i);
@@ -71,8 +72,16 @@ for(let i=0;i<2048;i++){
     s.gained+=+(result.won&&!reference.won);s.lost+=+(!result.won&&reference.won);
     s.actions+=result.actions;s.priorActions+=reference.actions;s.probes+=result.probes;s.opened+=result.opened;
     if(reference.won&&result.won)s.commonDelta+=result.actions-reference.actions;
+    if(mode==='active' && result.won!==reference.won){
+      const key=result.won?'gained':'lost';
+      if(!witnesses[key]){
+        const prior=[], candidate=[];
+        play(world,'previous',prior);play(world,'active',candidate);
+        witnesses[key]={id:i,family:world.family,start:world.start,goal:world.goal,wall:world.wall,prior,candidate};
+      }
+    }
     assert.equal(s.wins-s.priorWins,s.gained-s.lost);
   }
 }
-const receipt={seed,budget,episodes:2048,families};
+const receipt={seed,budget,episodes:2048,families,witnesses};
 writeFileSync(process.argv[2],JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
