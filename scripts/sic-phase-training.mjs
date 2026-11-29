@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { seededDraw } from './p07-access/generator.mjs';
 import { pathToFileURL } from 'node:url';
 import { measurePhaseWitness, platformGlyph, compareMeasuredPhase } from '../src/sic/observed-phase-witness.ts';
-import { searchSubgoalPolicies } from './sic-subgoal-search.mjs';
+import { qualifySubgoalTransfer, searchSubgoalPolicies } from './sic-subgoal-search.mjs';
 
 function scenarios(family, count, seed) {
   const next = seededDraw(seed >>> 0);
@@ -16,7 +16,7 @@ function scenarios(family, count, seed) {
       return { site: 8 + 4*i + next(4), control: i, initial: Boolean(next(2)), pitch: 3 + 2*next(3),
         medium, rim, accent: next(3) ? rim : (rim + 1 + next(15)) % 16 };
     });
-    return { family, id: index, stations, first: Boolean(next(2)), length: 2 + next(3),
+    return { family, id: index, seed, stations, first: Boolean(next(2)), length: 2 + next(3),
       special: next(8), overlayOn: Boolean(next(2)), overlayOff: Boolean(next(2)), lag: family === 'delay' ? 1 + next(2) : 0 };
   });
 }
@@ -99,21 +99,51 @@ function episode(policy, spec, budget) {
   return { won: delivered === spec.length, actions, violations, trace: trace.join(' ') };
 }
 
-export function trainPhasePolicies(count, seed, budget = 11) {
+export function trainPhasePolicies(count, seed, budget = 11, cycles = 1) {
   if (!Number.isSafeInteger(count) || count < 1 || !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff
-    || !Number.isSafeInteger(budget) || budget < 2) throw new Error('Invalid training bounds');
+    || !Number.isSafeInteger(budget) || budget < 2 || !Number.isSafeInteger(cycles) || cycles < 1)
+    throw new Error('Invalid training bounds');
   const modes = ['features','active','both'];
-  return searchSubgoalPolicies({ axes: { before: modes, after: modes, capture: ['activation','both'] },
-    initial: { before: 'features', after: 'features', capture: 'activation' }, budget, run: episode,
-    training: scenarios('alternating', count, seed),
-    transfer: { handoff: scenarios('handoff', count, seed ^ 0xd3ab3741), delay: scenarios('delay', count, seed ^ 0x74d0ec23) } });
+  const axes = { before: modes, after: modes, capture: ['activation','both'] };
+  const reference = { before: 'features', after: 'features', capture: 'activation' };
+  const history = [];
+  let initial = reference, cases = [], result;
+  // Keep every acquired success as a regression. Old failures go first so
+  // the next round can exhibit a concrete repair, with fresh cases alongside.
+  for (let round = 0; round < cycles; round++) {
+    const roundSeed = (seed + Math.imul(round,0x9e3779b9)) >>> 0;
+    const fresh = scenarios('alternating', count, roundSeed);
+    const priorFailures = [], priorWins = [];
+    for (const world of cases) (episode(initial,world,budget).won ? priorWins : priorFailures).push(world);
+    cases = [...priorFailures,...fresh,...priorWins];
+    result = searchSubgoalPolicies({ axes, initial, reference, budget, run: episode, training: cases, transfer: {} });
+    const selected = result.population[result.best];
+    const repaired = priorFailures.filter(world => episode(selected.policy,world,budget).won).length;
+    const failure = cases[selected.firstUnsolved];
+    history.push({ round:round+1, seed:roundSeed, fresh:count, retained:priorFailures.length + priorWins.length,
+      previousFailures:priorFailures.length, repaired, evaluated:result.population.length,
+      referenceWins:result.population[0].training.wins, referenceActions:result.population[0].training.actions,
+      actions:selected.training.actions, archive:result.archive.map(i=>result.population[i].policy),
+      attempts:result.population.map((node,index)=>({index,parent:node.parent,generation:node.generation,
+        policy:node.policy,wins:node.training.wins,lost:node.training.lost,
+        sharedCost:node.training.sharedCost,violations:node.training.violations})),
+      wins:selected.training.wins, total:cases.length, policy:selected.policy,
+      remainingExample:failure && { seed:failure.seed, id:failure.id, trace:episode(selected.policy,failure,budget).trace } });
+    initial = selected.policy;
+    if (!failure || round>0 && result.best===0) break;
+  }
+  // The last selected policy is frozen before either transfer family runs.
+  const transfer = { handoff:scenarios('handoff',count,seed ^ 0xd3ab3741),
+    delay:scenarios('delay',count,seed ^ 0x74d0ec23) };
+  return { ...result, reference, history, ...qualifySubgoalTransfer(reference,initial,transfer,episode,budget),
+    transferCounts:{handoff:count,delay:count} };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values} = parseArgs({ options: { out: {type:'string'}, count: {type:'string',default:'10000'},
-    seed:{type:'string',default:'112826'}, budget:{type:'string',default:'11'} } });
+    seed:{type:'string',default:'112826'}, cycles:{type:'string',default:'2'}, budget:{type:'string',default:'11'} } });
   if (!values.out) throw new Error('Use --out with a fresh JSON receipt path');
-  const result = trainPhasePolicies(Number(values.count), Number(values.seed), Number(values.budget));
+  const result = trainPhasePolicies(Number(values.count), Number(values.seed), Number(values.budget), Number(values.cycles));
   const receipt = { seed: Number(values.seed), ...result };
   const json = JSON.stringify(receipt, null, 2) + '\n';
   writeFileSync(values.out, json, { flag:'wx' });

@@ -28,7 +28,7 @@ export function replayPhaseFinalist(receipt, games, output, cap, time) {
   const locked = readFileSync(receipt);
   const training = JSON.parse(locked);
   if (!training.accepted) throw new Error('The finalist has not passed transfer qualification');
-  const arms = {reference:training.population[0].policy, finalist:training.selected};
+  const arms = {reference:training.reference ?? training.population[0].policy, finalist:training.selected};
   const cases = games.split(',').map(value => {
     const match = /^([A-Z0-9]+):([1-9]|10)$/.exec(value);
     assert.ok(match && !/^SS(?:0[9]|1\d|2[0-5])$/.test(match[1]),'Invalid or sealed development game');

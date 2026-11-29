@@ -339,6 +339,10 @@ Pour reproduire N6 aux mêmes plafonds, fixer les deux variables de budget du re
 
 Sur le candidat combiné, TypeScript et les 48 tests ciblés passent. Les rejeux à budget égal conservent l'autorité SIC sur tous les gestes. Le contrôle de continuité complet, lancé au premier candidat, a été arrêté après le changement de sources. Son verdict reste requis si un candidat est retenu pour intégration.
 
+### Cycle 2 sur le moteur actif · Reprise du sous-but
+
+À la première préparation de SS08 N6, le moteur compare le retour de la commande avec les deux apparences acquises lors d’une transition réelle et rattache le geste suivant à la même preuve. Les quatre mouvements sont confirmés. Le score reste à cinq niveaux sur six. Le banc fait varier trois décisions, conserve les victoires antérieures, réintroduit les échecs au cycle suivant et compare le finaliste sur deux familles de transfert. [Résultats, retraits et commandes de reproduction](cycle-02-reprise-des-sous-buts.md)
+
 ## À quoi serviront les autres L2 de Custom 4 après le gel ?
 
 | Épreuve déjà observée | Question de transfert après gel |

@@ -37,3 +37,14 @@ test('the same seed reproduces the phase tournament and its separate validation 
   assert.equal(result.validation.handoff.violations,0);
   assert.equal(result.accepted,true);
 });
+
+
+test('the next cycle replays failures, protects old wins and stops the exhausted search',()=>{
+  const result=trainPhasePolicies(128,130,8,4);
+  assert.ok(result.history.length>=2);
+  const [first,second]=result.history;
+  assert.equal(second.previousFailures,first.total-first.wins);
+  assert.equal(second.total,first.total+second.fresh);
+  assert.ok(second.wins>=first.wins);
+  assert.equal(result.history.at(-1).repaired,0);
+});

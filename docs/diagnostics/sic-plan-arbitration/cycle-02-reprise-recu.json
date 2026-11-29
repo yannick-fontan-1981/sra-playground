@@ -1,0 +1,1122 @@
+{
+  "nativeSha": "dda787ee42f2470535e7d3727e2ce29a2fc22e7c",
+  "srcTree": "bd6e5b28e0c53e5ea5cef1f62e5b70eca40bf6b7",
+  "nativeBudget": {
+    "actions": 160,
+    "activeTimeMs": 180000
+  },
+  "nativeSelection": {
+    "seed": 112826,
+    "sha256": "a2353a119b87e37056811d65ccd04f2d9e4f4c3247351dd34aeb115d266e793d",
+    "arms": {
+      "reference": {
+        "before": "features",
+        "after": "features",
+        "capture": "activation"
+      },
+      "finalist": {
+        "before": "both",
+        "after": "both",
+        "capture": "both"
+      }
+    }
+  },
+  "generated": {
+    "seed": 133729,
+    "budget": 11,
+    "reference": {
+      "before": "features",
+      "after": "features",
+      "capture": "activation"
+    },
+    "selected": {
+      "before": "both",
+      "after": "both",
+      "capture": "both"
+    },
+    "transferCounts": {
+      "handoff": 10000,
+      "delay": 10000
+    },
+    "validation": {
+      "handoff": {
+        "gained": 1376,
+        "lost": 0,
+        "sharedCost": -19135,
+        "firstDifference": {
+          "index": 0,
+          "turn": 3,
+          "before": "inspect",
+          "after": "use"
+        },
+        "wins": 10000,
+        "actions": 60637,
+        "violations": 0
+      },
+      "delay": {
+        "gained": 3190,
+        "lost": 0,
+        "sharedCost": -13410,
+        "firstDifference": {
+          "index": 0,
+          "turn": 2,
+          "before": "inspect",
+          "after": "use"
+        },
+        "wins": 9667,
+        "actions": 74393,
+        "violations": 0
+      }
+    },
+    "accepted": true,
+    "rounds": [
+      {
+        "round": 1,
+        "seed": 133729,
+        "fresh": 10000,
+        "retained": 0,
+        "previousFailures": 0,
+        "repaired": 0,
+        "evaluated": 18,
+        "referenceWins": 6640,
+        "referenceActions": 91283,
+        "actions": 67898,
+        "archive": [
+          {
+            "before": "both",
+            "after": "both",
+            "capture": "both"
+          }
+        ],
+        "attempts": [
+          {
+            "index": 0,
+            "parent": null,
+            "generation": 0,
+            "policy": {
+              "before": "features",
+              "after": "features",
+              "capture": "activation"
+            },
+            "wins": 6640,
+            "lost": 0,
+            "sharedCost": 0,
+            "violations": 0
+          },
+          {
+            "index": 1,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "active",
+              "after": "features",
+              "capture": "activation"
+            },
+            "wins": 7619,
+            "lost": 0,
+            "sharedCost": -3958,
+            "violations": 0
+          },
+          {
+            "index": 2,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "both",
+              "after": "features",
+              "capture": "activation"
+            },
+            "wins": 7981,
+            "lost": 0,
+            "sharedCost": -4755,
+            "violations": 0
+          },
+          {
+            "index": 3,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "features",
+              "after": "active",
+              "capture": "activation"
+            },
+            "wins": 6640,
+            "lost": 0,
+            "sharedCost": 0,
+            "violations": 0
+          },
+          {
+            "index": 4,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "features",
+              "after": "both",
+              "capture": "activation"
+            },
+            "wins": 6640,
+            "lost": 0,
+            "sharedCost": 0,
+            "violations": 0
+          },
+          {
+            "index": 5,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "features",
+              "after": "features",
+              "capture": "both"
+            },
+            "wins": 6640,
+            "lost": 0,
+            "sharedCost": 0,
+            "violations": 0
+          },
+          {
+            "index": 6,
+            "parent": 2,
+            "generation": 2,
+            "policy": {
+              "before": "both",
+              "after": "active",
+              "capture": "activation"
+            },
+            "wins": 8278,
+            "lost": 0,
+            "sharedCost": -6247,
+            "violations": 0
+          },
+          {
+            "index": 7,
+            "parent": 2,
+            "generation": 2,
+            "policy": {
+              "before": "both",
+              "after": "both",
+              "capture": "activation"
+            },
+            "wins": 8331,
+            "lost": 0,
+            "sharedCost": -7586,
+            "violations": 0
+          },
+          {
+            "index": 8,
+            "parent": 2,
+            "generation": 2,
+            "policy": {
+              "before": "both",
+              "after": "features",
+              "capture": "both"
+            },
+            "wins": 9024,
+            "lost": 0,
+            "sharedCost": -8663,
+            "violations": 0
+          },
+          {
+            "index": 9,
+            "parent": 1,
+            "generation": 2,
+            "policy": {
+              "before": "active",
+              "after": "active",
+              "capture": "activation"
+            },
+            "wins": 7912,
+            "lost": 0,
+            "sharedCost": -5450,
+            "violations": 0
+          },
+          {
+            "index": 10,
+            "parent": 1,
+            "generation": 2,
+            "policy": {
+              "before": "active",
+              "after": "both",
+              "capture": "activation"
+            },
+            "wins": 7912,
+            "lost": 0,
+            "sharedCost": -5450,
+            "violations": 0
+          },
+          {
+            "index": 11,
+            "parent": 1,
+            "generation": 2,
+            "policy": {
+              "before": "active",
+              "after": "features",
+              "capture": "both"
+            },
+            "wins": 7953,
+            "lost": 0,
+            "sharedCost": -5771,
+            "violations": 0
+          },
+          {
+            "index": 12,
+            "parent": 3,
+            "generation": 2,
+            "policy": {
+              "before": "features",
+              "after": "active",
+              "capture": "both"
+            },
+            "wins": 6640,
+            "lost": 0,
+            "sharedCost": 0,
+            "violations": 0
+          },
+          {
+            "index": 13,
+            "parent": 4,
+            "generation": 2,
+            "policy": {
+              "before": "features",
+              "after": "both",
+              "capture": "both"
+            },
+            "wins": 6640,
+            "lost": 0,
+            "sharedCost": 0,
+            "violations": 0
+          },
+          {
+            "index": 14,
+            "parent": 8,
+            "generation": 3,
+            "policy": {
+              "before": "both",
+              "after": "active",
+              "capture": "both"
+            },
+            "wins": 9675,
+            "lost": 0,
+            "sharedCost": -13300,
+            "violations": 0
+          },
+          {
+            "index": 15,
+            "parent": 8,
+            "generation": 3,
+            "policy": {
+              "before": "both",
+              "after": "both",
+              "capture": "both"
+            },
+            "wins": 9728,
+            "lost": 0,
+            "sharedCost": -15436,
+            "violations": 0
+          },
+          {
+            "index": 16,
+            "parent": 11,
+            "generation": 3,
+            "policy": {
+              "before": "active",
+              "after": "active",
+              "capture": "both"
+            },
+            "wins": 8518,
+            "lost": 0,
+            "sharedCost": -10408,
+            "violations": 0
+          },
+          {
+            "index": 17,
+            "parent": 11,
+            "generation": 3,
+            "policy": {
+              "before": "active",
+              "after": "both",
+              "capture": "both"
+            },
+            "wins": 8518,
+            "lost": 0,
+            "sharedCost": -10408,
+            "violations": 0
+          }
+        ],
+        "wins": 9728,
+        "total": 10000,
+        "policy": {
+          "before": "both",
+          "after": "both",
+          "capture": "both"
+        },
+        "remainingExample": {
+          "seed": 133729,
+          "id": 8,
+          "trace": "sample use inspect switch inspect use inspect switch inspect use inspect"
+        }
+      },
+      {
+        "round": 2,
+        "seed": 2654569498,
+        "fresh": 10000,
+        "retained": 10000,
+        "previousFailures": 272,
+        "repaired": 0,
+        "evaluated": 18,
+        "referenceWins": 19467,
+        "referenceActions": 135668,
+        "actions": 135668,
+        "archive": [
+          {
+            "before": "both",
+            "after": "both",
+            "capture": "both"
+          }
+        ],
+        "attempts": [
+          {
+            "index": 0,
+            "parent": null,
+            "generation": 0,
+            "policy": {
+              "before": "both",
+              "after": "both",
+              "capture": "both"
+            },
+            "wins": 19467,
+            "lost": 0,
+            "sharedCost": 0,
+            "violations": 0
+          },
+          {
+            "index": 1,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "features",
+              "after": "both",
+              "capture": "both"
+            },
+            "wins": 13257,
+            "lost": 6210,
+            "sharedCost": 30947,
+            "violations": 0
+          },
+          {
+            "index": 2,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "active",
+              "after": "both",
+              "capture": "both"
+            },
+            "wins": 17088,
+            "lost": 2379,
+            "sharedCost": 15583,
+            "violations": 0
+          },
+          {
+            "index": 3,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "both",
+              "after": "features",
+              "capture": "both"
+            },
+            "wins": 18083,
+            "lost": 1384,
+            "sharedCost": 24730,
+            "violations": 0
+          },
+          {
+            "index": 4,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "both",
+              "after": "active",
+              "capture": "both"
+            },
+            "wins": 19367,
+            "lost": 100,
+            "sharedCost": 10976,
+            "violations": 0
+          },
+          {
+            "index": 5,
+            "parent": 0,
+            "generation": 1,
+            "policy": {
+              "before": "both",
+              "after": "both",
+              "capture": "activation"
+            },
+            "wins": 16679,
+            "lost": 2788,
+            "sharedCost": 15774,
+            "violations": 0
+          },
+          {
+            "index": 6,
+            "parent": 4,
+            "generation": 2,
+            "policy": {
+              "before": "features",
+              "after": "active",
+              "capture": "both"
+            },
+            "wins": 13257,
+            "lost": 6210,
+            "sharedCost": 30947,
+            "violations": 0
+          },
+          {
+            "index": 7,
+            "parent": 4,
+            "generation": 2,
+            "policy": {
+              "before": "active",
+              "after": "active",
+              "capture": "both"
+            },
+            "wins": 17088,
+            "lost": 2379,
+            "sharedCost": 15583,
+            "violations": 0
+          },
+          {
+            "index": 8,
+            "parent": 4,
+            "generation": 2,
+            "policy": {
+              "before": "both",
+              "after": "active",
+              "capture": "activation"
+            },
+            "wins": 16579,
+            "lost": 2888,
+            "sharedCost": 22385,
+            "violations": 0
+          },
+          {
+            "index": 9,
+            "parent": 3,
+            "generation": 2,
+            "policy": {
+              "before": "features",
+              "after": "features",
+              "capture": "both"
+            },
+            "wins": 13257,
+            "lost": 6210,
+            "sharedCost": 30947,
+            "violations": 0
+          },
+          {
+            "index": 10,
+            "parent": 3,
+            "generation": 2,
+            "policy": {
+              "before": "active",
+              "after": "features",
+              "capture": "both"
+            },
+            "wins": 15866,
+            "lost": 3601,
+            "sharedCost": 25030,
+            "violations": 0
+          },
+          {
+            "index": 11,
+            "parent": 3,
+            "generation": 2,
+            "policy": {
+              "before": "both",
+              "after": "features",
+              "capture": "activation"
+            },
+            "wins": 15981,
+            "lost": 3486,
+            "sharedCost": 27330,
+            "violations": 0
+          },
+          {
+            "index": 12,
+            "parent": 2,
+            "generation": 2,
+            "policy": {
+              "before": "active",
+              "after": "both",
+              "capture": "activation"
+            },
+            "wins": 15851,
+            "lost": 3616,
+            "sharedCost": 23772,
+            "violations": 0
+          },
+          {
+            "index": 13,
+            "parent": 5,
+            "generation": 2,
+            "policy": {
+              "before": "features",
+              "after": "both",
+              "capture": "activation"
+            },
+            "wins": 13257,
+            "lost": 6210,
+            "sharedCost": 30947,
+            "violations": 0
+          },
+          {
+            "index": 14,
+            "parent": 7,
+            "generation": 3,
+            "policy": {
+              "before": "active",
+              "after": "active",
+              "capture": "activation"
+            },
+            "wins": 15851,
+            "lost": 3616,
+            "sharedCost": 23772,
+            "violations": 0
+          },
+          {
+            "index": 15,
+            "parent": 8,
+            "generation": 3,
+            "policy": {
+              "before": "features",
+              "after": "active",
+              "capture": "activation"
+            },
+            "wins": 13257,
+            "lost": 6210,
+            "sharedCost": 30947,
+            "violations": 0
+          },
+          {
+            "index": 16,
+            "parent": 11,
+            "generation": 3,
+            "policy": {
+              "before": "features",
+              "after": "features",
+              "capture": "activation"
+            },
+            "wins": 13257,
+            "lost": 6210,
+            "sharedCost": 30947,
+            "violations": 0
+          },
+          {
+            "index": 17,
+            "parent": 11,
+            "generation": 3,
+            "policy": {
+              "before": "active",
+              "after": "features",
+              "capture": "activation"
+            },
+            "wins": 15218,
+            "lost": 4249,
+            "sharedCost": 27381,
+            "violations": 0
+          }
+        ],
+        "wins": 19467,
+        "total": 20000,
+        "policy": {
+          "before": "both",
+          "after": "both",
+          "capture": "both"
+        },
+        "remainingExample": {
+          "seed": 133729,
+          "id": 8,
+          "trace": "sample use inspect switch inspect use inspect switch inspect use inspect"
+        }
+      }
+    ],
+    "receiptSha256": "147ba56790db0a4e969d2777d7b41f81ad652f0aa5ce9c7876b46a6336a58e82",
+    "sensitivity": {
+      "8": {
+        "handoff": [
+          5264,
+          9940,
+          0,
+          -8636
+        ],
+        "delay": [
+          3248,
+          7151,
+          0,
+          -4545
+        ]
+      },
+      "16": {
+        "handoff": [
+          10000,
+          10000,
+          0,
+          -26098
+        ],
+        "delay": [
+          9332,
+          9970,
+          0,
+          -25807
+        ]
+      }
+    }
+  },
+  "native": {
+    "SS08": {
+      "reference": {
+        "levels": 5,
+        "actions": 334,
+        "authority": 334,
+        "reason": "level_wall_time_budget",
+        "stages": [
+          {
+            "won": true,
+            "actions": 32,
+            "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+          },
+          {
+            "won": true,
+            "actions": 51,
+            "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+          },
+          {
+            "won": true,
+            "actions": 59,
+            "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+          },
+          {
+            "won": true,
+            "actions": 66,
+            "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+          },
+          {
+            "won": true,
+            "actions": 33,
+            "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+          },
+          {
+            "won": false,
+            "actions": 93
+          }
+        ]
+      },
+      "finalist": {
+        "levels": 5,
+        "actions": 401,
+        "authority": 401,
+        "reason": "level_action_budget",
+        "stages": [
+          {
+            "won": true,
+            "actions": 32,
+            "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+          },
+          {
+            "won": true,
+            "actions": 51,
+            "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+          },
+          {
+            "won": true,
+            "actions": 59,
+            "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+          },
+          {
+            "won": true,
+            "actions": 66,
+            "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+          },
+          {
+            "won": true,
+            "actions": 33,
+            "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+          },
+          {
+            "won": false,
+            "actions": 160,
+            "prefixHash": "910865b0eb5c9a6f4c83f377cc1f6cc26cc2791672df41eb9c12bb01dc3bc92f"
+          }
+        ]
+      }
+    },
+    "SS07": {
+      "reference": {
+        "levels": 8,
+        "actions": 549,
+        "authority": 549,
+        "reason": "target_levels_completed",
+        "stages": [
+          {
+            "won": true,
+            "actions": 54,
+            "prefixHash": "c121bd4eb3393fe8cdd66311d018520af89f3fbae2790466ff8c61fa45412440"
+          },
+          {
+            "won": true,
+            "actions": 59,
+            "prefixHash": "7ee6147d5dc68ddb7e1805b1aabd50ba041b37806588122133f29a6069d87ec8"
+          },
+          {
+            "won": true,
+            "actions": 28,
+            "prefixHash": "f828e600fdd6315c233e3a9892929fda200d7c85274bf7740c02f1a6a561060e"
+          },
+          {
+            "won": true,
+            "actions": 73,
+            "prefixHash": "bef903b563b4e55b8fce779ad7f2d7c905c32346ea7757d1bd34fd35fe114c38"
+          },
+          {
+            "won": true,
+            "actions": 69,
+            "prefixHash": "c41bb4e4d97ca20a538c217301ae143348b29bc61f5e3dde680ebf34cb0cdbdb"
+          },
+          {
+            "won": true,
+            "actions": 45,
+            "prefixHash": "ed575b238178822b6dd9f1940c8bfdb2acbf56e7784cb7c0f6d73f7318e6f98f"
+          },
+          {
+            "won": true,
+            "actions": 87,
+            "prefixHash": "645e7887f6c7a17a3d6d12c329d8666051e1a2b59d40f164771a99ca5509a018"
+          },
+          {
+            "won": true,
+            "actions": 134,
+            "prefixHash": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69"
+          }
+        ]
+      },
+      "finalist": {
+        "levels": 8,
+        "actions": 549,
+        "authority": 549,
+        "reason": "target_levels_completed",
+        "stages": [
+          {
+            "won": true,
+            "actions": 54,
+            "prefixHash": "c121bd4eb3393fe8cdd66311d018520af89f3fbae2790466ff8c61fa45412440"
+          },
+          {
+            "won": true,
+            "actions": 59,
+            "prefixHash": "7ee6147d5dc68ddb7e1805b1aabd50ba041b37806588122133f29a6069d87ec8"
+          },
+          {
+            "won": true,
+            "actions": 28,
+            "prefixHash": "f828e600fdd6315c233e3a9892929fda200d7c85274bf7740c02f1a6a561060e"
+          },
+          {
+            "won": true,
+            "actions": 73,
+            "prefixHash": "bef903b563b4e55b8fce779ad7f2d7c905c32346ea7757d1bd34fd35fe114c38"
+          },
+          {
+            "won": true,
+            "actions": 69,
+            "prefixHash": "c41bb4e4d97ca20a538c217301ae143348b29bc61f5e3dde680ebf34cb0cdbdb"
+          },
+          {
+            "won": true,
+            "actions": 45,
+            "prefixHash": "ed575b238178822b6dd9f1940c8bfdb2acbf56e7784cb7c0f6d73f7318e6f98f"
+          },
+          {
+            "won": true,
+            "actions": 87,
+            "prefixHash": "645e7887f6c7a17a3d6d12c329d8666051e1a2b59d40f164771a99ca5509a018"
+          },
+          {
+            "won": true,
+            "actions": 134,
+            "prefixHash": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69"
+          }
+        ]
+      }
+    },
+    "SS06": {
+      "reference": {
+        "levels": 5,
+        "actions": 242,
+        "authority": 242,
+        "reason": "target_levels_completed",
+        "stages": [
+          {
+            "won": true,
+            "actions": 36,
+            "prefixHash": "4506778bbf1f45803b15e6d90083a2b3c6209eea76e0b7a4caf29de0210d29a0"
+          },
+          {
+            "won": true,
+            "actions": 35,
+            "prefixHash": "3abae89024aa915cefe7350946134cada2b840e7ba552bb2f4870ebd64d836b3"
+          },
+          {
+            "won": true,
+            "actions": 89,
+            "prefixHash": "36a926d9dab2205c8aaf12ca24d31ba668ee5174b9844915192f3a275e1dd036"
+          },
+          {
+            "won": true,
+            "actions": 37,
+            "prefixHash": "4ac7a2ea0e6537b214439c1fc73d2ee03fb801b67e2942ad385561d75c86ac19"
+          },
+          {
+            "won": true,
+            "actions": 45,
+            "prefixHash": "29738fdcaa0481302b3070201a795b04fd30bcf607423c8c64884300665ab050"
+          }
+        ]
+      },
+      "finalist": {
+        "levels": 5,
+        "actions": 242,
+        "authority": 242,
+        "reason": "target_levels_completed",
+        "stages": [
+          {
+            "won": true,
+            "actions": 36,
+            "prefixHash": "4506778bbf1f45803b15e6d90083a2b3c6209eea76e0b7a4caf29de0210d29a0"
+          },
+          {
+            "won": true,
+            "actions": 35,
+            "prefixHash": "3abae89024aa915cefe7350946134cada2b840e7ba552bb2f4870ebd64d836b3"
+          },
+          {
+            "won": true,
+            "actions": 89,
+            "prefixHash": "36a926d9dab2205c8aaf12ca24d31ba668ee5174b9844915192f3a275e1dd036"
+          },
+          {
+            "won": true,
+            "actions": 37,
+            "prefixHash": "4ac7a2ea0e6537b214439c1fc73d2ee03fb801b67e2942ad385561d75c86ac19"
+          },
+          {
+            "won": true,
+            "actions": 45,
+            "prefixHash": "29738fdcaa0481302b3070201a795b04fd30bcf607423c8c64884300665ab050"
+          }
+        ]
+      }
+    }
+  },
+  "ablations": {
+    "neither": {
+      "reason": "level_wall_time_budget",
+      "levels": 5,
+      "actions": 334,
+      "authority": 334,
+      "checks": {
+        "False": 11,
+        "True": 27
+      },
+      "first": [
+        {
+          "before": {
+            "revision": 273,
+            "frame": "f239d1ad93af858d"
+          },
+          "after": {
+            "revision": 274,
+            "frame": "373d4e2577f496e3"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION2",
+          "matched": false
+        },
+        {
+          "before": {
+            "revision": 276,
+            "frame": "3e214b428a56d325"
+          },
+          "after": {
+            "revision": 277,
+            "frame": "49963bc847c3ae85"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION2",
+          "matched": true
+        }
+      ],
+      "trialSha256": "690cf1db18a683a62f9375457de620a1d527c0a1121e74ad532cd6ac1532f8ee",
+      "checksSha256": "1d91c16f3c80c16e85c9ef1814978f8d3b1038aa2c9a3fc37a2aa8a8ed66fa0c"
+    },
+    "before": {
+      "reason": "level_wall_time_budget",
+      "levels": 5,
+      "actions": 338,
+      "authority": 338,
+      "checks": {
+        "False": 11,
+        "True": 29
+      },
+      "first": [
+        {
+          "before": {
+            "revision": 273,
+            "frame": "f239d1ad93af858d"
+          },
+          "after": {
+            "revision": 274,
+            "frame": "373d4e2577f496e3"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION2",
+          "matched": false
+        },
+        {
+          "before": {
+            "revision": 276,
+            "frame": "3e214b428a56d325"
+          },
+          "after": {
+            "revision": 277,
+            "frame": "49963bc847c3ae85"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION2",
+          "matched": true
+        }
+      ],
+      "trialSha256": "3d49e582a90b9b3bb115e812ed9f2adcba0fd0db25a4b5646b6e6125f20939df",
+      "checksSha256": "5d3cf14c7d46aa0ccf06baf36264e024d985ca82626fda1f696204f086c0d8c5"
+    },
+    "after": {
+      "reason": "no_admissible_prefix",
+      "levels": 5,
+      "actions": 273,
+      "authority": 273,
+      "checks": {
+        "True": 1
+      },
+      "first": [
+        {
+          "before": {
+            "revision": 273,
+            "frame": "f239d1ad93af858d"
+          },
+          "after": {
+            "revision": 274,
+            "frame": "373d4e2577f496e3"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION2",
+          "matched": true
+        }
+      ],
+      "trialSha256": "1554d44349f083864e9daa593075eb3f85b0255487946ea7863f5050cbaa9167",
+      "checksSha256": "f33594a06b5a656299587bfa9db5e44b5b23b15629ce995735a51f7fa98cf44a"
+    },
+    "both": {
+      "reason": "level_action_budget",
+      "levels": 5,
+      "actions": 401,
+      "authority": 401,
+      "checks": {
+        "True": 6
+      },
+      "first": [
+        {
+          "before": {
+            "revision": 273,
+            "frame": "f239d1ad93af858d"
+          },
+          "after": {
+            "revision": 274,
+            "frame": "373d4e2577f496e3"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION2",
+          "matched": true
+        },
+        {
+          "before": {
+            "revision": 274,
+            "frame": "373d4e2577f496e3"
+          },
+          "after": {
+            "revision": 275,
+            "frame": "08109b9b9db6b45b"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION5",
+          "matched": true
+        },
+        {
+          "before": {
+            "revision": 276,
+            "frame": "9ea305f52c73819b"
+          },
+          "after": {
+            "revision": 277,
+            "frame": "23c6640b073f8dcb"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION3",
+          "matched": true
+        },
+        {
+          "before": {
+            "revision": 278,
+            "frame": "f80c5b236bed9ae4"
+          },
+          "after": {
+            "revision": 279,
+            "frame": "f9637ee0b206f4a8"
+          },
+          "evidence": {
+            "revision": 272,
+            "frame": "67c96d90181fcff5"
+          },
+          "action": "ACTION5",
+          "matched": true
+        }
+      ],
+      "trialSha256": "f975721939f95c55c4f672fc29c8ffa8cda404fc82b9785b9940f9a6b2d997ed",
+      "checksSha256": "7f29df1b86d763da4da49e3658d035d8bc7cb5b3be709bd5daaa0c90be29d87e"
+    }
+  },
+  "continuityRun": 46218275137
+}
