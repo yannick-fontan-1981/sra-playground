@@ -22,8 +22,8 @@ const consumerRoles = ['measure', 'cross', 'handoff', 'reorient', 'project'];
 const families = ['support_during_motion', 'select_then_prove', 'delayed_return', 'release_after_transfer'];
 function buildGraph(index) {
   // Each digit changes a consumer's incoming dependencies. This permutation
-  // traverses all the matrices without replacement (51119 is coprime to 31).
-  let number = (17_336_129 + 51119 * index) % space;
+  // traverses all the matrices without replacement (51121 is coprime to 31).
+  let number = (17_336_129 + 51121 * index) % space;
   const requirements = consumerRoles.map(() => {
     const mask = 1 + (number % producers);
     number = Math.floor(number / producers);
