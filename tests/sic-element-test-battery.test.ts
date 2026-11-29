@@ -94,3 +94,27 @@ test('a reset to level entry still requires a route back to the experiment; undo
   assert.equal(m.lastRecovery!.restored,true);
   assert.deepEqual(planElementTest(m,'anchor',inputs,4,false,[])!.command,push.command);
 });
+
+test('reserves the comparison, inverse, return to the anchor and next input before varying a condition',()=>{
+  const m=emptyBattery();
+  const select=input('select_peer','selection','restore_actor');
+  const restore=input('restore_actor','selection');
+  const actions=[move,select,use];
+  recordElementTest(m,{phase:'measure',from:'A',anchor:'A',command:move.command,prediction:'move',
+    recovery:'known',evidence:[],alternatives:2},'A','A1','reference',['actor','remote'],actions,
+    ['actor:absoluteA>absoluteA1'],undefined,['active_delta:-1,0']);
+  recordElementTest(m,{phase:'measure',from:'A',anchor:'A',command:select.command,prediction:'switch',
+    recovery:'known',evidence:[],alternatives:1},'A','B','switch',['actor','remote'],actions,['selection'],'selected_actor');
+  recordBatteryEdge(m,'B',restore.command,'A','witnessed_inverse_selection');
+  assert.equal(planElementTest(m,'B',[move,restore],3,false,[])?.phase,'return');
+  const probe=planElementTest(m,'B',[move,restore],4,false,[])!;
+  assert.equal(probe.comparison?.condition,'selected_actor');
+  assert.equal(probe.hypotheses?.length,2);
+  recordElementTest(m,probe,'B','B1','compare',['actor','remote'],[move,restore],
+    ['actor:absoluteB>absoluteB1'],'actor_position',['active_delta:-1,0']);
+  assert.equal(m.rows.B!.results[inputKey(move.command)]!.comparison!.sameVisibleChanges,true);
+  const inverse=planElementTest(m,'B1',[back],3,false,[])!;
+  assert.equal(inverse.expectedAfter,'B');
+  recordElementTest(m,inverse,'B1','B','inverse',['actor'],[back],[]);
+  assert.equal(planElementTest(m,'B',[restore],2,false,[])?.expectedAfter,'A');
+});

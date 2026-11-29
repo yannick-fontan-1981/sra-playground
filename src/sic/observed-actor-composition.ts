@@ -1384,6 +1384,15 @@ function recordBatteryOutcome(h: History, before: Scene, after: Scene, b: Native
     changes.push(id + (prior.has(id) ? observed.has(id)
       ? explicit ? ':'+prior.get(id)+'>'+observed.get(id) : ':appearance_changed' : ':no_longer_visible' : ':appeared'));
   }
+  const actorFootprints=new Set([...before.actors,...after.actors].map(actor=>actor.cell));
+  const describedCells=new Set(changes.flatMap(change=>{
+    const match=/@(-?\d+,-?\d+)(?=:|$)/.exec(change);
+    return match?[match[1]!]:[];
+  }));
+  for(const cell of new Set([...before.tiles.keys(),...after.tiles.keys()])){
+    if(actorFootprints.has(cell)||describedCells.has(cell))continue;
+    if(tileKey(before.tiles.get(cell))!==tileKey(after.tiles.get(cell)))changes.push('visible_surface@'+cell+':appearance_changed');
+  }
   const beforePositions = before.actors.every(actor => after.actors.some(other => other.ink===actor.ink && other.cell===actor.cell));
   const otherActorsStayed = before.actors.filter(actor=>actor.ink!==before.active.ink)
     .every(actor=>after.actors.some(other=>other.ink===actor.ink && other.cell===actor.cell));
@@ -3035,7 +3044,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(gateTrial||phaseTrial||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(gateTrial||phaseTrial||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
