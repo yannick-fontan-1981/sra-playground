@@ -1,0 +1,4906 @@
+{
+  "schema": "sic.p09.github-run-evidence.v1",
+  "repository": "yannick-fontan-1981/sra-playground",
+  "run": {
+    "id": 46209101323,
+    "name": "SIC P09 compositions and continuity",
+    "event": "push",
+    "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+    "head_branch": "feat/sic-p09-native-compositions-20261128",
+    "run_number": 1,
+    "run_attempt": 1,
+    "workflow_id": 434202821,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/runs/46209101323",
+    "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323",
+    "created_at": "2026-11-29T01:00:19Z",
+    "updated_at": "2026-11-29T01:15:17Z",
+    "run_started_at": "2026-11-29T01:00:19Z"
+  },
+  "jobs": [
+    {
+      "id": 141178529416,
+      "name": "P09 two cycles / revision",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529416",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529416",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:22Z",
+      "completed_at": "2026-11-29T01:07:17Z",
+      "runner_name": "GitHub Actions 1000003194",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:22Z",
+          "completed_at": "2026-11-29T01:00:23Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:01:10Z",
+          "wallSeconds": 47.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:10Z",
+          "completed_at": "2026-11-29T01:01:11Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:11Z",
+          "completed_at": "2026-11-29T01:01:12Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Prepare the true frozen runtime without reserved games",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:12Z",
+          "completed_at": "2026-11-29T01:01:13Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay cycle one, test new cycle two, replay earlier successes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:13Z",
+          "completed_at": "2026-11-29T01:07:15Z",
+          "wallSeconds": 362.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:07:15Z",
+          "completed_at": "2026-11-29T01:07:15Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T01:07:15Z",
+          "completed_at": "2026-11-29T01:07:15Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-29T01:07:15Z",
+          "completed_at": "2026-11-29T01:07:16Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:07:16Z",
+          "completed_at": "2026-11-29T01:07:16Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 415.0
+    },
+    {
+      "id": 141178529551,
+      "name": "P09 two cycles / alternatives",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529551",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529551",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:22Z",
+      "completed_at": "2026-11-29T01:03:02Z",
+      "runner_name": "GitHub Actions 1000003197",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:00:24Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:01:08Z",
+          "wallSeconds": 44.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:08Z",
+          "completed_at": "2026-11-29T01:01:10Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:10Z",
+          "completed_at": "2026-11-29T01:01:11Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Prepare the true frozen runtime without reserved games",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:11Z",
+          "completed_at": "2026-11-29T01:01:11Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay cycle one, test new cycle two, replay earlier successes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:11Z",
+          "completed_at": "2026-11-29T01:02:58Z",
+          "wallSeconds": 107.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:02:58Z",
+          "completed_at": "2026-11-29T01:02:59Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T01:02:59Z",
+          "completed_at": "2026-11-29T01:02:59Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-29T01:02:59Z",
+          "completed_at": "2026-11-29T01:02:59Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:02:59Z",
+          "completed_at": "2026-11-29T01:02:59Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 160.0
+    },
+    {
+      "id": 141178529565,
+      "name": "P09 two cycles / temporal",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529565",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529565",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:22Z",
+      "completed_at": "2026-11-29T01:05:19Z",
+      "runner_name": "GitHub Actions 1000003198",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:00:24Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:01:12Z",
+          "wallSeconds": 48.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:12Z",
+          "completed_at": "2026-11-29T01:01:16Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:16Z",
+          "completed_at": "2026-11-29T01:01:19Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Prepare the true frozen runtime without reserved games",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:19Z",
+          "completed_at": "2026-11-29T01:01:19Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay cycle one, test new cycle two, replay earlier successes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:19Z",
+          "completed_at": "2026-11-29T01:05:16Z",
+          "wallSeconds": 237.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:05:16Z",
+          "completed_at": "2026-11-29T01:05:17Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T01:05:17Z",
+          "completed_at": "2026-11-29T01:05:17Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-29T01:05:17Z",
+          "completed_at": "2026-11-29T01:05:17Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:05:17Z",
+          "completed_at": "2026-11-29T01:05:17Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 297.0
+    },
+    {
+      "id": 141178529577,
+      "name": "TypeScript and continuity contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529577",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529577",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:22Z",
+      "completed_at": "2026-11-29T01:08:57Z",
+      "runner_name": "GitHub Actions 1000003195",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:00:23Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:01:10Z",
+          "wallSeconds": 47.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:10Z",
+          "completed_at": "2026-11-29T01:01:12Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:12Z",
+          "completed_at": "2026-11-29T01:01:14Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node node_modules/typescript/bin/tsc --project tsconfig.p09.json --pretty false",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:14Z",
+          "completed_at": "2026-11-29T01:01:38Z",
+          "wallSeconds": 24.0
+        },
+        {
+          "name": "Run node --test tests/sic-native-effect-composer-audit.test.ts tests/sic-native-effect-composer-runtime.test.ts tests/sic-p09-worlds.test.mjs tests/sic-p09-audit.test.mjs tests/sic-p09-providers.test.mjs tests/sic-p09-ablation.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:38Z",
+          "completed_at": "2026-11-29T01:01:50Z",
+          "wallSeconds": 12.0
+        },
+        {
+          "name": "Run node --test tests/sic-continuity-contract.test.mjs tests/sic-continuity-evidence.test.mjs tests/sic-verified-walking-series.test.ts tests/sic-spatial-series.test.ts tests/v6-branch-routing-kernel.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:01:50Z",
+          "completed_at": "2026-11-29T01:02:00Z",
+          "wallSeconds": 10.0
+        },
+        {
+          "name": "Run node --test tests/sic-cursor-role-memory.test.ts tests/sic-observed-actor-composition.test.ts tests/sic-contact-transfer.test.ts tests/sic-contact-frontier.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:02:00Z",
+          "completed_at": "2026-11-29T01:05:02Z",
+          "wallSeconds": 182.0
+        },
+        {
+          "name": "Run node --test tests/sic-compose-transport.test.ts tests/sic-effect-composer.test.ts tests/sic-observed-timed-access.test.ts tests/sic-recursive-bench.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T01:05:02Z",
+          "completed_at": "2026-11-29T01:05:05Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run node --test tests/sic-observed-push-access.test.ts tests/sic-observed-coverage.test.ts tests/sic-observed-exchange.test.ts tests/sic-observed-field-carry.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-29T01:05:05Z",
+          "completed_at": "2026-11-29T01:05:32Z",
+          "wallSeconds": 27.0
+        },
+        {
+          "name": "Run node --test tests/v6-agent.test.ts tests/v6-native-runtime.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-29T01:05:32Z",
+          "completed_at": "2026-11-29T01:06:36Z",
+          "wallSeconds": 64.0
+        },
+        {
+          "name": "Run node --test tests/sic-oriented-delivery-continuity.test.ts tests/sic-oriented-delivery-contract.test.mjs tests/v6-knowledge-store-noop.test.ts tests/sic-prepared-effects-native-state.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-29T01:06:36Z",
+          "completed_at": "2026-11-29T01:06:43Z",
+          "wallSeconds": 7.0
+        },
+        {
+          "name": "Run node --test tests/sic-timed-grid-continuity.test.ts tests/sic-patrol-terrain-continuity.test.ts tests/sic-lit-route-timing.test.ts tests/v6-incremental-memory.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T01:06:43Z",
+          "completed_at": "2026-11-29T01:06:59Z",
+          "wallSeconds": 16.0
+        },
+        {
+          "name": "Run node --test tests/sic-grid-continuity-evidence.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-29T01:06:59Z",
+          "completed_at": "2026-11-29T01:07:00Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run node --test tests/sic-preview-interface.test.ts tests/sic-experiment-arbitration.test.ts tests/sic-population-control-transfer.test.ts tests/sic-transferred-population-selection.test.ts tests/sic-legend-recolor-card.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:07:00Z",
+          "completed_at": "2026-11-29T01:07:11Z",
+          "wallSeconds": 11.0
+        },
+        {
+          "name": "Run node --test tests/sic-compartment-encounter.test.ts tests/sic-directional-reception-transfer.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:07:11Z",
+          "completed_at": "2026-11-29T01:07:13Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node --test tests/sic-ordered-feedback-transfer.test.ts tests/sic-feedback-partitions.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:07:13Z",
+          "completed_at": "2026-11-29T01:07:16Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run node --test tests/sic-channel-mixture-transfer.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-29T01:07:16Z",
+          "completed_at": "2026-11-29T01:07:28Z",
+          "wallSeconds": 12.0
+        },
+        {
+          "name": "Run node --test tests/sic-reception-control-transfer.test.ts tests/sic-reception-sequence.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-29T01:07:28Z",
+          "completed_at": "2026-11-29T01:07:31Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run node --test tests/sic-profile-transfer-continuity.test.ts tests/sic-profile-rank-order.test.ts tests/sic-profile-continuity-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-29T01:07:31Z",
+          "completed_at": "2026-11-29T01:07:39Z",
+          "wallSeconds": 8.0
+        },
+        {
+          "name": "Run node --test tests/sic-catalogue-view-transfer.test.ts tests/sic-panel-chain-transfer.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-11-29T01:07:39Z",
+          "completed_at": "2026-11-29T01:07:49Z",
+          "wallSeconds": 10.0
+        },
+        {
+          "name": "Run node --test tests/sic-queued-control-transfer.test.ts tests/sic-queue-continuity-evidence.test.mjs tests/sic-queue-continuity-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-11-29T01:07:49Z",
+          "completed_at": "2026-11-29T01:07:53Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run node --test tests/sic-observed-route-transfer.test.ts tests/sic-observed-route-continuity.test.ts tests/sic-outline-service.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-11-29T01:07:53Z",
+          "completed_at": "2026-11-29T01:08:02Z",
+          "wallSeconds": 9.0
+        },
+        {
+          "name": "Run node --test tests/sic-route-opening-evidence.test.mjs tests/sic-route-opening-contract.test.mjs tests/sic-population-continuity-evidence.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-11-29T01:08:02Z",
+          "completed_at": "2026-11-29T01:08:03Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run node --test tests/sic-population-continuity-contract.test.mjs tests/sic-passage-continuity-evidence.test.mjs tests/sic-passage-continuity-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-11-29T01:08:03Z",
+          "completed_at": "2026-11-29T01:08:03Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Run node --test tests/sic-edge-switch-transfer.test.ts tests/sic-settle-matching-edges.test.ts tests/sic-public-panel-continuation.test.ts tests/sic-acquired-control-evidence.test.mjs tests/sic-acquired-control-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-11-29T01:08:03Z",
+          "completed_at": "2026-11-29T01:08:08Z",
+          "wallSeconds": 5.0
+        },
+        {
+          "name": "Run node --test tests/sic-guarded-passenger-continuity.test.ts tests/sic-passenger-continuity-evidence.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-11-29T01:08:08Z",
+          "completed_at": "2026-11-29T01:08:12Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run node --test tests/sic-crossing-row-transfer.test.ts tests/sic-crossing-continuity.test.ts tests/sic-crossing-campaign-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-11-29T01:08:12Z",
+          "completed_at": "2026-11-29T01:08:17Z",
+          "wallSeconds": 5.0
+        },
+        {
+          "name": "Run node --test tests/sic-marked-control-state.test.ts tests/sic-marked-outlet-transfer.test.ts tests/sic-marked-compartment-flow.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-11-29T01:08:17Z",
+          "completed_at": "2026-11-29T01:08:20Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run node --test tests/sic-paired-passage-continuity.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-11-29T01:08:20Z",
+          "completed_at": "2026-11-29T01:08:25Z",
+          "wallSeconds": 5.0
+        },
+        {
+          "name": "Run node --test tests/sic-carrier-camera.test.ts tests/sic-carrier-reduction-transfer.test.ts tests/sic-carrier-preparation-continuity.test.ts tests/sic-carrier-preparation-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-11-29T01:08:25Z",
+          "completed_at": "2026-11-29T01:08:29Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run node --test tests/sic-support-selection-continuity.test.ts tests/sic-support-selection-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-11-29T01:08:29Z",
+          "completed_at": "2026-11-29T01:08:42Z",
+          "wallSeconds": 13.0
+        },
+        {
+          "name": "Run node --test tests/sic-surface-exploration-transfer.test.ts tests/sic-surface-passage-transfer.test.ts tests/sic-surface-goal-route.test.ts tests/sic-surface-continuity-evidence.test.mjs tests/sic-surface-continuity-contract.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-11-29T01:08:42Z",
+          "completed_at": "2026-11-29T01:08:51Z",
+          "wallSeconds": 9.0
+        },
+        {
+          "name": "Run node --test tests/sic-glyph-cycle-continuity.test.ts tests/sic-moving-glyph-route.test.ts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-11-29T01:08:51Z",
+          "completed_at": "2026-11-29T01:08:54Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run node --test tests/sic-workshop-phase-continuity-evidence.test.mjs tests/sic-workshop-phase-continuity-contract.test.mjs tests/sic-workshop-phase-real-continuity.test.mjs tests/sic-continuity-workshop-gate.test.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-11-29T01:08:54Z",
+          "completed_at": "2026-11-29T01:08:55Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 69,
+          "started_at": "2026-11-29T01:08:55Z",
+          "completed_at": "2026-11-29T01:08:55Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 70,
+          "started_at": "2026-11-29T01:08:55Z",
+          "completed_at": "2026-11-29T01:08:55Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 71,
+          "started_at": "2026-11-29T01:08:55Z",
+          "completed_at": "2026-11-29T01:08:55Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 515.0
+    },
+    {
+      "id": 141178529586,
+      "name": "Continuity / cargo-transport",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529586",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529586",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:03:00Z",
+      "completed_at": "2026-11-29T01:05:35Z",
+      "runner_name": "GitHub Actions 1000003211",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:03:01Z",
+          "completed_at": "2026-11-29T01:03:02Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:03:02Z",
+          "completed_at": "2026-11-29T01:03:48Z",
+          "wallSeconds": 46.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:03:48Z",
+          "completed_at": "2026-11-29T01:03:51Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:03:51Z",
+          "completed_at": "2026-11-29T01:03:52Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:03:52Z",
+          "completed_at": "2026-11-29T01:03:53Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:03:53Z",
+          "completed_at": "2026-11-29T01:05:31Z",
+          "wallSeconds": 98.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:05:31Z",
+          "completed_at": "2026-11-29T01:05:31Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:05:31Z",
+          "completed_at": "2026-11-29T01:05:32Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:05:32Z",
+          "completed_at": "2026-11-29T01:05:32Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:05:32Z",
+          "completed_at": "2026-11-29T01:05:33Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:05:33Z",
+          "completed_at": "2026-11-29T01:05:33Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 155.0
+    },
+    {
+      "id": 141178529604,
+      "name": "P09 two cycles / exclusion",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529604",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529604",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:23Z",
+      "completed_at": "2026-11-29T01:03:46Z",
+      "runner_name": "GitHub Actions 1000003199",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:00:24Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:01:18Z",
+          "wallSeconds": 54.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:18Z",
+          "completed_at": "2026-11-29T01:01:20Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:20Z",
+          "completed_at": "2026-11-29T01:01:21Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Prepare the true frozen runtime without reserved games",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:21Z",
+          "completed_at": "2026-11-29T01:01:21Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay cycle one, test new cycle two, replay earlier successes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:21Z",
+          "completed_at": "2026-11-29T01:03:41Z",
+          "wallSeconds": 140.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:03:41Z",
+          "completed_at": "2026-11-29T01:03:43Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T01:03:43Z",
+          "completed_at": "2026-11-29T01:03:43Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-29T01:03:43Z",
+          "completed_at": "2026-11-29T01:03:43Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:03:43Z",
+          "completed_at": "2026-11-29T01:03:43Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 203.0
+    },
+    {
+      "id": 141178529646,
+      "name": "P09 two cycles / destruction",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529646",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529646",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:22Z",
+      "completed_at": "2026-11-29T01:04:20Z",
+      "runner_name": "GitHub Actions 1000003196",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:00:23Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:01:14Z",
+          "wallSeconds": 50.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:14Z",
+          "completed_at": "2026-11-29T01:01:15Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:15Z",
+          "completed_at": "2026-11-29T01:01:17Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Prepare the true frozen runtime without reserved games",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:17Z",
+          "completed_at": "2026-11-29T01:01:17Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay cycle one, test new cycle two, replay earlier successes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:17Z",
+          "completed_at": "2026-11-29T01:04:17Z",
+          "wallSeconds": 180.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:04:17Z",
+          "completed_at": "2026-11-29T01:04:18Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T01:04:18Z",
+          "completed_at": "2026-11-29T01:04:18Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-29T01:04:18Z",
+          "completed_at": "2026-11-29T01:04:18Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:04:18Z",
+          "completed_at": "2026-11-29T01:04:19Z",
+          "wallSeconds": 1.0
+        }
+      ],
+      "wallSeconds": 238.0
+    },
+    {
+      "id": 141178529651,
+      "name": "Continuity / l-axe-violet",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529651",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529651",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:23Z",
+      "completed_at": "2026-11-29T01:02:57Z",
+      "runner_name": "GitHub Actions 1000003200",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:00:25Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:25Z",
+          "completed_at": "2026-11-29T01:01:25Z",
+          "wallSeconds": 60.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:25Z",
+          "completed_at": "2026-11-29T01:01:31Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:31Z",
+          "completed_at": "2026-11-29T01:01:34Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:34Z",
+          "completed_at": "2026-11-29T01:01:35Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:35Z",
+          "completed_at": "2026-11-29T01:02:53Z",
+          "wallSeconds": 78.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:02:53Z",
+          "completed_at": "2026-11-29T01:02:53Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:02:53Z",
+          "completed_at": "2026-11-29T01:02:54Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:02:54Z",
+          "completed_at": "2026-11-29T01:02:54Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:02:54Z",
+          "completed_at": "2026-11-29T01:02:55Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:02:55Z",
+          "completed_at": "2026-11-29T01:02:55Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 154.0
+    },
+    {
+      "id": 141178529698,
+      "name": "P09 two cycles / untimed",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529698",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529698",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:22Z",
+      "completed_at": "2026-11-29T01:03:05Z",
+      "runner_name": "GitHub Actions 1000003201",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:00:23Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:01:04Z",
+          "wallSeconds": 41.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:04Z",
+          "completed_at": "2026-11-29T01:01:09Z",
+          "wallSeconds": 5.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:09Z",
+          "completed_at": "2026-11-29T01:01:11Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Prepare the true frozen runtime without reserved games",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:11Z",
+          "completed_at": "2026-11-29T01:01:11Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay cycle one, test new cycle two, replay earlier successes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:11Z",
+          "completed_at": "2026-11-29T01:03:02Z",
+          "wallSeconds": 111.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:03:02Z",
+          "completed_at": "2026-11-29T01:03:03Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T01:03:03Z",
+          "completed_at": "2026-11-29T01:03:03Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-29T01:03:03Z",
+          "completed_at": "2026-11-29T01:03:03Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:03:03Z",
+          "completed_at": "2026-11-29T01:03:03Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 163.0
+    },
+    {
+      "id": 141178529727,
+      "name": "Continuity / la-force-rouge",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529727",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529727",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:23Z",
+      "completed_at": "2026-11-29T01:03:47Z",
+      "runner_name": "GitHub Actions 1000003202",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:00:25Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:25Z",
+          "completed_at": "2026-11-29T01:01:20Z",
+          "wallSeconds": 55.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:20Z",
+          "completed_at": "2026-11-29T01:01:22Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:22Z",
+          "completed_at": "2026-11-29T01:01:24Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:24Z",
+          "completed_at": "2026-11-29T01:01:24Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:24Z",
+          "completed_at": "2026-11-29T01:03:43Z",
+          "wallSeconds": 139.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:03:43Z",
+          "completed_at": "2026-11-29T01:03:43Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:03:43Z",
+          "completed_at": "2026-11-29T01:03:44Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:03:44Z",
+          "completed_at": "2026-11-29T01:03:44Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:03:44Z",
+          "completed_at": "2026-11-29T01:03:45Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:03:45Z",
+          "completed_at": "2026-11-29T01:03:45Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 204.0
+    },
+    {
+      "id": 141178529738,
+      "name": "Continuity / population-preparation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529738",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529738",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:03:50Z",
+      "completed_at": "2026-11-29T01:05:41Z",
+      "runner_name": "GitHub Actions 1000003215",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:03:51Z",
+          "completed_at": "2026-11-29T01:03:53Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:03:53Z",
+          "completed_at": "2026-11-29T01:04:49Z",
+          "wallSeconds": 56.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:04:49Z",
+          "completed_at": "2026-11-29T01:04:55Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:04:55Z",
+          "completed_at": "2026-11-29T01:04:57Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:04:57Z",
+          "completed_at": "2026-11-29T01:04:58Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:04:58Z",
+          "completed_at": "2026-11-29T01:05:37Z",
+          "wallSeconds": 39.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:05:37Z",
+          "completed_at": "2026-11-29T01:05:37Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:05:37Z",
+          "completed_at": "2026-11-29T01:05:39Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:05:39Z",
+          "completed_at": "2026-11-29T01:05:39Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:05:39Z",
+          "completed_at": "2026-11-29T01:05:39Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:05:39Z",
+          "completed_at": "2026-11-29T01:05:39Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 111.0
+    },
+    {
+      "id": 141178529744,
+      "name": "Continuity / profile-preparation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529744",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529744",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:03:29Z",
+      "completed_at": "2026-11-29T01:04:57Z",
+      "runner_name": "GitHub Actions 1000003212",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:03:29Z",
+          "completed_at": "2026-11-29T01:03:31Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:03:31Z",
+          "completed_at": "2026-11-29T01:04:15Z",
+          "wallSeconds": 44.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:04:15Z",
+          "completed_at": "2026-11-29T01:04:19Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:04:19Z",
+          "completed_at": "2026-11-29T01:04:21Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:04:21Z",
+          "completed_at": "2026-11-29T01:04:21Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:04:21Z",
+          "completed_at": "2026-11-29T01:04:54Z",
+          "wallSeconds": 33.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:04:54Z",
+          "completed_at": "2026-11-29T01:04:54Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:04:54Z",
+          "completed_at": "2026-11-29T01:04:55Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:04:55Z",
+          "completed_at": "2026-11-29T01:04:55Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:04:55Z",
+          "completed_at": "2026-11-29T01:04:55Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:04:55Z",
+          "completed_at": "2026-11-29T01:04:55Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 88.0
+    },
+    {
+      "id": 141178529755,
+      "name": "Continuity / destination-set",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529755",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529755",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:22Z",
+      "completed_at": "2026-11-29T01:03:27Z",
+      "runner_name": "GitHub Actions 1000003206",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:00:25Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:25Z",
+          "completed_at": "2026-11-29T01:01:10Z",
+          "wallSeconds": 45.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:10Z",
+          "completed_at": "2026-11-29T01:01:15Z",
+          "wallSeconds": 5.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:15Z",
+          "completed_at": "2026-11-29T01:01:17Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:17Z",
+          "completed_at": "2026-11-29T01:01:18Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:18Z",
+          "completed_at": "2026-11-29T01:03:24Z",
+          "wallSeconds": 126.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:03:24Z",
+          "completed_at": "2026-11-29T01:03:24Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:03:24Z",
+          "completed_at": "2026-11-29T01:03:25Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:03:25Z",
+          "completed_at": "2026-11-29T01:03:25Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:03:25Z",
+          "completed_at": "2026-11-29T01:03:26Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:03:26Z",
+          "completed_at": "2026-11-29T01:03:26Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 185.0
+    },
+    {
+      "id": 141178529757,
+      "name": "Continuity / actor-composition",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529757",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529757",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:23Z",
+      "completed_at": "2026-11-29T01:03:27Z",
+      "runner_name": "GitHub Actions 1000003207",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:00:26Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:26Z",
+          "completed_at": "2026-11-29T01:01:31Z",
+          "wallSeconds": 65.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:31Z",
+          "completed_at": "2026-11-29T01:01:39Z",
+          "wallSeconds": 8.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:39Z",
+          "completed_at": "2026-11-29T01:01:41Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:41Z",
+          "completed_at": "2026-11-29T01:01:41Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:41Z",
+          "completed_at": "2026-11-29T01:03:22Z",
+          "wallSeconds": 101.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:03:22Z",
+          "completed_at": "2026-11-29T01:03:22Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:03:22Z",
+          "completed_at": "2026-11-29T01:03:24Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:03:24Z",
+          "completed_at": "2026-11-29T01:03:24Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:03:24Z",
+          "completed_at": "2026-11-29T01:03:24Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:03:24Z",
+          "completed_at": "2026-11-29T01:03:24Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 184.0
+    },
+    {
+      "id": 141178529773,
+      "name": "Continuity / matching-edges",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529773",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529773",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:04:59Z",
+      "completed_at": "2026-11-29T01:07:43Z",
+      "runner_name": "GitHub Actions 1000003218",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:05:00Z",
+          "completed_at": "2026-11-29T01:05:02Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:05:02Z",
+          "completed_at": "2026-11-29T01:07:03Z",
+          "wallSeconds": 121.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:07:03Z",
+          "completed_at": "2026-11-29T01:07:10Z",
+          "wallSeconds": 7.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:07:10Z",
+          "completed_at": "2026-11-29T01:07:12Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:07:12Z",
+          "completed_at": "2026-11-29T01:07:12Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:07:12Z",
+          "completed_at": "2026-11-29T01:07:37Z",
+          "wallSeconds": 25.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:07:37Z",
+          "completed_at": "2026-11-29T01:07:37Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:07:37Z",
+          "completed_at": "2026-11-29T01:07:39Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:07:39Z",
+          "completed_at": "2026-11-29T01:07:39Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:07:39Z",
+          "completed_at": "2026-11-29T01:07:39Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:07:39Z",
+          "completed_at": "2026-11-29T01:07:40Z",
+          "wallSeconds": 1.0
+        }
+      ],
+      "wallSeconds": 164.0
+    },
+    {
+      "id": 141178529778,
+      "name": "Continuity / local-carry",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529778",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529778",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:23Z",
+      "completed_at": "2026-11-29T01:02:20Z",
+      "runner_name": "GitHub Actions 1000003205",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:00:26Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:26Z",
+          "completed_at": "2026-11-29T01:01:26Z",
+          "wallSeconds": 60.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:26Z",
+          "completed_at": "2026-11-29T01:01:32Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:32Z",
+          "completed_at": "2026-11-29T01:01:34Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:34Z",
+          "completed_at": "2026-11-29T01:01:34Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:34Z",
+          "completed_at": "2026-11-29T01:02:15Z",
+          "wallSeconds": 41.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:02:15Z",
+          "completed_at": "2026-11-29T01:02:15Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:02:15Z",
+          "completed_at": "2026-11-29T01:02:17Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:02:17Z",
+          "completed_at": "2026-11-29T01:02:17Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:02:17Z",
+          "completed_at": "2026-11-29T01:02:17Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:02:17Z",
+          "completed_at": "2026-11-29T01:02:17Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 117.0
+    },
+    {
+      "id": 141178529786,
+      "name": "Continuity / la-ruse-verte",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529786",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529786",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:23Z",
+      "completed_at": "2026-11-29T01:02:54Z",
+      "runner_name": "GitHub Actions 1000003208",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:00:25Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:25Z",
+          "completed_at": "2026-11-29T01:01:12Z",
+          "wallSeconds": 47.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:12Z",
+          "completed_at": "2026-11-29T01:01:18Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:18Z",
+          "completed_at": "2026-11-29T01:01:20Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:20Z",
+          "completed_at": "2026-11-29T01:01:20Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:20Z",
+          "completed_at": "2026-11-29T01:02:50Z",
+          "wallSeconds": 90.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:02:50Z",
+          "completed_at": "2026-11-29T01:02:50Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:02:50Z",
+          "completed_at": "2026-11-29T01:02:51Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:02:51Z",
+          "completed_at": "2026-11-29T01:02:51Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:02:51Z",
+          "completed_at": "2026-11-29T01:02:52Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:02:52Z",
+          "completed_at": "2026-11-29T01:02:52Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 151.0
+    },
+    {
+      "id": 141178529798,
+      "name": "Continuity / mirror-isles",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529798",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529798",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:22Z",
+      "completed_at": "2026-11-29T01:03:42Z",
+      "runner_name": "GitHub Actions 1000003204",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:23Z",
+          "completed_at": "2026-11-29T01:00:24Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:01:11Z",
+          "wallSeconds": 47.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:11Z",
+          "completed_at": "2026-11-29T01:01:15Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:15Z",
+          "completed_at": "2026-11-29T01:01:17Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:17Z",
+          "completed_at": "2026-11-29T01:01:17Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:17Z",
+          "completed_at": "2026-11-29T01:03:39Z",
+          "wallSeconds": 142.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:03:39Z",
+          "completed_at": "2026-11-29T01:03:39Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:03:39Z",
+          "completed_at": "2026-11-29T01:03:40Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:03:40Z",
+          "completed_at": "2026-11-29T01:03:40Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:03:40Z",
+          "completed_at": "2026-11-29T01:03:40Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:03:40Z",
+          "completed_at": "2026-11-29T01:03:40Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 200.0
+    },
+    {
+      "id": 141178529810,
+      "name": "Continuity / queue-receipts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529810",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529810",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:03:29Z",
+      "completed_at": "2026-11-29T01:04:49Z",
+      "runner_name": "GitHub Actions 1000003213",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:03:30Z",
+          "completed_at": "2026-11-29T01:03:31Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:03:31Z",
+          "completed_at": "2026-11-29T01:04:15Z",
+          "wallSeconds": 44.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:04:15Z",
+          "completed_at": "2026-11-29T01:04:18Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:04:18Z",
+          "completed_at": "2026-11-29T01:04:20Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:04:20Z",
+          "completed_at": "2026-11-29T01:04:20Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:04:20Z",
+          "completed_at": "2026-11-29T01:04:46Z",
+          "wallSeconds": 26.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:04:46Z",
+          "completed_at": "2026-11-29T01:04:47Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:04:47Z",
+          "completed_at": "2026-11-29T01:04:47Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:04:47Z",
+          "completed_at": "2026-11-29T01:04:48Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:04:48Z",
+          "completed_at": "2026-11-29T01:04:48Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:04:48Z",
+          "completed_at": "2026-11-29T01:04:48Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 80.0
+    },
+    {
+      "id": 141178529814,
+      "name": "Continuity / observed-duo-transport",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529814",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529814",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:02:22Z",
+      "completed_at": "2026-11-29T01:04:10Z",
+      "runner_name": "GitHub Actions 1000003209",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:02:23Z",
+          "completed_at": "2026-11-29T01:02:23Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:02:23Z",
+          "completed_at": "2026-11-29T01:03:09Z",
+          "wallSeconds": 46.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:03:09Z",
+          "completed_at": "2026-11-29T01:03:11Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:03:11Z",
+          "completed_at": "2026-11-29T01:03:15Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:03:15Z",
+          "completed_at": "2026-11-29T01:03:16Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:03:16Z",
+          "completed_at": "2026-11-29T01:04:07Z",
+          "wallSeconds": 51.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:04:07Z",
+          "completed_at": "2026-11-29T01:04:07Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:04:07Z",
+          "completed_at": "2026-11-29T01:04:08Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:04:08Z",
+          "completed_at": "2026-11-29T01:04:08Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:04:08Z",
+          "completed_at": "2026-11-29T01:04:08Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:04:08Z",
+          "completed_at": "2026-11-29T01:04:08Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 108.0
+    },
+    {
+      "id": 141178529818,
+      "name": "Continuity / oriented-delivery",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529818",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529818",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:00:23Z",
+      "completed_at": "2026-11-29T01:05:54Z",
+      "runner_name": "GitHub Actions 1000003203",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:00:24Z",
+          "completed_at": "2026-11-29T01:00:25Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:00:25Z",
+          "completed_at": "2026-11-29T01:01:18Z",
+          "wallSeconds": 53.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:01:18Z",
+          "completed_at": "2026-11-29T01:01:21Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:01:21Z",
+          "completed_at": "2026-11-29T01:01:22Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:01:22Z",
+          "completed_at": "2026-11-29T01:01:22Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:01:22Z",
+          "completed_at": "2026-11-29T01:05:49Z",
+          "wallSeconds": 267.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:05:49Z",
+          "completed_at": "2026-11-29T01:05:49Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:05:49Z",
+          "completed_at": "2026-11-29T01:05:51Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:05:51Z",
+          "completed_at": "2026-11-29T01:05:51Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:05:51Z",
+          "completed_at": "2026-11-29T01:05:51Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:05:51Z",
+          "completed_at": "2026-11-29T01:05:51Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 331.0
+    },
+    {
+      "id": 141178529822,
+      "name": "Continuity / marked-field",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529822",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529822",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:02:57Z",
+      "completed_at": "2026-11-29T01:05:15Z",
+      "runner_name": "GitHub Actions 1000003210",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:02:58Z",
+          "completed_at": "2026-11-29T01:03:01Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:03:01Z",
+          "completed_at": "2026-11-29T01:03:55Z",
+          "wallSeconds": 54.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:03:55Z",
+          "completed_at": "2026-11-29T01:04:01Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:04:01Z",
+          "completed_at": "2026-11-29T01:04:03Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:04:03Z",
+          "completed_at": "2026-11-29T01:04:04Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:04:04Z",
+          "completed_at": "2026-11-29T01:05:10Z",
+          "wallSeconds": 66.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:05:10Z",
+          "completed_at": "2026-11-29T01:05:11Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:05:11Z",
+          "completed_at": "2026-11-29T01:05:12Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:05:12Z",
+          "completed_at": "2026-11-29T01:05:12Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:05:12Z",
+          "completed_at": "2026-11-29T01:05:13Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:05:13Z",
+          "completed_at": "2026-11-29T01:05:13Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 138.0
+    },
+    {
+      "id": 141178529830,
+      "name": "Continuity / workshop-phase",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529830",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529830",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:04:51Z",
+      "completed_at": "2026-11-29T01:07:58Z",
+      "runner_name": "GitHub Actions 1000003217",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:04:52Z",
+          "completed_at": "2026-11-29T01:04:54Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:04:54Z",
+          "completed_at": "2026-11-29T01:05:49Z",
+          "wallSeconds": 55.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:05:49Z",
+          "completed_at": "2026-11-29T01:05:56Z",
+          "wallSeconds": 7.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:05:56Z",
+          "completed_at": "2026-11-29T01:05:58Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:05:58Z",
+          "completed_at": "2026-11-29T01:05:58Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:05:58Z",
+          "completed_at": "2026-11-29T01:07:54Z",
+          "wallSeconds": 116.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:07:54Z",
+          "completed_at": "2026-11-29T01:07:54Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:07:54Z",
+          "completed_at": "2026-11-29T01:07:56Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:07:56Z",
+          "completed_at": "2026-11-29T01:07:56Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:07:56Z",
+          "completed_at": "2026-11-29T01:07:56Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:07:56Z",
+          "completed_at": "2026-11-29T01:07:56Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 187.0
+    },
+    {
+      "id": 141178529837,
+      "name": "Continuity / observed-openings",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529837",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529837",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:03:44Z",
+      "completed_at": "2026-11-29T01:05:45Z",
+      "runner_name": "GitHub Actions 1000003214",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:03:45Z",
+          "completed_at": "2026-11-29T01:03:47Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:03:47Z",
+          "completed_at": "2026-11-29T01:04:44Z",
+          "wallSeconds": 57.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:04:44Z",
+          "completed_at": "2026-11-29T01:04:50Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:04:50Z",
+          "completed_at": "2026-11-29T01:04:52Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:04:52Z",
+          "completed_at": "2026-11-29T01:04:52Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:04:52Z",
+          "completed_at": "2026-11-29T01:05:40Z",
+          "wallSeconds": 48.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:05:40Z",
+          "completed_at": "2026-11-29T01:05:40Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:05:40Z",
+          "completed_at": "2026-11-29T01:05:42Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:05:42Z",
+          "completed_at": "2026-11-29T01:05:42Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:05:42Z",
+          "completed_at": "2026-11-29T01:05:42Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:05:42Z",
+          "completed_at": "2026-11-29T01:05:42Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 121.0
+    },
+    {
+      "id": 141178529838,
+      "name": "Continuity / passage-walking",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178529838",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178529838",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:04:12Z",
+      "completed_at": "2026-11-29T01:05:53Z",
+      "runner_name": "GitHub Actions 1000003216",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:04:13Z",
+          "completed_at": "2026-11-29T01:04:16Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:04:16Z",
+          "completed_at": "2026-11-29T01:05:05Z",
+          "wallSeconds": 49.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:05:05Z",
+          "completed_at": "2026-11-29T01:05:11Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:05:11Z",
+          "completed_at": "2026-11-29T01:05:13Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:05:13Z",
+          "completed_at": "2026-11-29T01:05:14Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:05:14Z",
+          "completed_at": "2026-11-29T01:05:49Z",
+          "wallSeconds": 35.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:05:49Z",
+          "completed_at": "2026-11-29T01:05:49Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:05:49Z",
+          "completed_at": "2026-11-29T01:05:51Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:05:51Z",
+          "completed_at": "2026-11-29T01:05:51Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:05:51Z",
+          "completed_at": "2026-11-29T01:05:51Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:05:51Z",
+          "completed_at": "2026-11-29T01:05:51Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 101.0
+    },
+    {
+      "id": 141178530728,
+      "name": "Continuity / public-panel",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178530728",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178530728",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:05:17Z",
+      "completed_at": "2026-11-29T01:11:40Z",
+      "runner_name": "GitHub Actions 1000003219",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:05:18Z",
+          "completed_at": "2026-11-29T01:05:20Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:05:20Z",
+          "completed_at": "2026-11-29T01:06:06Z",
+          "wallSeconds": 46.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:06:06Z",
+          "completed_at": "2026-11-29T01:06:09Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:06:09Z",
+          "completed_at": "2026-11-29T01:06:11Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:06:11Z",
+          "completed_at": "2026-11-29T01:06:12Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:06:12Z",
+          "completed_at": "2026-11-29T01:11:37Z",
+          "wallSeconds": 325.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:11:37Z",
+          "completed_at": "2026-11-29T01:11:38Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:11:38Z",
+          "completed_at": "2026-11-29T01:11:38Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:11:38Z",
+          "completed_at": "2026-11-29T01:11:39Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:11:39Z",
+          "completed_at": "2026-11-29T01:11:39Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:11:39Z",
+          "completed_at": "2026-11-29T01:11:39Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 383.0
+    },
+    {
+      "id": 141178530867,
+      "name": "Continuity / guarded-passengers",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178530867",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178530867",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:05:38Z",
+      "completed_at": "2026-11-29T01:07:34Z",
+      "runner_name": "GitHub Actions 1000003220",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:05:39Z",
+          "completed_at": "2026-11-29T01:05:41Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:05:41Z",
+          "completed_at": "2026-11-29T01:06:26Z",
+          "wallSeconds": 45.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:06:26Z",
+          "completed_at": "2026-11-29T01:06:33Z",
+          "wallSeconds": 7.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:06:33Z",
+          "completed_at": "2026-11-29T01:06:34Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:06:34Z",
+          "completed_at": "2026-11-29T01:06:35Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:06:35Z",
+          "completed_at": "2026-11-29T01:07:29Z",
+          "wallSeconds": 54.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:07:29Z",
+          "completed_at": "2026-11-29T01:07:29Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:07:29Z",
+          "completed_at": "2026-11-29T01:07:31Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:07:31Z",
+          "completed_at": "2026-11-29T01:07:31Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:07:31Z",
+          "completed_at": "2026-11-29T01:07:31Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:07:31Z",
+          "completed_at": "2026-11-29T01:07:31Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 116.0
+    },
+    {
+      "id": 141178531000,
+      "name": "Continuity / crossing-rows",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178531000",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178531000",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:05:44Z",
+      "completed_at": "2026-11-29T01:07:56Z",
+      "runner_name": "GitHub Actions 1000003221",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:05:45Z",
+          "completed_at": "2026-11-29T01:05:47Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:05:47Z",
+          "completed_at": "2026-11-29T01:06:35Z",
+          "wallSeconds": 48.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:06:35Z",
+          "completed_at": "2026-11-29T01:06:41Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:06:41Z",
+          "completed_at": "2026-11-29T01:06:42Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:06:42Z",
+          "completed_at": "2026-11-29T01:06:43Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:06:43Z",
+          "completed_at": "2026-11-29T01:07:50Z",
+          "wallSeconds": 67.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:07:50Z",
+          "completed_at": "2026-11-29T01:07:50Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:07:50Z",
+          "completed_at": "2026-11-29T01:07:52Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:07:52Z",
+          "completed_at": "2026-11-29T01:07:52Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:07:52Z",
+          "completed_at": "2026-11-29T01:07:52Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:07:52Z",
+          "completed_at": "2026-11-29T01:07:52Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 132.0
+    },
+    {
+      "id": 141178531004,
+      "name": "Continuity / surface-routes",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178531004",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178531004",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:05:56Z",
+      "completed_at": "2026-11-29T01:08:20Z",
+      "runner_name": "GitHub Actions 1000003224",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:05:57Z",
+          "completed_at": "2026-11-29T01:05:58Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:05:58Z",
+          "completed_at": "2026-11-29T01:06:59Z",
+          "wallSeconds": 61.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:06:59Z",
+          "completed_at": "2026-11-29T01:07:01Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:07:01Z",
+          "completed_at": "2026-11-29T01:07:03Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:07:03Z",
+          "completed_at": "2026-11-29T01:07:03Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:07:03Z",
+          "completed_at": "2026-11-29T01:08:15Z",
+          "wallSeconds": 72.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:08:15Z",
+          "completed_at": "2026-11-29T01:08:16Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:08:16Z",
+          "completed_at": "2026-11-29T01:08:17Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:08:17Z",
+          "completed_at": "2026-11-29T01:08:17Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:08:17Z",
+          "completed_at": "2026-11-29T01:08:18Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:08:18Z",
+          "completed_at": "2026-11-29T01:08:18Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 144.0
+    },
+    {
+      "id": 141178531017,
+      "name": "Continuity / support-selection",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178531017",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178531017",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:05:56Z",
+      "completed_at": "2026-11-29T01:08:23Z",
+      "runner_name": "GitHub Actions 1000003223",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:05:57Z",
+          "completed_at": "2026-11-29T01:05:58Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:05:58Z",
+          "completed_at": "2026-11-29T01:06:48Z",
+          "wallSeconds": 50.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:06:48Z",
+          "completed_at": "2026-11-29T01:06:51Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:06:51Z",
+          "completed_at": "2026-11-29T01:06:52Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:06:52Z",
+          "completed_at": "2026-11-29T01:06:53Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:06:53Z",
+          "completed_at": "2026-11-29T01:08:18Z",
+          "wallSeconds": 85.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:08:18Z",
+          "completed_at": "2026-11-29T01:08:19Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:08:19Z",
+          "completed_at": "2026-11-29T01:08:20Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:08:20Z",
+          "completed_at": "2026-11-29T01:08:20Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:08:20Z",
+          "completed_at": "2026-11-29T01:08:20Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:08:20Z",
+          "completed_at": "2026-11-29T01:08:20Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 147.0
+    },
+    {
+      "id": 141178531048,
+      "name": "Continuity / carrier-preparation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178531048",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178531048",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:05:48Z",
+      "completed_at": "2026-11-29T01:14:11Z",
+      "runner_name": "GitHub Actions 1000003222",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:05:48Z",
+          "completed_at": "2026-11-29T01:05:50Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:05:50Z",
+          "completed_at": "2026-11-29T01:06:37Z",
+          "wallSeconds": 47.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:06:37Z",
+          "completed_at": "2026-11-29T01:06:41Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:06:41Z",
+          "completed_at": "2026-11-29T01:06:43Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:06:43Z",
+          "completed_at": "2026-11-29T01:06:43Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:06:43Z",
+          "completed_at": "2026-11-29T01:14:08Z",
+          "wallSeconds": 445.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:14:08Z",
+          "completed_at": "2026-11-29T01:14:08Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:14:08Z",
+          "completed_at": "2026-11-29T01:14:09Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:14:09Z",
+          "completed_at": "2026-11-29T01:14:09Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:14:09Z",
+          "completed_at": "2026-11-29T01:14:09Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:14:09Z",
+          "completed_at": "2026-11-29T01:14:09Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 503.0
+    },
+    {
+      "id": 141178531059,
+      "name": "Continuity / grid-navigation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178531059",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178531059",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:07:37Z",
+      "completed_at": "2026-11-29T01:09:56Z",
+      "runner_name": "GitHub Actions 1000003226",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:07:38Z",
+          "completed_at": "2026-11-29T01:07:40Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:07:40Z",
+          "completed_at": "2026-11-29T01:08:37Z",
+          "wallSeconds": 57.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:08:37Z",
+          "completed_at": "2026-11-29T01:08:41Z",
+          "wallSeconds": 4.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:08:41Z",
+          "completed_at": "2026-11-29T01:08:44Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:08:44Z",
+          "completed_at": "2026-11-29T01:08:44Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:08:44Z",
+          "completed_at": "2026-11-29T01:09:51Z",
+          "wallSeconds": 67.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:09:51Z",
+          "completed_at": "2026-11-29T01:09:52Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:09:52Z",
+          "completed_at": "2026-11-29T01:09:53Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:09:53Z",
+          "completed_at": "2026-11-29T01:09:53Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:09:53Z",
+          "completed_at": "2026-11-29T01:09:54Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:09:54Z",
+          "completed_at": "2026-11-29T01:09:54Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 139.0
+    },
+    {
+      "id": 141178531128,
+      "name": "Continuity / native-sources",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141178531128",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141178531128",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:07:45Z",
+      "completed_at": "2026-11-29T01:08:54Z",
+      "runner_name": "GitHub Actions 1000003227",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:07:45Z",
+          "completed_at": "2026-11-29T01:07:46Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:07:46Z",
+          "completed_at": "2026-11-29T01:08:34Z",
+          "wallSeconds": 48.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:08:34Z",
+          "completed_at": "2026-11-29T01:08:40Z",
+          "wallSeconds": 6.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:08:40Z",
+          "completed_at": "2026-11-29T01:08:42Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run node scripts/prepare-python.mjs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:08:42Z",
+          "completed_at": "2026-11-29T01:08:43Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Replay one complete cohort from level one",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:08:43Z",
+          "completed_at": "2026-11-29T01:08:50Z",
+          "wallSeconds": 7.0
+        },
+        {
+          "name": "Validate cohort and bind evidence to the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:08:50Z",
+          "completed_at": "2026-11-29T01:08:50Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Retain executed evidence, including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:08:50Z",
+          "completed_at": "2026-11-29T01:08:51Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:08:51Z",
+          "completed_at": "2026-11-29T01:08:52Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:08:52Z",
+          "completed_at": "2026-11-29T01:08:52Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:08:52Z",
+          "completed_at": "2026-11-29T01:08:52Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 69.0
+    },
+    {
+      "id": 141180303740,
+      "name": "P09 coverage and regression reconciliation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141180303740",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141180303740",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:07:20Z",
+      "completed_at": "2026-11-29T01:08:13Z",
+      "runner_name": "GitHub Actions 1000003225",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:07:20Z",
+          "completed_at": "2026-11-29T01:07:22Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:07:22Z",
+          "completed_at": "2026-11-29T01:08:05Z",
+          "wallSeconds": 43.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:08:05Z",
+          "completed_at": "2026-11-29T01:08:06Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:08:06Z",
+          "completed_at": "2026-11-29T01:08:08Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:08:08Z",
+          "completed_at": "2026-11-29T01:08:08Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Run node experiments/sic-p09-compositions/aggregate.mjs p09-fragments --out p09-qualified",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:08:08Z",
+          "completed_at": "2026-11-29T01:08:09Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:08:09Z",
+          "completed_at": "2026-11-29T01:08:11Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-29T01:08:11Z",
+          "completed_at": "2026-11-29T01:08:11Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-29T01:08:11Z",
+          "completed_at": "2026-11-29T01:08:11Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:08:11Z",
+          "completed_at": "2026-11-29T01:08:11Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 53.0
+    },
+    {
+      "id": 141182017242,
+      "name": "Executed series and final reconciliation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/jobs/141182017242",
+      "html_url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323/job/141182017242",
+      "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "started_at": "2026-11-29T01:14:14Z",
+      "completed_at": "2026-11-29T01:15:17Z",
+      "runner_name": "GitHub Actions 1000003228",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T01:14:15Z",
+          "completed_at": "2026-11-29T01:14:16Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Require successful contracts and every replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T01:14:16Z",
+          "completed_at": "2026-11-29T01:14:16Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-29T01:14:16Z",
+          "completed_at": "2026-11-29T01:15:05Z",
+          "wallSeconds": 49.0
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T01:15:05Z",
+          "completed_at": "2026-11-29T01:15:08Z",
+          "wallSeconds": 3.0
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-29T01:15:08Z",
+          "completed_at": "2026-11-29T01:15:10Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-29T01:15:10Z",
+          "completed_at": "2026-11-29T01:15:12Z",
+          "wallSeconds": 2.0
+        },
+        {
+          "name": "Verify the complete cohort set and matching source revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-29T01:15:12Z",
+          "completed_at": "2026-11-29T01:15:12Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Run npm run test:sic-continuity -- continuity/*.jsonl",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T01:15:12Z",
+          "completed_at": "2026-11-29T01:15:13Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-29T01:15:13Z",
+          "completed_at": "2026-11-29T01:15:13Z",
+          "wallSeconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-29T01:15:13Z",
+          "completed_at": "2026-11-29T01:15:14Z",
+          "wallSeconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-29T01:15:14Z",
+          "completed_at": "2026-11-29T01:15:14Z",
+          "wallSeconds": 0.0
+        }
+      ],
+      "wallSeconds": 63.0
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15289721343,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-public-panel",
+      "digest": "sha256:47f2f18d652cdbb68c9067420b84a16ed197aa2f78a93375bed32a39d57f28d3",
+      "size_in_bytes": 149563,
+      "created_at": "2026-11-29T01:11:38Z",
+      "updated_at": "2026-11-29T01:11:38Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:11:38Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289715546,
+      "name": "p09-compositions-6aca6b24da3799845cd74c407d73e5127938f898-revision",
+      "digest": "sha256:300f8af6470d0a961ab079a592e58ea06d9d8a7cd2db5ad45ba768840f142547",
+      "size_in_bytes": 371884,
+      "created_at": "2026-11-29T01:07:15Z",
+      "updated_at": "2026-11-29T01:07:15Z",
+      "expired": false,
+      "expires_at": "2026-12-29T01:07:15Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289605935,
+      "name": "p09-qualified-6aca6b24da3799845cd74c407d73e5127938f898",
+      "digest": "sha256:23102c94de7436adb983bd2275cc9f0fe33278c87a17cb1c7b4c0507ed51a71b",
+      "size_in_bytes": 1403065,
+      "created_at": "2026-11-29T01:08:10Z",
+      "updated_at": "2026-11-29T01:08:10Z",
+      "expired": false,
+      "expires_at": "2026-12-29T01:08:09Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289605271,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-observed-duo-transport",
+      "digest": "sha256:dfe6ebbe5179bfa4af16bf0b2d2e713c286909f5e158e7933b8cff03657106c4",
+      "size_in_bytes": 12645,
+      "created_at": "2026-11-29T01:04:08Z",
+      "updated_at": "2026-11-29T01:04:08Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:04:07Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289585515,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-cargo-transport",
+      "digest": "sha256:26db822af2d6014e0f7716ea94da40bcf09719c750b4bb122e1e9467bf77bc22",
+      "size_in_bytes": 22782,
+      "created_at": "2026-11-29T01:05:32Z",
+      "updated_at": "2026-11-29T01:05:32Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:05:31Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289520129,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-local-carry",
+      "digest": "sha256:0fc6e8549362e79c7b6806cea35db8bf8da6fa0ee48be94dcc4c3ee036e33f8b",
+      "size_in_bytes": 12104,
+      "created_at": "2026-11-29T01:02:17Z",
+      "updated_at": "2026-11-29T01:02:17Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:02:16Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289401327,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-guarded-passengers",
+      "digest": "sha256:de0d3047b437dfc71d6acf50deb545384d4d37d372db6fd87e043042c1d2f17f",
+      "size_in_bytes": 21267,
+      "created_at": "2026-11-29T01:07:30Z",
+      "updated_at": "2026-11-29T01:07:30Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:07:29Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289361507,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-carrier-preparation",
+      "digest": "sha256:938a406360bda206cf624bc6296be340067bd565b3284a2d6cef6f65721c8e49",
+      "size_in_bytes": 79132,
+      "created_at": "2026-11-29T01:14:09Z",
+      "updated_at": "2026-11-29T01:14:09Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:14:08Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289340272,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-la-ruse-verte",
+      "digest": "sha256:3434698a98aaa74760c3bb684e5ddc6363896eb3338a3f7309e8c84e84c7f10d",
+      "size_in_bytes": 14725,
+      "created_at": "2026-11-29T01:02:51Z",
+      "updated_at": "2026-11-29T01:02:51Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:02:50Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289295864,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-la-force-rouge",
+      "digest": "sha256:18bad9bb5d36ae771d870448d17d1414af4a1987aba13715d3cbc2bb45a0ace1",
+      "size_in_bytes": 16504,
+      "created_at": "2026-11-29T01:03:44Z",
+      "updated_at": "2026-11-29T01:03:44Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:03:43Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289260934,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-crossing-rows",
+      "digest": "sha256:c8261f223ba6e4360f79dfc8dafd61f7843e922447c4d55ea32e61e8ce5051ff",
+      "size_in_bytes": 34359,
+      "created_at": "2026-11-29T01:07:52Z",
+      "updated_at": "2026-11-29T01:07:52Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:07:51Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289187115,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-grid-navigation",
+      "digest": "sha256:07c14b96e00a22f05827ad5a4903aa0c9d54d934483887992436638e1a53dae3",
+      "size_in_bytes": 14971,
+      "created_at": "2026-11-29T01:09:53Z",
+      "updated_at": "2026-11-29T01:09:53Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:09:52Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289181830,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-workshop-phase",
+      "digest": "sha256:d89bf26280815a0886a4c34b2b93c486902a3480d302f41beb51c503e252188e",
+      "size_in_bytes": 25290,
+      "created_at": "2026-11-29T01:07:55Z",
+      "updated_at": "2026-11-29T01:07:55Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:07:54Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289165701,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-marked-field",
+      "digest": "sha256:7b4382ab258fac45ab392b4c5aff2eb3cbae17bcb9057b14e2ce5391728bbf99",
+      "size_in_bytes": 15143,
+      "created_at": "2026-11-29T01:05:12Z",
+      "updated_at": "2026-11-29T01:05:12Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:05:11Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289165466,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-l-axe-violet",
+      "digest": "sha256:70979397968bd30310d87d66675022a0d33991d55a04117f5771fe73afa817fd",
+      "size_in_bytes": 16235,
+      "created_at": "2026-11-29T01:02:54Z",
+      "updated_at": "2026-11-29T01:02:54Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:02:53Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289141195,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-support-selection",
+      "digest": "sha256:cc8e41a41ad8ef8ea9ad3d3bf6e3fa2e77500b465f449f7664cfe45ef7765c7a",
+      "size_in_bytes": 33299,
+      "created_at": "2026-11-29T01:08:20Z",
+      "updated_at": "2026-11-29T01:08:20Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:08:19Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289140827,
+      "name": "p09-compositions-6aca6b24da3799845cd74c407d73e5127938f898-temporal",
+      "digest": "sha256:88b91268a0b6b633608187887ab9b930a79d5097589574b39a65a0b2a976d488",
+      "size_in_bytes": 294905,
+      "created_at": "2026-11-29T01:05:17Z",
+      "updated_at": "2026-11-29T01:05:17Z",
+      "expired": false,
+      "expires_at": "2026-12-29T01:05:16Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289125708,
+      "name": "p09-compositions-6aca6b24da3799845cd74c407d73e5127938f898-destruction",
+      "digest": "sha256:568e7b3688bb700a7779a3dc484b1514c8c4ac2edd50b7d12739ecf1c808faaf",
+      "size_in_bytes": 222772,
+      "created_at": "2026-11-29T01:04:18Z",
+      "updated_at": "2026-11-29T01:04:18Z",
+      "expired": false,
+      "expires_at": "2026-12-29T01:04:17Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289120685,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-queue-receipts",
+      "digest": "sha256:45087eda24157a3a62fd58936f3e3b5d7fe810e3947ba9783a62391f5c2c836c",
+      "size_in_bytes": 9791,
+      "created_at": "2026-11-29T01:04:47Z",
+      "updated_at": "2026-11-29T01:04:47Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:04:47Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289032104,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-matching-edges",
+      "digest": "sha256:3bb22512892fc5b8f9005e9cfa47a9effd3e522bac5715f76c5f7c8341122467",
+      "size_in_bytes": 17263,
+      "created_at": "2026-11-29T01:07:39Z",
+      "updated_at": "2026-11-29T01:07:39Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:07:38Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15289026488,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-actor-composition",
+      "digest": "sha256:a52d24598bbffffce56e357b799a15db81e8c3cda3c59145dcb95fed952010ad",
+      "size_in_bytes": 18294,
+      "created_at": "2026-11-29T01:03:24Z",
+      "updated_at": "2026-11-29T01:03:24Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:03:23Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288982198,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-oriented-delivery",
+      "digest": "sha256:138e703630307687b14fd0275225ab3457d32189c916c7a8c96cc742238a3cd7",
+      "size_in_bytes": 40409,
+      "created_at": "2026-11-29T01:05:50Z",
+      "updated_at": "2026-11-29T01:05:50Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:05:50Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288908553,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-surface-routes",
+      "digest": "sha256:edb083a1cc0c6e0981c0d691134c36176933949af9f0638a3af2322db309d09f",
+      "size_in_bytes": 145333,
+      "created_at": "2026-11-29T01:08:17Z",
+      "updated_at": "2026-11-29T01:08:17Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:08:16Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288878349,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-population-preparation",
+      "digest": "sha256:15e27e08dbb028bb76eb738e602184c9ac00ea22a5ce90c15615f62573e6327b",
+      "size_in_bytes": 22761,
+      "created_at": "2026-11-29T01:05:39Z",
+      "updated_at": "2026-11-29T01:05:39Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:05:37Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288868221,
+      "name": "p09-compositions-6aca6b24da3799845cd74c407d73e5127938f898-exclusion",
+      "digest": "sha256:99967f7b89ea5a7246b96ddf8aa86f7ebf5937e2c74503d42b1e18ed9ec3896a",
+      "size_in_bytes": 241689,
+      "created_at": "2026-11-29T01:03:42Z",
+      "updated_at": "2026-11-29T01:03:42Z",
+      "expired": false,
+      "expires_at": "2026-12-29T01:03:41Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288853396,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-destination-set",
+      "digest": "sha256:f86ce6e18bce547a43ce27f1dad05f2f910a646762a0557775b3a26b0cc5eb36",
+      "size_in_bytes": 23043,
+      "created_at": "2026-11-29T01:03:25Z",
+      "updated_at": "2026-11-29T01:03:25Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:03:25Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288669674,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-mirror-isles",
+      "digest": "sha256:36ccc4fbf33ebf7f279ba45608b50769576f2d5bdc75ae9ce4557a92817d0f5c",
+      "size_in_bytes": 21604,
+      "created_at": "2026-11-29T01:03:40Z",
+      "updated_at": "2026-11-29T01:03:40Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:03:39Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288654941,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-profile-preparation",
+      "digest": "sha256:2f170fd3e99ef701ff5bacd3b922fc0786ea6042c9b3be1139b2be1b6921dc36",
+      "size_in_bytes": 9420,
+      "created_at": "2026-11-29T01:04:55Z",
+      "updated_at": "2026-11-29T01:04:55Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:04:54Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288619777,
+      "name": "p09-compositions-6aca6b24da3799845cd74c407d73e5127938f898-alternatives",
+      "digest": "sha256:f663932f191403a154668f4108d15c0dcfbf039b84c48ab5c9abf784d6d0466b",
+      "size_in_bytes": 238175,
+      "created_at": "2026-11-29T01:02:59Z",
+      "updated_at": "2026-11-29T01:02:59Z",
+      "expired": false,
+      "expires_at": "2026-12-29T01:02:58Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288319700,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-native-sources",
+      "digest": "sha256:66b7360f6c449d86112e7ec4b29d30e91aeb35e03c38089f5de5293e9d6a4acc",
+      "size_in_bytes": 2498,
+      "created_at": "2026-11-29T01:08:51Z",
+      "updated_at": "2026-11-29T01:08:51Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:08:51Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288204672,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-passage-walking",
+      "digest": "sha256:d713ebdaee7f9bfa04b8ef8bcc3d5c74f8b6f09d27a7ba18043097853a174f8e",
+      "size_in_bytes": 14795,
+      "created_at": "2026-11-29T01:05:50Z",
+      "updated_at": "2026-11-29T01:05:50Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:05:49Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15288169764,
+      "name": "sic-continuity-6aca6b24da3799845cd74c407d73e5127938f898-observed-openings",
+      "digest": "sha256:548240e5046365f10c7797e8ce0f2d00a2d06129866a9d02e115bfa5e829a326",
+      "size_in_bytes": 15419,
+      "created_at": "2026-11-29T01:05:42Z",
+      "updated_at": "2026-11-29T01:05:42Z",
+      "expired": false,
+      "expires_at": "2026-12-06T01:05:41Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    },
+    {
+      "id": 15287999874,
+      "name": "p09-compositions-6aca6b24da3799845cd74c407d73e5127938f898-untimed",
+      "digest": "sha256:88126f5c48fa5c5a1b2584e276a6b0ba1910bebeb0320eed5fe3394c11698ff6",
+      "size_in_bytes": 241695,
+      "created_at": "2026-11-29T01:03:03Z",
+      "updated_at": "2026-11-29T01:03:03Z",
+      "expired": false,
+      "expires_at": "2026-12-29T01:03:02Z",
+      "workflow_run": {
+        "id": 46209101323,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "feat/sic-p09-native-compositions-20261128",
+        "head_sha": "6aca6b24da3799845cd74c407d73e5127938f898"
+      }
+    }
+  ],
+  "summary": {
+    "jobs": 35,
+    "successfulJobs": 35,
+    "artifacts": 33,
+    "lastJobCompletedAt": "2026-11-29T01:15:17Z",
+    "wallUntilLastJobSeconds": 898.0,
+    "cumulativeJobWallSeconds": 6519.0,
+    "observedPeakJobs": 15,
+    "timingMethod": "Intervals [started_at, completed_at), GitHub timestamps; ties count completion before start. Job wall includes setup and cleanup. Distinct replay-step timing is in continuity-summary.json."
+  }
+}

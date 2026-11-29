@@ -1,0 +1,89 @@
+{
+  "schema": "sic-p09-delivery-artifacts-v1",
+  "executionSha": "6aca6b24da3799845cd74c407d73e5127938f898",
+  "validatorSha": "f44d203f6cc6165f1e07f435a4dfcf3b3b83cb07",
+  "branch": "feat/sic-p09-native-compositions-20261128",
+  "run": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46209101323",
+  "files": {
+    "BILAN.md": {
+      "bytes": 24521,
+      "sha256": "65494ae160603f87347684ee691b168f5e5c9415cb450fd52c52719911d426c5"
+    },
+    "PROTOCOL.md": {
+      "bytes": 5177,
+      "sha256": "43387a70250ee57e5fdb6541e2813aa3ce47de57c7e25a0af9020d6358c7f148"
+    },
+    "README.md": {
+      "bytes": 8612,
+      "sha256": "3c092347aad35b962cbf4b85f9206a1fbaed3a229220348b13c36d92d870d461"
+    },
+    "ci-fragments.tar.gz": {
+      "bytes": 1625090,
+      "sha256": "adc24fe1e56b8586377c682a6df511f66440e6e1c98c4f22beae483b67745ab5"
+    },
+    "ci-report.json.gz": {
+      "bytes": 50433,
+      "sha256": "b24b16499ab22acf7cf35094e1e96e965b11511e9cfef58c9fd8de3a68d3b812"
+    },
+    "comparison-with-ci.json": {
+      "bytes": 1475,
+      "sha256": "8142871630589e4abc91226645cbd0fc1f961e5b63cadfe237ff1012d15de6cd"
+    },
+    "continuity-receipts.tar.gz": {
+      "bytes": 720251,
+      "sha256": "40913dc87303c0f494ea5c57ab392004ad8c6bb812c78dfa18b6eb76e1eca3b9"
+    },
+    "continuity.json": {
+      "bytes": 117959,
+      "sha256": "b0ac3ca9ab56639a5436ef58f255d9db3d27d54f643ddf8141aa9ee962ccc470"
+    },
+    "cycle1-receipts.jsonl.gz": {
+      "bytes": 421829,
+      "sha256": "d16ef7b206c779f47a86ea0232879fd5deedee532600173212e3b6942e4fa4d3"
+    },
+    "cycle1-replay-receipts.jsonl.gz": {
+      "bytes": 401797,
+      "sha256": "6cbd3ab3cbb4960693782c1a029dc6303f5ed27188d98e5232908a1ae5e852fb"
+    },
+    "cycle2-receipts.jsonl.gz": {
+      "bytes": 562198,
+      "sha256": "64a75e7b2bba9c0f5f2c0da08725e0fd2f6ca851379bc6e46178937d052e2aa0"
+    },
+    "first-causal.json": {
+      "bytes": 21182,
+      "sha256": "5f35c91b112f18d12622d3c7db998501d3eb5092764503312408e08fec89c451"
+    },
+    "github-run.json": {
+      "bytes": 169396,
+      "sha256": "0da47feb846d942090bc704eac0d902dccfef5019dc0afd339689a9318ac2c6b"
+    },
+    "next-failure-measurement.json.gz": {
+      "bytes": 11501,
+      "sha256": "0f62200efa448c1ac7c2723baaf421613cdf21c768dc0546833389e3d4f312f1"
+    },
+    "next-failure-receipts.jsonl.gz": {
+      "bytes": 32448,
+      "sha256": "8479cbacd8ea2ab15a6546a6573d3312879f9b69d6a54afa0be9a4cff443b46c"
+    },
+    "next-failure.json": {
+      "bytes": 2244,
+      "sha256": "05a13ae8cc6d671112291d5f8c2d9d3c2e81aa49a3ef55ca3e91c880022264df"
+    },
+    "report.json.gz": {
+      "bytes": 51003,
+      "sha256": "1c4777b9e734886fe823c027aead036713ade5ace0a75b22f13a23ca452c617f"
+    },
+    "results.json": {
+      "bytes": 28080,
+      "sha256": "c6d33b0e781cc4199c23a19266ff7ece82b0a0ab374e7eee8b2df17c9e26f677"
+    },
+    "structural-transfer.json": {
+      "bytes": 627461,
+      "sha256": "bba20e889ef702ff3d0f4f23f0f74ee9012ae8b6b7f0f7ec3e63280488e601d8"
+    },
+    "validation.json": {
+      "bytes": 2776,
+      "sha256": "d74b3cafa18ba4d03cbd4b0bf6694f28ec9f1a3f38de95a5ee7a505e3c02fe7d"
+    }
+  }
+}

@@ -1,0 +1,763 @@
+{
+  "id": "p09-c1-f2-v01",
+  "seed": 26112809,
+  "signature": "67131532edde9908d9bcb0ca69bf6a1daf26b1fb27877901fdcbd3495f31c1a7",
+  "firstDifference": {
+    "index": 6,
+    "samePublicPrefix": true,
+    "before": {
+      "facts": {
+        "armed": true,
+        "accepted": false,
+        "refused": false,
+        "access_0": false,
+        "receiver_ready": false,
+        "tool_loaded": false
+      },
+      "goal": {
+        "id": "check_requested_destination",
+        "conditions": [
+          {
+            "fact": "accepted",
+            "value": true
+          }
+        ]
+      }
+    },
+    "gameTick": 1,
+    "frozen": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 5,
+          "y": 4
+        }
+      },
+      "owner": "sic_panel_p05",
+      "effect": "effect-2",
+      "after": {
+        "facts": {
+          "armed": true,
+          "accepted": false,
+          "refused": false,
+          "access_0": false,
+          "receiver_ready": false,
+          "tool_loaded": true
+        },
+        "goal": {
+          "id": "check_requested_destination",
+          "conditions": [
+            {
+              "fact": "accepted",
+              "value": true
+            }
+          ]
+        },
+        "official": {
+          "outcome": null,
+          "reason": "not_yet_submitted"
+        },
+        "accepted": true,
+        "reason": "local_effect_confirmed"
+      }
+    },
+    "candidate": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 8,
+          "y": 4
+        }
+      },
+      "owner": "sic_panel_p07",
+      "effect": "effect-0",
+      "after": {
+        "facts": {
+          "armed": true,
+          "accepted": false,
+          "refused": false,
+          "access_0": true,
+          "receiver_ready": false,
+          "tool_loaded": false
+        },
+        "goal": {
+          "id": "check_requested_destination",
+          "conditions": [
+            {
+              "fact": "accepted",
+              "value": true
+            }
+          ]
+        },
+        "official": {
+          "outcome": null,
+          "reason": "not_yet_submitted"
+        },
+        "accepted": true,
+        "reason": "local_effect_confirmed"
+      }
+    },
+    "candidatePlan": {
+      "revision": 5,
+      "family": "sic_native_effect_composer",
+      "scope": "p09-panel:level:2",
+      "goal": {
+        "id": "check_requested_destination",
+        "conditions": [
+          {
+            "fact": "accepted",
+            "value": true
+          }
+        ]
+      },
+      "explored": 15,
+      "evidence": [
+        "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+        "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+        "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+        "inscription:p09-panel:level:2:effect-0",
+        "inscription:p09-panel:level:2:effect-1",
+        "inscription:p09-panel:level:2:effect-2",
+        "inscription:p09-panel:level:2:effect-3"
+      ],
+      "actions": [
+        {
+          "action_ref": "ACTION2",
+          "data": {}
+        },
+        {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 8,
+            "y": 4
+          }
+        },
+        {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 11,
+            "y": 4
+          }
+        },
+        {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 5,
+            "y": 4
+          }
+        },
+        {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 2,
+            "y": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "owner": "sic_panel_p05",
+          "id": "reuse_observed_opaque_control",
+          "start": 0,
+          "end": 1,
+          "requires": [
+            {
+              "fact": "armed",
+              "value": false
+            }
+          ],
+          "maintains": [],
+          "writes": {
+            "armed": true
+          },
+          "confirmation": [
+            {
+              "fact": "armed",
+              "value": true
+            }
+          ],
+          "reopen": [
+            "acquire_control",
+            "check_requested_destination"
+          ],
+          "evidence": [
+            "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+            "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+            "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+          ],
+          "inquiry": false,
+          "window": null
+        },
+        {
+          "owner": "sic_panel_p07",
+          "id": "effect-0",
+          "start": 1,
+          "end": 2,
+          "requires": [
+            {
+              "fact": "armed",
+              "value": true
+            },
+            {
+              "fact": "access_0",
+              "value": false
+            }
+          ],
+          "maintains": [],
+          "writes": {
+            "access_0": true
+          },
+          "confirmation": [
+            {
+              "fact": "access_0",
+              "value": true
+            }
+          ],
+          "reopen": [
+            "current_goal"
+          ],
+          "evidence": [
+            "inscription:p09-panel:level:2:effect-0",
+            "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+            "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+            "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+          ],
+          "inquiry": false,
+          "window": null
+        },
+        {
+          "owner": "sic_panel_p07",
+          "id": "effect-1",
+          "start": 2,
+          "end": 3,
+          "requires": [
+            {
+              "fact": "access_0",
+              "value": true
+            },
+            {
+              "fact": "tool_loaded",
+              "value": false
+            },
+            {
+              "fact": "receiver_ready",
+              "value": false
+            }
+          ],
+          "maintains": [],
+          "writes": {
+            "receiver_ready": true
+          },
+          "confirmation": [
+            {
+              "fact": "receiver_ready",
+              "value": true
+            }
+          ],
+          "reopen": [
+            "current_goal"
+          ],
+          "evidence": [
+            "inscription:p09-panel:level:2:effect-1",
+            "inscription:p09-panel:level:2:effect-0",
+            "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+            "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+            "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+          ],
+          "inquiry": false,
+          "window": null
+        },
+        {
+          "owner": "sic_panel_p05",
+          "id": "effect-2",
+          "start": 3,
+          "end": 4,
+          "requires": [
+            {
+              "fact": "armed",
+              "value": true
+            },
+            {
+              "fact": "tool_loaded",
+              "value": false
+            }
+          ],
+          "maintains": [],
+          "writes": {
+            "tool_loaded": true
+          },
+          "confirmation": [
+            {
+              "fact": "tool_loaded",
+              "value": true
+            }
+          ],
+          "reopen": [
+            "current_goal"
+          ],
+          "evidence": [
+            "inscription:p09-panel:level:2:effect-2",
+            "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+            "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+            "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+          ],
+          "inquiry": false,
+          "window": null
+        },
+        {
+          "owner": "sic_panel_p13",
+          "id": "effect-3",
+          "start": 4,
+          "end": 5,
+          "requires": [
+            {
+              "fact": "tool_loaded",
+              "value": true
+            },
+            {
+              "fact": "receiver_ready",
+              "value": true
+            },
+            {
+              "fact": "accepted",
+              "value": false
+            }
+          ],
+          "maintains": [],
+          "writes": {
+            "accepted": true
+          },
+          "confirmation": [
+            {
+              "fact": "accepted",
+              "value": true
+            }
+          ],
+          "reopen": [
+            "current_goal"
+          ],
+          "evidence": [
+            "inscription:p09-panel:level:2:effect-3",
+            "inscription:p09-panel:level:2:effect-2",
+            "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+            "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+            "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+            "inscription:p09-panel:level:2:effect-1",
+            "inscription:p09-panel:level:2:effect-0"
+          ],
+          "inquiry": true,
+          "window": null
+        }
+      ]
+    }
+  },
+  "frozen": {
+    "solved": false,
+    "commands": 7,
+    "gameTicks": 7,
+    "stopReason": "no_applicable_transferred_family"
+  },
+  "candidate": {
+    "solved": true,
+    "commands": 9,
+    "gameTicks": 9,
+    "searchStates": 15,
+    "plans": [
+      {
+        "revision": 1,
+        "family": "sic_panel_p05",
+        "scope": "p09-panel:level:1",
+        "goal": null,
+        "explored": 0,
+        "evidence": [
+          "p09-candidate:epoch:1:revision:1:frame:0a2aa347bd4b30ee"
+        ],
+        "actions": [
+          {
+            "action_ref": "ACTION5",
+            "data": {}
+          }
+        ],
+        "effects": []
+      },
+      {
+        "revision": 2,
+        "family": "sic_panel_p05",
+        "scope": "p09-panel:level:1",
+        "goal": null,
+        "explored": 0,
+        "evidence": [
+          "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2"
+        ],
+        "actions": [
+          {
+            "action_ref": "ACTION1",
+            "data": {}
+          }
+        ],
+        "effects": []
+      },
+      {
+        "revision": 3,
+        "family": "sic_panel_p05",
+        "scope": "p09-panel:level:1",
+        "goal": null,
+        "explored": 0,
+        "evidence": [
+          "p09-candidate:epoch:1:revision:3:frame:772eab6f394b30a1"
+        ],
+        "actions": [
+          {
+            "action_ref": "ACTION2",
+            "data": {}
+          }
+        ],
+        "effects": []
+      },
+      {
+        "revision": 4,
+        "family": "sic_panel_p05",
+        "scope": "p09-panel:level:1",
+        "goal": null,
+        "explored": 0,
+        "evidence": [
+          "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e"
+        ],
+        "actions": [
+          {
+            "action_ref": "ACTION5",
+            "data": {}
+          }
+        ],
+        "effects": []
+      },
+      {
+        "revision": 5,
+        "family": "sic_native_effect_composer",
+        "scope": "p09-panel:level:2",
+        "goal": {
+          "id": "check_requested_destination",
+          "conditions": [
+            {
+              "fact": "accepted",
+              "value": true
+            }
+          ]
+        },
+        "explored": 15,
+        "evidence": [
+          "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+          "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+          "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+          "inscription:p09-panel:level:2:effect-0",
+          "inscription:p09-panel:level:2:effect-1",
+          "inscription:p09-panel:level:2:effect-2",
+          "inscription:p09-panel:level:2:effect-3"
+        ],
+        "actions": [
+          {
+            "action_ref": "ACTION2",
+            "data": {}
+          },
+          {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 8,
+              "y": 4
+            }
+          },
+          {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 11,
+              "y": 4
+            }
+          },
+          {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 5,
+              "y": 4
+            }
+          },
+          {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 2,
+              "y": 4
+            }
+          }
+        ],
+        "effects": [
+          {
+            "owner": "sic_panel_p05",
+            "id": "reuse_observed_opaque_control",
+            "start": 0,
+            "end": 1,
+            "requires": [
+              {
+                "fact": "armed",
+                "value": false
+              }
+            ],
+            "maintains": [],
+            "writes": {
+              "armed": true
+            },
+            "confirmation": [
+              {
+                "fact": "armed",
+                "value": true
+              }
+            ],
+            "reopen": [
+              "acquire_control",
+              "check_requested_destination"
+            ],
+            "evidence": [
+              "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+              "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+              "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+            ],
+            "inquiry": false,
+            "window": null
+          },
+          {
+            "owner": "sic_panel_p07",
+            "id": "effect-0",
+            "start": 1,
+            "end": 2,
+            "requires": [
+              {
+                "fact": "armed",
+                "value": true
+              },
+              {
+                "fact": "access_0",
+                "value": false
+              }
+            ],
+            "maintains": [],
+            "writes": {
+              "access_0": true
+            },
+            "confirmation": [
+              {
+                "fact": "access_0",
+                "value": true
+              }
+            ],
+            "reopen": [
+              "current_goal"
+            ],
+            "evidence": [
+              "inscription:p09-panel:level:2:effect-0",
+              "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+              "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+              "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+            ],
+            "inquiry": false,
+            "window": null
+          },
+          {
+            "owner": "sic_panel_p07",
+            "id": "effect-1",
+            "start": 2,
+            "end": 3,
+            "requires": [
+              {
+                "fact": "access_0",
+                "value": true
+              },
+              {
+                "fact": "tool_loaded",
+                "value": false
+              },
+              {
+                "fact": "receiver_ready",
+                "value": false
+              }
+            ],
+            "maintains": [],
+            "writes": {
+              "receiver_ready": true
+            },
+            "confirmation": [
+              {
+                "fact": "receiver_ready",
+                "value": true
+              }
+            ],
+            "reopen": [
+              "current_goal"
+            ],
+            "evidence": [
+              "inscription:p09-panel:level:2:effect-1",
+              "inscription:p09-panel:level:2:effect-0",
+              "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+              "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+              "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+            ],
+            "inquiry": false,
+            "window": null
+          },
+          {
+            "owner": "sic_panel_p05",
+            "id": "effect-2",
+            "start": 3,
+            "end": 4,
+            "requires": [
+              {
+                "fact": "armed",
+                "value": true
+              },
+              {
+                "fact": "tool_loaded",
+                "value": false
+              }
+            ],
+            "maintains": [],
+            "writes": {
+              "tool_loaded": true
+            },
+            "confirmation": [
+              {
+                "fact": "tool_loaded",
+                "value": true
+              }
+            ],
+            "reopen": [
+              "current_goal"
+            ],
+            "evidence": [
+              "inscription:p09-panel:level:2:effect-2",
+              "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+              "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+              "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+            ],
+            "inquiry": false,
+            "window": null
+          },
+          {
+            "owner": "sic_panel_p13",
+            "id": "effect-3",
+            "start": 4,
+            "end": 5,
+            "requires": [
+              {
+                "fact": "tool_loaded",
+                "value": true
+              },
+              {
+                "fact": "receiver_ready",
+                "value": true
+              },
+              {
+                "fact": "accepted",
+                "value": false
+              }
+            ],
+            "maintains": [],
+            "writes": {
+              "accepted": true
+            },
+            "confirmation": [
+              {
+                "fact": "accepted",
+                "value": true
+              }
+            ],
+            "reopen": [
+              "current_goal"
+            ],
+            "evidence": [
+              "inscription:p09-panel:level:2:effect-3",
+              "inscription:p09-panel:level:2:effect-2",
+              "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+              "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+              "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+              "inscription:p09-panel:level:2:effect-1",
+              "inscription:p09-panel:level:2:effect-0"
+            ],
+            "inquiry": true,
+            "window": null
+          }
+        ]
+      }
+    ],
+    "composerRecords": [
+      {
+        "after": "p09-candidate:epoch:2:revision:6:frame:fbe7be3c869d93aa",
+        "before": "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+        "confirmed": true,
+        "consumed": [
+          "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+          "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+          "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c"
+        ],
+        "offer": "reuse_observed_opaque_control",
+        "owner": "sic_panel_p05"
+      },
+      {
+        "after": "p09-candidate:epoch:2:revision:7:frame:4f098aea090cbfd3",
+        "before": "p09-candidate:epoch:2:revision:6:frame:fbe7be3c869d93aa",
+        "confirmed": true,
+        "consumed": [
+          "inscription:p09-panel:level:2:effect-0",
+          "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+          "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+          "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+          "p09-candidate:epoch:2:revision:6:frame:fbe7be3c869d93aa"
+        ],
+        "offer": "effect-0",
+        "owner": "sic_panel_p07"
+      },
+      {
+        "after": "p09-candidate:epoch:2:revision:8:frame:89e8f0b2c4fc52e0",
+        "before": "p09-candidate:epoch:2:revision:7:frame:4f098aea090cbfd3",
+        "confirmed": true,
+        "consumed": [
+          "inscription:p09-panel:level:2:effect-1",
+          "inscription:p09-panel:level:2:effect-0",
+          "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+          "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+          "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+          "p09-candidate:epoch:2:revision:7:frame:4f098aea090cbfd3"
+        ],
+        "offer": "effect-1",
+        "owner": "sic_panel_p07"
+      },
+      {
+        "after": "p09-candidate:epoch:2:revision:9:frame:d182410c1645a308",
+        "before": "p09-candidate:epoch:2:revision:8:frame:89e8f0b2c4fc52e0",
+        "confirmed": true,
+        "consumed": [
+          "inscription:p09-panel:level:2:effect-2",
+          "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+          "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+          "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+          "p09-candidate:epoch:2:revision:8:frame:89e8f0b2c4fc52e0"
+        ],
+        "offer": "effect-2",
+        "owner": "sic_panel_p05"
+      },
+      {
+        "after": "p09-candidate:epoch:2:revision:10:frame:f228811c420feaad",
+        "before": "p09-candidate:epoch:2:revision:9:frame:d182410c1645a308",
+        "confirmed": true,
+        "consumed": [
+          "inscription:p09-panel:level:2:effect-3",
+          "inscription:p09-panel:level:2:effect-2",
+          "p09-candidate:epoch:1:revision:4:frame:dd0b8e16368d0b3e",
+          "p09-candidate:epoch:1:revision:2:frame:097c36da9b6002b2",
+          "p09-candidate:epoch:2:revision:5:frame:bc799272ee15448c",
+          "inscription:p09-panel:level:2:effect-1",
+          "inscription:p09-panel:level:2:effect-0",
+          "p09-candidate:epoch:2:revision:9:frame:d182410c1645a308"
+        ],
+        "offer": "effect-3",
+        "owner": "sic_panel_p13"
+      }
+    ]
+  }
+}

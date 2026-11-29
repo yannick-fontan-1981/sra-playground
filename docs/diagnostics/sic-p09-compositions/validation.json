@@ -1,0 +1,54 @@
+{
+  "executionSha": "6aca6b24da3799845cd74c407d73e5127938f898",
+  "validatorSha": "f44d203f6cc6165f1e07f435a4dfcf3b3b83cb07",
+  "candidateAndBenchSourcesUnchanged": true,
+  "unchangedSources": {
+    "src/sic/native-effect-composer.ts": "46c03dfa420c4a36153abfe44a5a282fb8fa33c0273a8496c010153a96d4bf80",
+    "src/sic/effect-composer.ts": "c1aa7513b79c76942ceb3d28c788c9356215ddbc31e4cc49aea276de178b3e88",
+    "src/sic/p05-acquisition.ts": "94eca5600e63e4b3c9b58ed6ab69229a911e9221affe57a4a9f176d763c91910",
+    "src/logos-engine/v6-native-runtime.ts": "98da5ecc1ab419b26f786ca048375f6675126f2f447584f323fd5e9597abdfae",
+    "src/logos-engine/v6-native-types.ts": "2cf5ef0ba74a79a872848d485e340a1b263b0f73fa6bf23fc737e6d705306a41",
+    "experiments/sic-p09-compositions/generator.mjs": "53c51af108ee70c331434962e0fc9b145a406e1531c82d2fabd90a3ae2677b7f",
+    "experiments/sic-p09-compositions/environment.mjs": "51bad546ca146f4d73ffaa315439bb6c81675d9a66f2f1053583ffc4370b98e2",
+    "experiments/sic-p09-compositions/codec.mjs": "5b15577031fb3969a6a6d1dfa7bddcb53507af70ac2a9a8584d95b4e3d24c25e",
+    "experiments/sic-p09-compositions/providers.mjs": "dc7468550944fdd24139247aefba8f612033dea2e0f827db2a81d0d31d601b41",
+    "experiments/sic-p09-compositions/runner.mjs": "3a9f2793dec1f4153f66ab4ab2c4744e4e660eec310a59e389dc343322564bee",
+    "experiments/sic-p09-compositions/oracle.mjs": "23764a3aa20ff115122e1842664cb74d8a198cffc3dea2eff48b1941d060dc8a",
+    "experiments/sic-p09-compositions/ablation.mjs": "3e37e0e9325e910c0115e99f1f1367d1ab14eeb422fc7fbff9adb530b05a15a4",
+    "experiments/sic-p09-compositions/novelty.mjs": "518de4b2639de04170de1a4fa72690f18584b1c3fdcfe8b87d48850771b0d5e7",
+    "experiments/sic-p09-compositions/next-failure.mjs": "788fd5a288bd75e6965053f903a14e21cad87738cf571a1f10b0e37a1c92525e",
+    "experiments/sic-p09-compositions/campaign.mjs": "88eb696bafd7a4f1abebaf441780f091db00e2aa4f94169b4fe7c84e90edfa8f"
+  },
+  "evaluatedTargetedTests": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0
+  },
+  "postEvaluationTests": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "command": "node --test tests/sic-p09-qualification.test.mjs tests/sic-p09-transfer-audit.test.mjs"
+  },
+  "typecheck": "node node_modules/typescript/bin/tsc --project tsconfig.p09.json --pretty false",
+  "ciContracts": {
+    "jobId": 141178529577,
+    "testGroups": 30,
+    "tests": 854,
+    "pass": 854,
+    "fail": 0
+  },
+  "postEvaluationNativeReruns": 0,
+  "completeWorkflow": {
+    "runId": 46209101323,
+    "conclusion": "success",
+    "successfulJobs": 35,
+    "continuityCohorts": 26,
+    "traversals": 27,
+    "protectedLevels": 175,
+    "wonLevels": 175,
+    "commands": 8479,
+    "ciFinalContinuityCheck": "success",
+    "localReceiptCheckExitCode": 0
+  }
+}

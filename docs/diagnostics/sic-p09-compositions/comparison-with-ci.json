@@ -1,0 +1,43 @@
+{
+  "executionSha": "6aca6b24da3799845cd74c407d73e5127938f898",
+  "comparisons": [
+    {
+      "stage": "cycle1",
+      "totalsEqual": true,
+      "familiesEqual": true,
+      "receiptsBytesEqual": true,
+      "sha256": "d16ef7b206c779f47a86ea0232879fd5deedee532600173212e3b6942e4fa4d3"
+    },
+    {
+      "stage": "cycle2",
+      "totalsEqual": true,
+      "familiesEqual": true,
+      "receiptsBytesEqual": true,
+      "sha256": "64a75e7b2bba9c0f5f2c0da08725e0fd2f6ca851379bc6e46178937d052e2aa0"
+    },
+    {
+      "stage": "replay",
+      "totalsEqual": true,
+      "familiesEqual": true,
+      "receiptsBytesEqual": true,
+      "sha256": "6cbd3ab3cbb4960693782c1a029dc6303f5ed27188d98e5232908a1ae5e852fb"
+    }
+  ],
+  "regressionEqual": true,
+  "noveltyMeasurementsEqual": true,
+  "validator": {
+    "path": "experiments/sic-p09-compositions/aggregate.mjs",
+    "sha256": "7b0baf9000333023f034ef812cba3c47bbe214fb02e38367e4fa7318bacccdc0",
+    "checkoutCommit": "f44d203f6cc6165f1e07f435a4dfcf3b3b83cb07",
+    "sourceCommit": "f44d203f6cc6165f1e07f435a4dfcf3b3b83cb07",
+    "matchesCheckoutCommit": true,
+    "mode": "post_process_existing_receipts",
+    "qualification": "The execution SHA identifies the frozen subject and original measurements. This separate source identity identifies only the delivery-time validator; no native episode is rerun here."
+  },
+  "validatedCases": {
+    "cycle1": 60,
+    "cycle2": 60,
+    "replay": 60
+  },
+  "nativeEpisodesRerun": 0
+}

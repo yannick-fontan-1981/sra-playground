@@ -3,9 +3,23 @@
 Le lot part de `a4c62cc70ea41f1046983212e0ae4e61c54a7927`, sur la branche isolée
 `feat/sic-p09-native-compositions-20261128`. [Protocole](PROTOCOL.md).
 
+**Résultat livré :** [bilan des deux cycles](BILAN.md), [résultats par famille](results.json),
+[prochain échec reproductible](next-failure.json). Le candidat exécuté est gelé au SHA
+`6aca6b24da3799845cd74c407d73e5127938f898` : 60/60 contre 40/60 dans chaque cycle,
+puis 60 rejeux identiques. Les outils d'audit et les documents ajoutés ensuite ne
+modifient pas le sujet évalué.
+
 ## Reproduire
 
-Node 24 et Git sont nécessaires. Les commandes suivantes ne lancent aucun jeu
+Node 24 et Git sont nécessaires. Pour retrouver exactement le SHA mesuré,
+créer d'abord un worktree d'exécution depuis la branche de livraison :
+
+```bash
+git worktree add --detach ../sic-p09-measured 6aca6b24da3799845cd74c407d73e5127938f898
+cd ../sic-p09-measured
+```
+
+Les commandes suivantes ne lancent aucun jeu
 SS09–SS25. Le checkout figé reste au commit d'origine ; les deux bras reçoivent
 les mêmes fournisseurs publics, situations et plafonds.
 
@@ -23,7 +37,7 @@ node --test tests/sic-native-effect-composer-audit.test.ts \
 node experiments/sic-p09-compositions/campaign.mjs --cycle 1 --out /tmp/p09-cycle1
 node experiments/sic-p09-compositions/campaign.mjs --cycle 2 --out /tmp/p09-cycle2
 node experiments/sic-p09-compositions/campaign.mjs --cycle 1 --no-ablation --out /tmp/p09-replay
-node experiments/sic-p09-compositions/campaign.mjs --next-failure --out /tmp/p09-next
+node experiments/sic-p09-compositions/campaign.mjs --next-failure --seed 26113009 --per-family 1 --out /tmp/p09-next
 ```
 
 `--case p09-c1-f2-v01` reproduit le premier écart d'ordre sans lancer le corpus.
@@ -32,6 +46,40 @@ situations. Les valeurs par défaut sont **10 situations par famille**, six
 familles par cycle, graines `26112809` et `26112909`. Les mêmes plafonds s'appliquent
 aux deux bras : **96 commandes, 12 000 états de recherche et 160 ticks du jeu**.
 Le temps mural et le temps actif natif ont leurs propres champs.
+
+### Requalifier les résultats archivés sans rejouer SIC
+
+Depuis la branche de livraison, les 18 fragments d'origine sont conservés avec
+leurs reçus, indépendamment de la durée de rétention des artefacts Actions :
+
+```bash
+mkdir -p /tmp/p09-fragments
+tar -xzf docs/diagnostics/sic-p09-compositions/ci-fragments.tar.gz -C /tmp/p09-fragments
+node experiments/sic-p09-compositions/aggregate.mjs /tmp/p09-fragments \
+  --execution-sha 6aca6b24da3799845cd74c407d73e5127938f898 --out /tmp/p09-qualified
+node --test tests/sic-p09-qualification.test.mjs tests/sic-p09-transfer-audit.test.mjs
+node experiments/sic-p09-compositions/audit-transfer.mjs \
+  --source 6aca6b24da3799845cd74c407d73e5127938f898 --out /tmp/p09-transfer.json
+```
+
+L'audit de transfert exécute uniquement l'oracle d'évaluation. Il vérifie les
+60 politiques publiques C2 et les signatures structurelles, sans nouvel épisode
+du candidat. Le rapport complet de qualification et l'agrégat CI initial sont
+conservés dans `report.json.gz` et `ci-report.json.gz` ; `results.json` en présente
+les mesures sans les graphes détaillés, qui restent dans le rapport complet.
+
+Les reçus de continuité peuvent être relus indépendamment, sans nouvelle partie :
+
+```bash
+mkdir -p /tmp/p09-continuity
+tar -xzf docs/diagnostics/sic-p09-compositions/continuity-receipts.tar.gz -C /tmp/p09-continuity
+npm run test:sic-continuity -- /tmp/p09-continuity/*/*.jsonl
+```
+
+Les 35 jobs du run évalué passent. La continuité couvre 27 parcours jusqu'à leurs
+points de sortie déclarés et 175 niveaux ; elle reste distincte des 120 situations
+du banc de composition. Voir [continuity.json](continuity.json),
+[github-run.json](github-run.json) et [MANIFEST.json](MANIFEST.json).
 
 Chaque répertoire de sortie contient `report.json` et `receipts.jsonl.gz`, avec
 empreintes du code, signatures des cas, certificats de politique observable,
@@ -56,6 +104,7 @@ d'évaluation ; les fournisseurs n'importent pas l'oracle ni l'environnement.
 | `experiments/sic-p09-compositions/campaign.mjs` | Exécution figé/candidat et rapports |
 | `experiments/sic-p09-compositions/aggregate.mjs` | Couverture des six lots et égalité du rejeu commande par commande |
 | `experiments/sic-p09-compositions/next-failure.mjs` | Interrogation stationnaire concurrente du contact utile |
+| `experiments/sic-p09-compositions/audit-transfer.mjs` | Vérification indépendante de la solvabilité C2 et des structures, côté évaluation |
 
 ## Contrat à l'exécution
 

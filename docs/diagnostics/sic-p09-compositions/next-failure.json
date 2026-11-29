@@ -1,0 +1,72 @@
+{
+  "schema": "sic-p09-next-failure-summary-v1",
+  "executionSha": "6aca6b24da3799845cd74c407d73e5127938f898",
+  "sourceDigest": "50354189579bd65ff3917299d5d7b29ed648026fea214e4cf8b6c7f7971c6c2a",
+  "id": "p09-next-counterexample-stationary-inquiry",
+  "family": "stationary_diagnostic_inquiry",
+  "seed": 26113009,
+  "signature": "6b6d9ad2d912d643ea955b01109434741f99988da537e2168f3bece18dfcdd7d",
+  "budget": {
+    "commands": 96,
+    "states": 12000,
+    "ticks": 160
+  },
+  "oracle": {
+    "solvable": true,
+    "examined": 17,
+    "minimumAfterFixedCalibration": true,
+    "commands": 8,
+    "gameTicks": 8,
+    "taskTicks": 5,
+    "reachedOfficialSubmit": true
+  },
+  "publicCertificate": {
+    "observationBased": true,
+    "publicPolicyVerified": true,
+    "commands": 8,
+    "gameTicks": 8,
+    "taskTicks": 5,
+    "solved": true,
+    "reachedOfficialSubmit": true,
+    "examined": 48,
+    "firstMismatch": null
+  },
+  "arms": {
+    "frozen": {
+      "solved": false,
+      "commands": 96,
+      "gameTicks": 96,
+      "searchStates": 0,
+      "confirmations": 0,
+      "composedCommands": 0,
+      "wallMs": 20982.279238,
+      "activeSeconds": 20.17244536299999,
+      "stopReason": "native_game_over"
+    },
+    "candidate": {
+      "solved": false,
+      "commands": 96,
+      "gameTicks": 96,
+      "searchStates": 918,
+      "confirmations": 93,
+      "composedCommands": 93,
+      "wallMs": 20941.895808999998,
+      "activeSeconds": 20.055553363000072,
+      "stopReason": "native_game_over"
+    }
+  },
+  "stationaryInquiries": 92,
+  "firstDifferenceIndex": 5,
+  "firstRepeatedUninformativeInquiryIndex": 6,
+  "firstRepeatedUninformativeInquiryTick": 2,
+  "metadataCorrection": {
+    "rawReportFile": "next-failure-measurement.json.gz",
+    "reason": "The frozen campaign header retains generic CLI defaults (seed 26112809, perFamily 10); createNextFailure uses the fixed seed 26113009 and generates one case. This summary takes identity and seed from the actual measured receipt. Raw measurements are retained unchanged.",
+    "actualCases": 1,
+    "actualSeed": 26113009
+  },
+  "receipts": {
+    "file": "next-failure-receipts.jsonl.gz",
+    "sha256": "8479cbacd8ea2ab15a6546a6573d3312879f9b69d6a54afa0be9a4cff443b46c"
+  }
+}
