@@ -27,7 +27,10 @@ export function revisitedEffect(memory: EffectUsefulnessMemory | undefined, cont
 
 type OrderedOffer = { score: number; steps: readonly unknown[]; repeatedEffect?: readonly string[] };
 
-export function compareEffectUsefulness(a: OrderedOffer, b: OrderedOffer): number {
-  return Number(Boolean(a.repeatedEffect)) - Number(Boolean(b.repeatedEffect))
-    || b.score - a.score || a.steps.length - b.steps.length;
+export function orderEffectOffers<T extends OrderedOffer>(offers: T[], isJustifiedAlternative: (offer: T) => boolean): T[] {
+  offers.sort((a, b) => b.score - a.score || a.steps.length - b.steps.length);
+  if (!offers[0]?.repeatedEffect) return offers;
+  const alternative = offers.findIndex(offer => !offer.repeatedEffect && isJustifiedAlternative(offer));
+  if (alternative > 0) offers.unshift(offers.splice(alternative, 1)[0]!);
+  return offers;
 }

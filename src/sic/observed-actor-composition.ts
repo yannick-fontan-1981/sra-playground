@@ -12,7 +12,7 @@ import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformR
 import { sicNeedId } from './need-identity.ts';
 import { chooseTransport } from './compose-transport.ts';
 import { composePlan } from './effect-composer.ts';
-import { compareEffectUsefulness, recordEffectUsefulness, revisitedEffect, type EffectUsefulnessMemory } from './effect-usefulness.ts';
+import { orderEffectOffers, recordEffectUsefulness, revisitedEffect, type EffectUsefulnessMemory } from './effect-usefulness.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { planConditionalAccess } from './access-policy.ts';
 import { observeTransport, poseId, readTransport, transportState, type TransportMemory, type TransportStep } from './transport-observations.ts';
@@ -1531,7 +1531,9 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
       add([{action:command(action),from:actor.cell,actor:actor.ink}],'calibrate_actor_action', (h.directions.length<4?520:0)+(!role?.moved?30:0),test);
     }
   }
-  return offers.filter(x=>x.steps.length).sort(compareEffectUsefulness);
+  return orderEffectOffers(offers.filter(offer => offer.steps.length),
+    offer => offer.target !== undefined || offer.kind === 'bring_actor_to_unoccupied_destination'
+      || offer.kind === 'approach_a_visible_transfer_alignment');
 }
 
 

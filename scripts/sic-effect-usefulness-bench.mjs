@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
-import { compareEffectUsefulness, recordEffectUsefulness, revisitedEffect } from '../src/sic/effect-usefulness.ts';
+import { orderEffectOffers, recordEffectUsefulness, revisitedEffect } from '../src/sic/effect-usefulness.ts';
 import { seededDraw } from './p07-access/generator.mjs';
 
 const families = [
@@ -55,8 +55,8 @@ function play(world, preferWitnesses) {
   while (state.completed.size < tasks.length && state.turns < world.budget) {
     const remaining = world.budget - state.turns;
     const offers = [];
-    const add = (key, score, cost, apply, repeatedEffect) => {
-      if (cost <= remaining) offers.push({ key, score, steps: Array(cost), apply, repeatedEffect });
+    const add = (key, score, cost, apply, repeatedEffect, justified = true) => {
+      if (cost <= remaining) offers.push({ key, score, steps: Array(cost), apply, repeatedEffect, justified });
     };
     const start = context();
     const knownPending = visibleDelay && !state.passage;
@@ -85,14 +85,14 @@ function play(world, preferWitnesses) {
         add(commands[tasks.length + role], 36, actorTravel[role], () => { state.role = role; });
       }
     }
-    if (spareOffer && family === 'delayed_effect' && !state.passage) add(otherCommand, Math.min(36, world.routePriority - 1), 1, () => {});
+    if (spareOffer && family === 'delayed_effect' && !state.passage) add(otherCommand, Math.min(36, world.routePriority - 1), 1, () => {}, undefined, false);
     if (spareOffer && family === 'material_change' && state.completed.has(0) && !state.passage) {
-      add(otherCommand, Math.min(36, world.routePriority - 1), 1, () => {});
+      add(otherCommand, Math.min(36, world.routePriority - 1), 1, () => {}, undefined, false);
     }
     if (!offers.length) break;
 
     const expected = [...offers].sort(baseline)[0];
-    const chosen = offers.sort(preferWitnesses ? compareEffectUsefulness : baseline)[0];
+    const chosen = preferWitnesses ? orderEffectOffers(offers, offer => offer.justified)[0] : expected;
     if (chosen.key !== expected.key) {
       diverted = true;
       firstDiversion ??= { gesture: state.turns + 1, remaining, rememberedReturns: expected.repeatedEffect?.length ?? 0 };
