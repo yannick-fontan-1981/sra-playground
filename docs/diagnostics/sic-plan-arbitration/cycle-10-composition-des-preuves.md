@@ -30,7 +30,7 @@ Le candidat assemble deux preuves de contrôle déjà acquises, un déplacement 
 
 Depuis le N1 et avec les mêmes plafonds de 160 gestes et 180 secondes actives par niveau, le prototype natif gagne le N5 en **22 gestes** après quatre empreintes identiques à la référence. La référence s'arrête au N5 après 160 gestes. Le premier écart de geste et de retour est N5/T5. La référence approche un alignement visible avec ACTION3. Le candidat utilise ACTION2 avec le plan de relais. Le prototype termine à 5/8 et 513 gestes après l'épuisement du budget du N6.
 
-Le moteur compilable reproduit la victoire en 22 gestes, depuis N1, au même budget. Les contrôles SK48, AS66, WA30, G50T et CWSE restent à 10/10 et 224 gestes au total, avec les dix empreintes par niveau identiques. Ils protègent des trajectoires acquises. Le gain nouveau mesuré est celui de SS09 N5.
+Le moteur compilable reproduit la victoire en 22 gestes, depuis N1, au même budget. Il termine lui aussi à 5/8 et 513 gestes, avec la même empreinte que le prototype. Les contrôles SK48, AS66, WA30, G50T et CWSE restent à 10/10 et 224 gestes au total, avec les dix empreintes par niveau identiques. Ils protègent des trajectoires acquises. Le gain nouveau mesuré est celui de SS09 N5. TypeScript et les 45 tests locaux de relais et de contrôle passent. [Continuité du candidat 0e4fd5ed](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46314622302)
 
 ```powershell
 $env:SIC_COMPARISON_ACTION_CAP = '160'
@@ -41,6 +41,6 @@ node scripts/check-sic-chronological.mjs SS09 8 $recu 1 sic
 
 ## Deux autres relations à éprouver
 
-Au N6 de ce rejeu, le simulateur natif confirme 114 déplacements d'appui sur 160 gestes joués. Le premier survient au geste 42. Le moteur attribue 137 gestes à des essais d'interaction avec des objets. Le blocage à éprouver est la consommation du déplacement attesté de l'appui comme condition d'une traversée ultérieure. Le diagnostic sur la physique du jeu lit les phases d'exécution en dehors de la boucle du moteur.
+Au N6 de ce rejeu, le simulateur natif confirme 114 déplacements d'appui sur 160 gestes joués. Le premier survient au geste 42. Le moteur attribue 137 gestes à des essais d'interaction avec des objets. Un rejeu instrumenté à empreinte identique retrouve les 114 déplacements à partir des observations publiques seules. Chaque fois, le motif d'appui déjà connu disparaît d'une case et apparaît dans la case attendue, sous la même sélection et selon le déplacement unitaire attesté. Le N6 a une plate-forme hydraulique et aucun miroir. Le blocage est maintenant la consommation de la translation attestée et de la phase hydraulique comme conditions distinctes d'une traversée. Le diagnostic sur la physique du jeu lit les phases d'exécution en dehors de la boucle du moteur.
 
 Au N7, la recherche indépendante hors moteur trouve un parcours en 37 gestes. Retirer la poussée du piston ou immobiliser les réflecteurs épuise le sous-problème exploré sans solution. Le N7 n'a pas encore été atteint dans le parcours natif. Le lien à éprouver est l'effet d'une pression sur une autre partie du terrain, puis la réutilisation de l'alignement produit. Les essais bornés aux N6 et N8 qui atteignent leur plafond de recherche restent sans verdict de nécessité.
