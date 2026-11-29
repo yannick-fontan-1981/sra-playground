@@ -58,8 +58,9 @@ const histories = {
 };
 
 const referenceURL = process.argv[2];
-if (!referenceURL) throw new Error('Usage: node scripts/sic-public-reasoning-pilot.mjs <reference access-policy.ts>');
+if (!referenceURL) throw new Error('Usage: node scripts/sic-public-reasoning-pilot.mjs <reference access-policy.ts> [--active-probe]');
 const { planConditionalAccess: reference } = await import(pathToFileURL(resolve(referenceURL)).href);
+const activeProbe = process.argv.includes('--active-probe');
 const worlds = 2;
 const families = {
   superposition: [{}],
@@ -69,7 +70,7 @@ const families = {
     [1,2].flatMap(reserveUse => [false,true].map(requiresReserve => ({reserve,cost,reserveUse,requiresReserve}))))),
 };
 
-function compare(stages, coupling, plan, budget) {
+function compare(stages, coupling, plan, budget, enableProbe = false) {
   const goal=stages.length;
   const initial = Array.from({length: worlds},(_, law)=>{
     const first= {law, stage: 0, phase:0, ticks:0};
@@ -77,7 +78,8 @@ function compare(stages, coupling, plan, budget) {
     return options.map(nextLaw=>({...first,nextLaw}));
   }).flat();
   // This key is for the belief, never the identity of the physical world.
-  const key = states => states.map(({law,nextLaw,stage,phase,ticks})=>[law,nextLaw,stage,phase,ticks].join('/')).join(';');
+  const worldKey = ({law,nextLaw,stage,phase,ticks}) => [law,nextLaw,stage,phase,ticks].join('/');
+  const key = states => states.map(worldKey).join(';');
   const advance=(current,action)=>{
     const next=stages[current.stage];
     if(!next)return null;
@@ -90,38 +92,70 @@ function compare(stages, coupling, plan, budget) {
     }
     return {observation,state:{...current,phase,ticks}};
   };
-  function* choices(states) {
+  function* choices(states, preserveAccess) {
     const current=states[0];
     if(!current)return;
     for(const action of stages[current.stage]?.machine.legal[current.phase]??[]){
       const effects=states.map(model=>advance(model,action));
-      if(effects.some(effect=>!effect))continue;
+      if(effects.some(effect=>!effect || (preserveAccess && effect.state.stage < 0)))continue;
       yield {action,outcomes:effects.map(effect=>({observation:effect.observation,state:[effect.state]}))};
     }
   }
-  const result=plan({initial,key,budget,choices,goal:states=>states.every(state=>state.stage===goal),
-    mergeIndistinguishable: successors=>successors.flat().sort((a,b)=>a.law-b.law||a.nextLaw-b.nextLaw)});
+  const resolve = (belief, remaining, probe = false) => plan({
+    initial: belief,
+    key,
+    budget: remaining,
+    choices: states => choices(states, probe),
+    goal: states => states.every(state => state.stage === goal) || (probe && states.length < belief.length),
+    mergeIndistinguishable: successors => successors.flat().sort((a,b) => a.law-b.law || a.nextLaw-b.nextLaw),
+  });
+  const result = resolve(initial, budget);
   const replay = initial.map(world=>{
     let current=world, policy=result.policy, commands=0, invalid=false;
     let secondTests=0;
-    while(policy&&commands<budget.commands){
+    let belief = initial, remainingStates = budget.states - result.discovered;
+    let canRetryFullPlan = false, probePlans = 0;
+    const replan = probe => {
+      const planned = resolve(belief, {commands: budget.commands - commands, states: remainingStates}, probe);
+      remainingStates -= planned.discovered;
+      return planned.policy;
+    };
+    while (commands < budget.commands && (!enableProbe || !belief.every(model => model.stage === goal))) {
+      if (!policy && enableProbe && remainingStates > 0) {
+        if (canRetryFullPlan) policy = replan(false);
+        if (!policy && belief.length > 1 && remainingStates > 0) {
+          policy = replan(true);
+          if (policy) {
+            canRetryFullPlan = true;
+            probePlans++;
+          }
+        }
+      }
+      if (!policy) break;
       if(current.stage===1&&['uncover','observe phase','test owner'].includes(policy.action))secondTests++;
       const effect=advance(current,policy.action);
       commands++;
       if(!effect||effect.state.stage===-1){invalid=true;break;}
       if(!Object.hasOwn(policy.branches,effect.observation)){invalid=true;break;}
+      if (enableProbe) {
+        // Reconstruct the remaining explanations exclusively from the public
+        // command and returned observation. The actual world stays in the executor.
+        const compatible = belief.map(model => advance(model, policy.action))
+          .filter(outcome => outcome?.observation === effect.observation).map(outcome => outcome.state);
+        belief = [...new Map(compatible.map(model => [worldKey(model), model])).values()];
+      }
       current=effect.state;
       policy=policy.branches[effect.observation];
     }
-    return {won:current.stage===goal,invalid,commands,secondTests};
+    return {won:current.stage===goal,invalid,commands,secondTests,probePlans};
   });
   if (result.policy !== null && plan === planConditionalAccess) assert.ok(replay.every(run => run.won));
-  return replay;
+  return { replay, status: result.status };
 }
 
 function recordPaired(row, stages, coupling, budget) {
-  const old = compare(stages, coupling, reference, budget);
-  const next = compare(stages, coupling, planConditionalAccess, budget);
+  const { replay: old } = compare(stages, coupling, reference, budget);
+  const { replay: next, status } = compare(stages, coupling, planConditionalAccess, budget, activeProbe);
   assert.equal(old.length, next.length);
   row.conditions++;
   row.worlds += next.length;
@@ -131,9 +165,16 @@ function recordPaired(row, stages, coupling, budget) {
     row.new += Number(candidate.won);
     row.inadmissibleOld += Number(baseline.invalid);
     row.inadmissibleNew += Number(candidate.invalid);
+    row.commandsOld += baseline.commands;
+    row.commandsNew += candidate.commands;
     row.gained += Number(candidate.won && !baseline.won);
-    row.lost += Number(baseline.won && !candidate.won);
+    if (baseline.won && !candidate.won) {
+      row.lost++;
+      if (status === 'state-budget') row.lossStateBudget++;
+      if (status === 'no-policy') row.lossNoPolicy++;
+    }
     row.secondTests += candidate.secondTests;
+    row.probePlans += candidate.probePlans;
     if (candidate.won && baseline.won) {
       row.commonWinCommandsOld += baseline.commands;
       row.commonWinCommandsNew += candidate.commands;
@@ -144,7 +185,8 @@ function recordPaired(row, stages, coupling, budget) {
 
 const emptyComparison = () => ({
   conditions: 0, worlds: 0, old: 0, new: 0, inadmissibleOld: 0, inadmissibleNew: 0,
-  gained: 0, lost: 0, secondTests: 0, commonWinCommandsOld: 0, commonWinCommandsNew: 0,
+  gained: 0, lost: 0, lossStateBudget: 0, lossNoPolicy: 0, secondTests: 0, probePlans: 0,
+  commandsOld: 0, commandsNew: 0, commonWinCommandsOld: 0, commonWinCommandsNew: 0,
 });
 
 const report = {};

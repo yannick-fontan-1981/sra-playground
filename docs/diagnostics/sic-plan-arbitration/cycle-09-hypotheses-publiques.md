@@ -21,11 +21,16 @@ Sur les compositions à deux mécanismes, les continuations incompatibles avec l
 
 Le pilote fournit les hypothèses possibles au planificateur, qui ignore laquelle l'exécution choisit. Les transitions de l'exécuteur et celles projetées sont définies par les mêmes fonctions du pilote. Ces chiffres mesurent une décision à information partielle sur un banc de développement. Une qualification du transfert exige des mécanismes réservés, un exécuteur indépendant et une acquisition issue de retours que le moteur sait lire.
 
+Les 272 pertes appariées sont toutes classées « aucune politique complète trouvée » par le planificateur. Aucune n'est classée « plafond d'états atteint ». Un deuxième essai autorise un préfixe de départage lorsque chacun de ses retours conserve encore les possibilités matérielles. Après le retour public, la suite est recalculée sur les seules hypothèses compatibles. Chaque nouveau calcul vient en déduction du même plafond d'états. Ce bras produit 3 924 plans d'essai et fait passer la dépense totale de 67 422 à 80 262 gestes sur les 11 184 mondes, pour les mêmes 6 928 réussites. La possibilité de réduire l'incertitude ne rend pas automatiquement le but plus accessible. Ce bras reste une option du pilote.
+
 ## Témoins natifs
 
 - SS09, départ N1, 160 gestes et 180 s actives par niveau. La référence gagne N1–N4, puis atteint 160 gestes au N5, 491 commandes cumulées. Une variation du classement des contacts selon les effets comparables rend les mêmes 491 commandes, le même score et la même empreinte. Elle a été retirée du candidat. La recherche diagnostique sur la mécanique du N5 trouve 22 commandes en terrain complet et 22 avec appuis fixes. Les recherches sans réflexion et à miroirs fixes épuisent leurs états sans victoire. La recherche hors moteur peut lire les lois du terrain. Elle ne fournit aucune solution au moteur actif.
-- SS07 et SK48 donnent des contradictions natives de projection dans les passages examinés. Les niveaux qui portent ces contradictions ont été gagnés. Ces retours peuvent servir à construire des contre-épreuves, mais ils ne suffisent pas à créditer un blocage natif résolu ni un nouveau niveau transféré.
+- Une capture instrumentée du N5 voit quatre appels de recherche sans route, chacun sur un modèle de sol fixe à zéro réflecteur et zéro porte. Une fois le quota de quatre atteint, le moteur continue les essais de contact. Un rejeu avec le seul changement du planificateur conserve l'empreinte native de référence `0f1ef4a1dd76b585176406dfa51b46def8b5e6154bdbb9dbff13d048f81d37d5`.
+- SS07 et SK48 terminent leurs huit niveaux, respectivement en 549 et 348 gestes, au même plafond de 160 gestes et de 180 s actives par niveau. Leurs boucles récupèrent après des contradictions d'ordre de contact et d'occupation conjointe, ou de projection des acteurs. Ces retours donnent des contre-épreuves utiles. Ils ne créditent aucun nouveau niveau transféré.
 - SC25, CWSE, FOGW, COLM, ESCT et SB26 sont écartés comme sources de blocage dans la borne explorée. Le moteur gagne déjà les six premiers niveaux de chacun dans les captures du lot.
+
+Le comparatif natif à budget égal, depuis N1, remplace uniquement le module de planification par son blob de référence ou de candidat. SK48, AS66, WA30, G50T et CWSE terminent chacun deux niveaux. Les deux bras donnent 10/10 et 224 gestes, avec les mêmes dix empreintes cumulées par niveau. Ce test protège cinq trajectoires existantes et ne mesure aucun gain de difficulté. [Continuité standard du moteur candidat](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46309623450)
 
 ## Critère du cycle suivant
 
@@ -33,12 +38,17 @@ Le résultat recherché est un changement qui survit à un remplacement de la st
 
 Chaque cycle conserve le premier écart de décision à budget égal, les victoires appariées, les pertes, les dépenses de recherche, et la référence de l'effet qui a réellement changé la suite du plan. Une réserve doit mélanger des relations inédites et des cas où le raisonnement doit s'arrêter faute de preuve. L'extension à grande échelle doit être évaluée par structures de dépendance, conditions de validité et décisions discriminantes. Le score du pilote ne qualifie aucun gain de niveau en jeu natif.
 
+Pour passer à de grands volumes, le générateur doit modifier les dépendances elles-mêmes. Une superposition peut conserver deux rôles, en désactiver un ou créer un troisième rôle. Une même commande peut déclencher immédiatement, après une autre action ou à la condition qu'un autre acteur maintienne un appui. Un relais peut conserver une preuve, imposer sa revalidation ou changer la commande qui la consomme. La réserve doit garder des jointures entières, avec leurs échecs, et pas seulement d'autres réglages de jointures utilisées en développement. Le compte de structures doit fusionner les cas qui diffèrent par nom, motif ou emplacement sans changer les transitions observables, les preuves nécessaires ou les décisions admissibles. Les millions d'instances servent ensuite à exercer la robustesse à l'intérieur des structures effectivement couvertes.
+
+La boucle de développement attribue chaque échec à l'une de ces décisions. Elle cherche une modification qui change la sélection de l'essai, la preuve retenue ou la reprise du sous-but, puis la requalifie sur des familles réservées à budget égal. La promotion exige des victoires supplémentaires sur des familles réservées distinctes, avec les pertes et la continuité documentées. Les niveaux SS10–SS25 restent hors de cette boucle.
+
 ## Reproduction
 
 ```powershell
 $reference = Join-Path $env:TEMP 'sic-cycle09-access-reference.ts'
 git show d48edc32:src/sic/access-policy.ts | Set-Content -LiteralPath $reference -Encoding utf8
 node scripts/sic-public-reasoning-pilot.mjs $reference
+node scripts/sic-public-reasoning-pilot.mjs $reference --active-probe
 node --test tests/sic-access-public-outcomes.test.ts tests/sic-observed-timed-access.test.ts tests/p07-p09.test.mjs
 npm run typecheck
 ```
