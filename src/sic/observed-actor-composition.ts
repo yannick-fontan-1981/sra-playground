@@ -42,6 +42,7 @@ type History = {
   available?: string[];
   arrangements?:Record<string,string>;
   destinationGroups?:Cell[][];
+  destinationsByInk?:Record<number,Cell>;
   mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
   circuitTrials?:Record<number,string>;
   circuitTarget?:number;
@@ -64,7 +65,8 @@ type History = {
 };
 type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boolean; plate: boolean;
   mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null };
-type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[]; destinationGroups:Cell[][] };
+type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[];
+  destinationGroups:Cell[][]; destinationsByInk?:Record<number,Cell> };
 type ObservedObject = { cell:Cell; glyph:string; kind:'actor'|'load'|'reflector'|'undetermined' };
 type AccessTrial = { actor:number; goal:Cell; blocker:Cell };
 type GateHolder = { ink:number; cell:Cell };
@@ -557,10 +559,25 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   const soloGoal=history.goalInk===undefined?undefined:solidColors.get(history.goalInk);
   const candidateGoals=actors.length===1?(soloGoal?.length===1?[soloGoal]:[])
     :outlines.length?outlines:repeated.filter(cells=>distance(cells[0]!,cells[1]!)>1);
-  const goals=history.goals.length ? history.goals : candidateGoals.length===1 ? candidateGoals[0]! : [];
   const grouped=actors.length===1?candidateGoals:repeated.filter(group=>group.some(cell=>!tiles.get(cell)?.uniform)
     ||distance(group[0]!,group[1]!)>1);
-  const destinationGroups=history.destinationGroups??grouped;
+  const outlineOf=(ink:number)=>solidColors.get(ink)?.filter(cell=>{
+    const tile=tiles.get(cell)!;
+    return !tile.uniform&&!tile.gate&&!tile.mirror&&tile.plateAccent===null;
+  })??[];
+  let destinationsByInk=history.destinationsByInk;
+  if(destinationsByInk&&!actors.every(actor=>{
+    const target=destinationsByInk![actor.ink];
+    return target&&(outlineOf(actor.ink).includes(target)||actors.some(part=>part.cell===target));
+  }))destinationsByInk=undefined;
+  if(!history.goals.length&&!history.destinationGroups?.length&&actors.length>1&&!grouped.length){
+    const matches=actors.map(actor=>({ink:actor.ink,cells:outlineOf(actor.ink)}));
+    if(matches.every(match=>match.cells.length===1))destinationsByInk=Object.fromEntries(matches.map(match=>[match.ink,match.cells[0]!]));
+  }
+  const previousTypedBindingLost=history.destinationsByInk&&!destinationsByInk;
+  const goals=destinationsByInk?actors.map(actor=>destinationsByInk![actor.ink]!)
+    :!previousTypedBindingLost&&history.goals.length?history.goals:candidateGoals.length===1?candidateGoals[0]!:[];
+  const destinationGroups=destinationsByInk?[goals]:!previousTypedBindingLost&&history.destinationGroups?history.destinationGroups:grouped;
   const gateMarks=[...tiles.values()].filter(tile=>tile.gate&&!tile.gate.open)
     .map(tile=>({frame:tile.pixels[0]!,accent:tile.gate!.accent}));
   const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
@@ -576,7 +593,7 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     if(!tile.plate&&!tile.preview&&!tile.mirror&&!actors.some(actor=>actor.cell===cell)
       && inset(tile.pixels,pitch)===history.cargoPattern)tile.object=true;
   }
-  return {actors,active:active[0]!,tiles,goals,plates,destinationGroups};
+  return {actors,active:active[0]!,tiles,goals,plates,destinationGroups,destinationsByInk};
 }
 
 function markerAxis(marker: number | null, pitch: number): Point | null {
@@ -1145,6 +1162,11 @@ function linkedTransport(scene:Scene,h:History,o:NativeObservation):Offer|undefi
 const arrangementKey=(roster:readonly {ink:number;cell:Cell}[])=>
   JSON.stringify([...roster].sort((a,b)=>a.ink-b.ink).map(actor=>[actor.ink,actor.cell]));
 
+function untestedDestinationBinding(scene:Scene,h:History):Record<number,Cell>|undefined {
+  const bound=scene.destinationsByInk;
+  if(bound&&!h.arrangements?.[arrangementKey(scene.actors.map(actor=>({ink:actor.ink,cell:bound[actor.ink]!})))])return bound;
+}
+
 function arrangeActors(scene:Scene,h:History):Offer|undefined{
   const candidates=scene.destinationGroups.filter(group=>group.length===scene.actors.length);
   if(scene.actors.length<2||!candidates.length||scene.actors.some(actor=>!observedDirections(h,actor.ink).length))return;
@@ -1155,10 +1177,11 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
       &&(tile.passable||goals.has(cell)||occupants.has(cell)||supported(scene,h,cell));
   };
   const roster=scene.actors.map(({ink,cell})=>({ink,cell}));
+  const bound=untestedDestinationBinding(scene,h);
   // The sum of shortest distances to distinct destinations underestimates
   // the cost: it leaves out other actors, selecting controls and their limits.
   const goalDistances=new Map<Cell,Map<number,number>>();
-  const useHeuristic=roster.length>2;
+  const useHeuristic=roster.length>2||!!bound;
   if(useHeuristic)for(const goal of goals){
     const distances=new Map([[encode(goal),0]]);
     for(const [cell,length] of distances)for(const axis of cardinal){
@@ -1169,6 +1192,7 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
   }
   const estimate=(positions:typeof roster)=>{
     if(!goalDistances.size)return 0;
+    if(bound)return positions.reduce((total,actor)=>total+(goalDistances.get(bound[actor.ink]!)?.get(encode(actor.cell))??Infinity),0);
     const cells=positions.map(actor=>encode(actor.cell));
     return Math.min(...candidates.map(group=>minimumAssignment(cells,group.map(goal=>goalDistances.get(goal)!))));
   };
@@ -1186,7 +1210,7 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
       const current=useHeuristic?queue.pop()!:queue[index]!;
       if(seen.get(stateKey(current.roster,current.active))!==current.cost)continue;
       if(++inspected>6400)return;
-      const group=candidates.find(cells=>current.roster.every(actor=>cells.includes(actor.cell)));
+      const group=candidates.find(cells=>current.roster.every(actor=>bound?actor.cell===bound[actor.ink]:cells.includes(actor.cell)));
       if(current.step&&group&&!h.arrangements?.[arrangementKey(current.roster)]){
         const route:Step[]=[];
         for(let node:Placement|undefined=current;node?.step;node=node.parent)route.push(node.step);
@@ -1229,7 +1253,8 @@ function accessEvidence(h:History,goal:Cell,route:readonly Step[]):string[] {
 function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefined {
   const {active}=scene;
   const role = h.roles[active.ink];
-  const parked=new Set(scene.actors.filter(a=>scene.goals.includes(a.cell)).map(a=>a.ink));
+  const bound=untestedDestinationBinding(scene,h);
+  const parked=new Set(scene.actors.filter(a=>bound?a.cell===bound[a.ink]:scene.goals.includes(a.cell)).map(a=>a.ink));
   const openGoals=scene.goals.filter(cell=>!scene.actors.some(a=>a.cell===cell));
   const aim = (cell:Cell) => Math.min(40,...openGoals.map(goal=>distance(cell,goal)));
   const offers: Offer[]=[];
@@ -1247,6 +1272,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
         ...(test?{test}:{}),...(target?{target}:{}),...(evidence?{evidence}:{})});
     };
     for(const goal of openGoals) {
+      if(bound&&bound[actor.ink]!==goal)continue;
       const route=paths.get(goal)?.route;
       if (route?.length) {
         add(route,'bring_actor_to_unoccupied_destination',1000-route.length,undefined,undefined,accessEvidence(h,goal,route));
@@ -1758,6 +1784,7 @@ function accessAfterPush(scene:Scene,h:History,actor:Actor,contact:Cell,landing:
 
 function pressureAccessTrial(scene:Scene,h:History,offers:readonly Offer[],remaining:number):Offer|undefined {
   if(!scene.goals.length||scene.actors.length<2)return;
+  const bound=untestedDestinationBinding(scene,h);
   const trials:Offer[]=[];
   for(const offer of offers){
     if(offer.kind!=='test_reachable_pressure_composition'||offer.steps.length+1>=remaining||!offer.target)continue;
@@ -1771,6 +1798,7 @@ function pressureAccessTrial(scene:Scene,h:History,offers:readonly Offer[],remai
         if(actor.ink===offer.ink)return [];
         const prior=walks(scene,h,actor), paths=walks(projected,h,actor);
         return scene.goals.flatMap(goal=>{
+          if(bound&&bound[actor.ink]!==goal)return [];
           const path=paths.get(goal)?.route;
           return !prior.has(goal)&&path?.some(step=>step.to===cell)&&path.length<=remaining-offer.steps.length-1
             ?[{actor:actor.ink,goal,blocker:cell}]:[];
@@ -1832,10 +1860,10 @@ function measureHeldGate(scene:Scene,h:History,reference:string,remaining:number
     score:900,evidence:[...new Set([trial.pressed,trial.reference])],measureGate:trial};
 }
 
-function continueMeasuredGateAccess(scene:Scene,h:History,remaining:number):Offer|undefined {
+function continueMeasuredGateAccess(scene:Scene,h:History,remaining:number,phasedOnly=false):Offer|undefined {
   const offers:Offer[]=[];
   for(const [goal,{actor:ink,cleared,reference,holder,phase}] of Object.entries(h.accessTrials??{})){
-    if(!holder||!scene.tiles.get(cleared)?.gate?.open||scene.actors.some(actor=>actor.cell===goal)
+    if((phasedOnly&&!phase)||!holder||!scene.tiles.get(cleared)?.gate?.open||scene.actors.some(actor=>actor.cell===goal)
       ||!scene.actors.some(actor=>actor.ink===holder.ink&&actor.cell===holder.cell))continue;
     const actor=scene.actors.find(part=>part.ink===ink);
     if(!actor)continue;
@@ -2159,6 +2187,8 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       ...(h.relayRefutations?{refuted:new Set(Object.keys(h.relayRefutations))}:{}),
       ...(field.learnedMobility?{pull:h.shape!.inks.map(ink=>!!h.roles[ink]?.pull),nearestReflection:true,
         ...(field.plate===null||field.subjectPatterns||field.platforms?{activeActor:h.shape!.inks.indexOf(scene.active.ink)}:{})}: {})};
+  const bound=field.measuredGround?untestedDestinationBinding(scene,h):undefined;
+  if(bound)model.orderedGoals=h.shape!.inks.map(ink=>encode(bound[ink]!));
   if((field.platforms||field.linkedControls||field.phaseControls)&&observedRolePair){
     const occupied=new Set([...pose.actors,...pose.loads,...pose.reflectors,...(pose.subjects??[])]);
     const visible=[...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)&&!occupied.has(encode(cell))).map(encode);
@@ -2407,6 +2437,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
       h.goals=scene.goals;
       if(scene.destinationGroups.length)h.destinationGroups=scene.destinationGroups;
+      else if(h.destinationsByInk)delete h.destinationGroups;
+      h.destinationsByInk=scene.destinationsByInk;
       if(h.transfer&&scene.goals.length>0&&!h.transfer.goalColor){
         const shades=new Set(scene.goals.map(cell=>scene.tiles.get(cell)!.pixels[0]!));
         if(shades.size===1)h.transfer.goalColor=color(o,[...shades][0]!);
@@ -2443,10 +2475,10 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const chain=learningRelay&&!h.seenChain?frontier.find(offer=>(offer.kind==='test_reachable_chain_composition'||offer.kind==='test_extended_chain_capacity')):undefined;
       const press=learningRelay&&!h.seenPlate?frontier.find(offer=>offer.kind==='test_reachable_pressure_composition'):undefined;
       const paired=scene.goals.length?pairedTransfer(scene,h,o):undefined;
-      const relay=!h.pendingHydraulic&&(h.relayField?.linkedControls||h.relayField?.platforms)
+      const temporal=measureHeldGate(scene,h,o.observation_ref,remaining)??continueMeasuredGateAccess(scene,h,remaining,true);
+      const relay=!temporal&&!h.pendingHydraulic&&(h.relayField?.linkedControls||h.relayField?.platforms)
         ?await relayOffer(scene,h,o,remaining,execution):undefined;
-      const planned=measureHeldGate(scene,h,o.observation_ref,remaining)
-        ??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      const planned=temporal??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution))

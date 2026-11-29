@@ -10,7 +10,7 @@ export type RelayPlatform = { cell:number; control:number; activeWhenPressed:boo
 type Gate = { cell: number; closedWhenPressed: boolean; control?: number };
 export type RelayModel = {
   floor: Set<number>; water: Set<number>; gates: Gate[]; plate: number | null;
-  goals: number[]; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
+  goals: number[]; orderedGoals?:number[]; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
   exchanges?: ({actor?:string; cargo?:string; bent?:string}|undefined)[];
   refuted?: ReadonlySet<string>;
   unoccupiedControls?: number[];
@@ -47,7 +47,8 @@ const signature=(s:RelayState)=>[...s.actors,-1,...s.reflectors,-1,...s.loads,-1
 export const relayTransitionKey=(state:RelayState,actor:number,action:string)=>JSON.stringify([signature(state),actor,action]);
 const solved=(m:RelayModel,s:RelayState)=>m.trialControl!==undefined?(m.trialWeightOnly?relayControlWeighted(s,m.trialControl):occupied(s,m.trialControl))
   :m.settleSubjectOnControl&&m.plate!==null?!!s.subjects?.includes(m.plate)
-  :m.finishAtPlate&&m.plate!==null?s.actors.includes(m.plate):m.goals.every(goal=>s.actors.includes(goal));
+  :m.finishAtPlate&&m.plate!==null?s.actors.includes(m.plate)
+  :m.orderedGoals?m.orderedGoals.every((goal,index)=>s.actors[index]===goal):m.goals.every(goal=>s.actors.includes(goal));
 
 function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) {
   const position=(cell:number)=>moves.get(cell)??cell;

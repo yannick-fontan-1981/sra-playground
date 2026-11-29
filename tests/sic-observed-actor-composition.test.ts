@@ -46,6 +46,7 @@ test('a covered control keeps the real companion distinct from reflection previe
 function habitat(pitch: number, inks: readonly number[], commands: readonly [string,Point][],
   secondary: 'withdrawal' | 'activation', options: { rejectSelection?: boolean; duplicatePeer?: boolean; level?: number; offset?: Point; hideGoals?: boolean; pressure?: Point; loadPositions?: readonly Point[]; idleSolo?:boolean; destinationGroups?:readonly (readonly Point[])[];
     walls?:readonly Point[]; rejectPush?:boolean; pressureGate?:{cell:Point; unresponsive?:boolean; delay?:number};
+    destinationColors?:readonly number[];
     objects?:readonly {cell:Point;paint:(x:number,y:number)=>number}[] } = {}) {
   const span = 12, alignment = 1, floor = 2, background = 3, cargoInk = 5, inset = 6;
   const marker = 7, destination = 8;
@@ -72,7 +73,7 @@ function habitat(pitch: number, inks: readonly number[], commands: readonly [str
     for(let y=0;y<span;y++) for(let x=0;x<span;x++) if(floorAt([x,y]))tile([x,y],()=>floor);
     const groups=options.destinationGroups??[[[10,2],[10,9]] as const];
     if(!options.hideGoals)for(const [index,group] of groups.entries())for(const p of group)
-      tile(p,(x,y)=>x===middle&&y===middle?floor:destination+index*3);
+      tile(p,(x,y)=>x===middle&&y===middle?floor:options.destinationColors?.[index]??destination+index*3);
     if(options.pressure)tile(options.pressure,(x,y)=>x===middle&&y===middle?marker:x===middle||y===middle?12:floor);
     if(options.pressureGate)tile(options.pressureGate.cell,(x,y)=>{
       if(x===middle&&y===middle)return gateOpen()?floor:12;
@@ -1036,6 +1037,24 @@ for(const withControls of [false,true])test('reuses a measured push to compose a
   }
   assert.equal(movedLoads,2);
   assert.ok(result);
+});
+
+test('tests visible role-specific destinations before other assignments and reopens the alternatives',async()=>{
+  const prior=await study(habitat(3,[9,10],directions,'activation'),10);
+  const family=createObservedActorComposition();
+  family.restore(prior.state);
+  const game=habitat(3,[9,10],directions,'activation',{level:2,loadPositions:[],
+    destinationGroups:[[[6,7]],[[6,3]]],destinationColors:[9,10]});
+  await playArrangement(game,family,2);
+  const tried=Object.keys(family.state().arrangements??{}).map(key=>JSON.parse(key));
+  assert.deepEqual(tried,[[[9,'6,7'],[10,'6,3']],[[9,'6,3'],[10,'6,7']]]);
+  const ambiguous=createObservedActorComposition();
+  ambiguous.restore(prior.state);
+  const extra=habitat(3,[9,10],directions,'activation',{level:2,loadPositions:[],
+    destinationGroups:[[[6,7],[7,7]],[[6,3]]],destinationColors:[9,10]});
+  const view=await extra.observed();
+  await ambiguous.propose(view.observation,view.packet.frame_rows,[],30);
+  assert.equal(ambiguous.state().destinationsByInk,undefined);
 });
 
 test('a refused longer row does not overwrite an observed lower bound or consume other poses', async () => {

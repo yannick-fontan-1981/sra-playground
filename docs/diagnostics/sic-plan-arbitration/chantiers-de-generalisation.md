@@ -237,6 +237,10 @@ Après une ouverture réellement observée, P09 choisit sous budget entre les pr
 
 Les terrains construits testent l'ouverture immédiate, l'ouverture après la sélection, l'ouverture après un déplacement préparatoire supplémentaire et l'absence d'ouverture. Retirer l'observation fermée sous pression écarte la demande de mesure dans les bras différés. Présenter un passage refermé fait aussi refuser le début du trajet pourtant choisi sur l'observation ouverte.
 
+Le moteur `22610acb`, qui porte cette composition sous pression, reste à **0/136** sur SS09–SS25. Les 17 parties atteignent chacune 160 gestes au premier niveau. [Campagne complète](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46205218798)
+
+Quand aucun groupe de destinations de même couleur n'est reconnu, le moteur peut proposer une autre hypothèse. Chaque acteur doit correspondre à un seul contour libre de sa couleur, sur une surface qui n'est ni un passage, ni un réflecteur, ni une marque de pression. Le placement essaie d'abord cette affectation. Si elle est atteinte sans validation officielle, les autres configurations restent accessibles. Le test permute volontairement les deux destinations les plus proches. Ajouter un second contour compatible rend la correspondance ambiguë et empêche l'affectation par acteur.
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic
