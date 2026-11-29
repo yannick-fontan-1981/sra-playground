@@ -26,11 +26,12 @@ Les 272 pertes appariées sont toutes classées « aucune politique complète tr
 ## Témoins natifs
 
 - SS09, départ N1, 160 gestes et 180 s actives par niveau. La référence gagne N1–N4, puis atteint 160 gestes au N5, 491 commandes cumulées. Une variation du classement des contacts selon les effets comparables rend les mêmes 491 commandes, le même score et la même empreinte. Elle a été retirée du candidat. La recherche diagnostique sur la mécanique du N5 trouve 22 commandes en terrain complet et 22 avec appuis fixes. Les recherches sans réflexion et à miroirs fixes épuisent leurs états sans victoire. La recherche hors moteur peut lire les lois du terrain. Elle ne fournit aucune solution au moteur actif.
-- Une capture instrumentée du N5 voit quatre appels de recherche sans route, chacun sur un modèle de sol fixe à zéro réflecteur et zéro porte. Une fois le quota de quatre atteint, le moteur continue les essais de contact. Un rejeu avec le seul changement du planificateur conserve l'empreinte native de référence `0f1ef4a1dd76b585176406dfa51b46def8b5e6154bdbb9dbff13d048f81d37d5`.
-- SS07 et SK48 terminent leurs huit niveaux, respectivement en 549 et 348 gestes, au même plafond de 160 gestes et de 180 s actives par niveau. Leurs boucles récupèrent après des contradictions d'ordre de contact et d'occupation conjointe, ou de projection des acteurs. Ces retours donnent des contre-épreuves utiles. Ils ne créditent aucun nouveau niveau transféré.
+- Une capture instrumentée du N5 voit quatre appels de recherche sans route, chacun sur un modèle de sol fixe à zéro réflecteur et zéro porte. Une fois le quota de quatre atteint, le moteur continue les essais de contact. Un rejeu avec le seul changement du planificateur conserve l'empreinte native de référence `0f1ef4a1dd76b585176406dfa51b46def8b5e6154bdbb9dbff13d048f81d37d5`. Autoriser le moteur à réexaminer ce choix n'a pas suffi. Il voit deux réflecteurs, une plaque et une porte ainsi que des retours de support et de déclenchement, mais le modèle de relais est écarté. L'admission actuelle lie la présence de plusieurs réflecteurs à des contrôles liés et exige alors une traction ou une paire poussée–échange. Les deux acquis de déplacement observés ici sont une poussée et un mouvement conjoint.
+- Un bras expérimental admet cette seconde combinaison et rattache les mesures du mouvement conjoint au projet. Depuis N1, il conserve les quatre premières victoires en 331 gestes. Au N5, il s'arrête après 15 gestes sur un refus du garde `actor_or_contact_changed`, avec `no_admissible_prefix` et un score de 4/8. À budget égal, les 346 commandes cumulées décrivent un abandon anticipé. L'élargissement de l'admission n'est pas conservé. Le prochain contraste doit examiner séparément les éléments du relais projeté et la condition précise qui refuse sa reprise.
+- SS07 et SK48 terminent leurs huit niveaux, respectivement en 549 et 348 gestes, au même plafond de 160 gestes et de 180 s actives par niveau. Dans SK48, la contradiction de contact survient à l'indice 7 d'une série et celle d'occupation conjointe dès l'indice 0 d'un autre plan. Le service scelle la série et repropose un ordre de contact dans les deux cas. Ce sont des écarts de projection suivis d'une récupération. Ils donnent deux motifs pour construire des contre-épreuves, avec des preuves à distinguer, et ne créditent aucun nouveau niveau transféré.
 - SC25, CWSE, FOGW, COLM, ESCT et SB26 sont écartés comme sources de blocage dans la borne explorée. Le moteur gagne déjà les six premiers niveaux de chacun dans les captures du lot.
 
-Le comparatif natif à budget égal, depuis N1, remplace uniquement le module de planification par son blob de référence ou de candidat. SK48, AS66, WA30, G50T et CWSE terminent chacun deux niveaux. Les deux bras donnent 10/10 et 224 gestes, avec les mêmes dix empreintes cumulées par niveau. Ce test protège cinq trajectoires existantes et ne mesure aucun gain de difficulté. [Continuité standard du moteur candidat](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46309623450)
+Le comparatif natif à budget égal, depuis N1, remplace uniquement le module de planification par son blob de référence ou de candidat. SK48, AS66, WA30, G50T et CWSE terminent chacun deux niveaux. Les deux bras donnent 10/10 et 224 gestes, avec les mêmes dix empreintes cumulées par niveau. Ce test protège cinq trajectoires existantes et ne mesure aucun gain de difficulté. TypeScript et 70 tests de planification, de composition et de contrats passent localement. [Continuité standard du moteur candidat](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46309623450)
 
 ## Critère du cycle suivant
 
@@ -51,4 +52,13 @@ node scripts/sic-public-reasoning-pilot.mjs $reference
 node scripts/sic-public-reasoning-pilot.mjs $reference --active-probe
 node --test tests/sic-access-public-outcomes.test.ts tests/sic-observed-timed-access.test.ts tests/p07-p09.test.mjs
 npm run typecheck
+```
+
+Pour la comparaison native, exécuter le bloc suivant sur le moteur de référence puis sur le candidat, avec deux chemins de reçus distincts. Comparer `levelStats` par jeu et niveau sur `won`, `actions` et `prefixHash`.
+
+```powershell
+$env:SIC_COMPARISON_ACTION_CAP = '160'
+$env:SIC_COMPARISON_TIME_CAP_MS = '180000'
+$recu = Join-Path $env:TEMP 'sic-cycle09-controles-natifs.jsonl'
+node scripts/check-sic-chronological.mjs 'SK48,AS66,WA30,G50T,CWSE' 2 $recu 1 sic
 ```
