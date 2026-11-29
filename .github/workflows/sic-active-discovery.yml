@@ -1,0 +1,150 @@
+name: SIC active P04 P05 development
+
+on:
+  push:
+    branches:
+      - experiment/sic-p04-p05-active-goals-20261128
+    paths:
+      - 'src/sic/**'
+      - 'src/logos-engine/**'
+      - 'scripts/sic-active-*.mjs'
+      - 'tests/sic-active-*.test.mjs'
+      - 'tests/sic-active-*.test.ts'
+      - 'tests/sic-goal-hypothesis-ledger.test.ts'
+      - 'tests/sic-goal-transfer.test.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/sic-active-discovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sic-active-development-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  SIC_ACTIVE_EXPECTED_SHA: ${{ github.sha }}
+  SIC_ACTIVE_BASE_SHA: a4c62cc70ea41f1046983212e0ae4e61c54a7927
+  SIC_ACTIVE_SEED: '26112841'
+
+jobs:
+  pilot:
+    name: Generated P04 P05 pilot and native-family witness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /package-lock.json
+            /src/
+            /scripts/sic-active-*.mjs
+            /tests/sic-active-lab.test.mjs
+            /tests/sic-active-oracle.test.mjs
+            /tests/sic-active-experiment.test.ts
+            /tests/sic-active-composition.test.mjs
+            /tests/sic-active-agent.test.mjs
+            /tests/sic-active-campaign.test.mjs
+            /tests/sic-goal-hypothesis-ledger.test.ts
+            /tests/sic-goal-transfer.test.ts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Freeze source and record the environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SIC_ACTIVE_EXPECTED_SHA"
+          mkdir -p artifacts/sic-active
+          git fetch --no-tags --depth=1 origin "$SIC_ACTIVE_BASE_SHA"
+          test "$(git rev-parse "$SIC_ACTIVE_BASE_SHA^{commit}")" = "$SIC_ACTIVE_BASE_SHA"
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { execFileSync } from 'node:child_process';
+          const sourcePaths = ['src/sic/active-experiment.ts', 'src/sic/goal-hypothesis-ledger.ts',
+            'src/sic/observed-actor-composition.ts', 'src/sic/discriminating-experiment.ts', 'src/sic/effect-composer.ts',
+            ...['lab', 'oracle', 'agent', 'composition', 'campaign', 'native-comparison'].map(name => 'scripts/sic-active-' + name + '.mjs'),
+            'tests/sic-active-lab.test.mjs', 'tests/sic-active-oracle.test.mjs', 'tests/sic-active-experiment.test.ts',
+            'tests/sic-active-composition.test.mjs', 'tests/sic-active-agent.test.mjs', 'tests/sic-active-campaign.test.mjs',
+            'tests/sic-goal-hypothesis-ledger.test.ts', 'tests/sic-goal-transfer.test.ts'];
+          writeFileSync('artifacts/sic-active/ci-environment.json', JSON.stringify({
+            sourceSha: process.env.SIC_ACTIVE_EXPECTED_SHA,
+            sourceTreeSha: execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).trim(),
+            sourceHashes: Object.fromEntries(sourcePaths.map(path => [path, createHash('sha256').update(readFileSync(path)).digest('hex')])),
+            baseSha: process.env.SIC_ACTIVE_BASE_SHA,
+            seed: Number(process.env.SIC_ACTIVE_SEED),
+            runId: process.env.GITHUB_RUN_ID,
+            runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+            node: process.version,
+            checksStartedAt: new Date().toISOString(),
+            configuredParallelJobs: 1,
+            nativeCatalogueGamesExecuted: 0,
+            sealedNativeGamesExecuted: 0,
+            sealedOperatorCasesGenerated: 0,
+          }, null, 2) + '\n');
+          NODE
+      - name: Install the pinned compiler
+        shell: bash
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the explicit generated-only tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          active_tests=(tests/sic-active-lab.test.mjs tests/sic-active-oracle.test.mjs tests/sic-active-experiment.test.ts tests/sic-active-composition.test.mjs tests/sic-active-agent.test.mjs tests/sic-active-campaign.test.mjs tests/sic-goal-hypothesis-ledger.test.ts tests/sic-goal-transfer.test.ts)
+          node --test "${active_tests[@]}" | tee artifacts/sic-active/tests.log
+      - name: Strict typecheck of the changed production boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          node_modules/.bin/tsc --noEmit --target ES2022 --lib ES2022,DOM,DOM.Iterable --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --verbatimModuleSyntax --isolatedModules --strict --noUncheckedIndexedAccess --noFallthroughCasesInSwitch --skipLibCheck src/sic/active-experiment.ts src/sic/goal-hypothesis-ledger.ts src/sic/observed-actor-composition.ts 2>&1 | tee artifacts/sic-active/typecheck.log
+      - name: Replay the native production family against the exact base source
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/sic-active-native-comparison.mjs > artifacts/sic-active/native.json 2> artifacts/sic-active/native.stderr.log
+      - name: Certify and compare the eighty development situations
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/sic-active-campaign.mjs --per-family 10 --seed "$SIC_ACTIVE_SEED" --out artifacts/sic-active/development | tee artifacts/sic-active/campaign.log
+          test "$(git rev-parse HEAD)" = "$SIC_ACTIVE_EXPECTED_SHA"
+          test -z "$(git status --porcelain -- src scripts tests)"
+      - name: Close the timing receipt
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p artifacts/sic-active
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          let environment = {};
+          try { environment = JSON.parse(readFileSync('artifacts/sic-active/ci-environment.json', 'utf8')); } catch {}
+          const lastControlEndedAt = new Date().toISOString();
+          writeFileSync('artifacts/sic-active/ci-timing.json', JSON.stringify({
+            sourceSha: process.env.SIC_ACTIVE_EXPECTED_SHA,
+            checksStartedAt: environment.checksStartedAt ?? null,
+            lastControlEndedAt,
+            wallSecondsThroughLastControl: environment.checksStartedAt
+              ? (Date.parse(lastControlEndedAt) - Date.parse(environment.checksStartedAt)) / 1000 : null,
+            configuredParallelJobs: 1,
+            jobStatus: process.env.ACTIVE_JOB_STATUS,
+            scope: 'one generated development pilot; no reserved or native catalogue game',
+          }, null, 2) + '\n');
+          NODE
+        env:
+          ACTIVE_JOB_STATUS: ${{ job.status }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-active-development-80
+          path: artifacts/sic-active
+          if-no-files-found: error
+          retention-days: 30

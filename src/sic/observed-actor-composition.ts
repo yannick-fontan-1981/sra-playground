@@ -22,7 +22,8 @@ type Direction = { action: string; axis: Point; evidence: string };
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string;
   exchange?: {actor?:string; cargo?:string; bent?:string}; verifiedPush?:string };
 type SupportLaw = { medium: string; pattern: string[]; evidence: string };
-type RoleTransfer = { interface: string; motif: string; roles: Record<string, Role>; directions: Direction[]; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; goalColor?: string };
+type GoalColorEvidence = { beforeRef:string; returnRef:string; occupant:'actor'|'cargo' };
+type RoleTransfer = { interface: string; motif: string; roles: Record<string, Role>; directions: Direction[]; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; goalColor?: string; goalColorEvidence?:GoalColorEvidence };
 type History = {
   epoch: number; shape?: Shape; directions: Direction[]; roles: Record<number, Role>; selections: Record<number, string>; transfer?: RoleTransfer;
   guarded: string[]; goals: Cell[]; plates: Cell[]; supports: Record<Cell,string>; trigger?: string; gates: Record<Cell,{accent:number;open:boolean}>; switches: Record<Cell,number>;
@@ -36,6 +37,8 @@ type History = {
   releasedControls?: Record<Cell,string>;
   controlTrials?: Record<Cell,{evidence:string;opens:boolean}>;
   goalInk?: number;
+  goalCandidate?: { color:string; observationRef:string };
+  goalRefutations?: { color:string; occupant:'actor'|'cargo'; beforeRef:string; returnRef:string }[];
   platformField?: PlatformField;
   platformPlan?: PlatformStep[];
   platformChecked?: string[];
@@ -2396,7 +2399,8 @@ function restoreRoles(h: History, shape: Shape, o: NativeObservation) {
     roles:compatible?{...previous.roles,...roles}:roles,directions:h.directions,
     ...(rememberedTrigger?{trigger:rememberedTrigger,...(previous?.triggerEvidence?{triggerEvidence:previous.triggerEvidence}:{})}:{}),
     ...(previous?.gateReaction?{gateReaction:previous.gateReaction}:{}),...(previous?.support?{support:previous.support}:{}),
-    ...(compatible&&previous.goalColor?{goalColor:previous.goalColor}:{}),
+    ...(compatible&&previous.goalColor&&previous.goalColorEvidence?
+      {goalColor:previous.goalColor,goalColorEvidence:structuredClone(previous.goalColorEvidence)}:{}),
     ...(h.projectionInk!==undefined?{projectionColor:color(o,h.projectionInk)}:{})};
 }
 function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[]) {
@@ -2437,7 +2441,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
         : spotSelectableRoster(o,rows,true)??spotSelectableRoster(o,rows,false));
       if (!shape) return null;
-      if(shape.inks.length===1&&h.transfer?.goalColor!==undefined){
+      if(shape.inks.length===1&&h.transfer?.goalColor!==undefined&&h.transfer.goalColorEvidence?.occupant==='actor'
+        &&compatibleRoles(o,h.transfer)){
         const ink=o.palette?o.palette.indexOf(h.transfer.goalColor):Number(h.transfer.goalColor);
         if(Number.isInteger(ink)&&ink>=0)h.goalInk=ink;
       }
@@ -2469,9 +2474,12 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       else if(h.destinationsByInk)delete h.destinationGroups;
       if(scene.destinationsByInk)h.destinationsByInk=scene.destinationsByInk;
       else delete h.destinationsByInk;
-      if(h.transfer&&scene.goals.length===scene.actors.length&&!h.transfer.goalColor){
-        const shades=new Set(scene.goals.map(cell=>scene.tiles.get(cell)!.pixels[0]!));
-        if(shades.size===1)h.transfer.goalColor=color(o,[...shades][0]!);
+      if(scene.goals.length===scene.actors.length&&!h.goalCandidate){
+        const exposed=scene.goals.filter(cell=>!scene.actors.some(actor=>actor.cell===cell)&&!scene.tiles.get(cell)?.object);
+        const shades=new Set(exposed.map(cell=>scene.tiles.get(cell)!.pixels[0]!));
+        // A visible match is a goal experiment in this room. It cannot become
+        // inherited goal evidence before a physical placement and official win.
+        if(shades.size===1)h.goalCandidate={color:color(o,[...shades][0]!),observationRef:o.observation_ref};
       }
       h.plates=scene.plates;
       const cargo=[...scene.tiles.values()].find(tile=>tile.object&&!tile.gate);
@@ -2535,6 +2543,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         ...Object.values(h.roles).flatMap(role=>role.pull?[role.pull]:[]),
         ...Object.values(h.releasedControls??{}),...Object.values(h.circuitTrials??{}),...Object.values(h.controlTrials??{}).map(trial=>trial.evidence),...(h.transfer?.triggerEvidence?[h.transfer.triggerEvidence]:[]),
         ...(h.transfer?.gateReaction?[h.transfer.gateReaction]:[]),...(h.transfer?.support?[h.transfer.support.evidence]:[]),
+        ...(scene.goals.length&&h.transfer?.goalColorEvidence?[h.transfer.goalColorEvidence.beforeRef,h.transfer.goalColorEvidence.returnRef]:[]),
         ...(h.hydraulic?.evidence?[h.hydraulic.evidence]:[]),...(h.nearestReflectionProof?[h.nearestReflectionProof]:[])])];
       const steps=offer.steps.slice(0,Math.min(remaining,16));
       const first=steps[0]!;
@@ -2656,10 +2665,29 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         observeHeldGateResponse(h,pendingGate,before,after,a.observation_ref);
       }
       const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
-      if(p.offer.destinations&&p.offer.destinations.every(cell=>after.actors.some(part=>part.cell===cell)))
-        (h.arrangements??={})[destinationOccupancy(after.actors,p.offer.destinations)]=a.observation_ref;
-      if(p.offer.cargoDestinations&&p.offer.cargoDestinations.every(cell=>after.tiles.get(cell)?.object)){
-        (h.cargoDestinationTrials??={})[destinationSet(p.offer.cargoDestinations)]=a.observation_ref;
+      const placedActors=!!p.offer.destinations?.length&&p.offer.destinations.every(cell=>after.actors.some(part=>part.cell===cell));
+      const placedCargo=!!p.offer.cargoDestinations?.length&&p.offer.cargoDestinations.every(cell=>after.tiles.get(cell)?.object);
+      const occupant=placedCargo?'cargo':placedActors?'actor':undefined;
+      if(occupant&&h.goalCandidate){
+        const positive=a.state==='WIN'||a.levels_completed>b.levels_completed;
+        if(positive&&h.transfer){
+          h.transfer.goalColor=h.goalCandidate.color;
+          h.transfer.goalColorEvidence={beforeRef:b.observation_ref,returnRef:a.observation_ref,occupant};
+        }else if(a.state==='NOT_FINISHED'){
+          (h.goalRefutations??=[]).push({color:h.goalCandidate.color,occupant,
+            beforeRef:b.observation_ref,returnRef:a.observation_ref});
+          if(h.transfer?.goalColor===h.goalCandidate.color&&h.transfer.goalColorEvidence?.occupant===occupant){
+            delete h.transfer.goalColor;
+            delete h.transfer.goalColorEvidence;
+            delete h.goalInk;
+          }
+        }
+        delete h.goalCandidate;
+      }
+      if(placedActors)
+        (h.arrangements??={})[destinationOccupancy(after.actors,p.offer.destinations!)]=a.observation_ref;
+      if(placedCargo){
+        (h.cargoDestinationTrials??={})[destinationSet(p.offer.cargoDestinations!)]=a.observation_ref;
       }
       const control=step.controlTransfer,reflector=step.reflectorMove;
       if(step.platform){
