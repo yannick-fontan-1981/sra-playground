@@ -98,6 +98,7 @@ type History = {
   rejectedLossChoices?:string[];
   rejectedLossRoutes?:Record<string,string>;
   objectTrialClasses?:Record<string,string>;
+  selectedObjectTrial?: {at:string;actor:number;test:string;target?:Cell};
   accessTrials?:Record<Cell,{actor:number; cleared:Cell; reference:string; holder?:GateHolder; phase?:string[]}>;
   pendingGate?:PendingGate;
   cargoDestinationTrials?:Record<string,string>;
@@ -2409,7 +2410,17 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
       }
     }
   }
-  return opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
+  opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
+  const continuation=h.selectedObjectTrial;
+  if(continuation?.at===o.observation_ref&&continuation.actor===scene.active.ink){
+    // Recompute the intended test with the new raster and actor. A click
+    // proves control, while the contact itself still needs a fresh guard.
+    const active=opportunities.filter(offer=>offer.ink===continuation.actor&&offer.steps[0]?.select===undefined);
+    return active.find(offer=>offer.test===continuation.test)
+      ??active.find(offer=>offer.target===continuation.target)
+      ??active[0]??opportunities[0];
+  }
+  return opportunities[0];
 }
 
 function objectTrialClass(scene: Scene, step: Step, motion: Point | undefined) {
@@ -3751,6 +3762,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         for (const contact of [next(before.active.cell, axis), next(before.active.cell, [-axis[0], -axis[1]])]) {
           learnProbedCargo(h, before, after, {...step, contact}, a);
         }
+      }
+      if(h.shape?.witnessedPeerRim&&p.offer.kind==='test_observed_object_interaction'&&p.offer.test
+        &&step.select!==undefined&&step.select!==before.active.ink&&after.active.ink===step.select){
+        h.selectedObjectTrial={at:a.observation_ref,actor:step.select,test:p.offer.test,target:p.offer.target};
       }
       if (step.select !== undefined && p.offer.test && (p.offer.kind === 'compare_controller_for_cooperative_coverage'
         || p.offer.kind === 'verify_controller_for_cooperative_coverage')) h.guarded.push(p.offer.test);

@@ -54,3 +54,21 @@ Le sélecteur d'interaction perd la suite de l'essai quand il doit d'abord chang
 ## Comparaison native hors SS09
 
 Le bras de référence emploie le module d'acteurs d'ab2c3b0c et le bras candidat celui d'e173a727. Ce module constitue le seul écart sous src. Le banc démarre SS03 et PORT depuis N1, cible le jeu complet et fixe les mêmes bornes de 160 gestes, 180 secondes actives par niveau et un worker. Les résultats natifs sont enregistrés par niveau, séparément des observations sur banc généré. SS10 à SS25 demeurent sous scellés.
+
+
+### Verdict de la comparaison hors SS09
+
+| Jeu | Référence | Candidat | Gestes dans chaque bras |
+|---|---:|---:|---:|
+| SS03 | 8/8 | 8/8 | 491 |
+| PORT | 6/6 | 6/6 | 116 |
+
+Les 14 empreintes de niveau et les 607 effets sont identiques. L'essai confirme la continuité sur les deux jeux complets. Le nombre de nouvelles victoires transférées est zéro.
+
+## Conserver l'intention après sélection
+
+Le bras qui conserve l'intention choisie après une sélection confirmée a été joué depuis N1 sur SS09. Les six victoires précédentes et leurs empreintes sont identiques. Au N7, le premier écart avec e173a727 se produit au geste 74, après la même sélection. Le moteur reconstruit l'essai pour l'acteur désormais actif et autorise une commande de mouvement par un nouveau ticket. Il devait auparavant resélectionner l'autre acteur.
+
+À budget égal au N7, les répétitions exactes image, commande et retour passent de 95 à 23 et les poses publiques distinctes de 53 à 107. Le niveau reste ouvert après 160 gestes. Après le point de reprise, le témoin ne joue que des sélections ou des actions stationnaires. L'essai avec conservation joue en plus 20 marches, 13 activations et trois poussées. Aucun des deux bras ne retrouve une autre configuration de contrôle ni ne déplace de nouveau le miroir dans cette fenêtre.
+
+Ce relevé renvoie au geste 24 du même préfixe. Les images officielles séparent une poussée locale et le déplacement ultérieur d'un corps distant. Parmi les deux modifications locales, une seule empreinte opaque de réflecteur se conserve intégralement. Le corps distant change de case et occupe ensuite un contrôle visible. La lecture retrouve ces faits avec les images ordonnées et s'abstient avec les seules images de début et de fin ou quand l'ordre est inversé. La preuve garde séparément la translation du réflecteur, la translation distante et la pression du récepteur. Le lien qui déclenche la translation distante reste à mesurer.
