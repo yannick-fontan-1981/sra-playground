@@ -1,0 +1,103 @@
+{
+  "sourceSha": "b60df8f1c3d19de7f18245522e7129b07ffd5873",
+  "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46208680772",
+  "conclusion": "success",
+  "runStartedAt": "2026-11-29T00:55:00Z",
+  "firstJobStarted": "2026-11-29T00:55:04Z",
+  "lastJobCompleted": "2026-11-29T01:01:09Z",
+  "peakConcurrentJobs": 8,
+  "jobs": [
+    {
+      "id": 141177196693,
+      "name": "tests",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:55:04Z",
+      "completedAt": "2026-11-29T00:56:10Z"
+    },
+    {
+      "id": 141177503097,
+      "name": "native-witness (candidate, EVAS)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:56:13Z",
+      "completedAt": "2026-11-29T00:57:43Z"
+    },
+    {
+      "id": 141177503109,
+      "name": "native-witness (candidate, G50T)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:56:13Z",
+      "completedAt": "2026-11-29T01:00:25Z"
+    },
+    {
+      "id": 141177503134,
+      "name": "native-witness (base, G50T)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:56:13Z",
+      "completedAt": "2026-11-29T01:01:09Z"
+    },
+    {
+      "id": 141177503182,
+      "name": "generated (delay)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:56:13Z",
+      "completedAt": "2026-11-29T00:57:12Z"
+    },
+    {
+      "id": 141177503195,
+      "name": "generated (periodic)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:56:13Z",
+      "completedAt": "2026-11-29T00:57:17Z"
+    },
+    {
+      "id": 141177503205,
+      "name": "native-witness (base, EVAS)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:56:13Z",
+      "completedAt": "2026-11-29T00:58:48Z"
+    },
+    {
+      "id": 141177503206,
+      "name": "generated (expiry)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:56:13Z",
+      "completedAt": "2026-11-29T00:57:13Z"
+    },
+    {
+      "id": 141177503217,
+      "name": "generated (queue)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:57:15Z",
+      "completedAt": "2026-11-29T00:58:27Z"
+    },
+    {
+      "id": 141177503219,
+      "name": "generated (held)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:56:13Z",
+      "completedAt": "2026-11-29T00:57:14Z"
+    },
+    {
+      "id": 141177503226,
+      "name": "generated (ambiguous)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:57:16Z",
+      "completedAt": "2026-11-29T00:58:38Z"
+    },
+    {
+      "id": 141177503336,
+      "name": "generated (stages)",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:57:15Z",
+      "completedAt": "2026-11-29T00:58:12Z"
+    },
+    {
+      "id": 141178114453,
+      "name": "aggregate",
+      "conclusion": "success",
+      "startedAt": "2026-11-29T00:58:40Z",
+      "completedAt": "2026-11-29T00:59:36Z"
+    }
+  ],
+  "wallSeconds": 365
+}

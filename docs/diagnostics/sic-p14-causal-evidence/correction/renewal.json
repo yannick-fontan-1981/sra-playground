@@ -1,0 +1,3492 @@
+{
+  "sourceSha": "b60df8f1c3d19de7f18245522e7129b07ffd5873",
+  "scope": "new generic component correction, constructed queue, not a native game score",
+  "fixture": {
+    "protocol": "sic-p14-causal-renewal-regression-v1",
+    "spec": {
+      "protocol": "sic-p14-causal-v1",
+      "id": "p14-repeated-controller-after-queue-closure",
+      "family": "queue",
+      "seed": 26112814,
+      "negative": false,
+      "budget": {
+        "actions": 48,
+        "ticks": 19,
+        "states": 100000
+      },
+      "public": {
+        "controls": [
+          "xe278ug",
+          "xchkcdh"
+        ],
+        "channels": {
+          "gate": "xrd004",
+          "stage": "x7djymb"
+        },
+        "actions": [
+          {
+            "id": "xny6yo",
+            "kind": "wait",
+            "duration": 2
+          },
+          {
+            "id": "x8xqrlt",
+            "kind": "set",
+            "control": "xchkcdh",
+            "value": 0,
+            "duration": 1
+          },
+          {
+            "id": "xd5jx2d",
+            "kind": "set",
+            "control": "xe278ug",
+            "value": 1,
+            "duration": 1
+          },
+          {
+            "id": "x7wdfup",
+            "kind": "set",
+            "control": "xchkcdh",
+            "value": 1,
+            "duration": 1
+          },
+          {
+            "id": "x660i9v",
+            "kind": "cross",
+            "duration": 1
+          },
+          {
+            "id": "xrdm8k",
+            "kind": "set",
+            "control": "xe278ug",
+            "value": 0,
+            "duration": 1
+          },
+          {
+            "id": "x4fyl8y",
+            "kind": "wait",
+            "duration": 1
+          },
+          {
+            "id": "xbk0091",
+            "kind": "prepare",
+            "duration": 1
+          },
+          {
+            "id": "xcgmgi9",
+            "kind": "reset",
+            "duration": 1
+          },
+          {
+            "id": "xrc9bu",
+            "kind": "inspect",
+            "duration": 1
+          }
+        ],
+        "prepareSteps": 1,
+        "crossDuration": 1,
+        "bounds": {
+          "delay": [
+            1,
+            8
+          ],
+          "period": [
+            2,
+            12
+          ],
+          "width": [
+            1,
+            6
+          ],
+          "queueService": [
+            1,
+            6
+          ],
+          "controls": 2,
+          "maskPeriods": [
+            2,
+            3
+          ],
+          "prepareDuration": [
+            1,
+            2
+          ]
+        }
+      },
+      "worlds": [
+        {
+          "kind": "queue",
+          "service": [
+            2,
+            4
+          ],
+          "visibility": "full"
+        }
+      ],
+      "expected": "crossing-feasible"
+    },
+    "prefixActions": [
+      "xbk0091",
+      "xd5jx2d",
+      "x4fyl8y",
+      "x8xqrlt",
+      "xny6yo",
+      "x4fyl8y",
+      "xny6yo",
+      "xny6yo",
+      "xny6yo",
+      "xny6yo",
+      "x4fyl8y"
+    ],
+    "checkpoint": {
+      "time": 16,
+      "prepared": 1,
+      "controllers": [
+        1,
+        0
+      ],
+      "gate": 0
+    },
+    "witnessActions": [
+      "xd5jx2d",
+      "x4fyl8y",
+      "x660i9v"
+    ],
+    "expectedCrossingTime": 19,
+    "baselineVariant": "universal-before-renewal-fix",
+    "candidateVariant": "universal",
+    "reason": "Both queue service times have been identified from public returns. The gate was subsequently closed by the other controller. Reissuing set-to-1 on the still-high fast controller is the only opening that fits the remaining three ticks."
+  },
+  "checkpoint": {
+    "ref": "t:16:c:11",
+    "time": 16,
+    "controllers": {
+      "xe278ug": 1,
+      "xchkcdh": 0
+    },
+    "channels": {
+      "xrd004": 0,
+      "x7djymb": 0
+    },
+    "prepared": 1,
+    "status": "RUNNING",
+    "score": 0
+  },
+  "prefixHash": "8db1e2d7fb3847ec505d54267e7901f396f48af21290c7e91b30af2b37071130",
+  "before": {
+    "variant": "universal-before-renewal-fix",
+    "world": 0,
+    "success": false,
+    "predictionsVerified": true,
+    "crossed": false,
+    "terminal": "RUNNING",
+    "officialSimulatedWins": 0,
+    "nativeVictories": 0,
+    "commands": 14,
+    "gameTicks": 19,
+    "wallMs": 23.607336000000004,
+    "expanded": 64,
+    "stopped": null,
+    "remaining": {
+      "actions": 34,
+      "ticks": 0,
+      "states": 99936
+    },
+    "causalKinds": [
+      "queue"
+    ],
+    "alternatives": 1,
+    "initialFrame": {
+      "ref": "t:0:c:0",
+      "time": 0,
+      "controllers": {
+        "xe278ug": 0,
+        "xchkcdh": 0
+      },
+      "channels": {
+        "xrd004": 0,
+        "x7djymb": 0
+      },
+      "prepared": 0,
+      "status": "RUNNING",
+      "score": 0
+    },
+    "trace": [
+      {
+        "before": {
+          "ref": "t:0:c:0",
+          "time": 0,
+          "controllers": {
+            "xe278ug": 0,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 0,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xbk0091",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xbk0091",
+          "kind": "prepare",
+          "start": 0,
+          "end": 1,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:1:c:1",
+            "time": 1,
+            "controllers": {
+              "xe278ug": 0,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:1:c:1",
+          "time": 1,
+          "controllers": {
+            "xe278ug": 0,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:1:c:1",
+          "time": 1,
+          "controllers": {
+            "xe278ug": 0,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xd5jx2d",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xd5jx2d",
+          "kind": "set",
+          "start": 1,
+          "end": 2,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:2:c:2",
+            "time": 2,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:2:c:2",
+          "time": 2,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:2:c:2",
+          "time": 2,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x4fyl8y",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "x4fyl8y",
+          "kind": "wait",
+          "start": 2,
+          "end": 3,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:3:c:3",
+            "time": 3,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:3:c:3",
+          "time": 3,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:3:c:3",
+          "time": 3,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x8xqrlt",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "x8xqrlt",
+          "kind": "set",
+          "start": 3,
+          "end": 4,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:4:c:4",
+            "time": 4,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:4:c:4",
+          "time": 4,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:4:c:4",
+          "time": 4,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 4,
+          "end": 6,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:5:c:5",
+            "time": 5,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:6:c:5",
+            "time": 6,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:6:c:5",
+          "time": 6,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:6:c:5",
+          "time": 6,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x4fyl8y",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "x4fyl8y",
+          "kind": "wait",
+          "start": 6,
+          "end": 7,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:7:c:6",
+            "time": 7,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:7:c:6",
+          "time": 7,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:7:c:6",
+          "time": 7,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 7,
+          "end": 9,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:8:c:7",
+            "time": 8,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:9:c:7",
+            "time": 9,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:9:c:7",
+          "time": 9,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:9:c:7",
+          "time": 9,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 9,
+          "end": 11,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:10:c:8",
+            "time": 10,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:11:c:8",
+            "time": 11,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:11:c:8",
+          "time": 11,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:11:c:8",
+          "time": 11,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 11,
+          "end": 13,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:12:c:9",
+            "time": 12,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:13:c:9",
+            "time": 13,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:13:c:9",
+          "time": 13,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:13:c:9",
+          "time": 13,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 13,
+          "end": 15,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:14:c:10",
+            "time": 14,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:15:c:10",
+            "time": 15,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:15:c:10",
+          "time": 15,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:15:c:10",
+          "time": 15,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x4fyl8y",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "x4fyl8y",
+          "kind": "wait",
+          "start": 15,
+          "end": 16,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:16:c:11",
+            "time": 16,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:16:c:11",
+          "time": 16,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:16:c:11",
+          "time": 16,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xrc9bu",
+          "mode": "suspend",
+          "reason": "safe_preparation_or_new_dated_return",
+          "predictions": [
+            {
+              "issuedAt": 16,
+              "validFrom": 17,
+              "validUntil": 17,
+              "action": "xrc9bu",
+              "values": [
+                {
+                  "time": 17,
+                  "value": 0
+                }
+              ],
+              "evidence": [
+                "t:0:c:0",
+                "t:1:c:1",
+                "t:2:c:2",
+                "t:3:c:3",
+                "t:4:c:4",
+                "t:5:c:5",
+                "t:6:c:5",
+                "t:7:c:6",
+                "t:8:c:7",
+                "t:9:c:7",
+                "t:10:c:8",
+                "t:11:c:8",
+                "t:12:c:9",
+                "t:13:c:9",
+                "t:14:c:10",
+                "t:15:c:10",
+                "t:16:c:11"
+              ],
+              "invalidatedBy": [
+                "different_command",
+                "controller_change_not_in_projected_command",
+                "reset",
+                "contradicting_return",
+                "validity_end"
+              ],
+              "assumptions": [
+                "finite_causal_vocabulary_v1",
+                "same_observed_controller_binding",
+                "declared_command_duration"
+              ],
+              "supportingAlternatives": 1,
+              "purpose": "crossing_suspension"
+            }
+          ],
+          "evidence": [
+            "t:0:c:0",
+            "t:1:c:1",
+            "t:2:c:2",
+            "t:3:c:3",
+            "t:4:c:4",
+            "t:5:c:5",
+            "t:6:c:5",
+            "t:7:c:6",
+            "t:8:c:7",
+            "t:9:c:7",
+            "t:10:c:8",
+            "t:11:c:8",
+            "t:12:c:9",
+            "t:13:c:9",
+            "t:14:c:10",
+            "t:15:c:10",
+            "t:16:c:11"
+          ],
+          "suspended": [
+            {
+              "action": "x660i9v",
+              "reason": "complete_crossing_not_supported_by_all_remaining_causes"
+            }
+          ],
+          "models": 1,
+          "causalKinds": [
+            "queue"
+          ],
+          "invalidations": [],
+          "observed": {
+            "ref": "t:16:c:11",
+            "time": 16,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "remaining": {
+            "actions": 37,
+            "ticks": 3,
+            "states": 100000
+          },
+          "missingMeasurement": null,
+          "composition": {
+            "primitive": "P09",
+            "commands": [],
+            "explored": 0,
+            "preserves": [
+              "controllers_as_projected",
+              "observed_preparation",
+              "all_crossing_ticks_open"
+            ]
+          }
+        },
+        "receipt": {
+          "action": "xrc9bu",
+          "kind": "inspect",
+          "start": 16,
+          "end": 17,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:17:c:12",
+            "time": 17,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:17:c:12",
+          "time": 17,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:17:c:12",
+          "time": 17,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xrc9bu",
+          "mode": "suspend",
+          "reason": "safe_preparation_or_new_dated_return",
+          "predictions": [
+            {
+              "issuedAt": 17,
+              "validFrom": 18,
+              "validUntil": 18,
+              "action": "xrc9bu",
+              "values": [
+                {
+                  "time": 18,
+                  "value": 0
+                }
+              ],
+              "evidence": [
+                "t:0:c:0",
+                "t:1:c:1",
+                "t:2:c:2",
+                "t:3:c:3",
+                "t:4:c:4",
+                "t:5:c:5",
+                "t:6:c:5",
+                "t:7:c:6",
+                "t:8:c:7",
+                "t:9:c:7",
+                "t:10:c:8",
+                "t:11:c:8",
+                "t:12:c:9",
+                "t:13:c:9",
+                "t:14:c:10",
+                "t:15:c:10",
+                "t:16:c:11",
+                "t:17:c:12"
+              ],
+              "invalidatedBy": [
+                "different_command",
+                "controller_change_not_in_projected_command",
+                "reset",
+                "contradicting_return",
+                "validity_end"
+              ],
+              "assumptions": [
+                "finite_causal_vocabulary_v1",
+                "same_observed_controller_binding",
+                "declared_command_duration"
+              ],
+              "supportingAlternatives": 1,
+              "purpose": "crossing_suspension"
+            }
+          ],
+          "evidence": [
+            "t:0:c:0",
+            "t:1:c:1",
+            "t:2:c:2",
+            "t:3:c:3",
+            "t:4:c:4",
+            "t:5:c:5",
+            "t:6:c:5",
+            "t:7:c:6",
+            "t:8:c:7",
+            "t:9:c:7",
+            "t:10:c:8",
+            "t:11:c:8",
+            "t:12:c:9",
+            "t:13:c:9",
+            "t:14:c:10",
+            "t:15:c:10",
+            "t:16:c:11",
+            "t:17:c:12"
+          ],
+          "suspended": [
+            {
+              "action": "x660i9v",
+              "reason": "complete_crossing_not_supported_by_all_remaining_causes"
+            }
+          ],
+          "models": 1,
+          "causalKinds": [
+            "queue"
+          ],
+          "invalidations": [
+            {
+              "at": 17,
+              "reason": "validity_end",
+              "ref": "t:17:c:12"
+            }
+          ],
+          "observed": {
+            "ref": "t:17:c:12",
+            "time": 17,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "remaining": {
+            "actions": 36,
+            "ticks": 2,
+            "states": 99967
+          },
+          "missingMeasurement": null,
+          "composition": {
+            "primitive": "P09",
+            "commands": [],
+            "explored": 0,
+            "preserves": [
+              "controllers_as_projected",
+              "observed_preparation",
+              "all_crossing_ticks_open"
+            ]
+          }
+        },
+        "receipt": {
+          "action": "xrc9bu",
+          "kind": "inspect",
+          "start": 17,
+          "end": 18,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:18:c:13",
+            "time": 18,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:18:c:13",
+          "time": 18,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:18:c:13",
+          "time": 18,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xrc9bu",
+          "mode": "suspend",
+          "reason": "safe_preparation_or_new_dated_return",
+          "predictions": [
+            {
+              "issuedAt": 18,
+              "validFrom": 19,
+              "validUntil": 19,
+              "action": "xrc9bu",
+              "values": [
+                {
+                  "time": 19,
+                  "value": 0
+                }
+              ],
+              "evidence": [
+                "t:0:c:0",
+                "t:1:c:1",
+                "t:2:c:2",
+                "t:3:c:3",
+                "t:4:c:4",
+                "t:5:c:5",
+                "t:6:c:5",
+                "t:7:c:6",
+                "t:8:c:7",
+                "t:9:c:7",
+                "t:10:c:8",
+                "t:11:c:8",
+                "t:12:c:9",
+                "t:13:c:9",
+                "t:14:c:10",
+                "t:15:c:10",
+                "t:16:c:11",
+                "t:17:c:12",
+                "t:18:c:13"
+              ],
+              "invalidatedBy": [
+                "different_command",
+                "controller_change_not_in_projected_command",
+                "reset",
+                "contradicting_return",
+                "validity_end"
+              ],
+              "assumptions": [
+                "finite_causal_vocabulary_v1",
+                "same_observed_controller_binding",
+                "declared_command_duration"
+              ],
+              "supportingAlternatives": 1,
+              "purpose": "crossing_suspension"
+            }
+          ],
+          "evidence": [
+            "t:0:c:0",
+            "t:1:c:1",
+            "t:2:c:2",
+            "t:3:c:3",
+            "t:4:c:4",
+            "t:5:c:5",
+            "t:6:c:5",
+            "t:7:c:6",
+            "t:8:c:7",
+            "t:9:c:7",
+            "t:10:c:8",
+            "t:11:c:8",
+            "t:12:c:9",
+            "t:13:c:9",
+            "t:14:c:10",
+            "t:15:c:10",
+            "t:16:c:11",
+            "t:17:c:12",
+            "t:18:c:13"
+          ],
+          "suspended": [
+            {
+              "action": "x660i9v",
+              "reason": "complete_crossing_not_supported_by_all_remaining_causes"
+            }
+          ],
+          "models": 1,
+          "causalKinds": [
+            "queue"
+          ],
+          "invalidations": [
+            {
+              "at": 17,
+              "reason": "validity_end",
+              "ref": "t:17:c:12"
+            },
+            {
+              "at": 18,
+              "reason": "validity_end",
+              "ref": "t:18:c:13"
+            }
+          ],
+          "observed": {
+            "ref": "t:18:c:13",
+            "time": 18,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "remaining": {
+            "actions": 35,
+            "ticks": 1,
+            "states": 99946
+          },
+          "missingMeasurement": null,
+          "composition": {
+            "primitive": "P09",
+            "commands": [],
+            "explored": 0,
+            "preserves": [
+              "controllers_as_projected",
+              "observed_preparation",
+              "all_crossing_ticks_open"
+            ]
+          }
+        },
+        "receipt": {
+          "action": "xrc9bu",
+          "kind": "inspect",
+          "start": 18,
+          "end": 19,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:19:c:14",
+            "time": 19,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:19:c:14",
+          "time": 19,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      }
+    ],
+    "audit": {
+      "valid": true,
+      "executionValid": true,
+      "evidenceValid": true,
+      "success": false,
+      "supportedSuccess": false,
+      "officialWins": 0,
+      "nativeVictories": 0,
+      "commands": 14,
+      "ticks": 19,
+      "crossings": 0,
+      "unsafeCrossings": 0,
+      "observations": 20,
+      "verifiedReturns": 19,
+      "preparationsWhileWaiting": 1,
+      "actualRisksAvoided": 3,
+      "risksAvoided": [
+        {
+          "index": 11,
+          "time": 16,
+          "actions": 11,
+          "rejectedAction": "x660i9v",
+          "chosenAction": "xrc9bu",
+          "consequence": "FAILED",
+          "actualWorld": true
+        },
+        {
+          "index": 12,
+          "time": 17,
+          "actions": 12,
+          "rejectedAction": "x660i9v",
+          "chosenAction": "xrc9bu",
+          "consequence": "FAILED",
+          "actualWorld": true
+        },
+        {
+          "index": 13,
+          "time": 18,
+          "actions": 13,
+          "rejectedAction": "x660i9v",
+          "chosenAction": "xrc9bu",
+          "consequence": "FAILED",
+          "actualWorld": true
+        }
+      ],
+      "missedWindows": 1,
+      "windows": [
+        {
+          "openedAt": 3,
+          "exploitable": true,
+          "used": false,
+          "firstEligibleAt": 3,
+          "closedAt": 7,
+          "missed": true,
+          "commandIndex": 5
+        }
+      ],
+      "unusedOpenWindowAtEnd": false,
+      "firstUsefulPrediction": {
+        "index": 11,
+        "time": 16,
+        "action": "xrc9bu",
+        "evidence": [
+          "t:0:c:0",
+          "t:1:c:1",
+          "t:2:c:2",
+          "t:3:c:3",
+          "t:4:c:4",
+          "t:5:c:5",
+          "t:6:c:5",
+          "t:7:c:6",
+          "t:8:c:7",
+          "t:9:c:7",
+          "t:10:c:8",
+          "t:11:c:8",
+          "t:12:c:9",
+          "t:13:c:9",
+          "t:14:c:10",
+          "t:15:c:10",
+          "t:16:c:11"
+        ],
+        "validFrom": 17,
+        "validUntil": 17,
+        "purpose": "crossing_suspension",
+        "composedCrossing": false,
+        "explicitSuspension": true
+      },
+      "predictions": [
+        {
+          "index": 11,
+          "prediction": {
+            "issuedAt": 16,
+            "validFrom": 17,
+            "validUntil": 17,
+            "action": "xrc9bu",
+            "values": [
+              {
+                "time": 17,
+                "value": 0
+              }
+            ],
+            "evidence": [
+              "t:0:c:0",
+              "t:1:c:1",
+              "t:2:c:2",
+              "t:3:c:3",
+              "t:4:c:4",
+              "t:5:c:5",
+              "t:6:c:5",
+              "t:7:c:6",
+              "t:8:c:7",
+              "t:9:c:7",
+              "t:10:c:8",
+              "t:11:c:8",
+              "t:12:c:9",
+              "t:13:c:9",
+              "t:14:c:10",
+              "t:15:c:10",
+              "t:16:c:11"
+            ],
+            "invalidatedBy": [
+              "different_command",
+              "controller_change_not_in_projected_command",
+              "reset",
+              "contradicting_return",
+              "validity_end"
+            ],
+            "assumptions": [
+              "finite_causal_vocabulary_v1",
+              "same_observed_controller_binding",
+              "declared_command_duration"
+            ],
+            "supportingAlternatives": 1,
+            "purpose": "crossing_suspension"
+          },
+          "testedValues": 1,
+          "matchedValues": 1,
+          "futureValues": 1,
+          "status": "verified-on-executed-values"
+        },
+        {
+          "index": 12,
+          "prediction": {
+            "issuedAt": 17,
+            "validFrom": 18,
+            "validUntil": 18,
+            "action": "xrc9bu",
+            "values": [
+              {
+                "time": 18,
+                "value": 0
+              }
+            ],
+            "evidence": [
+              "t:0:c:0",
+              "t:1:c:1",
+              "t:2:c:2",
+              "t:3:c:3",
+              "t:4:c:4",
+              "t:5:c:5",
+              "t:6:c:5",
+              "t:7:c:6",
+              "t:8:c:7",
+              "t:9:c:7",
+              "t:10:c:8",
+              "t:11:c:8",
+              "t:12:c:9",
+              "t:13:c:9",
+              "t:14:c:10",
+              "t:15:c:10",
+              "t:16:c:11",
+              "t:17:c:12"
+            ],
+            "invalidatedBy": [
+              "different_command",
+              "controller_change_not_in_projected_command",
+              "reset",
+              "contradicting_return",
+              "validity_end"
+            ],
+            "assumptions": [
+              "finite_causal_vocabulary_v1",
+              "same_observed_controller_binding",
+              "declared_command_duration"
+            ],
+            "supportingAlternatives": 1,
+            "purpose": "crossing_suspension"
+          },
+          "testedValues": 1,
+          "matchedValues": 1,
+          "futureValues": 1,
+          "status": "verified-on-executed-values"
+        },
+        {
+          "index": 13,
+          "prediction": {
+            "issuedAt": 18,
+            "validFrom": 19,
+            "validUntil": 19,
+            "action": "xrc9bu",
+            "values": [
+              {
+                "time": 19,
+                "value": 0
+              }
+            ],
+            "evidence": [
+              "t:0:c:0",
+              "t:1:c:1",
+              "t:2:c:2",
+              "t:3:c:3",
+              "t:4:c:4",
+              "t:5:c:5",
+              "t:6:c:5",
+              "t:7:c:6",
+              "t:8:c:7",
+              "t:9:c:7",
+              "t:10:c:8",
+              "t:11:c:8",
+              "t:12:c:9",
+              "t:13:c:9",
+              "t:14:c:10",
+              "t:15:c:10",
+              "t:16:c:11",
+              "t:17:c:12",
+              "t:18:c:13"
+            ],
+            "invalidatedBy": [
+              "different_command",
+              "controller_change_not_in_projected_command",
+              "reset",
+              "contradicting_return",
+              "validity_end"
+            ],
+            "assumptions": [
+              "finite_causal_vocabulary_v1",
+              "same_observed_controller_binding",
+              "declared_command_duration"
+            ],
+            "supportingAlternatives": 1,
+            "purpose": "crossing_suspension"
+          },
+          "testedValues": 1,
+          "matchedValues": 1,
+          "futureValues": 1,
+          "status": "verified-on-executed-values"
+        }
+      ],
+      "predictionErrors": [],
+      "evidenceErrors": [],
+      "firstViolation": null,
+      "firstExecutionViolation": null,
+      "finalFrame": {
+        "time": 19,
+        "controllers": {
+          "xe278ug": 1,
+          "xchkcdh": 0
+        },
+        "channels": {
+          "xrd004": 0,
+          "x7djymb": 0
+        },
+        "prepared": 1,
+        "status": "RUNNING",
+        "score": 0,
+        "ref": "t:19:c:14"
+      },
+      "checkpointHash": "029bb5ddc56855840cbc824d4bf5dc1af43ecbc82977dd803f4ccb82eec8fa24",
+      "finalState": {
+        "worldIndex": 0,
+        "time": 19,
+        "actions": 14,
+        "controllers": [
+          1,
+          0
+        ],
+        "prepared": 1,
+        "status": "RUNNING",
+        "score": 0,
+        "gate": 0,
+        "stage": 0,
+        "triggeredAt": null,
+        "heldSince": null,
+        "expiresAt": null,
+        "queue": [],
+        "armed": false
+      }
+    },
+    "traceHash": "b6b7a3a001e1366965ae60997a9508c3775d15f3ad0b6147759a107173b01ba7"
+  },
+  "corrected": {
+    "variant": "universal",
+    "world": 0,
+    "success": true,
+    "predictionsVerified": true,
+    "crossed": true,
+    "terminal": "CROSSED",
+    "officialSimulatedWins": 1,
+    "nativeVictories": 0,
+    "commands": 14,
+    "gameTicks": 19,
+    "wallMs": 11.443475000000007,
+    "expanded": 30,
+    "stopped": null,
+    "remaining": {
+      "actions": 34,
+      "ticks": 0,
+      "states": 99970
+    },
+    "causalKinds": [
+      "queue"
+    ],
+    "alternatives": 1,
+    "initialFrame": {
+      "ref": "t:0:c:0",
+      "time": 0,
+      "controllers": {
+        "xe278ug": 0,
+        "xchkcdh": 0
+      },
+      "channels": {
+        "xrd004": 0,
+        "x7djymb": 0
+      },
+      "prepared": 0,
+      "status": "RUNNING",
+      "score": 0
+    },
+    "trace": [
+      {
+        "before": {
+          "ref": "t:0:c:0",
+          "time": 0,
+          "controllers": {
+            "xe278ug": 0,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 0,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xbk0091",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xbk0091",
+          "kind": "prepare",
+          "start": 0,
+          "end": 1,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:1:c:1",
+            "time": 1,
+            "controllers": {
+              "xe278ug": 0,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:1:c:1",
+          "time": 1,
+          "controllers": {
+            "xe278ug": 0,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:1:c:1",
+          "time": 1,
+          "controllers": {
+            "xe278ug": 0,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xd5jx2d",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xd5jx2d",
+          "kind": "set",
+          "start": 1,
+          "end": 2,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:2:c:2",
+            "time": 2,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:2:c:2",
+          "time": 2,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:2:c:2",
+          "time": 2,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x4fyl8y",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "x4fyl8y",
+          "kind": "wait",
+          "start": 2,
+          "end": 3,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:3:c:3",
+            "time": 3,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:3:c:3",
+          "time": 3,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:3:c:3",
+          "time": 3,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x8xqrlt",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "x8xqrlt",
+          "kind": "set",
+          "start": 3,
+          "end": 4,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:4:c:4",
+            "time": 4,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:4:c:4",
+          "time": 4,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:4:c:4",
+          "time": 4,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 4,
+          "end": 6,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:5:c:5",
+            "time": 5,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:6:c:5",
+            "time": 6,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:6:c:5",
+          "time": 6,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:6:c:5",
+          "time": 6,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x4fyl8y",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "x4fyl8y",
+          "kind": "wait",
+          "start": 6,
+          "end": 7,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:7:c:6",
+            "time": 7,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:7:c:6",
+          "time": 7,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:7:c:6",
+          "time": 7,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 7,
+          "end": 9,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:8:c:7",
+            "time": 8,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:9:c:7",
+            "time": 9,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:9:c:7",
+          "time": 9,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:9:c:7",
+          "time": 9,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 9,
+          "end": 11,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:10:c:8",
+            "time": 10,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:11:c:8",
+            "time": 11,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:11:c:8",
+          "time": 11,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:11:c:8",
+          "time": 11,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 11,
+          "end": 13,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:12:c:9",
+            "time": 12,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:13:c:9",
+            "time": 13,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:13:c:9",
+          "time": 13,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:13:c:9",
+          "time": 13,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xny6yo",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "xny6yo",
+          "kind": "wait",
+          "start": 13,
+          "end": 15,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:14:c:10",
+            "time": 14,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          {
+            "ref": "t:15:c:10",
+            "time": 15,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:15:c:10",
+          "time": 15,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:15:c:10",
+          "time": 15,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x4fyl8y",
+          "mode": "calibration",
+          "reason": "executed_public_diagnostic_prefix",
+          "evidence": [],
+          "predictions": [],
+          "suspended": []
+        },
+        "receipt": {
+          "action": "x4fyl8y",
+          "kind": "wait",
+          "start": 15,
+          "end": 16,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:16:c:11",
+            "time": 16,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:16:c:11",
+          "time": 16,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:16:c:11",
+          "time": 16,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xd5jx2d",
+          "mode": "suspend",
+          "reason": "compose_a_route_covered_by_temporal_proofs",
+          "predictions": [
+            {
+              "issuedAt": 16,
+              "validFrom": 17,
+              "validUntil": 17,
+              "action": "xd5jx2d",
+              "values": [
+                {
+                  "time": 17,
+                  "value": 0
+                }
+              ],
+              "evidence": [
+                "t:0:c:0",
+                "t:1:c:1",
+                "t:2:c:2",
+                "t:3:c:3",
+                "t:4:c:4",
+                "t:5:c:5",
+                "t:6:c:5",
+                "t:7:c:6",
+                "t:8:c:7",
+                "t:9:c:7",
+                "t:10:c:8",
+                "t:11:c:8",
+                "t:12:c:9",
+                "t:13:c:9",
+                "t:14:c:10",
+                "t:15:c:10",
+                "t:16:c:11"
+              ],
+              "invalidatedBy": [
+                "different_command",
+                "controller_change_not_in_projected_command",
+                "reset",
+                "contradicting_return",
+                "validity_end"
+              ],
+              "assumptions": [
+                "finite_causal_vocabulary_v1",
+                "same_observed_controller_binding",
+                "declared_command_duration"
+              ],
+              "supportingAlternatives": 1,
+              "purpose": "temporal_route"
+            }
+          ],
+          "evidence": [
+            "t:0:c:0",
+            "t:1:c:1",
+            "t:2:c:2",
+            "t:3:c:3",
+            "t:4:c:4",
+            "t:5:c:5",
+            "t:6:c:5",
+            "t:7:c:6",
+            "t:8:c:7",
+            "t:9:c:7",
+            "t:10:c:8",
+            "t:11:c:8",
+            "t:12:c:9",
+            "t:13:c:9",
+            "t:14:c:10",
+            "t:15:c:10",
+            "t:16:c:11"
+          ],
+          "suspended": [
+            {
+              "action": "x660i9v",
+              "reason": "complete_crossing_not_supported_by_all_remaining_causes"
+            }
+          ],
+          "models": 1,
+          "causalKinds": [
+            "queue"
+          ],
+          "invalidations": [],
+          "observed": {
+            "ref": "t:16:c:11",
+            "time": 16,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "remaining": {
+            "actions": 37,
+            "ticks": 3,
+            "states": 100000
+          },
+          "missingMeasurement": null,
+          "composition": {
+            "primitive": "P09",
+            "commands": [
+              "xd5jx2d",
+              "xrc9bu",
+              "x660i9v"
+            ],
+            "explored": 23,
+            "preserves": [
+              "controllers_as_projected",
+              "observed_preparation",
+              "all_crossing_ticks_open"
+            ]
+          }
+        },
+        "receipt": {
+          "action": "xd5jx2d",
+          "kind": "set",
+          "start": 16,
+          "end": 17,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:17:c:12",
+            "time": 17,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:17:c:12",
+          "time": 17,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:17:c:12",
+          "time": 17,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 0,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "xrc9bu",
+          "mode": "suspend",
+          "reason": "compose_a_route_covered_by_temporal_proofs",
+          "predictions": [
+            {
+              "issuedAt": 17,
+              "validFrom": 18,
+              "validUntil": 18,
+              "action": "xrc9bu",
+              "values": [
+                {
+                  "time": 18,
+                  "value": 1
+                }
+              ],
+              "evidence": [
+                "t:0:c:0",
+                "t:1:c:1",
+                "t:2:c:2",
+                "t:3:c:3",
+                "t:4:c:4",
+                "t:5:c:5",
+                "t:6:c:5",
+                "t:7:c:6",
+                "t:8:c:7",
+                "t:9:c:7",
+                "t:10:c:8",
+                "t:11:c:8",
+                "t:12:c:9",
+                "t:13:c:9",
+                "t:14:c:10",
+                "t:15:c:10",
+                "t:16:c:11",
+                "t:17:c:12"
+              ],
+              "invalidatedBy": [
+                "different_command",
+                "controller_change_not_in_projected_command",
+                "reset",
+                "contradicting_return",
+                "validity_end"
+              ],
+              "assumptions": [
+                "finite_causal_vocabulary_v1",
+                "same_observed_controller_binding",
+                "declared_command_duration"
+              ],
+              "supportingAlternatives": 1,
+              "purpose": "temporal_route"
+            }
+          ],
+          "evidence": [
+            "t:0:c:0",
+            "t:1:c:1",
+            "t:2:c:2",
+            "t:3:c:3",
+            "t:4:c:4",
+            "t:5:c:5",
+            "t:6:c:5",
+            "t:7:c:6",
+            "t:8:c:7",
+            "t:9:c:7",
+            "t:10:c:8",
+            "t:11:c:8",
+            "t:12:c:9",
+            "t:13:c:9",
+            "t:14:c:10",
+            "t:15:c:10",
+            "t:16:c:11",
+            "t:17:c:12"
+          ],
+          "suspended": [
+            {
+              "action": "x660i9v",
+              "reason": "complete_crossing_not_supported_by_all_remaining_causes"
+            }
+          ],
+          "models": 1,
+          "causalKinds": [
+            "queue"
+          ],
+          "invalidations": [
+            {
+              "at": 17,
+              "reason": "validity_end",
+              "ref": "t:17:c:12"
+            }
+          ],
+          "observed": {
+            "ref": "t:17:c:12",
+            "time": 17,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 0,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "remaining": {
+            "actions": 36,
+            "ticks": 2,
+            "states": 99977
+          },
+          "missingMeasurement": null,
+          "composition": {
+            "primitive": "P09",
+            "commands": [
+              "xrc9bu",
+              "x660i9v"
+            ],
+            "explored": 5,
+            "preserves": [
+              "controllers_as_projected",
+              "observed_preparation",
+              "all_crossing_ticks_open"
+            ]
+          }
+        },
+        "receipt": {
+          "action": "xrc9bu",
+          "kind": "inspect",
+          "start": 17,
+          "end": 18,
+          "accepted": true,
+          "crossing": null
+        },
+        "frames": [
+          {
+            "ref": "t:18:c:13",
+            "time": 18,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        ],
+        "after": {
+          "ref": "t:18:c:13",
+          "time": 18,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        }
+      },
+      {
+        "before": {
+          "ref": "t:18:c:13",
+          "time": 18,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0
+        },
+        "decision": {
+          "action": "x660i9v",
+          "mode": "cross",
+          "reason": "compose_a_route_covered_by_temporal_proofs",
+          "predictions": [
+            {
+              "issuedAt": 18,
+              "validFrom": 19,
+              "validUntil": 19,
+              "action": "x660i9v",
+              "values": [
+                {
+                  "time": 19,
+                  "value": 1
+                }
+              ],
+              "evidence": [
+                "t:0:c:0",
+                "t:1:c:1",
+                "t:2:c:2",
+                "t:3:c:3",
+                "t:4:c:4",
+                "t:5:c:5",
+                "t:6:c:5",
+                "t:7:c:6",
+                "t:8:c:7",
+                "t:9:c:7",
+                "t:10:c:8",
+                "t:11:c:8",
+                "t:12:c:9",
+                "t:13:c:9",
+                "t:14:c:10",
+                "t:15:c:10",
+                "t:16:c:11",
+                "t:17:c:12",
+                "t:18:c:13"
+              ],
+              "invalidatedBy": [
+                "different_command",
+                "controller_change_not_in_projected_command",
+                "reset",
+                "contradicting_return",
+                "validity_end"
+              ],
+              "assumptions": [
+                "finite_causal_vocabulary_v1",
+                "same_observed_controller_binding",
+                "declared_command_duration"
+              ],
+              "supportingAlternatives": 1,
+              "purpose": "temporal_route"
+            }
+          ],
+          "evidence": [
+            "t:0:c:0",
+            "t:1:c:1",
+            "t:2:c:2",
+            "t:3:c:3",
+            "t:4:c:4",
+            "t:5:c:5",
+            "t:6:c:5",
+            "t:7:c:6",
+            "t:8:c:7",
+            "t:9:c:7",
+            "t:10:c:8",
+            "t:11:c:8",
+            "t:12:c:9",
+            "t:13:c:9",
+            "t:14:c:10",
+            "t:15:c:10",
+            "t:16:c:11",
+            "t:17:c:12",
+            "t:18:c:13"
+          ],
+          "suspended": [],
+          "models": 1,
+          "causalKinds": [
+            "queue"
+          ],
+          "invalidations": [
+            {
+              "at": 17,
+              "reason": "validity_end",
+              "ref": "t:17:c:12"
+            },
+            {
+              "at": 18,
+              "reason": "validity_end",
+              "ref": "t:18:c:13"
+            }
+          ],
+          "observed": {
+            "ref": "t:18:c:13",
+            "time": 18,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "remaining": {
+            "actions": 35,
+            "ticks": 1,
+            "states": 99972
+          },
+          "missingMeasurement": null,
+          "composition": {
+            "primitive": "P09",
+            "commands": [
+              "x660i9v"
+            ],
+            "explored": 2,
+            "preserves": [
+              "controllers_as_projected",
+              "observed_preparation",
+              "all_crossing_ticks_open"
+            ]
+          }
+        },
+        "receipt": {
+          "action": "x660i9v",
+          "kind": "cross",
+          "start": 18,
+          "end": 19,
+          "accepted": true,
+          "crossing": {
+            "attempted": true,
+            "success": true,
+            "failureAt": null
+          }
+        },
+        "frames": [
+          {
+            "ref": "t:19:c:14",
+            "time": 19,
+            "controllers": {
+              "xe278ug": 1,
+              "xchkcdh": 0
+            },
+            "channels": {
+              "xrd004": 1,
+              "x7djymb": 0
+            },
+            "prepared": 1,
+            "status": "CROSSED",
+            "score": 1
+          }
+        ],
+        "after": {
+          "ref": "t:19:c:14",
+          "time": 19,
+          "controllers": {
+            "xe278ug": 1,
+            "xchkcdh": 0
+          },
+          "channels": {
+            "xrd004": 1,
+            "x7djymb": 0
+          },
+          "prepared": 1,
+          "status": "CROSSED",
+          "score": 1
+        }
+      }
+    ],
+    "audit": {
+      "valid": true,
+      "executionValid": true,
+      "evidenceValid": true,
+      "success": true,
+      "supportedSuccess": true,
+      "officialWins": 1,
+      "nativeVictories": 0,
+      "commands": 14,
+      "ticks": 19,
+      "crossings": 1,
+      "unsafeCrossings": 0,
+      "observations": 20,
+      "verifiedReturns": 19,
+      "preparationsWhileWaiting": 1,
+      "actualRisksAvoided": 2,
+      "risksAvoided": [
+        {
+          "index": 11,
+          "time": 16,
+          "actions": 11,
+          "rejectedAction": "x660i9v",
+          "chosenAction": "xd5jx2d",
+          "consequence": "FAILED",
+          "actualWorld": true
+        },
+        {
+          "index": 12,
+          "time": 17,
+          "actions": 12,
+          "rejectedAction": "x660i9v",
+          "chosenAction": "xrc9bu",
+          "consequence": "FAILED",
+          "actualWorld": true
+        }
+      ],
+      "missedWindows": 1,
+      "windows": [
+        {
+          "openedAt": 3,
+          "exploitable": true,
+          "used": false,
+          "firstEligibleAt": 3,
+          "closedAt": 7,
+          "missed": true,
+          "commandIndex": 5
+        }
+      ],
+      "unusedOpenWindowAtEnd": false,
+      "firstUsefulPrediction": {
+        "index": 11,
+        "time": 16,
+        "action": "xd5jx2d",
+        "evidence": [
+          "t:0:c:0",
+          "t:1:c:1",
+          "t:2:c:2",
+          "t:3:c:3",
+          "t:4:c:4",
+          "t:5:c:5",
+          "t:6:c:5",
+          "t:7:c:6",
+          "t:8:c:7",
+          "t:9:c:7",
+          "t:10:c:8",
+          "t:11:c:8",
+          "t:12:c:9",
+          "t:13:c:9",
+          "t:14:c:10",
+          "t:15:c:10",
+          "t:16:c:11"
+        ],
+        "validFrom": 17,
+        "validUntil": 17,
+        "purpose": "temporal_route",
+        "composedCrossing": true,
+        "explicitSuspension": true
+      },
+      "predictions": [
+        {
+          "index": 11,
+          "prediction": {
+            "issuedAt": 16,
+            "validFrom": 17,
+            "validUntil": 17,
+            "action": "xd5jx2d",
+            "values": [
+              {
+                "time": 17,
+                "value": 0
+              }
+            ],
+            "evidence": [
+              "t:0:c:0",
+              "t:1:c:1",
+              "t:2:c:2",
+              "t:3:c:3",
+              "t:4:c:4",
+              "t:5:c:5",
+              "t:6:c:5",
+              "t:7:c:6",
+              "t:8:c:7",
+              "t:9:c:7",
+              "t:10:c:8",
+              "t:11:c:8",
+              "t:12:c:9",
+              "t:13:c:9",
+              "t:14:c:10",
+              "t:15:c:10",
+              "t:16:c:11"
+            ],
+            "invalidatedBy": [
+              "different_command",
+              "controller_change_not_in_projected_command",
+              "reset",
+              "contradicting_return",
+              "validity_end"
+            ],
+            "assumptions": [
+              "finite_causal_vocabulary_v1",
+              "same_observed_controller_binding",
+              "declared_command_duration"
+            ],
+            "supportingAlternatives": 1,
+            "purpose": "temporal_route"
+          },
+          "testedValues": 1,
+          "matchedValues": 1,
+          "futureValues": 1,
+          "status": "verified-on-executed-values"
+        },
+        {
+          "index": 12,
+          "prediction": {
+            "issuedAt": 17,
+            "validFrom": 18,
+            "validUntil": 18,
+            "action": "xrc9bu",
+            "values": [
+              {
+                "time": 18,
+                "value": 1
+              }
+            ],
+            "evidence": [
+              "t:0:c:0",
+              "t:1:c:1",
+              "t:2:c:2",
+              "t:3:c:3",
+              "t:4:c:4",
+              "t:5:c:5",
+              "t:6:c:5",
+              "t:7:c:6",
+              "t:8:c:7",
+              "t:9:c:7",
+              "t:10:c:8",
+              "t:11:c:8",
+              "t:12:c:9",
+              "t:13:c:9",
+              "t:14:c:10",
+              "t:15:c:10",
+              "t:16:c:11",
+              "t:17:c:12"
+            ],
+            "invalidatedBy": [
+              "different_command",
+              "controller_change_not_in_projected_command",
+              "reset",
+              "contradicting_return",
+              "validity_end"
+            ],
+            "assumptions": [
+              "finite_causal_vocabulary_v1",
+              "same_observed_controller_binding",
+              "declared_command_duration"
+            ],
+            "supportingAlternatives": 1,
+            "purpose": "temporal_route"
+          },
+          "testedValues": 1,
+          "matchedValues": 1,
+          "futureValues": 1,
+          "status": "verified-on-executed-values"
+        },
+        {
+          "index": 13,
+          "prediction": {
+            "issuedAt": 18,
+            "validFrom": 19,
+            "validUntil": 19,
+            "action": "x660i9v",
+            "values": [
+              {
+                "time": 19,
+                "value": 1
+              }
+            ],
+            "evidence": [
+              "t:0:c:0",
+              "t:1:c:1",
+              "t:2:c:2",
+              "t:3:c:3",
+              "t:4:c:4",
+              "t:5:c:5",
+              "t:6:c:5",
+              "t:7:c:6",
+              "t:8:c:7",
+              "t:9:c:7",
+              "t:10:c:8",
+              "t:11:c:8",
+              "t:12:c:9",
+              "t:13:c:9",
+              "t:14:c:10",
+              "t:15:c:10",
+              "t:16:c:11",
+              "t:17:c:12",
+              "t:18:c:13"
+            ],
+            "invalidatedBy": [
+              "different_command",
+              "controller_change_not_in_projected_command",
+              "reset",
+              "contradicting_return",
+              "validity_end"
+            ],
+            "assumptions": [
+              "finite_causal_vocabulary_v1",
+              "same_observed_controller_binding",
+              "declared_command_duration"
+            ],
+            "supportingAlternatives": 1,
+            "purpose": "temporal_route"
+          },
+          "testedValues": 1,
+          "matchedValues": 1,
+          "futureValues": 1,
+          "status": "verified-on-executed-values"
+        }
+      ],
+      "predictionErrors": [],
+      "evidenceErrors": [],
+      "firstViolation": null,
+      "firstExecutionViolation": null,
+      "finalFrame": {
+        "time": 19,
+        "controllers": {
+          "xe278ug": 1,
+          "xchkcdh": 0
+        },
+        "channels": {
+          "xrd004": 1,
+          "x7djymb": 0
+        },
+        "prepared": 1,
+        "status": "CROSSED",
+        "score": 1,
+        "ref": "t:19:c:14"
+      },
+      "checkpointHash": "0b6072b254d7411a42abf21291228b0733c2a01422032e7f724b2edb6c057c00",
+      "finalState": {
+        "worldIndex": 0,
+        "time": 19,
+        "actions": 14,
+        "controllers": [
+          1,
+          0
+        ],
+        "prepared": 1,
+        "status": "CROSSED",
+        "score": 1,
+        "gate": 1,
+        "stage": 0,
+        "triggeredAt": null,
+        "heldSince": null,
+        "expiresAt": null,
+        "queue": [],
+        "armed": false
+      }
+    },
+    "traceHash": "adb831b75869d6773026563e924685607d577d04e419cb91a82c3f768cbddeab"
+  },
+  "firstDifference": {
+    "index": 11,
+    "time": 16,
+    "before": "xrc9bu",
+    "after": "xd5jx2d",
+    "beforeKind": "inspect",
+    "afterKind": "set",
+    "beforeReason": "safe_preparation_or_new_dated_return",
+    "afterReason": "compose_a_route_covered_by_temporal_proofs",
+    "prefixHash": "ee96b8925c624c88dd84ad53445ae0168f7add4a2b6f39460f8322ad679131df"
+  }
+}

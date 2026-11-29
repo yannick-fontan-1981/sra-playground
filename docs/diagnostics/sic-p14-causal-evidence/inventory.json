@@ -1,0 +1,170 @@
+{
+  "sourceSha": "b60df8f1c3d19de7f18245522e7129b07ffd5873",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2812,
+      "sha256": "b1e2c2cfe7a4812e6dc864834b91b09e5c5fc233cf524993cced27d47193aa9d"
+    },
+    {
+      "path": "correction/bounded-measurements.json",
+      "bytes": 24563,
+      "sha256": "ee53d4764a127bdf36f6454b5e59cf3be52dd22a5603f0bd48a8e0b10ca8b663"
+    },
+    {
+      "path": "correction/renewal.json",
+      "bytes": 84482,
+      "sha256": "ae361b5002ebb671e7952dd1064d10f95fb999ff78e2a452f97513ebd6c51342"
+    },
+    {
+      "path": "derived-analysis.json",
+      "bytes": 47833,
+      "sha256": "053771c6e0e0f99dd5f8bdcabf4aea6680aa4c829e68c2714fc5562d78bffae2"
+    },
+    {
+      "path": "development/corpus.jsonl.gz",
+      "bytes": 16332,
+      "sha256": "8d951062622297d9a3d09473956f367e5f72270ea25658217a335fcb7237feda"
+    },
+    {
+      "path": "development/manifest.json",
+      "bytes": 3148,
+      "sha256": "5732a313d4e99d2c89841369661d7e201aabb4b07c043ba0027df5f038431ae7"
+    },
+    {
+      "path": "development/report.json",
+      "bytes": 41213,
+      "sha256": "c64f7fd55f0ec60c002e46cd984f5a0b186b6663e5547f185354c32894e591fc"
+    },
+    {
+      "path": "development/report.md",
+      "bytes": 3029,
+      "sha256": "564d05a6c9187b2f10084999c24bb28c5d851c0243067318e9281101a4af0328"
+    },
+    {
+      "path": "development/results.jsonl.gz",
+      "bytes": 477652,
+      "sha256": "3040dd37eedb5b4fa581f50600a8060a07ff04cc81d911389d415ca1d238f475"
+    },
+    {
+      "path": "development/source.sha",
+      "bytes": 41,
+      "sha256": "4f5202908e24cff0cc9af0377df4a18134b2b1f1f1bbdf1e60756e77ff66af59"
+    },
+    {
+      "path": "native/base-EVAS/EVAS.jsonl.gz",
+      "bytes": 2612,
+      "sha256": "154a6ed708fb12f30ca5ae0147a0117285577419d8ba131ccfc9c9f6a1a0cc2b"
+    },
+    {
+      "path": "native/base-EVAS/EVAS.jsonl.levels.gz",
+      "bytes": 1077,
+      "sha256": "b3b55973e8c4e63aaf4e8f7746c3153b8f220e98000d7e3d1c65e10930f41a14"
+    },
+    {
+      "path": "native/base-EVAS/EVAS.log.gz",
+      "bytes": 169,
+      "sha256": "2e7869de3e10fc3549bd8b80f51bf75b9a476977ba07cdac5cf9401dd896ad0b"
+    },
+    {
+      "path": "native/base-EVAS/authorized-references.json",
+      "bytes": 79,
+      "sha256": "1e8785028e401b7d1795dbf595b682a40c7cebb243819733ff9dbda780673674"
+    },
+    {
+      "path": "native/base-EVAS/manifest.json",
+      "bytes": 7767,
+      "sha256": "5f0f1dd28dbd0b84af1880875128e793ba2d91832d64a4683da4a36e8c05f78e"
+    },
+    {
+      "path": "native/base-G50T/G50T.jsonl.gz",
+      "bytes": 5273,
+      "sha256": "28077fd84c5ad35d57d5d990f731a5d8ef8458fd671e453213003c59411e0327"
+    },
+    {
+      "path": "native/base-G50T/G50T.jsonl.levels.gz",
+      "bytes": 1460,
+      "sha256": "ce97ff07651ee26786f9bddd35704b0933f328ac6a6ff81631eac678c002f988"
+    },
+    {
+      "path": "native/base-G50T/G50T.log.gz",
+      "bytes": 215,
+      "sha256": "cf2a39f17378233b3313f22aa5e2a448fca91604a233d814c13f8003f223b18c"
+    },
+    {
+      "path": "native/base-G50T/authorized-references.json",
+      "bytes": 1435,
+      "sha256": "352a38bcd84e42fa6b3dd0d78f2ce605ab8dd5c23b65d9351d5379f8ae956d78"
+    },
+    {
+      "path": "native/base-G50T/manifest.json",
+      "bytes": 11454,
+      "sha256": "1b18a2942dd8f6984805f01d54adddda07006acd93596ef16c44e9012ad7dd92"
+    },
+    {
+      "path": "native/candidate-EVAS/EVAS.jsonl.gz",
+      "bytes": 2607,
+      "sha256": "4cc774f77dd9b4a060c5ceb86d7eed53685ed64eae0c4158e89516ba4256c44e"
+    },
+    {
+      "path": "native/candidate-EVAS/EVAS.jsonl.levels.gz",
+      "bytes": 1071,
+      "sha256": "af4ab57fd3a650e9e412ca3cda7fd1f6f0836f4896c52752611e12ac15678760"
+    },
+    {
+      "path": "native/candidate-EVAS/EVAS.log.gz",
+      "bytes": 169,
+      "sha256": "2e7869de3e10fc3549bd8b80f51bf75b9a476977ba07cdac5cf9401dd896ad0b"
+    },
+    {
+      "path": "native/candidate-EVAS/authorized-references.json",
+      "bytes": 79,
+      "sha256": "1e8785028e401b7d1795dbf595b682a40c7cebb243819733ff9dbda780673674"
+    },
+    {
+      "path": "native/candidate-EVAS/manifest.json",
+      "bytes": 7770,
+      "sha256": "6c0d9d64747b773ac9ef9aa34fb4c71227721ccd411a1011e43601c7b1b115b3"
+    },
+    {
+      "path": "native/candidate-G50T/G50T.jsonl.gz",
+      "bytes": 5278,
+      "sha256": "4c70f7aed673bac10e74ab61219b13846ef36c6b87233cb54b29b0fa31ebcf75"
+    },
+    {
+      "path": "native/candidate-G50T/G50T.jsonl.levels.gz",
+      "bytes": 1461,
+      "sha256": "6b8411820146abcc5d46d9485d909dd394b5e9cf4f8bd21f132ae36ab9065870"
+    },
+    {
+      "path": "native/candidate-G50T/G50T.log.gz",
+      "bytes": 215,
+      "sha256": "cf2a39f17378233b3313f22aa5e2a448fca91604a233d814c13f8003f223b18c"
+    },
+    {
+      "path": "native/candidate-G50T/authorized-references.json",
+      "bytes": 1435,
+      "sha256": "352a38bcd84e42fa6b3dd0d78f2ce605ab8dd5c23b65d9351d5379f8ae956d78"
+    },
+    {
+      "path": "native/candidate-G50T/manifest.json",
+      "bytes": 11464,
+      "sha256": "7e2879dda9af40f5664d025c17b5ea2639b55a95c2d435e2b27085b122b44acc"
+    },
+    {
+      "path": "validation/source.sha",
+      "bytes": 41,
+      "sha256": "4f5202908e24cff0cc9af0377df4a18134b2b1f1f1bbdf1e60756e77ff66af59"
+    },
+    {
+      "path": "validation/tests.txt",
+      "bytes": 7422,
+      "sha256": "47cdbce5377da6f330503d14b97774f78367e88b3184a69e6a1548c8a9c5e3d3"
+    },
+    {
+      "path": "workflow.json",
+      "bytes": 2912,
+      "sha256": "03b85985b1ef74003fe905b28667a5a0d107bb115fdc6b6e8d79bda0e87d2f20"
+    }
+  ]
+}

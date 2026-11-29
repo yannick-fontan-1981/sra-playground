@@ -1,0 +1,896 @@
+[
+  {
+    "id": "p14-ambiguous-bounded-0",
+    "originalBudget": {
+      "actions": 1,
+      "ticks": 96,
+      "states": 100000
+    },
+    "executed": {
+      "variant": "universal",
+      "world": 0,
+      "success": false,
+      "predictionsVerified": true,
+      "crossed": false,
+      "terminal": "RUNNING",
+      "officialSimulatedWins": 0,
+      "nativeVictories": 0,
+      "commands": 1,
+      "gameTicks": 2,
+      "wallMs": 13.150459999999981,
+      "expanded": 0,
+      "stopped": null,
+      "remaining": {
+        "actions": 0,
+        "ticks": 94,
+        "states": 100000
+      },
+      "causalKinds": [
+        "delay",
+        "expiry",
+        "held",
+        "next-command",
+        "periodic",
+        "queue",
+        "stages"
+      ],
+      "alternatives": 253,
+      "initialFrame": {
+        "ref": "t:0:c:0",
+        "time": 0,
+        "controllers": {
+          "xd169yw": 0,
+          "xc91de4": 0
+        },
+        "channels": {
+          "xd22gga": 0,
+          "x60rtw7": 0
+        },
+        "prepared": 0,
+        "status": "RUNNING",
+        "score": 0
+      },
+      "trace": [
+        {
+          "before": {
+            "ref": "t:0:c:0",
+            "time": 0,
+            "controllers": {
+              "xd169yw": 0,
+              "xc91de4": 0
+            },
+            "channels": {
+              "xd22gga": 0,
+              "x60rtw7": 0
+            },
+            "prepared": 0,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "decision": {
+            "action": "x4yunv9",
+            "mode": "prepare",
+            "reason": "preserve_preparation_when_the_finish_cannot_fit_the_remaining_budget",
+            "predictions": [],
+            "evidence": [
+              "t:0:c:0"
+            ],
+            "suspended": [],
+            "models": 349,
+            "causalKinds": [
+              "delay",
+              "expiry",
+              "held",
+              "next-command",
+              "periodic",
+              "queue",
+              "stages"
+            ],
+            "invalidations": [],
+            "observed": {
+              "ref": "t:0:c:0",
+              "time": 0,
+              "controllers": {
+                "xd169yw": 0,
+                "xc91de4": 0
+              },
+              "channels": {
+                "xd22gga": 0,
+                "x60rtw7": 0
+              },
+              "prepared": 0,
+              "status": "RUNNING",
+              "score": 0
+            },
+            "remaining": {
+              "actions": 1,
+              "ticks": 96,
+              "states": 100000
+            },
+            "missingMeasurement": {
+              "compatibleCauses": [
+                "delay",
+                "expiry",
+                "held",
+                "next-command",
+                "periodic",
+                "queue",
+                "stages"
+              ],
+              "experiment": null,
+              "note": "cause remains conditional until an executed discriminating return; a safe common route may already exist"
+            },
+            "composition": {
+              "primitive": "P09",
+              "commands": [],
+              "explored": 0,
+              "preserves": [
+                "controllers_as_projected",
+                "observed_preparation",
+                "all_crossing_ticks_open"
+              ]
+            }
+          },
+          "receipt": {
+            "action": "x4yunv9",
+            "kind": "prepare",
+            "start": 0,
+            "end": 2,
+            "accepted": true,
+            "crossing": null
+          },
+          "frames": [
+            {
+              "ref": "t:1:c:1",
+              "time": 1,
+              "controllers": {
+                "xd169yw": 0,
+                "xc91de4": 0
+              },
+              "channels": {
+                "xd22gga": 0,
+                "x60rtw7": 0
+              },
+              "prepared": 0,
+              "status": "RUNNING",
+              "score": 0
+            },
+            {
+              "ref": "t:2:c:1",
+              "time": 2,
+              "controllers": {
+                "xd169yw": 0,
+                "xc91de4": 0
+              },
+              "channels": {
+                "xd22gga": 0,
+                "x60rtw7": 0
+              },
+              "prepared": 1,
+              "status": "RUNNING",
+              "score": 0
+            }
+          ],
+          "after": {
+            "ref": "t:2:c:1",
+            "time": 2,
+            "controllers": {
+              "xd169yw": 0,
+              "xc91de4": 0
+            },
+            "channels": {
+              "xd22gga": 0,
+              "x60rtw7": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        }
+      ],
+      "audit": {
+        "valid": true,
+        "executionValid": true,
+        "evidenceValid": true,
+        "success": false,
+        "supportedSuccess": false,
+        "officialWins": 0,
+        "nativeVictories": 0,
+        "commands": 1,
+        "ticks": 2,
+        "crossings": 0,
+        "unsafeCrossings": 0,
+        "observations": 3,
+        "verifiedReturns": 2,
+        "preparationsWhileWaiting": 1,
+        "actualRisksAvoided": 0,
+        "risksAvoided": [],
+        "missedWindows": 0,
+        "windows": [],
+        "unusedOpenWindowAtEnd": false,
+        "firstUsefulPrediction": null,
+        "predictions": [],
+        "predictionErrors": [],
+        "evidenceErrors": [],
+        "firstViolation": null,
+        "firstExecutionViolation": null,
+        "finalFrame": {
+          "time": 2,
+          "controllers": {
+            "xd169yw": 0,
+            "xc91de4": 0
+          },
+          "channels": {
+            "xd22gga": 0,
+            "x60rtw7": 0
+          },
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0,
+          "ref": "t:2:c:1"
+        },
+        "checkpointHash": "9f9cb9d205144f54f1b01192baf4dbfa79b647512a4ace9615bec2ebcd726a04",
+        "finalState": {
+          "worldIndex": 0,
+          "time": 2,
+          "actions": 1,
+          "controllers": [
+            0,
+            0
+          ],
+          "prepared": 1,
+          "status": "RUNNING",
+          "score": 0,
+          "gate": 0,
+          "stage": 0,
+          "triggeredAt": null,
+          "heldSince": null,
+          "expiresAt": null,
+          "queue": [],
+          "armed": false
+        }
+      },
+      "traceHash": "589be8be24734fb43318c43453dd07522b827ca86b88b623e9a57c25c14729a8"
+    },
+    "withinOriginalBudget": {
+      "distinguishable": false,
+      "indiscernibleWithinBudget": true,
+      "reason": "no-safe-distinguishing-measure-within-budget",
+      "explored": 1,
+      "generated": 1,
+      "missingMeasure": "An additional safe response after a different timing or controller intervention is required.",
+      "safeWork": {
+        "actions": [],
+        "prepared": 1,
+        "commands": 0,
+        "remainingActions": 0,
+        "remainingTicks": 94
+      }
+    },
+    "proposedOutsideOriginalBudget": {
+      "executed": false,
+      "reason": "explanatory missing measurement only",
+      "additionalBudget": {
+        "actions": 4,
+        "ticks": 8
+      },
+      "experiment": {
+        "distinguishable": true,
+        "actions": [
+          "xin130",
+          "x120zja"
+        ],
+        "commands": 2,
+        "ticks": 3,
+        "explored": 3,
+        "generated": 10,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x60rtw7\":0,\"xd22gga\":1},\"controllers\":{\"xc91de4\":1,\"xd169yw\":0},\"prepared\":1,\"ref\":\"t:4:c:3\",\"score\":0,\"status\":\"RUNNING\",\"time\":4},{\"channels\":{\"x60rtw7\":0,\"xd22gga\":1},\"controllers\":{\"xc91de4\":1,\"xd169yw\":0},\"prepared\":1,\"ref\":\"t:5:c:3\",\"score\":0,\"status\":\"RUNNING\",\"time\":5}],\"receipt\":{\"accepted\":true,\"action\":\"x120zja\",\"crossing\":null,\"end\":5,\"kind\":\"wait\",\"start\":3}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x60rtw7\":0,\"xd22gga\":0},\"controllers\":{\"xc91de4\":1,\"xd169yw\":0},\"prepared\":1,\"ref\":\"t:4:c:3\",\"score\":0,\"status\":\"RUNNING\",\"time\":4},{\"channels\":{\"x60rtw7\":0,\"xd22gga\":0},\"controllers\":{\"xc91de4\":1,\"xd169yw\":0},\"prepared\":1,\"ref\":\"t:5:c:3\",\"score\":0,\"status\":\"RUNNING\",\"time\":5}],\"receipt\":{\"accepted\":true,\"action\":\"x120zja\",\"crossing\":null,\"end\":5,\"kind\":\"wait\",\"start\":3}}"
+          }
+        ]
+      },
+      "commands": [
+        {
+          "id": "xin130",
+          "kind": "set",
+          "control": "xc91de4",
+          "value": 1,
+          "duration": 1
+        },
+        {
+          "id": "x120zja",
+          "kind": "wait",
+          "duration": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "p14-ambiguous-bounded-1",
+    "originalBudget": {
+      "actions": 48,
+      "ticks": 5,
+      "states": 100000
+    },
+    "executed": {
+      "variant": "universal",
+      "world": 0,
+      "success": false,
+      "predictionsVerified": true,
+      "crossed": false,
+      "terminal": "RUNNING",
+      "officialSimulatedWins": 0,
+      "nativeVictories": 0,
+      "commands": 3,
+      "gameTicks": 5,
+      "wallMs": 15.654308000000015,
+      "expanded": 7,
+      "stopped": null,
+      "remaining": {
+        "actions": 45,
+        "ticks": 0,
+        "states": 99993
+      },
+      "causalKinds": [
+        "delay",
+        "expiry",
+        "held",
+        "next-command",
+        "periodic",
+        "queue",
+        "stages"
+      ],
+      "alternatives": 133,
+      "initialFrame": {
+        "ref": "t:0:c:0",
+        "time": 0,
+        "controllers": {
+          "x1m5p2b": 0,
+          "xexlpka": 0
+        },
+        "channels": {
+          "xgemuzk": 0,
+          "x8haqyg": 0
+        },
+        "prepared": 0,
+        "status": "RUNNING",
+        "score": 0
+      },
+      "trace": [
+        {
+          "before": {
+            "ref": "t:0:c:0",
+            "time": 0,
+            "controllers": {
+              "x1m5p2b": 0,
+              "xexlpka": 0
+            },
+            "channels": {
+              "xgemuzk": 0,
+              "x8haqyg": 0
+            },
+            "prepared": 0,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "decision": {
+            "action": "x8li698",
+            "mode": "prepare",
+            "reason": "preserve_preparation_when_the_finish_cannot_fit_the_remaining_budget",
+            "predictions": [],
+            "evidence": [
+              "t:0:c:0"
+            ],
+            "suspended": [],
+            "models": 349,
+            "causalKinds": [
+              "delay",
+              "expiry",
+              "held",
+              "next-command",
+              "periodic",
+              "queue",
+              "stages"
+            ],
+            "invalidations": [],
+            "observed": {
+              "ref": "t:0:c:0",
+              "time": 0,
+              "controllers": {
+                "x1m5p2b": 0,
+                "xexlpka": 0
+              },
+              "channels": {
+                "xgemuzk": 0,
+                "x8haqyg": 0
+              },
+              "prepared": 0,
+              "status": "RUNNING",
+              "score": 0
+            },
+            "remaining": {
+              "actions": 48,
+              "ticks": 5,
+              "states": 100000
+            },
+            "missingMeasurement": {
+              "compatibleCauses": [
+                "delay",
+                "expiry",
+                "held",
+                "next-command",
+                "periodic",
+                "queue",
+                "stages"
+              ],
+              "experiment": null,
+              "note": "cause remains conditional until an executed discriminating return; a safe common route may already exist"
+            },
+            "composition": {
+              "primitive": "P09",
+              "commands": [],
+              "explored": 0,
+              "preserves": [
+                "controllers_as_projected",
+                "observed_preparation",
+                "all_crossing_ticks_open"
+              ]
+            }
+          },
+          "receipt": {
+            "action": "x8li698",
+            "kind": "prepare",
+            "start": 0,
+            "end": 2,
+            "accepted": true,
+            "crossing": null
+          },
+          "frames": [
+            {
+              "ref": "t:1:c:1",
+              "time": 1,
+              "controllers": {
+                "x1m5p2b": 0,
+                "xexlpka": 0
+              },
+              "channels": {
+                "xgemuzk": 0,
+                "x8haqyg": 0
+              },
+              "prepared": 0,
+              "status": "RUNNING",
+              "score": 0
+            },
+            {
+              "ref": "t:2:c:1",
+              "time": 2,
+              "controllers": {
+                "x1m5p2b": 0,
+                "xexlpka": 0
+              },
+              "channels": {
+                "xgemuzk": 0,
+                "x8haqyg": 0
+              },
+              "prepared": 1,
+              "status": "RUNNING",
+              "score": 0
+            }
+          ],
+          "after": {
+            "ref": "t:2:c:1",
+            "time": 2,
+            "controllers": {
+              "x1m5p2b": 0,
+              "xexlpka": 0
+            },
+            "channels": {
+              "xgemuzk": 0,
+              "x8haqyg": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          }
+        },
+        {
+          "before": {
+            "ref": "t:2:c:1",
+            "time": 2,
+            "controllers": {
+              "x1m5p2b": 0,
+              "xexlpka": 0
+            },
+            "channels": {
+              "xgemuzk": 0,
+              "x8haqyg": 0
+            },
+            "prepared": 1,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "decision": {
+            "action": "x8li698",
+            "mode": "prepare",
+            "reason": "preserve_preparation_when_the_finish_cannot_fit_the_remaining_budget",
+            "predictions": [],
+            "evidence": [
+              "t:0:c:0",
+              "t:1:c:1",
+              "t:2:c:1"
+            ],
+            "suspended": [],
+            "models": 253,
+            "causalKinds": [
+              "delay",
+              "expiry",
+              "held",
+              "next-command",
+              "periodic",
+              "queue",
+              "stages"
+            ],
+            "invalidations": [],
+            "observed": {
+              "ref": "t:2:c:1",
+              "time": 2,
+              "controllers": {
+                "x1m5p2b": 0,
+                "xexlpka": 0
+              },
+              "channels": {
+                "xgemuzk": 0,
+                "x8haqyg": 0
+              },
+              "prepared": 1,
+              "status": "RUNNING",
+              "score": 0
+            },
+            "remaining": {
+              "actions": 47,
+              "ticks": 3,
+              "states": 100000
+            },
+            "missingMeasurement": {
+              "compatibleCauses": [
+                "delay",
+                "expiry",
+                "held",
+                "next-command",
+                "periodic",
+                "queue",
+                "stages"
+              ],
+              "experiment": null,
+              "note": "cause remains conditional until an executed discriminating return; a safe common route may already exist"
+            },
+            "composition": {
+              "primitive": "P09",
+              "commands": [],
+              "explored": 0,
+              "preserves": [
+                "controllers_as_projected",
+                "observed_preparation",
+                "all_crossing_ticks_open"
+              ]
+            }
+          },
+          "receipt": {
+            "action": "x8li698",
+            "kind": "prepare",
+            "start": 2,
+            "end": 4,
+            "accepted": true,
+            "crossing": null
+          },
+          "frames": [
+            {
+              "ref": "t:3:c:2",
+              "time": 3,
+              "controllers": {
+                "x1m5p2b": 0,
+                "xexlpka": 0
+              },
+              "channels": {
+                "xgemuzk": 0,
+                "x8haqyg": 0
+              },
+              "prepared": 1,
+              "status": "RUNNING",
+              "score": 0
+            },
+            {
+              "ref": "t:4:c:2",
+              "time": 4,
+              "controllers": {
+                "x1m5p2b": 0,
+                "xexlpka": 0
+              },
+              "channels": {
+                "xgemuzk": 0,
+                "x8haqyg": 0
+              },
+              "prepared": 2,
+              "status": "RUNNING",
+              "score": 0
+            }
+          ],
+          "after": {
+            "ref": "t:4:c:2",
+            "time": 4,
+            "controllers": {
+              "x1m5p2b": 0,
+              "xexlpka": 0
+            },
+            "channels": {
+              "xgemuzk": 0,
+              "x8haqyg": 0
+            },
+            "prepared": 2,
+            "status": "RUNNING",
+            "score": 0
+          }
+        },
+        {
+          "before": {
+            "ref": "t:4:c:2",
+            "time": 4,
+            "controllers": {
+              "x1m5p2b": 0,
+              "xexlpka": 0
+            },
+            "channels": {
+              "xgemuzk": 0,
+              "x8haqyg": 0
+            },
+            "prepared": 2,
+            "status": "RUNNING",
+            "score": 0
+          },
+          "decision": {
+            "action": "xbffvhr",
+            "mode": "experiment",
+            "reason": "separate_compatible_temporal_causes",
+            "predictions": [],
+            "evidence": [
+              "t:0:c:0",
+              "t:1:c:1",
+              "t:2:c:1",
+              "t:3:c:2",
+              "t:4:c:2"
+            ],
+            "suspended": [],
+            "models": 181,
+            "causalKinds": [
+              "delay",
+              "expiry",
+              "held",
+              "next-command",
+              "periodic",
+              "queue",
+              "stages"
+            ],
+            "invalidations": [],
+            "observed": {
+              "ref": "t:4:c:2",
+              "time": 4,
+              "controllers": {
+                "x1m5p2b": 0,
+                "xexlpka": 0
+              },
+              "channels": {
+                "xgemuzk": 0,
+                "x8haqyg": 0
+              },
+              "prepared": 2,
+              "status": "RUNNING",
+              "score": 0
+            },
+            "remaining": {
+              "actions": 46,
+              "ticks": 1,
+              "states": 100000
+            },
+            "missingMeasurement": {
+              "compatibleCauses": [
+                "delay",
+                "expiry",
+                "held",
+                "next-command",
+                "periodic",
+                "queue",
+                "stages"
+              ],
+              "experiment": {
+                "firstCommand": "xbffvhr",
+                "earliestDiscriminatingReturn": 5
+              },
+              "note": "cause remains conditional until an executed discriminating return; a safe common route may already exist"
+            },
+            "composition": {
+              "primitive": "P09",
+              "commands": [],
+              "explored": 0,
+              "preserves": [
+                "controllers_as_projected",
+                "observed_preparation",
+                "all_crossing_ticks_open"
+              ]
+            }
+          },
+          "receipt": {
+            "action": "xbffvhr",
+            "kind": "set",
+            "start": 4,
+            "end": 5,
+            "accepted": true,
+            "crossing": null
+          },
+          "frames": [
+            {
+              "ref": "t:5:c:3",
+              "time": 5,
+              "controllers": {
+                "x1m5p2b": 1,
+                "xexlpka": 0
+              },
+              "channels": {
+                "xgemuzk": 0,
+                "x8haqyg": 0
+              },
+              "prepared": 2,
+              "status": "RUNNING",
+              "score": 0
+            }
+          ],
+          "after": {
+            "ref": "t:5:c:3",
+            "time": 5,
+            "controllers": {
+              "x1m5p2b": 1,
+              "xexlpka": 0
+            },
+            "channels": {
+              "xgemuzk": 0,
+              "x8haqyg": 0
+            },
+            "prepared": 2,
+            "status": "RUNNING",
+            "score": 0
+          }
+        }
+      ],
+      "audit": {
+        "valid": true,
+        "executionValid": true,
+        "evidenceValid": true,
+        "success": false,
+        "supportedSuccess": false,
+        "officialWins": 0,
+        "nativeVictories": 0,
+        "commands": 3,
+        "ticks": 5,
+        "crossings": 0,
+        "unsafeCrossings": 0,
+        "observations": 6,
+        "verifiedReturns": 5,
+        "preparationsWhileWaiting": 2,
+        "actualRisksAvoided": 0,
+        "risksAvoided": [],
+        "missedWindows": 0,
+        "windows": [],
+        "unusedOpenWindowAtEnd": false,
+        "firstUsefulPrediction": null,
+        "predictions": [],
+        "predictionErrors": [],
+        "evidenceErrors": [],
+        "firstViolation": null,
+        "firstExecutionViolation": null,
+        "finalFrame": {
+          "time": 5,
+          "controllers": {
+            "x1m5p2b": 1,
+            "xexlpka": 0
+          },
+          "channels": {
+            "xgemuzk": 0,
+            "x8haqyg": 0
+          },
+          "prepared": 2,
+          "status": "RUNNING",
+          "score": 0,
+          "ref": "t:5:c:3"
+        },
+        "checkpointHash": "d958566893460f002ec3a585fd72b73584d240982b727ae8a32107030219f99f",
+        "finalState": {
+          "worldIndex": 0,
+          "time": 5,
+          "actions": 3,
+          "controllers": [
+            1,
+            0
+          ],
+          "prepared": 2,
+          "status": "RUNNING",
+          "score": 0,
+          "gate": 0,
+          "stage": 0,
+          "triggeredAt": null,
+          "heldSince": null,
+          "expiresAt": null,
+          "queue": [],
+          "armed": false
+        }
+      },
+      "traceHash": "0696e9fe0eecd49d1d24bf1e112d8b8778f2b10a3ac96af3a064084a435c9eb7"
+    },
+    "withinOriginalBudget": {
+      "distinguishable": false,
+      "indiscernibleWithinBudget": true,
+      "reason": "no-safe-distinguishing-measure-within-budget",
+      "explored": 1,
+      "generated": 1,
+      "missingMeasure": "An additional safe response after a different timing or controller intervention is required.",
+      "safeWork": {
+        "actions": [],
+        "prepared": 2,
+        "commands": 0,
+        "remainingActions": 45,
+        "remainingTicks": 0
+      }
+    },
+    "proposedOutsideOriginalBudget": {
+      "executed": false,
+      "reason": "explanatory missing measurement only",
+      "additionalBudget": {
+        "actions": 4,
+        "ticks": 8
+      },
+      "experiment": {
+        "distinguishable": true,
+        "actions": [
+          "x8ewqg3",
+          "xbffvhr"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 5,
+        "generated": 12,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x8haqyg\":0,\"xgemuzk\":0},\"controllers\":{\"x1m5p2b\":1,\"xexlpka\":1},\"prepared\":2,\"ref\":\"t:7:c:5\",\"score\":0,\"status\":\"RUNNING\",\"time\":7}],\"receipt\":{\"accepted\":true,\"action\":\"xbffvhr\",\"crossing\":null,\"end\":7,\"kind\":\"set\",\"start\":6}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x8haqyg\":0,\"xgemuzk\":1},\"controllers\":{\"x1m5p2b\":1,\"xexlpka\":1},\"prepared\":2,\"ref\":\"t:7:c:5\",\"score\":0,\"status\":\"RUNNING\",\"time\":7}],\"receipt\":{\"accepted\":true,\"action\":\"xbffvhr\",\"crossing\":null,\"end\":7,\"kind\":\"set\",\"start\":6}}"
+          }
+        ]
+      },
+      "commands": [
+        {
+          "id": "x8ewqg3",
+          "kind": "set",
+          "control": "xexlpka",
+          "value": 1,
+          "duration": 1
+        },
+        {
+          "id": "xbffvhr",
+          "kind": "set",
+          "control": "x1m5p2b",
+          "value": 1,
+          "duration": 1
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,1252 @@
+{
+  "scope": "generated component execution; prototype V0 is not frozen full native SIC",
+  "count": 84,
+  "negativeCount": 14,
+  "worlds": 96,
+  "certified": 84,
+  "diagnosticsProvedInfeasible": 14,
+  "variants": {
+    "optimistic-v0": {
+      "situations": 84,
+      "worlds": 96,
+      "successfulSituations": 80,
+      "verifiedCrossings": 92,
+      "officialSimulatedWins": 92,
+      "nativeVictories": 0,
+      "failedCrossings": 4,
+      "predictionRefutations": 497,
+      "evidenceViolations": 0,
+      "replayMismatches": 0,
+      "executedFutureValues": 1059,
+      "verifiedFutureValues": 562,
+      "firstUsefulPrediction": {
+        "count": 96,
+        "minimum": 0,
+        "median": 0,
+        "maximum": 6,
+        "mean": 0.3125
+      },
+      "missedWindows": 5,
+      "actualRisksAvoided": 569,
+      "episodesWithAvoidedRisk": 94,
+      "preparationsWhileWaiting": 187,
+      "suspendedThenCrossed": 90,
+      "unresolvedCausalClassAtFinish": 74,
+      "commands": 915,
+      "gameTicks": 1059,
+      "wallMs": 2509.0178599999986,
+      "searchStates": 41724,
+      "maxCommands": 17,
+      "maxGameTicks": 20,
+      "maxSearchStates": 1609
+    },
+    "universal": {
+      "situations": 84,
+      "worlds": 96,
+      "successfulSituations": 84,
+      "verifiedCrossings": 96,
+      "officialSimulatedWins": 96,
+      "nativeVictories": 0,
+      "failedCrossings": 0,
+      "predictionRefutations": 0,
+      "evidenceViolations": 0,
+      "replayMismatches": 0,
+      "executedFutureValues": 318,
+      "verifiedFutureValues": 318,
+      "firstUsefulPrediction": {
+        "count": 96,
+        "minimum": 1,
+        "median": 7,
+        "maximum": 17,
+        "mean": 7.385416666666667
+      },
+      "missedWindows": 27,
+      "actualRisksAvoided": 203,
+      "episodesWithAvoidedRisk": 53,
+      "preparationsWhileWaiting": 127,
+      "suspendedThenCrossed": 53,
+      "unresolvedCausalClassAtFinish": 47,
+      "commands": 899,
+      "gameTicks": 1043,
+      "wallMs": 21741.23077200001,
+      "searchStates": 84456,
+      "maxCommands": 20,
+      "maxGameTicks": 24,
+      "maxSearchStates": 2195
+    }
+  },
+  "diagnostics": {
+    "optimistic-v0": {
+      "situations": 14,
+      "worlds": 16,
+      "successfulSituations": 0,
+      "verifiedCrossings": 0,
+      "officialSimulatedWins": 0,
+      "nativeVictories": 0,
+      "failedCrossings": 0,
+      "predictionRefutations": 9,
+      "evidenceViolations": 0,
+      "replayMismatches": 0,
+      "executedFutureValues": 60,
+      "verifiedFutureValues": 51,
+      "firstUsefulPrediction": {
+        "count": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "mean": null
+      },
+      "missedWindows": 0,
+      "actualRisksAvoided": 0,
+      "episodesWithAvoidedRisk": 0,
+      "preparationsWhileWaiting": 28,
+      "suspendedThenCrossed": 0,
+      "unresolvedCausalClassAtFinish": 0,
+      "commands": 36,
+      "gameTicks": 60,
+      "wallMs": 47.90619499999684,
+      "searchStates": 66,
+      "maxCommands": 4,
+      "maxGameTicks": 7,
+      "maxSearchStates": 11
+    },
+    "universal": {
+      "situations": 14,
+      "worlds": 16,
+      "successfulSituations": 0,
+      "verifiedCrossings": 0,
+      "officialSimulatedWins": 0,
+      "nativeVictories": 0,
+      "failedCrossings": 0,
+      "predictionRefutations": 0,
+      "evidenceViolations": 0,
+      "replayMismatches": 0,
+      "executedFutureValues": 0,
+      "verifiedFutureValues": 0,
+      "firstUsefulPrediction": {
+        "count": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "mean": null
+      },
+      "missedWindows": 0,
+      "actualRisksAvoided": 0,
+      "episodesWithAvoidedRisk": 0,
+      "preparationsWhileWaiting": 28,
+      "suspendedThenCrossed": 0,
+      "unresolvedCausalClassAtFinish": 0,
+      "commands": 36,
+      "gameTicks": 60,
+      "wallMs": 67.32944399999997,
+      "searchStates": 42,
+      "maxCommands": 4,
+      "maxGameTicks": 7,
+      "maxSearchStates": 7
+    }
+  },
+  "byFamily": {
+    "delay": {
+      "name": "Effet différé après relâchement",
+      "optimistic-v0": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 60,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 124,
+        "verifiedFutureValues": 64,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 0,
+          "median": 0,
+          "maximum": 0,
+          "mean": 0
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 77,
+        "episodesWithAvoidedRisk": 12,
+        "preparationsWhileWaiting": 21,
+        "suspendedThenCrossed": 12,
+        "unresolvedCausalClassAtFinish": 12,
+        "commands": 110,
+        "gameTicks": 124,
+        "wallMs": 242.75821500000018,
+        "searchStates": 4534,
+        "maxCommands": 16,
+        "maxGameTicks": 16,
+        "maxSearchStates": 1327
+      },
+      "universal": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 0,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 20,
+        "verifiedFutureValues": 20,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 6,
+          "median": 12,
+          "maximum": 15,
+          "mean": 10.75
+        },
+        "missedWindows": 9,
+        "actualRisksAvoided": 51,
+        "episodesWithAvoidedRisk": 10,
+        "preparationsWhileWaiting": 20,
+        "suspendedThenCrossed": 10,
+        "unresolvedCausalClassAtFinish": 10,
+        "commands": 136,
+        "gameTicks": 150,
+        "wallMs": 3477.832744000001,
+        "searchStates": 15066,
+        "maxCommands": 14,
+        "maxGameTicks": 17,
+        "maxSearchStates": 1741
+      }
+    },
+    "held": {
+      "name": "Maintien requis et révocation",
+      "optimistic-v0": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 80,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 161,
+        "verifiedFutureValues": 81,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 0,
+          "median": 0,
+          "maximum": 0,
+          "mean": 0
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 102,
+        "episodesWithAvoidedRisk": 12,
+        "preparationsWhileWaiting": 23,
+        "suspendedThenCrossed": 12,
+        "unresolvedCausalClassAtFinish": 12,
+        "commands": 137,
+        "gameTicks": 161,
+        "wallMs": 393.7354380000007,
+        "searchStates": 7929,
+        "maxCommands": 17,
+        "maxGameTicks": 20,
+        "maxSearchStates": 1456
+      },
+      "universal": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 0,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 34,
+        "verifiedFutureValues": 34,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 7,
+          "median": 9,
+          "maximum": 13,
+          "mean": 9.25
+        },
+        "missedWindows": 6,
+        "actualRisksAvoided": 31,
+        "episodesWithAvoidedRisk": 7,
+        "preparationsWhileWaiting": 20,
+        "suspendedThenCrossed": 7,
+        "unresolvedCausalClassAtFinish": 9,
+        "commands": 124,
+        "gameTicks": 148,
+        "wallMs": 2545.436498000001,
+        "searchStates": 12849,
+        "maxCommands": 19,
+        "maxGameTicks": 20,
+        "maxSearchStates": 2195
+      }
+    },
+    "periodic": {
+      "name": "Fenêtre périodique autonome",
+      "optimistic-v0": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 42,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 110,
+        "verifiedFutureValues": 68,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 0,
+          "median": 2,
+          "maximum": 6,
+          "mean": 2.5
+        },
+        "missedWindows": 5,
+        "actualRisksAvoided": 51,
+        "episodesWithAvoidedRisk": 10,
+        "preparationsWhileWaiting": 10,
+        "suspendedThenCrossed": 10,
+        "unresolvedCausalClassAtFinish": 2,
+        "commands": 96,
+        "gameTicks": 110,
+        "wallMs": 554.2677619999995,
+        "searchStates": 5692,
+        "maxCommands": 17,
+        "maxGameTicks": 18,
+        "maxSearchStates": 1609
+      },
+      "universal": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 0,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 44,
+        "verifiedFutureValues": 44,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 4,
+          "median": 6,
+          "maximum": 9,
+          "mean": 6.25
+        },
+        "missedWindows": 5,
+        "actualRisksAvoided": 57,
+        "episodesWithAvoidedRisk": 11,
+        "preparationsWhileWaiting": 7,
+        "suspendedThenCrossed": 11,
+        "unresolvedCausalClassAtFinish": 0,
+        "commands": 116,
+        "gameTicks": 130,
+        "wallMs": 1467.6803470000007,
+        "searchStates": 9856,
+        "maxCommands": 17,
+        "maxGameTicks": 18,
+        "maxSearchStates": 1397
+      }
+    },
+    "expiry": {
+      "name": "Expiration depuis création ou renouvellement",
+      "optimistic-v0": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 63,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 120,
+        "verifiedFutureValues": 57,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 0,
+          "median": 0,
+          "maximum": 0,
+          "mean": 0
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 68,
+        "episodesWithAvoidedRisk": 12,
+        "preparationsWhileWaiting": 26,
+        "suspendedThenCrossed": 12,
+        "unresolvedCausalClassAtFinish": 12,
+        "commands": 106,
+        "gameTicks": 120,
+        "wallMs": 239.58368799999948,
+        "searchStates": 3596,
+        "maxCommands": 13,
+        "maxGameTicks": 16,
+        "maxSearchStates": 524
+      },
+      "universal": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 0,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 43,
+        "verifiedFutureValues": 43,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 5,
+          "median": 6,
+          "maximum": 7,
+          "mean": 6.333333333333333
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 12,
+        "episodesWithAvoidedRisk": 12,
+        "preparationsWhileWaiting": 10,
+        "suspendedThenCrossed": 12,
+        "unresolvedCausalClassAtFinish": 1,
+        "commands": 105,
+        "gameTicks": 119,
+        "wallMs": 3037.1027620000004,
+        "searchStates": 10716,
+        "maxCommands": 10,
+        "maxGameTicks": 13,
+        "maxSearchStates": 1122
+      }
+    },
+    "queue": {
+      "name": "File de deux contrôleurs",
+      "optimistic-v0": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 22,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 102,
+        "verifiedFutureValues": 80,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 0,
+          "median": 0,
+          "maximum": 0,
+          "mean": 0
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 34,
+        "episodesWithAvoidedRisk": 12,
+        "preparationsWhileWaiting": 31,
+        "suspendedThenCrossed": 12,
+        "unresolvedCausalClassAtFinish": 12,
+        "commands": 77,
+        "gameTicks": 102,
+        "wallMs": 185.85359599999964,
+        "searchStates": 2155,
+        "maxCommands": 8,
+        "maxGameTicks": 12,
+        "maxSearchStates": 236
+      },
+      "universal": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 0,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 46,
+        "verifiedFutureValues": 46,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 6,
+          "median": 8,
+          "maximum": 11,
+          "mean": 7.416666666666667
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 7,
+        "episodesWithAvoidedRisk": 3,
+        "preparationsWhileWaiting": 18,
+        "suspendedThenCrossed": 3,
+        "unresolvedCausalClassAtFinish": 4,
+        "commands": 110,
+        "gameTicks": 135,
+        "wallMs": 2299.8461740000007,
+        "searchStates": 10657,
+        "maxCommands": 14,
+        "maxGameTicks": 17,
+        "maxSearchStates": 1296
+      }
+    },
+    "stages": {
+      "name": "Visibilité partielle et états intermédiaires",
+      "optimistic-v0": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 8,
+        "verifiedCrossings": 8,
+        "officialSimulatedWins": 8,
+        "nativeVictories": 0,
+        "failedCrossings": 4,
+        "predictionRefutations": 40,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 107,
+        "verifiedFutureValues": 67,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 0,
+          "median": 0,
+          "maximum": 0,
+          "mean": 0
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 56,
+        "episodesWithAvoidedRisk": 12,
+        "preparationsWhileWaiting": 24,
+        "suspendedThenCrossed": 8,
+        "unresolvedCausalClassAtFinish": 0,
+        "commands": 92,
+        "gameTicks": 107,
+        "wallMs": 211.49509599999993,
+        "searchStates": 2363,
+        "maxCommands": 14,
+        "maxGameTicks": 15,
+        "maxSearchStates": 402
+      },
+      "universal": {
+        "situations": 12,
+        "worlds": 12,
+        "successfulSituations": 12,
+        "verifiedCrossings": 12,
+        "officialSimulatedWins": 12,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 0,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 70,
+        "verifiedFutureValues": 70,
+        "firstUsefulPrediction": {
+          "count": 12,
+          "minimum": 1,
+          "median": 3,
+          "maximum": 3,
+          "mean": 2.5
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 0,
+        "episodesWithAvoidedRisk": 0,
+        "preparationsWhileWaiting": 12,
+        "suspendedThenCrossed": 0,
+        "unresolvedCausalClassAtFinish": 0,
+        "commands": 85,
+        "gameTicks": 100,
+        "wallMs": 2365.9518679999987,
+        "searchStates": 4273,
+        "maxCommands": 9,
+        "maxGameTicks": 11,
+        "maxSearchStates": 436
+      }
+    },
+    "ambiguous": {
+      "name": "Délai ou commande active suivante",
+      "optimistic-v0": {
+        "situations": 12,
+        "worlds": 24,
+        "successfulSituations": 12,
+        "verifiedCrossings": 24,
+        "officialSimulatedWins": 24,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 190,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 335,
+        "verifiedFutureValues": 145,
+        "firstUsefulPrediction": {
+          "count": 24,
+          "minimum": 0,
+          "median": 0,
+          "maximum": 0,
+          "mean": 0
+        },
+        "missedWindows": 0,
+        "actualRisksAvoided": 181,
+        "episodesWithAvoidedRisk": 24,
+        "preparationsWhileWaiting": 52,
+        "suspendedThenCrossed": 24,
+        "unresolvedCausalClassAtFinish": 24,
+        "commands": 297,
+        "gameTicks": 335,
+        "wallMs": 681.3240649999988,
+        "searchStates": 15455,
+        "maxCommands": 17,
+        "maxGameTicks": 18,
+        "maxSearchStates": 1438
+      },
+      "universal": {
+        "situations": 12,
+        "worlds": 24,
+        "successfulSituations": 12,
+        "verifiedCrossings": 24,
+        "officialSimulatedWins": 24,
+        "nativeVictories": 0,
+        "failedCrossings": 0,
+        "predictionRefutations": 0,
+        "evidenceViolations": 0,
+        "replayMismatches": 0,
+        "executedFutureValues": 61,
+        "verifiedFutureValues": 61,
+        "firstUsefulPrediction": {
+          "count": 24,
+          "minimum": 6,
+          "median": 7,
+          "maximum": 17,
+          "mean": 8.291666666666666
+        },
+        "missedWindows": 7,
+        "actualRisksAvoided": 45,
+        "episodesWithAvoidedRisk": 10,
+        "preparationsWhileWaiting": 40,
+        "suspendedThenCrossed": 10,
+        "unresolvedCausalClassAtFinish": 23,
+        "commands": 223,
+        "gameTicks": 261,
+        "wallMs": 6547.380378999998,
+        "searchStates": 21039,
+        "maxCommands": 20,
+        "maxGameTicks": 24,
+        "maxSearchStates": 1716
+      }
+    }
+  },
+  "firstDifferences": 80,
+  "ablations": {
+    "attemptedWorlds": 96,
+    "attempts": 665,
+    "changed": 77,
+    "invalid": 0,
+    "noChange": 19,
+    "families": [
+      "ambiguous",
+      "delay",
+      "expiry",
+      "held",
+      "periodic",
+      "queue",
+      "stages"
+    ],
+    "preservedAccess": 77,
+    "resumedCrossing": 77,
+    "extraCommands": {
+      "count": 77,
+      "minimum": 0,
+      "median": 3,
+      "maximum": 11,
+      "mean": 3.038961038961039
+    }
+  },
+  "invariance": {
+    "checked": 84,
+    "failed": 0
+  },
+  "pairedSituations": [
+    {
+      "id": "p14-ambiguous-development-0",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "xcw7gdy",
+          "xg7e666"
+        ],
+        "commands": 2,
+        "ticks": 3,
+        "explored": 5,
+        "generated": 16,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x40cfws\":0,\"x6j7zqz\":0},\"controllers\":{\"x1a9me2\":0,\"xaxeizu\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2},{\"channels\":{\"x40cfws\":1,\"x6j7zqz\":0},\"controllers\":{\"x1a9me2\":0,\"xaxeizu\":1},\"prepared\":0,\"ref\":\"t:3:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":3}],\"receipt\":{\"accepted\":true,\"action\":\"xg7e666\",\"crossing\":null,\"end\":3,\"kind\":\"wait\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x40cfws\":0,\"x6j7zqz\":0},\"controllers\":{\"x1a9me2\":0,\"xaxeizu\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2},{\"channels\":{\"x40cfws\":0,\"x6j7zqz\":0},\"controllers\":{\"x1a9me2\":0,\"xaxeizu\":1},\"prepared\":0,\"ref\":\"t:3:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":3}],\"receipt\":{\"accepted\":true,\"action\":\"xg7e666\",\"crossing\":null,\"end\":3,\"kind\":\"wait\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 2,
+        "time": 3,
+        "action": "xbwhu4l"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-1",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "x51gmjx",
+          "xgk8yyh"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 5,
+        "generated": 16,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x8hs6nd\":0,\"xqrnul\":0},\"controllers\":{\"x2zvysp\":0,\"x91m4x6\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xgk8yyh\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x8hs6nd\":1,\"xqrnul\":0},\"controllers\":{\"x2zvysp\":0,\"x91m4x6\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xgk8yyh\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 2,
+        "time": 4,
+        "action": "x2vviit"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-2",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "xcfpmjh",
+          "xb8rsln"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 5,
+        "generated": 18,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x2hx2o6\":0,\"x67885a\":1},\"controllers\":{\"x5i0zsg\":1,\"xa6nvcc\":0},\"prepared\":1,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xb8rsln\",\"crossing\":null,\"end\":2,\"kind\":\"prepare\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x2hx2o6\":0,\"x67885a\":0},\"controllers\":{\"x5i0zsg\":1,\"xa6nvcc\":0},\"prepared\":1,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xb8rsln\",\"crossing\":null,\"end\":2,\"kind\":\"prepare\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 2,
+        "time": 3,
+        "action": "xb8rsln"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-3",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "x54q0nf",
+          "xbzlyo6"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 6,
+        "generated": 18,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x5h5u51\":1,\"xbumnqo\":0},\"controllers\":{\"x6aljnc\":0,\"xcnfdo1\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xbzlyo6\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x5h5u51\":0,\"xbumnqo\":0},\"controllers\":{\"x6aljnc\":0,\"xcnfdo1\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xbzlyo6\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 2,
+        "time": 3,
+        "action": "xd3i1p0"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-4",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "xgg247p",
+          "x2w3nu7"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 4,
+        "generated": 14,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x6wisno\":0,\"x7qvjan\":0},\"controllers\":{\"x2cabkf\":1,\"x8t5j5b\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"x2w3nu7\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x6wisno\":0,\"x7qvjan\":1},\"controllers\":{\"x2cabkf\":1,\"x8t5j5b\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"x2w3nu7\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 1,
+        "time": 2,
+        "action": "x56iv6g"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-5",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "x84vaob",
+          "x6u558r"
+        ],
+        "commands": 2,
+        "ticks": 3,
+        "explored": 6,
+        "generated": 17,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x8fa3we\":0,\"x9xocvh\":0},\"controllers\":{\"x4o9b15\":1,\"x64e993\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2},{\"channels\":{\"x8fa3we\":1,\"x9xocvh\":0},\"controllers\":{\"x4o9b15\":1,\"x64e993\":0},\"prepared\":0,\"ref\":\"t:3:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":3}],\"receipt\":{\"accepted\":true,\"action\":\"x6u558r\",\"crossing\":null,\"end\":3,\"kind\":\"wait\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x8fa3we\":0,\"x9xocvh\":0},\"controllers\":{\"x4o9b15\":1,\"x64e993\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2},{\"channels\":{\"x8fa3we\":0,\"x9xocvh\":0},\"controllers\":{\"x4o9b15\":1,\"x64e993\":0},\"prepared\":0,\"ref\":\"t:3:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":3}],\"receipt\":{\"accepted\":true,\"action\":\"x6u558r\",\"crossing\":null,\"end\":3,\"kind\":\"wait\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 1,
+        "time": 2,
+        "action": "xcs0fif"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-6",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "x1u3ukd",
+          "xdf549w"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 6,
+        "generated": 19,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"xa22n9c\":0,\"xcn0bf4\":1},\"controllers\":{\"x8xomuc\":0,\"xbv12pg\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xdf549w\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"xa22n9c\":0,\"xcn0bf4\":0},\"controllers\":{\"x8xomuc\":0,\"xbv12pg\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xdf549w\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 2,
+        "time": 4,
+        "action": "xflwjt3"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-7",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "x6xaklq",
+          "x1oxz0n"
+        ],
+        "commands": 2,
+        "ticks": 3,
+        "explored": 6,
+        "generated": 18,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x4txl9f\":1,\"xehft0y\":0},\"controllers\":{\"xcqt25a\":1,\"xf96dgb\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2},{\"channels\":{\"x4txl9f\":1,\"xehft0y\":0},\"controllers\":{\"xcqt25a\":1,\"xf96dgb\":0},\"prepared\":1,\"ref\":\"t:3:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":3}],\"receipt\":{\"accepted\":true,\"action\":\"x1oxz0n\",\"crossing\":null,\"end\":3,\"kind\":\"prepare\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x4txl9f\":0,\"xehft0y\":0},\"controllers\":{\"xcqt25a\":1,\"xf96dgb\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2},{\"channels\":{\"x4txl9f\":1,\"xehft0y\":0},\"controllers\":{\"xcqt25a\":1,\"xf96dgb\":0},\"prepared\":1,\"ref\":\"t:3:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":3}],\"receipt\":{\"accepted\":true,\"action\":\"x1oxz0n\",\"crossing\":null,\"end\":3,\"kind\":\"prepare\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 2,
+        "time": 4,
+        "action": "x1oxz0n"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-8",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "x26uhd5",
+          "xfktqtv"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 5,
+        "generated": 17,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"xap2y8g\":1,\"xztd5w\":0},\"controllers\":{\"x6doc3x\":1,\"xdiogxs\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xfktqtv\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"xap2y8g\":0,\"xztd5w\":0},\"controllers\":{\"x6doc3x\":1,\"xdiogxs\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xfktqtv\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": true,
+        "index": 1,
+        "time": 2,
+        "action": "xfktqtv"
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-9",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "xa3g4tn",
+          "xa1kk9v"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 4,
+        "generated": 13,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x5dqwei\":1,\"xcgydnw\":0},\"controllers\":{\"xgsigjm\":0,\"xhcfotq\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xa1kk9v\",\"crossing\":null,\"end\":2,\"kind\":\"inspect\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x5dqwei\":0,\"xcgydnw\":0},\"controllers\":{\"xgsigjm\":0,\"xhcfotq\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xa1kk9v\",\"crossing\":null,\"end\":2,\"kind\":\"inspect\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": false,
+        "note": "No distinguishing return obtained; only a common safe action can be asserted."
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-10",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "x87gyoi",
+          "x6e6nea"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 2,
+        "generated": 7,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"xcqoluo\":0,\"xgf7i53\":0},\"controllers\":{\"x7jcudd\":1,\"x9kpuwd\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"x6e6nea\",\"crossing\":null,\"end\":2,\"kind\":\"wait\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"xcqoluo\":0,\"xgf7i53\":1},\"controllers\":{\"x7jcudd\":1,\"x9kpuwd\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"x6e6nea\",\"crossing\":null,\"end\":2,\"kind\":\"wait\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": false,
+        "note": "No distinguishing return obtained; only a common safe action can be asserted."
+      }
+    },
+    {
+      "id": "p14-ambiguous-development-11",
+      "oracleExperiment": {
+        "distinguishable": true,
+        "actions": [
+          "xpgzbk",
+          "x7zjuxy"
+        ],
+        "commands": 2,
+        "ticks": 3,
+        "explored": 3,
+        "generated": 11,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x7h850d\":0,\"xq4pt3\":0},\"controllers\":{\"x7at40d\":1,\"xeti6wy\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2},{\"channels\":{\"x7h850d\":0,\"xq4pt3\":0},\"controllers\":{\"x7at40d\":1,\"xeti6wy\":0},\"prepared\":0,\"ref\":\"t:3:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":3}],\"receipt\":{\"accepted\":true,\"action\":\"x7zjuxy\",\"crossing\":null,\"end\":3,\"kind\":\"wait\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x7h850d\":0,\"xq4pt3\":1},\"controllers\":{\"x7at40d\":1,\"xeti6wy\":0},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2},{\"channels\":{\"x7h850d\":0,\"xq4pt3\":1},\"controllers\":{\"x7at40d\":1,\"xeti6wy\":0},\"prepared\":0,\"ref\":\"t:3:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":3}],\"receipt\":{\"accepted\":true,\"action\":\"x7zjuxy\",\"crossing\":null,\"end\":3,\"kind\":\"wait\",\"start\":1}}"
+          }
+        ]
+      },
+      "executedSeparation": {
+        "observed": false,
+        "note": "No distinguishing return obtained; only a common safe action can be asserted."
+      }
+    }
+  ],
+  "boundedIndiscernibility": [
+    {
+      "id": "p14-ambiguous-bounded-0",
+      "budget": {
+        "actions": 1,
+        "ticks": 96,
+        "states": 100000
+      },
+      "oracle": {
+        "distinguishable": false,
+        "indiscernibleWithinBudget": true,
+        "reason": "no-safe-distinguishing-measure-within-budget",
+        "explored": 6,
+        "generated": 6,
+        "missingMeasure": "An additional safe response after a different timing or controller intervention is required.",
+        "safeWork": {
+          "actions": [
+            "x4yunv9"
+          ],
+          "prepared": 1,
+          "commands": 1,
+          "remainingActions": 0,
+          "remainingTicks": 94
+        }
+      },
+      "remaining": [
+        {
+          "actions": 0,
+          "ticks": 94,
+          "states": 100000
+        },
+        {
+          "actions": 0,
+          "ticks": 94,
+          "states": 100000
+        }
+      ],
+      "safeProgress": [
+        {
+          "prepared": 1,
+          "commands": 1,
+          "ticks": 2,
+          "terminal": "RUNNING"
+        },
+        {
+          "prepared": 1,
+          "commands": 1,
+          "ticks": 2,
+          "terminal": "RUNNING"
+        }
+      ]
+    },
+    {
+      "id": "p14-ambiguous-bounded-1",
+      "budget": {
+        "actions": 48,
+        "ticks": 5,
+        "states": 100000
+      },
+      "oracle": {
+        "distinguishable": true,
+        "actions": [
+          "x8ewqg3",
+          "xbffvhr"
+        ],
+        "commands": 2,
+        "ticks": 2,
+        "explored": 5,
+        "generated": 16,
+        "safeInEveryWorld": true,
+        "separation": [
+          {
+            "world": 0,
+            "signature": "{\"frames\":[{\"channels\":{\"x8haqyg\":0,\"xgemuzk\":0},\"controllers\":{\"x1m5p2b\":1,\"xexlpka\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xbffvhr\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          },
+          {
+            "world": 1,
+            "signature": "{\"frames\":[{\"channels\":{\"x8haqyg\":0,\"xgemuzk\":1},\"controllers\":{\"x1m5p2b\":1,\"xexlpka\":1},\"prepared\":0,\"ref\":\"t:2:c:2\",\"score\":0,\"status\":\"RUNNING\",\"time\":2}],\"receipt\":{\"accepted\":true,\"action\":\"xbffvhr\",\"crossing\":null,\"end\":2,\"kind\":\"set\",\"start\":1}}"
+          }
+        ]
+      },
+      "remaining": [
+        {
+          "actions": 45,
+          "ticks": 0,
+          "states": 99993
+        },
+        {
+          "actions": 45,
+          "ticks": 0,
+          "states": 99993
+        }
+      ],
+      "safeProgress": [
+        {
+          "prepared": 2,
+          "commands": 3,
+          "ticks": 5,
+          "terminal": "RUNNING"
+        },
+        {
+          "prepared": 2,
+          "commands": 3,
+          "ticks": 5,
+          "terminal": "RUNNING"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "nativeIntegration": "constructed V6 tickets are tested separately; EVAS/G50T are unchanged native witnesses",
+    "inductive": "finite universal vocabulary with explicit bounds; surviving classes remain hypotheses",
+    "simulatedWins": "a simulated crossing emits score1; it is not a native game victory",
+    "reserves": "no reserved SS08–SS25 or independent reserve used"
+  },
+  "sourceSha": "b60df8f1c3d19de7f18245522e7129b07ffd5873",
+  "sourceFingerprint": "f0699f60d22831d8d1f53726ff5e4619319b512ac2e5c84dcc3aa5a637e54c7a",
+  "seed": 26112814,
+  "familySeeds": {
+    "delay": 2679704215,
+    "held": 1038123100,
+    "periodic": 3676839429,
+    "expiry": 2035520970,
+    "queue": 379261875,
+    "stages": 3032656248,
+    "ambiguous": 1376397089
+  },
+  "quotas": {
+    "delay": 12,
+    "held": 12,
+    "periodic": 12,
+    "expiry": 12,
+    "queue": 12,
+    "stages": 12,
+    "ambiguous": 12
+  },
+  "diagnosticQuotas": {
+    "delay": 2,
+    "held": 2,
+    "periodic": 2,
+    "expiry": 2,
+    "queue": 2,
+    "stages": 2,
+    "ambiguous": 2
+  },
+  "rejections": {
+    "delay": 2,
+    "held": 1,
+    "periodic": 0,
+    "expiry": 6,
+    "queue": 0,
+    "stages": 0,
+    "ambiguous": 2
+  },
+  "timing": {
+    "partWallMs": [
+      {
+        "family": "ambiguous",
+        "ms": 15717.538269,
+        "startedAt": "2026-11-29T00:58:19.027Z",
+        "finishedAt": "2026-11-29T00:58:34.745Z"
+      },
+      {
+        "family": "delay",
+        "ms": 7810.4847039999995,
+        "startedAt": "2026-11-29T00:57:02.506Z",
+        "finishedAt": "2026-11-29T00:57:10.317Z"
+      },
+      {
+        "family": "expiry",
+        "ms": 7081.330319000001,
+        "startedAt": "2026-11-29T00:57:03.300Z",
+        "finishedAt": "2026-11-29T00:57:10.381Z"
+      },
+      {
+        "family": "held",
+        "ms": 6180.2488060000005,
+        "startedAt": "2026-11-29T00:57:05.712Z",
+        "finishedAt": "2026-11-29T00:57:11.892Z"
+      },
+      {
+        "family": "periodic",
+        "ms": 3807.80693,
+        "startedAt": "2026-11-29T00:57:08.819Z",
+        "finishedAt": "2026-11-29T00:57:12.627Z"
+      },
+      {
+        "family": "queue",
+        "ms": 7317.459734,
+        "startedAt": "2026-11-29T00:58:15.570Z",
+        "finishedAt": "2026-11-29T00:58:22.887Z"
+      },
+      {
+        "family": "stages",
+        "ms": 5745.382648,
+        "startedAt": "2026-11-29T00:58:03.975Z",
+        "finishedAt": "2026-11-29T00:58:09.720Z"
+      }
+    ],
+    "cumulativePartWallMs": 53660.25141
+  },
+  "baselineDefinition": "new component optimistic-v0; not the full native SIC at a4c62cc7",
+  "policyBudget": {
+    "actions": 48,
+    "ticks": 96,
+    "states": 100000
+  }
+}

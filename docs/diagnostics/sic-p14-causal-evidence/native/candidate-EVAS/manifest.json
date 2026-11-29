@@ -1,0 +1,261 @@
+{
+  "schema": "sic-p14-native-witnesses/v1",
+  "label": "candidate",
+  "sha": "b60df8f1c3d19de7f18245522e7129b07ffd5873",
+  "repo": "/home/runner/work/sra-playground/sra-playground/candidate",
+  "harness": {
+    "sha256": "d19041f1a91a9b5f0dd5345822997136249d6898577377435f97e1cf3ff6c2fa",
+    "nodeVersion": "v24.22.3"
+  },
+  "scope": "native EVAS/G50T scoreboard; separate from simulated component results",
+  "referenceSource": {
+    "revision": "a4c62cc70ea41f1046983212e0ae4e61c54a7927",
+    "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
+    "scope": [
+      "EVAS",
+      "G50T"
+    ]
+  },
+  "temporalAblation": "observe",
+  "environment": {
+    "inheritedSicVariables": "removed",
+    "sourceComposerArm": "default",
+    "SIC_SOURCE_COMPOSER_EVIDENCE": "1",
+    "SIC_STUDY_TEMPORAL_ABLATION": "1"
+  },
+  "execution": "serial witnesses, chronological from L1, one worker per witness",
+  "witnesses": [
+    {
+      "code": "EVAS",
+      "catalog": {
+        "id": "evas-c3000001",
+        "levels": 6,
+        "group": "custom_3",
+        "sourcePath": "custom_games/engines/evasion.py"
+      },
+      "startLevel": 1,
+      "target": 6,
+      "workers": 1,
+      "mode": "sic",
+      "originalReferences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "originalBudgets": [
+        {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        }
+      ]
+    }
+  ],
+  "targetedTestCommand": [
+    "node",
+    "--test",
+    "tests/sic-lit-route-timing.test.ts",
+    "tests/sic-recorded-pulse.test.ts",
+    "tests/sic-phase-cycle-child.test.ts",
+    "tests/sic-observed-timed-access.test.ts",
+    "tests/sic-p05-typed-child.test.ts",
+    "tests/sic-replay-budgets.test.ts",
+    "tests/sic-replay-watchdog.test.ts"
+  ],
+  "continuityScope": "targeted tests only; the global verifier imports a reserved game and is excluded",
+  "startedAt": "2026-11-29T00:57:06.413Z",
+  "status": "completed",
+  "results": [
+    {
+      "code": "EVAS",
+      "runtimeStatus": "stopped",
+      "terminalReason": "target_levels_completed",
+      "protocolValid": true,
+      "protocolErrors": [],
+      "nativeScoreboard": {
+        "levelsCompleted": 6,
+        "target": 6,
+        "actions": 86,
+        "wonAllLevels": true,
+        "wonLevelsWithinOriginalBudget": 6
+      },
+      "levels": [
+        {
+          "level": 1,
+          "nativeWon": true,
+          "actions": 3,
+          "originalBudget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "scoredMs": 1169,
+          "activeMs": 1188,
+          "wallMs": 1325,
+          "settlementMs": 155,
+          "withinOriginalBudget": true,
+          "prefixHash": "af6c7c4e88a7628f637a7aa7e2159823b27d8659c74864042c2ad51c92cda947",
+          "acquiredRecords": 3
+        },
+        {
+          "level": 2,
+          "nativeWon": true,
+          "actions": 4,
+          "originalBudget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "scoredMs": 2099,
+          "activeMs": 1796,
+          "wallMs": 2186,
+          "settlementMs": 87,
+          "withinOriginalBudget": true,
+          "prefixHash": "04de4bc721bf29414d0c742303b61a9c3315d0c5ccf58875a7b6ac25b640a3c0",
+          "acquiredRecords": 7
+        },
+        {
+          "level": 3,
+          "nativeWon": true,
+          "actions": 13,
+          "originalBudget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "scoredMs": 3505,
+          "activeMs": 3263,
+          "wallMs": 3800,
+          "settlementMs": 295,
+          "withinOriginalBudget": true,
+          "prefixHash": "e4cf3bcec20f0fcd35df61e6ca75a850139e63cfb8509a8a7b47eef9355600e5",
+          "acquiredRecords": 20
+        },
+        {
+          "level": 4,
+          "nativeWon": true,
+          "actions": 16,
+          "originalBudget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "scoredMs": 5076,
+          "activeMs": 4467,
+          "wallMs": 5304,
+          "settlementMs": 228,
+          "withinOriginalBudget": true,
+          "prefixHash": "944600091e305fdf490f94ff67bb4dc4cc70447859cb7b08c1e2e23037e7f1d3",
+          "acquiredRecords": 36
+        },
+        {
+          "level": 5,
+          "nativeWon": true,
+          "actions": 27,
+          "originalBudget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "scoredMs": 8556,
+          "activeMs": 7585,
+          "wallMs": 8819,
+          "settlementMs": 264,
+          "withinOriginalBudget": true,
+          "prefixHash": "b878a0c414a09a7bb60738655196dd842269fd03f465f87a84c644e8e7b01bf7",
+          "acquiredRecords": 63
+        },
+        {
+          "level": 6,
+          "nativeWon": true,
+          "actions": 23,
+          "originalBudget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "scoredMs": 7504,
+          "activeMs": 6658,
+          "wallMs": 7696,
+          "settlementMs": 192,
+          "withinOriginalBudget": true,
+          "prefixHash": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+          "acquiredRecords": 86
+        }
+      ],
+      "publicTrajectoryHash": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "continuousSeries": [
+        2
+      ],
+      "temporalDiagnostics": {
+        "mode": "native lit-route phase-proof counterfactual",
+        "appliesToG50tReplayPulses": false,
+        "observations": [
+          {
+            "level": 3,
+            "observation": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:07a0d4465784af2f",
+            "family": "sic_lit_route",
+            "action": {
+              "action_ref": "ACTION6",
+              "data": {
+                "x": 27,
+                "y": 47
+              }
+            },
+            "withoutPhase": null,
+            "commandsInComposition": 3,
+            "witnessCount": 10
+          }
+        ]
+      },
+      "terminalDecisions": [],
+      "sourceDecisions": [],
+      "wallMs": 32576,
+      "command": [
+        "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "scripts/check-sic-chronological.mjs",
+        "EVAS",
+        "6",
+        "/home/runner/work/sra-playground/sra-playground/qualification/EVAS.jsonl",
+        "1",
+        "sic"
+      ],
+      "artifacts": {
+        "result": "/home/runner/work/sra-playground/sra-playground/qualification/EVAS.jsonl",
+        "log": "/home/runner/work/sra-playground/sra-playground/qualification/EVAS.log",
+        "resultSha256": "0abfe67c890f96bb97befe38b17dd0cae7126e74a158c8b260fda074c618c3a0",
+        "logSha256": "013f299f2d71af18128e2da94d1cff472b3ba973abc89fd14e962440a7ef0d35"
+      }
+    }
+  ],
+  "wallMs": 32822,
+  "completedAt": "2026-11-29T00:57:39.237Z"
+}
