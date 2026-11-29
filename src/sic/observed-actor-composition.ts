@@ -2300,7 +2300,7 @@ function cargoHandoffField(scene:Scene,h:History,o:NativeObservation):RelayField
   return {floor,water,waterInks,goals:scene.goals.map(encode),plate:null,gates:[],arms:mirrors.map(m=>m.arms),cargoHandoff:true};
 }
 
-function proposeUnmeasuredPhase(scene:Scene,h:History,o:NativeObservation,frontier:readonly Offer[]):Offer|undefined{
+function proposeUnmeasuredPhase(scene:Scene,h:History,o:NativeObservation,frontier:readonly Offer[],remaining:number):Offer|undefined{
   // A distinct reachable control can explain an unbound effect even before a loop.
   if(!h.hydraulic?.platforms.length||scene.plates.length<2||!hasObservedTransportRoles(h))return;
   const ownPlatforms=new Set(h.hydraulic.platforms.map(platform=>decodeCell(platform.control)));
@@ -2312,7 +2312,9 @@ function proposeUnmeasuredPhase(scene:Scene,h:History,o:NativeObservation,fronti
   }
   const route=frontier.find(offer=>offer.kind==='test_reachable_pressure_composition'&&offer.target
     &&!ownPlatforms.has(offer.target)&&!h.testedPhaseControls?.[offer.target]);
-  if(!route?.target||route.steps[0]!.select!==undefined)return route;
+  // Reserve a release to verify the return and one further experiment.
+  if(!route?.target||route.steps.length+2>remaining)return;
+  if(route.steps[0]!.select!==undefined)return route;
   const last=route.steps.at(-1)!;
   if(last.to!==route.target)return route;
   const step={...last,testedPhaseControl:route.target};
@@ -2878,7 +2880,7 @@ function restoreRoles(h: History, shape: Shape, o: NativeObservation) {
 function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[]) {
   const strategy=offer.testsAccessTo?'test_effect_to_open_observed_access':offer.kind;
   const actions=steps.map(step=>step.action), reason=offer.phaseContrast
-    ? 'compare the same command at two distances to test whether the effect stays local or changes a distant element'
+    ? 'compare the same command at two distances to test local and distant effects, then verify what releasing the control restores'
     : offer.battery ? [offer.battery.prediction, offer.battery.recovery].join(' / ').replaceAll('_',' ')
     : strategy.replaceAll('_',' ');
   const objectTest=offer.kind==='test_observed_object_interaction'&&offer.target!==undefined;
@@ -3029,7 +3031,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const composed=searchAccess&&!experiment&&h.relayField?.measuredGround?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
       const gateTrial=revision?revisionGateTrial(scene,h):undefined;
-      const phaseTrial=!planned?.steps[0]?.relay&&remaining>=3?proposeUnmeasuredPhase(scene,h,o,frontier):undefined;
+      const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
       const choices=[gateTrial,phaseTrial,planned,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
