@@ -16,6 +16,8 @@ import { minimumAssignment } from './minimum-assignment.ts';
 import { planConditionalAccess } from './access-policy.ts';
 import { observeTransport, poseId, readTransport, transportState, type TransportMemory, type TransportStep } from './transport-observations.ts';
 
+import { agreedMotion, nextMotionProbe, reviseMotion, type MotionRivals } from './motion-rivals.ts';
+
 export const observedActorCompositionId = 'sic_observed_actor_composition';
 
 type Point = readonly [number, number];
@@ -33,6 +35,7 @@ type History = {
   guarded: string[]; goals: Cell[]; plates: Cell[]; supports: Record<Cell,string>; trigger?: string; gates: Record<Cell,{accent:number;open:boolean}>; switches: Record<Cell,number>;
   lastPush?: { ink: number; direction: string; object: Cell };
   obstruction?: { ink: number; stance: Cell; object: Cell };
+  motionRivals?: Record<number,MotionRivals>;
   handoffTrial?:string;
   barrierSamples?:Record<number,RemotePhaseSample>;
   barrierMarks?:Record<number,NonNullable<ReturnType<typeof confirmRemoteBarrier>>>;
@@ -153,9 +156,34 @@ function supported(scene: Scene, h: History, cell: Cell) {
 }
 
 function observedDirections(h: History, actor: number) {
-  const overrides=h.roles[actor]?.controls??[];
+  const state=h.motionRivals?.[actor];
+  const inferred:Direction[]=[];
+  if(state && state.evidence.length>=2 && state.maps.length===1 && h.directions.length===4){
+    for(const base of h.directions){
+      const i=cardinal.findIndex(axis=>key(axis)===key(base.axis));
+      const resolved=agreedMotion(state,i);
+      if(resolved!==undefined)inferred.push({action:base.action,axis:cardinal[resolved]!,evidence:state.evidence.at(-1)!});
+    }
+  }
+  const overrides=inferred.length===4?inferred:(h.roles[actor]?.controls??[]);
   return [...overrides,...h.directions.filter(base=>
     !overrides.some(own=>own.action===base.action||key(own.axis)===key(base.axis)))].filter(dir=>!h.available||h.available.includes(dir.action));
+}
+
+function openMotionAxes(scene:Scene){
+  return cardinal.map(axis=>{
+    const cell=next(scene.active.cell,axis),tile=scene.tiles.get(cell);
+    return !!tile?.passable && tile.uniform && !scene.actors.some(actor=>actor.cell===cell);
+  });
+}
+function motionProbe(scene:Scene,h:History):Offer|undefined{
+  const actor=scene.active,state=h.motionRivals?.[actor.ink];
+  if(!state || h.directions.length!==4)return;
+  const index=nextMotionProbe(state,openMotionAxes(scene));
+  const direction=index===undefined?undefined:h.directions.find(d=>key(d.axis)===key(cardinal[index]!));
+  if(!direction||!h.available?.includes(direction.action))return;
+  return {ink:actor.ink,kind:'distinguish_actor_motion_maps',score:0,evidence:state.evidence,
+    steps:[{from:actor.cell,actor:actor.ink,action:command(direction.action)}]};
 }
 
 function backingColor(rows: NativeRows) {
@@ -2633,7 +2661,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(searchAccess&&!experiment)bindMeasuredGroundRelay(scene,h);
       const composed=searchAccess&&!experiment&&h.relayField?.measuredGround?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
-      const offer=[planned,experiment,composed,directed,interaction,...frontier,direct].find(candidate=>candidate
+      const offer=[motionProbe(scene,h),planned,experiment,composed,directed,interaction,...frontier,direct].find(candidate=>candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       if(!offer || remaining<1) return null;
@@ -2810,6 +2838,23 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       // A shared input map is a starting hypothesis for a new actor. A witnessed
       // single step can contradict that hypothesis without discarding its peers.
       const expectedDirection=observedDirections(h,actor.ink).find(dir=>dir.action===action.action_ref);
+      const inputDirection=h.directions.find(d=>d.action===action.action_ref);
+      const trial=p.offer.kind==='distinguish_actor_motion_maps';
+      if(inputDirection && h.directions.length===4 && new Set(h.directions.map(d=>key(d.axis))).size===4
+        && observed.ink===actor.ink && distance(actor.cell,observed.cell)<=1){
+        const actual=cardinal.findIndex(axis=>next(actor.cell,axis)===observed.cell);
+        const prior=h.motionRivals?.[actor.ink];
+        const mismatch=expectedDirection && actual>=0 && next(actor.cell,expectedDirection.axis)!==observed.cell;
+        if(prior || mismatch){
+          const input=cardinal.findIndex(axis=>key(axis)===key(inputDirection.axis));
+          const open=openMotionAxes(before);
+          if(input>=0 && (actual>=0||trial)){
+            const result=reviseMotion(prior,input,actual,open,a.observation_ref);
+            if(trial)result.probes++;
+            (h.motionRivals??={})[actor.ink]=result;
+          }
+        }
+      }
       if(expectedDirection&&observed.ink===actor.ink&&distance(actor.cell,observed.cell)===1
         && next(actor.cell,expectedDirection.axis)!==observed.cell){
         const actual=cardinal.find(axis=>next(actor.cell,axis)===observed.cell)!;
