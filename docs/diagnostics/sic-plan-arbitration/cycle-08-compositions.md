@@ -36,3 +36,9 @@ Le diagnostic physique du N4 montre aussi qu'une commande directement praticable
 Le témoin isolé du passage de la charge au réflecteur a enregistré la forme superposée au reçu 37. La relecture suivante a retrouvé le même contrôle et les deux bras optiques. Ce témoin privilégiait l'ordre de test qui dépose le réflecteur sur le contrôle. Le vrai moteur a décidé, joué et scellé le geste.
 
 Un rejeu isolé avec l'appui acquis en cours de partie atteint officiellement la sortie du N4 au geste physique 117. Le lanceur d'isolement ne sait pas réindexer le niveau suivant et son reçu exclut le dernier geste de son compteur de continuité. Le résultat chronologique depuis N1 demeure le verdict de référence.
+
+## Rejeu depuis N1 et continuité
+
+Le premier candidat qui compose les atterrissages conjoints, efa92781, gagne N1, N2, N3 et N4 en 134, 35, 49 et 117 gestes, puis consomme 160 gestes au N5. Le SHA de workflow ne change que le YAML. GitHub et le contrôle local indépendant donnent 495 commandes autorisées et la même empreinte de trajectoire. N6 à N8 ne sont jamais atteints par ce départ. [Campagne SS09](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46301867214)
+
+Sur un ancien témoin de transfert horizontal, l'extension a relancé l'exploration d'un contrôle là où un sujet et son contrôle étaient déjà identifiés. Le raccord suivant réserve cette priorité au cas où le moteur voit une chaîne encore partiellement masquée, puis conserve ce contexte dans l'époque courante. Les deux témoignages existants, horizontal et vertical, passent localement. Le témoin isolé du N4 gagne encore en 117 gestes. [Rejeu de la version resserrée](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46302390929) · [Continuité complète](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46302385952)
