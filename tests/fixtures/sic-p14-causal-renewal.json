@@ -1,0 +1,156 @@
+{
+  "protocol": "sic-p14-causal-renewal-regression-v1",
+  "spec": {
+    "protocol": "sic-p14-causal-v1",
+    "id": "p14-repeated-controller-after-queue-closure",
+    "family": "queue",
+    "seed": 26112814,
+    "negative": false,
+    "budget": {
+      "actions": 48,
+      "ticks": 19,
+      "states": 100000
+    },
+    "public": {
+      "controls": [
+        "xe278ug",
+        "xchkcdh"
+      ],
+      "channels": {
+        "gate": "xrd004",
+        "stage": "x7djymb"
+      },
+      "actions": [
+        {
+          "id": "xny6yo",
+          "kind": "wait",
+          "duration": 2
+        },
+        {
+          "id": "x8xqrlt",
+          "kind": "set",
+          "control": "xchkcdh",
+          "value": 0,
+          "duration": 1
+        },
+        {
+          "id": "xd5jx2d",
+          "kind": "set",
+          "control": "xe278ug",
+          "value": 1,
+          "duration": 1
+        },
+        {
+          "id": "x7wdfup",
+          "kind": "set",
+          "control": "xchkcdh",
+          "value": 1,
+          "duration": 1
+        },
+        {
+          "id": "x660i9v",
+          "kind": "cross",
+          "duration": 1
+        },
+        {
+          "id": "xrdm8k",
+          "kind": "set",
+          "control": "xe278ug",
+          "value": 0,
+          "duration": 1
+        },
+        {
+          "id": "x4fyl8y",
+          "kind": "wait",
+          "duration": 1
+        },
+        {
+          "id": "xbk0091",
+          "kind": "prepare",
+          "duration": 1
+        },
+        {
+          "id": "xcgmgi9",
+          "kind": "reset",
+          "duration": 1
+        },
+        {
+          "id": "xrc9bu",
+          "kind": "inspect",
+          "duration": 1
+        }
+      ],
+      "prepareSteps": 1,
+      "crossDuration": 1,
+      "bounds": {
+        "delay": [
+          1,
+          8
+        ],
+        "period": [
+          2,
+          12
+        ],
+        "width": [
+          1,
+          6
+        ],
+        "queueService": [
+          1,
+          6
+        ],
+        "controls": 2,
+        "maskPeriods": [
+          2,
+          3
+        ],
+        "prepareDuration": [
+          1,
+          2
+        ]
+      }
+    },
+    "worlds": [
+      {
+        "kind": "queue",
+        "service": [
+          2,
+          4
+        ],
+        "visibility": "full"
+      }
+    ],
+    "expected": "crossing-feasible"
+  },
+  "prefixActions": [
+    "xbk0091",
+    "xd5jx2d",
+    "x4fyl8y",
+    "x8xqrlt",
+    "xny6yo",
+    "x4fyl8y",
+    "xny6yo",
+    "xny6yo",
+    "xny6yo",
+    "xny6yo",
+    "x4fyl8y"
+  ],
+  "checkpoint": {
+    "time": 16,
+    "prepared": 1,
+    "controllers": [
+      1,
+      0
+    ],
+    "gate": 0
+  },
+  "witnessActions": [
+    "xd5jx2d",
+    "x4fyl8y",
+    "x660i9v"
+  ],
+  "expectedCrossingTime": 19,
+  "baselineVariant": "universal-before-renewal-fix",
+  "candidateVariant": "universal",
+  "reason": "Both queue service times have been identified from public returns. The gate was subsequently closed by the other controller. Reissuing set-to-1 on the still-high fast controller is the only opening that fits the remaining three ticks."
+}

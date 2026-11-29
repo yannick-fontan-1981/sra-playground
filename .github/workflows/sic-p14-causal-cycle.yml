@@ -1,0 +1,128 @@
+name: SIC P14 causal correction cycle
+on:
+  push:
+    branches: [feat/sic-p14-causal-cycle-20261128]
+    paths:
+      - 'src/sic/causal-temporal-*.ts'
+      - 'scripts/sic-p14-causal/**'
+      - 'scripts/sic-p14-causal-*.mjs'
+      - 'tests/sic-p14-causal-*'
+      - '.github/workflows/sic-p14-causal-cycle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Targeted contracts and constructed native tickets
+        run: |
+          mkdir -p validation
+          git rev-parse HEAD > validation/source.sha
+          node --test tests/sic-p14-causal-*.test.* tests/sic-lit-route-timing.test.ts tests/sic-recorded-pulse.test.ts tests/sic-phase-cycle-child.test.ts tests/sic-observed-timed-access.test.ts tests/sic-p05-typed-child.test.ts tests/sic-replay-budgets.test.ts tests/sic-replay-watchdog.test.ts | tee validation/tests.txt
+          ./node_modules/.bin/tsc src/sic/causal-temporal-evidence.ts src/sic/causal-temporal-access.ts --noEmit --strict --target es2022 --module nodenext --skipLibCheck --allowImportingTsExtensions
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p14-causal-tests-${{ github.sha }}
+          path: validation/
+          retention-days: 30
+  generated:
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        family: [delay, held, periodic, expiry, queue, stages, ambiguous]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Execute generated cases serially in this family
+        env:
+          FAMILY: ${{ matrix.family }}
+        run: node scripts/sic-p14-causal-campaign.mjs --count 84 --negative-count 14 --seed 26112814 --family "$FAMILY" --expect-sha "$GITHUB_SHA" --out qualification
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p14-causal-part-${{ github.sha }}-${{ matrix.family }}
+          path: qualification/
+          if-no-files-found: error
+          retention-days: 30
+  native-witness:
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        arm: [base, candidate]
+        game: [EVAS, G50T]
+    env:
+      BASE_SHA: a4c62cc70ea41f1046983212e0ae4e61c54a7927
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        if: matrix.arm == 'base'
+        with:
+          ref: a4c62cc70ea41f1046983212e0ae4e61c54a7927
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare native runtime without selecting any reserved game
+        env:
+          ARM: ${{ matrix.arm }}
+        run: |
+          cd "$ARM"
+          npm ci
+          node scripts/prepare-python.mjs
+      - name: Replay the authorized witness from L1
+        env:
+          ARM: ${{ matrix.arm }}
+          GAME: ${{ matrix.game }}
+        run: |
+          SOURCE="$GITHUB_SHA"
+          if [ "$ARM" = base ]; then SOURCE="$BASE_SHA"; fi
+          node candidate/scripts/sic-p14-causal-witnesses.mjs --repo "$ARM" --game "$GAME" --label "$ARM" --expect-sha "$SOURCE" --out qualification
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p14-causal-native-${{ github.sha }}-${{ matrix.arm }}-${{ matrix.game }}
+          path: qualification/
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    needs: generated
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p14-causal-part-${{ github.sha }}-*
+          path: parts
+      - run: node scripts/sic-p14-causal-aggregate.mjs --parts parts --expect-sha "$GITHUB_SHA" --out qualification
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p14-causal-development-${{ github.sha }}
+          path: qualification/
+          if-no-files-found: error
+          retention-days: 30
