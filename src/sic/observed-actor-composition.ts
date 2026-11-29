@@ -3171,8 +3171,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(cause===sicObservedMotionCycle&&h.revisionRestartAt){
         const evidence=Object.values(h.revisionGateLaws??{}).flatMap(law=>law.evidence);
-        return {...fresh(o.level_epoch),transfer:h.transfer,revisionGateLaws:h.revisionGateLaws,
-          gates:h.gates,switches:h.switches,gateGlyphs:h.gateGlyphs,revisionRestarted:true,revisionResetProof:evidence};
+        return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
+          revisionGateLaws:h.revisionGateLaws??{},gates:h.gates,switches:h.switches,
+          ...(h.gateGlyphs?{gateGlyphs:h.gateGlyphs}:{}),revisionRestarted:true,revisionResetProof:evidence};
       }
       if(cause!==sicObservedMotionCycle||!h.motion?.cycle)return;
       return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
