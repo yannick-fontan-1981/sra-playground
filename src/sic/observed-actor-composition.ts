@@ -36,7 +36,8 @@ type Role = { moved: boolean; contact: boolean; capacity: number; effects: Recor
   exchange?: {actor?:string; cargo?:string; bent?:string}; verifiedPush?:string;
   parallel?: {radius:number; evidence:string}; };
 type SupportLaw = { medium: string; pattern: string[]; evidence: string };
-type RoleTransfer = { interface: string; motif: string; roles: Record<string, Role>; directions: Direction[]; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; goalColor?: string };
+type RoleTransfer = { interface: string; motif: string; roles: Record<string, Role>; directions: Direction[];
+  verifiedRoster?: {colors:string[]; observation:string; boundary:string}; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; goalColor?: string };
 type History = {
   epoch: number; shape?: Shape; directions: Direction[]; roles: Record<number, Role>; selections: Record<number, string>; transfer?: RoleTransfer;
   guarded: string[]; goals: Cell[]; plates: Cell[]; supports: Record<Cell,string>; trigger?: string; gates: Record<Cell,{accent:number;open:boolean}>; switches: Record<Cell,number>;
@@ -645,14 +646,16 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
   const matches=selected.length?selected:distinct.filter(({shape,marked})=>marked===0&&shape.inks.length===1);
   if(matches.length===1){
     const {shape,activeInk}=matches[0]!;
-    if(activeInk!==undefined&&o.available_action_refs.includes('ACTION6')){
+    if(activeInk!==undefined&&previous.verifiedRoster&&o.available_action_refs.includes('ACTION6')){
       // A new level can cover the peer's background before it is selected.
       // Require its known footprint and bind the overlay to the marked actor.
       const rimmed=new Map<number,number>();
       const [phaseX,phaseY]=shape.phase;
       for(let y=phaseY;y+pitch<=rows.length;y+=pitch)for(let x=phaseX;x+pitch<=rows[0]!.length;x+=pitch){
         const pixels=readTile(rows,x,y,pitch), body=motif(pixels,mask,shape.floor);
-        if(!body||body.marker!==null||shape.inks.includes(body.ink)||!previous.roles[color(o,body.ink)])continue;
+        if(!body||body.marker!==null||shape.inks.includes(body.ink))continue;
+        const roleColor=color(o,body.ink);
+        if(!previous.verifiedRoster.colors.includes(roleColor)||!previous.roles[roleColor])continue;
         if(selectionRimOwner(pixels,mask,shape.floor)!==activeInk)continue;
         rimmed.set(body.ink,(rimmed.get(body.ink)??0)+1);
       }
@@ -3356,6 +3359,7 @@ function restoreRoles(h: History, shape: Shape, o: NativeObservation) {
   const rememberedTrigger=h.trigger??(compatible?previous.trigger:undefined);
   h.transfer={interface:compatible?previous.interface:commands,motif,
     roles:compatible?{...previous.roles,...roles}:roles,directions:h.directions,
+    ...(compatible&&previous.verifiedRoster?{verifiedRoster:previous.verifiedRoster}:{}),
     ...(rememberedTrigger?{trigger:rememberedTrigger,...(previous?.triggerEvidence?{triggerEvidence:previous.triggerEvidence}:{})}:{}),
     ...(previous?.gateReaction?{gateReaction:previous.gateReaction}:{}),...(previous?.support?{support:previous.support}:{}),
     ...(compatible&&previous.goalColor?{goalColor:previous.goalColor}:{}),
@@ -3684,6 +3688,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     record(b,a,action,first,second,p,index) {
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
       if(pendingGate)delete h.pendingGate;
+      if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
+        const roster=decode(first,h.shape,h)?.actors ?? [];
+        const colors=roster.map(actor=>color(b,actor.ink)).filter(ink=>h.transfer!.roles[ink]?.moved);
+        if(colors.length>1)h.transfer.verifiedRoster={colors,observation:b.observation_ref,boundary:a.observation_ref};
+      }
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[]};

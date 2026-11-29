@@ -35,3 +35,10 @@ Reproduction
 Les deux premiers essais de révision gardent les 633 effets du témoin. Le troisième ouvre une mesure via la batterie du moteur et termine également à 6/8. Il ramène le nombre de transitions répétées du N7 de 97 à 91 et le nombre de poses publiques passe de 52 à 54. Le premier clic inédit sélectionne l'acteur déjà actif et rend la même image. Sur la même observation native après 72 gestes, un déplacement contrôlé et un contact donnent chacun un retour différent. Ces deux branches restent sans passage dans les 88 gestes restants au rejeu ciblé de la famille.
 
 Le même point de reprise explique pourquoi le clic de sélection est vide. Les deux buts sont visibles et le jeu a deux acteurs vivants. Le décodeur ne restitue qu'un acteur. L'autre conserve les cinq pixels de son motif connu. Deux pixels de son contour ont la couleur de l'acteur actif. Le premier correctif de ce contour dépendait d'un plan d'appui mobile. Le rattachement est désormais autorisé sur ce motif déjà connu, avec un contour lié à l'unique acteur marqué. Le test construit rejette le contour d'une couleur étrangère. À la même observation native, le nouveau décodeur restitue les deux acteurs et permet une vraie sélection du partenaire. Le rejeu chronologique de ce raccord est la mesure de score.
+
+
+## Portée du rattachement de l'acteur
+
+Le raccord général de 62afbdcd diverge au geste 108 de N1 et épuise ses 160 gestes à ce niveau. Il ne remplace pas la référence. Le raccord suivant exige que le partenaire et l'autre acteur aient déjà été vus en mouvement, puis observés ensemble avant une progression de niveau. Il conserve la référence de l'observation et celle du franchissement. La règle locale d'appui mobile déjà qualifiée conserve sa propre portée.
+
+Le contrôle construit conserve l'acteur sous un contour de son partenaire après certification. Le moteur s'abstient quand la couleur est étrangère, quand deux candidats géométriquement compatibles portent le même motif, et quand la preuve du franchissement manque.

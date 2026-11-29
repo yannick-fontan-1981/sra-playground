@@ -333,11 +333,21 @@ test('rebinds a known peer under the active actor rim without a mobile support p
   const known={moved:true,contact:false,capacity:0,effects:{}};
   const anchored={...history,shape:{...history.shape!,inks:[9]},
     transfer:{...history.transfer!,roles:{'9':known,'10':known}}};
-  for(const [rim,expected] of [[11,[9]],[9,[9,10]]] as const){
-    family.restore(structuredClone(anchored));
+  const verifiedRoster={colors:['9','10'],observation:entry.observation.observation_ref,boundary:'confirmed-boundary'};
+  const cases=[
+    {rim:11,duplicate:false,certified:true,expected:[9]},
+    {rim:9,duplicate:false,certified:true,expected:[9,10]},
+    {rim:9,duplicate:true,certified:true,expected:[9]},
+    {rim:9,duplicate:false,certified:false,expected:[9]},
+  ];
+  for(const {rim,duplicate,certified,expected} of cases){
+    family.restore(structuredClone({...anchored,transfer:{...anchored.transfer,...(certified?{verifiedRoster}:{})}}));
     const rows=entry.packet.frame_rows.map(row=>row.slice());
     rows[22]![9]=rim;
     rows[24]![9]=rim;
+    if(duplicate){
+      for(let y=0;y<3;y++)for(let x=0;x<3;x++)rows[16+y]![13+x]=rows[22+y]![7+x]!;
+    }
     const packet={...entry.packet,frame_rows:rows,frame_hash:await publicFrameHash(rows)};
     const observation=await measureNativeObservation(packet,1,'actor-fixture');
     await family.propose(observation,rows,[],20);
