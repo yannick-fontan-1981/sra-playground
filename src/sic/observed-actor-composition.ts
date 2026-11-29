@@ -1497,11 +1497,15 @@ function opensAccessByPush(scene:Scene,h:History,actor:Actor,cargo:Cell,destinat
 
 function observedRevisionPiston(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
   const trial=step.revisionGate;
-  if(!trial||after.active.cell!==step.to||!pressureHeld(before,trial.control)||pressureHeld(after,trial.control))return;
-  const accent=h.switches[trial.control];
+  const composed=!!step.relay&&h.relayField?.revisionRelay;
+  if(!composed&&(!trial||after.active.cell!==step.to
+    ||!pressureHeld(before,trial.control)||pressureHeld(after,trial.control)))return;
+  const accent=trial?h.switches[trial.control]:undefined;
   const changes=[...after.tiles].flatMap(([cell,tile])=>{
-    if(!tile.gate||tile.gate.open||tile.gate.accent!==accent||!portable(before.tiles.get(cell)))return [];
-    const axis=pistonAxis(tile.pixels,h.shape!.pitch,tile.gate.accent);
+    const bound=h.revisionGateLaws?.[cell];
+    const sameCircuit=trial?tile.gate?.accent===accent:!!bound&&tile.gate?.accent===h.switches[bound.control];
+    if(!tile.gate||tile.gate.open||!sameCircuit||!portable(before.tiles.get(cell)))return [];
+    const axis=bound?.axis??pistonAxis(tile.pixels,h.shape!.pitch,tile.gate.accent);
     if(axis===undefined)return [];
     const support=decodeCell(encode(cell)+axis);
     return isKnownMedium(before.tiles.get(support),h,b)&&matchesSupport(after,h,a,support)?[{cell,axis,support}]:[];
@@ -1520,7 +1524,7 @@ function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:Na
       &&!matchesSupport(before,h,b,cell)&&matchesSupport(after,h,a,cell);
   });
   if(!unexpected.length)return false;
-  const revisionPiston=step.revisionGate&&observedRevisionPiston(h,step,before,after,b,a);
+  const revisionPiston=observedRevisionPiston(h,step,before,after,b,a);
   if(revisionPiston&&unexpected.length===1&&unexpected[0]===revisionPiston.support)return false;
   const phase=step.hydraulicTrial&&measuredPistonLoad(before,after,h,b,a,step.hydraulicTrial);
   if(phase&&unexpected.length===1&&unexpected[0]===phase.support)return false;
