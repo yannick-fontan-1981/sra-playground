@@ -72,8 +72,13 @@ for(const [code,old] of Object.entries(archive.games)){
 }
 const paired=nativeTarget('base','challenger'),cold=nativeTarget('coldbase','coldchallenger',8),native=habitat();
 const reserve=json('audit.json');assert.deepEqual(reserve.families,json('reserve.json').families);
+const repeated={};
+for(const [key,name,comparison] of [['n7','cycles',paired],['n8','cycles8',cold]]){
+  const row=json(name+'.jsonl');assert.equal(row.trace,comparison.arms[1].trajectory);
+  repeated[key]=row.publicRecurrence.at(-1);
+}
 const failures=[];
 if(Object.values(reserve.families).some(f=>f.active.lost))failures.push('previously_solved_reserved_episode_lost');
 if(native.losses.length||historical.lost.length)failures.push('native_or_historical_regression');
-const report={candidate:historical.arms[1].sha,promotable:!failures.length,failures,paired,cold,native,reserve,historical};
+const report={candidate:historical.arms[1].sha,promotable:!failures.length,failures,paired,cold,native,reserve,historical,repeated};
 writeFileSync(destination,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
