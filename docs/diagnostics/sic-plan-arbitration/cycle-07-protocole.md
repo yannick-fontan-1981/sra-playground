@@ -4,7 +4,7 @@ SS09 est ouvert au développement. SS10–SS25 sont réservés à l’évaluatio
 
 ## Hypothèse à éprouver
 
-Une action peut confirmer un effet physique tout en laissant les mêmes obligations et les mêmes possibilités downstream. Deux retours distincts qui confirment le même effet dans un contexte matériel stable autorisent un changement de priorité vers un essai accessible. Le fait physique et le recours à l’action restent disponibles. Un changement d’appui, de sujet, de contrôle, d’obstacle ou de but réexpose la décision. Les changements d’image, le nombre de gestes et l’effet physique ne suffisent pas à créditer une résolution. La victoire native est celle du jeu.
+Une action peut confirmer un effet physique tout en laissant les mêmes obligations et les mêmes possibilités ultérieures. Deux retours distincts qui confirment le même effet dans un contexte matériel stable autorisent un changement de priorité vers un essai accessible. Le fait physique et le recours à l’action restent disponibles. Un changement d’appui, de sujet, de contrôle, d’obstacle ou de but réexpose la décision. Les changements d’image, le nombre de gestes et l’effet physique ne suffisent pas à créditer une résolution. La victoire native est celle du jeu.
 
 ## Diversité du banc
 
@@ -19,3 +19,4 @@ La batterie précédente utilisait 1 024 tirages, 279 combinaisons de paramètre
 5. Compositions de plusieurs effets, en variant cardinalité et dépendances entre les rôles. Mesurer la victoire, le premier choix qui diverge et les possibilités perdues.
 
 Chaque cycle retient le plus petit échec reproductible, fait varier une articulation, rejoue les cas qui justifient la modification et compare sur une réserve dont les graines sont fixées avant notation. Le test natif depuis N1 et les contre-exemples déterminent la portée du changement. Une résolution de SS09 et une victoire sur des mécanismes réservés sont comptées séparément.
+\nLes graines sont 108973352 pour le développement et 3082875069 pour la réserve. Les six profils comportent chacun 2 048 épreuves par graine, avec les mêmes mondes, offres publiques et quotas pour les deux politiques. Les critères de score, de perte et de coût sont établis avant le premier agrégat.\n

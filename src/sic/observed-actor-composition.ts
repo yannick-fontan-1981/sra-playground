@@ -12,6 +12,7 @@ import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformR
 import { sicNeedId } from './need-identity.ts';
 import { chooseTransport } from './compose-transport.ts';
 import { composePlan } from './effect-composer.ts';
+import { compareEffectUsefulness, recordEffectUsefulness, revisitedEffect, type EffectUsefulnessMemory } from './effect-usefulness.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { planConditionalAccess } from './access-policy.ts';
 import { observeTransport, poseId, readTransport, transportState, type TransportMemory, type TransportStep } from './transport-observations.ts';
@@ -39,6 +40,7 @@ type History = {
   obstruction?: { ink: number; stance: Cell; object: Cell };
   handoffTrial?:string;
   repeatedTransitions?: TransitionMemory;
+  transportUsefulness?: EffectUsefulnessMemory;
   battery?: BatteryMemory;
   revisionCause?: {signature:string;evidence:string[]};
   revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[];axis?:number}>;
@@ -103,7 +105,7 @@ type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; cargoDestinations?:Cell[];
-  evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean };
+  evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean; repeatedEffect?: string[] };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
@@ -1417,6 +1419,14 @@ function recordRepeatedTransition(h:History,b:NativeObservation,a:NativeObservat
   if(evidence&&b.frame_hash!==a.frame_hash)h.revisionCause={signature:a.frame_hash,evidence};
 }
 
+function transportUtilityContext(scene: Scene, o: NativeObservation, actor: number) {
+  const material = [...scene.tiles].filter(([, tile]) => tile.object || tile.mirror || tile.gate)
+    .map(([cell, tile]) => [cell, tileKey(tile)]).sort();
+  const peers = scene.actors.filter(subject => subject.ink !== actor).map(subject => [subject.ink, subject.cell]).sort();
+  const controls = scene.plates.map(cell => [cell, pressureHeld(scene, cell)]).sort();
+  return JSON.stringify([actor, material, peers, controls, [...scene.goals].sort(), [...o.available_action_refs].sort()]);
+}
+
 function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
   const {active}=scene;
   const role = h.roles[active.ink];
@@ -1433,10 +1443,11 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
     if(selection.length&&blockedSelection) continue;
     const bestKnown = h.roles[actor.ink];
     const paths = walks(scene,h,actor);
-    const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell,evidence?:string[])=>{
+    const utilityContext = h.transportUsefulness ? transportUtilityContext(scene, o, actor.ink) : undefined;
+    const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell,evidence?:string[],repeatedEffect?:string[])=>{
       if(steps.some(step=>refutedMovement(scene,h,step)))return;
       offers.push({ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,
-        ...(test?{test}:{}),...(target?{target}:{}),...(evidence?{evidence}:{})});
+        ...(test?{test}:{}),...(target?{target}:{}),...(evidence?{evidence}:{}),...(repeatedEffect?{repeatedEffect}:{})});
     };
     for(const goal of openGoals) {
       if(bound&&bound[actor.ink]!==goal)continue;
@@ -1498,15 +1509,16 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
         const target=transferTarget(scene,cell,mirror,aperture.mirror);
         if(!target || aim(target)>=aim(cell) || !(scene.tiles.get(target)?.passable||supported(scene,h,target)||scene.goals.includes(target))) continue;
         const gain=aim(cell)-aim(target), rendered=scene.tiles.get(target)?.preview && cell===actor.cell;
+        const repeated = utilityContext && revisitedEffect(h.transportUsefulness, utilityContext, target);
         if (route.length && !rendered) {
           const stalledStance=[actor.ink,cell].join(',');
           if(h.recoveredCycles?.some(cycle=>cycle.some(pose=>pose.split('|').includes(stalledStance))))continue;
-          add(route,'approach_a_visible_transfer_alignment',540+gain*3-route.length*4);
+          add(route,'approach_a_visible_transfer_alignment',540+gain*3-route.length*4,undefined,undefined,undefined,repeated || undefined);
         } else if(rendered){
           for(const action of h.trigger?[h.trigger]:inputs.filter(name=>!h.directions.some(d=>isDirectional(d,name)))) {
             const test=JSON.stringify([actor.ink,cell,action,target]);
             if (!h.guarded.includes(test)) add([{action:command(action),from:cell,actor:actor.ink,to:target}],
-              'verify_visible_transport_destination',720+gain*5,test,target);
+              'verify_visible_transport_destination',720+gain*5,test,target,undefined,repeated || undefined);
           }
         }
       }
@@ -1519,7 +1531,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
       add([{action:command(action),from:actor.cell,actor:actor.ink}],'calibrate_actor_action', (h.directions.length<4?520:0)+(!role?.moved?30:0),test);
     }
   }
-  return offers.filter(x=>x.steps.length).sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
+  return offers.filter(x=>x.steps.length).sort(compareEffectUsefulness);
 }
 
 
@@ -3023,7 +3035,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ??continueMeasuredGateAccess(scene,h,remaining)??arrangeActors(scene,h);
       const directOffers=!planned||revision?draft(scene,h,o):[];
       const direct=planned?undefined:directOffers[0];
-      const directed=scene.goals.length&&direct&&direct.score>155?direct:undefined;
+      const directed=scene.goals.length&&direct&&direct.score>155&&!direct.repeatedEffect?direct:undefined;
       const searchAccess=!planned&&directed?.kind!=='bring_actor_to_unoccupied_destination';
       const generic=searchAccess&&h.directions.length>=4?testObservedObjects(scene,h,o,objects,remaining):undefined;
       const pressure=searchAccess?pressureAccessTrial(scene,h,frontier,remaining):undefined;
@@ -3264,6 +3276,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(observed.ink===actor.ink&&observed.cell!==actor.cell) role.moved=true;
       if(step.to&&step.to!==observed.cell){
         h.guarded.push(JSON.stringify([actor.ink,actor.cell,action.action_ref,step.tile??step.to]));
+      }
+      if (p.offer.kind === 'verify_visible_transport_destination' && step.to === observed.cell && observed.ink === actor.ink) {
+        recordEffectUsefulness(h.transportUsefulness ??= {}, {
+          before: transportUtilityContext(before, b, actor.ink), after: transportUtilityContext(after, a, actor.ink),
+          outcome: observed.cell, reference: a.observation_ref, confirmed: true,
+          satisfiesObligation: after.goals.includes(observed.cell) || a.levels_completed !== b.levels_completed,
+        });
       }
       if((p.offer.kind==='verify_visible_transport_destination'&&step.to===observed.cell)||step.expectedActors?.every(expected=>after.actors.some(actor=>actor.ink===expected.ink&&actor.cell===expected.to))){
         h.trigger=action.action_ref;
