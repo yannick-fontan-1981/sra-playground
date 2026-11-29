@@ -20,6 +20,7 @@ export type RelayModel = {
   parallel?: (number | undefined)[];
   rayTransparent?: ReadonlySet<number>;
   trialSupport?: boolean;
+  trialSubjectMotion?: boolean;
   nearestReflection?: boolean;
   finishAtPlate?: boolean;
   settleSubjectOnControl?: boolean;
@@ -175,7 +176,7 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
         const radius = model.parallel?.[actor];
         if (radius !== undefined) {
           const moves = new Map([[at,dest]]);
-          for (const body of [...s.actors, ...s.loads]) {
+          for (const body of [...s.actors, ...s.loads, ...(model.trialSubjectMotion ? s.subjects??[] : [])]) {
             if (body === at) continue;
             const dx = Math.abs(body % 64 - at % 64);
             const dy = Math.abs(Math.floor(body / 64) - Math.floor(at / 64));
