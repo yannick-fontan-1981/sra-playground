@@ -259,6 +259,58 @@ node scripts/check-sic-chronological.mjs EVAS 3 sans-phase.jsonl 1 sic
 Remove-Item Env:SIC_STUDY_TEMPORAL_ABLATION
 ```
 
+## Custom 4 · Entraînement du raisonnement en boucle fermée
+
+### Point de départ
+
+Sur `a4c62cc7`, les 17 jeux SS09–SS25 ont chacun dépensé 160 gestes sans quitter N1. Le score est de 0/136 niveaux résolus. La campagne a donc rencontré 17 premiers niveaux et 119 sont restés derrière ces premières transitions. Elle fixe le premier objectif du chantier, faire franchir à SIC une limite officielle à partir d'un départ autonome. Les cinq sondages de 32 gestes de la section précédente montrent que davantage de placements peuvent être essayés sans déclencher ce passage. Ils ne permettent pas d'attribuer le même blocage aux 17 jeux. [Campagne SS09–SS25](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46206184565)
+
+### Boucle de travail
+
+Comme un robot qui apprend à récupérer son appui en variant le terrain et la charge, le service SIC enchaîne une hypothèse, une expérience autorisée, un retour mesuré et une révision. Les essais partent de N1 avec les observations et les commandes publiques. Un échec peut établir un progrès intermédiaire réellement atteint, comme identifier le corps commandé, maintenir un appui pendant qu'un autre corps bouge, ou constater qu'une disposition atteinte reçoit un refus. Le moteur conserve le fait mesuré, la prédiction, le contexte d'application, le coût, les références du ticket et du retour, et les contre-exemples. Le refus d'une disposition élimine l'hypothèse testée dans ce contexte et laisse les autres ouvertes.
+
+1. Partir du premier blocage reproductible d'un parcours natif de développement. Relever la première décision où une autre hypothèse ou un autre essai peut faire une différence. Chercher des besoins communs sur des terrains distincts, à commencer par le sujet réellement commandé, le maintien d'un acquis pendant un déplacement, la lecture d'un effet différé et l'identification d'un but à partir du verdict du jeu.
+2. Faire varier le nombre de corps, le rôle des objets, les commandes, la visibilité, l'ordre des événements, les délais et les conditions d'annulation. Exécuter les essais par le même service natif, avec de vrais tickets, gardes et retours. Les générateurs produisent de nombreux cas pour chaque distinction utile, jusqu'aux combinaisons que le moteur ne sait pas encore départager. Les cas réservés se distinguent par leur mécanique ou leur composition autant que par leur apparence.
+3. Faire assembler au moteur les effets effectivement acquis pour répondre au besoin courant. Vérifier la première prédiction de la composition sur une situation neuve. Au premier retour contraire, réviser la partie mise en défaut et reprendre avec les acquis encore valides. Les 15 primitives et les 98 démarches servent à retrouver les briques et à vérifier leurs combinaisons. Les parcours appris doivent aussi pouvoir former de nouvelles combinaisons hors des 98.
+4. Rejouer à budget égal sur le moteur actif avant et après la modification. Mesurer le premier effet utile, le premier progrès réutilisé, les gestes répétés sans preuve nouvelle, la première décision qui change et les passages de niveau officiels. Un blocage reproductible sur ce rejeu alimente le cycle suivant. Une capacité entre dans le moteur commun si elle apporte un gain natif sur au moins deux familles réservées indépendantes, conserve les gains de référence et n'introduit aucune commande illégale. SS09–SS25 restent réservés à l'évaluation du candidat qualifié.
+
+### Premier cycle · Choisir un nouvel essai après un retour stationnaire
+
+P09 dispose d'un contre-exemple reproductible sur terrain construit. Un diagnostic reçoit une confirmation native et se répète 92 fois sur 96 gestes, alors qu'une politique vérifiée à observations publiques atteint le but en huit gestes. L'expérience compare le classement actuel à un classement qui dépriorise la répétition lorsque les possibilités, les hypothèses et les faits observables utiles sont restés équivalents. Le témoin opposé garde une attente apparemment stationnaire qui change la phase, le nombre de pas sous appui ou l'information disponible. Un changement du sujet, du récepteur, de la phase ou de la visibilité rouvre les essais pertinents. Le premier lot comprend un contrôle natif sur Custom 4 ouvert et un témoin natif de nécessité temporelle sur EVAS. Les gains sur les parcours réservés seront jugés séparément. [Contre-exemple P09](https://github.com/yannick-fontan-1981/sra-playground/blob/12e62677a9b0b8e21f5598fd6265869491fb26e3/docs/diagnostics/sic-p09-compositions/next-failure.json)
+
+### Mécanique d'un cycle
+
+| Étape | Entrée | Sortie qui déclenche l'étape suivante |
+| --- | --- | --- |
+| 1. Rejouer | Moteur actif identifié, jeux de développement ouverts, départ N1 et budgets gelés | Reçus natifs et première transition ratée ou régression. Un coût accru sur une victoire mène aussi à un examen. |
+| 2. Isoler | Premier écart dans les commandes ou leur attribution et fenêtre locale des retours | Une question falsifiable, un témoin positif et un témoin qui invalide une règle trop large. Le succès final peut être absent si l'expérience établit exactement ce qui a été appris. |
+| 3. Varier et corriger | Question isolée et mesure attendue | Des milliers d'essais par lot une fois la mesure fiable. Faire varier les relations causales, la visibilité, le délai et la composition. Chaque règle modifiée doit agir par le service SIC et conserver un fait que le plan suivant peut consommer. |
+| 4. Rejouer et sélectionner | Moteur actif avant et après correction, même suite et même budget, avec les régressions déjà connues | Première divergence, gains et pertes de niveaux, coût aux scores égaux. Une perte revient en tête du cycle. Une correction sans gain de transfert reste candidate et fournit son prochain contre-exemple. |
+| 5. Vérifier le transfert | SHA candidat et lot indépendant réservé par familles | Gains natifs, contrôles des acquis et preuve que la composition qui a changé a été exécutée. Le candidat qualifié devient la référence du cycle suivant. L'opérateur renouvelle la réserve. |
+
+Après chaque cycle, le dossier reprend le SHA, les budgets, la première décision divergente, le fait acquis ou réfuté, les témoins nouveaux et la prochaine question à mettre en échec. Garder les anciens échecs comme régressions et renouveler les variantes inédites. Si aucun cas positif ne survit à une variation causale simple, réduire la portée de la règle ou changer la représentation avant d'augmenter le volume. La boucle peut automatiser les rejeux, la génération, la comparaison et la mise en file. La correction d'une capacité et son admission restent des décisions explicites, vérifiées par le banc.
+
+**Ordre initial.** Traiter d'abord le choix d'un essai qui apporte une information et la distinction entre répétition stérile et attente utile. Sur le premier autre blocage natif reproductible, tester ensuite l'identité et le changement de contrôleur, puis le choix et la réfutation d'un but quand l'action produit bien son effet sans gain officiel. Pour les trois chantiers, la démonstration va jusqu'à une continuation jouée qui préserve un acquis et s'adapte à un retour différent. Les cas de surface ou de délai servent à varier ces problèmes, quel que soit le jeu.
+
+### Premier rejeu et commande de comparaison
+
+Le moteur `a4c62cc7` a été rejoué en SIC strict, avec 160 gestes et 180 secondes actives par niveau. EVAS passe 3/3 en 20 gestes avec la preuve temporelle et 3/3 en 30 avec la preuve retirée. La première commande différente est le geste 18, ACTION6 contre ACTION5. C'est un témoin du coût d'une information temporelle utile. Côté Custom 4 ouvert, SS05 passe N1–N2 en 36 + 65, SS06 N1–N2 en 36 + 35 et SS07 N1–N3 en 54 + 59 + 28 gestes. Le L2 de SS05 ne présente aucun retour à image finale inchangée dans cette exécution. Ces trois parcours deviennent des témoins à préserver. Le prochain cycle étend les préfixes ouverts jusqu'au premier arrêt natif reproductible et examine si le contre-exemple P09 a une contrepartie sur ce parcours.
+
+Le [banc existant](../../../scripts/sic-recursive-bench.mjs) accepte désormais deux reçus JSONL de rejeux natifs. Utiliser un fichier de sortie neuf pour chaque commande. Pour un cycle de modification, produire les deux reçus sous les deux SHA consécutifs du moteur actif, en gardant leurs identités dans le dossier du cycle. Pour reproduire le contrôle initial, les deux bras utilisent le même SHA avec et sans la preuve temporelle.
+
+```powershell
+$env:SIC_COMPARISON_ACTION_CAP = '160'
+$env:SIC_COMPARISON_TIME_CAP_MS = '180000'
+$env:SIC_STUDY_TEMPORAL_ABLATION = '1'
+node scripts/check-sic-chronological.mjs EVAS 3 evas-avec.jsonl 1 sic
+$env:SIC_STUDY_TEMPORAL_ABLATION = 'drop'
+node scripts/check-sic-chronological.mjs EVAS 3 evas-sans.jsonl 1 sic
+Remove-Item Env:SIC_STUDY_TEMPORAL_ABLATION
+node scripts/sic-recursive-bench.mjs native-compare --before evas-sans.jsonl --after evas-avec.jsonl --out cycle-01.json
+```
+
+Le comparateur refuse les jeux SS09–SS25, les budgets incompatibles et les reçus incomplets ou hors SIC strict. Il émet la première différence exportée de commande ou d'attribution, les scores, le coût et les empreintes des reçus. Le compteur d'images finales inchangées sert à repérer une fenêtre à examiner. Pour qualifier une répétition comme stérile, il faut aussi contrôler les retours intermédiaires, la phase et les faits appris.
+
 ## À quoi serviront les autres L2 de Custom 4 après le gel ?
 
 | Épreuve déjà observée | Question de transfert après gel |

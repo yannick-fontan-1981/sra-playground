@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { acquisition, composition } from './sic-recursive-cycles.mjs';
 import { articulationCase } from './sic-recursive-articulation.mjs';
+import { compareNativeTrials } from './sic-recursive-native-trials.mjs';
 import { digest, generatedPrimitives, pilotCases } from './sic-recursive-pilots.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -55,14 +56,15 @@ function catalog() {
 
 const { positionals: [mode], values } = parseArgs({ allowPositionals: true, options: {
   out: { type: 'string' }, primitive: { type: 'string' }, from: { type: 'string' },
+  before: { type: 'string' }, after: { type: 'string' },
   split: { type: 'string', default: 'development' }, count: { type: 'string', default: '1024' },
   seed: { type: 'string', default: '1742901' }, ids: { type: 'string' }, 'allow-dirty': { type: 'boolean' },
 } });
 const count = Number(values.count), seed = Number(values.seed);
-if (!['catalog', 'pilot', 'acquire', 'compose', 'extend', 'witness', 'articulate', 'mix'].includes(mode) || !values.out
+if (!['catalog', 'pilot', 'acquire', 'compose', 'extend', 'witness', 'articulate', 'mix', 'native-compare'].includes(mode) || !values.out
   || !['development', 'qualification'].includes(values.split)
   || !Number.isSafeInteger(count) || count < 1 || !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff)
-  throw new Error('Use catalog|pilot|acquire|compose|extend|witness|articulate|mix with --out, positive --count and uint32 --seed');
+  throw new Error('Use catalog|pilot|acquire|compose|extend|witness|articulate|mix|native-compare with --out, positive --count and uint32 --seed');
 const reportPath = resolve(values.out);
 const dirty = () => git('status', '--porcelain', '--untracked-files=all', '--', 'src', 'scripts', 'tests', 'docs/architecture');
 const sha = git('rev-parse', 'HEAD'), sourceTree = git('rev-parse', 'HEAD:src'), dirtyStart = dirty();
@@ -72,6 +74,12 @@ const registry = catalog();
 let results;
 switch (mode) {
   case 'catalog': results = registry; break;
+  case 'native-compare': {
+    if (!values.before || !values.after) throw new Error('Supply both native JSONL receipts with --before and --after');
+    const readTrials = path => readFileSync(resolve(path), 'utf8').trim().split(/\r?\n/).map(line => JSON.parse(line));
+    results = compareNativeTrials(readTrials(values.before), readTrials(values.after), sealed);
+    break;
+  }
   case 'pilot': results = [...pilotCases(values.primitive, values.split, count, seed)]; break;
   case 'articulate': {
     const entries = [...registry.primitives.map(row => ({ ...row, steps: [row.id] })), ...registry.entries];
