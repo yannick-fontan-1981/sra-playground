@@ -49,7 +49,7 @@ Le témoin à preuve de franchissement rétablit le N1 en 130 gestes. À N2, il 
 
 Le rejeu e173a727 depuis N1 conserve les six victoires, les nombres de gestes et les empreintes du témoin jusqu'au N6 inclus. Le N7 épuise ses 160 gestes. Après le geste 72, la preuve de cycle réouvre la lecture du second acteur. La première divergence physique est au geste 73 de N7. Le témoin calibre une commande stationnaire, le candidat sélectionne le partenaire et le retour change de 30 pixels. Ce nouveau rôle visible conduit ensuite à un deuxième cycle. Au total, 93 sélections sont jouées sous la recherche d'interaction, dont 86 pour alterner entre deux poses.
 
-Le sélecteur d'interaction perd la suite de l'essai quand il doit d'abord changer d'acteur. Un prototype conserve l'intention après la sélection, puis reconstruit l'essai sur le retour courant et demande un nouveau ticket. Au point de reprise reconstruit, il joue un mouvement juste après le clic. Les 88 gestes restants s'épuisent encore. Cette contre-épreuve sert au diagnostic, et son verdict ne compte pas comme une victoire.
+Le sélecteur d'interaction perd la suite de l'essai quand il doit d'abord changer d'acteur. Un prototype conserve l'intention après la sélection, puis reconstruit l'essai sur le retour courant et demande un nouveau ticket. Au point de reprise reconstruit, il joue un mouvement juste après le clic. Sur 88 gestes dans chaque bras, les répétitions de la même image, commande et image de retour passent de 84 à 12. Les images publiques distinctes passent de 2 à 56. Les deux bras épuisent les 88 gestes. Cette contre-épreuve sert au diagnostic, et son verdict ne compte pas comme une victoire.
 
 ## Comparaison native hors SS09
 
