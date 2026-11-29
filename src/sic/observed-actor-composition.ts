@@ -29,7 +29,7 @@ export const observedActorCompositionId = 'sic_observed_actor_composition';
 type Point = readonly [number, number];
 type Cell = string;
 type Actor = { ink: number; cell: Cell; marker: number | null };
-type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number };
+type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; witnessedPeerRim?: true };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string;
@@ -530,6 +530,12 @@ function motif(pixels: number[], mask: number[], markedFloor?: number) {
   return {ink, floor, marker:accent<0?null:mask[accent]!};
 }
 
+function selectionRimOwner(pixels: readonly number[], mask: readonly number[], floor: number) {
+  const rim=pixels.filter((_,index)=>!mask.includes(index));
+  const owner=rim.find(ink=>ink!==floor);
+  return owner!==undefined&&rim.includes(floor)&&rim.every(ink=>ink===floor||ink===owner)?owner:undefined;
+}
+
 function gatePigments(rows: NativeRows, pitch: number, phase: Point, floor: number) {
   const gates: { frame: number; accent: number }[] = [];
   for (let y = phase[1]; y + pitch <= rows.length; y += pitch) for (let x = phase[0]; x + pitch <= rows[0]!.length; x += pitch) {
@@ -620,7 +626,7 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
   if(!previous||!compatibleRoles(o,previous))return;
   const [pitch,mask]=JSON.parse(previous.motif) as [number,number[]];
   const backing=current?.backing??backingColor(rows);
-  const lattices=new Map<string,{shape:Shape;marked:number;known:number}>();
+  const lattices=new Map<string,{shape:Shape;marked:number;known:number;activeInk?:number}>();
   const stride=current?pitch:1;
   for(let y=current?.phase[1]??0;y+pitch<=rows.length;y+=stride)for(let x=current?.phase[0]??0;x+pitch<=rows[0]!.length;x+=stride){
     const body=motif(readTile(rows,x,y,pitch),mask);
@@ -630,7 +636,7 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
     const phase:Point=[x%pitch,y%pitch], id=JSON.stringify([phase,body.floor]);
     const lattice=lattices.get(id)??{shape:{pitch,phase,mask,inks:[],floor:body.floor,backing},marked:0,known:0};
     lattice.shape.inks.push(body.ink);
-    if(body.marker!==null)lattice.marked++;
+    if(body.marker!==null){lattice.marked++;lattice.activeInk=body.ink;}
     if(known)lattice.known++;
     lattices.set(id,lattice);
   }
@@ -638,7 +644,21 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
   const selected=distinct.filter(({marked})=>marked===1);
   const matches=selected.length?selected:distinct.filter(({shape,marked})=>marked===0&&shape.inks.length===1);
   if(matches.length===1){
-    const shape=matches[0]!.shape;
+    const {shape,activeInk}=matches[0]!;
+    if(activeInk!==undefined&&o.available_action_refs.includes('ACTION6')){
+      // A new level can cover the peer's background before it is selected.
+      // Require its known footprint and bind the overlay to the marked actor.
+      const rimmed=new Map<number,number>();
+      const [phaseX,phaseY]=shape.phase;
+      for(let y=phaseY;y+pitch<=rows.length;y+=pitch)for(let x=phaseX;x+pitch<=rows[0]!.length;x+=pitch){
+        const pixels=readTile(rows,x,y,pitch), body=motif(pixels,mask,shape.floor);
+        if(!body||body.marker!==null||shape.inks.includes(body.ink)||!previous.roles[color(o,body.ink)])continue;
+        if(selectionRimOwner(pixels,mask,shape.floor)!==activeInk)continue;
+        rimmed.set(body.ink,(rimmed.get(body.ink)??0)+1);
+      }
+      const peers=[...rimmed].filter(([,count])=>count===1).map(([ink])=>ink);
+      if(peers.length){shape.inks.push(...peers);shape.witnessedPeerRim=true;}
+    }
     shape.inks.sort((a,b)=>a-b);
     return shape;
   }
@@ -665,7 +685,7 @@ function diagonalAperture(pixels: number[], pitch: number, floor: number,
 function decode(rows: NativeRows, shape: Shape, history: History): Scene | null {
   const {pitch,phase,mask,floor,inks} = shape, actors: Actor[] = [], tiles = new Map<Cell,Tile>();
   const solidColors = new Map<number,Cell[]>();
-  const overlayOwners = history.relayField?.measuredMobileSupport ? new Set<number>() : undefined;
+  const overlayOwners = history.relayField?.measuredMobileSupport||shape.witnessedPeerRim ? new Set<number>() : undefined;
   const mid = Math.floor(pitch*pitch/2);
   const pressureCorners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
   let pigments: ReturnType<typeof gatePigments> | undefined;
@@ -679,9 +699,9 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
       ? occupiedControl(pixels, mask, pitch, floor, pigments ??= gatePigments(rows, pitch, phase, floor)) : undefined;
     // Selection can repaint the rim of a peer without changing its body.
     // Bind that rim to the uniquely selected actor before accepting the peer.
-    const rimInks=overlayOwners&&candidate&&candidate.marker===null&&inks.includes(candidate.ink)
-      ? [...new Set(pixels.filter((value,index)=>!mask.includes(index)&&value!==floor))] : undefined;
-    const overlayOwner=rimInks?.length===1&&rimInks[0]!==candidate?.ink&&inks.includes(rimInks[0]!) ? rimInks[0] : undefined;
+    const rimOwner=overlayOwners&&candidate&&candidate.marker===null&&inks.includes(candidate.ink)
+      ? selectionRimOwner(pixels,mask,floor) : undefined;
+    const overlayOwner=rimOwner!==undefined&&rimOwner!==candidate?.ink&&inks.includes(rimOwner)?rimOwner:undefined;
     const body = ordinaryBody ?? (control||overlayOwner!==undefined ? candidate : null);
     if(!ordinaryBody&&!control&&body&&overlayOwner!==undefined)overlayOwners?.add(overlayOwner);
     const uniform=pixels.every(value=>value===pixels[0]);

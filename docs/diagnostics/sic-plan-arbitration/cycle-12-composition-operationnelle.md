@@ -1,0 +1,37 @@
+# Cycle 12 · Des preuves aux commandes
+
+SS10 à SS25 restent sous scellés. La référence native est le moteur 5ed02d8e, à 6/8 sur SS09 depuis N1, avec 160 gestes et 180 secondes actives par niveau et un worker.
+
+## Banc du composeur de production
+
+Le banc énumère 8⁶ affectations de relations pour chacune de quatre topologies. Les six opérations peuvent dépendre en chaîne, converger depuis des branches, avoir des dépendances circulaires ou réutiliser une même preuve. Les actions peuvent requérir une preuve, en combiner deux, choisir entre elles, être inhibées par une autre, maintenir une condition pendant la transition, vérifier un destinataire au retour ou consommer une preuve et retarder l'acquisition de la suivante. Les opérations peuvent produire des états intermédiaires et des effets différés. Tous les bras ont huit commandes et 256 états examinés au maximum.
+
+Le programme appelle composePlan de production. Un interprète opérationnel séparé calcule les transitions admissibles, recherche le plus court accès dans la même borne et rejoue chaque commande du plan retourné par le composeur complet.
+
+| Topologie | Configurations | Accès trouvés | Transitions rejouées |
+|---|---:|---:|---:|
+| Chaîne | 262 144 | 188 107 | 1 129 332 |
+| Branches parallèles | 262 144 | 163 760 | 986 200 |
+| Dépendances circulaires | 262 144 | 178 096 | 1 074 535 |
+| Preuve réutilisée | 262 144 | 188 356 | 1 134 045 |
+| **Total** | **1 048 576** | **718 319** | **4 324 112** |
+
+Les décisions du composeur complet concordent avec l'interprète sur toutes les configurations, y compris la longueur optimale sous la borne. Dans 14 082 cas, le plan comporte une attente explicite. Les retraits changent une condition de contrôle, puis l'interprète rejoue le plan proposé avec toutes les conditions physiques.
+
+| Contrôles retirés | Plans dont une transition est invalide | Accès proposé alors que l'interprète n'en trouve aucun dans la borne |
+|---|---:|---:|
+| Maintien pendant la transition | 54 805 | 8 287 |
+| Preuve requise au retour | 52 960 | 64 |
+| Les deux | 103 118 | 8 319 |
+
+Dans 514 configurations, un plan invalide apparaît seulement sous le retrait conjoint. Les comptes des trois bras se recoupent. Ces résultats mesurent des dépendances et des effets du composeur sur ce banc généré. Les victoires natives sont mesurées à part.
+
+Reproduction
+
+    node scripts/sic-operational-composition-reserve.mjs
+
+## SS09 N7 · Du cycle d'états à une nouvelle observation
+
+Les deux premiers essais de révision gardent les 633 effets du témoin. Le troisième ouvre une mesure via la batterie du moteur et termine également à 6/8. Il ramène le nombre de transitions répétées du N7 de 97 à 91 et le nombre de poses publiques passe de 52 à 54. Le premier clic inédit sélectionne l'acteur déjà actif et rend la même image. Sur la même observation native après 72 gestes, un déplacement contrôlé et un contact donnent chacun un retour différent. Ces deux branches restent sans passage dans les 88 gestes restants au rejeu ciblé de la famille.
+
+Le même point de reprise explique pourquoi le clic de sélection est vide. Les deux buts sont visibles et le jeu a deux acteurs vivants. Le décodeur ne restitue qu'un acteur. L'autre conserve les cinq pixels de son motif connu. Deux pixels de son contour ont la couleur de l'acteur actif. Le premier correctif de ce contour dépendait d'un plan d'appui mobile. Le rattachement est désormais autorisé sur ce motif déjà connu, avec un contour lié à l'unique acteur marqué. Le test construit rejette le contour d'une couleur étrangère. À la même observation native, le nouveau décodeur restitue les deux acteurs et permet une vraie sélection du partenaire. Le rejeu chronologique de ce raccord est la mesure de score.

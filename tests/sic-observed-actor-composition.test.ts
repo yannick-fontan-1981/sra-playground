@@ -322,6 +322,30 @@ test('keeps a peer under a verified selection rim and rejects an unrelated rim',
   }
 });
 
+test('rebinds a known peer under the active actor rim without a mobile support plan', async () => {
+  const fixture=habitat(3,[9,10],directions,'activation',{loadPositions:[]});
+  const family=createObservedActorComposition();
+  const entry=await fixture.observed();
+  await family.propose(entry.observation,entry.packet.frame_rows,[],20);
+  const history=family.state();
+  assert.deepEqual(history.shape?.inks,[9,10]);
+  assert.ok(history.transfer);
+  const known={moved:true,contact:false,capacity:0,effects:{}};
+  const anchored={...history,shape:{...history.shape!,inks:[9]},
+    transfer:{...history.transfer!,roles:{'9':known,'10':known}}};
+  for(const [rim,expected] of [[11,[9]],[9,[9,10]]] as const){
+    family.restore(structuredClone(anchored));
+    const rows=entry.packet.frame_rows.map(row=>row.slice());
+    rows[22]![9]=rim;
+    rows[24]![9]=rim;
+    const packet={...entry.packet,frame_rows:rows,frame_hash:await publicFrameHash(rows)};
+    const observation=await measureNativeObservation(packet,1,'actor-fixture');
+    await family.propose(observation,rows,[],20);
+    assert.deepEqual(family.state().shape?.inks,expected);
+    assert.equal(family.state().relayField?.measuredMobileSupport,undefined);
+  }
+});
+
 test('retains the measured mobile support when its substrate is absent from the terrain map', async () => {
   const site=[4,5] as const;
   const support=[14,13,14,13,14,13,14,13,14];
