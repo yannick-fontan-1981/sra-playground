@@ -1404,6 +1404,8 @@ type RelayField = {
   testedActorPlacement?:string;
   cargoHandoff?:boolean;
   revisionRelay?:boolean;
+  observedPistons?:RelayModel['observedPistons'];
+  sinkingSubjects?:RelayModel['sinkingSubjects'];
   linkedControls?:boolean;
   subjectPatterns?:{glyph:string;interior:string}[];
   settleSubjectOnControl?:boolean;
