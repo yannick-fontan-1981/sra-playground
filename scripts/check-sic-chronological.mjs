@@ -4,6 +4,7 @@
 // SIC_REPLAY_REFERENCES may provide per-level counts from prior wins or a verified oracle.
 // One process runs games sequentially. No source-game logic or oracle is exposed to SIC.
 // Raw observations remain local; per-level prefixes hash actions and official returns.
+import { appendFileSync } from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -111,16 +112,42 @@ async function run(code,requestedTarget,parallelWorkers) {
   if (allowWitnessedTransient && (sourceArm !== 'active' || /^SS(?:0[89]|1\d|2[0-5])$/.test(code))) {
     throw new Error('Witnessed transient comparisons require an authorized source.');
   }
+  const phaseInput=process.env.SIC_PHASE_RESUME_POLICY;
+  let phaseResumePolicy;
+  if (phaseInput) {
+    phaseResumePolicy=JSON.parse(phaseInput);
+    if (/^SS(?:0[9]|1\d|2[0-5])$/.test(code) || !comparisonBudget() || !phaseResumePolicy
+      || Object.keys(phaseResumePolicy).sort().join(',')!=='after,before,capture'
+      || ![phaseResumePolicy.before,phaseResumePolicy.after].every(v=>['features','active','both'].includes(v))
+      || !['activation','both'].includes(phaseResumePolicy.capture)) throw new Error('Invalid phase-resume experiment');
+  }
   const temporalMode = process.env.SIC_STUDY_TEMPORAL_ABLATION;
   const temporalAblation = temporalMode === '1' || temporalMode === 'drop';
   if (temporalAblation && /^SS(?:0[9]|1\d|2[0-5])$/.test(code)) throw new Error('Temporal ablation requires a source or development game');
   const temporalAblations = [];
   let solver;const service=new V6AgentService(async recovery=>{
     solver=await createNativeV6Runtime({common,strategy},{recovery,
+    ...(phaseResumePolicy ? { phaseResumePolicy } : {}),
     ...(preferShorterCoverage ? { preferShorterCoverage: true } : {}),
     ...(allowUnframedContact ? { allowUnframedContact: true } : {}),
     ...(allowWitnessedTransient ? { allowWitnessedTransient: true } : {}),
     ...(preferTransportUndo ? { preferTransportUndo: true } : {})});
+    if (phaseResumePolicy) {
+      const family=solver.families.find(item=>item.id==='sic_observed_actor_composition');
+      if (!family) throw new Error('Missing actor-composition family');
+      const after=family.after.bind(family);
+      family.after=(proposal,index,before,actual,...frames)=>{
+        const outcome=after(proposal,index,before,actual,...frames);
+        const memory=family.state(), step=proposal.steps[index];
+        if (memory.hydraulic?.evidence && step.relay) appendFileSync(process.argv[4]+'.phase',JSON.stringify({
+          level:before.levels_completed+1, before:before.observation_ref, after:actual.observation_ref,
+          purpose:proposal.offer.kind, action:step.action.action_ref, remaining:memory.relay?.length,
+          matched:outcome.matched, evidence:memory.hydraulic.evidence,
+          witnesses:Object.keys(memory.hydraulic.witnesses??{}).length,
+        })+'\n');
+        return outcome;
+      };
+    }
     if (temporalAblation) for (const family of solver.families.filter(family =>
       family.id === 'sic_lit_route' || family.id === 'sic_learn_route_from_exposure')) {
       const propose = family.propose.bind(family);
@@ -262,7 +289,7 @@ async function run(code,requestedTarget,parallelWorkers) {
     }
     const wall=performance.now()-start;
     const snapshot=agent.snapshot;
-    return {code,target,mode,parallelWorkers,...(sourceArm ? { sourceArm } : {}),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
+    return {code,target,mode,parallelWorkers,...(phaseResumePolicy?{phaseResumePolicy}:{}),...(sourceArm ? { sourceArm } : {}),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
       ...(snapshot.status==='error'?{message:snapshot.message}:{}),authority:snapshot.sicActionCoverage?.sicOnly??0,solverFamilies:snapshot.coverage?.registeredFamilies.length,
       levelStats,
       ...(temporalAblation ? { temporalAblations } : {}),
