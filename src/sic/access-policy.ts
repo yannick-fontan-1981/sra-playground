@@ -6,9 +6,30 @@ export type ConditionalAccessProblem<State, Action> = {
   key: (state: State) => string;
   goal: (state: State) => boolean;
   choices: (state: State) => Iterable<AccessChoice<State, Action>>;
+  /** Preserve all successors that the next public observation cannot separate. */
+  mergeIndistinguishable?: (successors: readonly State[]) => State | undefined;
   budget: { commands: number; states: number };
   chargeState?: () => boolean;
 };
+function mergePublicOutcomes<State, Action>(
+  outcomes: AccessOutcome<State>[], problem: ConditionalAccessProblem<State, Action>,
+): AccessOutcome<State>[] | undefined {
+  const groups = new Map<string, Map<string, State>>();
+  for (const { observation, state } of outcomes) {
+    let group = groups.get(observation);
+    if (!group) groups.set(observation, group = new Map());
+    group.set(problem.key(state), state);
+  }
+  const merged: AccessOutcome<State>[] = [];
+  for (const [observation, states] of groups) {
+    const successors = Array.from(states.values());
+    const state = successors.length === 1 ? successors[0] : problem.mergeIndistinguishable?.(successors);
+    if (state === undefined) return undefined;
+    merged.push({ observation, state });
+  }
+  return merged;
+}
+
 export type ConditionalAccessPolicy<Action> = {
   action: Action;
   branches: Record<string, ConditionalAccessPolicy<Action> | null>;
@@ -63,7 +84,9 @@ export function planConditionalAccess<State, Action>(
     if (node.cost === 0 || node.depth >= problem.budget.commands) continue;
     for (const choice of problem.choices(node.state)) {
       if (!choice.outcomes.length) continue;
-      const outcomes = choice.outcomes.map(outcome => ({ observation: outcome.observation,
+      const publicOutcomes = choice.outcomes.length === 1 ? choice.outcomes : mergePublicOutcomes(choice.outcomes, problem);
+      if (!publicOutcomes) continue;
+      const outcomes = publicOutcomes.map(outcome => ({ observation: outcome.observation,
         node: obtain(outcome.state, node.depth + 1) }));
       if (outcomes.some(outcome => !outcome.node)) continue;
       const arc: Arc = { action: choice.action, outcomes: outcomes as Arc['outcomes'] };
