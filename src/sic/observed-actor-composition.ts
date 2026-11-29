@@ -4,7 +4,7 @@ import { floorComponent, planCargoHandoff } from './relay-cargo-handoff.ts';
 import { commuteHandoff, handoffWorld, resumeHandoff } from './relay-handoff-search.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { sicObservedGameOver, sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
+import { sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, relayReflectionTargets, relayTransitionKey, relayTranslationIndependentOfGate, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
 import { measurePhaseWitness, compareMeasuredPhase, platformGlyph, measuredPhasePolicy, type PhaseResumePolicy, type PhaseWitness } from './observed-phase-witness.ts';
 import { planHydraulicRelay, qualifyHydraulicPrefix } from './observed-hydraulic-relay.ts';
@@ -47,6 +47,10 @@ type History = {
   transportUsefulness?: EffectUsefulnessMemory;
   cooperativeCoverage?: Coverage;
   parallelObservations?: Record<number,{radius:number;reference:string}>;
+  mobileSupportMotion?: Record<number,{radius:number;reference:string}>;
+  mobileSupportEntry?: {frame:string;reference:string;pose:RelayState;actor:number};
+  mobileSupportRestart?: {at:string;route:RelayStep[]};
+  mobileSupportRestarted?:true;
   adjacentSubjectEffect?: string;
   partiallyObservedControlChain?: true;
   reflectorMasks?: { arms: Point[]; opaque: (number | null)[] }[];
@@ -83,7 +87,8 @@ type History = {
   circuitTrials?:Record<number,string>;
   circuitTarget?:number;
   linkedGateRules?:Record<Cell,{control:Cell;closedWhenPressed:boolean}>;
-  hydraulic?:{bindings:Record<number,PlatformBinding>;platforms:RelayPlatform[];evidence?:string;witnesses?:Record<number,PhaseWitness>};
+  hydraulic?:{bindings:Record<number,PlatformBinding>;platforms:RelayPlatform[];evidence?:string;witnesses?:Record<number,PhaseWitness>;
+    observedPhase?:{reference:string;witnesses?:Record<number,PhaseWitness>}};
   relayPurpose?:string;
   materialLoss?:{evidence:string;choice:string;test?:string;route?:string};
   terminalMovement?:{evidence:string;route:string};
@@ -1122,6 +1127,44 @@ function matchesSupport(scene:Scene,h:History,o:NativeObservation,cell:Cell) {
     &&tile.pixels.every((ink,i)=>color(o,ink)===pattern[i]);
 }
 
+function rememberMobileSupportEntry(scene:Scene,h:History,o:NativeObservation) {
+  if(h.mobileSupportEntry||!h.hydraulic||!h.shape||!h.transfer?.support||scene.actors.length!==h.shape.inks.length)return;
+  const actor=h.shape.inks.indexOf(scene.active.ink);
+  const roster=h.shape.inks.map(ink=>scene.actors.find(item=>item.ink===ink));
+  if(actor<0||roster.some(item=>!item))return;
+  const supports=sorted([...scene.tiles.keys()].filter(cell=>matchesSupport(scene,h,o,cell)).map(encode));
+  if(!supports.length)return;
+  h.mobileSupportEntry={frame:o.frame_hash,reference:o.observation_ref,actor,pose:{
+    actors:roster.map(item=>encode(item!.cell)),supports,reflectors:relayReflectors(scene).map(item=>item.cell),
+    loads:sorted([...scene.tiles].flatMap(([cell,tile])=>tile.object&&!h.hydraulic!.bindings[encode(cell)]?[encode(cell)]:[])),
+  }};
+}
+
+function learnMobileSupportMotion(h:History,before:Scene,after:Scene,action:NativeCommand,b:NativeObservation,a:NativeObservation) {
+  if(!h.hydraulic||!h.transfer?.support||before.active.ink!==after.active.ink||b.level_epoch!==a.level_epoch)return;
+  const ink=before.active.ink;
+  const direction=observedDirections(h,ink).find(item=>item.action===action.action_ref);
+  if(!direction||next(before.active.cell,direction.axis)!==after.active.cell)return;
+  const from=[...before.tiles.keys()].filter(cell=>matchesSupport(before,h,b,cell)&&!matchesSupport(after,h,a,cell));
+  const to=[...after.tiles.keys()].filter(cell=>matchesSupport(after,h,a,cell)&&!matchesSupport(before,h,b,cell));
+  if(from.length!==1||to.length!==1||next(from[0]!,direction.axis)!==to[0])return;
+  const obscured=(scene:Scene,cell:Cell)=>{
+    const tile=scene.tiles.get(cell);
+    return !tile||tile.preview||tile.object||!!tile.mirror||scene.actors.some(actor=>actor.cell===cell);
+  };
+  if(obscured(before,to[0]!)||obscured(after,from[0]!))return;
+  const [x,y]=point(before.active.cell), [sx,sy]=point(from[0]!);
+  const radius=Math.max(Math.abs(x-sx),Math.abs(y-sy));
+  const previous=h.mobileSupportMotion?.[ink];
+  if(!previous||radius>previous.radius){
+    (h.mobileSupportMotion??={})[ink]={radius,reference:a.observation_ref};
+    h.relayChecked=[];
+    delete h.relay;
+  }
+  delete h.supports[from[0]!];
+  h.supports[to[0]!]=tileKey(after.tiles.get(to[0]!));
+}
+
 function pressureHeld(scene: Scene, cell: Cell) {
   return scene.actors.some(actor=>actor.cell===cell)||portable(scene.tiles.get(cell));
 }
@@ -1678,6 +1721,7 @@ type RelayField = {
   finishAtPlate?:boolean;
   learnedMobility?:boolean;
   measuredJointMotion?:boolean;
+  measuredMobileSupport?:boolean;
   measuredGround?:boolean;
   testedActorPlacement?:string;
   cargoHandoff?:boolean;
@@ -1961,7 +2005,15 @@ function recordPhaseWitnesses(hydraulic:NonNullable<History['hydraulic']>, befor
 
 function bindObservedPlatformPhase(before:Scene,after:Scene,h:History,b:NativeObservation,a:NativeObservation) {
   const hydraulic=h.hydraulic, medium=mediumInk(h,b);
-  if(!hydraulic||hydraulic.evidence||medium===undefined||!h.shape||!hasObservedTransportRoles(h))return;
+  if(!hydraulic||hydraulic.evidence||medium===undefined||!h.shape)return;
+  const mayConsume=hasObservedTransportRoles(h)||!!h.mobileSupportMotion;
+  if(mayConsume&&hydraulic.observedPhase){
+    hydraulic.evidence=hydraulic.observedPhase.reference;
+    hydraulic.witnesses=hydraulic.observedPhase.witnesses;
+    delete hydraulic.observedPhase;
+    return;
+  }
+  if(hydraulic.observedPhase)return;
   const changed=before.plates.filter(cell=>pressureHeld(before,cell)!==pressureHeld(after,cell));
   if(changed.length!==1)return;
   const control=changed[0]!, affected=hydraulic.platforms.filter(mark=>mark.control===encode(control));
@@ -1974,8 +2026,14 @@ function bindObservedPlatformPhase(before:Scene,after:Scene,h:History,b:NativeOb
       &&first.active===(pressureHeld(before,control)===mark.activeWhenPressed)
       &&second.active===(pressureHeld(after,control)===mark.activeWhenPressed)&&first.active!==second.active;
   })){
-    hydraulic.evidence=a.observation_ref;
-    recordPhaseWitnesses(hydraulic,before,after,control,affected,a.observation_ref);
+    if(mayConsume){
+      hydraulic.evidence=a.observation_ref;
+      recordPhaseWitnesses(hydraulic,before,after,control,affected,a.observation_ref);
+    }else{
+      const measured={...hydraulic,witnesses:undefined};
+      recordPhaseWitnesses(measured,before,after,control,affected,a.observation_ref);
+      hydraulic.observedPhase={reference:a.observation_ref,witnesses:measured.witnesses};
+    }
   }
 }
 
@@ -2361,11 +2419,12 @@ function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
 function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly ObservedObject[]):RelayField|undefined {
   const traction=scene.actors.some(actor=>h.roles[actor.ink]?.pull);
   const pressureTrial=traction&&scene.plates.length===1;
-  if(scene.actors.length<2||scene.goals.length!==scene.actors.length||!h.trigger&&!pressureTrial)return;
-  const mirrors=relayReflectors(scene);
-  if(!mirrors.length)return;
-  const law=h.transfer?.support;
   const hydraulic=h.hydraulic;
+  const measuredMobileSupport=!!hydraulic?.evidence&&scene.actors.some(actor=>h.mobileSupportMotion?.[actor.ink]);
+  if(scene.actors.length<2||scene.goals.length!==scene.actors.length||!h.trigger&&!pressureTrial&&!measuredMobileSupport)return;
+  const mirrors=relayReflectors(scene);
+  if(!mirrors.length&&!measuredMobileSupport)return;
+  const law=h.transfer?.support;
   const observedRolePair=hasObservedTransportRoles(h);
   const phaseControls=observedRolePair&&!hydraulic&&observedPlatforms(scene,h,o)
     ?scene.plates.filter(cell=>!h.controlTrials?.[cell]).map(encode):[];
@@ -2426,9 +2485,9 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
       continue;
     }
     if(background(tile,h.shape!))continue;
-    const observedMedium=(bridge||traction||hydraulic&&observedRolePair)&&law&&(tile.uniform||tile.preview)
+    const observedMedium=(bridge||traction||measuredMobileSupport||hydraulic&&observedRolePair)&&law&&(tile.uniform||tile.preview)
       ?tile.pixels.find(ink=>color(o,ink)===law.medium):undefined;
-    const knownSupport=(bridge||traction||hydraulic&&observedRolePair)&&law&&law.pattern.length===tile.pixels.length
+    const knownSupport=(bridge||traction||measuredMobileSupport||hydraulic&&observedRolePair)&&law&&law.pattern.length===tile.pixels.length
       && tile.pixels.every((ink,i)=>color(o,ink)===law.pattern[i]);
     if(knownSupport||observedMedium!==undefined){
       const location=encode(cell);
@@ -2449,7 +2508,8 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
     ...(phaseControls.length?{phaseControls}:{}),
     ...(linkedControls?{linkedControls:true}:{}),
     ...(measuredJointMotion?{measuredJointMotion:true}:{}),
-    ...(traction||measuredJointMotion?{learnedMobility:true,...(!linkedControls&&pressureTrial&&!h.seenPlate&&!subjectPatterns.length?{finishAtPlate:true}:{})}:{}),
+    ...(measuredMobileSupport?{measuredMobileSupport:true,observedLoadSupport:true}:{}),
+    ...(traction||measuredJointMotion||measuredMobileSupport?{learnedMobility:true,...(!linkedControls&&pressureTrial&&!h.seenPlate&&!subjectPatterns.length?{finishAtPlate:true}:{})}:{}),
     ...(subjectPatterns.length?{subjectPatterns,...(plate!==null?{settleSubjectOnControl:true}:{})}:{}),
     ...(experimentControls.length?{experimentControls}:{}),
     ...(bridge&&controlConstraints?controlConstraints:released&&bridge?{unoccupiedControls:scene.plates.map(encode)}:{})};
@@ -2919,15 +2979,16 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
   const model:RelayModel={...relayField,floor:new Set(field.floor),water:new Set(field.water),
        ...(rayTransparent ? {rayTransparent:new Set(rayTransparent)} : {}),
        ...(field.observedAdjacentResponse ? {trialSubjectMotion:true,cancelAdjacentSubjects:true} : {}),
-       ...(field.independentControls&&pose.supports.length&&h.adjacentSubjectEffect
+       ...(field.measuredMobileSupport&&field.measuredJointMotion
+         ||field.independentControls&&pose.supports.length&&h.adjacentSubjectEffect
          ? {jointActorsRequireSupport:true} : {}),
-      trigger:field.measuredGround?'':h.trigger??(spare.length===1?spare[0]!:'') ,
+      trigger:field.measuredGround||!field.arms.length?'':h.trigger??(spare.length===1?spare[0]!:'') ,
       ...(field.testedActorPlacement?{cargoGoal:true}:{}),
       controls:h.shape!.inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
       capacity:h.shape!.inks.map(ink=>{
         const role=h.roles[ink];
         if(field.revisionRelay&&role?.exchange&&!role.verifiedPush)return 0;
-        if(field.measuredGround&&!role?.verifiedPush)return 0;
+        if((field.measuredGround||field.measuredMobileSupport)&&!role?.verifiedPush)return 0;
         if(observedRolePair&&field.platforms&&role?.exchange&&!role.verifiedPush)return 0;
         return role?.capacity||(field.learnedMobility&&!role?.pull?1:0);
       }),
@@ -2936,6 +2997,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
         return role&&{actor:role.actor,cargo:role.cargo,...((field.platforms||field.phaseControls||field.linkedControls||field.cargoHandoff||field.revisionRelay)&&role.bent?{bent:role.bent}:{})};
       })}:{}),
       ...(h.relayRefutations?{refuted:new Set(Object.keys(h.relayRefutations))}:{}),
+    ...(field.measuredMobileSupport?{mobileSupports:h.shape!.inks.map(ink=>h.mobileSupportMotion?.[ink]?.radius)}:{}),
     ...(field.independentControls||field.measuredJointMotion ? {parallel:h.shape!.inks.map(ink => h.roles[ink]?.parallel?.radius)} : {}),
       ...(field.learnedMobility?{pull:h.shape!.inks.map(ink=>!!h.roles[ink]?.pull),nearestReflection:true,
         ...(field.plate===null||field.subjectPatterns||field.platforms?{activeActor:h.shape!.inks.indexOf(scene.active.ink)}:{})}: {})};
@@ -2984,7 +3046,25 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       const untested=scene.plates.map(encode).filter(cell=>cell!==field.plate&&!h.circuitTrials?.[cell]);
       // A held prerequisite can enable a different actor. Replan from the measured
       // pose and keep all phase, occupancy and ticket guards on the emitted steps.
-      const existing=await planHydraulicRelay(model,pose,untested,search);
+      let exhausted=false;
+      const mobileModel={...model,plate:null};
+      const mobileRoute=field.measuredMobileSupport?await findRelayPlan(mobileModel,pose,
+        {...search,maxNodes:96000,onExhausted:()=>{exhausted=true;}}):undefined;
+      const entry=h.mobileSupportEntry;
+      if(exhausted&&entry&&!h.mobileSupportRestarted&&!sameRelayPose(pose,entry.pose)){
+        const fromEntry=await findRelayPlan({...mobileModel,activeActor:entry.actor},entry.pose,{...search,maxNodes:96000});
+        if(fromEntry?.length){
+          let actor=entry.actor, cost=fromEntry.length;
+          for(const step of fromEntry){ if(step.actor!==actor)cost++; actor=step.actor; }
+          if(cost<remaining){
+            h.mobileSupportRestart={at:o.observation_ref,route:fromEntry};
+            return;
+          }
+        }
+      }
+      const existing=field.measuredMobileSupport
+        ?mobileRoute?.length?{steps:mobileRoute,purpose:'compose_observed_mobile_support_and_phase',trial:undefined}:undefined
+        :await planHydraulicRelay(model,pose,untested,search);
       const ready=!existing&&!execution?.signal?.aborted&&handoff&&model.plate!==null&&pose.actors.includes(model.plate)&&observedRolePair
         &&h.hydraulic?.evidence&&model.goals.length===2&&pose.actors.length===2;
       const world=ready?handoffWorld(model,pose):undefined;
@@ -3131,6 +3211,9 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
     if(combined)groundEvidence.push(combined.evidence);
   }
   if(field.testedActorPlacement)groundEvidence.push(field.testedActorPlacement);
+  if(field.measuredMobileSupport){
+    for(const role of Object.values(h.mobileSupportMotion??{}))groundEvidence.push(role.reference);
+  }
   if (field.independentControls||field.measuredJointMotion) {
     for (const role of Object.values(h.roles)) if (role.parallel) groundEvidence.push(role.parallel.evidence);
   }
@@ -3327,6 +3410,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const observed=observedPlatforms(scene,h,o);
         if(observed)h.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
       }
+      rememberMobileSupportEntry(scene,h,o);
       const objects=observedObjects(scene,h,o);
       if(h.relayField?.measuredGround&&(!canPlanOnFixedGround(scene,h)||!matchingMeasuredGround(scene,h,h.relayField)
         ||h.relayField.testedActorPlacement&&h.cargoDestinationTrials?.[destinationSet(scene.goals)])){
@@ -3349,7 +3433,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         }
       }
       if(!early&&h.relayField?.cargoHandoff&&h.relay?.length)early=await relayOffer(scene,h,o,remaining,execution,handoff);
-      const revisitGroundRelay=h.relayField?.measuredGround&&!h.relay?.length&&!!h.trigger&&relayReflectors(scene).length>0;
+      const revisitGroundRelay=h.relayField?.measuredGround&&!h.relay?.length
+        && (!!h.trigger&&relayReflectors(scene).length>0||!!h.hydraulic?.evidence&&!!h.mobileSupportMotion);
       if(!h.relayField||revisitGroundRelay){
         const subjectPatterns=Object.keys(h.gates).length<2?controlChainSubjectPatterns(scene,h,o):[];
         const partialChain=!!h.partiallyObservedControlChain||subjectPatterns.length>0&&[...scene.tiles].some(([cell,tile])=>
@@ -3392,6 +3477,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const cargoPlan=!temporal&&h.relayField?.testedActorPlacement?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       const relay=!temporal&&!h.pendingHydraulic&&(h.relayField?.linkedControls||h.relayField?.platforms)
         ?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
+      if(h.mobileSupportRestart?.at===o.observation_ref)return null;
       const planned=early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)??measureIndependentControls(scene,h,o,remaining)
@@ -3619,6 +3705,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       learnDirectionalExchange(h,before,after,action.action_ref,a);
       if(step.hydraulicTrial&&(after.active.cell===step.hydraulicTrial||step.hydraulicRelease))
         learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);
+      learnMobileSupportMotion(h,before,after,action,b,a);
       if(!step.hydraulicTrial)bindObservedPlatformPhase(before,after,h,b,a);
       if(unplannedMaterialLoss(h,step,before,after,b,a,trialSupport)){
         const failedRoute = movementLossRoute(before,step,action);
@@ -3788,7 +3875,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         else {
           const {before,actor,action}=step.relay;
           const key=relayTransitionKey(before,actor,action);
-          if((h.relayField?.measuredGround||hasObservedTransportRoles(h))&&!h.relayRefutations?.[key]){
+          if((h.relayField?.measuredGround||h.relayField?.measuredMobileSupport||hasObservedTransportRoles(h))&&!h.relayRefutations?.[key]){
             (h.relayRefutations??={})[key]=a.observation_ref;
             h.relayChecked=[];
           }
@@ -3865,12 +3952,25 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(before&&after){
         if(h.battery && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed)
           recordBatteryEdge(h.battery,batteryState(b),command,batteryState(a),a.observation_ref);
+        if(a.state==='NOT_FINISHED'&&b.levels_completed===a.levels_completed){
+          learnMobileSupportMotion(h,before,after,command,b,a);
+          bindObservedPlatformPhase(before,after,h,b,a);
+        }
         keepMotionEvidence(h,b,a,before,after);
         learnTransport(h,before,after,first,second,command,b,a);
         learnDirectionalExchange(h,before,after,command.action_ref,a);
       }
     },
+    currentProposalRefusal(o) {
+      const restart=h.mobileSupportRestart, entry=h.mobileSupportEntry;
+      if(!restart||!entry||restart.at!==o.observation_ref)return null;
+      return {status:'unknown',reason:sicObservedRecoverableSupportRoute,observation_ref:o.observation_ref,
+        level_epoch:o.level_epoch,frame_hash:o.frame_hash,release_authority:false,block_unrelated_probe:true,
+        recovery_evidence:{entry:entry.reference,planned_steps:restart.route.length,phase:h.hydraulic?.evidence,
+          motion:Object.values(h.mobileSupportMotion??{}).map(role=>role.reference)}};
+    },
     requestedStopReason(o) {
+      if(h.mobileSupportRestart?.at===o.observation_ref)return sicObservedRecoverableSupportRoute;
       if(h.revisionRestartAt===o.observation_ref)return sicObservedMotionCycle;
       if(h.terminalMovement?.evidence===o.observation_ref)return sicObservedGameOver;
       if(h.materialLoss?.evidence===o.observation_ref)return sicObservedUnplannedMaterialLoss;
@@ -3881,6 +3981,23 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     stateAfterLevelReset(o,_rows,_entry,cause) {
       if(h.battery?.pending)observeBatteryRecovery(h.battery,'level_reset',batteryState(o),o.observation_ref);
+      if(cause===sicObservedRecoverableSupportRoute&&h.mobileSupportRestart){
+        const base={...fresh(o.level_epoch),transfer:h.transfer,mobileSupportRestarted:true as const,
+          ...(h.battery?{battery:h.battery}:{})};
+        const entry=h.mobileSupportEntry, field=h.relayField;
+        if(!entry||!field?.measuredMobileSupport||!h.shape||o.frame_hash!==entry.frame)return base;
+        const scene=decode(_rows,h.shape,h);
+        if(!scene)return base;
+        const supports:Record<Cell,string>={};
+        for(const site of entry.pose.supports){
+          const cell=decodeCell(site);
+          if(!matchesSupport(scene,h,o,cell))return base;
+          supports[cell]=tileKey(scene.tiles.get(cell));
+        }
+        return {...base,shape:h.shape,roles:h.roles,directions:h.directions,selections:h.selections,
+          trigger:h.trigger,projectionInk:h.projectionInk,hydraulic:h.hydraulic,mobileSupportMotion:h.mobileSupportMotion,
+          relayField:field,relay:h.mobileSupportRestart.route,relayPurpose:'compose_observed_mobile_support_and_phase',supports};
+      }
       if(cause===sicObservedGameOver&&h.terminalMovement){
         return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
           ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),

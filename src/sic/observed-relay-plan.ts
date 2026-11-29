@@ -18,6 +18,7 @@ export type RelayModel = {
   heldLoadControls?: number[];
   pull?: boolean[];
   parallel?: (number | undefined)[];
+  mobileSupports?: (number | undefined)[];
   jointActorsRequireSupport?: boolean;
   rayTransparent?: ReadonlySet<number>;
   trialSupport?: boolean;
@@ -73,7 +74,7 @@ const solved=(m:RelayModel,s:RelayState)=>m.trialControl!==undefined?(m.trialWei
   :m.cargoGoal?m.goals.every(goal=>s.loads.includes(goal))
   :m.orderedGoals?m.orderedGoals.every((goal,index)=>s.actors[index]===goal):m.goals.every(goal=>s.actors.includes(goal));
 
-function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) {
+function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,supportMoves?:ReadonlyMap<number,number>) {
   const position=(cell:number)=>moves.get(cell)??cell;
   const reflectors=before.reflectors.map(position);
   // Indistinguishable reflectors share a slot ordering even after displacement.
@@ -83,7 +84,8 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) 
     if(end-first>1)reflectors.splice(first,end-first,...sorted(reflectors.slice(first,end)));
     first=end;
   }
-  const after:RelayState={actors:before.actors.map(position),loads:before.loads.map(position),reflectors,supports:[...before.supports],
+  const after:RelayState={actors:before.actors.map(position),loads:before.loads.map(position),reflectors,
+    supports:before.supports.map(cell=>supportMoves?.get(cell)??cell),
     ...(before.subjects?{subjects:sorted(before.subjects.map(position))}:{})};
   if(m.heldBy&&after.actors[m.heldBy.actor]!==m.heldBy.cell)return;
   if(m.keepSubjectOnControl&&m.plate!==null&&!after.subjects?.includes(m.plate))return;
@@ -158,6 +160,17 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
 
 export const relayReflectionTargets=(model:RelayModel,state:RelayState)=>reflection(model,state)?.keys??[];
 
+function translateUnoccupiedSupports(model:RelayModel,pose:RelayState,at:number,axis:number,radius:number) {
+  const moves=new Map<number,number>();
+  for(const source of pose.supports){
+    const landing=source+axis;
+    const distance=Math.max(Math.abs(source%64-at%64),Math.abs((source>>6)-(at>>6)));
+    if(distance<=radius&&source!==at+axis&&!occupied(pose,source)
+      &&model.water.has(landing)&&!closedGate(model,pose,landing)) moves.set(source,landing);
+  }
+  return closeParallelTranslation(new Set(pose.supports),moves);
+}
+
 function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single=false):Branch[] {
   const out:Branch[]=[];
   for(const [actor,start] of origin.actors.entries()){
@@ -173,7 +186,8 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
         out.push({state:after,steps:[...path,{actor,action,before:s,after,projected}]});
       };
       const pressureChanged=pressed(origin,model.plate)!==pressed(s,model.plate)||model.gates.some(gate=>
-        gate.control!==undefined&&pressed(origin,gate.control)!==pressed(s,gate.control));
+        gate.control!==undefined&&pressed(origin,gate.control)!==pressed(s,gate.control))
+        ||!!model.platforms?.some(platform=>pressed(origin,platform.control)!==pressed(s,platform.control));
       if(path.length&&(pressureChanged||model.trialControl===at||model.goals.includes(at)||model.observedTargets?.includes(at))){
         out.push({state:s,steps:path});
         if(pressureChanged||solved(model,s))continue;
@@ -184,6 +198,8 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
         if(refuted(action))continue;
         const dest=at+axis;
         if(blocked(model,s,dest))continue;
+        const supportRadius=model.mobileSupports?.[actor];
+        const supportMoves=supportRadius===undefined?undefined:translateUnoccupiedSupports(model,s,at,axis,supportRadius);
         const radius = model.parallel?.[actor];
         if (radius !== undefined) {
           const moves = new Map([[at,dest]]);
@@ -203,8 +219,8 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
           }
           const moving = closeParallelTranslation(new Set([...s.actors,...s.loads,...s.reflectors,...(s.subjects??[])]), moves);
           if (!moving.has(at)) continue;
-          if (moving.size > 1) {
-            const jointly = shift(model,s,moving);
+          if (moving.size > 1 || supportMoves?.size) {
+            const jointly = shift(model,s,moving,supportMoves);
             if (jointly) emit(action,jointly);
             continue;
           }
@@ -243,7 +259,7 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
             count++;
           }
           if(!count||occupied(s,p))continue;
-          const pushed=shift(model,s,moves);
+          const pushed=shift(model,s,moves,supportMoves);
           if(pushed)emit(action,pushed);
           continue;
         }
@@ -254,10 +270,10 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
           if(pulled)emit(action,pulled);
           continue;
         }
-        if(paths.has(dest))continue;
-        const after=shift(model,s,new Map([[at,dest]]));
+        if(paths.has(dest)&&!supportMoves?.size)continue;
+        const after=shift(model,s,new Map([[at,dest]]),supportMoves);
         if(after){
-          if(single)emit(action,after);
+          if(single||supportMoves?.size)emit(action,after);
           else paths.set(dest,[...path,{actor,action,before:s,after,projected:[]}]);
         }
       }
@@ -314,6 +330,39 @@ function bridgeOrdering(model:RelayModel){
   };
 }
 
+/** Rank a route by the footing it still needs, with the currently attested phase held in the layout. */
+function mobileSupportOrdering(model:RelayModel){
+  const terrain=new Set([...model.floor,...model.water]);
+  const distancesByLayout=new Map<string,Map<number,number>[]>();
+  return (pose:RelayState)=>{
+    const active=model.platforms?.filter(platform=>relayPlatformAvailable(platform,pose)).map(platform=>platform.cell)??[];
+    const key=JSON.stringify([pose.supports,active]);
+    let distances=distancesByLayout.get(key);
+    if(!distances){
+      const dry=new Set([...model.floor,...pose.supports,...active]);
+      distances=model.goals.map(goal=>{
+        const distance=new Map([[goal,0]]);
+        const queue:[number,number][]=[[goal,0]];
+        for(let i=0;i<queue.length;i++){
+          const [cell,cost]=queue[i]!;
+          if(distance.get(cell)!==cost)continue;
+          const nextCost=cost+(dry.has(cell)?1:6);
+          for(const axis of [1,-1,64,-64]){
+            const neighbour=cell+axis;
+            if(!terrain.has(neighbour)||nextCost>=(distance.get(neighbour)??Infinity))continue;
+            distance.set(neighbour,nextCost);
+            queue.push([neighbour,nextCost]);
+          }
+        }
+        return distance;
+      });
+      if(distancesByLayout.size>=768)distancesByLayout.delete(distancesByLayout.keys().next().value!);
+      distancesByLayout.set(key,distances);
+    }
+    return minimumAssignment(pose.actors,distances,50)*2.6;
+  };
+}
+
 
 function ordering(model: RelayModel, emphasis:number) {
   if(model.trialControl!==undefined)return controlOrdering(model,model.trialControl);
@@ -321,6 +370,7 @@ function ordering(model: RelayModel, emphasis:number) {
     const goal=bridgeOrdering(model);
     return (pose:RelayState)=>goal(pose)+model.guidingControls!.filter(control=>!occupied(pose,control)).length*12;
   }
+  if(model.mobileSupports?.some(radius=>radius!==undefined))return mobileSupportOrdering(model);
   // With independent gates, geometric progress can point through a closed
   // circuit. Use observed action costs, including selection, across relays.
   if(model.linkedControls||model.settleSubjectOnControl){
@@ -431,7 +481,8 @@ function dequeue(queue:Node[]) {
 }
 
 export async function findRelayPlan(model:RelayModel,start:RelayState,options:{maxNodes:number; emphasis?:number; yieldControl:()=>Promise<void>;signal?:AbortSignal;
-  singleStep?:boolean; objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean}}) {
+  singleStep?:boolean; onExhausted?:()=>void;
+  objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean}}) {
   if(model.trialWeightOnly){
     const direct=directControlSetup(model,start);
     if(direct)return direct;
@@ -468,4 +519,5 @@ export async function findRelayPlan(model:RelayModel,start:RelayState,options:{m
       enqueue(queue,{branch,parent:node,cost,priority:cost+rank(branch.state)});
     }
   }
+  if(!queue.length&&!options.signal?.aborted)options.onExhausted?.();
 }

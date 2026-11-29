@@ -1,0 +1,17 @@
+# Cycle 11 · Réunir un appui mobile et une phase hydraulique
+
+SS10 à SS25 restent sous scellés. La référence est le moteur du cycle 10, dont la continuité a terminé en 28/28. Il gagne les cinq premiers niveaux de SS09 et dépense ses 160 gestes au N6. [Continuité de la référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46314622302)
+
+## Observer les effets séparément
+
+Au N6, la transition hydraulique est observée avant la translation de l'appui. Le même motif d'appui quitte une case et apparaît dans la case suivante sous une commande directionnelle connue. Le contrôleur conserve son identité et se déplace du même vecteur. Cette mesure s'établit au geste 42. Les fonds de case marqués ne sont pas uniformes. Exiger un fond entièrement uniforme empêchait donc le moteur d'enregistrer les 114 translations de ce rejeu.
+
+La preuve de translation ne suffit pas pour utiliser une plate-forme. La mesure du changement de phase garde sa propre référence et exige un seul contrôle modifié ainsi que des lectures compatibles avant et après. Dans le plan, une marche s'arrête sur le contrôle. L'autre acteur peut alors traverser pendant que le premier maintient la phase. Un appui occupé reste à sa place. Un déplacement conjoint est refusé si le partenaire devrait atterrir sans appui.
+
+## Composer, réfuter et reprendre
+
+La recherche classe les états par le chemin qu'il leur reste à rendre praticable. Les distances distinguent les cases sèches, les appuis et les plates-formes actives des cases qui ont encore besoin d'un appui. Dans une première ablation, cette recherche fournit 90 gestes à partir de l'observation du geste 42. Les six premières projections concordent avec la physique. La septième échoue parce que le partenaire devrait avancer vers du milieu sans appui. La vérification conjointe retire ce mouvement du domaine estimé.
+
+Avec cette vérification, le modèle ne trouve plus de route depuis la pose courante. La recherche n'infère pas pour autant une impossibilité du jeu. En utilisant la pose d'entrée comme point de départ d'un diagnostic, les mêmes lois et le terrain lu par le moteur produisent un plan de 70 déplacements et huit changements de sélection. Les 70 états projetés concordent avec le simulateur. Ce diagnostic ne peut pas établir à lui seul que le moteur retrouve la pose d'entrée. En jeu natif, la pose d'entrée provient d'une observation publique mise en mémoire. Une réinitialisation est demandée si la recherche a épuisé la pose courante et qu'un plan depuis l'entrée tient encore dans le budget. Le moteur reprend ce plan quand le retour officiel retrouve le même condensat d'image. Les gestes repris conservent leurs gardes et restent soumis au verdict du jeu.
+
+Douze tests ciblés couvrent notamment le maintien hydraulique, les effets séparés de l'appui et de la phase, et la différence entre épuisement réel du modèle et arrêt par le plafond de recherche.

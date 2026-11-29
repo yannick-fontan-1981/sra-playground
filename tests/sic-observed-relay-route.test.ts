@@ -1,8 +1,56 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inferRelayBindings, type RelayScene } from '../src/sic/relay-configuration.ts';
-import { findRelayPlan, relayTransitionKey, relayTranslationIndependentOfGate, type RelayModel, type RelayStep } from '../src/sic/observed-relay-plan.ts';
+import { findRelayPlan, relaySingleSteps, relayTransitionKey, relayTranslationIndependentOfGate, type RelayModel, type RelayStep } from '../src/sic/observed-relay-plan.ts';
 import type { NativeBox, NativePoint } from '../src/logos-engine/v6-native-types.ts';
+
+test('recovery distinguishes an exhausted relay from a search stopped at its bound', async () => {
+  const pose = { actors: [65], reflectors: [], loads: [], supports: [] };
+  const model: RelayModel = {
+    floor: new Set([65, 66]), water: new Set([90]), gates: [], plate: null, goals: [90],
+    arms: [], controls: [[{ action: 'east', axis: 1 }]], capacity: [0], trigger: '',
+    observedTargets: [66],
+  };
+  let exhausted = false;
+  const options = { yieldControl: async () => {}, onExhausted: () => { exhausted = true; } };
+  assert.equal(await findRelayPlan(model, pose, { ...options, maxNodes: 1 }), undefined);
+  assert.equal(exhausted, false);
+  assert.equal(await findRelayPlan(model, pose, { ...options, maxNodes: 8 }), undefined);
+  assert.equal(exhausted, true);
+});
+
+test('a walk stops at the hydraulic control so the other actor can use the phase', async () => {
+  const pose = { actors: [65, 193], reflectors: [], loads: [], supports: [] };
+  const east = { action: 'east', axis: 1 };
+  const model: RelayModel = {
+    floor: new Set([65, 66, 67, 193, 195]), water: new Set([194]), gates: [], plate: null, goals: [67, 195],
+    arms: [], controls: [[east], [east]], capacity: [0, 0], trigger: '',
+    platforms: [{ cell: 194, control: 66, activeWhenPressed: true }],
+  };
+
+  const route = await findRelayPlan(model, pose, { maxNodes: 24, yieldControl: async () => {} });
+  assert.deepEqual(route?.map(step => step.actor), [0, 1, 1, 0]);
+  assert.deepEqual(route?.map(step => step.after.actors), [[66, 193], [66, 194], [66, 195], [67, 195]]);
+});
+
+test('a supported step can consume hydraulic availability and transport a separate footing', () => {
+  const pose = { actors: [66, 75], reflectors: [], loads: [], supports: [132] };
+  const model: RelayModel = {
+    floor: new Set([66, 75]), water: new Set([67, 132, 133]), gates: [], plate: null, goals: [],
+    arms: [], controls: [[{ action: 'east', axis: 1 }], []], capacity: [0, 0], trigger: '',
+    mobileSupports: [2], platforms: [{ cell: 67, control: 75, activeWhenPressed: true }],
+  };
+
+  const [crossing] = relaySingleSteps(model, pose);
+  assert.deepEqual(crossing?.after.actors, [67, 75]);
+  assert.deepEqual(crossing?.after.supports, [133]);
+  assert.deepEqual(relaySingleSteps({ ...model, mobileSupports: undefined }, pose)[0]?.after.supports, [132]);
+  assert.deepEqual(relaySingleSteps({ ...model, platforms: [] }, pose), []);
+
+  const heldFooting = { ...pose, supports: [132], actors: [66, 132] };
+  const [fixedSupport] = relaySingleSteps({ ...model, floor: new Set([66, 67]) }, heldFooting);
+  assert.deepEqual(fixedSupport?.after.supports, [132]);
+});
 
 test('a translation separates an unobserved gate from the proofs it consumes', () => {
   const gate = { cell: 130, control: 68, closedWhenPressed: false };
