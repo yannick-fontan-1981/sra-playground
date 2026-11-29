@@ -118,3 +118,13 @@ test('reserves the comparison, inverse, return to the anchor and next input befo
   recordElementTest(m,inverse,'B1','B','inverse',['actor'],[back],[]);
   assert.equal(planElementTest(m,'B',[restore],2,false,[])?.expectedAfter,'A');
 });
+
+test('a verified local release preserves evidence while reporting that the full reference was lost',()=>{
+  const m=emptyBattery(), actions=[move,use];
+  const plan=planElementTest(m,'A',actions,5,true,[])!;
+  recordElementTest(m,plan,'A','B','stroke',['mirror','control'],actions,['mirror:no_longer_visible']);
+  observeBatteryRecovery(m,'physical_return','C','gate_reopened');
+  assert.deepEqual(m.lastRecovery,{method:'physical_return',anchor:'A',reference:'gate_reopened',restored:false});
+  assert.equal(m.rows.A!.results[inputKey(plan.command)]!.evidence,'stroke');
+  assert.equal(m.pending!.recovery,'physical_return_did_not_restore_reference');
+});

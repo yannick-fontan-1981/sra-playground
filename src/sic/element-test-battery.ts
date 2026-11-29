@@ -18,12 +18,13 @@ type Row = {
   results: Record<string, Result>;
   inconclusive?: Record<string, { evidence:string; reason:string }>;
 };
+type RecoveryMethod = 'undo' | 'level_reset' | 'physical_return';
 export type BatteryMemory = {
   rows: Record<string, Row>;
   edges: Record<string, Record<string, { command: NativeCommand; to: string; evidence: string; contradicted?: boolean }>>;
   pending?: { anchor: string; inverse?: NativeCommand; at: string; recovery: string; inverseTarget?: string; condition?: Comparison['condition']; resumeInput?: string };
   awaitingUndo?: true;
-  lastRecovery?: { method:'undo'|'level_reset'; anchor:string; reference:string; restored:boolean };
+  lastRecovery?: { method:RecoveryMethod; anchor:string; reference:string; restored:boolean };
 };
 export type BatteryDecision = {
   phase: 'measure' | 'return';
@@ -135,14 +136,15 @@ export function planElementTest(m: BatteryMemory, state: string, inputs: TestInp
   };
 }
 
-export function observeBatteryRecovery(m: BatteryMemory, method:'undo'|'level_reset', state:string, reference:string) {
+export function observeBatteryRecovery(m: BatteryMemory, method:RecoveryMethod, state:string, reference:string) {
   delete m.awaitingUndo;
   const p = m.pending;
   if (!p) return;
   const restored = state === p.anchor;
   m.lastRecovery = {method,anchor:p.anchor,reference,restored};
   m.pending = {anchor:p.anchor,at:state,...(p.resumeInput ? {resumeInput:p.resumeInput} : {}),recovery:restored ? 'reference_restored'
-    : method==='level_reset' ? 'reset_observed_replay_to_reference_still_needed' : 'undo_did_not_restore_reference'};
+    : method==='level_reset' ? 'reset_observed_replay_to_reference_still_needed'
+      : method==='undo' ? 'undo_did_not_restore_reference' : 'physical_return_did_not_restore_reference'};
 }
 
 function batteryRow(m:BatteryMemory, state:string, elements:string[], inputs:TestInput[]):Row {

@@ -2354,6 +2354,7 @@ function recordPhasedComparison(h:History,step:Step,before:Scene,after:Scene,b:N
 function learnControlStroke(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
   const pending=h.pendingPhaseStroke;
   if(step.testedPhaseRelease&&pending?.control===step.testedPhaseRelease){
+    if(h.battery)observeBatteryRecovery(h.battery,'physical_return',batteryState(a),a.observation_ref);
     delete h.pendingPhaseStroke;
     const gate=after.tiles.get(pending.gate),accent=h.switches[pending.control];
     const pitch=h.shape!.pitch, closed=pending.closed.split(',').map(Number);
