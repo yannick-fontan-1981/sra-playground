@@ -3212,7 +3212,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const relay=!temporal&&!h.pendingHydraulic&&(h.relayField?.linkedControls||h.relayField?.platforms)
         ?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       const planned=early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
-        ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)??measureIndependentControls(scene,h,o,remaining)
+        ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
+        ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)??measureIndependentControls(scene,h,o,remaining)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
         ??cooperativeCoverageOffer(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution,handoff))
