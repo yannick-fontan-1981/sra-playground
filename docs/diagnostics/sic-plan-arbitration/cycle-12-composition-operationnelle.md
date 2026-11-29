@@ -45,3 +45,12 @@ Le contrôle construit conserve l'acteur sous un contour de son partenaire aprè
 
 
 Le témoin à preuve de franchissement rétablit le N1 en 130 gestes. À N2, il change le troisième geste, choisit une question de contrôle avant la mesure de mouvement et perd le niveau dans la borne. Le raccord suivant attend en plus trois retours cycliques dans l'observation publique, alors que le moteur ne voit qu'une partie des acteurs précédemment attestés. Cette preuve motive la réouverture du rattachement. Avec une préparation en cours, l'ancienne voie reste disponible.
+
+
+Le rejeu e173a727 depuis N1 conserve les six victoires, les nombres de gestes et les empreintes du témoin jusqu'au N6 inclus. Le N7 épuise ses 160 gestes. Après le geste 72, la preuve de cycle réouvre la lecture du second acteur. La première divergence physique est au geste 73 de N7. Le témoin calibre une commande stationnaire, le candidat sélectionne le partenaire et le retour change de 30 pixels. Ce nouveau rôle visible conduit ensuite à un deuxième cycle. Au total, 93 sélections sont jouées sous la recherche d'interaction, dont 86 pour alterner entre deux poses.
+
+Le sélecteur d'interaction perd la suite de l'essai quand il doit d'abord changer d'acteur. Un prototype conserve l'intention après la sélection, puis reconstruit l'essai sur le retour courant et demande un nouveau ticket. Au point de reprise reconstruit, il joue un mouvement juste après le clic. Les 88 gestes restants s'épuisent encore. Cette contre-épreuve sert au diagnostic, et son verdict ne compte pas comme une victoire.
+
+## Comparaison native hors SS09
+
+Le bras de référence emploie le module d'acteurs d'ab2c3b0c et le bras candidat celui d'e173a727. Ce module constitue le seul écart sous src. Le banc démarre SS03 et PORT depuis N1, cible le jeu complet et fixe les mêmes bornes de 160 gestes, 180 secondes actives par niveau et un worker. Les résultats natifs sont enregistrés par niveau, séparément des observations sur banc généré. SS10 à SS25 demeurent sous scellés.
