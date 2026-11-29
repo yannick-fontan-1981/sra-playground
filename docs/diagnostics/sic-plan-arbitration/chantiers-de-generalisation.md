@@ -243,6 +243,14 @@ Quand aucun groupe de destinations de même couleur n'est reconnu, le moteur peu
 
 Une autre hypothèse locale autorise un ensemble de destinations qui couvre seulement une partie des acteurs. Elle exige un unique groupe de contours plausible dans la vue. Le test avec une destination et deux acteurs essaie chacun comme occupant. Déplacer seulement l'acteur qui n'occupe pas la destination ne compte pas comme un nouvel essai de cette hypothèse. Le pigment de cette destination n'est pas acquis comme règle à transférer au niveau suivant.
 
+Sur le même sondage de cinq parties de 32 gestes, `c92703c5` consacre 32 gestes à des placements complets candidats contre 3 sur `2ae112d5`. Les essais de contact avec un objet passent de 44 à 20 gestes. Les cinq parties restent au premier niveau à cette coupure. Le moteur reconnaît une destination lors de ses 77 appels au fournisseur d'acteurs sur ces parties, dont 37 sans destination pour tous les acteurs. Le nombre d'appels varie avec les préfixes proposés.
+
+Le rejeu autonome de `c92703c5` donne **0/136**. Aucun des 17 jeux ne quitte N1 en 160 gestes. Le champ optionnel de correspondance des destinations est absent de l'état sauvegardé quand aucune correspondance n'est établie. Cela corrige l'arrêt de sérialisation de `8440e12c`. [Campagne complète](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46205733337)
+
+Un retour acquis par un autre fournisseur SIC peut aussi établir l'ouverture. Il doit suivre l'observation fermée référencée, montrer la même marque toujours tenue par le même acteur et rendre un trajet réellement accessible. Ce retour a la même portée locale qu'une mesure lancée par le fournisseur d'acteurs. Le test transmet le paquet de sélection à deux instances, l'une par le ticket de mesure et l'autre comme retour public d'un autre fournisseur, et compare les preuves acquises.
+
+Si des acteurs viennent d'occuper toutes les destinations sans valider le niveau, le retour peut ouvrir une autre hypothèse. Le moteur teste le placement de charges quand il observe suffisamment de charges et possède un effet de déplacement attesté. Il conserve la référence du placement d'acteurs déjà essayé, compose le placement des charges et contrôle chaque pose au retour. Si les charges atteignent à leur tour les destinations sans validation officielle, cette affectation est consignée comme essayée. Les autres hypothèses restent disponibles.
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic

@@ -10,7 +10,7 @@ export type RelayPlatform = { cell:number; control:number; activeWhenPressed:boo
 type Gate = { cell: number; closedWhenPressed: boolean; control?: number };
 export type RelayModel = {
   floor: Set<number>; water: Set<number>; gates: Gate[]; plate: number | null;
-  goals: number[]; orderedGoals?:number[]; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
+  goals: number[]; orderedGoals?:number[]; cargoGoal?:boolean; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
   exchanges?: ({actor?:string; cargo?:string; bent?:string}|undefined)[];
   refuted?: ReadonlySet<string>;
   unoccupiedControls?: number[];
@@ -48,6 +48,7 @@ export const relayTransitionKey=(state:RelayState,actor:number,action:string)=>J
 const solved=(m:RelayModel,s:RelayState)=>m.trialControl!==undefined?(m.trialWeightOnly?relayControlWeighted(s,m.trialControl):occupied(s,m.trialControl))
   :m.settleSubjectOnControl&&m.plate!==null?!!s.subjects?.includes(m.plate)
   :m.finishAtPlate&&m.plate!==null?s.actors.includes(m.plate)
+  :m.cargoGoal?m.goals.every(goal=>s.loads.includes(goal))
   :m.orderedGoals?m.orderedGoals.every((goal,index)=>s.actors[index]===goal):m.goals.every(goal=>s.actors.includes(goal));
 
 function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) {
@@ -235,7 +236,7 @@ function relayStances(model:RelayModel){
 function bridgeOrdering(model:RelayModel){
   const field=model.goals.map(goal=>distanceMap({...model,floor:new Set([...model.floor,...model.water])},goal));
   return (s:RelayState)=>{
-    const total=minimumAssignment(s.actors,field,50);
+    const total=minimumAssignment(model.cargoGoal?s.loads:s.actors,field,50);
     // A new footing changes traversability. Cargo arriving on existing
     // footing remains a load and can subsequently be pushed farther.
     return total*2.6-Math.min(6,s.supports.length)*4;

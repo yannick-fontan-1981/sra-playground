@@ -916,9 +916,14 @@ for(const delay of [0,1,2,Infinity])test('a pressure experiment keeps the holder
     assert.notEqual((await alternative.propose(after.observation,after.packet.frame_rows,[],29))?.offer.kind,measure?.offer.kind);
     assert.equal((await alternative.before(measure!,0,after.packet,after.observation)).admitted,false);
     const select=measure!.actions[0]!;
+    const observer=createObservedActorComposition();
+    observer.restore(family.state());
     game.perform(select);
     ready=await game.observed();
     await family.record(after.observation,ready.observation,select,after.packet.frame_rows,ready.packet.frame_rows,measure!,0,[]);
+    await observer.observePublicOutcome!(after.observation,ready.observation,select,after.packet.frame_rows,ready.packet.frame_rows);
+    assert.deepEqual(observer.state().accessTrials,family.state().accessTrials);
+    assert.deepEqual(observer.state().pendingGate,family.state().pendingGate);
     if(delay>=2){
       closedSamples.push(ready.observation.observation_ref);
       assert.equal(family.state().accessTrials?.['6,6'],undefined);
@@ -1068,6 +1073,46 @@ test('tests an isolated destination with either actor without counting different
   const tried=Object.keys(family.state().arrangements??{}).map(key=>JSON.parse(key));
   assert.deepEqual(tried,[[[9,'6,3']],[[10,'6,3']]]);
   assert.equal(family.state().transfer?.goalColor,prior.state.transfer?.goalColor);
+});
+
+test('composes a cargo placement after the observed actor placement left the objective open',async()=>{
+  const prior=await study(habitat(3,[9,10],directions,'activation'),10);
+  assert.ok(prior.state.roles[9]?.verifiedPush);
+  const family=createObservedActorComposition();
+  family.restore(prior.state);
+  const game=habitat(3,[9,10],directions,'activation',{level:2,loadPositions:[[6,5]],
+    destinationGroups:[[[6,3]]],destinationColors:[12]});
+  await playArrangement(game,family,1,false);
+  const [rejected]=Object.values(family.state().arrangements!);
+  const b=await game.observed();
+  const control=createObservedActorComposition(), memory=structuredClone(family.state());
+  delete memory.arrangements;
+  control.restore(memory);
+  const without=await control.propose(b.observation,b.packet.frame_rows,[],45);
+  assert.equal(without?.offer.cargoDestinations,undefined);
+  let moved=false;
+  for(let attempt=0;attempt<8&&!family.state().cargoDestinationTrials?.['["6,3"]'];attempt++){
+    const observation=await game.observed();
+    const offer=await family.propose(observation.observation,observation.packet.frame_rows,[],45);
+    assert.deepEqual(offer?.offer.cargoDestinations,['6,3']);
+    assert.ok(offer?.offer.evidence?.includes(rejected!));
+    for(const [index,command] of offer!.actions.entries()){
+      const before=await game.observed();
+      assert.ok((await family.before(offer!,index,before.packet,before.observation)).admitted);
+      game.perform(command);
+      const after=await game.observed();
+      const matched=await family.after(offer!,index,before.observation,after.observation,before.packet.frame_rows,after.packet.frame_rows);
+      assert.equal(matched.matched,true);
+      await family.record(before.observation,after.observation,command,before.packet.frame_rows,after.packet.frame_rows,offer!,index,[]);
+      const shift=offer!.steps[index]?.relay;
+      moved ||= !!shift?.after.loads.some((cell,i)=>cell!==shift.before.loads[i]);
+      if(matched.seal_prefix)break;
+    }
+  }
+  assert.ok(moved);
+  assert.ok(family.state().cargoDestinationTrials?.['["6,3"]']);
+  const done=await game.observed();
+  assert.equal((await family.propose(done.observation,done.packet.frame_rows,[],30))?.offer.cargoDestinations,undefined);
 });
 
 test('a refused longer row does not overwrite an observed lower bound or consume other poses', async () => {
