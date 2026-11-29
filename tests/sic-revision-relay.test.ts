@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { relaySingleSteps, type RelayModel } from '../src/sic/observed-relay-plan.ts';
+import { isolatesControlChange } from '../src/sic/control-contrast.ts';
 import { createObservedActorComposition } from '../src/sic/observed-actor-composition.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { splitNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
@@ -41,4 +42,32 @@ test('the reset checkpoint carries measured gates and fits the native state grap
   assert.ok(checkpoint);
   assert.doesNotThrow(()=>splitNativeState(checkpoint,'subgoal'));
   assert.deepEqual(checkpoint.revisionResetProof,['before','after']);
+});
+
+test('a measured parallel role carries several bodies through a jointly vacated chain', () => {
+  const model: RelayModel = { floor:new Set([66,67,68,69,70,72]), water:new Set(), gates:[], plate:null,
+    goals:[], arms:[], controls:[[{action:'shift',axis:1}],[]], capacity:[0,0], trigger:'', parallel:[3,undefined] };
+  const pose = { actors:[66,67], loads:[68,69], reflectors:[], supports:[] };
+  const shift = relaySingleSteps(model, pose)[0];
+  assert.deepEqual(shift?.after.actors, [67,68]);
+  assert.deepEqual(shift?.after.loads, [69,70]);
+  const limited = { ...model, parallel:[2,undefined] };
+  assert.deepEqual(relaySingleSteps(limited, pose), []);
+});
+
+test('one paired control observation requires every other holding measurement to agree', () => {
+  const before = new Map([['first', false], ['second', true], ['third', false]]);
+  assert.equal(isolatesControlChange(before, new Map([['first', true], ['second', true], ['third', false]]), 'first', true), true);
+  assert.equal(isolatesControlChange(before, new Map([['first', true], ['second', true], ['third', true]]), 'first', true), false);
+  assert.equal(isolatesControlChange(before, new Map([['first', true], ['second', true], ['new', false]]), 'first', true), false);
+  assert.equal(isolatesControlChange(before, new Map([['first', true], ['second', true]]), 'first', true), false);
+});
+
+test('a reflection can cross terrain that still cannot support an arrival', () => {
+  const model:RelayModel = { floor:new Set([66,130,132]),water:new Set(),gates:[],plate:null,goals:[],
+    arms:[[-64,1]],controls:[[]],capacity:[0],trigger:'reflect',rayTransparent:new Set([131]) };
+  const pose = { actors:[66],loads:[],reflectors:[130],supports:[] };
+  assert.deepEqual(relaySingleSteps(model,pose), []);
+  const far = {...model,floor:new Set([2,130,132]),rayTransparent:new Set([66,131])};
+  assert.deepEqual(relaySingleSteps(far,{...pose,actors:[2]})[0]?.after.actors, [132]);
 });

@@ -1,3 +1,4 @@
+import { closeParallelTranslation } from './parallel-translation.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 
 /** Bounded counterfactual search for a movable relay and opposing gates.
@@ -16,6 +17,8 @@ export type RelayModel = {
   unoccupiedControls?: number[];
   heldLoadControls?: number[];
   pull?: boolean[];
+  parallel?: (number | undefined)[];
+  rayTransparent?: ReadonlySet<number>;
   nearestReflection?: boolean;
   finishAtPlate?: boolean;
   settleSubjectOnControl?: boolean;
@@ -41,8 +44,10 @@ export { occupied as relayControlOccupied };
 export const relayControlWeighted = (s:RelayState,cell:number) => s.reflectors.includes(cell)||s.loads.includes(cell)||!!s.subjects?.includes(cell);
 const pressed = (s:RelayState,plate:number|null) => plate!==null&&occupied(s,plate);
 export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.closedWhenPressed===pressed(s,gate.control??plate);
-const blocked = (m:RelayModel,s:RelayState,p:number) => !m.floor.has(p)&&!m.water.has(p)
-  ||m.gates.some(gate=>gate.cell===p&&relayGateClosed(gate,s,m.plate));
+const closedGate = (m:RelayModel,s:RelayState,p:number) => m.gates.some(gate=>gate.cell===p&&relayGateClosed(gate,s,m.plate));
+const blocked = (m:RelayModel,s:RelayState,p:number) => !m.floor.has(p)&&!m.water.has(p) || closedGate(m,s,p);
+const blocksRay = (m:RelayModel,s:RelayState,p:number) =>
+  !m.floor.has(p) && !m.water.has(p) && !m.rayTransparent?.has(p) || closedGate(m,s,p);
 export const relayPlatformAvailable=(mark:RelayPlatform,s:RelayState)=>occupied(s,mark.control)===mark.activeWhenPressed;
 const stands = (m:RelayModel,s:RelayState,p:number) => m.floor.has(p)||s.supports.includes(p)
   ||!!m.platforms?.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,s));
@@ -112,7 +117,7 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
       let origin=reflector, destination=reflector;
       for(let i=0;i<25;i++){
         origin+=from; destination+=to;
-        if(blocked(m,s,origin)||s.reflectors.includes(origin))break;
+        if(blocksRay(m,s,origin)||s.reflectors.includes(origin))break;
         if(!occupied(s,origin))continue;
         candidates.push({origin,destination,span:i+1,outgoing:to});
         break;
@@ -123,7 +128,7 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
       if(m.nearestReflection&&span!==nearest)continue;
       if(!stands(m,s,destination)&&s.actors.includes(origin))return;
       for(let p=reflector+outgoing;;p+=outgoing){
-        if(blocked(m,s,p)||s.reflectors.includes(p))return;
+        if(blocksRay(m,s,p)||s.reflectors.includes(p))return;
         ray.add(p);
         if(p===destination)break;
       }
@@ -166,6 +171,25 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
         if(refuted(action))continue;
         const dest=at+axis;
         if(blocked(model,s,dest))continue;
+        const radius = model.parallel?.[actor];
+        if (radius !== undefined) {
+          const moves = new Map([[at,dest]]);
+          for (const body of [...s.actors, ...s.loads]) {
+            if (body === at) continue;
+            const dx = Math.abs(body % 64 - at % 64);
+            const dy = Math.abs(Math.floor(body / 64) - Math.floor(at / 64));
+            if (Math.max(dx,dy) <= radius && !blocked(model,s,body+axis) && stands(model,s,body+axis)) {
+              moves.set(body,body+axis);
+            }
+          }
+          const moving = closeParallelTranslation(new Set([...s.actors,...s.loads,...s.reflectors,...(s.subjects??[])]), moves);
+          if (!moving.has(at)) continue;
+          if (moving.size > 1) {
+            const jointly = shift(model,s,moving);
+            if (jointly) emit(action,jointly);
+            continue;
+          }
+        }
         const exchange=model.exchanges?.[actor];
         if(exchange){
           let target:number|undefined, ray=axis;

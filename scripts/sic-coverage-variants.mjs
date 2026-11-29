@@ -1,7 +1,9 @@
+import { relaySingleSteps } from '../src/sic/observed-relay-plan.ts';
+import { closeParallelTranslation } from '../src/sic/parallel-translation.ts';
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { observeCoverage, readCoverage, registerCoverage } from '../src/sic/controlled-coverage.ts';
-import { closeParallelTranslation, inferPieceLaw, proposeCoverage } from '../src/sic/plan-controlled-coverage.ts';
+import { inferPieceLaw, proposeCoverage } from '../src/sic/plan-controlled-coverage.ts';
 import { seededDraw } from './p07-access/generator.mjs';
 
 const [output] = process.argv.slice(2);
@@ -137,4 +139,38 @@ for (let trial = 0; trial < translation.cases; trial++) {
 }
 translation.distinctGraphs = graphs.size;
 
-writeFileSync(output, JSON.stringify({ seed, families:summary, translation }, null, 2) + '\n', { flag: 'wx' });
+const raySeed = 3207799807;
+const rayDraw = seededDraw(raySeed);
+const rayFamilies = ['transparent', 'opaque', 'no_landing', 'closed_gate', 'open_gate'];
+const optical = { seed:raySeed, cases:4096, correct:0, families:Object.fromEntries(rayFamilies.map(name => [name,0])) };
+const axes = [1, -1, 64, -64];
+for (let trial=0; trial<optical.cases; trial++) {
+  const family = rayFamilies[trial % rayFamilies.length];
+  const from = axes[rayDraw(4)], outgoing = axes.filter(axis => Math.abs(axis) !== Math.abs(from))[rayDraw(2)];
+  const span = 2 + rayDraw(7), mirror = 15 + rayDraw(33) + (15 + rayDraw(33)) * 64;
+  const origin = mirror + from * span, target = mirror + outgoing * span;
+  const floor = new Set([mirror,origin]);
+  const transparent = new Set();
+  for (let offset=1; offset<span; offset++) {
+    for (const axis of [from,outgoing]) (rayDraw(2) ? floor : transparent).add(mirror+axis*offset);
+  }
+  if (family === 'no_landing') transparent.add(target);
+  else floor.add(target);
+  const testCell = mirror + (1 + rayDraw(span-1))*outgoing;
+  const gates = [];
+  if (family === 'opaque') {
+    floor.delete(testCell);
+    transparent.delete(testCell);
+  }
+  if (family === 'closed_gate' || family === 'open_gate')
+    gates.push({cell:testCell,closedWhenPressed:family === 'open_gate'});
+  const model = {floor,water:new Set(),gates,plate:null,goals:[],arms:[[from,outgoing]],controls:[[]],
+    capacity:[0],trigger:'signal',rayTransparent:transparent};
+  const steps = relaySingleSteps(model,{actors:[origin],loads:[],reflectors:[mirror],supports:[]});
+  if (family === 'transparent' || family === 'open_gate') assert.deepEqual(steps[0]?.after.actors,[target]);
+  else assert.deepEqual(steps,[]);
+  optical.correct++;
+  optical.families[family]++;
+}
+
+writeFileSync(output, JSON.stringify({ seed, families:summary, translation, optical }, null, 2) + '\n', { flag: 'wx' });

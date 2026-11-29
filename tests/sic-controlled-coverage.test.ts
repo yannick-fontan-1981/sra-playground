@@ -1,3 +1,4 @@
+import { closeParallelTranslation } from '../src/sic/parallel-translation.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { contactStanceCost } from '../src/sic/coverage-contact-stance.ts';
@@ -7,7 +8,6 @@ import {
   observeCoverage,
 } from '../src/sic/controlled-coverage.ts';
 import {
-  closeParallelTranslation,
   inferPieceLaw,
   proposeCoverage,
 } from '../src/sic/plan-controlled-coverage.ts';

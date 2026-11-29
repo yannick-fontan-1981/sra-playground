@@ -1,3 +1,4 @@
+import { closeParallelTranslation } from './parallel-translation.ts';
 import { contactStanceCost } from './coverage-contact-stance.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import {
@@ -16,15 +17,6 @@ import {
   type TransportStep,
 } from './transport-observations.ts';
 type Law = { kind: 'push' | 'pull' | 'range'; radius: number };
-export function closeParallelTranslation(occupied: ReadonlySet<number>, proposed: ReadonlyMap<number, number>): Map<number, number> {
-  const moving = new Map(proposed);
-  for (;;) {
-    const blocked = [...moving].filter(([, to]) => occupied.has(to) && !moving.has(to));
-    if (!blocked.length) return moving;
-    for (const [from] of blocked) moving.delete(from);
-  }
-}
-
 function affects(law: Law, x: number, y: number, dx: number, dy: number) {
   if (law.kind === 'push') return x === dx && y === dy;
   if (law.kind === 'pull') return x === -dx && y === -dy;
