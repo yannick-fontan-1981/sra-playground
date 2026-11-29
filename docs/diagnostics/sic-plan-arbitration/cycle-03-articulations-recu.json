@@ -2111,6 +2111,15 @@
       "run": 46222261542,
       "status": "success",
       "jobs": 28
+    },
+    "continuityResult": {
+      "headSha": "7f7d0050657fc8009b26524cb97e2e96fc74eff7",
+      "conclusion": "success",
+      "jobs": 28,
+      "jobsSucceeded": 28,
+      "executedSeriesFinalReconciliation": "success",
+      "createdAt": "2026-11-29T04:08:34Z",
+      "updatedAt": "2026-11-29T04:25:10Z"
     }
   }
 }
