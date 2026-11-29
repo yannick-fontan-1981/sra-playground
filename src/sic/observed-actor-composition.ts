@@ -53,7 +53,8 @@ type History = {
   rejectedLossChoices?:string[];
   rejectedLossRoutes?:Record<string,string>;
   objectTrialClasses?:Record<string,string>;
-  accessTrials?:Record<Cell,{actor:number; cleared:Cell; reference:string; holder?:{ink:number;cell:Cell}}>;
+  accessTrials?:Record<Cell,{actor:number; cleared:Cell; reference:string; holder?:GateHolder; phase?:string[]}>;
+  pendingGate?:PendingGate;
   transport?: TransportMemory;
   relayRefutations?:Record<string,string>;
   gateGlyphs?:Record<Cell,{closed:string;open:string;accent:number}>;
@@ -66,13 +67,16 @@ type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boo
 type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[]; destinationGroups:Cell[][] };
 type ObservedObject = { cell:Cell; glyph:string; kind:'actor'|'load'|'reflector'|'undetermined' };
 type AccessTrial = { actor:number; goal:Cell; blocker:Cell };
+type GateHolder = { ink:number; cell:Cell };
+type GateTrial = { cell:Cell; accent:number };
+type PendingGate = { gate:GateTrial; holder:GateHolder; targets:AccessTrial[]; reference:string; pressed:string };
 type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark: number; subject: string; gates: Cell[] };
 type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[];
-  evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:{cell:Cell; accent:number} };
+  evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
@@ -1762,11 +1766,10 @@ function pressureAccessTrial(scene:Scene,h:History,offers:readonly Offer[],remai
     const actors=scene.actors.map(actor=>actor.ink===offer.ink?{...actor,cell:mark}:actor);
     for(const [cell,tile] of scene.tiles){
       if(!tile.gate||tile.gate.open||tile.gate.accent!==accent)continue;
-      const tiles=new Map(scene.tiles);
-      tiles.set(cell,{...tile,gate:{...tile.gate,open:true},passable:true});
+      const projected=withOpenedGate({...scene,actors},cell);
       const testsAccessTo=actors.flatMap(actor=>{
         if(actor.ink===offer.ink)return [];
-        const prior=walks(scene,h,actor), paths=walks({...scene,actors,tiles},h,actor);
+        const prior=walks(scene,h,actor), paths=walks(projected,h,actor);
         return scene.goals.flatMap(goal=>{
           const path=paths.get(goal)?.route;
           return !prior.has(goal)&&path?.some(step=>step.to===cell)&&path.length<=remaining-offer.steps.length-1
@@ -1779,19 +1782,59 @@ function pressureAccessTrial(scene:Scene,h:History,offers:readonly Offer[],remai
   return trials.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
 }
 
-function recordAccessTrial(h:History,before:Scene,after:Scene,trials:readonly AccessTrial[],reference:string,holder?:{ink:number;cell:Cell}) {
+function withOpenedGate(scene:Scene,cell:Cell):Scene {
+  const tiles=new Map(scene.tiles), tile=tiles.get(cell)!;
+  tiles.set(cell,{...tile,gate:{...tile.gate!,open:true},passable:true});
+  return {...scene,tiles};
+}
+
+function recordAccessTrial(h:History,before:Scene,after:Scene,trials:readonly AccessTrial[],reference:string,holder?:GateHolder,phase?:string[]) {
   for(const {actor,goal,blocker} of trials){
     const from=before.actors.find(part=>part.ink===actor), to=after.actors.find(part=>part.ink===actor);
     if(!from||!to||walks(before,h,from).has(goal))continue;
     const route=walks(after,h,to).get(goal)?.route;
     if(route?.some(step=>step.from===blocker||step.to===blocker))
-      (h.accessTrials??={})[goal]={actor,cleared:blocker,reference,...(holder?{holder}:{})};
+      (h.accessTrials??={})[goal]={actor,cleared:blocker,reference,...(holder?{holder}:{}),...(phase?{phase}:{})};
   }
+}
+
+function hasHeldGate(scene:Scene,trial:PendingGate,open:boolean):boolean {
+  const gate=scene.tiles.get(trial.gate.cell)?.gate;
+  return gate?.accent===trial.gate.accent&&gate.open===open
+    &&scene.actors.some(actor=>actor.ink===trial.holder.ink&&actor.cell===trial.holder.cell);
+}
+
+function measureHeldGate(scene:Scene,h:History,reference:string,remaining:number):Offer|undefined {
+  const trial=h.pendingGate;
+  if(!trial)return;
+  if(trial.reference!==reference||!hasHeldGate(scene,trial,false)){
+    delete h.pendingGate;
+    return;
+  }
+  if(remaining<2)return;
+  const active=scene.active;
+  let step:Step|undefined;
+  if(active.ink===trial.holder.ink&&h.available?.includes('ACTION6')){
+    const actor=scene.actors.find(part=>trial.targets.some(target=>target.actor===part.ink)
+      &&!h.guarded.includes(JSON.stringify([active.ink,active.cell,'ACTION6',part.ink])));
+    if(actor)step=actorSwitch(scene,h,actor);
+  }else if(trial.targets.some(target=>target.actor===active.ink)){
+    const paths=walks(withOpenedGate(scene,trial.gate.cell),h,active), actual=walks(scene,h,active);
+    const route=trial.targets.flatMap(target=>{
+      const candidate=target.actor===active.ink?paths.get(target.goal)?.route:undefined;
+      return candidate&&candidate.length<=remaining&&candidate.some(move=>move.to===trial.gate.cell)?[candidate]:[];
+    }).sort((a,b)=>a.length-b.length)[0];
+    const next=route?.[0]?.to;
+    if(next&&next!==trial.gate.cell&&actual.get(next)?.route.length===1)step=actual.get(next)!.route[0];
+  }
+  if(!step)return;
+  return {ink:step.select??step.actor,steps:[{...step,roster:[trial.holder]}],kind:'observe_gate_after_holding_pressure',
+    score:900,evidence:[...new Set([trial.pressed,trial.reference])],measureGate:trial};
 }
 
 function continueMeasuredGateAccess(scene:Scene,h:History,remaining:number):Offer|undefined {
   const offers:Offer[]=[];
-  for(const [goal,{actor:ink,cleared,reference,holder}] of Object.entries(h.accessTrials??{})){
+  for(const [goal,{actor:ink,cleared,reference,holder,phase}] of Object.entries(h.accessTrials??{})){
     if(!holder||!scene.tiles.get(cleared)?.gate?.open||scene.actors.some(actor=>actor.cell===goal)
       ||!scene.actors.some(actor=>actor.ink===holder.ink&&actor.cell===holder.cell))continue;
     const actor=scene.actors.find(part=>part.ink===ink);
@@ -1803,9 +1846,23 @@ function continueMeasuredGateAccess(scene:Scene,h:History,remaining:number):Offe
     const crossing=steps.findIndex(step=>step.to===cleared);
     offers.push({ink,kind:'bring_actor_through_measured_gate',steps:steps.map((step,index)=>
       index<=crossing?{...step,roster:[holder],gateHold:cleared}:step),
-      target:goal,score:1000-steps.length,evidence:[reference]});
+      target:goal,score:1000-steps.length,evidence:[...phase??[],reference]});
   }
-  return offers.sort((a,b)=>b.score-a.score)[0];
+  if(!offers.length)return;
+  type State={offer:number; index:number; actor:number; cell:Cell};
+  const composed=composePlan<State,Step>({initial:{offer:-1,index:0,actor:scene.active.ink,cell:scene.active.cell},
+    key:state=>`${state.offer}/${state.index}`,
+    goal:{relation:'reach_destination_via_attested_gate',holds:state=>state.offer>=0&&state.index===offers[state.offer]!.steps.length},
+    budget:{commands:remaining,states:1+offers.reduce((total,offer)=>total+offer.steps.length,0)},
+    choices:state=>(state.offer<0?offers.map((_,index)=>index):[state.offer]).flatMap(index=>{
+      const offer=offers[index]!, step=offer.steps[state.index];
+      if(!step||!h.available?.includes(step.action.action_ref))return [];
+      const next=step.select===undefined?step.to:scene.actors.find(actor=>actor.ink===step.select)?.cell;
+      return next===undefined?[]:[{action:step,after:{offer:index,index:state.index+1,actor:step.select??step.actor,cell:next},
+        evidence:offer.evidence,requires:[{relation:'observed_actor_and_attested_gate',holds:before=>
+          before.actor===step.actor&&before.cell===step.from&&(!step.gateHold||scene.tiles.get(step.gateHold)?.gate?.open===true)}]}];
+    })});
+  return composed&&{...offers[composed.end.offer]!,steps:composed.effects.map(effect=>effect.action)};
 }
 
 function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:readonly ObservedObject[],remaining:number):Offer|undefined{
@@ -2388,7 +2445,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const paired=scene.goals.length?pairedTransfer(scene,h,o):undefined;
       const relay=!h.pendingHydraulic&&(h.relayField?.linkedControls||h.relayField?.platforms)
         ?await relayOffer(scene,h,o,remaining,execution):undefined;
-      const planned=await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      const planned=measureHeldGate(scene,h,o.observation_ref,remaining)
+        ??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution))
@@ -2455,11 +2513,14 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         &&pressureHeld(scene,step.from)&&h.gates[obstruction]?.accent===h.switches[step.from];
       const rosterBound=!step.roster||step.roster.every(actor=>scene?.actors.some(part=>part.ink===actor.ink&&part.cell===actor.cell));
       const gateHoldBound=!step.gateHold||scene?.tiles.get(step.gateHold)?.gate?.open===true;
+      const measure=p.offer.measureGate;
+      const measurementBound=!measure||!!(scene&&o.observation_ref===measure.reference
+        &&h.pendingGate?.reference===measure.reference&&hasHeldGate(scene,measure,false));
       const platformBound=!platform||!!scene&&!!h.platformField&&platformAgreement(scene,h,o,h.platformField,platform.before)
         && (!platform.projected.length||[...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)).map(encode).sort((a,b)=>a-b).join(',')===platform.projected.join(','));
       const transport=step.transport&&h.transport&&scene&&transportPose(h.transport,scene,packet.frame_rows);
       const transportBound=!step.transport||!!transport&&poseId(transport)===poseId(step.transport.state);
-      const valid=admitted&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound;
+      const valid=admitted&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound&&measurementBound;
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
     after(p,index,b,a,first,second) {
@@ -2497,6 +2558,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       return {matched,seal_prefix:sealed,reason:boundary?'official_boundary':matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
     record(b,a,action,first,second,p,index) {
+      const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
+      if(pendingGate)delete h.pendingGate;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[]};
@@ -2519,6 +2582,14 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
       keepMotionEvidence(h,b,a,before,after);
       const actor=before.active, observed=after.active;
+      const measurement=p.offer.measureGate&&pendingGate;
+      if(measurement&&observed.ink===(step.select??step.actor)
+        &&hasHeldGate(before,measurement,false)&&before.actors.every(part=>after.actors.some(end=>end.ink===part.ink
+          &&end.cell===(part.ink===step.actor&&step.to?step.to:part.cell)))){
+        if(hasHeldGate(after,measurement,true))recordAccessTrial(h,before,after,measurement.targets,a.observation_ref,
+          measurement.holder,[...new Set([measurement.pressed,b.observation_ref])]);
+        else if(hasHeldGate(after,measurement,false))h.pendingGate={...measurement,reference:a.observation_ref};
+      }
       const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
       if(p.offer.destinations&&p.offer.destinations.every(cell=>after.actors.some(part=>part.cell===cell)))
         (h.arrangements??={})[arrangementKey(after.actors)]=a.observation_ref;
@@ -2666,9 +2737,12 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
             && tile.gate.open!==after.tiles.get(cell)!.gate!.open))
           h.transfer.gateReaction=a.observation_ref;
         const trial=p.offer.gateTrial;
-        if(trial&&p.offer.testsAccessTo&&h.seenPlate&&after.tiles.get(trial.cell)?.gate?.open===true
-          &&before.tiles.get(trial.cell)?.gate?.open===false)
-          recordAccessTrial(h,before,after,p.offer.testsAccessTo,a.observation_ref,{ink:observed.ink,cell:observed.cell});
+        if(trial&&p.offer.testsAccessTo&&h.seenPlate&&before.tiles.get(trial.cell)?.gate?.open===false){
+          const candidate={gate:trial,holder:{ink:observed.ink,cell:observed.cell},targets:p.offer.testsAccessTo,
+            reference:a.observation_ref,pressed:a.observation_ref};
+          if(hasHeldGate(after,candidate,true))recordAccessTrial(h,before,after,candidate.targets,a.observation_ref,candidate.holder);
+          else if(hasHeldGate(after,candidate,false))h.pendingGate=candidate;
+        }
       }
       if((p.offer.kind==='test_reachable_chain_composition'||p.offer.kind==='test_extended_chain_capacity')&&step.select===undefined&&step.to===undefined)
         h.seenChain=true;

@@ -229,6 +229,14 @@ Sur `2ae112d5`, le même sondage donne 82 appels admissibles au calcul du terrai
 
 Sur cette révision, TypeScript et les 48 tests ciblés passent. Le témoin EVAS reproduit la divergence à la dix-huitième commande et les 20 contre 30 gestes. Le rejeu SS08 depuis N1 reproduit les cinq gains en 241 gestes, avec un plafond égal de 80 gestes par niveau. Le reçu de la campagne SS09–SS25 confirme **0/136**. Les 17 jeux épuisent chacun 160 commandes au premier niveau.
 
+### Mesurer la réponse sous pression avant de franchir
+
+Quand la marque a été atteinte et que le passage reste fermé, le fournisseur conserve la référence de cette observation. Il peut sélectionner l'autre acteur puis préparer l'approche sur les dalles déjà accessibles, en vérifiant que le porteur reste sur sa marque. L'approche s'arrête devant le passage si aucune ouverture n'a été observée. Chaque déplacement préparatoire économise un geste qui serait de toute façon nécessaire pour atteindre la destination.
+
+Après une ouverture réellement observée, P09 choisit sous budget entre les préfixes d'accès fournis par P07. Le premier pas réutilise l'action de sélection ou de déplacement disponible et les références fermée et ouverte. Le garde contrôle encore la position du porteur et l'ouverture avant de franchir. Cette preuve décrit la séquence observée sous pression maintenue. Le délai ne devient pas une propriété générale du passage.
+
+Les terrains construits testent l'ouverture immédiate, l'ouverture après la sélection, l'ouverture après un déplacement préparatoire supplémentaire et l'absence d'ouverture. Retirer l'observation fermée sous pression écarte la demande de mesure dans les bras différés. Présenter un passage refermé fait aussi refuser le début du trajet pourtant choisi sur l'observation ouverte.
+
 ```powershell
 $env:SIC_STUDY_TEMPORAL_ABLATION = '1'
 node scripts/check-sic-chronological.mjs EVAS 3 nominal.jsonl 1 sic

@@ -45,7 +45,7 @@ test('a covered control keeps the real companion distinct from reflection previe
 
 function habitat(pitch: number, inks: readonly number[], commands: readonly [string,Point][],
   secondary: 'withdrawal' | 'activation', options: { rejectSelection?: boolean; duplicatePeer?: boolean; level?: number; offset?: Point; hideGoals?: boolean; pressure?: Point; loadPositions?: readonly Point[]; idleSolo?:boolean; destinationGroups?:readonly (readonly Point[])[];
-    walls?:readonly Point[]; rejectPush?:boolean; pressureGate?:{cell:Point; unresponsive?:boolean};
+    walls?:readonly Point[]; rejectPush?:boolean; pressureGate?:{cell:Point; unresponsive?:boolean; delay?:number};
     objects?:readonly {cell:Point;paint:(x:number,y:number)=>number}[] } = {}) {
   const span = 12, alignment = 1, floor = 2, background = 3, cargoInk = 5, inset = 6;
   const marker = 7, destination = 8;
@@ -53,13 +53,14 @@ function habitat(pitch: number, inks: readonly number[], commands: readonly [str
   const actors=actorOrigins.slice(0,inks.length).map(p=>add(p,options.offset??[0,0]));
   const cargoOrigins: Point[] = [[4,3],[4,7]];
   const cargo=(options.loadPositions??cargoOrigins).map(p=>add(p,options.offset??[0,0]));
-  let active = 0, facing: Point = [0,-1], revision = 0;
+  let active = 0, facing: Point = [0,-1], revision = 0, pressedAt=Infinity;
   let present=new Set(actors.map((_,i)=>i));
   const contactCommand=commands.find(([name])=>name==='ACTION5') && !commands.find(([name])=>name==='ACTION4') ? 'ACTION4' : 'ACTION5';
   const available = [...commands.map(([name])=>name),contactCommand,'ACTION6'];
   const floorAt = ([x,y]:Point)=>x>=1&&x<=8&&y>=1&&y<=9&&!options.walls?.some(wall=>same(wall,[x,y]));
   const gateOpen=()=>!!options.pressure&&!options.pressureGate?.unresponsive
-    && actors.some((actor,index)=>present.has(index)&&same(actor,options.pressure!));
+    && actors.some((actor,index)=>present.has(index)&&same(actor,options.pressure!))
+    && revision>=pressedAt+(options.pressureGate?.delay??0);
   const observed = async () => {
     const edge=span*pitch+2, middle=(pitch-1)/2;
     const rows=Array.from({length:edge},()=>Array(edge).fill(background) as number[]);
@@ -131,6 +132,7 @@ function habitat(pitch: number, inks: readonly number[], commands: readonly [str
       if(pulled>=0)cargo[pulled]=origin;
     }
     actors[active]=dest;
+    if(options.pressure&&same(dest,options.pressure))pressedAt=revision;
   };
   return { observed, perform, setRoster(indices:number[]) {
     present=new Set(indices);
@@ -877,12 +879,13 @@ for(const {pitch,ink,motors,rejectPush} of accessTrials)test('a guarded cargo ex
   }
 });
 
-for(const unresponsive of [false,true])test('a pressure experiment '+(unresponsive?'leaves the inaccessible goal open as a question':'opens a route for the other actor'),async()=>{
+for(const delay of [0,1,2,Infinity])test('a pressure experiment keeps the holder fixed across a gate response at '+delay,async()=>{
   const prior=await study(habitat(3,[9,10],directions,'activation'),10);
   const family=createObservedActorComposition();
   family.restore(prior.state);
   const game=habitat(3,[9,10],directions,'activation',{level:2,loadPositions:[],
-    pressure:[2,4],pressureGate:{cell:[4,7],unresponsive},walls:[1,2,3,4,5,6,8,9].map((y):Point=>[4,y]),
+    pressure:[2,4],pressureGate:{cell:[4,7],delay},
+    walls:[1,2,3,4,5,6,8,9].map((y):Point=>[4,y]),
     destinationGroups:[[[6,6],[6,8]]]});
   const before=await game.observed();
   const proposal=await family.propose(before.observation,before.packet.frame_rows,[],30);
@@ -897,25 +900,64 @@ for(const unresponsive of [false,true])test('a pressure experiment '+(unresponsi
   game.perform(action);
   const after=await game.observed();
   await family.record(before.observation,after.observation,action,before.packet.frame_rows,after.packet.frame_rows,proposal,0,[]);
+  let ready=after;
+  const closedSamples=[after.observation.observation_ref];
+  if(delay!==0){
+    assert.equal(family.state().accessTrials?.['6,6'],undefined);
+    const measure=await family.propose(after.observation,after.packet.frame_rows,[],29);
+    assert.equal(measure?.offer.kind,'observe_gate_after_holding_pressure');
+    assert.ok(measure?.offer.evidence?.includes(after.observation.observation_ref));
+    assert.ok((await family.before(measure!,0,after.packet,after.observation)).admitted);
+    const alternative=createObservedActorComposition(), withoutPhase=structuredClone(family.state());
+    delete withoutPhase.pendingGate;
+    alternative.restore(withoutPhase);
+    assert.notEqual((await alternative.propose(after.observation,after.packet.frame_rows,[],29))?.offer.kind,measure?.offer.kind);
+    assert.equal((await alternative.before(measure!,0,after.packet,after.observation)).admitted,false);
+    const select=measure!.actions[0]!;
+    game.perform(select);
+    ready=await game.observed();
+    await family.record(after.observation,ready.observation,select,after.packet.frame_rows,ready.packet.frame_rows,measure!,0,[]);
+    if(delay>=2){
+      closedSamples.push(ready.observation.observation_ref);
+      assert.equal(family.state().accessTrials?.['6,6'],undefined);
+      const approach=await family.propose(ready.observation,ready.packet.frame_rows,[],28);
+      assert.equal(approach?.offer.kind,'observe_gate_after_holding_pressure');
+      assert.equal(approach?.steps[0]?.to,'3,7');
+      assert.ok((await family.before(approach!,0,ready.packet,ready.observation)).admitted);
+      const previous=ready, approachStep=approach!.actions[0]!;
+      game.perform(approachStep);
+      ready=await game.observed();
+      await family.record(previous.observation,ready.observation,approachStep,previous.packet.frame_rows,ready.packet.frame_rows,approach!,0,[]);
+    }
+  }
   const access=family.state().accessTrials?.['6,6'];
-  if(unresponsive)assert.equal(access,undefined);
+  if(delay===Infinity){
+    assert.equal(access,undefined);
+    const fallback=await family.propose(ready.observation,ready.packet.frame_rows,[],27);
+    assert.notEqual(fallback?.offer.kind,'observe_gate_after_holding_pressure');
+  }
   else {
-    assert.deepEqual(access,{actor:10,cleared:'4,7',reference:after.observation.observation_ref,holder:{ink:9,cell:'2,4'}});
-    const resume=await family.propose(after.observation,after.packet.frame_rows,[],29);
+    assert.equal(family.state().pendingGate,undefined);
+    assert.deepEqual(access,{actor:10,cleared:'4,7',reference:ready.observation.observation_ref,holder:{ink:9,cell:'2,4'},
+      ...(delay?{phase:closedSamples}:{})});
+    const resume=await family.propose(ready.observation,ready.packet.frame_rows,[],29);
     assert.equal(resume?.offer.kind,'bring_actor_through_measured_gate');
     assert.ok(resume?.offer.evidence?.includes(access.reference));
     assert.ok(resume?.offer.steps.some(step=>step.to==='4,7'&&step.roster?.[0]?.cell==='2,4'));
-    const closed=after.packet.frame_rows.map(row=>[...row]);
+    const closed=ready.packet.frame_rows.map(row=>[...row]);
     for(let y=22;y<25;y++)for(let x=13;x<16;x++)closed[y]![x]=before.packet.frame_rows[y]![x]!;
-    assert.equal((await family.before(resume!,0,{...after.packet,frame_rows:closed},after.observation)).admitted,false);
-    assert.ok((await family.before(resume!,0,after.packet,after.observation)).admitted);
-    const selection=resume!.actions[0]!;
-    game.perform(selection);
-    const ready=await game.observed();
-    await family.record(after.observation,ready.observation,selection,after.packet.frame_rows,ready.packet.frame_rows,resume!,0,[]);
+    assert.equal((await family.before(resume!,0,{...ready.packet,frame_rows:closed},ready.observation)).admitted,false);
+    assert.ok((await family.before(resume!,0,ready.packet,ready.observation)).admitted);
+    if(delay===0){
+      const selection=resume!.actions[0]!;
+      game.perform(selection);
+      ready=await game.observed();
+      await family.record(after.observation,ready.observation,selection,after.packet.frame_rows,ready.packet.frame_rows,resume!,0,[]);
+    }
     const path=await family.propose(ready.observation,ready.packet.frame_rows,[],28);
     assert.equal(path?.offer.kind,'bring_actor_through_measured_gate');
     assert.ok(path?.offer.evidence?.includes(access.reference));
+    if(delay)assert.ok(closedSamples.every(sample=>path?.offer.evidence?.includes(sample)));
     let crossed=false;
     for(const [index,action] of path!.actions.entries()){
       const prior=await game.observed();
