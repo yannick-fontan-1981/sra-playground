@@ -72,3 +72,34 @@ test('the state ceiling counts positions examined in breadth-first order', () =>
   assert.equal(composePlan(problem), undefined);
   assert.equal(composePlan({ ...problem, budget: { commands: 1, states: 3 } })?.explored, 3);
 });
+
+test('a bounded search reopens a pose reached by fewer commands', () => {
+  const exits: Record<string, string[]> = { start: ['a', 'b'], a: ['c'], c: ['x'], b: ['x'], x: ['y'], y: ['goal'] };
+  const result = composePlan({
+    initial: 'start', key: state => state,
+    goal: { relation: 'goal', holds: state => state === 'goal' },
+    budget: { commands: 5, states: 12 },
+    lowerBound: state => state === 'b' ? 3 : 0,
+    choices: state => (exits[state] ?? []).map(after => ({ action: after, after })),
+  });
+  assert.deepEqual(result?.effects.map(effect => effect.action), ['b', 'x', 'y', 'goal']);
+});
+
+test('guided alternatives cannot use a refuted intermediate state', () => {
+  const result = composePlan({
+    initial: 0, key: state => state,
+    goal: { relation: 'crossed', holds: state => state === 3 },
+    budget: { commands: 2, states: 3 },
+    lowerBound: state => state === 0 ? 2 : state === 3 ? 0 : 1,
+    choices(state) {
+      if (state === 0) return [{ action: 'prepare', after: 1 }];
+      return [
+        { action: 'unsupported', after: 3, during: [2],
+          maintains: [{ relation: 'held', holds: pose => pose !== 2 }] },
+        { action: 'supported', after: 3 },
+      ];
+    },
+  });
+  assert.deepEqual(result?.effects.map(effect => effect.action), ['prepare', 'supported']);
+  assert.equal(result?.explored, 3);
+});

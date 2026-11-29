@@ -2191,11 +2191,13 @@ function continueMeasuredGateAccess(scene:Scene,h:History,remaining:number,phase
       target:goal,score:1000-steps.length,evidence:[...phase??[],reference]});
   }
   if(!offers.length)return;
+  const shortestPrefix=offers.reduce((shortest,offer)=>Math.min(shortest,offer.steps.length),Infinity);
   type State={offer:number; index:number; actor:number; cell:Cell};
   const composed=composePlan<State,Step>({initial:{offer:-1,index:0,actor:scene.active.ink,cell:scene.active.cell},
     key:state=>`${state.offer}/${state.index}`,
     goal:{relation:'reach_destination_via_attested_gate',holds:state=>state.offer>=0&&state.index===offers[state.offer]!.steps.length},
     budget:{commands:remaining,states:1+offers.reduce((total,offer)=>total+offer.steps.length,0)},
+    lowerBound:state=>state.offer<0?shortestPrefix:offers[state.offer]!.steps.length-state.index,
     choices:state=>(state.offer<0?offers.map((_,index)=>index):[state.offer]).flatMap(index=>{
       const offer=offers[index]!, step=offer.steps[state.index];
       if(!step||!h.available?.includes(step.action.action_ref))return [];
