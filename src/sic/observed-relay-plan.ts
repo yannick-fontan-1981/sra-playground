@@ -24,6 +24,7 @@ export type RelayModel = {
   linkedControls?: boolean;
   observedPistons?: Readonly<Record<number,number>>;
   sinkingSubjects?:boolean;
+  observedLoadSupport?:boolean;
   cancelAdjacentSubjects?:boolean;
   trialControl?: number;
   trialWeightOnly?: boolean;
@@ -76,7 +77,7 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) 
   if(m.unoccupiedControls?.some(cell=>occupied(after,cell)))return;
   if(m.heldLoadControls?.some(cell=>!after.loads.includes(cell)))return;
   if(!after.actors.every(p=>stands(m,after,p))||!after.reflectors.every(p=>stands(m,after,p)))return;
-  if(m.platforms&&after.loads.some(p=>!stands(m,after,p)&&!m.platforms!.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,before))))return;
+  if(m.platforms&&!m.observedLoadSupport&&after.loads.some(p=>!stands(m,after,p)&&!m.platforms!.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,before))))return;
   after.loads=after.loads.filter(p=>{
     if(stands(m,after,p))return true;
     if(m.water.has(p))after.supports.push(p);

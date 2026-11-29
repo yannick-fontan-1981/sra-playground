@@ -6,10 +6,11 @@ export type TestInput = {
   command: NativeCommand;
   prediction: string;
   inverse?: NativeCommand;
+  changesCondition?: 'selected_actor' | 'actor_position';
   risk: 'selection' | 'clear_step' | 'unmeasured' | 'manipulation';
 };
 type Comparison = { anchor: string; evidence: string; condition: 'selected_actor' | 'actor_position' };
-type Result = { after: string; evidence: string; changes: string[]; counterexample?: string;
+type Result = { after: string; evidence: string; changes: string[]; signature?: string[]; counterexample?: string;
   comparison?: Comparison & { sameVisibleChanges: boolean } };
 type Row = {
   elements: string[];
@@ -20,7 +21,7 @@ type Row = {
 export type BatteryMemory = {
   rows: Record<string, Row>;
   edges: Record<string, Record<string, { command: NativeCommand; to: string; evidence: string; contradicted?: boolean }>>;
-  pending?: { anchor: string; inverse?: NativeCommand; at: string; recovery: string; condition?: Comparison['condition']; resumeInput?: string };
+  pending?: { anchor: string; inverse?: NativeCommand; at: string; recovery: string; inverseTarget?: string; condition?: Comparison['condition']; resumeInput?: string };
   awaitingUndo?: true;
   lastRecovery?: { method:'undo'|'level_reset'; anchor:string; reference:string; restored:boolean };
 };
@@ -38,6 +39,7 @@ export type BatteryDecision = {
   evidence: string[];
   inverse?: NativeCommand;
   comparison?: Comparison;
+  hypotheses?: readonly [string,string];
   resumeInput?: string;
 };
 export const emptyBattery = (): BatteryMemory => ({ rows: {}, edges: {} });
@@ -72,26 +74,30 @@ export function planElementTest(m: BatteryMemory, state: string, inputs: TestInp
     const route = returnPath(m, state, pending.anchor, remaining - 1, inputs);
     const inverse = remaining > 1 && pending.at === state ? inputs.find(input =>
       pending.inverse && inputKey(input.command) === inputKey(pending.inverse)) : undefined;
-    // Use the second condition only if we can also afford an attempted return.
-    const contrast = !pending.resumeInput && pending.condition && pending.at === state && remaining >= 3 &&
-      (route || inverse) && inputs.find(input => {
-        const key = inputKey(input.command), predicted = m.edges[state]?.[key];
-        return input.risk === 'clear_step' && anchorRow?.results[key] && !anchorRow.results[key]!.counterexample
-          && !m.rows[state]?.results[key] && !m.rows[state]?.inconclusive?.[key]
-          && predicted && !predicted.contradicted && (predicted.to === pending.anchor
-            || returnPath(m,predicted.to,pending.anchor,remaining-2));
-      });
+    // Budget the contrast, its inverse, the route home and one further input.
+    const changeBack = route?.length ?? (inverse ? 1 : Infinity);
+    const contrast = pending.condition && pending.at === state && inputs.find(input => {
+      const key = inputKey(input.command), predicted = m.edges[state]?.[key];
+      if (input.risk !== 'clear_step' || !anchorRow?.results[key] || anchorRow.results[key]!.counterexample
+        || m.rows[state]?.results[key] || m.rows[state]?.inconclusive?.[key]) return false;
+      const verified = predicted && !predicted.contradicted && (predicted.to === pending.anchor
+        || returnPath(m,predicted.to,pending.anchor,remaining-2));
+      return remaining >= 3 && (verified || input.inverse && remaining >= changeBack + 3);
+    });
     if (contrast) {
       const reference = anchorRow!.results[inputKey(contrast.command)]!;
       return { phase: 'measure', from:state, anchor: pending.anchor, command: contrast.command,
         prediction: 'same_input_after_changing_' + pending.condition + '_preserves_or_changes_the_measured_effects',
         alternatives: outstanding, evidence: [...evidence,reference.evidence],
         comparison: {anchor:pending.anchor,evidence:reference.evidence,condition:pending.condition!},
-        recovery: 'witnessed_return_from_predicted_outcome' };
+        hypotheses: ['response_is_invariant_after_the_selected_change','response_depends_on_the_selected_change'],
+        ...(contrast.inverse?{inverse:contrast.inverse}:{}),
+        ...(pending.resumeInput?{resumeInput:pending.resumeInput}:{}),
+        recovery: contrast.inverse ? 'verify_inverse_then_restore_reference' : 'witnessed_return_from_predicted_outcome' };
     }
     if (route || inverse) return {
       phase: 'return', from:state, anchor: pending.anchor, command: route?.[0]!.command ?? inverse!.command,
-      expectedAfter: route ? m.edges[state]![inputKey(route[0]!.command)]!.to : pending.anchor,
+      expectedAfter: route ? m.edges[state]![inputKey(route[0]!.command)]!.to : pending.inverseTarget??pending.anchor,
       prediction: 'restore_the_reference_configuration_before_comparing_the_next_input',
       recovery: route ? 'witnessed_return_path' : 'test_one_predicted_inverse',
       alternatives: outstanding, returnCommands:route?.length ?? 1, evidence: route?.map(edge => edge.evidence) ?? evidence,
@@ -110,7 +116,11 @@ export function planElementTest(m: BatteryMemory, state: string, inputs: TestInp
     return { input, cost:Array.isArray(route) ? route.length : undefined,
       refs:Array.isArray(route) ? [edge!.evidence,...route.map(e=>e.evidence)] : [] };
   });
-  open.sort((a,b) => (a.cost ?? Infinity) - (b.cost ?? Infinity) || riskOrder[a.input.risk] - riskOrder[b.input.risk]);
+  const hasBaseline=!!row&&inputs.some(input=>input.risk==='clear_step'
+    &&row.results[inputKey(input.command)]&&!row.results[inputKey(input.command)]!.counterexample);
+  const usableContrast=(p:typeof open[number])=>hasBaseline&&p.input.changesCondition==='selected_actor'
+    &&p.input.inverse!==undefined&&remaining>=5;
+  open.sort((a,b) => Number(usableContrast(b))-Number(usableContrast(a)) || (a.cost ?? Infinity) - (b.cost ?? Infinity) || riskOrder[a.input.risk] - riskOrder[b.input.risk]);
   const chosen = open[0], next = chosen?.input;
   if (!chosen || !next || (open.length > 1 && remaining === 1)) return;
   if (open.length > 1 && chosen.cost!==undefined && remaining < chosen.cost + 2) return;
@@ -162,11 +172,13 @@ export function recordBatteryEdge(m: BatteryMemory, state: string, command: Nati
 }
 
 export function recordElementTest(m: BatteryMemory, decision: BatteryDecision, state: string, after: string,
-  evidence: string, elements: string[], inputs: TestInput[], changes: string[], condition?: Comparison['condition']) {
+  evidence: string, elements: string[], inputs: TestInput[], changes: string[], condition?: Comparison['condition'],
+  signature?: string[]) {
   recordBatteryEdge(m, state, decision.command, after, evidence);
   if (decision.phase === 'return') {
     if (m.pending) {
       delete m.pending.inverse;
+      delete m.pending.inverseTarget;
       m.pending.at = after;
       m.pending.recovery = after === decision.anchor ? 'reference_restored'
         : after === decision.expectedAfter ? 'witnessed_return_in_progress'
@@ -177,12 +189,16 @@ export function recordElementTest(m: BatteryMemory, decision: BatteryDecision, s
   const row = batteryRow(m,state,elements,inputs);
   const key = inputKey(decision.command), prior = row.results[key];
   const baseline = decision.comparison && m.rows[decision.comparison.anchor]?.results[key];
-  row.results[key] = { after, evidence, changes, ...(prior && prior.after !== after ? { counterexample: prior.evidence } : {}),
+  const previousEffects=baseline?.signature??baseline?.changes;
+  const measuredEffects=signature??changes;
+  row.results[key] = { after, evidence, changes, ...(signature?{signature}:{}), ...(prior && prior.after !== after ? { counterexample: prior.evidence } : {}),
     ...(baseline && decision.comparison ? {comparison:{...decision.comparison,
-      sameVisibleChanges: changes.length===baseline.changes.length && changes.every(x=>baseline.changes.includes(x))}} : {}) };
+      sameVisibleChanges: measuredEffects.length===previousEffects!.length && measuredEffects.every(x=>previousEffects!.includes(x))}} : {}) };
   m.pending = { anchor: decision.anchor, at: after,
     ...(decision.resumeInput ? {resumeInput:decision.resumeInput} : {}),
     ...(!decision.comparison && condition ? {condition,...(decision.inverse ? {inverse:decision.inverse} : {})} : {}),
+    ...(decision.comparison && condition==='actor_position' && decision.inverse
+      ? {inverse:decision.inverse,inverseTarget:decision.from} : {}),
     recovery: after === decision.anchor ? 'reference_preserved'
       : returnPath(m,after,decision.anchor,Infinity) ? 'witnessed_return_path_available'
       : condition && decision.inverse && !decision.comparison
