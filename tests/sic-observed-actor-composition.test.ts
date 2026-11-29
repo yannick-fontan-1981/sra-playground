@@ -176,6 +176,47 @@ const permuted: readonly [string,Point][] = [
   ['ACTION3',[0,-1]],['ACTION1',[0,1]],['ACTION5',[-1,0]],['ACTION2',[1,0]],
 ];
 
+for (const fixture of [
+  {pitch:3, inks:[6,14] as const, motors:directions, offset:[0,0] as Point},
+  {pitch:5, inks:[11,9] as const, motors:permuted, offset:[1,0] as Point},
+]) test('plans and measures element tests through the actor interface at pitch '+fixture.pitch, async()=>{
+  const makeGame=()=>habitat(fixture.pitch,fixture.inks,fixture.motors,'activation',{offset:fixture.offset});
+  const game=makeGame(), entry=await game.observed(), family=createObservedActorComposition();
+  const offer=await family.propose(entry.observation,entry.packet.frame_rows,[],20);
+  assert.ok(offer);
+  const cmd=offer.actions[0]!, observation=entry.observation;
+  const key=JSON.stringify([observation.level_epoch,observation.frame_hash,observation.available_action_refs,cmd.action_ref,cmd.data]);
+  // Recreate public returns from the same checkpoint with distinct observation revisions.
+  const samples=[];
+  for(let n=0;n<3;n++){
+    const branch=makeGame();
+    for(let i=0;i<n;i++)branch.setRoster([0,1]);
+    assert.equal((await branch.observed()).observation.frame_hash,observation.frame_hash);
+    branch.perform(cmd);
+    const result=(await branch.observed()).observation;
+    samples.push({reference:result.observation_ref,observation:result.frame_hash,availableAfter:result.available_action_refs});
+  }
+  family.restore({...family.state(),repeatedTransitions:{[key]:samples}});
+  const trial=await family.propose(observation,entry.packet.frame_rows,[],20);
+  assert.equal(trial?.offer.battery?.phase,'measure');
+  assert.ok(trial.offer.battery.alternatives>0);
+  assert.ok(trial.offer.battery.prediction);
+  assert.deepEqual(JSON.parse(JSON.stringify(trial.offer.battery)),trial.offer.battery);
+  assert.ok((await family.before(trial,0,entry.packet,observation)).admitted);
+  game.perform(trial.actions[0]!);
+  const after=await game.observed();
+  await family.record(observation,after.observation,trial.actions[0]!,entry.packet.frame_rows,after.packet.frame_rows,trial,0,[]);
+  const memory=family.state().battery!;
+  assert.deepEqual(JSON.parse(JSON.stringify(memory)),memory);
+  const row=memory.rows[trial.offer.battery.from]!;
+  assert.ok(row.elements.filter(element=>element.startsWith('actor@')).length>=2);
+  assert.ok(row.elements.some(element=>element.startsWith('load@')));
+  assert.equal(Object.values(row.results)[0]!.evidence,after.observation.observation_ref);
+  const resumed=createObservedActorComposition();
+  resumed.restore(structuredClone(family.state()));
+  assert.deepEqual(resumed.state().battery,memory);
+});
+
 for(const fixture of [
   { pitch:3, inks:[6,14] as const, motors:directions, loop:['ACTION1','ACTION2'], across:'ACTION4' },
   { pitch:5, inks:[11,9] as const, motors:permuted, loop:['ACTION3','ACTION1'], across:'ACTION2' },

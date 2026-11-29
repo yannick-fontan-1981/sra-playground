@@ -1,6 +1,7 @@
 export type TransitionReturn = {
   observation: string;
   reference: string;
+  availableAfter?: readonly string[];
 };
 
 export type TransitionMemory = Record<string, TransitionReturn[]>;
