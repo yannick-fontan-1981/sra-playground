@@ -2905,6 +2905,8 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
   const model:RelayModel={...relayField,floor:new Set(field.floor),water:new Set(field.water),
        ...(rayTransparent ? {rayTransparent:new Set(rayTransparent)} : {}),
        ...(field.observedAdjacentResponse ? {trialSubjectMotion:true,cancelAdjacentSubjects:true} : {}),
+       ...(field.independentControls&&pose.supports.length&&h.adjacentSubjectEffect
+         ? {jointActorsRequireSupport:true} : {}),
       trigger:field.measuredGround?'':h.trigger??(spare.length===1?spare[0]!:'') ,
       ...(field.testedActorPlacement?{cargoGoal:true}:{}),
       controls:h.shape!.inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
@@ -3008,7 +3010,9 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       if(alternatives.length){
         const forecast={...model,floor:new Set([...model.floor,...alternatives.map(gate=>gate.cell)]),
           gates:[...model.gates,...alternatives]};
-        const continuation=await findRelayPlan(forecast,pose,{...search,maxNodes:24000});
+        // Evaluate the effect of every step when a coupled movement can
+        // invalidate another actor's landing or consume a support.
+        const continuation=await findRelayPlan(forecast,pose,{...search,maxNodes:24000,singleStep:true});
         if(continuation?.length&&continuation.length<=remaining){
           route=continuation;
           const firstTest=continuation.find(step=>alternatives.some(gate=>
@@ -3046,7 +3050,8 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
               rank:state=>7*distanceToGoals(state)+12*(state.subjects?.length??0)}});
           if(route?.length||execution?.signal?.aborted)break;
         }
-      }else route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,{...search,maxNodes});
+      }else route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,
+        {...search,maxNodes,...(model.jointActorsRequireSupport?{singleStep:true}:{})});
     }
     if (field.independentControls && !route?.length && !h.adjacentSubjectEffect && (pose.subjects?.length??0)>1 && remaining>2) {
       const subjectCount = pose.subjects!.length;

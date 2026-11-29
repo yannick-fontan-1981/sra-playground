@@ -18,6 +18,7 @@ export type RelayModel = {
   heldLoadControls?: number[];
   pull?: boolean[];
   parallel?: (number | undefined)[];
+  jointActorsRequireSupport?: boolean;
   rayTransparent?: ReadonlySet<number>;
   trialSupport?: boolean;
   trialSubjectMotion?: boolean;
@@ -182,7 +183,11 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
             const dy = Math.abs(Math.floor(body / 64) - Math.floor(at / 64));
             const landing = body+axis;
             const supportExperiment = model.trialSupport && s.loads.includes(body) && model.water.has(landing);
-            if (Math.max(dx,dy) <= radius && !blocked(model,s,landing) && (stands(model,s,landing) || supportExperiment)) {
+            const coupledLanding = model.jointActorsRequireSupport && s.actors.includes(body) && model.water.has(landing);
+            // A coupled body can enter the motion closure before its landing
+            // is checked. It may invalidate the whole transition.
+            if (Math.max(dx,dy) <= radius && !blocked(model,s,landing)
+              && (stands(model,s,landing) || supportExperiment || coupledLanding)) {
               moves.set(body,landing);
             }
           }

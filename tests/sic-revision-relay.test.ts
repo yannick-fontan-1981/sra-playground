@@ -79,3 +79,13 @@ test('an accessible control is a search endpoint before its effect on a gate is 
     {maxNodes:100,yieldControl:async()=>{}});
   assert.deepEqual(route?.map(step=>step.after.actors[0]),[67,68]);
 });
+
+test('joint movement rejects a missing peer landing until an acquired support supplies it', () => {
+  const model: RelayModel = { floor:new Set([66,67,68]),water:new Set([69]),gates:[],plate:null,goals:[],
+    arms:[],controls:[[{action:'shift',axis:1}],[]],capacity:[0,0],trigger:'',parallel:[2,undefined],
+    jointActorsRequireSupport:true };
+  const pose = {actors:[66,68],loads:[],reflectors:[],supports:[]};
+  assert.deepEqual(relaySingleSteps(model,pose),[]);
+  assert.deepEqual(relaySingleSteps(model,{...pose,supports:[69]})[0]?.after.actors,[67,69]);
+  assert.deepEqual(relaySingleSteps({...model,parallel:[1,undefined]},pose)[0]?.after.actors,[67,68]);
+});
