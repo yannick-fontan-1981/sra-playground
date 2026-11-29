@@ -42,3 +42,6 @@ Le même point de reprise explique pourquoi le clic de sélection est vide. Les 
 Le raccord général de 62afbdcd diverge au geste 108 de N1 et épuise ses 160 gestes à ce niveau. Il ne remplace pas la référence. Le raccord suivant exige que le partenaire et l'autre acteur aient déjà été vus en mouvement, puis observés ensemble avant une progression de niveau. Il conserve la référence de l'observation et celle du franchissement. La règle locale d'appui mobile déjà qualifiée conserve sa propre portée.
 
 Le contrôle construit conserve l'acteur sous un contour de son partenaire après certification. Le moteur s'abstient quand la couleur est étrangère, quand deux candidats géométriquement compatibles portent le même motif, et quand la preuve du franchissement manque.
+
+
+Le témoin à preuve de franchissement rétablit le N1 en 130 gestes. À N2, il change le troisième geste, choisit une question de contrôle avant la mesure de mouvement et perd le niveau dans la borne. Le raccord suivant attend en plus trois retours cycliques dans l'observation publique, alors que le moteur ne voit qu'une partie des acteurs précédemment attestés. Cette preuve motive la réouverture du rattachement. Avec une préparation en cours, l'ancienne voie reste disponible.

@@ -335,13 +335,13 @@ test('rebinds a known peer under the active actor rim without a mobile support p
     transfer:{...history.transfer!,roles:{'9':known,'10':known}}};
   const verifiedRoster={colors:['9','10'],observation:entry.observation.observation_ref,boundary:'confirmed-boundary'};
   const cases=[
-    {rim:11,duplicate:false,certified:true,expected:[9]},
-    {rim:9,duplicate:false,certified:true,expected:[9,10]},
-    {rim:9,duplicate:true,certified:true,expected:[9]},
-    {rim:9,duplicate:false,certified:false,expected:[9]},
+    {rim:11,duplicate:false,certified:true,review:true,expected:[9]},
+    {rim:9,duplicate:false,certified:true,review:true,expected:[9,10]},
+    {rim:9,duplicate:true,certified:true,review:true,expected:[9]},
+    {rim:9,duplicate:false,certified:false,review:true,expected:[9]},
+    {rim:9,duplicate:false,certified:true,review:false,expected:[9]},
   ];
-  for(const {rim,duplicate,certified,expected} of cases){
-    family.restore(structuredClone({...anchored,transfer:{...anchored.transfer,...(certified?{verifiedRoster}:{})}}));
+  for(const {rim,duplicate,certified,review,expected} of cases){
     const rows=entry.packet.frame_rows.map(row=>row.slice());
     rows[22]![9]=rim;
     rows[24]![9]=rim;
@@ -350,6 +350,8 @@ test('rebinds a known peer under the active actor rim without a mobile support p
     }
     const packet={...entry.packet,frame_rows:rows,frame_hash:await publicFrameHash(rows)};
     const observation=await measureNativeObservation(packet,1,'actor-fixture');
+    family.restore(structuredClone({...anchored,transfer:{...anchored.transfer,...(certified?{verifiedRoster}:{})},
+      rosterReviewAt:review?observation.observation_ref:entry.observation.observation_ref}));
     await family.propose(observation,rows,[],20);
     assert.deepEqual(family.state().shape?.inks,expected);
     assert.equal(family.state().relayField?.measuredMobileSupport,undefined);

@@ -40,6 +40,8 @@ type RoleTransfer = { interface: string; motif: string; roles: Record<string, Ro
   verifiedRoster?: {colors:string[]; observation:string; boundary:string}; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; goalColor?: string };
 type History = {
   epoch: number; shape?: Shape; directions: Direction[]; roles: Record<number, Role>; selections: Record<number, string>; transfer?: RoleTransfer;
+  incompleteRosterReturns?: {state:string; reference:string}[];
+  rosterReviewAt?:string;
   guarded: string[]; goals: Cell[]; plates: Cell[]; supports: Record<Cell,string>; trigger?: string; gates: Record<Cell,{accent:number;open:boolean}>; switches: Record<Cell,number>;
   lastPush?: { ink: number; direction: string; object: Cell };
   obstruction?: { ink: number; stance: Cell; object: Cell };
@@ -623,7 +625,7 @@ function compatibleRoles(o:NativeObservation,previous:RoleTransfer) {
     ||inputs.every(ref=>known.includes(ref))&&previous.directions.some(dir=>inputs.includes(dir.action));
 }
 
-function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTransfer|undefined,current?:Shape):Shape|undefined{
+function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTransfer|undefined,current?:Shape,reviewLayered=false):Shape|undefined{
   if(!previous||!compatibleRoles(o,previous))return;
   const [pitch,mask]=JSON.parse(previous.motif) as [number,number[]];
   const backing=current?.backing??backingColor(rows);
@@ -646,7 +648,7 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
   const matches=selected.length?selected:distinct.filter(({shape,marked})=>marked===0&&shape.inks.length===1);
   if(matches.length===1){
     const {shape,activeInk}=matches[0]!;
-    if(activeInk!==undefined&&previous.verifiedRoster&&o.available_action_refs.includes('ACTION6')){
+    if(reviewLayered&&activeInk!==undefined&&previous.verifiedRoster&&o.available_action_refs.includes('ACTION6')){
       // A new level can cover the peer's background before it is selected.
       // Require its known footprint and bind the overlay to the marked actor.
       const rimmed=new Map<number,number>();
@@ -3413,7 +3415,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       let scene=decode(rows,shape,h);
       if(h.shape&&o.state==='NOT_FINISHED'&&(!scene||Object.keys(h.transfer?.roles??{}).length>shape.inks.length)){
-        const rebound=rebindKnownActors(o,rows,h.transfer,h.shape);
+        const rebound=rebindKnownActors(o,rows,h.transfer,h.shape,h.rosterReviewAt===o.observation_ref);
         if(rebound&&rebound.inks.join(',')!==shape.inks.join(',')){
           shape=rebound;
           scene=decode(rows,shape,h);
@@ -3765,6 +3767,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {events:[]};
       }
       if(handoff)recordRepeatedTransition(h,b,a,action);
+      if(p.offer.kind==='test_observed_object_interaction'&&!p.offer.testsAccessTo?.length&&step.to!==undefined
+        &&!step.relay&&h.transfer?.verifiedRoster&&before.actors.length<h.transfer.verifiedRoster.colors.length){
+        const prior=h.incompleteRosterReturns;
+        const visits=prior?.at(-1)?.reference===b.observation_ref ? prior.slice(-18) : [{state:batteryState(b),reference:b.observation_ref}];
+        visits.push({state:batteryState(a),reference:a.observation_ref});
+        h.incompleteRosterReturns=visits;
+        if(repeatedShortMotion(visits.map(visit=>visit.state)))h.rosterReviewAt=a.observation_ref;
+      }
       recordRevisionGate(h,step,before,after,b,a);
       recordPhasedComparison(h,step,before,after,b,a);
       learnControlStroke(h,step,before,after,b,a);
