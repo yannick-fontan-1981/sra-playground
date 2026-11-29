@@ -24,11 +24,13 @@ function summarize(row, target, cap, time) {
     stages:row.levelStats.map(l=>({won:l.won, actions:l.actions, prefixHash:l.prefixHash})) };
 }
 
-export function replayPhaseFinalist(receipt, games, output, cap, time) {
+export function replayPhaseFinalist(receipt, games, output, cap, time, handoff=false) {
   const locked = readFileSync(receipt);
   const training = JSON.parse(locked);
   if (!training.accepted) throw new Error('The finalist has not passed transfer qualification');
-  const arms = {reference:training.reference ?? training.population[0].policy, finalist:training.selected};
+  if(handoff)assert.equal(training.reason,'transfer_gate_passed','Use the completed structural curriculum');
+  const measured={before:'both',after:'both',capture:'both'};
+  const arms = handoff?{reference:false,finalist:true}:{reference:training.reference ?? training.population[0].policy, finalist:training.selected};
   const cases = games.split(',').map(value => {
     const match = /^([A-Z0-9]+):([1-9]|10)$/.exec(value);
     assert.ok(match && !/^SS(?:0[9]|1\d|2[0-5])$/.test(match[1]),'Invalid or sealed development game');
@@ -48,7 +50,7 @@ export function replayPhaseFinalist(receipt, games, output, cap, time) {
       const file = resolve(output+'.'+game+'.'+arm+'.jsonl');
       assert.ok(!existsSync(file)&&!existsSync(file+'.phase'),'Use a fresh result prefix');
       execFileSync(process.execPath,['scripts/check-sic-chronological.mjs',game,String(target),file,'1','sic'],
-        {stdio:'inherit',env:{...process.env,SIC_PHASE_RESUME_POLICY:JSON.stringify(policy),
+        {stdio:'inherit',env:{...process.env,SIC_RESUME_PEER:handoff&&policy?'1':'0', SIC_PHASE_RESUME_POLICY:JSON.stringify(handoff?measured:policy),
           SIC_COMPARISON_ACTION_CAP:String(cap),SIC_COMPARISON_TIME_CAP_MS:String(time)}});
       const row=JSON.parse(readFileSync(file,'utf8').trim());
       assert.equal(row.code,game);
@@ -63,7 +65,7 @@ export function replayPhaseFinalist(receipt, games, output, cap, time) {
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const {values}=parseArgs({options:{training:{type:'string'},games:{type:'string'},out:{type:'string'},
-    actions:{type:'string',default:'160'},ms:{type:'string',default:'180000'}}});
+    handoff:{type:'boolean',default:false},actions:{type:'string',default:'160'},ms:{type:'string',default:'180000'}}});
   if(!values.training||!values.games||!values.out)throw new Error('Supply --training, --games and --out');
-  replayPhaseFinalist(values.training,values.games,values.out,Number(values.actions),Number(values.ms));
+  replayPhaseFinalist(values.training,values.games,values.out,Number(values.actions),Number(values.ms),values.handoff);
 }
