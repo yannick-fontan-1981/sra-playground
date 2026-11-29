@@ -38,6 +38,8 @@ type History = {
   handoffTrial?:string;
   repeatedTransitions?: TransitionMemory;
   revisionCause?: {signature:string;evidence:string[]};
+  revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[]}>;
+  revisionGateTrials?: string[];
   barrierSamples?:Record<number,RemotePhaseSample>;
   barrierMarks?:Record<number,NonNullable<ReturnType<typeof confirmRemoteBarrier>>>;
   projectionInk?: number; relayField?: RelayField; relay?: RelayStep[]; relayChecked: string[]; relayLoads?: number[]; seenChain?: boolean; seenPlate?: boolean;
@@ -89,7 +91,7 @@ type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark:
 type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
-  transport?: TransportStep; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; };
+  transport?: TransportStep; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string}; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; cargoDestinations?:Cell[];
   evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate };
 type Proposal = ReturnType<typeof proposed>;
@@ -2141,9 +2143,50 @@ function cargoHandoffField(scene:Scene,h:History,o:NativeObservation):RelayField
   return {floor,water,waterInks,goals:scene.goals.map(encode),plate:null,gates:[],arms:mirrors.map(m=>m.arms),cargoHandoff:true};
 }
 
+function revisionGateTrial(scene:Scene,h:History):Offer|undefined{
+  for(const [gate,tile] of scene.tiles){
+    if(!tile.gate||h.revisionGateLaws?.[gate])continue;
+    for(const actor of scene.actors){
+      const control=actor.cell;
+      if(!scene.plates.includes(control)||h.switches[control]!==tile.gate.accent)continue;
+      const key=JSON.stringify([control,gate,actor.ink,tile.gate.open]);
+      if(h.revisionGateTrials?.includes(key))continue;
+      const depart=[...walks(scene,h,actor).values()].find(path=>path.route.length===1)?.route[0];
+      if(!depart)continue;
+      const steps=actor.ink===scene.active.ink
+        ?[{...depart,revisionGate:{control,gate,key}}]
+        :[actorSwitch(scene,h,actor)];
+      return {ink:actor.ink,steps,kind:'test_gate_response_after_repeated_route',score:330};
+    }
+  }
+}
+
+function recordRevisionGate(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
+  const trial=step.revisionGate;
+  if(!trial)return;
+  (h.revisionGateTrials??=[]).push(trial.key);
+  if(after.actors.some(actor=>actor.cell===trial.control)||after.active.cell!==step.to)return;
+  const activeAccent=h.switches[trial.control];
+  const changed=[...before.tiles].flatMap(([cell,tile])=>{
+    const prior=tile.gate,result=after.tiles.get(cell)?.gate;
+    return prior&&result&&prior.accent===activeAccent&&prior.accent===result.accent&&prior.open!==result.open
+      ?[{cell,closedWhenPressed:!prior.open}]:[];
+  });
+  if(!changed.length)return;
+  const evidence=[b.observation_ref,a.observation_ref];
+  const laws=h.revisionGateLaws??={};
+  for(const gate of changed)laws[gate.cell]={control:trial.control,closedWhenPressed:gate.closedWhenPressed,evidence};
+  h.revisionCause={signature:a.frame_hash,evidence};
+}
+
 function revisionRelayField(scene:Scene,h:History,o:NativeObservation):RelayField|undefined{
   if(!h.trigger||!h.transfer?.triggerEvidence||!h.transfer.support||scene.actors.length!==2||scene.goals.length!==2
-    ||scene.plates.length||Object.keys(h.gates).length||h.directions.length!==4)return;
+    ||h.directions.length!==4)return;
+  const gates=Object.entries(h.gates).map(([cell])=>{
+    const law=h.revisionGateLaws?.[cell];
+    return law&&{cell:encode(cell),control:encode(law.control),closedWhenPressed:law.closedWhenPressed};
+  });
+  if(gates.some(gate=>!gate))return;
   const mirrors=relayReflectors(scene), medium=mediumInk(h,o);
   if(!mirrors.length||medium===undefined)return;
   const floor:number[]=[],water:number[]=[],waterInks:Record<number,number>={};
@@ -2156,11 +2199,11 @@ function revisionRelayField(scene:Scene,h:History,o:NativeObservation):RelayFiel
       water.push(id);
       waterInks[id]=medium;
       if(knownSupport)h.supports[cell]=tileKey(tile);
-    }else if(tile.passable||tile.mirror||portable(tile)||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell)){
+    }else if(tile.passable||tile.mirror||tile.gate||portable(tile)||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell)){
       floor.push(id);
     }
   }
-  return {floor,water,waterInks,plate:null,gates:[],revisionRelay:true,learnedMobility:true,
+  return {floor,water,waterInks,plate:null,gates:gates.filter(gate=>gate!==undefined),revisionRelay:true,learnedMobility:true,
     goals:scene.goals.map(encode),arms:mirrors.map(mirror=>mirror.arms)};
 }
 
@@ -2437,7 +2480,10 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
   if(field.cargoHandoff||h.relayPurpose==='resume_peer_after_observed_support'||h.relayPurpose==='release_peer_by_observed_cargo_exchange'){
     for(const role of Object.values(h.roles))for(const ref of [role.exchange?.cargo,role.exchange?.actor,role.exchange?.bent,role.verifiedPush])if(ref)groundEvidence.push(ref);
   }
-  for(const gate of field.gates){const mark=h.barrierMarks?.[gate.cell];if(mark)groundEvidence.push(...mark.evidence);}
+  for(const gate of field.gates){
+    const mark=h.barrierMarks?.[gate.cell];if(mark)groundEvidence.push(...mark.evidence);
+    const law=h.revisionGateLaws?.[decodeCell(gate.cell)];if(law)groundEvidence.push(...law.evidence);
+  }
   if(field.testedActorPlacement)groundEvidence.push(field.testedActorPlacement);
   const evidence=groundEvidence.length?{evidence:[...new Set(groundEvidence)]}:{};
   const goal=field.testedActorPlacement?{cargoDestinations:scene.goals}:field.learnedMobility?{destinations:scene.goals}:{};
@@ -2649,7 +2695,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         }
       }
       const revision=h.revisionCause?.signature===o.frame_hash?h.revisionCause:undefined;
-      if(revision&&!h.relayField){
+      if(revision&&!h.relayField?.revisionRelay&&!h.relay?.length){
         const field=revisionRelayField(scene,h,o);
         if(field){h.relayField=field;h.relayChecked=[];}
       }
@@ -2678,7 +2724,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(searchAccess&&!experiment)bindMeasuredGroundRelay(scene,h);
       const composed=searchAccess&&!experiment&&h.relayField?.measuredGround?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
-      const choices=[planned,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const gateTrial=revision?revisionGateTrial(scene,h):undefined;
+      const choices=[gateTrial,planned,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
@@ -2803,6 +2850,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {events:[]};
       }
       if(handoff)recordRepeatedTransition(h,b,a,action);
+      recordRevisionGate(h,step,before,after,b,a);
+      if(p.offer.kind==='test_gate_response_after_repeated_route'&&step.select===after.active.ink&&h.revisionCause)
+        h.revisionCause={...h.revisionCause,signature:a.frame_hash};
       keepMotionEvidence(h,b,a,before,after);
       const actor=before.active, observed=after.active;
       const measurement=p.offer.measureGate&&pendingGate;
