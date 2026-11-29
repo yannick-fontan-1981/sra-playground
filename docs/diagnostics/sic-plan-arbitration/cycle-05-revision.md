@@ -4,6 +4,18 @@
 
 Le moteur de départ `05aaa4b5` atteint N7 après 287 gestes depuis N1. Il dépense les 160 gestes de N7 sans gagner. La comparaison native emploie 160 gestes et 180 secondes actives par niveau. Le test à froid de N8 reste distinct du résultat obtenu depuis N1. SS09–SS25 restent sous scellés.
 
+Le candidat `80d7c8a2` gagne N7 en **69 gestes** sur deux départs chronologiques. Les six premières victoires conservent leurs empreintes et coûtent 287 gestes. Les deux victoires N7 ont la même empreinte et arrivent au geste cumulé 356. Le rejeu borné à N7 clôture avec une remise à zéro automatique du niveau et aucun undo. Chaque geste a été autorisé par le service SIC. Le premier changement contre la référence arrive au geste 20 de N7. Le candidat précédent, qui omet la création d’appui lors de la libération par réflexion, diverge au geste 31 et s’arrête sans résoudre N7. [Reçus compacts](cycle-05-recu.json)
+
+| Niveau et départ | Référence | Candidat |
+|---|---|---|
+| N7 depuis N1 | Aucun gain en 160 gestes | **Victoire en 69 gestes** |
+| N8 après N7 | Niveau non atteint | 134 gestes, limite de temps, aucun gain |
+| N8 à froid | 160 gestes, aucun gain | 160 gestes, aucun gain, empreinte identique |
+
+Le premier essai isolé de N8 en parallèle s’arrête après 154 gestes au plafond temporel. Un nouveau départ à froid lancé seul atteint 160 gestes et reproduit exactement l’empreinte du témoin.
+
+Lors des premiers essais, le service a assimilé deux créations d’appui à une perte de matière et a annulé des transitions utiles. Le contrôle exige maintenant que le retour montre une porte fermée, le retrait d’une charge devant ce piston et un appui reconnu à la destination axiale. Il s’applique à la libération par un acteur et à la libération par réflexion d’un corps lié à la commande. Un autre essai a déclenché la remise à zéro et échoué à sérialiser la mémoire. Le test de régression passe maintenant le point de reprise dans l’encodeur natif.
+
 ## Enchaînement des décisions
 
 1. P12 associe une commande à l’observation publique qui la précède et aux trois derniers retours effectifs. La référence d’un retour déjà compté ne crée aucune observation supplémentaire.
@@ -28,6 +40,10 @@ La première politique expérimentale abandonnait aussi les attentes stationnair
 ## Articulation manquante
 
 La révision a pu réutiliser ici P12, P13, P04 et P15. Les modèles qui testent la poussée au changement de phase et l’interaction entre corps adjacents ont été fournis par le chantier. Le moteur sélectionne leurs projections et les confronte aux retours réels. Pour mesurer une généralité plus large, il reste à lui faire proposer de nouvelles classes d’effets composés, en particulier distinguer une disparition par interaction d’une disparition par recouvrement ou par effet différé. Une famille réservée avec la même observation finale et des trames intermédiaires différentes permettrait de réfuter une attribution erronée.
+
+## Régressions et statut
+
+Sur `80d7c8a2`, TypeScript et 16 contrôles ciblés passent. Les six victoires précédentes de SS08 et le départ isolé de N8 ont des trajectoires identiques au témoin. Les deux campagnes de qualification générale sont en cours sur ce même moteur. Le périmètre historique comporte 107 jeux et 692 niveaux. Les résultats ciblés et la réserve établissent la portée indiquée dans ce rapport. [Campagne historique](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46278459340) · [Continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46278458951)
 
 ## Reproduction
 

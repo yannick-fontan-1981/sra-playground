@@ -1,5 +1,10 @@
 # Quels chantiers de généralisation pour SIC Fallback ?
 
+## Cycle 5 · Révision du sous-but et reprise d’un trajet réellement bloqué
+
+SS08 N7 gagné deux fois en 69 gestes sur `80d7c8a2`. N8 reste ouvert à chaud et à froid. La réserve fraîche passe de 1 024 à 2 957 réussites sur 3 072 situations. Les 107 et la continuité de ce SHA sont en qualification. [Rapport du cycle et reçus](cycle-05-revision.md)
+
+
 ## Cycle 4 · Départager plusieurs explications d’un échec
 
 La famille native gagne onze situations supplémentaires sur 32. Sur 2 048 navigations simulées, le candidat gagne 421 cas et en perd un. Ce dernier cas écarte l’activation générale. SS08 N7 et N8 restent ouverts. Les deux campagnes historiques donnent 106 jeux complets sur 107, puis deux relectures isolées de WA30 retrouvent les neuf niveaux et les 613 gestes. Le prochain raccord à éprouver concerne la révision du sous-but après répétition d’un même retour public. [Rapport, généralité et articulation manquante](https://github.com/yannick-fontan-1981/sra-playground/blob/b89572db3110255af7be8525a8e1cd3dbe8114bc/docs/diagnostics/sic-plan-arbitration/cycle-04-explications.md)
