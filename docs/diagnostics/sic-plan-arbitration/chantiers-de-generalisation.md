@@ -343,6 +343,10 @@ Sur le candidat combiné, TypeScript et les 48 tests ciblés passent. Les rejeux
 
 À la première préparation de SS08 N6, le moteur compare le retour de la commande avec les deux apparences acquises lors d’une transition réelle et rattache le geste suivant à la même preuve. Les quatre mouvements sont confirmés. Le score reste à cinq niveaux sur six. Le banc fait varier trois décisions, conserve les victoires antérieures, réintroduit les échecs au cycle suivant et compare le finaliste sur deux familles de transfert. [Résultats, retraits et commandes de reproduction](cycle-02-reprise-des-sous-buts.md)
 
+### Cycle 3 sur le moteur actif · Appui et mouvement du second acteur
+
+Le candidat remporte SS08 N6 en 46 gestes et conserve les 241 commandes des cinq premières victoires. Le mage sort par un échange confirmé et le moteur reconnaît un obstacle commandé grâce à deux retours inverses. Le banc élargit les articulations au plateau, vérifie leur transfert et conserve le regroupement de gestes indépendants pour son économie de sélections. [Rapport des essais, budgets et retraits](cycle-03-appui-et-second-acteur.md)
+
 ## À quoi serviront les autres L2 de Custom 4 après le gel ?
 
 | Épreuve déjà observée | Question de transfert après gel |

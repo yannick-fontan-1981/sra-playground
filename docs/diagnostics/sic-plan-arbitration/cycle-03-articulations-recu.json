@@ -1,0 +1,2116 @@
+{
+  "engine": "4c144fc20f211257bbdaf38820b8ece6ae4ddf3c",
+  "src": "a52974c00e8d9c1762a5dac93eba3f4c3eef6f15",
+  "runner": "4e205eba29a6f20c80a6daf611cf73d5bd3b62c2",
+  "ci": 46222261542,
+  "loop": {
+    "reason": "transfer_gate_passed",
+    "accepted": true,
+    "sha256": "fb522bb5b0d3c49cc744ae3083b3541ab3351d8bb0745b4262334becdda2e930",
+    "cycles": [
+      {
+        "mode": "initial",
+        "accepted": false,
+        "seed": 298371,
+        "budgets": {
+          "states": 40,
+          "actions": 11,
+          "width": 6
+        },
+        "screen": 12,
+        "selection": 128,
+        "attempted": 5210,
+        "distinctSignatures": 677,
+        "decisionSignatures": 345,
+        "selected": [],
+        "transfer": {
+          "bridge": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 974,
+              "expanded": 10894,
+              "actions": 4743,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [],
+              "wins": 974,
+              "expanded": 10894,
+              "actions": 4743,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "traces": "fc36383aecb753016894d7808e9c46bd0a89979273726422638d4461404f679f"
+          },
+          "bay": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 996,
+              "expanded": 11871,
+              "actions": 4962,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [],
+              "wins": 996,
+              "expanded": 11871,
+              "actions": 4962,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "traces": "4fc1659a4c853e57f254525f112451018b709dcc0753a7f6f672db54d56e5ff8"
+          }
+        },
+        "generations": [
+          {
+            "grammar": "ordered-1",
+            "variants": 7,
+            "best": {
+              "program": [
+                "peer"
+              ],
+              "wins": 12,
+              "expanded": 160,
+              "actions": 61,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -2
+            },
+            "plateau": false
+          },
+          {
+            "grammar": "ordered-2",
+            "variants": 42,
+            "best": {
+              "program": [
+                "peer",
+                "escape"
+              ],
+              "wins": 12,
+              "expanded": 160,
+              "actions": 61,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -2
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-3",
+            "variants": 210,
+            "best": {
+              "program": [
+                "peer",
+                "escape",
+                "hold"
+              ],
+              "wins": 12,
+              "expanded": 160,
+              "actions": 61,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -2
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-4",
+            "variants": 840,
+            "best": {
+              "program": [
+                "peer",
+                "escape",
+                "hold",
+                "cargo"
+              ],
+              "wins": 12,
+              "expanded": 160,
+              "actions": 61,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -2
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-5",
+            "variants": 2520,
+            "best": {
+              "program": [
+                "peer",
+                "escape",
+                "hold",
+                "cargo",
+                "exchange"
+              ],
+              "wins": 12,
+              "expanded": 160,
+              "actions": 61,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -2
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "conjunction-or-alternative",
+            "variants": 1590,
+            "best": {
+              "program": [
+                "hold|peer",
+                "escape",
+                "hold",
+                "cargo"
+              ],
+              "wins": 12,
+              "expanded": 160,
+              "actions": 61,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -2
+            },
+            "plateau": true
+          }
+        ],
+        "ranked": [
+          {
+            "program": [],
+            "wins": 128,
+            "expanded": 1466,
+            "actions": 641,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "escape"
+            ],
+            "wins": 128,
+            "expanded": 1466,
+            "actions": 641,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "escape",
+              "hold"
+            ],
+            "wins": 128,
+            "expanded": 1466,
+            "actions": 641,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "escape",
+              "cargo"
+            ],
+            "wins": 128,
+            "expanded": 1466,
+            "actions": 641,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "escape",
+              "exchange"
+            ],
+            "wins": 128,
+            "expanded": 1466,
+            "actions": 641,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "escape",
+              "reflection"
+            ],
+            "wins": 128,
+            "expanded": 1466,
+            "actions": 641,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "escape",
+              "peer"
+            ],
+            "wins": 128,
+            "expanded": 1466,
+            "actions": 641,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "escape",
+              "arrival"
+            ],
+            "wins": 128,
+            "expanded": 1466,
+            "actions": 641,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          }
+        ]
+      },
+      {
+        "mode": "mined",
+        "accepted": false,
+        "seed": 398371,
+        "budgets": {
+          "states": 40,
+          "actions": 11,
+          "width": 6
+        },
+        "screen": 16,
+        "selection": 128,
+        "attempted": 5232,
+        "distinctSignatures": 916,
+        "decisionSignatures": 568,
+        "selected": [
+          "exchange"
+        ],
+        "transfer": {
+          "bridge": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 976,
+              "expanded": 10942,
+              "actions": 4782,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [
+                "exchange"
+              ],
+              "wins": 976,
+              "expanded": 11646,
+              "actions": 5102,
+              "gained": 7,
+              "lost": 7,
+              "sharedCost": 319
+            },
+            "traces": "7549d3350b2a0bdcd9dea9309c3c0c46dd642e68358efb22ac232ab1a18a28ce"
+          },
+          "bay": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 996,
+              "expanded": 11695,
+              "actions": 4917,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [
+                "exchange"
+              ],
+              "wins": 993,
+              "expanded": 13031,
+              "actions": 5363,
+              "gained": 4,
+              "lost": 7,
+              "sharedCost": 468
+            },
+            "traces": "0e8ff8f16d9010e9ec2e56568dc7d3d9bb7563fd39db70eff50a9d14062f8465"
+          }
+        },
+        "generations": [
+          {
+            "grammar": "ordered-1",
+            "variants": 7,
+            "best": {
+              "program": [
+                "exchange"
+              ],
+              "wins": 14,
+              "expanded": 377,
+              "actions": 101,
+              "gained": 6,
+              "lost": 0,
+              "sharedCost": 7
+            },
+            "plateau": false
+          },
+          {
+            "grammar": "ordered-2",
+            "variants": 42,
+            "best": {
+              "program": [
+                "exchange",
+                "escape"
+              ],
+              "wins": 14,
+              "expanded": 377,
+              "actions": 101,
+              "gained": 6,
+              "lost": 0,
+              "sharedCost": 7
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-3",
+            "variants": 210,
+            "best": {
+              "program": [
+                "exchange",
+                "arrival",
+                "peer"
+              ],
+              "wins": 15,
+              "expanded": 389,
+              "actions": 114,
+              "gained": 7,
+              "lost": 0,
+              "sharedCost": 7
+            },
+            "plateau": false
+          },
+          {
+            "grammar": "ordered-4",
+            "variants": 840,
+            "best": {
+              "program": [
+                "exchange",
+                "arrival",
+                "peer",
+                "escape"
+              ],
+              "wins": 15,
+              "expanded": 389,
+              "actions": 114,
+              "gained": 7,
+              "lost": 0,
+              "sharedCost": 7
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-5",
+            "variants": 2520,
+            "best": {
+              "program": [
+                "exchange",
+                "arrival",
+                "peer",
+                "escape",
+                "hold"
+              ],
+              "wins": 15,
+              "expanded": 389,
+              "actions": 114,
+              "gained": 7,
+              "lost": 0,
+              "sharedCost": 7
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "conjunction-or-alternative",
+            "variants": 1612,
+            "best": {
+              "program": [
+                "exchange",
+                "arrival&exchange",
+                "peer",
+                "escape"
+              ],
+              "wins": 16,
+              "expanded": 357,
+              "actions": 118,
+              "gained": 8,
+              "lost": 0,
+              "sharedCost": 7
+            },
+            "plateau": false
+          }
+        ],
+        "ranked": [
+          {
+            "program": [
+              "exchange"
+            ],
+            "wins": 101,
+            "expanded": 3458,
+            "actions": 773,
+            "gained": 37,
+            "lost": 0,
+            "sharedCost": 45
+          },
+          {
+            "program": [
+              "exchange",
+              "escape"
+            ],
+            "wins": 101,
+            "expanded": 3458,
+            "actions": 773,
+            "gained": 37,
+            "lost": 0,
+            "sharedCost": 45
+          },
+          {
+            "program": [
+              "exchange",
+              "escape",
+              "hold"
+            ],
+            "wins": 101,
+            "expanded": 3458,
+            "actions": 773,
+            "gained": 37,
+            "lost": 0,
+            "sharedCost": 45
+          },
+          {
+            "program": [
+              "exchange",
+              "escape",
+              "cargo"
+            ],
+            "wins": 101,
+            "expanded": 3458,
+            "actions": 773,
+            "gained": 37,
+            "lost": 0,
+            "sharedCost": 45
+          },
+          {
+            "program": [
+              "exchange",
+              "escape",
+              "reflection"
+            ],
+            "wins": 101,
+            "expanded": 3458,
+            "actions": 773,
+            "gained": 37,
+            "lost": 0,
+            "sharedCost": 45
+          },
+          {
+            "program": [
+              "exchange",
+              "escape",
+              "peer"
+            ],
+            "wins": 101,
+            "expanded": 3458,
+            "actions": 773,
+            "gained": 37,
+            "lost": 0,
+            "sharedCost": 45
+          },
+          {
+            "program": [
+              "exchange",
+              "escape",
+              "arrival"
+            ],
+            "wins": 101,
+            "expanded": 3458,
+            "actions": 773,
+            "gained": 37,
+            "lost": 0,
+            "sharedCost": 45
+          },
+          {
+            "program": [
+              "exchange",
+              "escape",
+              "hold",
+              "cargo"
+            ],
+            "wins": 101,
+            "expanded": 3458,
+            "actions": 773,
+            "gained": 37,
+            "lost": 0,
+            "sharedCost": 45
+          }
+        ]
+      },
+      {
+        "mode": "portfolio",
+        "accepted": false,
+        "seed": 498371,
+        "budgets": {
+          "states": 80,
+          "actions": 11,
+          "width": 6
+        },
+        "screen": 16,
+        "selection": 128,
+        "attempted": 5222,
+        "distinctSignatures": 55,
+        "decisionSignatures": 18,
+        "selected": [
+          "exchange",
+          "peer"
+        ],
+        "transfer": {
+          "bridge": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 977,
+              "expanded": 11822,
+              "actions": 4698,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [
+                "exchange",
+                "peer"
+              ],
+              "wins": 978,
+              "expanded": 11821,
+              "actions": 4709,
+              "gained": 2,
+              "lost": 1,
+              "sharedCost": 0
+            },
+            "traces": "2adea7e5f0795e647baa152373c518bd7048cca4a035d796ab38fa70487789da"
+          },
+          "bay": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 997,
+              "expanded": 12272,
+              "actions": 5047,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [
+                "exchange",
+                "peer"
+              ],
+              "wins": 999,
+              "expanded": 12270,
+              "actions": 5062,
+              "gained": 2,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "traces": "722f9219a473a0a20130deb1cabbdd7e283d66dd54068fbdd632887f3004b138"
+          }
+        },
+        "generations": [
+          {
+            "grammar": "ordered-1",
+            "variants": 7,
+            "best": {
+              "program": [
+                "exchange"
+              ],
+              "wins": 11,
+              "expanded": 783,
+              "actions": 72,
+              "gained": 3,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": false
+          },
+          {
+            "grammar": "ordered-2",
+            "variants": 42,
+            "best": {
+              "program": [
+                "exchange",
+                "escape"
+              ],
+              "wins": 11,
+              "expanded": 783,
+              "actions": 72,
+              "gained": 3,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-3",
+            "variants": 210,
+            "best": {
+              "program": [
+                "exchange",
+                "arrival",
+                "hold"
+              ],
+              "wins": 11,
+              "expanded": 782,
+              "actions": 73,
+              "gained": 3,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-4",
+            "variants": 840,
+            "best": {
+              "program": [
+                "exchange",
+                "arrival",
+                "hold",
+                "cargo"
+              ],
+              "wins": 11,
+              "expanded": 782,
+              "actions": 73,
+              "gained": 3,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-5",
+            "variants": 2520,
+            "best": {
+              "program": [
+                "exchange",
+                "arrival",
+                "hold",
+                "cargo",
+                "reflection"
+              ],
+              "wins": 11,
+              "expanded": 782,
+              "actions": 73,
+              "gained": 3,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "conjunction-or-alternative",
+            "variants": 1602,
+            "best": {
+              "program": [
+                "exchange|reflection",
+                "arrival",
+                "hold",
+                "cargo"
+              ],
+              "wins": 11,
+              "expanded": 782,
+              "actions": 73,
+              "gained": 3,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          }
+        ],
+        "ranked": [
+          {
+            "program": [
+              "exchange",
+              "peer"
+            ],
+            "wins": 72,
+            "expanded": 6394,
+            "actions": 492,
+            "gained": 8,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "exchange",
+              "peer",
+              "hold"
+            ],
+            "wins": 72,
+            "expanded": 6398,
+            "actions": 492,
+            "gained": 8,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "exchange",
+              "arrival",
+              "peer"
+            ],
+            "wins": 71,
+            "expanded": 6393,
+            "actions": 480,
+            "gained": 7,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "exchange",
+              "arrival",
+              "hold"
+            ],
+            "wins": 71,
+            "expanded": 6397,
+            "actions": 481,
+            "gained": 7,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "exchange",
+              "arrival",
+              "hold",
+              "cargo"
+            ],
+            "wins": 71,
+            "expanded": 6397,
+            "actions": 481,
+            "gained": 7,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "exchange",
+              "arrival",
+              "hold",
+              "reflection"
+            ],
+            "wins": 71,
+            "expanded": 6397,
+            "actions": 481,
+            "gained": 7,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "exchange",
+              "arrival",
+              "hold",
+              "peer"
+            ],
+            "wins": 71,
+            "expanded": 6397,
+            "actions": 481,
+            "gained": 7,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "exchange",
+              "arrival",
+              "hold",
+              "escape"
+            ],
+            "wins": 71,
+            "expanded": 6397,
+            "actions": 481,
+            "gained": 7,
+            "lost": 0,
+            "sharedCost": 0
+          }
+        ]
+      },
+      {
+        "mode": "retained",
+        "accepted": false,
+        "seed": 598371,
+        "budgets": {
+          "states": 80,
+          "actions": 11,
+          "width": 6
+        },
+        "screen": 16,
+        "selection": 128,
+        "attempted": 5210,
+        "distinctSignatures": 2,
+        "decisionSignatures": 1,
+        "selected": [],
+        "transfer": {
+          "bridge": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 981,
+              "expanded": 11980,
+              "actions": 4782,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [],
+              "wins": 981,
+              "expanded": 11980,
+              "actions": 4782,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "traces": "9a469edb67d1aabc28a2a2880b3a068753d1d04ec1ae5fcb5b1811081a83d00b"
+          },
+          "bay": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 994,
+              "expanded": 12725,
+              "actions": 5022,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [],
+              "wins": 994,
+              "expanded": 12725,
+              "actions": 5022,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "traces": "773b9e0526d6d4320eaeafb73cc8a52fe435833750778ac193a6a5accabd5a8e"
+          }
+        },
+        "generations": [
+          {
+            "grammar": "ordered-1",
+            "variants": 7,
+            "best": {
+              "program": [
+                "hold"
+              ],
+              "wins": 8,
+              "expanded": 856,
+              "actions": 55,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": false
+          },
+          {
+            "grammar": "ordered-2",
+            "variants": 42,
+            "best": {
+              "program": [
+                "hold",
+                "cargo"
+              ],
+              "wins": 8,
+              "expanded": 856,
+              "actions": 55,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-3",
+            "variants": 210,
+            "best": {
+              "program": [
+                "hold",
+                "cargo",
+                "exchange"
+              ],
+              "wins": 8,
+              "expanded": 856,
+              "actions": 55,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-4",
+            "variants": 840,
+            "best": {
+              "program": [
+                "hold",
+                "cargo",
+                "exchange",
+                "reflection"
+              ],
+              "wins": 8,
+              "expanded": 856,
+              "actions": 55,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "ordered-5",
+            "variants": 2520,
+            "best": {
+              "program": [
+                "hold",
+                "cargo",
+                "exchange",
+                "reflection",
+                "peer"
+              ],
+              "wins": 8,
+              "expanded": 856,
+              "actions": 55,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          },
+          {
+            "grammar": "conjunction-or-alternative",
+            "variants": 1590,
+            "best": {
+              "program": [
+                "cargo|hold",
+                "cargo",
+                "exchange",
+                "reflection"
+              ],
+              "wins": 8,
+              "expanded": 856,
+              "actions": 55,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "plateau": true
+          }
+        ],
+        "ranked": [
+          {
+            "program": [],
+            "wins": 64,
+            "expanded": 6501,
+            "actions": 437,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "hold"
+            ],
+            "wins": 64,
+            "expanded": 6848,
+            "actions": 437,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "cargo"
+            ],
+            "wins": 64,
+            "expanded": 6848,
+            "actions": 437,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "exchange"
+            ],
+            "wins": 64,
+            "expanded": 6848,
+            "actions": 437,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "reflection"
+            ],
+            "wins": 64,
+            "expanded": 6848,
+            "actions": 437,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "peer"
+            ],
+            "wins": 64,
+            "expanded": 6848,
+            "actions": 437,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "escape"
+            ],
+            "wins": 64,
+            "expanded": 6848,
+            "actions": 437,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          },
+          {
+            "program": [
+              "arrival"
+            ],
+            "wins": 64,
+            "expanded": 6848,
+            "actions": 437,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          }
+        ]
+      },
+      {
+        "mode": "schedule",
+        "accepted": true,
+        "seed": 698371,
+        "budgets": {
+          "states": 80,
+          "actions": 11,
+          "width": 6
+        },
+        "screen": 128,
+        "selection": 512,
+        "attempted": 2,
+        "distinctSignatures": 2,
+        "decisionSignatures": 2,
+        "selected": [
+          "peer"
+        ],
+        "transfer": {
+          "bridge": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 980,
+              "expanded": 11976,
+              "actions": 4778,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [
+                "peer"
+              ],
+              "wins": 980,
+              "expanded": 13019,
+              "actions": 4628,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -150
+            },
+            "traces": "b5f3430709a5589f2ac9ab09f9e44243eaaf201ad256ab71082624a7f604a352"
+          },
+          "bay": {
+            "trials": 1000,
+            "base": {
+              "program": [],
+              "wins": 998,
+              "expanded": 11717,
+              "actions": 4935,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": 0
+            },
+            "winner": {
+              "program": [
+                "peer"
+              ],
+              "wins": 998,
+              "expanded": 12657,
+              "actions": 4805,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -130
+            },
+            "traces": "44fe184385961571437ed209eb8a7ff9fc06e5f2df87555afbc395c6c35a8af8"
+          }
+        },
+        "generations": [
+          {
+            "grammar": "reorder-certified-independent-actions",
+            "variants": 1,
+            "best": {
+              "program": [
+                "peer"
+              ],
+              "wins": 128,
+              "expanded": 1639,
+              "actions": 617,
+              "gained": 0,
+              "lost": 0,
+              "sharedCost": -14
+            },
+            "plateau": false
+          }
+        ],
+        "ranked": [
+          {
+            "program": [
+              "peer"
+            ],
+            "wins": 511,
+            "expanded": 6498,
+            "actions": 2440,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": -61
+          },
+          {
+            "program": [],
+            "wins": 511,
+            "expanded": 5944,
+            "actions": 2501,
+            "gained": 0,
+            "lost": 0,
+            "sharedCost": 0
+          }
+        ]
+      }
+    ]
+  },
+  "replication": {
+    "mode": "schedule",
+    "accepted": true,
+    "seed": 904523,
+    "budgets": {
+      "states": 80,
+      "actions": 11,
+      "width": 6
+    },
+    "screen": 128,
+    "selection": 512,
+    "attempted": 2,
+    "distinctSignatures": 2,
+    "decisionSignatures": 2,
+    "selected": [
+      "peer"
+    ],
+    "transfer": {
+      "bridge": {
+        "trials": 10000,
+        "base": {
+          "program": [],
+          "wins": 9789,
+          "expanded": 118960,
+          "actions": 47479,
+          "gained": 0,
+          "lost": 0,
+          "sharedCost": 0
+        },
+        "winner": {
+          "program": [
+            "peer"
+          ],
+          "wins": 9789,
+          "expanded": 129717,
+          "actions": 45978,
+          "gained": 0,
+          "lost": 0,
+          "sharedCost": -1501
+        },
+        "traces": "d815fd6e9d7ca0fbb346b8708912334f55bbab21a5fa0e2a9fce61af5a3feb22"
+      },
+      "bay": {
+        "trials": 10000,
+        "base": {
+          "program": [],
+          "wins": 9950,
+          "expanded": 121174,
+          "actions": 49305,
+          "gained": 0,
+          "lost": 0,
+          "sharedCost": 0
+        },
+        "winner": {
+          "program": [
+            "peer"
+          ],
+          "wins": 9950,
+          "expanded": 129862,
+          "actions": 48134,
+          "gained": 0,
+          "lost": 0,
+          "sharedCost": -1171
+        },
+        "traces": "0c701313fa4d5dd8f5160b8b8503d7bc19ece9a5f9da6bb998955f4c6553fdf3"
+      }
+    },
+    "generations": [
+      {
+        "grammar": "reorder-certified-independent-actions",
+        "variants": 1,
+        "best": {
+          "program": [
+            "peer"
+          ],
+          "wins": 128,
+          "expanded": 1578,
+          "actions": 611,
+          "gained": 0,
+          "lost": 0,
+          "sharedCost": -18
+        },
+        "plateau": false
+      }
+    ],
+    "ranked": [
+      {
+        "program": [
+          "peer"
+        ],
+        "wins": 511,
+        "expanded": 6317,
+        "actions": 2422,
+        "gained": 0,
+        "lost": 0,
+        "sharedCost": -68
+      },
+      {
+        "program": [],
+        "wins": 511,
+        "expanded": 5840,
+        "actions": 2490,
+        "gained": 0,
+        "lost": 0,
+        "sharedCost": 0
+      }
+    ],
+    "perCaseAudit": {
+      "seed": 904523,
+      "configurationKey": "family, two ordered actors, sorted loads, reflectors, supports, pressure control, unordered destinations in canonical layout-cell order; excludes translation, board orientation and command labels",
+      "families": {
+        "bridge": {
+          "sample": 10000,
+          "distinctInitialConfigurations": 9989,
+          "configurationStream": "f0709824d4f7fe89b51b5f61f9650b32697f282438f5e6282d04f030fe6254fc",
+          "faster": 1492,
+          "unchanged": 8297,
+          "slower": 0,
+          "gained": 0,
+          "lost": 0,
+          "saved": 1501,
+          "maxSaved": 2,
+          "expandedDifference": 10757
+        },
+        "bay": {
+          "sample": 10000,
+          "distinctInitialConfigurations": 10000,
+          "configurationStream": "8fd613a4374c3cf6c44345ccae93db85e04107477fe3c1a00e1ac63bb3ef8df9",
+          "faster": 1167,
+          "unchanged": 8783,
+          "slower": 0,
+          "gained": 0,
+          "lost": 0,
+          "saved": 1171,
+          "maxSaved": 2,
+          "expandedDifference": 8688
+        }
+      }
+    }
+  },
+  "native": {
+    "SS06": {
+      "budget": {
+        "actions": 160,
+        "activeTimeMs": 180000
+      },
+      "sha256": "5f8d938f225f86a8fba4aad4e2cd6167a343d6fb1fcd0a862809e5827cb052a0",
+      "arms": {
+        "reference": {
+          "status": "stopped",
+          "levels": 5,
+          "actions": 242,
+          "authority": 242,
+          "reason": "target_levels_completed",
+          "stages": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 36,
+              "prefixHash": "4506778bbf1f45803b15e6d90083a2b3c6209eea76e0b7a4caf29de0210d29a0"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 35,
+              "prefixHash": "3abae89024aa915cefe7350946134cada2b840e7ba552bb2f4870ebd64d836b3"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 89,
+              "prefixHash": "36a926d9dab2205c8aaf12ca24d31ba668ee5174b9844915192f3a275e1dd036"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 37,
+              "prefixHash": "4ac7a2ea0e6537b214439c1fc73d2ee03fb801b67e2942ad385561d75c86ac19"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 45,
+              "prefixHash": "29738fdcaa0481302b3070201a795b04fd30bcf607423c8c64884300665ab050"
+            }
+          ],
+          "sha256": "17e3786efb6ec959a9ba640e28f2bbb1462476ca42f2b6671ed270b69571572b"
+        },
+        "finalist": {
+          "status": "stopped",
+          "levels": 5,
+          "actions": 242,
+          "authority": 242,
+          "reason": "target_levels_completed",
+          "stages": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 36,
+              "prefixHash": "4506778bbf1f45803b15e6d90083a2b3c6209eea76e0b7a4caf29de0210d29a0"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 35,
+              "prefixHash": "3abae89024aa915cefe7350946134cada2b840e7ba552bb2f4870ebd64d836b3"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 89,
+              "prefixHash": "36a926d9dab2205c8aaf12ca24d31ba668ee5174b9844915192f3a275e1dd036"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 37,
+              "prefixHash": "4ac7a2ea0e6537b214439c1fc73d2ee03fb801b67e2942ad385561d75c86ac19"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 45,
+              "prefixHash": "29738fdcaa0481302b3070201a795b04fd30bcf607423c8c64884300665ab050"
+            }
+          ],
+          "sha256": "c1c5fe221265c003d2e21dcdb12b702e6d40fc3b3ef5c3be055d8a3d03ac0242"
+        }
+      }
+    },
+    "SS07": {
+      "budget": {
+        "actions": 160,
+        "activeTimeMs": 180000
+      },
+      "sha256": "916b7e560fade868d2c0c0cfaf076f14b53b841a6fb773eeaf1803670e0ad30e",
+      "arms": {
+        "reference": {
+          "status": "stopped",
+          "levels": 8,
+          "actions": 549,
+          "authority": 549,
+          "reason": "target_levels_completed",
+          "stages": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 54,
+              "prefixHash": "c121bd4eb3393fe8cdd66311d018520af89f3fbae2790466ff8c61fa45412440"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 59,
+              "prefixHash": "7ee6147d5dc68ddb7e1805b1aabd50ba041b37806588122133f29a6069d87ec8"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 28,
+              "prefixHash": "f828e600fdd6315c233e3a9892929fda200d7c85274bf7740c02f1a6a561060e"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 73,
+              "prefixHash": "bef903b563b4e55b8fce779ad7f2d7c905c32346ea7757d1bd34fd35fe114c38"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 69,
+              "prefixHash": "c41bb4e4d97ca20a538c217301ae143348b29bc61f5e3dde680ebf34cb0cdbdb"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 45,
+              "prefixHash": "ed575b238178822b6dd9f1940c8bfdb2acbf56e7784cb7c0f6d73f7318e6f98f"
+            },
+            {
+              "level": 7,
+              "won": true,
+              "actions": 87,
+              "prefixHash": "645e7887f6c7a17a3d6d12c329d8666051e1a2b59d40f164771a99ca5509a018"
+            },
+            {
+              "level": 8,
+              "won": true,
+              "actions": 134,
+              "prefixHash": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69"
+            }
+          ],
+          "sha256": "9de0ae5ee4f4ca8e5e48b5baf10c02a952f6e3b817cb86b6ebad10582ac7fd70"
+        },
+        "finalist": {
+          "status": "stopped",
+          "levels": 8,
+          "actions": 549,
+          "authority": 549,
+          "reason": "target_levels_completed",
+          "stages": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 54,
+              "prefixHash": "c121bd4eb3393fe8cdd66311d018520af89f3fbae2790466ff8c61fa45412440"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 59,
+              "prefixHash": "7ee6147d5dc68ddb7e1805b1aabd50ba041b37806588122133f29a6069d87ec8"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 28,
+              "prefixHash": "f828e600fdd6315c233e3a9892929fda200d7c85274bf7740c02f1a6a561060e"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 73,
+              "prefixHash": "bef903b563b4e55b8fce779ad7f2d7c905c32346ea7757d1bd34fd35fe114c38"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 69,
+              "prefixHash": "c41bb4e4d97ca20a538c217301ae143348b29bc61f5e3dde680ebf34cb0cdbdb"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 45,
+              "prefixHash": "ed575b238178822b6dd9f1940c8bfdb2acbf56e7784cb7c0f6d73f7318e6f98f"
+            },
+            {
+              "level": 7,
+              "won": true,
+              "actions": 87,
+              "prefixHash": "645e7887f6c7a17a3d6d12c329d8666051e1a2b59d40f164771a99ca5509a018"
+            },
+            {
+              "level": 8,
+              "won": true,
+              "actions": 134,
+              "prefixHash": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69"
+            }
+          ],
+          "sha256": "e6e2a6dd023da0d14328e78847a8fc20dd36aad47bf6013b7f71b63a8fb123dc"
+        }
+      }
+    },
+    "SS08": {
+      "budget": {
+        "actions": 160,
+        "activeTimeMs": 180000
+      },
+      "sha256": "1fff5fe814cadfbeb9e83e93e93e2df9972d561c19eca3ed5a4ba42720b26dcf",
+      "arms": {
+        "reference": {
+          "status": "stopped",
+          "levels": 5,
+          "actions": 401,
+          "authority": 401,
+          "reason": "level_action_budget",
+          "stages": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 32,
+              "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 51,
+              "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 59,
+              "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 66,
+              "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 33,
+              "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+            },
+            {
+              "level": 6,
+              "won": false,
+              "actions": 160,
+              "prefixHash": "910865b0eb5c9a6f4c83f377cc1f6cc26cc2791672df41eb9c12bb01dc3bc92f"
+            }
+          ],
+          "sha256": "23160c9fac2133d5e610f9391a6fe7534e9b40052b6b18e5e3ab1681fc021598"
+        },
+        "finalist": {
+          "status": "stopped",
+          "levels": 6,
+          "actions": 287,
+          "authority": 287,
+          "reason": "target_levels_completed",
+          "stages": [
+            {
+              "level": 1,
+              "won": true,
+              "actions": 32,
+              "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+            },
+            {
+              "level": 2,
+              "won": true,
+              "actions": 51,
+              "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+            },
+            {
+              "level": 3,
+              "won": true,
+              "actions": 59,
+              "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+            },
+            {
+              "level": 4,
+              "won": true,
+              "actions": 66,
+              "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+            },
+            {
+              "level": 5,
+              "won": true,
+              "actions": 33,
+              "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+            },
+            {
+              "level": 6,
+              "won": true,
+              "actions": 46,
+              "prefixHash": "9a5e768e7b4aceb9d2d389c3ceab41d3170668342b0d9cb26c2f90f57a87636f"
+            }
+          ],
+          "sha256": "477c4bca879c7d56b622903b5774fd008f40ef427801642bdc07c12f093bb2a3"
+        }
+      }
+    }
+  },
+  "withdrawals": {
+    "barrier": {
+      "status": "stopped",
+      "levels": 5,
+      "actions": 346,
+      "authority": 346,
+      "reason": "level_wall_time_budget",
+      "stages": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 32,
+          "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 51,
+          "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 59,
+          "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 66,
+          "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 33,
+          "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+        },
+        {
+          "level": 6,
+          "won": false,
+          "actions": 105,
+          "prefixHash": null
+        }
+      ],
+      "sha256": "df59658a9798e40ae51d8ebe29bb41ead21f048c070d5322c74cc80eb6ef4d8f"
+    },
+    "opportunity": {
+      "status": "stopped",
+      "levels": 5,
+      "actions": 401,
+      "authority": 401,
+      "reason": "level_action_budget",
+      "stages": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 32,
+          "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 51,
+          "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 59,
+          "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 66,
+          "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 33,
+          "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+        },
+        {
+          "level": 6,
+          "won": false,
+          "actions": 160,
+          "prefixHash": "2917b72e9130896ad8d5c72079da76aefe866e79dc40175b952af466b3f1b69d"
+        }
+      ],
+      "sha256": "1847fe1550dded04e230de478bf87833564db5f3d28f98b8c24f51528e87ac43"
+    },
+    "scheduling": {
+      "status": "stopped",
+      "levels": 6,
+      "actions": 287,
+      "authority": 287,
+      "reason": "target_levels_completed",
+      "stages": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 32,
+          "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 51,
+          "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 59,
+          "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 66,
+          "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 33,
+          "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 46,
+          "prefixHash": "9a5e768e7b4aceb9d2d389c3ceab41d3170668342b0d9cb26c2f90f57a87636f"
+        }
+      ],
+      "sha256": "7cc7f8131f646127367bf61d14d027ed49fe9056b3796b38c4a7676104faacba"
+    }
+  },
+  "firstCompletion": {
+    "status": "stopped",
+    "levels": 6,
+    "actions": 287,
+    "authority": 287,
+    "reason": "target_levels_completed",
+    "stages": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 32,
+        "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 51,
+        "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 59,
+        "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 66,
+        "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 33,
+        "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 46,
+        "prefixHash": "9a5e768e7b4aceb9d2d389c3ceab41d3170668342b0d9cb26c2f90f57a87636f"
+      }
+    ],
+    "sha256": "2e95aad8dcb05464d0f694be7e5e48a179551bd21e059aa72d0610e9959343da"
+  },
+  "events": [
+    {
+      "turn": 2,
+      "action": "ACTION3",
+      "purpose": "release_peer_by_observed_cargo_exchange",
+      "matched": true,
+      "actor": 1,
+      "jointBefore": [
+        388,
+        525
+      ],
+      "jointAfter": [
+        388,
+        520
+      ]
+    },
+    {
+      "turn": 23,
+      "action": "ACTION1",
+      "purpose": "compose_group_destination_after_access",
+      "matched": false,
+      "actor": 1,
+      "jointBefore": [
+        840,
+        845
+      ],
+      "jointAfter": [
+        840,
+        781
+      ]
+    },
+    {
+      "turn": 24,
+      "action": "ACTION2",
+      "purpose": "prepare_reserved_loads_and_hold_crossing",
+      "matched": false,
+      "actor": 1,
+      "jointBefore": [
+        840,
+        781
+      ],
+      "jointAfter": [
+        840,
+        845
+      ]
+    },
+    {
+      "turn": 45,
+      "action": "ACTION5",
+      "purpose": "compose_group_destination_after_access",
+      "matched": true,
+      "actor": 0,
+      "jointBefore": [
+        456,
+        913
+      ],
+      "jointAfter": [
+        846,
+        913
+      ]
+    },
+    {
+      "turn": 46,
+      "action": "ACTION1",
+      "purpose": "compose_group_destination_after_access",
+      "matched": true,
+      "actor": 0,
+      "jointBefore": [
+        846,
+        913
+      ],
+      "jointAfter": [
+        782,
+        913
+      ]
+    }
+  ],
+  "nativeEvidenceHash": "bae509dd8e9bae6a7cdb0500e441633e2485751804d51855cb9a99bd727868a7",
+  "promotion": {
+    "commit": "7f7d0050657fc8009b26524cb97e2e96fc74eff7",
+    "sourceTree": "18f6e1acb02b67c73fcc4004c25de1e9ba9b2b40",
+    "normalEntry": {
+      "SS08": {
+        "reason": "target_levels_completed",
+        "authorizedActions": 287,
+        "levels": [
+          {
+            "level": 1,
+            "won": true,
+            "actions": 32,
+            "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+          },
+          {
+            "level": 2,
+            "won": true,
+            "actions": 51,
+            "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+          },
+          {
+            "level": 3,
+            "won": true,
+            "actions": 59,
+            "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+          },
+          {
+            "level": 4,
+            "won": true,
+            "actions": 66,
+            "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+          },
+          {
+            "level": 5,
+            "won": true,
+            "actions": 33,
+            "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+          },
+          {
+            "level": 6,
+            "won": true,
+            "actions": 46,
+            "prefixHash": "9a5e768e7b4aceb9d2d389c3ceab41d3170668342b0d9cb26c2f90f57a87636f"
+          }
+        ],
+        "rawReceiptSha256": "080a8802ff5310b31c250e3d388797201accf792ca414f05f22a48b516987e53"
+      },
+      "SS07": {
+        "reason": "target_levels_completed",
+        "authorizedActions": 549,
+        "levels": [
+          {
+            "level": 1,
+            "won": true,
+            "actions": 54,
+            "prefixHash": "c121bd4eb3393fe8cdd66311d018520af89f3fbae2790466ff8c61fa45412440"
+          },
+          {
+            "level": 2,
+            "won": true,
+            "actions": 59,
+            "prefixHash": "7ee6147d5dc68ddb7e1805b1aabd50ba041b37806588122133f29a6069d87ec8"
+          },
+          {
+            "level": 3,
+            "won": true,
+            "actions": 28,
+            "prefixHash": "f828e600fdd6315c233e3a9892929fda200d7c85274bf7740c02f1a6a561060e"
+          },
+          {
+            "level": 4,
+            "won": true,
+            "actions": 73,
+            "prefixHash": "bef903b563b4e55b8fce779ad7f2d7c905c32346ea7757d1bd34fd35fe114c38"
+          },
+          {
+            "level": 5,
+            "won": true,
+            "actions": 69,
+            "prefixHash": "c41bb4e4d97ca20a538c217301ae143348b29bc61f5e3dde680ebf34cb0cdbdb"
+          },
+          {
+            "level": 6,
+            "won": true,
+            "actions": 45,
+            "prefixHash": "ed575b238178822b6dd9f1940c8bfdb2acbf56e7784cb7c0f6d73f7318e6f98f"
+          },
+          {
+            "level": 7,
+            "won": true,
+            "actions": 87,
+            "prefixHash": "645e7887f6c7a17a3d6d12c329d8666051e1a2b59d40f164771a99ca5509a018"
+          },
+          {
+            "level": 8,
+            "won": true,
+            "actions": 134,
+            "prefixHash": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69"
+          }
+        ],
+        "rawReceiptSha256": "eb3a6add0d01054ecf9ecc0f2f21d3801171e497ed3756b26eed8606d705771f"
+      },
+      "SS06": {
+        "reason": "target_levels_completed",
+        "authorizedActions": 242,
+        "levels": [
+          {
+            "level": 1,
+            "won": true,
+            "actions": 36,
+            "prefixHash": "4506778bbf1f45803b15e6d90083a2b3c6209eea76e0b7a4caf29de0210d29a0"
+          },
+          {
+            "level": 2,
+            "won": true,
+            "actions": 35,
+            "prefixHash": "3abae89024aa915cefe7350946134cada2b840e7ba552bb2f4870ebd64d836b3"
+          },
+          {
+            "level": 3,
+            "won": true,
+            "actions": 89,
+            "prefixHash": "36a926d9dab2205c8aaf12ca24d31ba668ee5174b9844915192f3a275e1dd036"
+          },
+          {
+            "level": 4,
+            "won": true,
+            "actions": 37,
+            "prefixHash": "4ac7a2ea0e6537b214439c1fc73d2ee03fb801b67e2942ad385561d75c86ac19"
+          },
+          {
+            "level": 5,
+            "won": true,
+            "actions": 45,
+            "prefixHash": "29738fdcaa0481302b3070201a795b04fd30bcf607423c8c64884300665ab050"
+          }
+        ],
+        "rawReceiptSha256": "592329589572aa1fa240c37cb76325cd715f38d3165d5e668731810cab86cef7"
+      }
+    },
+    "nativeEnvironment": {
+      "SIC_RESUME_PEER": null,
+      "SIC_COMPARISON_ACTION_CAP": 160,
+      "SIC_COMPARISON_TIME_CAP_MS": 180000
+    },
+    "curriculum": {
+      "predecessor": {
+        "seed": 133729,
+        "evaluated": 18,
+        "previousFailures": 272,
+        "repaired": 0,
+        "receiptHash": "147ba56790db0a4e969d2777d7b41f81ad652f0aa5ce9c7876b46a6336a58e82"
+      },
+      "uniqueDescriptions": 9603,
+      "accepted": true,
+      "reason": "transfer_gate_passed"
+    },
+    "withdrawOpportunity": {
+      "levels": 5,
+      "actions": 401,
+      "n6Actions": 160,
+      "reason": "level_action_budget",
+      "prefixesEqualToInitialWithdrawal": true,
+      "sha256": "d4cbdff0d7d89f3581a0fd44378b42480826b798fd0f3d2c03ca453a96f885f1"
+    },
+    "continuityRun": 46223475810,
+    "comparisonContinuity": {
+      "run": 46222261542,
+      "status": "success",
+      "jobs": 28
+    }
+  }
+}
