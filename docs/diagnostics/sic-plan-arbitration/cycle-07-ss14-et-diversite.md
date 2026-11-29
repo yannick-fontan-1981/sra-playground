@@ -40,3 +40,21 @@ La première règle privilégiait n’importe quelle alternative après deux eff
 | **Total sur 12 288** | **2 905** | **8 315** | **5 410** | **0** | **8 857** |
 
 Chaque graphe décrit ici des obligations et leurs dépendances dans un simulateur. Les couleurs, les commandes et les budgets sont comptés séparément dans les reçus. Le banc temporel conserve le geste quand aucune autre offre pertinente n’existe. Un délai invisible avec deux questions également utiles et un délai impératif reste une famille ouverte. [Protocole](cycle-07-protocole.md)
+
+## Deuxième articulation · Apprendre et composer des déplacements conjoints
+
+Le moteur de N1 sélectionnait ou testait un acteur de façon isolée, même quand le geste déplaçait aussi son partenaire. Plus précisément, l’apprentissage de la commande exigeait que le partenaire reste immobile. La correction conserve l’identité du porteur de la commande, le déplacement mesuré et les autres déplacements du même retour. Le planificateur résout ensuite les dépendances entre les corps déplaçables. Un corps qui dégage sa case peut laisser avancer celui qui le suit. Si un occupant demeure immobile, le blocage se propage sur toute la chaîne. Le premier clic de sélection planifié est lié au vrai destinataire avant d’être autorisé.
+
+La version `e470714f` gagne **N1 en 130 gestes et N2 en 35**, depuis N1. Elle dépense ensuite les 160 gestes de N3. Les 325 gestes sont tous autorisés, sans reset ni undo. Le départ diagnostique isolé en N2 gagne en 39 gestes. À N3, les interactions isolées représentent 142 des 160 gestes. La première capacité manquante concerne l’enchaînement de changements commandés qui ouvrent successivement des accès. Le modèle de N2 porte sur deux acteurs. La règle de translation et de blocage est définie pour un ensemble quelconque de corps.
+
+Le banc de géométrie appelle la même reconnaissance visuelle et le même planificateur sur 5 120 cas. Il varie la géométrie des murs, le pas et la phase de la grille, les palettes, les orientations et les commandes. Il retrouve le déplacement par contact, la traction et l’effet à portée sur les 3 072 retours actifs. Dans 20 cas de traction, une étape d’approche permet de calibrer une commande avant le prochain essai. Les 1 024 retours stationnaires ne créent pas d’offre de déplacement. Les 1 024 sélections ambiguës ne sont pas enregistrées comme un contrôle. Une seconde épreuve vérifie à l’aide d’un calcul indépendant 4 096 graphes de translation, dont 3 771 comportent des dépendances et 2 267 comportent une chaîne bloquée.
+
+## Transfert natif et continuité
+
+| Moteur et campagne | SS09, jeu de développement | SS10–SS25, réserve native |
+| --- | --- | --- |
+| `85f51694` | 0/8 | 1/128, SS14 N1 |
+| `70367cca` | 1/8 | 1/128, SS14 N1 |
+| `e470714f` | 2/8 | 1/128, SS14 N1 |
+
+La version `e470714f` reproduit également SS08 **8/8 en 393 gestes**, avec la même empreinte cumulée que le cycle 6. Elle est qualifiée séparément sur les deux nouvelles familles simulées. Le gain natif de ce lot porte sur le jeu de développement. Les 16 jeux réservés conservent leurs scores. [Campagne de priorité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46291895226) · [Campagne de coopération](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46292370754) · [Continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46292684298)
