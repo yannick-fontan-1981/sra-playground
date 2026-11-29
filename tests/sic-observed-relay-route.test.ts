@@ -1,7 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inferRelayBindings, type RelayScene } from '../src/sic/relay-configuration.ts';
+import { findRelayPlan, relayTransitionKey, type RelayModel } from '../src/sic/observed-relay-plan.ts';
 import type { NativeBox, NativePoint } from '../src/logos-engine/v6-native-types.ts';
+
+test('a refuted reflection or walk is excluded only from its exact pose and actor', async () => {
+  const from = { actors: [65], reflectors: [66], loads: [], supports: [] };
+  const landing = 130;
+  const model: RelayModel = {
+    floor: new Set([65, 66, 129, landing]), water: new Set(), gates: [], plate: null, goals: [landing],
+    arms: [[-1, 64]], controls: [[{ action: 'south', axis: 64 }, { action: 'east', axis: 1 }]],
+    capacity: [0], trigger: 'look"through',
+  };
+  const options = { maxNodes: 12, yieldControl: async () => {} };
+  const commands = async (refuted?: Set<string>) =>
+    (await findRelayPlan({ ...model, refuted }, from, options))?.map(step => step.action);
+  assert.deepEqual(await commands(), [model.trigger]);
+  const wrongActor = relayTransitionKey(from, 1, model.trigger);
+  assert.deepEqual(await commands(new Set([wrongActor])), [model.trigger]);
+  const reflection = relayTransitionKey(from, 0, model.trigger);
+  assert.deepEqual(await commands(new Set([reflection])), ['south', 'east']);
+  const walk = relayTransitionKey(from, 0, 'south');
+  assert.equal(await commands(new Set([reflection, walk])), undefined);
+});
 
 test('visible wire pixels bind controllers even when the frame covers part of each wire', () => {
   const support = (ref: string, x: number, y: number) => ({

@@ -4,7 +4,21 @@ import { composeObservedTimedAccess, type ObservedTimedAccess } from '../src/sic
 import { P05AcquisitionLedger, type P05Observation, type P05PublicReturn } from '../src/sic/p05-acquisition.ts';
 import { bindControlledPulse, createTemporalEvidence, inferControlledPulse, type ControlledPhaseSample } from '../src/sic/temporal-evidence.ts';
 import { createNativeBridge } from '../experiments/sic-blind-composition/native.mjs';
-import { qualifyHydraulicPrefix } from '../src/sic/observed-hydraulic-relay.ts';
+import { qualifyHydraulicPrefix, reservedLoadAccessRank } from '../src/sic/observed-hydraulic-relay.ts';
+
+test('reserved load reachability stays local to a free region and obstacle layout', () => {
+  const bank = new Set([65, 66, 67, 68, 69, 70, 71, 132]);
+  const rank = reservedLoadAccessRank(bank, [new Map([[66, 2], [67, 1]])], new Map([[66, 3]]), 0, 1);
+  const pose = (holder: number, courier: number, reflectors: number[] = []) =>
+    ({ actors: [holder, courier], loads: [66], reflectors, supports: [] });
+  assert.equal(rank(pose(69, 65)), 0);
+  assert.equal(rank(pose(69, 70)), 11);
+  assert.equal(rank(pose(69, 71)), 11);
+  assert.equal(rank(pose(69, 1)), 0);
+  assert.equal(rank(pose(69, 65, [67])), 11);
+  assert.equal(rank(pose(67, 65)), 11);
+  assert.equal(rank(pose(69, 65)), 0);
+});
 import type { RelayState } from '../src/sic/observed-relay-plan.ts';
 
 test('an observed hydraulic phase qualifies a crossing only while its controller remains held', () => {

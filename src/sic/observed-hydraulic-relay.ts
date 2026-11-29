@@ -15,10 +15,54 @@ function pushDistances(floor:ReadonlySet<number>,target:number){
   return distances;
 }
 
-function bankFrom(floor:ReadonlySet<number>,start:number){
+function bankFrom(floor:ReadonlySet<number>,start:number,blocked?:ReadonlySet<number>){
   const cells=new Set([start]);
-  for(const cell of cells)for(const axis of axes)if(floor.has(cell+axis))cells.add(cell+axis);
+  for(const cell of cells)for(const axis of axes){
+    const next=cell+axis;
+    if(floor.has(next)&&!blocked?.has(next))cells.add(next);
+  }
   return cells;
+}
+
+/** Reuse a reachability result only while the obstacles and the free region agree. */
+export function reservedLoadAccessRank(bank:ReadonlySet<number>,targets:readonly ReadonlyMap<number,number>[],
+  extraction:ReadonlyMap<number,number>,anchor:number,courier:number){
+  const pushCosts=new Map<number,number>();
+  for(const target of targets)for(const [cell,cost] of target){
+    if(cost<(pushCosts.get(cell)??Infinity))pushCosts.set(cell,cost);
+  }
+  type Region={reachable:ReadonlySet<number>;rank:number};
+  type Layout={blocked:ReadonlySet<number>;regions:Region[];otherStarts:Map<number,number>};
+  const layouts=new Map<string,Layout>();
+  const layoutLimit=512;
+  return (state:RelayState)=>{
+    const holder=state.actors[anchor]!,start=state.actors[courier]!;
+    const key=JSON.stringify([holder,state.loads,state.reflectors]);
+    let layout=layouts.get(key);
+    if(!layout){
+      if(layouts.size===layoutLimit)layouts.delete(layouts.keys().next().value!);
+      layout={blocked:new Set([...state.loads,...state.reflectors,holder]),regions:[],otherStarts:new Map()};
+      layouts.set(key,layout);
+    }
+    const {blocked,regions,otherStarts}=layout;
+    const onBank=bank.has(start)&&!blocked.has(start);
+    const cached=onBank?regions.find(region=>region.reachable.has(start))?.rank:otherStarts.get(start);
+    if(cached!==undefined)return cached;
+    const reachable=bankFrom(bank,start,blocked);
+    let rank=0;
+    for(const cell of state.loads){
+      if(!bank.has(cell))continue;
+      const before=pushCosts.get(cell)??Infinity;
+      const canPush=axes.some(axis=>reachable.has(cell-axis)&&!blocked.has(cell+axis)
+        &&(pushCosts.get(cell+axis)??Infinity)<before);
+      if(!canPush)rank+=8+(extraction.get(cell)??0);
+    }
+    // A start outside the free bank may touch several distinct regions. Reuse
+    // its result only at the exact same start.
+    if(onBank)regions.push({reachable,rank});
+    else otherStarts.set(start,rank);
+    return rank;
+  };
 }
 
 type HydraulicPlan = { steps:RelayStep[]; purpose:string; trial?:number };
@@ -84,14 +128,7 @@ async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
       &&model.capacity.some((cap,peer)=>peer!==index&&cap>0))??-1;
     const anchor=holder<0?pose.actors.indexOf(pose.actors.reduce((old,cell)=>distance(cell,control)<distance(old,control)?cell:old)):holder;
     const courier=pose.actors.findIndex((_,index)=>index!==anchor);
-    const remainingPushes=(cell:number)=>Math.min(...targets.map(map=>map.get(cell)??Infinity));
-    const accessRank=(state:RelayState)=>{
-      const blocked=new Set([...state.loads,...state.reflectors,state.actors[anchor]!]);
-      const reach=bankFrom(new Set([...bank].filter(cell=>!blocked.has(cell))),state.actors[courier]!);
-      return state.loads.filter(cell=>bank.has(cell)&&!axes.some(axis=>reach.has(cell-axis)
-        &&!blocked.has(cell+axis)&&remainingPushes(cell+axis)<remainingPushes(cell)))
-        .reduce((total,cell)=>total+8+(extraction.get(cell)??0),0);
-    };
+    const accessRank=reservedLoadAccessRank(bank,targets,extraction,anchor,courier);
     const steps=await findRelayPlan({...model,plate:control},pose,{...search,objective:{
       accept:state=>state.actors[anchor]===control&&accessRank(state)===0,
       rank:state=>accessRank(state)*8+distance(state.actors[anchor]!,control)*1.5,

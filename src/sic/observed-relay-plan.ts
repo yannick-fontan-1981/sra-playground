@@ -130,8 +130,11 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
     const controls=model.controls[actor]!;
     for(const [at,path] of paths) {
       const s=path.at(-1)?.after??origin;
+      // All candidates here share the same pose and actor. Build that part
+      // of the persisted refutation key once, independently of the command.
+      const refutedPrefix=model.refuted?.size?JSON.stringify([signature(s),actor]).slice(0,-1)+',':undefined;
+      const refuted=(action:string)=>refutedPrefix!==undefined&&model.refuted!.has(refutedPrefix+JSON.stringify(action)+']');
       const emit=(action:string,after:RelayState,projected:number[]=[])=>{
-        if(model.refuted?.has(relayTransitionKey(s,actor,action)))return;
         out.push({state:after,steps:[...path,{actor,action,before:s,after,projected}]});
       };
       const pressureChanged=pressed(origin,model.plate)!==pressed(s,model.plate)||model.gates.some(gate=>
@@ -140,10 +143,10 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
         out.push({state:s,steps:path});
         if(pressureChanged||solved(model,s))continue;
       }
-      const reflected=model.trigger?reflection(model,s):undefined;
+      const reflected=model.trigger&&!refuted(model.trigger)?reflection(model,s):undefined;
       if(reflected)emit(model.trigger,reflected.state,reflected.keys);
       for(const {action,axis} of controls){
-        if(model.refuted?.has(relayTransitionKey(s,actor,action)))continue;
+        if(refuted(action))continue;
         const dest=at+axis;
         if(blocked(model,s,dest))continue;
         const exchange=model.exchanges?.[actor];
