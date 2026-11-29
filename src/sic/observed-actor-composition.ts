@@ -49,6 +49,7 @@ type History = {
   parallelObservations?: Record<number,{radius:number;reference:string}>;
   adjacentSubjectEffect?: string;
   reflectorMasks?: { arms: Point[]; opaque: (number | null)[] }[];
+  compositeReflectors?: Record<string, ReflectorOnControl & { evidence: string }>;
   battery?: BatteryMemory;
   revisionCause?: {signature:string;evidence:string[]};
   revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[];axis?:number;provisional?:true}>;
@@ -98,8 +99,10 @@ type History = {
   nearestReflectionProof?:string;
   maskedPressureCandidates?:Cell[];
 };
+type ReflectorOnControl = { accent: number; arms: Point[] };
 type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boolean; plate: boolean;
-  mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null };
+  mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null;
+  reflectorOnControl?: ReflectorOnControl };
 type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[];
   destinationGroups:Cell[][]; destinationsByInk?:Record<number,Cell> };
 type ObservedObject = { cell:Cell; glyph:string; kind:'actor'|'load'|'reflector'|'undetermined' };
@@ -678,10 +681,14 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     const rim=corners.find(ink=>corners.filter(other=>other===ink).length>=3);
     const pressureOverlay=history.plates.includes(cell)&&corners.includes(history.switches[cell]!)
       &&rim!==undefined&&rim!==floor;
-    const partialReflectors=history.plates.includes(cell)&&!body&&!uniform
+    const knownControl=history.plates.includes(cell)?history.switches[cell]:undefined;
+    const acquiredForm=knownControl===undefined||body||uniform?undefined:history.compositeReflectors?.[pixels.join(',')];
+    const partialReflectors=knownControl!==undefined&&!body&&!uniform
       ? history.reflectorMasks?.filter(pattern=>pattern.opaque.length===pixels.length
         &&pattern.opaque.every((ink,index)=>ink===null||pixels[index]===ink)) : undefined;
-    const matchedReflector=partialReflectors?.length===1?partialReflectors[0]!.arms:null;
+    const matchedReflector=acquiredForm?.accent===knownControl&&acquiredForm?acquiredForm.arms
+      :partialReflectors?.length===1?partialReflectors[0]!.arms:null;
+    const reflectorOnControl=matchedReflector&&knownControl!==undefined?{accent:knownControl,arms:matchedReflector}:undefined;
     const mirror=matchedReflector??(!body&&!object&&!uniform
       ?diagonalAperture(pixels,pitch,floor)??(pressureOverlay?diagonalAperture(pixels,pitch,floor,pressureCorners,rim):null):null);
     const onBoard=pixels.filter(value=>value===floor).length;
@@ -695,7 +702,8 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
       ?{accent:gateGlyph.accent,open:glyph===gateGlyph.open}:null);
     tiles.set(cell,{pixels,uniform,
       passable:gate?gate.open:onBoard>=Math.ceil(pixels.length/2)||preview||plate||!!control,object:object&&!gateGlyph&&!mirror,plate,mirror,preview,gate,
-      plateAccent:control?.accent??(plate?pixels[mid]!:null)});
+      plateAccent:reflectorOnControl?.accent??control?.accent??(plate?pixels[mid]!:null),
+      ...(reflectorOnControl?{reflectorOnControl}:{})});
     const outline = edge.every(value => value===edge[0]) && edge[0]!==floor && pixels[mid]===floor;
     if ((uniform||outline) && pixels[0]!==floor && pixels[0]!==shape.backing) {
       const list = solidColors.get(pixels[0]!) ?? [];
@@ -2691,6 +2699,11 @@ function recordRevisionGate(h:History,step:Step,before:Scene,after:Scene,b:Nativ
   if(!changed.length)return;
   const evidence=[b.observation_ref,a.observation_ref];
   const laws=h.revisionGateLaws??={};
+  const combined=after.tiles.get(trial.control);
+  if(trial.measurePress&&combined?.reflectorOnControl&&!before.tiles.get(trial.control)?.mirror
+    &&changed.some(gate=>gate.cell===trial.gate)){
+    (h.compositeReflectors??={})[tileKey(combined)]={...combined.reflectorOnControl,evidence:a.observation_ref};
+  }
   for(const gate of changed)laws[gate.cell]={control:trial.control,closedWhenPressed:gate.closedWhenPressed,evidence,
     ...(gate.axis===undefined?{}:{axis:gate.axis}),...(gate.provisional?{provisional:true as const}:{})};
   h.revisionCause={signature:a.frame_hash,evidence};
@@ -2982,6 +2995,31 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
         }
       }
     }
+    // A preparation that changes the scene can consume a position needed
+    // for a later transfer. Compare a continuation from the measured support
+    // before committing another material control experiment.
+    if(!route?.length&&field.independentControls&&pose.supports.length&&h.adjacentSubjectEffect){
+      const alternatives=(field.experimentControls??[]).flatMap(control=>{
+        const gate=field.independentControls![control];
+        const visible=gate&&scene.tiles.get(gate)?.gate;
+        if(!gate||!visible||relayControlOccupied(pose,control))return [];
+        return [{cell:encode(gate),control,closedWhenPressed:visible.open}];
+      });
+      if(alternatives.length){
+        const forecast={...model,floor:new Set([...model.floor,...alternatives.map(gate=>gate.cell)]),
+          gates:[...model.gates,...alternatives]};
+        const continuation=await findRelayPlan(forecast,pose,{...search,maxNodes:24000});
+        if(continuation?.length&&continuation.length<=remaining){
+          route=continuation;
+          const firstTest=continuation.find(step=>alternatives.some(gate=>
+            !relayControlOccupied(step.before,gate.control)&&relayControlOccupied(step.after,gate.control)));
+          const plannedGate=firstTest&&alternatives.find(gate=>
+            !relayControlOccupied(firstTest.before,gate.control)&&relayControlOccupied(firstTest.after,gate.control));
+          if(plannedGate)h.circuitTarget=plannedGate.control;
+        }
+        if(execution?.signal?.aborted)return;
+      }
+    }
     const pending=route?.length?[]:field.experimentControls?.filter(control=>!relayControlWeighted(pose,control))??[];
     for(const control of pending){
       route=await findRelayPlan({...model,trialControl:control,trialWeightOnly:true},pose,{...search,maxNodes:2500});
@@ -3069,6 +3107,9 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
   for(const gate of field.gates){
     const mark=h.barrierMarks?.[gate.cell];if(mark)groundEvidence.push(...mark.evidence);
     const law=h.revisionGateLaws?.[decodeCell(gate.cell)];if(law)groundEvidence.push(...law.evidence);
+    const occupant=gate.control===undefined?undefined:scene.tiles.get(decodeCell(gate.control));
+    const combined=occupant?.reflectorOnControl&&h.compositeReflectors?.[tileKey(occupant)];
+    if(combined)groundEvidence.push(combined.evidence);
   }
   if(field.testedActorPlacement)groundEvidence.push(field.testedActorPlacement);
   if (field.independentControls) {
@@ -3308,7 +3349,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       h.revisionStartMirrors??=revisionMirrorKey(scene);
       const revision=h.revisionCause?.signature===o.frame_hash?h.revisionCause
         :h.revisionResetProof?{signature:o.frame_hash,evidence:h.revisionResetProof}:undefined;
-      if(revision&&!h.relayField?.revisionRelay&&!h.relay?.length){
+      const usesMeasuredChain=h.relayField?.independentControls&&h.adjacentSubjectEffect&&h.transfer?.support;
+      if(revision&&!usesMeasuredChain&&!h.relayField?.revisionRelay&&!h.relay?.length){
         const field=revisionRelayField(scene,h,o);
         if(field){h.relayField=field;h.relayChecked=[];delete h.revisionResetProof;}
       }
