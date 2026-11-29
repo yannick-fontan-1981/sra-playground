@@ -290,6 +290,12 @@ P09 dispose d'un contre-exemple reproductible sur terrain construit. Un diagnost
 
 Après chaque cycle, le dossier reprend le SHA, les budgets, la première décision divergente, le fait acquis ou réfuté, les témoins nouveaux et la prochaine question à mettre en échec. Garder les anciens échecs comme régressions et renouveler les variantes inédites. Si aucun cas positif ne survit à une variation causale simple, réduire la portée de la règle ou changer la représentation avant d'augmenter le volume. La boucle peut automatiser les rejeux, la génération, la comparaison et la mise en file. La correction d'une capacité et son admission restent des décisions explicites, vérifiées par le banc.
 
+### Ossature et articulations du raisonnement
+
+L'ossature porte le besoin courant et sa relation avec le but, les objets et les preuves encore valides, la provenance des observations, le budget restant et les règles qui autorisent une commande. Elle garde aussi la distinction entre une hypothèse, une prédiction et un effet mesuré. Une articulation est un contrat qui transforme cette situation ou relie deux étapes. Les détecteurs identifient les faits dans les observations. Les opérateurs décrivent les transformations possibles. Les primitives décident de ce qu'il faut observer, essayer, composer ou réviser à partir de ces deux entrées.
+
+Une composition s'organise par dépendances. P01 lie le sujet. P04 choisit une expérience pour P05 si l'effet de la commande manque. P14 peut ajouter une condition de phase lorsque l'effet est retardé. P07 prépare un accès et P10 conserve l'appui, la ressource ou l'autre acteur dont cet accès dépend. P09 ordonne les effets disponibles. P15 choisit parmi les offres admissibles. P11 autorise le prochain geste et P12 compare le retour. Si une prémisse tombe, P13 repart du besoin ouvert avec les faits qui restent vérifiés. La présence de plusieurs dépendances fait naître plusieurs ordres possibles, que les gardes et le budget filtrent à chaque étape. [Contrats des primitives et démarches observées](../../architecture/sic-v8-composition-des-98-strategies.md)
+
 **Ordre initial.** Traiter d'abord le choix d'un essai qui apporte une information et la distinction entre répétition stérile et attente utile. Sur le premier autre blocage natif reproductible, tester ensuite l'identité et le changement de contrôleur, puis le choix et la réfutation d'un but quand l'action produit bien son effet sans gain officiel. Pour les trois chantiers, la démonstration va jusqu'à une continuation jouée qui préserve un acquis et s'adapte à un retour différent. Les cas de surface ou de délai servent à varier ces problèmes, quel que soit le jeu.
 
 ### Premier rejeu et commande de comparaison
@@ -310,6 +316,28 @@ node scripts/sic-recursive-bench.mjs native-compare --before evas-sans.jsonl --a
 ```
 
 Le comparateur refuse les jeux SS09–SS25, les budgets incompatibles et les reçus incomplets ou hors SIC strict. Il émet la première différence exportée de commande ou d'attribution, les scores, le coût et les empreintes des reçus. Le compteur d'images finales inchangées sert à repérer une fenêtre à examiner. Pour qualifier une répétition comme stérile, il faut aussi contrôler les retours intermédiaires, la phase et les faits appris.
+
+### Cycle 1 sur le moteur actif · SS08/N6
+
+Le témoin `1ad7c671` franchit N1 à N5 en 241 gestes. N6 s'arrête sur le plafond de 180 secondes, après 73 gestes sur les 160 disponibles. Les derniers reçus autorisés alternent la préparation des charges et du maintien de la traversée avec une approche de destination. Près de 19 secondes séparent deux commandes. Les 15 dernières secondes se passent sans nouvelle commande. Le besoin étudié est la préparation d'un passage sous appui avec une charge poussable. Une position accessible au porteur rend une poussée admissible si sa destination est libre et rapproche la charge du support. La même accessibilité peut être réutilisée entre poses reliées de la même rive tant que l'ancre, les obstacles et le terrain de l'objectif restent liés à la même recherche. Fermer une liaison, déplacer un obstacle ou entrer depuis l'extérieur peut changer la réponse. Le premier essai compare cet accès à classement identique, avec le même départ, les mêmes budgets et des géométries de transfert indépendantes.
+
+Le candidat mémorise le classement des charges par région libre pour chaque disposition d'obstacles pendant une recherche. Pour un départ hors de cette région, le cache garde la position exacte. Deux géométries de transfert du calcul ont fourni 8 193 poses comparées à l'ancien classement, sans différence. L'optimisation porte sur le calcul de P07 consommé par P09. Le témoin d'appui de P10 et les contrôles de retour de P11/P12 gardent leur rôle avant et après chaque geste.
+
+| Rejeu strict depuis N1, 160 gestes et 180 s par niveau | Avant | Cache des accès | Cache et clés de refus partagées |
+| --- | --- | --- | --- |
+| SS08 jusqu'à N6 | 5/6, 73 gestes à N6 | 5/6, 83 gestes à N6 | 5/6, 83 gestes à N6 |
+| SS07 jusqu'à N8 | 8/8, 549 gestes | 8/8, 549 gestes | 8/8, 549 gestes |
+| SS06 jusqu'à N5 | 5/5, 242 gestes | 5/5, 242 gestes | 5/5, 242 gestes |
+
+Les cinq préfixes de niveau réussis de SS08 et les huit de SS07 ont les mêmes empreintes. SS07/N8 exerce la préparation des charges puis le franchissement sur supports temporaires. Son temps actif varie de 54 à 58 secondes entre les essais, avec la même trajectoire. Deux présentations du jeu, qui changent la géométrie visible, les couleurs et les commandes, passent également le contrôle de transfert des rôles. Les 10 gestes supplémentaires avant l'arrêt de SS08 constituent un progrès de débit sur ce rejeu. N6 reste ouvert, et le critère de gain de niveau sur deux familles réservées reste à satisfaire.
+
+Un rejeu instrumenté localise ensuite une dépense répétée dans la construction des clés de réfutation du relais. Chaque commande d'une même expansion reconstruit la signature de la même pose et du même acteur. Le second candidat partage cette partie de la clé entre les commandes et consulte le refus avant de simuler une réflexion. Les refus restent liés à une pose, un acteur et une seule commande. Le test couvre un refus sur un autre acteur, un reflet refusé qui laisse le détour praticable et deux refus qui ferment les deux options. Le rejeu instrumenté sert au profilage. Ses temps ne participent pas à la comparaison de résolution.
+
+Sur le candidat combiné `db2bed61`, les 13 niveaux de SS06 et SS07 conservent leurs empreintes. Le dernier geste de SS08/N6 intervient à 169 secondes, contre 174 avec le cache seul et 165 pour le témoin qui s'arrête dix gestes plus tôt. Les trois essais atteignent le plafond de temps de N6. Ils partagent les mêmes budgets et utilisent un worker par partie. La charge d'exécution locale varie, ce qui borne l'interprétation des temps. Le cycle établit le réemploi des calculs et la continuité des trajectoires mesurées. Il ne qualifie aucun nouveau passage de niveau. SS09–SS25 restent réservés. La prochaine question porte sur les reprises répétées de la préparation des charges à N6. Il faut comparer les conditions qui imposent ces reprises et celles qui permettraient à un préfixe distinct de conserver l'appui et d'amener une charge jusqu'au franchissement.
+
+Pour reproduire N6 aux mêmes plafonds, fixer les deux variables de budget du rejeu EVAS ci-dessus et lancer `node scripts/check-sic-chronological.mjs SS08 6 chemin-du-recu.jsonl 1 sic` depuis chacun des deux SHA. Le superviseur publie la limite de temps et les dernières commandes autorisées si le processus atteint l'échéance, même si la capture détaillée du moteur ne se ferme pas.
+
+Sur le candidat combiné, TypeScript et les 48 tests ciblés passent. Les rejeux à budget égal conservent l'autorité SIC sur tous les gestes. Le contrôle de continuité complet, lancé au premier candidat, a été arrêté après le changement de sources. Son verdict reste requis si un candidat est retenu pour intégration.
 
 ## À quoi serviront les autres L2 de Custom 4 après le gel ?
 
