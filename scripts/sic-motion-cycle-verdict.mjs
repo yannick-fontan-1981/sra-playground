@@ -47,7 +47,7 @@ const historicalArms=['2af85797','dc0ac236'].map(tag=>{
   assert.deepEqual([...rows.keys()].sort(),[...plan.codes].sort());assert.equal(rows.size,107);
   return {summary,rows};
 });
-const historical={arms:[],lost:[],gained:[],changedActions:[],changedTrajectory:[],unsettled:[]};
+const historical={arms:[],lost:[],gained:[],changedActions:[],changedTrajectory:[],missingFullTrajectory:[],unsettled:[]};
 for(const {summary,rows} of historicalArms)historical.arms.push({
   sha:summary.source,run:summary.runId,categories:summary.categories,
   levels:[...rows.values()].reduce((s,x)=>s+x.levels,0),actions:[...rows.values()].reduce((s,x)=>s+x.actions,0)
@@ -58,7 +58,8 @@ for(const [code,x] of historicalArms[0].rows){
   for(let i=0;i<Math.min(x.levelStats.length,y.levelStats.length);i++)assert.deepEqual(x.levelStats[i].budget,y.levelStats[i].budget);
   if(y.levels!==x.levels)historical[y.levels<x.levels?'lost':'gained'].push({code,from:x.levels,to:y.levels});
   if(y.actions!==x.actions)historical.changedActions.push({code,from:x.actions,to:y.actions});
-  if(y.trace!==x.trace)historical.changedTrajectory.push(code);
+  if(!x.trace||!y.trace)historical.missingFullTrajectory.push(code);
+  else if(y.trace!==x.trace)historical.changedTrajectory.push(code);
   if(y.levels!==y.target||x.levels!==x.target)historical.unsettled.push({code,prior:x.reason,candidate:y.reason});
 }
 const archivePath='0f787d8f:docs/diagnostics/sic-coexistence-703cd1c3/qualification.json';
@@ -77,7 +78,17 @@ for(const [key,name,comparison] of [['n7','cycles',paired],['n8','cycles8',cold]
   const row=json(name+'.jsonl');assert.equal(row.trace,comparison.arms[1].trajectory);
   repeated[key]=row.publicRecurrence.at(-1);
 }
+const wa=['wa-prior','wa-candidate'].map((name,i)=>{
+  const row=json(name+'.jsonl'),official=historicalArms[i].rows.get('WA30');
+  assert.equal(row.code,'WA30');assert.equal(row.actions,row.authority);assert.equal(row.target,9);
+  for(const [j,l] of row.levelStats.entries())assert.deepEqual(l.budget,official.levelStats[j].budget);
+  return {levels:row.levels,actions:row.actions,reason:row.reason,trajectory:row.trace,
+    prefixHashes:row.levelStats.map(l=>l.prefixHash)};
+});
+historical.wallTimeReplays=wa;
 const failures=[];
+if([paired,cold].some(r=>r.arms[1].levelsWon<r.arms[0].levelsWon))failures.push('target_regression');
+if(wa[0].levels>wa[1].levels)failures.push('isolated_historical_regression');
 if(Object.values(reserve.families).some(f=>f.active.lost))failures.push('previously_solved_reserved_episode_lost');
 if(native.losses.length||historical.lost.length)failures.push('native_or_historical_regression');
 const report={candidate:historical.arms[1].sha,promotable:!failures.length,failures,paired,cold,native,reserve,historical,repeated};

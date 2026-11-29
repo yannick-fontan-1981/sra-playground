@@ -1,0 +1,754 @@
+{
+  "candidate": "dc0ac236150aca9f8d02e1940b152195fcda0e68",
+  "promotable": false,
+  "failures": [
+    "previously_solved_reserved_episode_lost"
+  ],
+  "paired": {
+    "equalTrajectory": true,
+    "arms": [
+      {
+        "levelsWon": 6,
+        "actions": 447,
+        "reason": "level_action_budget",
+        "trajectory": "fcda4aabf657926d55880363a6b69d6b1f15795a69840ef4e0ad47515dbcf26d",
+        "levels": [
+          {
+            "level": 1,
+            "won": true,
+            "actions": 32,
+            "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+          },
+          {
+            "level": 2,
+            "won": true,
+            "actions": 51,
+            "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+          },
+          {
+            "level": 3,
+            "won": true,
+            "actions": 59,
+            "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+          },
+          {
+            "level": 4,
+            "won": true,
+            "actions": 66,
+            "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+          },
+          {
+            "level": 5,
+            "won": true,
+            "actions": 33,
+            "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+          },
+          {
+            "level": 6,
+            "won": true,
+            "actions": 46,
+            "prefixHash": "9a5e768e7b4aceb9d2d389c3ceab41d3170668342b0d9cb26c2f90f57a87636f"
+          },
+          {
+            "level": 7,
+            "won": false,
+            "actions": 160,
+            "prefixHash": "fcda4aabf657926d55880363a6b69d6b1f15795a69840ef4e0ad47515dbcf26d"
+          }
+        ],
+        "lastStrategies": {
+          "approach_a_visible_transfer_alignment": 98,
+          "verify_visible_transport_destination": 40,
+          "test_observed_object_interaction": 22
+        }
+      },
+      {
+        "levelsWon": 6,
+        "actions": 447,
+        "reason": "level_action_budget",
+        "trajectory": "fcda4aabf657926d55880363a6b69d6b1f15795a69840ef4e0ad47515dbcf26d",
+        "levels": [
+          {
+            "level": 1,
+            "won": true,
+            "actions": 32,
+            "prefixHash": "c559f787c367fb88624c494d76c555d9e71f5bdb9728420ba8364b0cc28a71ab"
+          },
+          {
+            "level": 2,
+            "won": true,
+            "actions": 51,
+            "prefixHash": "05b89bf3ef583b97d5ed82208430a7a3f385387be3d556d1e088a33e677a3dad"
+          },
+          {
+            "level": 3,
+            "won": true,
+            "actions": 59,
+            "prefixHash": "6bc5feb9940491899abe7d410d6a5066d0d04864d873a438b59bf6ec740ca22d"
+          },
+          {
+            "level": 4,
+            "won": true,
+            "actions": 66,
+            "prefixHash": "5017d5e0504c2335c7397d5a79978ca22f59b81794020893923938adb8ed269b"
+          },
+          {
+            "level": 5,
+            "won": true,
+            "actions": 33,
+            "prefixHash": "3c24b5a34942a0fd533fd27d18b912b27a51187ae46144ddff08a437c5209d6a"
+          },
+          {
+            "level": 6,
+            "won": true,
+            "actions": 46,
+            "prefixHash": "9a5e768e7b4aceb9d2d389c3ceab41d3170668342b0d9cb26c2f90f57a87636f"
+          },
+          {
+            "level": 7,
+            "won": false,
+            "actions": 160,
+            "prefixHash": "fcda4aabf657926d55880363a6b69d6b1f15795a69840ef4e0ad47515dbcf26d"
+          }
+        ],
+        "lastStrategies": {
+          "approach_a_visible_transfer_alignment": 98,
+          "verify_visible_transport_destination": 40,
+          "test_observed_object_interaction": 22
+        }
+      }
+    ]
+  },
+  "cold": {
+    "equalTrajectory": true,
+    "arms": [
+      {
+        "levelsWon": 0,
+        "actions": 160,
+        "reason": "session_action_budget",
+        "trajectory": "b1863a88b88d3360fc381a85d8e85260133a1ba22d23f56ae749630c2cef4758",
+        "levels": [
+          {
+            "level": 8,
+            "won": false,
+            "actions": 160,
+            "prefixHash": "b1863a88b88d3360fc381a85d8e85260133a1ba22d23f56ae749630c2cef4758"
+          }
+        ],
+        "lastStrategies": {
+          "P05": 25,
+          "compare_public_input": 40,
+          "learn_piece_motion": 17,
+          "witnessedPreview": 22,
+          "testConfiguration": 2,
+          "testMechanismMobility": 5,
+          "transportControl": 33,
+          "instrumentSite": 9,
+          "frontierProbe": 6,
+          "test_composition": 1
+        }
+      },
+      {
+        "levelsWon": 0,
+        "actions": 160,
+        "reason": "session_action_budget",
+        "trajectory": "b1863a88b88d3360fc381a85d8e85260133a1ba22d23f56ae749630c2cef4758",
+        "levels": [
+          {
+            "level": 8,
+            "won": false,
+            "actions": 160,
+            "prefixHash": "b1863a88b88d3360fc381a85d8e85260133a1ba22d23f56ae749630c2cef4758"
+          }
+        ],
+        "lastStrategies": {
+          "P05": 25,
+          "compare_public_input": 40,
+          "learn_piece_motion": 17,
+          "witnessedPreview": 22,
+          "testConfiguration": 2,
+          "testMechanismMobility": 5,
+          "transportControl": 33,
+          "instrumentSite": 9,
+          "frontierProbe": 6,
+          "test_composition": 1
+        }
+      }
+    ]
+  },
+  "native": {
+    "arms": [
+      {
+        "wins": 18,
+        "actions": 779,
+        "probes": 0,
+        "hash": "6aac9f9a39aac4b140064bb4a6a22785d35c47c4795d405b9dff383bdfab2874"
+      },
+      {
+        "wins": 29,
+        "actions": 386,
+        "probes": 30,
+        "hash": "35ce4e388c6a83bf8850c0054f2138ae98f227750ead08fee9dce70fceb876ac"
+      }
+    ],
+    "gains": [
+      1,
+      3,
+      5,
+      10,
+      13,
+      15,
+      18,
+      19,
+      25,
+      29,
+      31
+    ],
+    "losses": [],
+    "seed": 8012634,
+    "budget": 48
+  },
+  "reserve": {
+    "seed": 19570231,
+    "budget": 12,
+    "episodes": 2048,
+    "families": {
+      "unchanged": {
+        "active": {
+          "episodes": 683,
+          "priorWins": 683,
+          "wins": 683,
+          "gained": 0,
+          "lost": 0,
+          "actions": 2027,
+          "priorActions": 2027,
+          "probes": 0,
+          "opened": 0,
+          "commonDelta": 0
+        },
+        "passive": {
+          "episodes": 683,
+          "priorWins": 683,
+          "wins": 683,
+          "gained": 0,
+          "lost": 0,
+          "actions": 2027,
+          "priorActions": 2027,
+          "probes": 0,
+          "opened": 0,
+          "commonDelta": 0
+        }
+      },
+      "permuted": {
+        "active": {
+          "episodes": 683,
+          "priorWins": 211,
+          "wins": 500,
+          "gained": 289,
+          "lost": 0,
+          "actions": 4792,
+          "priorActions": 6426,
+          "probes": 788,
+          "opened": 395,
+          "commonDelta": 156
+        },
+        "passive": {
+          "episodes": 683,
+          "priorWins": 211,
+          "wins": 292,
+          "gained": 81,
+          "lost": 0,
+          "actions": 5963,
+          "priorActions": 6426,
+          "probes": 0,
+          "opened": 395,
+          "commonDelta": 0
+        }
+      },
+      "contextual": {
+        "active": {
+          "episodes": 682,
+          "priorWins": 314,
+          "wins": 445,
+          "gained": 132,
+          "lost": 1,
+          "actions": 4639,
+          "priorActions": 5361,
+          "probes": 598,
+          "opened": 301,
+          "commonDelta": 59
+        },
+        "passive": {
+          "episodes": 682,
+          "priorWins": 314,
+          "wins": 369,
+          "gained": 55,
+          "lost": 0,
+          "actions": 5099,
+          "priorActions": 5361,
+          "probes": 0,
+          "opened": 301,
+          "commonDelta": 0
+        }
+      }
+    },
+    "witnesses": {
+      "gained": {
+        "id": 4,
+        "family": "permuted",
+        "start": 15,
+        "goal": 23,
+        "wall": 24,
+        "prior": [
+          {
+            "count": 1,
+            "pos": 15,
+            "desired": 1,
+            "action": 1,
+            "actual": 1,
+            "probe": false
+          },
+          {
+            "count": 2,
+            "pos": 22,
+            "desired": 3,
+            "action": 3,
+            "actual": 0,
+            "probe": false
+          },
+          {
+            "count": 3,
+            "pos": 15,
+            "desired": 1,
+            "action": 1,
+            "actual": 1,
+            "probe": false
+          },
+          {
+            "count": 4,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          },
+          {
+            "count": 5,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          },
+          {
+            "count": 6,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          },
+          {
+            "count": 7,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          },
+          {
+            "count": 8,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          },
+          {
+            "count": 9,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          },
+          {
+            "count": 10,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          },
+          {
+            "count": 11,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          },
+          {
+            "count": 12,
+            "pos": 22,
+            "desired": 3,
+            "action": 0,
+            "actual": -1,
+            "probe": false
+          }
+        ],
+        "candidate": [
+          {
+            "count": 1,
+            "pos": 15,
+            "desired": 1,
+            "action": 1,
+            "actual": 1,
+            "probe": false
+          },
+          {
+            "count": 2,
+            "pos": 22,
+            "desired": 3,
+            "action": 3,
+            "actual": 0,
+            "probe": false,
+            "survivors": 6
+          },
+          {
+            "count": 3,
+            "pos": 15,
+            "desired": 1,
+            "action": 0,
+            "actual": -1,
+            "probe": true,
+            "survivors": 2
+          },
+          {
+            "count": 4,
+            "pos": 15,
+            "desired": 1,
+            "action": 1,
+            "actual": 1,
+            "probe": true,
+            "survivors": 1
+          },
+          {
+            "count": 5,
+            "pos": 22,
+            "desired": 3,
+            "action": 2,
+            "actual": 3,
+            "probe": false,
+            "survivors": 1
+          }
+        ]
+      },
+      "lost": {
+        "id": 1631,
+        "family": "contextual",
+        "start": 29,
+        "goal": 10,
+        "wall": 9,
+        "prior": [
+          {
+            "count": 1,
+            "pos": 29,
+            "desired": 0,
+            "action": 0,
+            "actual": 0,
+            "probe": false
+          },
+          {
+            "count": 2,
+            "pos": 22,
+            "desired": 0,
+            "action": 0,
+            "actual": 0,
+            "probe": false
+          },
+          {
+            "count": 3,
+            "pos": 15,
+            "desired": 3,
+            "action": 3,
+            "actual": 3,
+            "probe": false
+          },
+          {
+            "count": 4,
+            "pos": 16,
+            "desired": 3,
+            "action": 3,
+            "actual": 3,
+            "probe": false
+          },
+          {
+            "count": 5,
+            "pos": 17,
+            "desired": 0,
+            "action": 0,
+            "actual": 2,
+            "probe": false
+          },
+          {
+            "count": 6,
+            "pos": 16,
+            "desired": 3,
+            "action": 3,
+            "actual": 3,
+            "probe": false
+          },
+          {
+            "count": 7,
+            "pos": 17,
+            "desired": 0,
+            "action": 2,
+            "actual": 0,
+            "probe": false
+          }
+        ],
+        "candidate": [
+          {
+            "count": 1,
+            "pos": 29,
+            "desired": 0,
+            "action": 0,
+            "actual": 0,
+            "probe": false
+          },
+          {
+            "count": 2,
+            "pos": 22,
+            "desired": 0,
+            "action": 0,
+            "actual": 0,
+            "probe": false
+          },
+          {
+            "count": 3,
+            "pos": 15,
+            "desired": 3,
+            "action": 3,
+            "actual": 3,
+            "probe": false
+          },
+          {
+            "count": 4,
+            "pos": 16,
+            "desired": 3,
+            "action": 3,
+            "actual": 3,
+            "probe": false
+          },
+          {
+            "count": 5,
+            "pos": 17,
+            "desired": 0,
+            "action": 0,
+            "actual": 2,
+            "probe": false,
+            "survivors": 6
+          },
+          {
+            "count": 6,
+            "pos": 16,
+            "desired": 3,
+            "action": 1,
+            "actual": 1,
+            "probe": true,
+            "survivors": 2
+          },
+          {
+            "count": 7,
+            "pos": 23,
+            "desired": 0,
+            "action": 2,
+            "actual": 2,
+            "probe": true,
+            "survivors": 0
+          },
+          {
+            "count": 8,
+            "pos": 22,
+            "desired": 0,
+            "action": 2,
+            "actual": -1,
+            "probe": false,
+            "survivors": 0
+          },
+          {
+            "count": 9,
+            "pos": 22,
+            "desired": 0,
+            "action": 2,
+            "actual": -1,
+            "probe": false,
+            "survivors": 0
+          },
+          {
+            "count": 10,
+            "pos": 22,
+            "desired": 0,
+            "action": 2,
+            "actual": -1,
+            "probe": false,
+            "survivors": 0
+          },
+          {
+            "count": 11,
+            "pos": 22,
+            "desired": 0,
+            "action": 2,
+            "actual": -1,
+            "probe": false,
+            "survivors": 0
+          },
+          {
+            "count": 12,
+            "pos": 22,
+            "desired": 0,
+            "action": 2,
+            "actual": -1,
+            "probe": false,
+            "survivors": 0
+          }
+        ]
+      }
+    }
+  },
+  "historical": {
+    "arms": [
+      {
+        "sha": "2af8579762e9e6365b2b70d61cae647e33b5a7ad",
+        "run": "46269935448",
+        "categories": {
+          "complete": 106,
+          "complete_unsettled": 0,
+          "incomplete": 1,
+          "harness_error": 0,
+          "missing": 0
+        },
+        "levels": 691,
+        "actions": 18557
+      },
+      {
+        "sha": "dc0ac236150aca9f8d02e1940b152195fcda0e68",
+        "run": "46270208125",
+        "categories": {
+          "complete": 106,
+          "complete_unsettled": 0,
+          "incomplete": 1,
+          "harness_error": 0,
+          "missing": 0
+        },
+        "levels": 691,
+        "actions": 18556
+      }
+    ],
+    "lost": [],
+    "gained": [],
+    "changedActions": [
+      {
+        "code": "WA30",
+        "from": 610,
+        "to": 609
+      }
+    ],
+    "changedTrajectory": [],
+    "missingFullTrajectory": [
+      "WA30"
+    ],
+    "unsettled": [
+      {
+        "code": "WA30",
+        "prior": "level_wall_time_budget",
+        "candidate": "level_wall_time_budget"
+      }
+    ],
+    "previousCertified": {
+      "sha": "703cd1c32704171bae8e12a33a446bd6486fc288",
+      "run": "46117920929",
+      "levels": 692,
+      "actions": 18560,
+      "changedLevelCounts": [
+        {
+          "code": "WA30",
+          "from": 9,
+          "to": 8
+        }
+      ],
+      "changedActionCounts": [
+        {
+          "code": "WA30",
+          "from": 613,
+          "to": 609
+        }
+      ]
+    },
+    "wallTimeReplays": [
+      {
+        "levels": 9,
+        "actions": 613,
+        "reason": "target_levels_completed",
+        "trajectory": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+        "prefixHashes": [
+          "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0",
+          "8719651603c98bc70a2b99158bc36466a6fa7dcebbf5b2c85f7a8f13e4d2680e",
+          "1edf2d53da640199b3f81fa992c683adf76bde5c48dd1f1789c41c94cf9ccd20",
+          "28496b886b71f98917c9d5fc36cc7aa70065aaf39e3e794c0acff950611acd8f",
+          "9accdb2af15f5800704fda20e8ab8e61df1a8a6181e8130f6d97424a64c85f79",
+          "73ffd1e2c54aa69168c2146652a2ad1d8a8a34a80ac8ef01a98aff8f13c12f6f",
+          "9eaad4abd00b3cac9da6b297f2872829cdf8d1425a6bc5154f40c7bb186e5240",
+          "f7087cebfb21f5416cf68869f13a27cf4c92462870f06ecf7677cbef1d5ed8e0",
+          "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9"
+        ]
+      },
+      {
+        "levels": 9,
+        "actions": 613,
+        "reason": "target_levels_completed",
+        "trajectory": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+        "prefixHashes": [
+          "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0",
+          "8719651603c98bc70a2b99158bc36466a6fa7dcebbf5b2c85f7a8f13e4d2680e",
+          "1edf2d53da640199b3f81fa992c683adf76bde5c48dd1f1789c41c94cf9ccd20",
+          "28496b886b71f98917c9d5fc36cc7aa70065aaf39e3e794c0acff950611acd8f",
+          "9accdb2af15f5800704fda20e8ab8e61df1a8a6181e8130f6d97424a64c85f79",
+          "73ffd1e2c54aa69168c2146652a2ad1d8a8a34a80ac8ef01a98aff8f13c12f6f",
+          "9eaad4abd00b3cac9da6b297f2872829cdf8d1425a6bc5154f40c7bb186e5240",
+          "f7087cebfb21f5416cf68869f13a27cf4c92462870f06ecf7677cbef1d5ed8e0",
+          "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9"
+        ]
+      }
+    ]
+  },
+  "repeated": {
+    "n7": {
+      "level": 7,
+      "actions": 160,
+      "uniqueInputs": 13,
+      "uniqueStateActionPairs": 15,
+      "repeatedPairs": 145,
+      "repeatedReturns": 145,
+      "firstRepeat": {
+        "turn": 11,
+        "earlier": 9,
+        "samePublicOutcome": true
+      }
+    },
+    "n8": {
+      "level": 8,
+      "actions": 160,
+      "uniqueInputs": 48,
+      "uniqueStateActionPairs": 87,
+      "repeatedPairs": 73,
+      "repeatedReturns": 73,
+      "firstRepeat": {
+        "turn": 10,
+        "earlier": 5,
+        "samePublicOutcome": true
+      }
+    }
+  }
+}
