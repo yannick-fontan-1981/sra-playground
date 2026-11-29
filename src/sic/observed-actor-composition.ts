@@ -46,6 +46,7 @@ type History = {
   repeatedTransitions?: TransitionMemory;
   transportUsefulness?: EffectUsefulnessMemory;
   cooperativeCoverage?: Coverage;
+  parallelObservations?: Record<number,{radius:number;reference:string}>;
   battery?: BatteryMemory;
   revisionCause?: {signature:string;evidence:string[]};
   revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[];axis?:number;provisional?:true}>;
@@ -108,7 +109,7 @@ type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark:
 type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
-  transport?: TransportStep; coverage?: TransportForecast; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
+  transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; cargoDestinations?:Cell[];
   evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean; repeatedEffect?: string[] };
 type Proposal = ReturnType<typeof proposed>;
@@ -209,6 +210,31 @@ function hasObservedTransportRoles(h:History) {
   const roles=Object.entries(h.roles);
   return roles.some(([ink,role])=>role.verifiedPush
     &&roles.some(([peer,other])=>peer!==ink&&other.exchange?.cargo));
+}
+
+function learnParallelMotion(h: History, before: Scene, after: Scene, action: NativeCommand, observation: NativeObservation) {
+  const active = before.active;
+  if (active.ink !== after.active.ink || before.actors.length !== after.actors.length
+    || before.plates.some(cell => pressureHeld(before,cell) !== pressureHeld(after,cell))) return;
+  const direction = observedDirections(h,active.ink).find(move => move.action === action.action_ref);
+  if (!direction || next(active.cell,direction.axis) !== after.active.cell) return;
+  const [x,y] = point(active.cell);
+  const joint = before.actors.filter(actor => actor.ink !== active.ink && actor.cell !== after.active.cell
+    && after.actors.some(peer => peer.ink === actor.ink && peer.cell === next(actor.cell,direction.axis)));
+  if (!joint.length) return;
+  const radius = Math.max(...joint.map(actor => {
+    const [px,py] = point(actor.cell);
+    return Math.max(Math.abs(px-x),Math.abs(py-y));
+  }));
+  const observations = h.parallelObservations ??= {};
+  const previous = observations[active.ink];
+  observations[active.ink] = {radius,reference:observation.observation_ref};
+  if (!previous || previous.reference === observation.observation_ref) return;
+  const role = h.roles[active.ink] ??= {moved:false,contact:false,capacity:0,effects:{}};
+  const witnessedRadius = Math.min(radius,previous.radius);
+  if (!role.parallel || role.parallel.radius < witnessedRadius) {
+    role.parallel = {radius:witnessedRadius,evidence:observation.observation_ref};
+  }
 }
 
 function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:string,o:NativeObservation) {
@@ -2556,7 +2582,7 @@ function measureIndependentControls(scene: Scene, h: History, o: NativeObservati
   return offers.sort((a,b)=>b.score-a.score)[0];
 }
 
-function bindIndependentControls(scene: Scene, h: History): RelayField | undefined {
+function bindIndependentControls(scene: Scene, h: History, o: NativeObservation): RelayField | undefined {
   if (!h.trigger || h.directions.length !== 4 || scene.goals.length !== scene.actors.length
     || !scene.actors.some(actor => h.roles[actor.ink]?.parallel)) return;
   const gates: RelayModel['gates'] = [];
@@ -2574,7 +2600,7 @@ function bindIndependentControls(scene: Scene, h: History): RelayField | undefin
     }
   }
   const mirrors = relayReflectors(scene);
-  if (Object.keys(h.gates).length < 2 || !mirrors.length) return;
+  if (!mirrors.length) return;
   const floor = [...scene.tiles].filter(([cell, tile]) => {
     if (tile.gate) return tile.gate.open || !!h.revisionGateLaws?.[cell];
     return tile.passable || tile.mirror || portable(tile) || scene.plates.includes(cell)
@@ -2582,7 +2608,16 @@ function bindIndependentControls(scene: Scene, h: History): RelayField | undefin
   }).map(([cell]) => encode(cell));
   const rayTransparent = [...scene.tiles].filter(([, tile]) => tile.uniform && !background(tile,h.shape!))
     .map(([cell]) => encode(cell));
-  return {floor,water:[],waterInks:{},plate:null,gates,linkedControls:true,learnedMobility:true,
+  const waterInks: Record<number,number> = {};
+  const water = [...scene.tiles].filter(([cell,tile]) => {
+    const knownMedium = h.transfer?.support?.medium;
+    const knownSupport = !!h.supports[cell] && h.supports[cell] === tileKey(tile);
+    if (knownSupport) return true;
+    const sameMedium = knownMedium !== undefined && tile.uniform && color(o,tile.pixels[0]!) === knownMedium;
+    if (sameMedium) waterInks[encode(cell)] = tile.pixels[0]!;
+    return sameMedium;
+  }).map(([cell]) => encode(cell));
+  return {floor,water,waterInks,plate:null,gates,linkedControls:true,learnedMobility:true,
     arms:mirrors.map(mirror => mirror.arms),goals:scene.goals.map(encode),independentControls,rayTransparent,
     ...(unmeasured.length ? {experimentControls:[...new Set(unmeasured)]} : {})};
 }
@@ -2866,7 +2901,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
     }
   }
   if(!h.relay?.length){
-    if(h.relayChecked.includes(fingerprint)||h.relayChecked.length>=4)return;
+    if(h.relayChecked.includes(fingerprint)||(!field.independentControls&&h.relayChecked.length>=4))return;
     const search={yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal};
     let route:RelayStep[]|undefined;
     delete h.circuitTarget;
@@ -2940,6 +2975,18 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
         }
       }else route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,{...search,maxNodes});
     }
+    if (field.independentControls && !route?.length && !h.transfer?.support && pose.loads.length && remaining > 2) {
+      const medium = new Set(field.rayTransparent?.filter(cell => !model.floor.has(cell)) ?? []);
+      const original = new Set(pose.supports);
+      if (medium.size) {
+        const rank = (state:RelayState) => Math.min(...state.actors.flatMap(actor => field.goals
+          .map(goal => distance(decodeCell(actor),decodeCell(goal)))));
+        route = await findRelayPlan({...model,water:medium,trialSupport:true},pose,{
+          ...search,maxNodes:4500,objective:{accept:state=>state.supports.some(cell=>!original.has(cell)),rank}});
+        if (route?.length && route.length < remaining) h.relayPurpose='verify_support_created_by_joint_motion';
+        else route=undefined;
+      }
+    }
     if(execution?.signal?.aborted)return;
     if(field.measuredGround&&route?.length){
       let commands=route.length, active=h.shape!.inks.indexOf(scene.active.ink);
@@ -2992,10 +3039,13 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
     const measured = gate && circuitTrial !== undefined
       ? {control:decodeCell(circuitTrial),gate,key:JSON.stringify(['linked_trial',circuitTrial,gate]),measurePress:true as const}
       : undefined;
+    const created = h.relayPurpose === 'verify_support_created_by_joint_motion'
+      ? predicted.after.supports.find(cell => !predicted.before.supports.includes(cell)) : undefined;
     steps.push({action:command(predicted.action),from,actor:actor.ink,to,relay:predicted,...(pressure?{pressureTrial:to}:{}),
+      ...(created!==undefined?{supportTrial:decodeCell(created)}:{}),
       ...(circuitTrial!==undefined&&field.phaseControls?.includes(circuitTrial)?{hydraulicTrial:decodeCell(circuitTrial)}:{}),
       ...(circuitTrial!==undefined&&!measured?{circuitTrial}:{}),...(measured?{revisionGate:measured}:{})});
-    if(predicted.projected.length||pressure||circuitTrial!==undefined)break;
+    if(predicted.projected.length||pressure||circuitTrial!==undefined||created!==undefined)break;
   }
   const phaseEvidence=h.hydraulic?.evidence;
   if(phaseEvidence&&field.platforms){
@@ -3187,7 +3237,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(!early&&h.relayField?.cargoHandoff&&h.relay?.length)early=await relayOffer(scene,h,o,remaining,execution,handoff);
       if(!h.relayField){
-        const field=relayField(scene,h,o,objects)??bindIndependentControls(scene,h);
+        const field=bindIndependentControls(scene,h,o)??relayField(scene,h,o,objects);
         if(field){
           h.relayField=field;
           const marked=Math.floor(shape.pitch*shape.pitch/2);
@@ -3332,7 +3382,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           reason:boundary?'official_boundary':matched?'transport_pose_confirmed':'transport_pose_contradicted'};
       }
       if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a))return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
-       if(step.coverage){
+       if(step.supportTrial&&!boundary)return {matched:null,seal_prefix:true,reason:'observe_possible_support_after_displacement'};
+      if(step.coverage){
          if (!boundary && step.coverage.purpose === 'measure_direction_for_coverage')
            return { matched: null, seal_prefix: true, reason: 'measure_cooperative_control_effect' };
          const actual=h.cooperativeCoverage&&readCoverage(h.cooperativeCoverage,second);
@@ -3386,6 +3437,20 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {events:[]};
       }
       if(!after) return {events:[]};
+      if (step.supportTrial) {
+        const cell = step.supportTrial;
+        const substrate = before.tiles.get(cell), surface = after.tiles.get(cell);
+        if (substrate?.uniform && surface && !surface.uniform && !surface.gate && !portable(surface)
+          && !after.actors.some(actor => actor.cell === cell) && loadCells(after).length < loadCells(before).length) {
+          h.supports[cell]=tileKey(surface);
+          if (h.transfer) h.transfer.support={medium:color(b,substrate.pixels[0]!),pattern:surface.pixels.map(ink=>color(a,ink)),evidence:a.observation_ref};
+        } else if (step.relay) {
+          (h.relayRefutations??={})[relayTransitionKey(step.relay.before,step.relay.actor,step.relay.action)]=a.observation_ref;
+        }
+        delete h.relay;
+        delete h.relayField;
+        h.relayChecked=[];
+      }
       learnTransport(h,before,after,first,second,action,b,a,step.transport);
       learnCooperativeCoverage(h,before,after,first,second,action,a.observation_ref,step.coverage);
       const motor = h.cooperativeCoverage?.motors[action.action_ref];
@@ -3404,6 +3469,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if (step.select !== undefined && p.offer.test && (p.offer.kind === 'compare_controller_for_cooperative_coverage'
         || p.offer.kind === 'verify_controller_for_cooperative_coverage')) h.guarded.push(p.offer.test);
+      learnParallelMotion(h,before,after,action,a);
       learnDirectionalExchange(h,before,after,action.action_ref,a);
       if(step.hydraulicTrial&&(after.active.cell===step.hydraulicTrial||step.hydraulicRelease))
         learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);

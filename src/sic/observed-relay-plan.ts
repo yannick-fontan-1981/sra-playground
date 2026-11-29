@@ -19,6 +19,7 @@ export type RelayModel = {
   pull?: boolean[];
   parallel?: (number | undefined)[];
   rayTransparent?: ReadonlySet<number>;
+  trialSupport?: boolean;
   nearestReflection?: boolean;
   finishAtPlate?: boolean;
   settleSubjectOnControl?: boolean;
@@ -161,7 +162,7 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
       };
       const pressureChanged=pressed(origin,model.plate)!==pressed(s,model.plate)||model.gates.some(gate=>
         gate.control!==undefined&&pressed(origin,gate.control)!==pressed(s,gate.control));
-      if(path.length&&(pressureChanged||model.goals.includes(at)||model.observedTargets?.includes(at))){
+      if(path.length&&(pressureChanged||model.trialControl===at||model.goals.includes(at)||model.observedTargets?.includes(at))){
         out.push({state:s,steps:path});
         if(pressureChanged||solved(model,s))continue;
       }
@@ -178,8 +179,10 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
             if (body === at) continue;
             const dx = Math.abs(body % 64 - at % 64);
             const dy = Math.abs(Math.floor(body / 64) - Math.floor(at / 64));
-            if (Math.max(dx,dy) <= radius && !blocked(model,s,body+axis) && stands(model,s,body+axis)) {
-              moves.set(body,body+axis);
+            const landing = body+axis;
+            const supportExperiment = model.trialSupport && s.loads.includes(body) && model.water.has(landing);
+            if (Math.max(dx,dy) <= radius && !blocked(model,s,landing) && (stands(model,s,landing) || supportExperiment)) {
+              moves.set(body,landing);
             }
           }
           const moving = closeParallelTranslation(new Set([...s.actors,...s.loads,...s.reflectors,...(s.subjects??[])]), moves);
