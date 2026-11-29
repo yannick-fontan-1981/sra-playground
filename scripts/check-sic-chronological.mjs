@@ -78,6 +78,22 @@ async function run(code,requestedTarget,parallelWorkers) {
   if (captureRivals && (!sourceArm || /^SS(?:0[89]|1\d|2[0-5])$/.test(code))) {
     throw new Error('Return hypothesis capture requires an authorized source comparison.');
   }
+  const auditRecurrence=process.env.SIC_RECURRENCE_AUDIT==='1';
+  const recurrence=new Map();
+  function recordPublicRecurrence(before,action,after){
+    const level=before.level;
+    const row=recurrence.get(level)??{turns:0,states:new Set(),transitions:new Map(),repeatedPairs:0,repeatedReturns:0,firstRepeat:null};
+    recurrence.set(level,row);
+    const from=publicKey(before),to=publicKey(after),input=JSON.stringify([from,action.id,action.data??null]);
+    row.turns++;row.states.add(from);
+    const prior=row.transitions.get(input);
+    if(prior){
+      row.repeatedPairs++;
+      if(prior.outcomes.has(to))row.repeatedReturns++;
+      row.firstRepeat??={turn:row.turns,earlier:prior.turn,samePublicOutcome:prior.outcomes.has(to)};
+      prior.outcomes.add(to);
+    }else row.transitions.set(input,{turn:row.turns,outcomes:new Set([to])});
+  }
   const observedReturns = new Map();
   let accessContext = null;
   const publicKey = board => createHash('sha256').update(JSON.stringify([board.level, board.levelsCompleted,
@@ -270,6 +286,7 @@ async function run(code,requestedTarget,parallelWorkers) {
         if (!sourceDecisions.has(key)) sourceDecisions.set(key, { level: previous.level, strategy: 'use_witnessed_transient_cycle',
           firstTurn: effects.length + 1, action: action.id });
       }
+      if(auditRecurrence)recordPublicRecurrence(previous,action,board);
       if (captureRivals) recordRivals(previous, action, board, effects.length + 1);
       const executionMs=performance.now()-issued; let changed=0, left=64, right=-1, top=64, bottom=-1; for(let y=0;y<64;y++) for(let x=0;x<64;x++) if(previous.frame[y][x]!==board.frame[y][x]){changed++; left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);} effects.push([action.id,action.data??null,changed,changed?[left,top,right,bottom]:null,board.frames.length,board.levelsCompleted,agent.snapshot.proposal?.sicSituationCard?.strategy,agent.snapshot.trace.findLast(e=>e.kind==="sic_native_plan")?.family,agent.snapshot.proposal?.sicSituationCard?.situation,agent.snapshot.proposal?.sicSituationCard?.evidence?.length]);
       process.send({ kind:'command-applied', sicAuthorized:plan!==undefined && mode==='sic', levelsCompleted:board.levelsCompleted,
@@ -304,7 +321,10 @@ async function run(code,requestedTarget,parallelWorkers) {
     }
     const wall=performance.now()-start;
     const snapshot=agent.snapshot;
-    return {code,target,mode,parallelWorkers,...(isolated?{isolated}:{}),...(phaseResumePolicy?{phaseResumePolicy}:{}),...(sourceArm ? { sourceArm } : {}),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
+    return {code,target,mode,parallelWorkers,...(isolated?{isolated}:{}),
+      ...(auditRecurrence?{publicRecurrence:[...recurrence].map(([level,r])=>({level:isolated||level,actions:r.turns,
+        uniqueInputs:r.states.size,uniqueStateActionPairs:r.transitions.size,repeatedPairs:r.repeatedPairs,
+        repeatedReturns:r.repeatedReturns,firstRepeat:r.firstRepeat}))}:{}),...(phaseResumePolicy?{phaseResumePolicy}:{}),...(sourceArm ? { sourceArm } : {}),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
       ...(snapshot.status==='error'?{message:snapshot.message}:{}),authority:snapshot.sicActionCoverage?.sicOnly??0,solverFamilies:snapshot.coverage?.registeredFamilies.length,
       levelStats,
       ...(temporalAblation ? { temporalAblations } : {}),
