@@ -48,6 +48,7 @@ type History = {
   cooperativeCoverage?: Coverage;
   parallelObservations?: Record<number,{radius:number;reference:string}>;
   adjacentSubjectEffect?: string;
+  reflectorMasks?: { arms: Point[]; opaque: (number | null)[] }[];
   battery?: BatteryMemory;
   revisionCause?: {signature:string;evidence:string[]};
   revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[];axis?:number;provisional?:true}>;
@@ -677,8 +678,12 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     const rim=corners.find(ink=>corners.filter(other=>other===ink).length>=3);
     const pressureOverlay=history.plates.includes(cell)&&corners.includes(history.switches[cell]!)
       &&rim!==undefined&&rim!==floor;
-    const mirror=!body&&!object&&!uniform
-      ?diagonalAperture(pixels,pitch,floor)??(pressureOverlay?diagonalAperture(pixels,pitch,floor,pressureCorners,rim):null):null;
+    const partialReflectors=history.plates.includes(cell)&&!body&&!uniform
+      ? history.reflectorMasks?.filter(pattern=>pattern.opaque.length===pixels.length
+        &&pattern.opaque.every((ink,index)=>ink===null||pixels[index]===ink)) : undefined;
+    const matchedReflector=partialReflectors?.length===1?partialReflectors[0]!.arms:null;
+    const mirror=matchedReflector??(!body&&!object&&!uniform
+      ?diagonalAperture(pixels,pitch,floor)??(pressureOverlay?diagonalAperture(pixels,pitch,floor,pressureCorners,rim):null):null);
     const onBoard=pixels.filter(value=>value===floor).length;
     const plate=!mirror&&!object && (!body||body.marker===mid) && onBoard>=pixels.length-mask.length
       && mask.every(index=>pixels[index]!==floor)
@@ -689,7 +694,7 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     const gate=gateMark(pixels,pitch,floor)??(gateGlyph&&(glyph===gateGlyph.closed||glyph===gateGlyph.open)
       ?{accent:gateGlyph.accent,open:glyph===gateGlyph.open}:null);
     tiles.set(cell,{pixels,uniform,
-      passable:gate?gate.open:onBoard>=Math.ceil(pixels.length/2)||preview||plate||!!control,object:object&&!gateGlyph,plate,mirror,preview,gate,
+      passable:gate?gate.open:onBoard>=Math.ceil(pixels.length/2)||preview||plate||!!control,object:object&&!gateGlyph&&!mirror,plate,mirror,preview,gate,
       plateAccent:control?.accent??(plate?pixels[mid]!:null)});
     const outline = edge.every(value => value===edge[0]) && edge[0]!==floor && pixels[mid]===floor;
     if ((uniform||outline) && pixels[0]!==floor && pixels[0]!==shape.backing) {
@@ -3290,6 +3295,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           h.relayField=field;
           const marked=Math.floor(shape.pitch*shape.pitch/2);
           h.relayLoads=[...new Set([...scene.tiles.values()].filter(tile=>tile.object).map(tile=>tile.pixels[marked]!))];
+        }
+      }
+      if(h.relayField?.independentControls){
+        const masks=h.reflectorMasks??=[];
+        for(const [cell,tile] of scene.tiles){
+          if(!tile.mirror||tile.preview||scene.plates.includes(cell)||masks.some(mask=>key(mask.arms[0]!)===key(tile.mirror![0]!)
+            &&key(mask.arms[1]!)===key(tile.mirror![1]!)))continue;
+          masks.push({arms:tile.mirror,opaque:tile.pixels.map(ink=>ink===shape.floor?null:ink)});
         }
       }
       h.revisionStartMirrors??=revisionMirrorKey(scene);
