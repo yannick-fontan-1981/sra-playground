@@ -32,7 +32,11 @@ function buildGraph(index) {
   // Some acquired effects are fed back into later operations. The other
   // dependencies remain available in parallel, including across a role change.
   const previous = requirements.map((mask, i) => (mask & ((1 << i) - 1)) << roleCount);
-  return { requirements, previous, mode: index % 4, focal: Math.floor(index / 4) % consumerCount,
+  const acquireAfterUse = requirements[0] ^ producers;
+  // These roles can only be acquired after the first effect succeeds.
+  // That effect has no earlier consumer and only depends on the other roles.
+  return { requirements, previous, acquireAfterUse, mode: index % 4,
+    focal: Math.floor(index / 4) % consumerCount,
     inconsistent: Math.floor(index / 20) % 11 === 0 };
 }
 function bitCount(value) {
@@ -62,7 +66,11 @@ function projection(spec, state, i, variant) {
 
 // Separate transition law. This replay never reads the projections or guards.
 function play(spec, state, action) {
-  if (action.kind === 'acquire') return state | (1 << action.i);
+  if (action.kind === 'acquire') {
+    const role = 1 << action.i;
+    if ((spec.acquireAfterUse & role) !== 0 && (state & (1 << roleCount)) === 0) return;
+    return state | role;
+  }
   if (action.kind === 'sample' || action.kind === 'select') {
     const prerequisite = spec.requirements[spec.focal] | spec.previous[spec.focal];
     const correspondingAction = spec.mode === 1 ? 'select' : 'sample';
@@ -94,7 +102,9 @@ function compare(spec) {
     *choices(state) {
       for (let i = 0; i < roleCount; ++i) {
         const bit = 1 << i;
-        if (!(state & bit)) yield { action: { kind: 'acquire', i }, after: state | bit };
+        if (!(state & bit)) yield { action: { kind: 'acquire', i }, after: state | bit,
+          requires: (spec.acquireAfterUse & bit) === 0 ? [] :
+            [{ relation: 'acquire_role_after_effect', holds: pose => has(pose, 1 << roleCount) }] };
       }
       if (needsSignal && !(state & signal) && has(state, focus)) {
         yield { action: { kind: spec.mode === 1 ? 'select' : 'sample' }, after: state | signal };
@@ -109,24 +119,28 @@ function compare(spec) {
       + Number(needsSignal && !(state & signal) && !(state & (1 << (roleCount + spec.focal)))) } : {}),
   };
   const plan = composePlan(problem);
-  let invalid = false, early = false;
+  let invalid = false, early = false, executionOrder = 0;
   if (plan) {
     let observed = initial;
     for (const { action, after } of plan.effects) {
       if (action.kind === 'use' && (observed & producers) !== producers) early = true;
+      const ordinal = action.kind === 'acquire' ? action.i : action.kind === 'use' ? roleCount + action.i : 10;
+      executionOrder = executionOrder * 16 + ordinal + 1;
       observed = play(spec, observed, action);
       if (observed !== after) { invalid = true; break; }
     }
     invalid ||= observed === undefined || !has(observed, complete) || plan.effects.length !== shortest;
   }
-  return { won: !!plan && !invalid, invalid, early, explored: plan?.explored ?? 0 };
+  return { won: !!plan && !invalid, invalid, early, executionOrder, explored: plan?.explored ?? 0 };
 }
 
 const counts = Object.fromEntries(families.map(name => [name, {
   cases: 0, feasible: 0, won: 0, invalid: 0, early: 0, explored: 0,
 }]));
-const degreeDistribution = Array(1 + roleCount * consumerCount + consumerCount * (consumerCount - 1) / 2).fill(0);
+const degreeDistribution = Array(1 + roleCount * (consumerCount + 1) + consumerCount * (consumerCount - 1) / 2).fill(0);
 const used = new Set();
+const orders = new Set();
+let mustInterleave = 0;
 const sha = createHash('sha256');
 const began = performance.now();
 for (let i = start; i < start + count; ++i) {
@@ -135,7 +149,9 @@ for (let i = start; i < start + count; ++i) {
   assert.ok(!used.has(id), 'duplicated dependency matrix');
   used.add(id);
   sha.update(id.toString(36) + '\\n');
-  degreeDistribution[[...spec.requirements, ...spec.previous].reduce((sum, mask) => sum + bitCount(mask), 0)]++;
+  degreeDistribution[[...spec.requirements, ...spec.previous, spec.acquireAfterUse]
+    .reduce((sum, mask) => sum + bitCount(mask), 0)]++;
+  mustInterleave += Number(spec.acquireAfterUse !== 0);
   const row = counts[families[spec.mode]];
   const result = compare(spec);
   row.cases++;
@@ -144,7 +160,8 @@ for (let i = start; i < start + count; ++i) {
   row.invalid += Number(result.invalid || result.won && spec.inconsistent);
   row.early += Number(result.early);
   row.explored += result.explored;
+  if (result.won) orders.add(result.executionOrder);
 }
 const source = createHash('sha256').update(readFileSync(new URL('../src/sic/effect-composer.ts', import.meta.url))).digest('hex');
 console.log(JSON.stringify({ start, count, mode: values.mode, source, matrixDigest: sha.digest('hex'),
-  unique: used.size, degreeDistribution, counts, wallMs: Math.round(performance.now() - began) }));
+  unique: used.size, mustInterleave, uniqueOrders: orders.size, degreeDistribution, counts, wallMs: Math.round(performance.now() - began) }));
