@@ -48,6 +48,7 @@ type History = {
   cooperativeCoverage?: Coverage;
   parallelObservations?: Record<number,{radius:number;reference:string}>;
   adjacentSubjectEffect?: string;
+  partiallyObservedControlChain?: true;
   reflectorMasks?: { arms: Point[]; opaque: (number | null)[] }[];
   compositeReflectors?: Record<string, ReflectorOnControl & { evidence: string }>;
   battery?: BatteryMemory;
@@ -2619,7 +2620,13 @@ function measureIndependentControls(scene: Scene, h: History, o: NativeObservati
   return offers.sort((a,b)=>b.score-a.score)[0];
 }
 
-function bindIndependentControls(scene: Scene, h: History, o: NativeObservation): RelayField | undefined {
+function controlChainSubjectPatterns(scene:Scene,h:History,o:NativeObservation){
+  return [...new Set([...scene.tiles].filter(([cell,tile])=>alternatingBody(tile)
+    && !h.supports[cell]&&!matchesSupport(scene,h,o,cell)).map(([,tile])=>tileKey(tile)))]
+    .map(glyph=>({glyph,interior:inset(glyph.split(',').map(Number),h.shape!.pitch)}));
+}
+
+function bindIndependentControls(scene: Scene, h: History, o: NativeObservation, partialChain=false): RelayField | undefined {
   if (!h.trigger || h.directions.length !== 4 || scene.goals.length !== scene.actors.length
     || !scene.actors.some(actor => h.roles[actor.ink]?.parallel)) return;
   const gates: RelayModel['gates'] = [];
@@ -2637,10 +2644,8 @@ function bindIndependentControls(scene: Scene, h: History, o: NativeObservation)
     }
   }
   const mirrors = relayReflectors(scene);
-  if (!mirrors.length) return;
-  const subjectPatterns = [...new Set([...scene.tiles].filter(([cell,tile]) => alternatingBody(tile)
-    && !h.supports[cell] && !matchesSupport(scene,h,o,cell)).map(([,tile]) => tileKey(tile)))]
-    .map(glyph=>({glyph,interior:inset(glyph.split(',').map(Number),h.shape!.pitch)}));
+  if (!mirrors.length||!partialChain&&Object.keys(h.gates).length<2) return;
+  const subjectPatterns=partialChain?controlChainSubjectPatterns(scene,h,o):[];
   const floor = [...scene.tiles].filter(([cell, tile]) => {
     if (tile.gate) return tile.gate.open || !!h.revisionGateLaws?.[cell];
     return tile.passable || tile.mirror || portable(tile) || isRelaySubject(scene,{subjectPatterns,trialSubjectOverlay:true},cell,tile,h.shape!.pitch)
@@ -3336,7 +3341,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(!early&&h.relayField?.cargoHandoff&&h.relay?.length)early=await relayOffer(scene,h,o,remaining,execution,handoff);
       if(!h.relayField){
-        const field=bindIndependentControls(scene,h,o)??relayField(scene,h,o,objects);
+        const subjectPatterns=Object.keys(h.gates).length<2?controlChainSubjectPatterns(scene,h,o):[];
+        const partialChain=!!h.partiallyObservedControlChain||subjectPatterns.length>0&&[...scene.tiles].some(([cell,tile])=>
+          !subjectPatterns.some(pattern=>pattern.glyph===tileKey(tile))
+          &&isRelaySubject(scene,{subjectPatterns,trialSubjectOverlay:true},cell,tile,shape.pitch));
+        const observed=()=>relayField(scene,h,o,objects);
+        const independent=()=>bindIndependentControls(scene,h,o,partialChain);
+        const field=partialChain?independent()??observed():observed()??independent();
+        if(partialChain&&field?.independentControls)h.partiallyObservedControlChain=true;
         if(field){
           h.relayField=field;
           const marked=Math.floor(shape.pitch*shape.pitch/2);
