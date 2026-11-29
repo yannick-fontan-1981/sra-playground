@@ -22,6 +22,9 @@ export type RelayModel = {
   keepSubjectOnControl?: boolean;
   activeActor?: number;
   linkedControls?: boolean;
+  observedPistons?: Readonly<Record<number,number>>;
+  sinkingSubjects?:boolean;
+  cancelAdjacentSubjects?:boolean;
   trialControl?: number;
   trialWeightOnly?: boolean;
   guidingControls?: number[];
@@ -65,9 +68,11 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) 
     ...(before.subjects?{subjects:sorted(before.subjects.map(position))}:{})};
   if(m.heldBy&&after.actors[m.heldBy.actor]!==m.heldBy.cell)return;
   if(m.keepSubjectOnControl&&m.plate!==null&&!after.subjects?.includes(m.plate))return;
-  // An untested body may be hazardous on contact. Use non-contact transport
-  // and keep both cursors clear until an observation supports a closer move.
+  if(m.sinkingSubjects&&after.subjects)after.subjects=after.subjects.filter(p=>stands(m,after,p));
+  // Keep both actors clear of unclassified mobile bodies.
   if(after.subjects?.some(p=>!stands(m,after,p)||after.actors.some(actor=>p===actor||[1,-1,64,-64].includes(p-actor))))return;
+  if(m.cancelAdjacentSubjects&&after.subjects)
+    after.subjects=after.subjects.filter(p=>!after.subjects!.some(q=>[1,-1,64,-64].includes(p-q)));
   if(m.unoccupiedControls?.some(cell=>occupied(after,cell)))return;
   if(m.heldLoadControls?.some(cell=>!after.loads.includes(cell)))return;
   if(!after.actors.every(p=>stands(m,after,p))||!after.reflectors.every(p=>stands(m,after,p)))return;
@@ -77,9 +82,20 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) 
     if(m.water.has(p))after.supports.push(p);
     return false;
   });
-  // Shutting a gate is admitted only when nothing would be struck. The
-  // observed circuit family handles actuator contacts separately.
-  if(m.gates.some(g=>occupied(after,g.cell)&&relayGateClosed(g,after,m.plate)&&!relayGateClosed(g,before,m.plate)))return;
+  const closing=m.gates.filter(g=>occupied(after,g.cell)&&relayGateClosed(g,after,m.plate)&&!relayGateClosed(g,before,m.plate));
+  for(const gate of closing){
+    const axis=m.observedPistons?.[gate.cell];
+    if(axis===undefined)return;
+    // A piston hypothesis can move a verified load. Other struck bodies
+    // require a separate contact model and cannot authorize this projection.
+    if(!after.loads.includes(gate.cell))return;
+    let destination=gate.cell+axis;
+    while(after.loads.includes(destination))destination+=axis;
+    if(blocked(m,after,destination)||occupied(after,destination))return;
+    after.loads=after.loads.filter(cell=>cell!==gate.cell);
+    if(stands(m,after,destination))after.loads.push(destination);
+    else if(m.water.has(destination))after.supports.push(destination);
+  }
   after.loads=sorted(after.loads);
   after.supports=sorted(after.supports);
   return after;
@@ -166,7 +182,7 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
             if(occupied(s,cell)){target=cell;break;}
           }
           if(target!==undefined){
-            if(s.actors.includes(target)?exchange.actor:s.loads.includes(target)&&exchange.cargo){
+            if(s.actors.includes(target)?exchange.actor:(s.loads.includes(target)||!!model.sinkingSubjects&&s.subjects?.includes(target))&&exchange.cargo){
               const exchanged=shift(model,s,new Map([[at,target],[target,at]]));
               if(exchanged)emit(action,exchanged);
             }
@@ -371,7 +387,7 @@ function dequeue(queue:Node[]) {
 }
 
 export async function findRelayPlan(model:RelayModel,start:RelayState,options:{maxNodes:number; emphasis?:number; yieldControl:()=>Promise<void>;signal?:AbortSignal;
-  objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean}}) {
+  singleStep?:boolean; objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean}}) {
   if(model.trialWeightOnly){
     const direct=directControlSetup(model,start);
     if(direct)return direct;
@@ -398,7 +414,7 @@ export async function findRelayPlan(model:RelayModel,start:RelayState,options:{m
         if(route)return [...replayPath(node),...route];
       }
     }
-    for(const branch of branches(model,node.branch.state)){
+    for(const branch of branches(model,node.branch.state,false,options.singleStep)){
       if(options.objective?.admit&&!options.objective.admit(branch.state))continue;
       const actor=branch.steps[0]!.actor;
       const selection=model.activeActor!==undefined&&actor!==active?1:0;

@@ -38,8 +38,12 @@ type History = {
   handoffTrial?:string;
   repeatedTransitions?: TransitionMemory;
   revisionCause?: {signature:string;evidence:string[]};
-  revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[]}>;
+  revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[];axis?:number}>;
   revisionGateTrials?: string[];
+  revisionStartMirrors?: string;
+  revisionRestarted?: boolean;
+  revisionResetProof?: string[];
+  revisionRestartAt?: string;
   barrierSamples?:Record<number,RemotePhaseSample>;
   barrierMarks?:Record<number,NonNullable<ReturnType<typeof confirmRemoteBarrier>>>;
   projectionInk?: number; relayField?: RelayField; relay?: RelayStep[]; relayChecked: string[]; relayLoads?: number[]; seenChain?: boolean; seenPlate?: boolean;
@@ -2170,13 +2174,31 @@ function recordRevisionGate(h:History,step:Step,before:Scene,after:Scene,b:Nativ
   const changed=[...before.tiles].flatMap(([cell,tile])=>{
     const prior=tile.gate,result=after.tiles.get(cell)?.gate;
     return prior&&result&&prior.accent===activeAccent&&prior.accent===result.accent&&prior.open!==result.open
-      ?[{cell,closedWhenPressed:!prior.open}]:[];
+      ?[{cell,closedWhenPressed:!prior.open,axis:pistonAxis(tile.pixels,h.shape!.pitch,prior.accent)}]:[];
   });
   if(!changed.length)return;
   const evidence=[b.observation_ref,a.observation_ref];
   const laws=h.revisionGateLaws??={};
-  for(const gate of changed)laws[gate.cell]={control:trial.control,closedWhenPressed:gate.closedWhenPressed,evidence};
+  for(const gate of changed)laws[gate.cell]={control:trial.control,closedWhenPressed:gate.closedWhenPressed,evidence,...(gate.axis===undefined?{}:{axis:gate.axis})};
   h.revisionCause={signature:a.frame_hash,evidence};
+}
+
+function pistonAxis(pixels:readonly number[],pitch:number,accent:number){
+  const center=Math.floor(pixels.length/2), mid=Math.floor(pitch/2);
+  const ring=cardinal.map(([x,y])=>pixels[center+mid*(y*pitch+x)]===accent);
+  if(ring.filter(Boolean).length!==3)return;
+  const [x,y]=cardinal[ring.indexOf(false)]!;
+  return -toAxis([x,y]);
+}
+
+function alternatingBody(tile:Tile){
+  const width=Math.sqrt(tile.pixels.length);
+  if(!Number.isInteger(width)||width<3||tile.uniform||tile.mirror||tile.gate||tile.preview)return false;
+  return tile.pixels[0]!==tile.pixels[1]&&tile.pixels.every((ink,index)=>ink===tile.pixels[(index%width+Math.floor(index/width))%2]);
+}
+
+function revisionMirrorKey(scene:Scene){
+  return JSON.stringify(relayReflectors(scene).map(mirror=>[mirror.cell,mirror.arms]));
 }
 
 function revisionRelayField(scene:Scene,h:History,o:NativeObservation):RelayField|undefined{
@@ -2191,6 +2213,11 @@ function revisionRelayField(scene:Scene,h:History,o:NativeObservation):RelayFiel
   if(!mirrors.length||medium===undefined)return;
   const floor:number[]=[],water:number[]=[],waterInks:Record<number,number>={};
   const support=h.transfer.support;
+  const observedPistons:Record<number,number>={};
+  for(const [cell,law] of Object.entries(h.revisionGateLaws??{}))if(law.axis!==undefined)observedPistons[encode(cell)]=law.axis;
+  const subjectPatterns=[...new Set([...scene.tiles.values()].filter(alternatingBody)
+    .filter(tile=>!tile.pixels.every((ink,i)=>color(o,ink)===support.pattern[i])).map(tileKey))]
+    .map(glyph=>({glyph,interior:''}));
   for(const [cell,tile] of scene.tiles){
     if(background(tile,h.shape!))continue;
     const id=encode(cell);
@@ -2199,11 +2226,12 @@ function revisionRelayField(scene:Scene,h:History,o:NativeObservation):RelayFiel
       water.push(id);
       waterInks[id]=medium;
       if(knownSupport)h.supports[cell]=tileKey(tile);
-    }else if(tile.passable||tile.mirror||tile.gate||portable(tile)||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell)){
+    }else if(tile.passable||tile.mirror||tile.gate||portable(tile)||isRelaySubject(scene,{subjectPatterns},cell,tile,h.shape!.pitch)||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell)){
       floor.push(id);
     }
   }
   return {floor,water,waterInks,plate:null,gates:gates.filter(gate=>gate!==undefined),revisionRelay:true,learnedMobility:true,
+    subjectPatterns,observedPistons,sinkingSubjects:true,
     goals:scene.goals.map(encode),arms:mirrors.map(mirror=>mirror.arms)};
 }
 
@@ -2352,6 +2380,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       controls:h.shape!.inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
       capacity:h.shape!.inks.map(ink=>{
         const role=h.roles[ink];
+        if(field.revisionRelay&&role?.exchange&&!role.verifiedPush)return 0;
         if(field.measuredGround&&!role?.verifiedPush)return 0;
         if(observedRolePair&&field.platforms&&role?.exchange&&!role.verifiedPush)return 0;
         return role?.capacity||(field.learnedMobility&&!role?.pull?1:0);
@@ -2449,7 +2478,19 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
     }
     if(!field.cargoHandoff&&!route?.length&&!field.platforms&&!field.phaseControls){
       const maxNodes=field.revisionRelay?24000:field.measuredGround?6000:field.experimentControls?9000:field.settleSubjectOnControl?15000:field.plate===null?150000:75000;
-      route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,{...search,maxNodes});
+      if(field.revisionRelay&&field.subjectPatterns?.length){
+        const distanceToGoals=(state:RelayState)=>{
+          const [a,b]=state.actors.map(decodeCell),[x,y]=model.goals.map(decodeCell);
+          return Math.min(distance(a!,x!)+distance(b!,y!),distance(a!,y!)+distance(b!,x!));
+        };
+        for(const cancelAdjacentSubjects of [false,true]){
+          route=await findRelayPlan({...model,cancelAdjacentSubjects},pose,{...search,
+            maxNodes:cancelAdjacentSubjects?maxNodes:3500,
+            objective:{accept:state=>model.goals.every(goal=>state.actors.includes(goal)),
+              rank:state=>7*distanceToGoals(state)+12*(state.subjects?.length??0)}});
+          if(route?.length||execution?.signal?.aborted)break;
+        }
+      }else route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,{...search,maxNodes});
     }
     if(execution?.signal?.aborted)return;
     if(field.measuredGround&&route?.length){
@@ -2694,10 +2735,12 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           h.relayLoads=[...new Set([...scene.tiles.values()].filter(tile=>tile.object).map(tile=>tile.pixels[marked]!))];
         }
       }
-      const revision=h.revisionCause?.signature===o.frame_hash?h.revisionCause:undefined;
+      h.revisionStartMirrors??=revisionMirrorKey(scene);
+      const revision=h.revisionCause?.signature===o.frame_hash?h.revisionCause
+        :h.revisionResetProof?{signature:o.frame_hash,evidence:h.revisionResetProof}:undefined;
       if(revision&&!h.relayField?.revisionRelay&&!h.relay?.length){
         const field=revisionRelayField(scene,h,o);
-        if(field){h.relayField=field;h.relayChecked=[];}
+        if(field){h.relayField=field;h.relayChecked=[];delete h.revisionResetProof;}
       }
       const frontier=reachableCompositions(scene,h,o);
       const learningRelay=h.relayField&&!h.relayField.unoccupiedControls&&!h.relayField.learnedMobility;
@@ -2851,6 +2894,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(handoff)recordRepeatedTransition(h,b,a,action);
       recordRevisionGate(h,step,before,after,b,a);
+      if(h.relayField?.revisionRelay&&!h.relay?.length&&!h.revisionRestarted&&h.relayChecked.length>=2
+        &&h.revisionStartMirrors!==revisionMirrorKey(after)&&h.revisionGateLaws&&Object.keys(h.revisionGateLaws).length)
+        h.revisionRestartAt=a.observation_ref;
       if(p.offer.kind==='test_gate_response_after_repeated_route'&&step.select===after.active.ink&&h.revisionCause)
         h.revisionCause={...h.revisionCause,signature:a.frame_hash};
       keepMotionEvidence(h,b,a,before,after);
@@ -3080,6 +3126,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
     },
     requestedStopReason(o) {
+      if(h.revisionRestartAt===o.observation_ref)return sicObservedMotionCycle;
       if(h.terminalMovement?.evidence===o.observation_ref)return sicObservedGameOver;
       if(h.materialLoss?.evidence===o.observation_ref)return sicObservedUnplannedMaterialLoss;
       const cycle=h.motion?.cycle;
@@ -3098,6 +3145,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
           rejectedLossRoutes:{...h.rejectedLossRoutes,...(h.materialLoss.route?{[h.materialLoss.route]:h.materialLoss.evidence}:{})},
           rejectedLossChoices:[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])]};
+      }
+      if(cause===sicObservedMotionCycle&&h.revisionRestartAt){
+        const evidence=Object.values(h.revisionGateLaws??{}).flatMap(law=>law.evidence);
+        return {...fresh(o.level_epoch),transfer:h.transfer,revisionGateLaws:h.revisionGateLaws,
+          gates:h.gates,switches:h.switches,gateGlyphs:h.gateGlyphs,revisionRestarted:true,revisionResetProof:evidence};
       }
       if(cause!==sicObservedMotionCycle||!h.motion?.cycle)return;
       return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
