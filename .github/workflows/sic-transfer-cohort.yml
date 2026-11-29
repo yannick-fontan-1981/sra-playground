@@ -1,8 +1,8 @@
-name: SIC active transfer on SS09 to SS25
+name: SIC chronological SS09 after causal diversification
 
 on:
   push:
-    branches: [experiment/sic-ss08-recursive-access]
+    branches: [audit/sic-ss09-efa92781-cycle08]
     paths:
       - .github/workflows/sic-transfer-cohort.yml
       - src/sic/lit-route*.ts
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: [SS09, SS10, SS11, SS12, SS13, SS14, SS15, SS16, SS17, SS18, SS19, SS20, SS21, SS22, SS23, SS24, SS25]
+        game: [SS09]
     env:
       GAME: ${{ matrix.game }}
     steps:
@@ -62,32 +62,4 @@ jobs:
         with:
           name: sic-transfer-${{ matrix.game }}
           path: transfer/*.json
-          if-no-files-found: error
-  aggregate:
-    needs: replay
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: sic-transfer-SS*
-          path: transfer
-          merge-multiple: true
-      - name: Verify the full cohort and count wins
-        run: |
-          node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-          const files = Array.from({length: 17}, (_, i) => 'SS' + String(i + 9).padStart(2, '0') + '.json');
-          assert.deepEqual(readdirSync('transfer').sort(), files);
-          const games = files.map(file => JSON.parse(readFileSync('transfer/' + file, 'utf8')));
-          assert.ok(games.every((row,i) => row.game + '.json' === files[i] && row.sha === process.env.GITHUB_SHA
-            && row.tree === games[0].tree && row.target === 8));
-          const report = { games, won: games.reduce((total, row) => total + row.won, 0), levels: 136 };
-          writeFileSync('sic-transfer.json', JSON.stringify(report) + '\n');
-          writeFileSync(process.env.GITHUB_STEP_SUMMARY, report.won + ' / ' + report.levels + ' levels\n');
-          NODE
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sic-transfer-ss09-ss25
-          path: sic-transfer.json
           if-no-files-found: error
