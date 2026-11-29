@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { relaySingleSteps, type RelayModel } from '../src/sic/observed-relay-plan.ts';
+import { findRelayPlan, relaySingleSteps, type RelayModel } from '../src/sic/observed-relay-plan.ts';
 import { isolatesControlChange } from '../src/sic/control-contrast.ts';
 import { createObservedActorComposition } from '../src/sic/observed-actor-composition.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
@@ -70,4 +70,12 @@ test('a reflection can cross terrain that still cannot support an arrival', () =
   assert.deepEqual(relaySingleSteps(model,pose), []);
   const far = {...model,floor:new Set([2,130,132]),rayTransparent:new Set([66,131])};
   assert.deepEqual(relaySingleSteps(far,{...pose,actors:[2]})[0]?.after.actors, [132]);
+});
+
+test('an accessible control is a search endpoint before its effect on a gate is known', async () => {
+  const model: RelayModel = { floor:new Set([66,67,68,72]),water:new Set(),gates:[],plate:null,goals:[],
+    arms:[],controls:[[{action:'walk',axis:1}],[]],capacity:[0,0],trigger:'',trialControl:68 };
+  const route = await findRelayPlan(model,{actors:[66,72],loads:[],reflectors:[],supports:[]},
+    {maxNodes:100,yieldControl:async()=>{}});
+  assert.deepEqual(route?.map(step=>step.after.actors[0]),[67,68]);
 });
