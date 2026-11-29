@@ -95,7 +95,16 @@ async function run(code,requestedTarget,parallelWorkers) {
     accessContext = before.level === after.level ? JSON.stringify([from, command]) : null;
   }
   const games=createGameDispatcher(loadLegacy);
-  const game=request=>games.dispatch(request);
+  const isolated = Number(process.env.SIC_ISOLATED_LEVEL ?? 0);
+  if (isolated && (code !== 'SS08' || ![7,8].includes(isolated) || requestedTarget !== 1 || !comparisonBudget()))
+    throw new Error('Isolated evaluation requires a single matched development level.');
+  const game = async request => {
+    if (!isolated) return games.dispatch(request);
+    const board = await games.dispatch(request.type === 'load' ? {...request,level:isolated} : request);
+    if (request.type === 'load' && (board.level !== isolated || board.levelsCompleted !== 0))
+      throw new Error('Unexpected isolated start');
+    return {...board,level:board.level-isolated+1};
+  };
   const preferTransportUndo = process.env.SIC_SOURCE_TRANSPORT_UNDO === '1';
   const preferShorterCoverage = process.env.SIC_SOURCE_SHORTEST_COVERAGE === '1';
   const allowUnframedContact = process.env.SIC_SOURCE_UNFRAMED_CONTACT === '1';
@@ -295,7 +304,7 @@ async function run(code,requestedTarget,parallelWorkers) {
     }
     const wall=performance.now()-start;
     const snapshot=agent.snapshot;
-    return {code,target,mode,parallelWorkers,...(phaseResumePolicy?{phaseResumePolicy}:{}),...(sourceArm ? { sourceArm } : {}),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
+    return {code,target,mode,parallelWorkers,...(isolated?{isolated}:{}),...(phaseResumePolicy?{phaseResumePolicy}:{}),...(sourceArm ? { sourceArm } : {}),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
       ...(snapshot.status==='error'?{message:snapshot.message}:{}),authority:snapshot.sicActionCoverage?.sicOnly??0,solverFamilies:snapshot.coverage?.registeredFamilies.length,
       levelStats,
       ...(temporalAblation ? { temporalAblations } : {}),
