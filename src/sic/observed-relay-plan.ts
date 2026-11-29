@@ -123,7 +123,7 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
 
 export const relayReflectionTargets=(model:RelayModel,state:RelayState)=>reflection(model,state)?.keys??[];
 
-function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch[] {
+function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single=false):Branch[] {
   const out:Branch[]=[];
   for(const [actor,start] of origin.actors.entries()){
     const paths=new Map<number,RelayStep[]>([[start,[]]]);
@@ -196,11 +196,19 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
         }
         if(paths.has(dest))continue;
         const after=shift(model,s,new Map([[at,dest]]));
-        if(after)paths.set(dest,[...path,{actor,action,before:s,after,projected:[]}]);
+        if(after){
+          if(single)emit(action,after);
+          else paths.set(dest,[...path,{actor,action,before:s,after,projected:[]}]);
+        }
       }
     }
   }
   return out;
+}
+
+/** Single public commands of the same transition model used by the macro planner. */
+export function relaySingleSteps(model:RelayModel, state:RelayState) {
+  return branches(model,state,false,true).map(branch=>branch.steps[0]!);
 }
 
 function distanceMap(model: RelayModel, start:number) {

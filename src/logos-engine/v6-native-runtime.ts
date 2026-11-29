@@ -3005,6 +3005,7 @@ export async function loadNativeV6Declarations(): Promise<NativeV6Declarations> 
 export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
   options: Pick<NativeV6RuntimeConfiguration, 'now' | 'observeControlTrialShadow' | 'controlTrialAgenda' | 'preferTransportUndo'>
     & { recovery?: import('../sic/active-recovery.ts').RecoveryPack; preferShorterCoverage?: boolean;
+      resumePeerAfterSupport?: boolean;
       phaseResumePolicy?: import('../sic/observed-phase-witness.ts').PhaseResumePolicy;
       allowUnframedContact?: boolean; allowWitnessedTransient?: boolean } = {}): Promise<NativeV6Runtime> {
   const recovery = compileRecoveryPack(options.recovery);
@@ -3035,7 +3036,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
     return new NativeV6Runtime({ sourceDigest, groups, observeControlTrialShadow: options.observeControlTrialShadow,
       controlTrialAgenda: options.controlTrialAgenda, preferTransportUndo: options.preferTransportUndo, families: [
-      createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery), createCursorRoleMemory(), createObservedActorComposition(options.phaseResumePolicy),
+      createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery), createCursorRoleMemory(), createObservedActorComposition(options.phaseResumePolicy,options.resumePeerAfterSupport),
       createSicFieldRepair(symmetry), createSicVerifyContactOrder(policy, recovery), createSicVerifyContactOrder(policy, recovery, learnContactOrderId), createSicSupportTransfer(support), createSicLearnSupportMoves(), createSicLearnSupportMoves(learnObservedSupportsId),
       createSicVerifyParallelSymbolPrefixes(), createSicPeriodicProfileAlignment(),
       createSicLearnGridAccess(), createSicMoveMaskedPieces(learnSelectedAccessId), createSicTranslateCoupledPieces(learnContactAccessId),

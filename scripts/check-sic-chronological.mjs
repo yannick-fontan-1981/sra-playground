@@ -112,6 +112,8 @@ async function run(code,requestedTarget,parallelWorkers) {
   if (allowWitnessedTransient && (sourceArm !== 'active' || /^SS(?:0[89]|1\d|2[0-5])$/.test(code))) {
     throw new Error('Witnessed transient comparisons require an authorized source.');
   }
+  const resumePeer=process.env.SIC_RESUME_PEER==='1';
+  if(resumePeer&&(!comparisonBudget()||/^SS(?:0[9]|1\d|2[0-5])$/.test(code)))throw Error('Peer trials require a development game and explicit budgets');
   const phaseInput=process.env.SIC_PHASE_RESUME_POLICY;
   let phaseResumePolicy;
   if (phaseInput) {
@@ -128,6 +130,7 @@ async function run(code,requestedTarget,parallelWorkers) {
   let solver;const service=new V6AgentService(async recovery=>{
     solver=await createNativeV6Runtime({common,strategy},{recovery,
     ...(phaseResumePolicy ? { phaseResumePolicy } : {}),
+    ...(resumePeer ? {resumePeerAfterSupport:true}:{}),
     ...(preferShorterCoverage ? { preferShorterCoverage: true } : {}),
     ...(allowUnframedContact ? { allowUnframedContact: true } : {}),
     ...(allowWitnessedTransient ? { allowWitnessedTransient: true } : {}),
@@ -139,11 +142,12 @@ async function run(code,requestedTarget,parallelWorkers) {
       family.after=(proposal,index,before,actual,...frames)=>{
         const outcome=after(proposal,index,before,actual,...frames);
         const memory=family.state(), step=proposal.steps[index];
-        if (memory.hydraulic?.evidence && step.relay) appendFileSync(process.argv[4]+'.phase',JSON.stringify({
+        if ((memory.hydraulic?.evidence || resumePeer && proposal.offer.kind==='release_peer_by_observed_cargo_exchange') && step.relay) appendFileSync(process.argv[4]+'.phase',JSON.stringify({
           level:before.levels_completed+1, before:before.observation_ref, after:actual.observation_ref,
           purpose:proposal.offer.kind, action:step.action.action_ref, remaining:memory.relay?.length,
-          matched:outcome.matched, evidence:memory.hydraulic.evidence,
-          witnesses:Object.keys(memory.hydraulic.witnesses??{}).length,
+          matched:outcome.matched, evidence:memory.hydraulic?.evidence??proposal.offer.evidence,
+          ...(resumePeer?{actor:step.relay.actor,actorsBefore:step.relay.before.actors,actorsAfter:step.relay.after.actors}:{}),
+          witnesses:Object.keys(memory.hydraulic?.witnesses??{}).length,
         })+'\n');
         return outcome;
       };
