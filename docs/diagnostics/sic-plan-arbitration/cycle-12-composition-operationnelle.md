@@ -96,3 +96,17 @@ Sur ce point de reprise, deux signatures de tuiles changent après l'occupation 
 Le premier prototype d'essai déduit deux destinations de charge possibles du retour ordonné et replanifie après chaque geste. Au même point et à 32 gestes, il produit 13 poses publiques et 15 répétitions exactes. L'instrument montre qu'il alterne entre des routes de deux et trois mouvements, enchaînant les sélections. Le second prototype lie le suffixe de l'essai à la sélection confirmée et à la pose mesurée après chaque mouvement. Il produit 16 poses et 10 répétitions à budget égal, puis réfute réellement l'une des deux destinations sans établir un placement. Aucun des deux essais ne gagne le niveau.
 
 La suite doit distinguer le rôle de la charge déplacée, le rôle de la case dont l'état change, et la direction d'un effet distant. Un changement visuel réversible mesure une condition. Le moteur doit encore établir quelle action ou quelle charge en fait une capacité utilisable, puis confronter la projection du plan au retour. Le gain borné du prototype est une réfutation supplémentaire et la suppression de cinq répétitions. La qualification d'un mécanisme de placement ou d'une nouvelle victoire reste ouverte.
+
+
+### Retraits croisés des trois acquis
+
+Les huit combinaisons sont jouées séparément depuis le même point physique reconstruit, à 32 gestes par bras. Les observations publiques du départ restent identiques. Les trois interventions retirent l'empreinte du support, la preuve de déplacement conjoint dans les mémoires de niveau et de transfert, ou l'attribution du premier récepteur à un contrôle. Avec les trois acquis, le backend enregistre deux changements de configuration des contrôles. Chacune des sept autres combinaisons donne zéro changement. Les huit bras épuisent leurs 32 gestes sans victoire. Cela établit la nécessité conjointe de ces preuves pour l'effet mesuré dans ce préfixe.
+
+Une variante traite les deux signatures distantes répétables de l'état pressé comme des effets de contrôle possibles, au lieu de les compter parmi les charges sûres. Le nombre de charges détectées revient de quatre à deux dans cet état. Les deux surfaces deviennent candidates à un essai d'appui, mais le planificateur ne trouve pas de trajet jusqu'à elles en tenant le contrôle actif. Les deux bras terminent avec 16 poses publiques et 10 répétitions. La reconnaissance et l'accès restent donc deux difficultés distinctes.
+
+
+Un troisième bras tente de substituer une charge à l'acteur qui tient le contrôle, pour libérer l'acteur avant l'accès. À 32 gestes, il porte l'exploration de 16 à 23 poses publiques et ramène les répétitions de 10 à 4. Il garde les deux changements de contrôle déjà connus et n'en obtient aucun de plus. À 88 gestes, 53 poses et 16 répétitions, il ne déplace pas le réflecteur et ne gagne pas. Le remplacement du détenteur reste une hypothèse de composition.
+
+### Nouvelles références hors SS09
+
+Avec eecf6c4a et les mêmes plafonds chronologiques, SWCH gagne N1 à N5 en 151 gestes, et ESCT gagne N1 à N5 en 93. Ces parcours étendent les références disponibles et ne peuvent fournir une victoire additionnelle sur ces préfixes. Ils sont séparés de la comparaison à deux bras SS03 et PORT.
