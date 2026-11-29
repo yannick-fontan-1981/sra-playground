@@ -1,0 +1,847 @@
+{
+  "schema": "sic-active-native-comparison-v1",
+  "baseCommit": "a4c62cc70ea41f1046983212e0ae4e61c54a7927",
+  "productionSource": "src/sic/observed-actor-composition.ts",
+  "sourceHashes": {
+    "frozen": "d2c9c760ab1b3a0d662a0a417ad41f929f1192775556ebfa3dc84958c66d8f31",
+    "candidate": "cb4f2440ea3e35fac5754dcf64d55efa28cd5cf177a1a1e068a3c0b2bac7b0f6"
+  },
+  "scope": "generated-pixel-worlds-through-the-production-native-family",
+  "nativeCatalogueGamesExecuted": 0,
+  "sealedGamesRead": 0,
+  "frozen": {
+    "negative": {
+      "gestures": 13,
+      "officialState": "NOT_FINISHED",
+      "materialPlacement": true,
+      "beforeRef": "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+      "returnRef": "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319",
+      "goalColor": "pigment-8",
+      "goalEvidence": null,
+      "refutations": [],
+      "commandEvidence": [
+        {
+          "command": "ACTION1",
+          "delta": [
+            0,
+            -1
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+        },
+        {
+          "command": "ACTION2",
+          "delta": [
+            0,
+            1
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+        },
+        {
+          "command": "ACTION3",
+          "delta": [
+            -1,
+            0
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+        },
+        {
+          "command": "ACTION4",
+          "delta": [
+            1,
+            0
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+        }
+      ],
+      "nextRoom": {
+        "goalColor": "pigment-8",
+        "goalEvidence": null,
+        "goalInk": 8,
+        "goals": [
+          "6,3"
+        ],
+        "proposalKind": "bring_actor_to_unoccupied_destination",
+        "firstAction": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "evidenceRefs": [
+          "generated-goal-transfer:epoch:2:revision:0:frame:76e5cf7e3e703a6b",
+          "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+          "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+          "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+          "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+        ],
+        "commandEvidence": [
+          {
+            "command": "ACTION1",
+            "delta": [
+              0,
+              -1
+            ],
+            "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+          },
+          {
+            "command": "ACTION2",
+            "delta": [
+              0,
+              1
+            ],
+            "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+          },
+          {
+            "command": "ACTION3",
+            "delta": [
+              -1,
+              0
+            ],
+            "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+          },
+          {
+            "command": "ACTION4",
+            "delta": [
+              1,
+              0
+            ],
+            "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+          }
+        ]
+      },
+      "commandKnowledgePreserved": true
+    },
+    "positive": {
+      "gestures": 13,
+      "officialState": "WIN",
+      "materialPlacement": true,
+      "beforeRef": "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+      "returnRef": "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319",
+      "goalColor": "pigment-8",
+      "goalEvidence": null,
+      "commandEvidence": [
+        {
+          "command": "ACTION1",
+          "delta": [
+            0,
+            -1
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+        },
+        {
+          "command": "ACTION2",
+          "delta": [
+            0,
+            1
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+        },
+        {
+          "command": "ACTION3",
+          "delta": [
+            -1,
+            0
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+        },
+        {
+          "command": "ACTION4",
+          "delta": [
+            1,
+            0
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+        }
+      ],
+      "transfers": [
+        {
+          "variation": {
+            "offset": [
+              1,
+              0
+            ],
+            "paletteShift": 0
+          },
+          "firstDecision": {
+            "goalColor": "pigment-8",
+            "goalEvidence": null,
+            "goalInk": 8,
+            "goals": [
+              "7,3"
+            ],
+            "proposalKind": "bring_actor_to_unoccupied_destination",
+            "firstAction": {
+              "action_ref": "ACTION4",
+              "data": {}
+            },
+            "evidenceRefs": [
+              "generated-goal-transfer:epoch:2:revision:0:frame:83d9ea5c2d2660f6",
+              "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+              "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+              "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+              "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+            ],
+            "commandEvidence": [
+              {
+                "command": "ACTION1",
+                "delta": [
+                  0,
+                  -1
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+              },
+              {
+                "command": "ACTION2",
+                "delta": [
+                  0,
+                  1
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+              },
+              {
+                "command": "ACTION3",
+                "delta": [
+                  -1,
+                  0
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+              },
+              {
+                "command": "ACTION4",
+                "delta": [
+                  1,
+                  0
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+              }
+            ]
+          },
+          "gestures": 4,
+          "officialState": "WIN",
+          "reusedGoalReturn": false,
+          "ablation": {
+            "removed": "goalColorEvidence",
+            "retainedGoalColor": "pigment-8",
+            "decision": {
+              "goalColor": "pigment-8",
+              "goalEvidence": null,
+              "goalInk": 8,
+              "goals": [
+                "7,3"
+              ],
+              "proposalKind": "bring_actor_to_unoccupied_destination",
+              "firstAction": {
+                "action_ref": "ACTION4",
+                "data": {}
+              },
+              "evidenceRefs": [
+                "generated-goal-transfer:epoch:2:revision:0:frame:83d9ea5c2d2660f6",
+                "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+                "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+                "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+                "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+              ],
+              "commandEvidence": [
+                {
+                  "command": "ACTION1",
+                  "delta": [
+                    0,
+                    -1
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+                },
+                {
+                  "command": "ACTION2",
+                  "delta": [
+                    0,
+                    1
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+                },
+                {
+                  "command": "ACTION3",
+                  "delta": [
+                    -1,
+                    0
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+                },
+                {
+                  "command": "ACTION4",
+                  "delta": [
+                    1,
+                    0
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+                }
+              ]
+            },
+            "commandKnowledgePreserved": true
+          }
+        },
+        {
+          "variation": {
+            "offset": [
+              0,
+              1
+            ],
+            "paletteShift": 5
+          },
+          "firstDecision": {
+            "goalColor": "pigment-8",
+            "goalEvidence": null,
+            "goalInk": 13,
+            "goals": [
+              "6,4"
+            ],
+            "proposalKind": "bring_actor_to_unoccupied_destination",
+            "firstAction": {
+              "action_ref": "ACTION4",
+              "data": {}
+            },
+            "evidenceRefs": [
+              "generated-goal-transfer:epoch:2:revision:0:frame:43df3bd6d087f48f",
+              "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+              "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+              "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+              "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+            ],
+            "commandEvidence": [
+              {
+                "command": "ACTION1",
+                "delta": [
+                  0,
+                  -1
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+              },
+              {
+                "command": "ACTION2",
+                "delta": [
+                  0,
+                  1
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+              },
+              {
+                "command": "ACTION3",
+                "delta": [
+                  -1,
+                  0
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+              },
+              {
+                "command": "ACTION4",
+                "delta": [
+                  1,
+                  0
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+              }
+            ]
+          },
+          "gestures": 4,
+          "officialState": "WIN",
+          "reusedGoalReturn": false,
+          "ablation": {
+            "removed": "goalColorEvidence",
+            "retainedGoalColor": "pigment-8",
+            "decision": {
+              "goalColor": "pigment-8",
+              "goalEvidence": null,
+              "goalInk": 13,
+              "goals": [
+                "6,4"
+              ],
+              "proposalKind": "bring_actor_to_unoccupied_destination",
+              "firstAction": {
+                "action_ref": "ACTION4",
+                "data": {}
+              },
+              "evidenceRefs": [
+                "generated-goal-transfer:epoch:2:revision:0:frame:43df3bd6d087f48f",
+                "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+                "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+                "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+                "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+              ],
+              "commandEvidence": [
+                {
+                  "command": "ACTION1",
+                  "delta": [
+                    0,
+                    -1
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+                },
+                {
+                  "command": "ACTION2",
+                  "delta": [
+                    0,
+                    1
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+                },
+                {
+                  "command": "ACTION3",
+                  "delta": [
+                    -1,
+                    0
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+                },
+                {
+                  "command": "ACTION4",
+                  "delta": [
+                    1,
+                    0
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+                }
+              ]
+            },
+            "commandKnowledgePreserved": true
+          }
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "negative": {
+      "gestures": 13,
+      "officialState": "NOT_FINISHED",
+      "materialPlacement": true,
+      "beforeRef": "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+      "returnRef": "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319",
+      "goalColor": null,
+      "goalEvidence": null,
+      "refutations": [
+        {
+          "color": "pigment-8",
+          "occupant": "actor",
+          "beforeRef": "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+          "returnRef": "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319"
+        }
+      ],
+      "commandEvidence": [
+        {
+          "command": "ACTION1",
+          "delta": [
+            0,
+            -1
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+        },
+        {
+          "command": "ACTION2",
+          "delta": [
+            0,
+            1
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+        },
+        {
+          "command": "ACTION3",
+          "delta": [
+            -1,
+            0
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+        },
+        {
+          "command": "ACTION4",
+          "delta": [
+            1,
+            0
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+        }
+      ],
+      "nextRoom": {
+        "goalColor": null,
+        "goalEvidence": null,
+        "goalInk": null,
+        "goals": [],
+        "proposalKind": "test_observed_object_interaction",
+        "firstAction": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "evidenceRefs": [
+          "generated-goal-transfer:epoch:2:revision:0:frame:76e5cf7e3e703a6b",
+          "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+          "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+          "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+          "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+        ],
+        "commandEvidence": [
+          {
+            "command": "ACTION1",
+            "delta": [
+              0,
+              -1
+            ],
+            "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+          },
+          {
+            "command": "ACTION2",
+            "delta": [
+              0,
+              1
+            ],
+            "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+          },
+          {
+            "command": "ACTION3",
+            "delta": [
+              -1,
+              0
+            ],
+            "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+          },
+          {
+            "command": "ACTION4",
+            "delta": [
+              1,
+              0
+            ],
+            "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+          }
+        ]
+      },
+      "commandKnowledgePreserved": true
+    },
+    "positive": {
+      "gestures": 13,
+      "officialState": "WIN",
+      "materialPlacement": true,
+      "beforeRef": "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+      "returnRef": "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319",
+      "goalColor": "pigment-8",
+      "goalEvidence": {
+        "beforeRef": "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+        "returnRef": "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319",
+        "occupant": "actor"
+      },
+      "commandEvidence": [
+        {
+          "command": "ACTION1",
+          "delta": [
+            0,
+            -1
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+        },
+        {
+          "command": "ACTION2",
+          "delta": [
+            0,
+            1
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+        },
+        {
+          "command": "ACTION3",
+          "delta": [
+            -1,
+            0
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+        },
+        {
+          "command": "ACTION4",
+          "delta": [
+            1,
+            0
+          ],
+          "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+        }
+      ],
+      "transfers": [
+        {
+          "variation": {
+            "offset": [
+              1,
+              0
+            ],
+            "paletteShift": 0
+          },
+          "firstDecision": {
+            "goalColor": "pigment-8",
+            "goalEvidence": {
+              "beforeRef": "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+              "returnRef": "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319",
+              "occupant": "actor"
+            },
+            "goalInk": 8,
+            "goals": [
+              "7,3"
+            ],
+            "proposalKind": "bring_actor_to_unoccupied_destination",
+            "firstAction": {
+              "action_ref": "ACTION4",
+              "data": {}
+            },
+            "evidenceRefs": [
+              "generated-goal-transfer:epoch:2:revision:0:frame:83d9ea5c2d2660f6",
+              "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+              "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+              "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+              "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967",
+              "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+              "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319"
+            ],
+            "commandEvidence": [
+              {
+                "command": "ACTION1",
+                "delta": [
+                  0,
+                  -1
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+              },
+              {
+                "command": "ACTION2",
+                "delta": [
+                  0,
+                  1
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+              },
+              {
+                "command": "ACTION3",
+                "delta": [
+                  -1,
+                  0
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+              },
+              {
+                "command": "ACTION4",
+                "delta": [
+                  1,
+                  0
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+              }
+            ]
+          },
+          "gestures": 4,
+          "officialState": "WIN",
+          "reusedGoalReturn": true,
+          "ablation": {
+            "removed": "goalColorEvidence",
+            "retainedGoalColor": "pigment-8",
+            "decision": {
+              "goalColor": null,
+              "goalEvidence": null,
+              "goalInk": null,
+              "goals": [],
+              "proposalKind": "test_observed_object_interaction",
+              "firstAction": {
+                "action_ref": "ACTION4",
+                "data": {}
+              },
+              "evidenceRefs": [
+                "generated-goal-transfer:epoch:2:revision:0:frame:83d9ea5c2d2660f6",
+                "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+                "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+                "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+                "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+              ],
+              "commandEvidence": [
+                {
+                  "command": "ACTION1",
+                  "delta": [
+                    0,
+                    -1
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+                },
+                {
+                  "command": "ACTION2",
+                  "delta": [
+                    0,
+                    1
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+                },
+                {
+                  "command": "ACTION3",
+                  "delta": [
+                    -1,
+                    0
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+                },
+                {
+                  "command": "ACTION4",
+                  "delta": [
+                    1,
+                    0
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+                }
+              ]
+            },
+            "commandKnowledgePreserved": true
+          }
+        },
+        {
+          "variation": {
+            "offset": [
+              0,
+              1
+            ],
+            "paletteShift": 5
+          },
+          "firstDecision": {
+            "goalColor": "pigment-8",
+            "goalEvidence": {
+              "beforeRef": "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+              "returnRef": "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319",
+              "occupant": "actor"
+            },
+            "goalInk": 13,
+            "goals": [
+              "6,4"
+            ],
+            "proposalKind": "bring_actor_to_unoccupied_destination",
+            "firstAction": {
+              "action_ref": "ACTION4",
+              "data": {}
+            },
+            "evidenceRefs": [
+              "generated-goal-transfer:epoch:2:revision:0:frame:43df3bd6d087f48f",
+              "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+              "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+              "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+              "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967",
+              "generated-goal-transfer:epoch:1:revision:12:frame:a44309139147931d",
+              "generated-goal-transfer:epoch:1:revision:13:frame:058f3a997ccd7319"
+            ],
+            "commandEvidence": [
+              {
+                "command": "ACTION1",
+                "delta": [
+                  0,
+                  -1
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+              },
+              {
+                "command": "ACTION2",
+                "delta": [
+                  0,
+                  1
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+              },
+              {
+                "command": "ACTION3",
+                "delta": [
+                  -1,
+                  0
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+              },
+              {
+                "command": "ACTION4",
+                "delta": [
+                  1,
+                  0
+                ],
+                "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+              }
+            ]
+          },
+          "gestures": 4,
+          "officialState": "WIN",
+          "reusedGoalReturn": true,
+          "ablation": {
+            "removed": "goalColorEvidence",
+            "retainedGoalColor": "pigment-8",
+            "decision": {
+              "goalColor": null,
+              "goalEvidence": null,
+              "goalInk": null,
+              "goals": [],
+              "proposalKind": "test_observed_object_interaction",
+              "firstAction": {
+                "action_ref": "ACTION4",
+                "data": {}
+              },
+              "evidenceRefs": [
+                "generated-goal-transfer:epoch:2:revision:0:frame:43df3bd6d087f48f",
+                "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929",
+                "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81",
+                "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff",
+                "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+              ],
+              "commandEvidence": [
+                {
+                  "command": "ACTION1",
+                  "delta": [
+                    0,
+                    -1
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:1:frame:07770345a84f6929"
+                },
+                {
+                  "command": "ACTION2",
+                  "delta": [
+                    0,
+                    1
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:2:frame:4d3c4697da4a6d81"
+                },
+                {
+                  "command": "ACTION3",
+                  "delta": [
+                    -1,
+                    0
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:3:frame:05254feea34d36ff"
+                },
+                {
+                  "command": "ACTION4",
+                  "delta": [
+                    1,
+                    0
+                  ],
+                  "returnRef": "generated-goal-transfer:epoch:1:revision:4:frame:ae89d7f9f79b9967"
+                }
+              ]
+            },
+            "commandKnowledgePreserved": true
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "baseCounterexampleReproduced": true,
+    "candidateRejectsUnprovenInheritance": true,
+    "matchedNegativeGestureBudget": true,
+    "motorKnowledgePreserved": true,
+    "positiveAcquisitionObserved": true,
+    "bothTransfersExecuted": true,
+    "goalWitnessAblationBlocksOnlyGoalBinding": true
+  },
+  "passed": true,
+  "firstDecisionDifference": {
+    "stage": "first single-actor room after the negative official placement return",
+    "trainingGestures": 13,
+    "frozen": {
+      "goalInk": 8,
+      "goals": [
+        "6,3"
+      ],
+      "proposalKind": "bring_actor_to_unoccupied_destination"
+    },
+    "candidate": {
+      "goalInk": null,
+      "goals": [],
+      "proposalKind": "test_observed_object_interaction"
+    }
+  }
+}

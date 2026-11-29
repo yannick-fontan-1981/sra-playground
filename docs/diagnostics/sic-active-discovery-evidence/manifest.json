@@ -1,0 +1,71 @@
+{
+  "schema": "sic-active-evidence-manifest-v1",
+  "sourceSha": "b71dcd9f409190aba528a094e6f131131322ca78",
+  "sourceTree": "906ff096c5b718297bef717bb90f517003311c08",
+  "baseSha": "a4c62cc70ea41f1046983212e0ae4e61c54a7927",
+  "ciRun": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46208764753",
+  "artifactId": 15288772763,
+  "artifactZipSha256": "d750e2d12b0b0ee0bf86b636cab6ed3cca072af104c658776a4198fc696ab480",
+  "files": {
+    "ci-environment.json": {
+      "bytes": 2544,
+      "sha256": "7462a8b861c9c58ad8a68cdeaf087184c324d775acaf0118f3d15add29adf513"
+    },
+    "ci-run.json": {
+      "bytes": 4446,
+      "sha256": "545c7445437583fb2bd16a87c8d1f671d09c6254656fa9f316bb09f2810315c1"
+    },
+    "ci-timing.json": {
+      "bytes": 347,
+      "sha256": "a2f42a95d02986a5016ae70971383d1e627ad4446e5f2ce6271cc50fa8dacd32"
+    },
+    "evaluation-cases.json.gz": {
+      "bytes": 8361,
+      "sha256": "331be4fae5bd542e0161d1177140cdbf8c8f9bb195896f323401b4ead4cc3230"
+    },
+    "evidence.jsonl.gz": {
+      "bytes": 802990,
+      "sha256": "17f04ca9fcfe0a2ced78b2c826c9e780df71f20b4e4d2926e067f5e95ef28984"
+    },
+    "first-counterexamples.json.gz": {
+      "bytes": 8198,
+      "sha256": "7acc41f2f5291f71d1743abb68801425a52c6b4fe8aca12d2cdaece37c05f22e"
+    },
+    "native.json": {
+      "bytes": 28226,
+      "sha256": "86fdbb038436886d8ebd12594f4e3a616004d655c83a0734dc0844df714d3a26"
+    },
+    "public-cases.json.gz": {
+      "bytes": 4281,
+      "sha256": "80efccaf6c9e5bd493d5cf2ec278e417d64a96af6a8b2935e77e537b0fe041a0"
+    },
+    "report.json": {
+      "bytes": 30896,
+      "sha256": "9dfd441ebc7c0f22e105bb91eb3d55172fecba3687ce30c1a741b5bb9410da0a"
+    },
+    "results.jsonl.gz": {
+      "bytes": 37769,
+      "sha256": "685a67dea9720ea15530164202bbc7aed7db172ff0154a5f676a6d0f6e309950"
+    },
+    "tests.txt": {
+      "bytes": 7036,
+      "sha256": "2d7be60235c50cd093be83eb37679826e88ccd2b952333aaf29650075d38a2e3"
+    },
+    "verification.json": {
+      "bytes": 4945,
+      "sha256": "b18e839c4305e2788e1f07055b8392964601fab9af5e87b8efb886dfff3e2a6a"
+    },
+    "witnesses.json.gz": {
+      "bytes": 27423,
+      "sha256": "ace3e9db823c97f2e2e9e5e1752f9705937f0cd2cd9301c5a2c6949f500ebc57"
+    }
+  },
+  "privateEvaluationFiles": [
+    "evaluation-cases.json.gz",
+    "evidence.jsonl.gz"
+  ],
+  "policyInputFiles": [
+    "public-cases.json.gz"
+  ],
+  "scope": "generated-development-only; native-family witness uses generated pixels; no sealed cases"
+}

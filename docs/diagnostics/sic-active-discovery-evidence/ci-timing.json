@@ -1,0 +1,9 @@
+{
+  "sourceSha": "b71dcd9f409190aba528a094e6f131131322ca78",
+  "checksStartedAt": "2026-11-29T00:56:10.919Z",
+  "lastControlEndedAt": "2026-11-29T00:56:36.235Z",
+  "wallSecondsThroughLastControl": 25.316,
+  "configuredParallelJobs": 1,
+  "jobStatus": "success",
+  "scope": "one generated development pilot; no reserved or native catalogue game"
+}

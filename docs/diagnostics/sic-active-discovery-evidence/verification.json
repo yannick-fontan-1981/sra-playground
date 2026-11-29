@@ -1,0 +1,118 @@
+{
+  "schema": "sic-active-evidence-verification-v1",
+  "sourceSha": "b71dcd9f409190aba528a094e6f131131322ca78",
+  "sourceTree": "906ff096c5b718297bef717bb90f517003311c08",
+  "ciRunId": "46208764753",
+  "artifactZipSha256": "d750e2d12b0b0ee0bf86b636cab6ed3cca072af104c658776a4198fc696ab480",
+  "auditScope": "Static independent reconciliation of the saved CI and local development artifacts; no solver, generator, native game or sealed data was executed or opened by this audit.",
+  "sourceHashCount": 19,
+  "sourceHashesMatchFrozenCommit": true,
+  "workingSourceHashesMatch": true,
+  "sourceFingerprint": "4bce9ad5ecdfca86b0711cd8d53c10c6769ef8bc2b51738ab521812da882fbfa",
+  "localCiIdentical": {
+    "rows": true,
+    "evidence": true,
+    "cases": true,
+    "sourceHashes": true,
+    "summary": true,
+    "families": true
+  },
+  "digests": {
+    "rows": "d5bb4e52399a6091974fe1f6f6fe2030a660b341b5484e3b2170040adade16e5",
+    "evidence": "8ca72159f29e0a65576bf8544b6039de7a8fa0ea987607e8dd86d33c6d516d2a",
+    "cases": "3bfdd96c7ba1462ce5d500c3824006e2b5868fa6b28c432cbbc0ea4e102bbd65"
+  },
+  "cases": 80,
+  "uniqueIds": 80,
+  "uniqueSignatures": 80,
+  "quotas": {
+    "F1": 10,
+    "F2": 10,
+    "F3": 10,
+    "F4": 10,
+    "F5": 10,
+    "F6": 10,
+    "F7": 10,
+    "F8": 10
+  },
+  "storedComponentAudits": 800,
+  "storedDecisionRows": 1488,
+  "unfinishedPreparationPrefixes": 18,
+  "allStoredPublicAuditsValid": true,
+  "bothArmsWithinBudgets": true,
+  "allExecutedPrefixesWithin16": true,
+  "totals": {
+    "active": {
+      "gestures": 1917,
+      "states": 126832,
+      "effectReturns": 944
+    },
+    "fixedOrder": {
+      "gestures": 2136,
+      "states": 143617,
+      "effectReturns": 1083
+    },
+    "goalPredictions": 640,
+    "correctPredictions": 584,
+    "unknownPredictions": 56,
+    "incorrectPredictions": 0,
+    "acceptedPredictions": 182,
+    "rejectedPredictions": 402,
+    "physicalCompositionApplicable": 73,
+    "compositionSuccesses": 73,
+    "compositionGestures": 503,
+    "compositionInapplicable": [
+      "active-F2-26114859-0",
+      "active-F2-26114859-3",
+      "active-F2-26114859-4",
+      "active-F2-26114859-6",
+      "active-F2-26114859-7",
+      "active-F2-26114859-8",
+      "active-F2-26114859-9"
+    ],
+    "ablations": 73,
+    "ablationBlocked": 10,
+    "ablationRetained": 63
+  },
+  "tests": {
+    "passed": 61,
+    "failed": 0
+  },
+  "nativeProductionFamily": {
+    "passed": true,
+    "allChecksPassed": true,
+    "sourceHashes": {
+      "frozen": "d2c9c760ab1b3a0d662a0a417ad41f929f1192775556ebfa3dc84958c66d8f31",
+      "candidate": "cb4f2440ea3e35fac5754dcf64d55efa28cd5cf177a1a1e068a3c0b2bac7b0f6"
+    },
+    "catalogueGamesExecuted": 0
+  },
+  "timing": {
+    "wallSecondsThroughLastControl": 25.316,
+    "pilotWallSeconds": 14.401195066,
+    "configuredJobs": 1,
+    "reportedEpisodeConcurrency": 1
+  },
+  "fileHashes": {
+    "development/report.json": "9dfd441ebc7c0f22e105bb91eb3d55172fecba3687ce30c1a741b5bb9410da0a",
+    "development/results.jsonl": "592784e9f6be677e6917f25426d3522242b003dbec2c962bce8047f3fdfaaa44",
+    "development/evidence.jsonl.gz": "17f04ca9fcfe0a2ced78b2c826c9e780df71f20b4e4d2926e067f5e95ef28984",
+    "development/evaluation-cases.json.gz": "331be4fae5bd542e0161d1177140cdbf8c8f9bb195896f323401b4ead4cc3230",
+    "development/public-cases.json": "83f7a64ec8092ecf915a81cce07879d10a111ab18995cc9fdc0842398dc2aeae",
+    "development/first-counterexamples.json": "b0268eed75102a7dbc782f0ec573869547c0f353d53bdcf883ae9a1ba35e9e37",
+    "ci-environment.json": "7462a8b861c9c58ad8a68cdeaf087184c324d775acaf0118f3d15add29adf513",
+    "ci-timing.json": "a2f42a95d02986a5016ae70971383d1e627ad4446e5f2ce6271cc50fa8dacd32",
+    "native.json": "86fdbb038436886d8ebd12594f4e3a616004d655c83a0734dc0844df714d3a26",
+    "tests.log": "2d7be60235c50cd093be83eb37679826e88ccd2b952333aaf29650075d38a2e3",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "campaign.log": "1cc9191b67be326e95204cafaa5b4b1962bead8073f6187ed617c19a47cb1f5f"
+  },
+  "limitations": [
+    "The physical BFS certificates do not certify an optimal policy under public partial information.",
+    "The active and fixed-order pilot arms share the finite command/goal grammar and acquisition routines; the exact frozen production-family comparison is separate.",
+    "The 80 development cases and 640 goal contrasts are generated finite deterministic worlds; no external score is inferred.",
+    "Seven F2 relay support tasks are physically inapplicable and remain in the 80 source cases; they count as neither relay successes nor learner failures.",
+    "The 63 retained relay plans after a single capsule observation withdrawal use other intact evidence; no blanket claim that every acquisition depends on that one return is justified.",
+    "This final audit reconciles stored evidence and source hashes, rather than rerunning the already verified campaign."
+  ]
+}

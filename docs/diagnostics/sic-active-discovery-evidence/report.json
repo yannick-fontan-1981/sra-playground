@@ -1,0 +1,1208 @@
+{
+  "schema": "sic-active-report-v1",
+  "sourceSha": "b71dcd9f409190aba528a094e6f131131322ca78",
+  "sourceTree": "906ff096c5b718297bef717bb90f517003311c08",
+  "dirty": false,
+  "sourceHashes": {
+    "src/sic/active-experiment.ts": "32d80364d8e9b4bf5f82e85ee4279c3e426f6a0480e2b44c09e89b3046a8b195",
+    "src/sic/goal-hypothesis-ledger.ts": "15b7be0a160a6ae8d4bd5728765af53b31829155ca7c9f80bf35f32189dd94c3",
+    "src/sic/observed-actor-composition.ts": "cb4f2440ea3e35fac5754dcf64d55efa28cd5cf177a1a1e068a3c0b2bac7b0f6",
+    "src/sic/discriminating-experiment.ts": "66b41a3b4291507e5be6277062c309691908af131b87fe2babee25add8ed4d51",
+    "src/sic/effect-composer.ts": "c1aa7513b79c76942ceb3d28c788c9356215ddbc31e4cc49aea276de178b3e88",
+    "scripts/sic-active-agent.mjs": "edb2831871144ae1cef12c18fe885e74fbba15dba0e8facf3e62ed7c835fba8b",
+    "scripts/sic-active-lab.mjs": "2245a87b9c7f49fbe32da2ff55bb48d607c80b306a7b08eae88b4a9d56f9a3ce",
+    "scripts/sic-active-oracle.mjs": "3462b237bfde1614d2de208174df0b30446d96826eae645ceabab8cb2b220fad",
+    "scripts/sic-active-composition.mjs": "a7da91f7eae0abced8ddd2f0b167fe1cc5c577af7f1d65c066f9c3450455234e",
+    "scripts/sic-active-campaign.mjs": "c732336526480ede3e5ae4e974fd4272ae1ed128e1a299fa76478b87991f38fc",
+    "scripts/sic-active-native-comparison.mjs": "2c9f49b2c51abaec3bc84d5cf23ae01d7935d2b79b43640f8a29f7dc2c12b73b"
+  },
+  "sourceFingerprint": "4bce9ad5ecdfca86b0711cd8d53c10c6769ef8bc2b51738ab521812da882fbfa",
+  "baseSha": "a4c62cc70ea41f1046983212e0ae4e61c54a7927",
+  "seed": 26112841,
+  "familySeeds": {
+    "F1": 26113850,
+    "F2": 26114859,
+    "F3": 26115868,
+    "F4": 26116877,
+    "F5": 26117886,
+    "F6": 26118895,
+    "F7": 26119904,
+    "F8": 26120913
+  },
+  "quotaPerFamily": 10,
+  "budgets": {
+    "gesturesPerArm": 96,
+    "expandedStatesPerArm": 30000,
+    "maxCommittedPrefix": 16,
+    "goalTransfer": 1,
+    "compositionGestures": 24,
+    "compositionStates": 4096
+  },
+  "comparator": "same-public-grammar-fixed-order-policy; exact-frozen-native-family-tested-separately",
+  "oracleScope": "independent physical reachability and public trace/forecast/evidence verification; no optimal epistemic-policy certificate",
+  "signatureCount": 80,
+  "rejectedDuplicates": [],
+  "summary": {
+    "cases": 80,
+    "physicallySolvable": 80,
+    "active": {
+      "success": 80,
+      "officialAccepted": 80,
+      "gestures": {
+        "n": 80,
+        "min": 7,
+        "median": 17,
+        "max": 76,
+        "sum": 1917
+      },
+      "statesExamined": {
+        "n": 80,
+        "min": 72,
+        "median": 880,
+        "max": 8071,
+        "sum": 126832
+      },
+      "firstUsefulDecision": {
+        "n": 80,
+        "min": 1,
+        "median": 1,
+        "max": 2,
+        "sum": 95
+      },
+      "firstEvidenceGesture": {
+        "n": 80,
+        "min": 1,
+        "median": 1,
+        "max": 3,
+        "sum": 109
+      },
+      "effectReturns": 944,
+      "validEffectReturns": 944,
+      "commandModelsIdentified": 160,
+      "singleGoalHypothesis": 55,
+      "stationaryReturns": 5,
+      "multiObjectReturns": 84,
+      "localAndRemoteReturns": 118,
+      "negativeMaterialPlacements": 146,
+      "firstMaterialNegative": 55,
+      "repeatedExperiments": 0,
+      "repeatedPhysicalProbes": 0,
+      "inspections": 399,
+      "auditErrors": 0
+    },
+    "fixedOrder": {
+      "success": 80,
+      "officialAccepted": 80,
+      "gestures": {
+        "n": 80,
+        "min": 7,
+        "median": 21,
+        "max": 76,
+        "sum": 2136
+      },
+      "statesExamined": {
+        "n": 80,
+        "min": 84,
+        "median": 936,
+        "max": 7987,
+        "sum": 143617
+      },
+      "firstUsefulDecision": {
+        "n": 80,
+        "min": 1,
+        "median": 1,
+        "max": 2,
+        "sum": 95
+      },
+      "firstEvidenceGesture": {
+        "n": 80,
+        "min": 1,
+        "median": 1,
+        "max": 3,
+        "sum": 107
+      },
+      "effectReturns": 1083,
+      "validEffectReturns": 1083,
+      "commandModelsIdentified": 160,
+      "singleGoalHypothesis": 55,
+      "stationaryReturns": 7,
+      "multiObjectReturns": 72,
+      "localAndRemoteReturns": 124,
+      "negativeMaterialPlacements": 139,
+      "firstMaterialNegative": 47,
+      "repeatedExperiments": 0,
+      "repeatedPhysicalProbes": 0,
+      "inspections": 429,
+      "auditErrors": 0
+    },
+    "costComparison": {
+      "activeFewerGestures": 39,
+      "equalGestures": 26,
+      "activeMoreGestures": 15,
+      "savedGestures": 219
+    },
+    "goalTransfer": {
+      "predictions": 640,
+      "correct": 584,
+      "incorrect": 0,
+      "abstained": 56,
+      "acceptedPredictions": 182,
+      "rejectedPredictions": 402,
+      "casesWithAcceptedAndRejectedPrediction": 77
+    },
+    "composition": {
+      "success": 73,
+      "planned": 73,
+      "physicallyApplicable": 73,
+      "gestures": 503,
+      "replayErrors": 0
+    },
+    "ablation": {
+      "performed": 73,
+      "planRemoved": 10,
+      "successRetained": 63
+    },
+    "nativeGames": {
+      "played": 0,
+      "wins": 0
+    },
+    "heldOutGamesReadOrRun": 0,
+    "operatorReserveReadOrGenerated": 0
+  },
+  "families": {
+    "F1": {
+      "name": "unknown-permuted-motion",
+      "cases": 10,
+      "physicallySolvable": 10,
+      "active": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 15,
+          "median": 23,
+          "max": 31,
+          "sum": 222
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 648,
+          "median": 1264,
+          "max": 4880,
+          "sum": 20680
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 138,
+        "validEffectReturns": 138,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 24,
+        "firstMaterialNegative": 6,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "fixedOrder": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 14,
+          "median": 21,
+          "max": 32,
+          "sum": 211
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 456,
+          "median": 1032,
+          "max": 4880,
+          "sum": 19048
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 131,
+        "validEffectReturns": 131,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 25,
+        "firstMaterialNegative": 9,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "costComparison": {
+        "activeFewerGestures": 2,
+        "equalGestures": 3,
+        "activeMoreGestures": 5,
+        "savedGestures": -11
+      },
+      "goalTransfer": {
+        "predictions": 80,
+        "correct": 80,
+        "incorrect": 0,
+        "abstained": 0,
+        "acceptedPredictions": 24,
+        "rejectedPredictions": 56,
+        "casesWithAcceptedAndRejectedPrediction": 10
+      },
+      "composition": {
+        "success": 10,
+        "planned": 10,
+        "physicallyApplicable": 10,
+        "gestures": 59,
+        "replayErrors": 0
+      },
+      "ablation": {
+        "performed": 10,
+        "planRemoved": 0,
+        "successRetained": 10
+      },
+      "nativeGames": {
+        "played": 0,
+        "wins": 0
+      },
+      "heldOutGamesReadOrRun": 0,
+      "operatorReserveReadOrGenerated": 0
+    },
+    "F2": {
+      "name": "ambiguous-receiver",
+      "cases": 10,
+      "physicallySolvable": 10,
+      "active": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 7,
+          "median": 10,
+          "max": 16,
+          "sum": 103
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 88,
+          "median": 264,
+          "max": 448,
+          "sum": 2564
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 61,
+        "validEffectReturns": 61,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 0,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 8,
+        "firstMaterialNegative": 3,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "fixedOrder": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 7,
+          "median": 12,
+          "max": 13,
+          "sum": 105
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 140,
+          "median": 296,
+          "max": 536,
+          "sum": 3012
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 61,
+        "validEffectReturns": 61,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 0,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 8,
+        "firstMaterialNegative": 5,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "costComparison": {
+        "activeFewerGestures": 3,
+        "equalGestures": 6,
+        "activeMoreGestures": 1,
+        "savedGestures": 2
+      },
+      "goalTransfer": {
+        "predictions": 80,
+        "correct": 56,
+        "incorrect": 0,
+        "abstained": 24,
+        "acceptedPredictions": 24,
+        "rejectedPredictions": 32,
+        "casesWithAcceptedAndRejectedPrediction": 8
+      },
+      "composition": {
+        "success": 3,
+        "planned": 3,
+        "physicallyApplicable": 3,
+        "gestures": 19,
+        "replayErrors": 0
+      },
+      "ablation": {
+        "performed": 3,
+        "planRemoved": 0,
+        "successRetained": 3
+      },
+      "nativeGames": {
+        "played": 0,
+        "wins": 0
+      },
+      "heldOutGamesReadOrRun": 0,
+      "operatorReserveReadOrGenerated": 0
+    },
+    "F3": {
+      "name": "local-and-remote-effects",
+      "cases": 10,
+      "physicallySolvable": 10,
+      "active": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 11,
+          "median": 26,
+          "max": 34,
+          "sum": 232
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 384,
+          "median": 2168,
+          "max": 4152,
+          "sum": 20624
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 151,
+        "validEffectReturns": 151,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 118,
+        "negativeMaterialPlacements": 25,
+        "firstMaterialNegative": 8,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "fixedOrder": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 17,
+          "median": 26,
+          "max": 35,
+          "sum": 256
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 744,
+          "median": 2072,
+          "max": 4936,
+          "sum": 21740
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 165,
+        "validEffectReturns": 165,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 124,
+        "negativeMaterialPlacements": 24,
+        "firstMaterialNegative": 7,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "costComparison": {
+        "activeFewerGestures": 7,
+        "equalGestures": 2,
+        "activeMoreGestures": 1,
+        "savedGestures": 24
+      },
+      "goalTransfer": {
+        "predictions": 80,
+        "correct": 80,
+        "incorrect": 0,
+        "abstained": 0,
+        "acceptedPredictions": 20,
+        "rejectedPredictions": 60,
+        "casesWithAcceptedAndRejectedPrediction": 10
+      },
+      "composition": {
+        "success": 10,
+        "planned": 10,
+        "physicallyApplicable": 10,
+        "gestures": 71,
+        "replayErrors": 0
+      },
+      "ablation": {
+        "performed": 10,
+        "planRemoved": 0,
+        "successRetained": 10
+      },
+      "nativeGames": {
+        "played": 0,
+        "wins": 0
+      },
+      "heldOutGamesReadOrRun": 0,
+      "operatorReserveReadOrGenerated": 0
+    },
+    "F4": {
+      "name": "joint-object-effects",
+      "cases": 10,
+      "physicallySolvable": 10,
+      "active": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 10,
+          "median": 15,
+          "max": 17,
+          "sum": 141
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 172,
+          "median": 408,
+          "max": 504,
+          "sum": 3476
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 98,
+        "validEffectReturns": 98,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 5,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 72,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 16,
+        "firstMaterialNegative": 6,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "fixedOrder": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 8,
+          "median": 14,
+          "max": 16,
+          "sum": 131
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 172,
+          "median": 440,
+          "max": 504,
+          "sum": 3580
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 88,
+        "validEffectReturns": 88,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 5,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 58,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 14,
+        "firstMaterialNegative": 3,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "costComparison": {
+        "activeFewerGestures": 0,
+        "equalGestures": 6,
+        "activeMoreGestures": 4,
+        "savedGestures": -10
+      },
+      "goalTransfer": {
+        "predictions": 80,
+        "correct": 68,
+        "incorrect": 0,
+        "abstained": 12,
+        "acceptedPredictions": 24,
+        "rejectedPredictions": 44,
+        "casesWithAcceptedAndRejectedPrediction": 9
+      },
+      "composition": {
+        "success": 10,
+        "planned": 10,
+        "physicallyApplicable": 10,
+        "gestures": 70,
+        "replayErrors": 0
+      },
+      "ablation": {
+        "performed": 10,
+        "planRemoved": 10,
+        "successRetained": 0
+      },
+      "nativeGames": {
+        "played": 0,
+        "wins": 0
+      },
+      "heldOutGamesReadOrRun": 0,
+      "operatorReserveReadOrGenerated": 0
+    },
+    "F5": {
+      "name": "partially-observed-goal",
+      "cases": 10,
+      "physicallySolvable": 10,
+      "active": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 34,
+          "median": 48,
+          "max": 72,
+          "sum": 492
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 848,
+          "median": 2440,
+          "max": 6448,
+          "sum": 27116
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 2,
+          "median": 2,
+          "max": 2,
+          "sum": 20
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 3,
+          "median": 3,
+          "max": 3,
+          "sum": 30
+        },
+        "effectReturns": 157,
+        "validEffectReturns": 157,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 15,
+        "firstMaterialNegative": 5,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 246,
+        "auditErrors": 0
+      },
+      "fixedOrder": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 38,
+          "median": 50,
+          "max": 72,
+          "sum": 516
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 728,
+          "median": 2444,
+          "max": 7192,
+          "sum": 28352
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 2,
+          "median": 2,
+          "max": 2,
+          "sum": 20
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 2,
+          "median": 3,
+          "max": 3,
+          "sum": 28
+        },
+        "effectReturns": 161,
+        "validEffectReturns": 161,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 14,
+        "firstMaterialNegative": 6,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 258,
+        "auditErrors": 0
+      },
+      "costComparison": {
+        "activeFewerGestures": 4,
+        "equalGestures": 5,
+        "activeMoreGestures": 1,
+        "savedGestures": 24
+      },
+      "goalTransfer": {
+        "predictions": 80,
+        "correct": 80,
+        "incorrect": 0,
+        "abstained": 0,
+        "acceptedPredictions": 20,
+        "rejectedPredictions": 60,
+        "casesWithAcceptedAndRejectedPrediction": 10
+      },
+      "composition": {
+        "success": 10,
+        "planned": 10,
+        "physicallyApplicable": 10,
+        "gestures": 77,
+        "replayErrors": 0
+      },
+      "ablation": {
+        "performed": 10,
+        "planRemoved": 0,
+        "successRetained": 10
+      },
+      "nativeGames": {
+        "played": 0,
+        "wins": 0
+      },
+      "heldOutGamesReadOrRun": 0,
+      "operatorReserveReadOrGenerated": 0
+    },
+    "F6": {
+      "name": "support-and-consumption",
+      "cases": 10,
+      "physicallySolvable": 10,
+      "active": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 21,
+          "median": 50,
+          "max": 76,
+          "sum": 449
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 1184,
+          "median": 4184,
+          "max": 8071,
+          "sum": 36108
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 2,
+          "max": 2,
+          "sum": 15
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 2,
+          "max": 3,
+          "sum": 19
+        },
+        "effectReturns": 171,
+        "validEffectReturns": 171,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 5,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 23,
+        "firstMaterialNegative": 7,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 153,
+        "auditErrors": 0
+      },
+      "fixedOrder": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 20,
+          "median": 50,
+          "max": 76,
+          "sum": 492
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 1024,
+          "median": 5048,
+          "max": 7987,
+          "sum": 43553
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 2,
+          "max": 2,
+          "sum": 15
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 2,
+          "max": 3,
+          "sum": 19
+        },
+        "effectReturns": 185,
+        "validEffectReturns": 185,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 7,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 23,
+        "firstMaterialNegative": 6,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 171,
+        "auditErrors": 0
+      },
+      "costComparison": {
+        "activeFewerGestures": 6,
+        "equalGestures": 3,
+        "activeMoreGestures": 1,
+        "savedGestures": 43
+      },
+      "goalTransfer": {
+        "predictions": 80,
+        "correct": 80,
+        "incorrect": 0,
+        "abstained": 0,
+        "acceptedPredictions": 24,
+        "rejectedPredictions": 56,
+        "casesWithAcceptedAndRejectedPrediction": 10
+      },
+      "composition": {
+        "success": 10,
+        "planned": 10,
+        "physicallyApplicable": 10,
+        "gestures": 86,
+        "replayErrors": 0
+      },
+      "ablation": {
+        "performed": 10,
+        "planRemoved": 0,
+        "successRetained": 10
+      },
+      "nativeGames": {
+        "played": 0,
+        "wins": 0
+      },
+      "heldOutGamesReadOrRun": 0,
+      "operatorReserveReadOrGenerated": 0
+    },
+    "F7": {
+      "name": "rejected-material-placement",
+      "cases": 10,
+      "physicallySolvable": 10,
+      "active": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 9,
+          "median": 13,
+          "max": 25,
+          "sum": 139
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 72,
+          "median": 696,
+          "max": 2464,
+          "sum": 7440
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 75,
+        "validEffectReturns": 75,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 12,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 25,
+        "firstMaterialNegative": 10,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "fixedOrder": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 10,
+          "median": 24,
+          "max": 32,
+          "sum": 207
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 84,
+          "median": 692,
+          "max": 3608,
+          "sum": 11916
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 128,
+        "validEffectReturns": 128,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 10,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 14,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 21,
+        "firstMaterialNegative": 6,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "costComparison": {
+        "activeFewerGestures": 8,
+        "equalGestures": 0,
+        "activeMoreGestures": 2,
+        "savedGestures": 68
+      },
+      "goalTransfer": {
+        "predictions": 80,
+        "correct": 80,
+        "incorrect": 0,
+        "abstained": 0,
+        "acceptedPredictions": 26,
+        "rejectedPredictions": 54,
+        "casesWithAcceptedAndRejectedPrediction": 10
+      },
+      "composition": {
+        "success": 10,
+        "planned": 10,
+        "physicallyApplicable": 10,
+        "gestures": 55,
+        "replayErrors": 0
+      },
+      "ablation": {
+        "performed": 10,
+        "planRemoved": 0,
+        "successRetained": 10
+      },
+      "nativeGames": {
+        "played": 0,
+        "wins": 0
+      },
+      "heldOutGamesReadOrRun": 0,
+      "operatorReserveReadOrGenerated": 0
+    },
+    "F8": {
+      "name": "same-prefix-different-commands",
+      "cases": 10,
+      "physicallySolvable": 10,
+      "active": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 9,
+          "median": 15,
+          "max": 19,
+          "sum": 139
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 232,
+          "median": 936,
+          "max": 2088,
+          "sum": 8824
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 93,
+        "validEffectReturns": 93,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 0,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 10,
+        "firstMaterialNegative": 10,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "fixedOrder": {
+        "success": 10,
+        "officialAccepted": 10,
+        "gestures": {
+          "n": 10,
+          "min": 10,
+          "median": 21,
+          "max": 33,
+          "sum": 218
+        },
+        "statesExamined": {
+          "n": 10,
+          "min": 248,
+          "median": 1328,
+          "max": 2864,
+          "sum": 12416
+        },
+        "firstUsefulDecision": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "firstEvidenceGesture": {
+          "n": 10,
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "sum": 10
+        },
+        "effectReturns": 164,
+        "validEffectReturns": 164,
+        "commandModelsIdentified": 20,
+        "singleGoalHypothesis": 0,
+        "stationaryReturns": 0,
+        "multiObjectReturns": 0,
+        "localAndRemoteReturns": 0,
+        "negativeMaterialPlacements": 10,
+        "firstMaterialNegative": 5,
+        "repeatedExperiments": 0,
+        "repeatedPhysicalProbes": 0,
+        "inspections": 0,
+        "auditErrors": 0
+      },
+      "costComparison": {
+        "activeFewerGestures": 9,
+        "equalGestures": 1,
+        "activeMoreGestures": 0,
+        "savedGestures": 79
+      },
+      "goalTransfer": {
+        "predictions": 80,
+        "correct": 60,
+        "incorrect": 0,
+        "abstained": 20,
+        "acceptedPredictions": 20,
+        "rejectedPredictions": 40,
+        "casesWithAcceptedAndRejectedPrediction": 10
+      },
+      "composition": {
+        "success": 10,
+        "planned": 10,
+        "physicallyApplicable": 10,
+        "gestures": 66,
+        "replayErrors": 0
+      },
+      "ablation": {
+        "performed": 10,
+        "planRemoved": 0,
+        "successRetained": 10
+      },
+      "nativeGames": {
+        "played": 0,
+        "wins": 0
+      },
+      "heldOutGamesReadOrRun": 0,
+      "operatorReserveReadOrGenerated": 0
+    }
+  },
+  "timing": {
+    "startedAt": "2026-11-29T00:56:21.536Z",
+    "finishedAt": "2026-11-29T00:56:35.938Z",
+    "wallSeconds": 14.401195066,
+    "workers": 1,
+    "peakConcurrentEpisodes": 1
+  },
+  "rowsDigest": "d5bb4e52399a6091974fe1f6f6fe2030a660b341b5484e3b2170040adade16e5",
+  "evidenceDigest": "8ca72159f29e0a65576bf8544b6039de7a8fa0ea987607e8dd86d33c6d516d2a",
+  "casesDigest": "3bfdd96c7ba1462ce5d500c3824006e2b5868fa6b28c432cbbc0ea4e102bbd65"
+}
