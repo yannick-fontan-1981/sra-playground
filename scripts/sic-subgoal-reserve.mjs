@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { recordTransition, repeatedReturns, reviseSubgoal } from '../src/sic/subgoal-revision.ts';
 import { seededDraw } from './p07-access/generator.mjs';
 
-const seed=58121319, budget=24, count=1024;
+const seed=Number(process.argv[3]??58121319), budget=24, count=1024;
 const draw=seededDraw(seed);
 function makeEpisode(id,family){
   const length=2+draw(4), route=2+draw(5), delay=1+draw(7);
@@ -38,7 +38,7 @@ function play(world, revise){
     }else if(++position===world.observations.length)return {won:true,used,tests,firstRevision};
     const to=world.observations[position];
     recordTransition(memory,key(action),{observation:to,reference:String(used)});
-    cause=repeatedReturns(memory,key(action));
+    cause=from!==to?repeatedReturns(memory,key(action)):undefined;
   }
   return {won:false,used:budget,tests,firstRevision};
 }
