@@ -1,0 +1,5995 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 2200
+  },
+  "tested": 186,
+  "admitted": [
+    {
+      "id": "single-load__hold__held",
+      "spec": {
+        "id": "single-load__hold__held",
+        "title": "Attester puis traverser",
+        "rows": [
+          "##########",
+          "#Wo....g##",
+          "#....#####",
+          "##########",
+          "##########",
+          "#..#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "single-load",
+      "source": "cycle-31-scellement-effets-locaux.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 8,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 28
+    },
+    {
+      "id": "relay-two-travellers__hold__held",
+      "spec": {
+        "id": "relay-two-travellers__hold__held",
+        "title": "Attester puis traverser",
+        "rows": [
+          "##########",
+          "#Wo....g##",
+          "#M...#..g#",
+          "##########",
+          "##########",
+          "#..#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "relay-two-travellers",
+      "source": "cycle-31-scellement-effets-locaux.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 16,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 336
+    },
+    {
+      "id": "relay-two-travellers__hold__stone",
+      "spec": {
+        "id": "relay-two-travellers__hold__stone",
+        "title": "Attester puis traverser",
+        "rows": [
+          "##########",
+          "#Wo....g##",
+          "#M...#..g#",
+          "##########",
+          "##########",
+          "#o.#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "relay-two-travellers",
+      "source": "cycle-31-scellement-effets-locaux.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 16,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 336
+    },
+    {
+      "id": "relay-two-travellers__hold__monster",
+      "spec": {
+        "id": "relay-two-travellers__hold__monster",
+        "title": "Attester puis traverser",
+        "rows": [
+          "##########",
+          "#Wo....g##",
+          "#M...#..g#",
+          "##########",
+          "##########",
+          "#m.#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "relay-two-travellers",
+      "source": "cycle-31-scellement-effets-locaux.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 16,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 336
+    },
+    {
+      "id": "vertical-holder__hold__held",
+      "spec": {
+        "id": "vertical-holder__hold__held",
+        "title": "Attester puis traverser",
+        "rows": [
+          "######",
+          "#W...#",
+          "#o...#",
+          "#....#",
+          "#..###",
+          "#.####",
+          "#g####",
+          "######",
+          "######",
+          "#..###",
+          "######"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "vertical-holder",
+      "source": "cycle-31-scellement-effets-locaux.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "vertical-holder__hold__stone",
+      "spec": {
+        "id": "vertical-holder__hold__stone",
+        "title": "Attester puis traverser",
+        "rows": [
+          "######",
+          "#W...#",
+          "#o...#",
+          "#....#",
+          "#..###",
+          "#.####",
+          "#g####",
+          "######",
+          "######",
+          "#o.###",
+          "######"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "vertical-holder",
+      "source": "cycle-31-scellement-effets-locaux.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "vertical-holder__hold__monster",
+      "spec": {
+        "id": "vertical-holder__hold__monster",
+        "title": "Attester puis traverser",
+        "rows": [
+          "######",
+          "#W...#",
+          "#o...#",
+          "#....#",
+          "#..###",
+          "#.####",
+          "#g####",
+          "######",
+          "######",
+          "#m.###",
+          "######"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "vertical-holder",
+      "source": "cycle-31-scellement-effets-locaux.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "selection-south__hold__held",
+      "spec": {
+        "id": "selection-south__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#WM##",
+          "#o..#",
+          "#...#",
+          "#..##",
+          "#.###",
+          "#..##",
+          "#g..#",
+          "##g##",
+          "#####",
+          "#####",
+          "#..##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 11
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "selection-south",
+      "source": "cycle-31-scellement-effets-locaux.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 16,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 576
+    },
+    {
+      "id": "wizard-crossing-east__hold__held",
+      "spec": {
+        "id": "wizard-crossing-east__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Z~..o.g##",
+          "##########",
+          "##########",
+          "#..#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 2,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "wizard-crossing-east",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 5,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "swap"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 3
+    },
+    {
+      "id": "wizard-crossing-east__hold__stone",
+      "spec": {
+        "id": "wizard-crossing-east__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Z~..o.g##",
+          "##########",
+          "##########",
+          "#o.#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 2,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "wizard-crossing-east",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 5,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "swap"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 3
+    },
+    {
+      "id": "wizard-crossing-east__hold__monster",
+      "spec": {
+        "id": "wizard-crossing-east__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Z~..o.g##",
+          "##########",
+          "##########",
+          "#m.#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 2,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "wizard-crossing-east",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 5,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "swap"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 3
+    },
+    {
+      "id": "wizard-crossing-south__hold__held",
+      "spec": {
+        "id": "wizard-crossing-south__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#Z###",
+          "#~###",
+          "#.###",
+          "#.###",
+          "#o..#",
+          "###g#",
+          "#####",
+          "#####",
+          "#..##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "wizard-crossing-south",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "swap"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 3
+    },
+    {
+      "id": "wizard-crossing-south__hold__stone",
+      "spec": {
+        "id": "wizard-crossing-south__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#Z###",
+          "#~###",
+          "#.###",
+          "#.###",
+          "#o..#",
+          "###g#",
+          "#####",
+          "#####",
+          "#o.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "wizard-crossing-south",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "swap"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 3
+    },
+    {
+      "id": "wizard-crossing-south__hold__monster",
+      "spec": {
+        "id": "wizard-crossing-south__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#Z###",
+          "#~###",
+          "#.###",
+          "#.###",
+          "#o..#",
+          "###g#",
+          "#####",
+          "#####",
+          "#m.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "wizard-crossing-south",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "swap"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 3
+    },
+    {
+      "id": "bard-crossing-east__hold__held",
+      "spec": {
+        "id": "bard-crossing-east__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#oB...g###",
+          "##########",
+          "##########",
+          "#..#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "bard-crossing-east",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "bard-crossing-east__hold__stone",
+      "spec": {
+        "id": "bard-crossing-east__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#oB...g###",
+          "##########",
+          "##########",
+          "#o.#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "bard-crossing-east",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "bard-crossing-east__hold__monster",
+      "spec": {
+        "id": "bard-crossing-east__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#oB...g###",
+          "##########",
+          "##########",
+          "#m.#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "bard-crossing-east",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "bard-crossing-south__hold__held",
+      "spec": {
+        "id": "bard-crossing-south__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#o###",
+          "#B###",
+          "#.###",
+          "#.###",
+          "#...#",
+          "###g#",
+          "#####",
+          "#####",
+          "#..##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "bard-crossing-south",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "bard-crossing-south__hold__stone",
+      "spec": {
+        "id": "bard-crossing-south__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#o###",
+          "#B###",
+          "#.###",
+          "#.###",
+          "#...#",
+          "###g#",
+          "#####",
+          "#####",
+          "#o.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "bard-crossing-south",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "bard-crossing-south__hold__monster",
+      "spec": {
+        "id": "bard-crossing-south__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#o###",
+          "#B###",
+          "#.###",
+          "#.###",
+          "#...#",
+          "###g#",
+          "#####",
+          "#####",
+          "#m.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "bard-crossing-south",
+      "source": "cycle-32-scellement-commandes-locales.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "monster-holds-gate__hold__held",
+      "spec": {
+        "id": "monster-holds-gate__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "####m######",
+          "####~######",
+          "####1~.####",
+          "###########",
+          "###########",
+          "###########",
+          "#W......g##",
+          "###########",
+          "###########",
+          "###########",
+          "#..########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 7
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 11
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "monster-holds-gate",
+      "source": "cycle-32-scellement-dangers.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 8,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 8
+    },
+    {
+      "id": "monster-holds-gate__hold__stone",
+      "spec": {
+        "id": "monster-holds-gate__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "####m######",
+          "####~######",
+          "####1~.####",
+          "###########",
+          "###########",
+          "###########",
+          "#W......g##",
+          "###########",
+          "###########",
+          "###########",
+          "#o.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 7
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 11
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "monster-holds-gate",
+      "source": "cycle-32-scellement-dangers.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 8,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 8
+    },
+    {
+      "id": "monster-holds-gate__hold__monster",
+      "spec": {
+        "id": "monster-holds-gate__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "####m######",
+          "####~######",
+          "####1~.####",
+          "###########",
+          "###########",
+          "###########",
+          "#W......g##",
+          "###########",
+          "###########",
+          "###########",
+          "#m.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 7
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 11
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "monster-holds-gate",
+      "source": "cycle-32-scellement-dangers.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 8,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 8
+    },
+    {
+      "id": "goal-gateway-east__hold__held",
+      "spec": {
+        "id": "goal-gateway-east__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Wo.g...##",
+          "#M...#..g#",
+          "##########",
+          "##########",
+          "#..#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "goal-gateway-east",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 15,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 336
+    },
+    {
+      "id": "goal-gateway-east__hold__stone",
+      "spec": {
+        "id": "goal-gateway-east__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Wo.g...##",
+          "#M...#..g#",
+          "##########",
+          "##########",
+          "#o.#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "goal-gateway-east",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 12,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 336
+    },
+    {
+      "id": "goal-gateway-east__hold__monster",
+      "spec": {
+        "id": "goal-gateway-east__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Wo.g...##",
+          "#M...#..g#",
+          "##########",
+          "##########",
+          "#m.#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "goal-gateway-east",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 12,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 336
+    },
+    {
+      "id": "goal-gateway-south__hold__held",
+      "spec": {
+        "id": "goal-gateway-south__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#WM##",
+          "#o..#",
+          "#...#",
+          "#g.##",
+          "#.###",
+          "#..##",
+          "#...#",
+          "##g##",
+          "#####",
+          "#####",
+          "#..##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 11
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "goal-gateway-south",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 15,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 576
+    },
+    {
+      "id": "goal-gateway-south__hold__stone",
+      "spec": {
+        "id": "goal-gateway-south__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#WM##",
+          "#o..#",
+          "#...#",
+          "#g.##",
+          "#.###",
+          "#..##",
+          "#...#",
+          "##g##",
+          "#####",
+          "#####",
+          "#o.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 11
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "goal-gateway-south",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 12,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 576
+    },
+    {
+      "id": "goal-gateway-south__hold__monster",
+      "spec": {
+        "id": "goal-gateway-south__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#WM##",
+          "#o..#",
+          "#...#",
+          "#g.##",
+          "#.###",
+          "#..##",
+          "#...#",
+          "##g##",
+          "#####",
+          "#####",
+          "#m.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 11
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "goal-gateway-south",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 12,
+      "profile": {
+        "effects": [
+          "push"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 576
+    },
+    {
+      "id": "withdraw-east__hold__held",
+      "spec": {
+        "id": "withdraw-east__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#W~o..g##",
+          "###...###",
+          "#########",
+          "#########",
+          "#..######",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 2,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "withdraw-east",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "push"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 8
+    },
+    {
+      "id": "withdraw-east__hold__stone",
+      "spec": {
+        "id": "withdraw-east__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#W~o..g##",
+          "###...###",
+          "#########",
+          "#########",
+          "#o.######",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 2,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "withdraw-east",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "push"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 8
+    },
+    {
+      "id": "withdraw-east__hold__monster",
+      "spec": {
+        "id": "withdraw-east__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#W~o..g##",
+          "###...###",
+          "#########",
+          "#########",
+          "#m.######",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 2,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "withdraw-east",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "push"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 8
+    },
+    {
+      "id": "withdraw-south__hold__held",
+      "spec": {
+        "id": "withdraw-south__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#M###",
+          "#~###",
+          "#o..#",
+          "#...#",
+          "#...#",
+          "#g###",
+          "#####",
+          "#####",
+          "#..##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "withdraw-south",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "push"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 11
+    },
+    {
+      "id": "withdraw-south__hold__stone",
+      "spec": {
+        "id": "withdraw-south__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#M###",
+          "#~###",
+          "#o..#",
+          "#...#",
+          "#...#",
+          "#g###",
+          "#####",
+          "#####",
+          "#o.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "withdraw-south",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "push"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 11
+    },
+    {
+      "id": "withdraw-south__hold__monster",
+      "spec": {
+        "id": "withdraw-south__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#M###",
+          "#~###",
+          "#o..#",
+          "#...#",
+          "#...#",
+          "#g###",
+          "#####",
+          "#####",
+          "#m.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "from": "withdraw-south",
+      "source": "cycle-32-scellement-releves.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change",
+          "push"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 11
+    },
+    {
+      "id": "swap-releases-gate-east__hold__held",
+      "spec": {
+        "id": "swap-releases-gate-east__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#.g..oZ~Mg#",
+          "###########",
+          "###########",
+          "#..########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-east",
+      "source": "cycle-33-scellement-contreparties.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "swap-releases-gate-east__hold__stone",
+      "spec": {
+        "id": "swap-releases-gate-east__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#.g..oZ~Mg#",
+          "###########",
+          "###########",
+          "#o.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-east",
+      "source": "cycle-33-scellement-contreparties.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "swap-releases-gate-east__hold__monster",
+      "spec": {
+        "id": "swap-releases-gate-east__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#.g..oZ~Mg#",
+          "###########",
+          "###########",
+          "#m.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-east",
+      "source": "cycle-33-scellement-contreparties.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "monster-piston-holds-platform__hold__held",
+      "spec": {
+        "id": "monster-piston-holds-platform__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "######.m###",
+          "###########",
+          "###########",
+          "#M...~..g##",
+          "###########",
+          "###########",
+          "###########",
+          "#..########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          },
+          {
+            "id": "remote",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 7,
+              "y": 2
+            },
+            "direction": "W",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 5,
+              "y": 5
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "monster-piston-holds-platform",
+      "source": "cycle-33-scellement-contreparties.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          1,
+          2
+        ],
+        "controller": 1
+      },
+      "ablationStates": 4
+    },
+    {
+      "id": "monster-piston-holds-platform__hold__stone",
+      "spec": {
+        "id": "monster-piston-holds-platform__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "######.m###",
+          "###########",
+          "###########",
+          "#M...~..g##",
+          "###########",
+          "###########",
+          "###########",
+          "#o.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          },
+          {
+            "id": "remote",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 7,
+              "y": 2
+            },
+            "direction": "W",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 5,
+              "y": 5
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "monster-piston-holds-platform",
+      "source": "cycle-33-scellement-contreparties.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 4
+    },
+    {
+      "id": "monster-piston-holds-platform__hold__monster",
+      "spec": {
+        "id": "monster-piston-holds-platform__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "######.m###",
+          "###########",
+          "###########",
+          "#M...~..g##",
+          "###########",
+          "###########",
+          "###########",
+          "#m.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          },
+          {
+            "id": "remote",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 7,
+              "y": 2
+            },
+            "direction": "W",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 5,
+              "y": 5
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "monster-piston-holds-platform",
+      "source": "cycle-33-scellement-contreparties.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 4
+    },
+    {
+      "id": "chorus-monster-gate__hold__held",
+      "spec": {
+        "id": "chorus-monster-gate__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "########",
+          "##Bg####",
+          "###m.###",
+          "##T#####",
+          "##.#####",
+          "##g#####",
+          "########",
+          "########",
+          "########",
+          "#..#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 10
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 10
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "chorus-monster-gate",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 5,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 4
+    },
+    {
+      "id": "chorus-monster-gate__hold__stone",
+      "spec": {
+        "id": "chorus-monster-gate__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "########",
+          "##Bg####",
+          "###m.###",
+          "##T#####",
+          "##.#####",
+          "##g#####",
+          "########",
+          "########",
+          "########",
+          "#o.#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 10
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 10
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "chorus-monster-gate",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 5,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 4
+    },
+    {
+      "id": "chorus-monster-gate__hold__monster",
+      "spec": {
+        "id": "chorus-monster-gate__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "########",
+          "##Bg####",
+          "###m.###",
+          "##T#####",
+          "##.#####",
+          "##g#####",
+          "########",
+          "########",
+          "########",
+          "#m.#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 10
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 10
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "chorus-monster-gate",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 5,
+      "profile": {
+        "effects": [
+          "song"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 4
+    },
+    {
+      "id": "pull-peer-west__hold__held",
+      "spec": {
+        "id": "pull-peer-west__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#gg.TB##",
+          "########",
+          "###~M.g#",
+          "########",
+          "########",
+          "#..#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 6
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-west",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "pull-peer-west__hold__stone",
+      "spec": {
+        "id": "pull-peer-west__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#gg.TB##",
+          "########",
+          "###~M.g#",
+          "########",
+          "########",
+          "#o.#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 6
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-west",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "pull-peer-west__hold__monster",
+      "spec": {
+        "id": "pull-peer-west__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#gg.TB##",
+          "########",
+          "###~M.g#",
+          "########",
+          "########",
+          "#m.#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 6
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-west",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "piston-into-contact-east__hold__held",
+      "spec": {
+        "id": "piston-into-contact-east__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "#W...m..g##",
+          "#####.#####",
+          "#####m#####",
+          "###########",
+          "###########",
+          "###########",
+          "#..########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 8
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "S"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 8
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "piston-into-contact-east",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "combat"
+        ],
+        "relayChanges": [
+          1,
+          2
+        ],
+        "controller": 1
+      },
+      "ablationStates": 3
+    },
+    {
+      "id": "piston-into-contact-south__hold__held",
+      "spec": {
+        "id": "piston-into-contact-south__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "##M#######",
+          "##.#######",
+          "##.#######",
+          "##m.m#####",
+          "##g#######",
+          "##########",
+          "##########",
+          "##########",
+          "##########",
+          "##########",
+          "#..#######",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 11
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 11
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "piston-into-contact-south",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "combat"
+        ],
+        "relayChanges": [
+          1,
+          2
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "piston-mirror-east__hold__held",
+      "spec": {
+        "id": "piston-mirror-east__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#####W.####",
+          "######~####",
+          "#####1.~g##",
+          "###########",
+          "###########",
+          "###########",
+          "#..########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 7
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 7
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "piston-mirror-east",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 2,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          1,
+          2
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "piston-mirror-east__hold__stone",
+      "spec": {
+        "id": "piston-mirror-east__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#####W.####",
+          "######~####",
+          "#####1.~g##",
+          "###########",
+          "###########",
+          "###########",
+          "#o.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 7
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 7
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "piston-mirror-east",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 2,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "piston-mirror-east__hold__monster",
+      "spec": {
+        "id": "piston-mirror-east__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#####W.####",
+          "######~####",
+          "#####1.~g##",
+          "###########",
+          "###########",
+          "###########",
+          "#m.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 7
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 7
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "piston-mirror-east",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 2,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "piston-mirror-west__hold__held",
+      "spec": {
+        "id": "piston-mirror-west__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "###########",
+          "###########",
+          "###g~.3####",
+          "#####~#####",
+          "#####.M####",
+          "###########",
+          "###########",
+          "#..########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 6,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "piston-mirror-west",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 2,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          1,
+          2
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "piston-mirror-west__hold__stone",
+      "spec": {
+        "id": "piston-mirror-west__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "###########",
+          "###########",
+          "###g~.3####",
+          "#####~#####",
+          "#####.M####",
+          "###########",
+          "###########",
+          "#o.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 6,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "piston-mirror-west",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 2,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "piston-mirror-west__hold__monster",
+      "spec": {
+        "id": "piston-mirror-west__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "###########",
+          "###########",
+          "###g~.3####",
+          "#####~#####",
+          "#####.M####",
+          "###########",
+          "###########",
+          "#m.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 6,
+              "y": 4
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "piston-mirror-west",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 2,
+      "profile": {
+        "effects": [
+          "reflect"
+        ],
+        "relayChanges": [
+          1
+        ],
+        "controller": 1
+      },
+      "ablationStates": 2
+    },
+    {
+      "id": "piston-peer-east__hold__held",
+      "spec": {
+        "id": "piston-peer-east__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#W.g####",
+          "########",
+          "#T~g####",
+          "########",
+          "########",
+          "#..#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 6
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 2,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "piston-peer-east",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 6
+    },
+    {
+      "id": "piston-peer-east__hold__stone",
+      "spec": {
+        "id": "piston-peer-east__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#W.g####",
+          "########",
+          "#T~g####",
+          "########",
+          "########",
+          "#o.#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 6
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 2,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "piston-peer-east",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 6
+    },
+    {
+      "id": "piston-peer-east__hold__monster",
+      "spec": {
+        "id": "piston-peer-east__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#W.g####",
+          "########",
+          "#T~g####",
+          "########",
+          "########",
+          "#m.#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 6
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 2,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "piston-peer-east",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 6
+    },
+    {
+      "id": "piston-peer-south__hold__held",
+      "spec": {
+        "id": "piston-peer-south__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#########",
+          "##B.g##M#",
+          "#######~#",
+          "#######g#",
+          "#########",
+          "#########",
+          "#########",
+          "#..######",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 8
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "S"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 8
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "piston-peer-south",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 6
+    },
+    {
+      "id": "piston-peer-south__hold__stone",
+      "spec": {
+        "id": "piston-peer-south__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#########",
+          "##B.g##M#",
+          "#######~#",
+          "#######g#",
+          "#########",
+          "#########",
+          "#########",
+          "#o.######",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 8
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "S"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 8
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "piston-peer-south",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 6
+    },
+    {
+      "id": "piston-peer-south__hold__monster",
+      "spec": {
+        "id": "piston-peer-south__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#########",
+          "##B.g##M#",
+          "#######~#",
+          "#######g#",
+          "#########",
+          "#########",
+          "#########",
+          "#m.######",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 8
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 2
+            },
+            "circuit": "lab-output",
+            "closedWhen": "pressed",
+            "direction": "S"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 8
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "lab-output",
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "from": "piston-peer-south",
+      "source": "cycle-33-scellement-frontiere.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 4,
+      "profile": {
+        "effects": [
+          "platform_change"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 6
+    },
+    {
+      "id": "pull-peer-east-turned-goal__hold__held",
+      "spec": {
+        "id": "pull-peer-east-turned-goal__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "##BT.gg#",
+          "########",
+          "#..M~###",
+          "#g######",
+          "########",
+          "########",
+          "#..#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 7
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 7
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-east-turned-goal",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "pull-peer-east-turned-goal__hold__stone",
+      "spec": {
+        "id": "pull-peer-east-turned-goal__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "##BT.gg#",
+          "########",
+          "#..M~###",
+          "#g######",
+          "########",
+          "########",
+          "#o.#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 7
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 7
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-east-turned-goal",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "pull-peer-east-turned-goal__hold__monster",
+      "spec": {
+        "id": "pull-peer-east-turned-goal__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "##BT.gg#",
+          "########",
+          "#..M~###",
+          "#g######",
+          "########",
+          "########",
+          "#m.#####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 7
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 3
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 7
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-east-turned-goal",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "pull-peer-guarded-north__hold__held",
+      "spec": {
+        "id": "pull-peer-guarded-north__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#g###",
+          "#g###",
+          "#.#~#",
+          "#T#M#",
+          "#B#.#",
+          "###g#",
+          "#####",
+          "#####",
+          "#..##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-guarded-north",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "pull-peer-guarded-north__hold__stone",
+      "spec": {
+        "id": "pull-peer-guarded-north__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#g###",
+          "#g###",
+          "#.#~#",
+          "#T#M#",
+          "#B#.#",
+          "###g#",
+          "#####",
+          "#####",
+          "#o.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-guarded-north",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "pull-peer-guarded-north__hold__monster",
+      "spec": {
+        "id": "pull-peer-guarded-north__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#g###",
+          "#g###",
+          "#.#~#",
+          "#T#M#",
+          "#B#.#",
+          "###g#",
+          "#####",
+          "#####",
+          "#m.##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 9
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 5
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 9
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "pull-peer-guarded-north",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 6,
+      "profile": {
+        "effects": [
+          "pull"
+        ],
+        "relayChanges": [
+          2
+        ],
+        "controller": 2
+      },
+      "ablationStates": 12
+    },
+    {
+      "id": "swap-releases-gate-west__hold__held",
+      "spec": {
+        "id": "swap-releases-gate-west__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#gM~Zo..g.#",
+          "###########",
+          "###########",
+          "#..########",
+          "###########"
+        ],
+        "facing": "W",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-west",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "swap-releases-gate-west__hold__stone",
+      "spec": {
+        "id": "swap-releases-gate-west__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#gM~Zo..g.#",
+          "###########",
+          "###########",
+          "#o.########",
+          "###########"
+        ],
+        "facing": "W",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-west",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "swap-releases-gate-west__hold__monster",
+      "spec": {
+        "id": "swap-releases-gate-west__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#gM~Zo..g.#",
+          "###########",
+          "###########",
+          "#m.########",
+          "###########"
+        ],
+        "facing": "W",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "W"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-west",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 7,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "swap-releases-gate-turn__hold__held",
+      "spec": {
+        "id": "swap-releases-gate-turn__hold__held",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#....oZ~Mg#",
+          "##g########",
+          "###########",
+          "###########",
+          "#..########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-turn",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "held",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 8,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "swap-releases-gate-turn__hold__stone",
+      "spec": {
+        "id": "swap-releases-gate-turn__hold__stone",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#....oZ~Mg#",
+          "##g########",
+          "###########",
+          "###########",
+          "#o.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-turn",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "stone",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 8,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    },
+    {
+      "id": "swap-releases-gate-turn__hold__monster",
+      "spec": {
+        "id": "swap-releases-gate-turn__hold__monster",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#....oZ~Mg#",
+          "##g########",
+          "###########",
+          "###########",
+          "#m.########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "lab-output",
+            "color": 14,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "circuit": "lab-output",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          }
+        ],
+        "platforms": []
+      },
+      "from": "swap-releases-gate-turn",
+      "source": "cycle-33-scellement-partenaires.json",
+      "variant": "monster",
+      "producer": "hold",
+      "relay": "lab-output",
+      "authorCost": 8,
+      "profile": {
+        "effects": [
+          "push",
+          "swap"
+        ],
+        "relayChanges": [
+          4
+        ],
+        "controller": 4
+      },
+      "ablationStates": 36
+    }
+  ],
+  "nativePreselection": [
+    "single-load__hold__held",
+    "relay-two-travellers__hold__stone",
+    "vertical-holder__hold__monster",
+    "wizard-crossing-east__hold__held",
+    "wizard-crossing-south__hold__stone",
+    "bard-crossing-east__hold__held",
+    "bard-crossing-south__hold__stone",
+    "chorus-monster-gate__hold__monster",
+    "monster-holds-gate__hold__held",
+    "piston-mirror-east__hold__stone",
+    "piston-mirror-west__hold__monster",
+    "withdraw-east__hold__held",
+    "withdraw-south__hold__stone",
+    "swap-releases-gate-east__hold__held",
+    "swap-releases-gate-west__hold__stone",
+    "swap-releases-gate-turn__hold__monster",
+    "monster-piston-holds-platform__hold__held",
+    "piston-peer-east__hold__stone",
+    "piston-peer-south__hold__monster",
+    "pull-peer-west__hold__held"
+  ]
+}
