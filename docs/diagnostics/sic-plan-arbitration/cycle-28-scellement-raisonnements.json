@@ -1,0 +1,212 @@
+{
+  "reference": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 112,
+    "activeTimeMs": 45000,
+    "source": "matched_comparison"
+  },
+  "population": {
+    "count": 1000000,
+    "localCertified": 116,
+    "localWithTwoRoutes": 96,
+    "families": 1024,
+    "minCost": 52,
+    "maxCost": 91,
+    "digest": "32df0390950d25dd11168552be49b7736332819a02824540ba5cc2cc0c7176c1"
+  },
+  "sealSha256": "eb7f5e10bf40680b4f19416d70805da24c40462a5826526f52e0de797f9e3c37",
+  "cases": [
+    {
+      "id": "single-0",
+      "group": "local",
+      "family": "single",
+      "witnessOperations": 13,
+      "alternatives": [
+        null,
+        13
+      ]
+    },
+    {
+      "id": "single-1",
+      "group": "local",
+      "family": "single",
+      "witnessOperations": 13,
+      "alternatives": [
+        13,
+        null
+      ]
+    },
+    {
+      "id": "parallel-0",
+      "group": "local",
+      "family": "parallel",
+      "witnessOperations": 13,
+      "alternatives": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "parallel-1",
+      "group": "local",
+      "family": "parallel",
+      "witnessOperations": 13,
+      "alternatives": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "chain-0",
+      "group": "reserve",
+      "family": "rival>rival>rival>single/000",
+      "witnessOperations": 52,
+      "choices": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "changedLinks": 3
+    },
+    {
+      "id": "chain-1",
+      "group": "reserve",
+      "family": "expiry>rival>rival>serial/100",
+      "witnessOperations": 58,
+      "choices": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        13,
+        13,
+        13,
+        19
+      ],
+      "changedLinks": 3
+    },
+    {
+      "id": "chain-2",
+      "group": "reserve",
+      "family": "handoff>rival>rival>single/010",
+      "witnessOperations": 58,
+      "choices": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "costs": [
+        13,
+        19,
+        13,
+        13
+      ],
+      "changedLinks": 3
+    },
+    {
+      "id": "chain-3",
+      "group": "reserve",
+      "family": "parallel>rival>rival>serial/110",
+      "witnessOperations": 64,
+      "choices": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "costs": [
+        15,
+        16,
+        13,
+        20
+      ],
+      "changedLinks": 3
+    },
+    {
+      "id": "chain-4",
+      "group": "reserve",
+      "family": "parallel>parallel>rival>single/001",
+      "witnessOperations": 52,
+      "choices": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "costs": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "changedLinks": 3
+    },
+    {
+      "id": "chain-5",
+      "group": "reserve",
+      "family": "rival>parallel>rival>serial/101",
+      "witnessOperations": 62,
+      "choices": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "costs": [
+        13,
+        15,
+        13,
+        21
+      ],
+      "changedLinks": 3
+    },
+    {
+      "id": "chain-6",
+      "group": "reserve",
+      "family": "expiry>parallel>rival>single/011",
+      "witnessOperations": 55,
+      "choices": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "costs": [
+        15,
+        13,
+        13,
+        14
+      ],
+      "changedLinks": 3
+    },
+    {
+      "id": "chain-7",
+      "group": "reserve",
+      "family": "handoff>parallel>rival>serial/111",
+      "witnessOperations": 66,
+      "choices": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "costs": [
+        14,
+        17,
+        13,
+        22
+      ],
+      "changedLinks": 3
+    }
+  ]
+}

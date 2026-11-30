@@ -1,0 +1,275 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+
+const ports = [0, 1];
+const directions = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+const point = (x, y) => y * 20 + x;
+const fork = [point(5, 7), point(5, 11)];
+const bridge = [point(9, 7), point(9, 11)];
+const start = point(4, 9);
+const goal = point(13, 9);
+const set = (bits, port) => bits | 1 << port;
+const has = (bits, port) => Boolean(bits & 1 << port);
+const none = Object.freeze({ due: 0, life: 0, open: false });
+const stampDigest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+// Independent proof obligations. They have no dependency on the SIC vocabulary.
+// A rule turns the observation of a trigger into a scheduled permission,
+// possibly requiring or invalidating facts established by another rule.
+const rule = (trigger, port, delay, life, requires = [], cancels = []) =>
+  ({ trigger, port, delay, life, requires, cancels });
+
+export function* reasoningPrograms() {
+  for (const family of ['single', 'rival', 'serial', 'parallel', 'handoff', 'expiry']) {
+    for (let delay = 1; delay <= 4; delay++) {
+      for (let lag = 1; lag <= 3; lag++) for (const law of ports) {
+        const other = 1 - law;
+        const life = family === 'expiry' ? 4 + lag : 0;
+        const first = rule(law, law, delay, life);
+        const second = rule(other, other, delay + lag, 0);
+        const clauses = {
+          single: [first],
+          rival: [rule(0, law, delay, 0, [], [other]), rule(1, other, delay + lag, 0, [], [law])],
+          serial: [rule(other, other, delay + lag, 0, [law])],
+          parallel: [first, second],
+          handoff: [first, rule(other, other, delay + lag, 0, [law], [law])],
+          expiry: [first, second],
+        }[family];
+        yield { family, law, clauses };
+      }
+    }
+  }
+}
+
+export function programKey({ clauses }) {
+  // Source and target names are fixed by their roles in the public action graph.
+  return JSON.stringify([...clauses].sort((a, b) => a.trigger - b.trigger || a.port - b.port));
+}
+
+const floor = new Set();
+for (let x = 4; x <= 12; x++) {
+  floor.add(point(x, 7));
+  floor.add(point(x, 11));
+}
+for (let y = 7; y <= 11; y++) {
+  floor.add(point(4, y));
+  floor.add(point(12, y));
+}
+floor.add(goal);
+
+function begin() {
+  return { at: start, seen: 0, gates: [none, none], used: null, done: false, dead: false };
+}
+
+function tick(gate) {
+  if (gate.due > 0) return gate.due === 1 ? { ...gate, due: 0, open: true } : { ...gate, due: gate.due - 1 };
+  if (gate.open && gate.life > 0) return gate.life === 1 ? none : { ...gate, life: gate.life - 1 };
+  return gate;
+}
+
+export function transition(program, state, actionId, blockedPorts = []) {
+  if (state.done || state.dead) return state;
+  const [dx, dy] = directions[actionId - 1];
+  const requested = state.at + dx + 20 * dy;
+  const port = bridge.indexOf(requested);
+  const at = floor.has(requested) && (port < 0 || state.gates[port].open) ? requested : state.at;
+  const gates = state.gates.map(tick);
+  let seen = state.seen;
+  const trigger = fork.indexOf(at);
+  if (trigger >= 0 && at !== state.at && !has(seen, trigger)) {
+    for (const { trigger: source, port, delay, life, requires, cancels } of program.clauses) {
+      if (trigger !== source || blockedPorts.includes(port) || !requires.every(prerequisite => has(seen, prerequisite))) continue;
+      for (const cancelled of cancels) gates[cancelled] = none;
+      gates[port] = { due: delay, life, open: delay === 0 };
+    }
+    seen = set(seen, trigger);
+  }
+  const standing = bridge.indexOf(at);
+  return { at, seen, gates, used: standing >= 0 ? standing : state.used,
+    done: at === goal, dead: standing >= 0 && !gates[standing].open };
+}
+
+export function shortest(program, blockedPorts = [], cap = 56) {
+  const first = begin();
+  const key = s => JSON.stringify([s.at, s.seen, s.gates]);
+  const visited = new Set([key(first)]);
+  const queue = [{ state: first, path: [] }];
+  for (let i = 0; i < queue.length; i++) {
+    const { state, path } = queue[i];
+    if (state.done) return { path, expanded: i };
+    if (path.length >= cap) continue;
+    for (const action of [1, 2, 3, 4]) {
+      const next = transition(program, state, action, blockedPorts);
+      const identity = key(next);
+      if (next.dead || visited.has(identity)) continue;
+      visited.add(identity);
+      queue.push({ state: next, path: [...path, action] });
+    }
+  }
+  return null;
+}
+
+function render(state, stage) {
+  const frame = Array.from({ length: 64 }, () => Array(64).fill(4));
+  const fill = (cell, stencil) => {
+    const x = 2 + cell % 20 * 3, y = 2 + Math.floor(cell / 20) * 3;
+    for (const [dy, row] of stencil.entries()) for (const [dx, color] of row.entries()) {
+      if (color !== null) frame[y + dy][x + dx] = color;
+    }
+  };
+  const square = color => Array.from({ length: 3 }, () => Array(3).fill(color));
+  for (const cell of floor) fill(cell, square(3));
+  for (const port of ports) {
+    const accent = port === 0 ? 10 : 12;
+    fill(bridge[port], square(9));
+    fill(bridge[port], state.gates[port].open
+      ? [[7, 7, 7], [7, accent, 7], [7, 7, 7]]
+      : [[7, null, 7], [null, accent, null], [7, null, 7]]);
+    fill(fork[port], [[3, 7, 3], [7, has(state.seen, port) ? 7 : accent, 7], [3, 7, 3]]);
+  }
+  fill(goal, square(11));
+  for (let ordinal = 0; ordinal <= stage; ordinal++) fill(point(3 + ordinal, 5), square(5));
+  fill(state.at, [[null, 8, null], [8, 8, 0], [null, 8, null]]);
+  return frame;
+}
+
+export function playReasoningWorld(program) {
+  const stages = program.stages ?? [program];
+  const entry = () => ({ stage: 0, required: null, body: begin() });
+  let state = entry();
+  const history = [];
+  const observe = () => {
+    const frame = render(state.body, state.stage);
+    return { gameCode: 'LAB1', frame, frames: [frame], state: state.body.done ? 'WIN' : state.body.dead ? 'GAME_OVER' : 'NOT_FINISHED',
+      availableActionIds: [1, 2, 3, 4], canUndo: history.length > 0, canSelectLevel: true,
+      level: 1, levelCount: 1, levelsCompleted: Number(state.body.done), defaultFps: 10 };
+  };
+  return {
+    observe,
+    step(id) {
+      if (!state.body.done && !state.body.dead) {
+        history.push(state);
+        const { stage, required } = state;
+        const body = transition(stages[stage], state.body, id, required === null ? [] : [1 - required]);
+        state = body.done && stage + 1 < stages.length
+          ? { stage: stage + 1, required: body.used ^ program.links[stage], body: begin() }
+          : { ...state, body };
+      }
+      return observe();
+    },
+    undo() { state = history.pop() ?? state; return observe(); },
+    reset() { state = entry(); history.length = 0; return observe(); },
+  };
+}
+
+export function qualifyReasoningProgram(program) {
+  const winning = shortest(program);
+  if (!winning) return null;
+  const alternatives = ports.map(port => shortest(program, [port])?.path.length ?? null);
+  assert.equal(shortest(program, ports), null, 'Win bypasses the effects');
+  let state = begin(), beforeOpening = null;
+  const world = playReasoningWorld(program);
+  const initial = stampDigest(world.observe().frame);
+  let previous = initial;
+  for (const [ordinal, action] of winning.path.entries()) {
+    const next = transition(program, state, action);
+    const shown = stampDigest(world.step(action).frame);
+    if (!beforeOpening && next.gates.some((gate, port) => gate.open && !state.gates[port].open)) {
+      assert.notEqual(shown, previous, 'Missed public effect');
+      const opened = next.gates.findIndex((gate, port) => gate.open && !state.gates[port].open);
+      assert.ok(state.gates[opened].due > 0, 'Effect was immediate');
+      assert.equal(stampDigest(world.undo().frame), previous, 'Undo fails to restore the previous public facts');
+      assert.equal(stampDigest(world.step(action).frame), shown, 'Redo fails to recover the scheduled effect');
+      beforeOpening = { ordinal: ordinal + 1, opened, previous, shown };
+    }
+    previous = shown;
+    state = next;
+  }
+  assert.equal(world.observe().levelsCompleted, 1);
+  assert.equal(stampDigest(world.reset().frame), initial, 'Reset carried a later fact');
+  assert.ok(beforeOpening);
+  return { nominal: winning.path.length, alternatives, firstOpening: beforeOpening.ordinal,
+    opened: beforeOpening.opened, initial, undoRestoresPending: true, resetClearsPermissions: true };
+}
+
+export function buildReasoningLibrary() {
+  const seen = new Set();
+  const library = [];
+  for (const program of reasoningPrograms()) {
+    const key = programKey(program);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const certificate = qualifyReasoningProgram(program);
+    if (!certificate) continue;
+    const routes = ports.map(port => shortest(program, [1 - port])?.path ?? null);
+    library.push({ program, certificate, routes });
+  }
+  return library;
+}
+
+// Mixed-radix enumeration visits each ordered program and link word at most
+// once when the stride is coprime with the size of the grammar.
+export function* certifiedChains(library, count, budget) {
+  const forks = library.flatMap(({ routes }, index) => routes.every(Boolean) ? [index] : []);
+  const leaves = library.flatMap(({ routes }, index) => routes.filter(Boolean).length === 1 ? [index] : []);
+  const capacity = forks.length ** 3 * leaves.length * 8;
+  let a = capacity, b = 104729;
+  while (b !== 0) [a, b] = [b, a % b];
+  assert.ok(count <= capacity && a === 1);
+  for (let ordinal = 0, retained = 0; ordinal < capacity && retained < count; ordinal++) {
+    let code = ordinal * 104729 % capacity;
+    const linkWord = code % 8;
+    code = Math.floor(code / 8);
+    const leaf = leaves[code % leaves.length];
+    code = Math.floor(code / leaves.length);
+    const stages = [];
+    for (let i = 0; i < 3; i++) {
+      stages.push(forks[code % forks.length]);
+      code = Math.floor(code / forks.length);
+    }
+    stages.push(leaf);
+    const links = [linkWord & 1, linkWord >> 1 & 1, linkWord >> 2 & 1];
+    // Regress the required choice from the sole valid terminal route.
+    // Flipping any single link invalidates that early choice.
+    const choices = [0, 0, 0, Number(library[leaf].routes[1] !== null)];
+    for (let i = 2; i >= 0; i--) choices[i] = choices[i + 1] ^ links[i];
+    const costs = stages.map((index, i) => library[index].routes[choices[i]].length);
+    const total = costs.reduce((sum, cost) => sum + cost, 0);
+    if (total > budget) continue;
+    retained++;
+    yield { ordinal, stages, links, choices, costs, total };
+  }
+}
+
+export function verifyChain(library, chain) {
+  const stages = chain.stages.map(index => library[index].program);
+  const world = playReasoningWorld({ stages, links: chain.links });
+  const initial = stampDigest(world.observe().frame);
+  const path = chain.stages.flatMap((index, i) => library[index].routes[chain.choices[i]]);
+  assert.equal(path.length, chain.total);
+  let previous = initial;
+  for (const [i, action] of path.entries()) {
+    const after = stampDigest(world.step(action).frame);
+    if (i + 1 === chain.costs[0]) {
+      assert.notEqual(after, previous);
+      assert.equal(stampDigest(world.undo().frame), previous);
+      assert.equal(stampDigest(world.step(action).frame), after);
+    }
+    previous = after;
+  }
+  assert.equal(world.observe().levelsCompleted, 1);
+  assert.equal(stampDigest(world.reset().frame), initial);
+  for (const slot of chain.links.keys()) {
+    const links = chain.links.map((link, i) => i === slot ? 1 - link : link);
+    const rival = playReasoningWorld({ stages, links });
+    assert.equal(stampDigest(rival.observe().frame), initial);
+    for (const action of path) rival.step(action);
+    assert.equal(rival.observe().levelsCompleted, 0, 'The old proof survived a changed dependency');
+    const choices = chain.choices.map((port, i) => i <= slot ? 1 - port : port);
+    rival.reset();
+    for (const [i, index] of chain.stages.entries())
+      for (const action of library[index].routes[choices[i]]) rival.step(action);
+    assert.equal(rival.observe().levelsCompleted, 1, 'The alternative proof does not discharge its goal');
+  }
+  return { initial, changedLinks: 3, undoRestoresScope: true, resetClearsPermissions: true };
+}
