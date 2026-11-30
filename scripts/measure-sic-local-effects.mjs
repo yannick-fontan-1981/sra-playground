@@ -10,7 +10,7 @@ import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 const [mode, output, input, id] = process.argv.slice(2);
 assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics',
   'qualify-local-control', 'qualify-hazards', 'qualify-frontier', 'qualify-anchors',
-  'qualify-targeted', 'qualify-final-link', 'replay'].includes(mode) && output);
+  'qualify-targeted', 'qualify-final-link', 'qualify-peer-variants', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -510,6 +510,31 @@ async function qualifyFinalLink() {
   await qualify(suite, supportBudget, { scope: 'final-link' }, true);
 }
 
+async function qualifyPeerVariants() {
+  const west = ['########', '#gg.TB##', '########', '###~M.g#', '########'];
+  const transpose = Array.from({ length: west[0].length }, (_, x) => west.map(row => row[x]).join(''));
+  const closing = (button, at, direction) => {
+    const devices = plate(button, at, direction);
+    devices.gates[0].closedWhen = 'pressed';
+    return devices;
+  };
+  const suite = [
+    witness('pull-peer-east-turned-goal', 'pull-east-with-a-turned-goal',
+      ['########', '##BT.gg#', '########', '#..M~###', '#g######', '########'],
+      ['pull:hero'], plate({ x: 5, y: 1 }, { x: 2, y: 3 }, 'E')),
+    witness('pull-peer-guarded-north', 'pull-north-with-a-guard', transpose,
+      ['pull:hero'], plate({ x: 1, y: 2 }, { x: 3, y: 5 }, 'N')),
+    witness('swap-releases-gate-west', 'exchange-then-release-west',
+      ['###########', '#gM~Zo..g.#', '###########'], ['swap_hero'], {
+        ...closing({ x: 4, y: 1 }, { x: 7, y: 1 }, 'W'), facing: 'W',
+      }),
+    witness('swap-releases-gate-turn', 'exchange-then-release-around-corner',
+      ['###########', '#....oZ~Mg#', '##g########', '###########'], ['swap_hero'],
+      closing({ x: 6, y: 1 }, { x: 3, y: 1 }, 'E')),
+  ];
+  await qualify(suite, supportBudget, { scope: 'peer-variants' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -589,4 +614,5 @@ else if (mode === 'qualify-frontier') await qualifyFrontier();
 else if (mode === 'qualify-anchors') await qualifyAnchors();
 else if (mode === 'qualify-targeted') await qualifyTargeted();
 else if (mode === 'qualify-final-link') await qualifyFinalLink();
+else if (mode === 'qualify-peer-variants') await qualifyPeerVariants();
 else await replay();

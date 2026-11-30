@@ -1,0 +1,201 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "peer-variants",
+  "cases": [
+    {
+      "spec": {
+        "id": "pull-peer-east-turned-goal",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "##BT.gg#",
+          "########",
+          "#..M~###",
+          "#g######",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 3
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "E"
+          }
+        ]
+      },
+      "stratum": "pull-east-with-a-turned-goal",
+      "witness": 7,
+      "contrasts": {
+        "pull:hero": {
+          "status": "bounded_exhausted",
+          "expanded": 3,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "pull-peer-guarded-north",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#g###",
+          "#g###",
+          "#.#~#",
+          "#T#M#",
+          "#B#.#",
+          "###g#",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 5
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "stratum": "pull-north-with-a-guard",
+      "witness": 6,
+      "contrasts": {
+        "pull:hero": {
+          "status": "bounded_exhausted",
+          "expanded": 3,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "swap-releases-gate-west",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#gM~Zo..g.#",
+          "###########"
+        ],
+        "facing": "W",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "exchange-then-release-west",
+      "witness": 7,
+      "contrasts": {
+        "swap_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 16,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "swap-releases-gate-turn",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#....oZ~Mg#",
+          "##g########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "E"
+          }
+        ]
+      },
+      "stratum": "exchange-then-release-around-corner",
+      "witness": 8,
+      "contrasts": {
+        "swap_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 16,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}
