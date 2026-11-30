@@ -85,6 +85,15 @@ export function linkedSpec(program, side) {
     rows: rows.map(row => row.join('')), circuits, gates, mirrors };
 }
 
+export function mirrorLinkedSpec(spec) {
+  const reflect = ({ x, y }) => ({ x: 19 - x, y });
+  const direction = value => value.replace(/[EW]/g, character => character === 'E' ? 'W' : 'E');
+  return { ...spec, rows: spec.rows.map(row => [...row].reverse().join('')),
+    circuits: spec.circuits.map(circuit => ({ ...circuit, buttons: circuit.buttons.map(reflect) })),
+    gates: spec.gates.map(gate => ({ ...gate, at: reflect(gate.at), direction: direction(gate.direction) })),
+    mirrors: spec.mirrors.map(mirror => ({ ...mirror, at: reflect(mirror.at), facing: direction(mirror.facing) })) };
+}
+
 export function causalEvaluation(program, on, fault) {
   let previous = on ? 1 : 0;
   const readings = [];

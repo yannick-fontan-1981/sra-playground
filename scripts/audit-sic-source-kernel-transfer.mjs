@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import ts from 'typescript';
-import { causalEvaluation, linkedSpec, programAt } from './sic-linked-cascade-worlds.mjs';
+import { causalEvaluation, linkedSpec, mirrorLinkedSpec, programAt } from './sic-linked-cascade-worlds.mjs';
 import { playLinkedPublicPolicy } from './sic-linked-public-policy.mjs';
 import { playSynthesizedPolicy, synthesizePublicPair } from './sic-public-hypothesis-policy.mjs';
 
@@ -59,17 +59,6 @@ function removeRelay(spec, relay) {
   const circuits = [...spec.circuits, { id: 'unreachable', color: 10, buttons: [{ x: 0, y: 19 }] }];
   const gates = spec.gates.map(gate => gate.circuit === 'relay-' + relay ? { ...gate, circuit: 'unreachable' } : gate);
   return { ...spec, rows, circuits, gates };
-}
-
-function mirrorLayout(spec) {
-  const point = ({ x, y }) => ({ x: 19 - x, y });
-  const direction = value => value?.replace(/[EW]/g, character => character === 'E' ? 'W' : 'E');
-  return {
-    ...spec, rows: spec.rows.map(row => [...row].reverse().join('')),
-    circuits: spec.circuits.map(circuit => ({ ...circuit, buttons: circuit.buttons.map(point) })),
-    gates: spec.gates.map(gate => ({ ...gate, at: point(gate.at), direction: direction(gate.direction) })),
-    mirrors: spec.mirrors.map(mirror => ({ ...mirror, at: point(mirror.at), facing: direction(mirror.facing) })),
-  };
 }
 
 function selectionAt(core, x, y) {
@@ -137,7 +126,7 @@ async function auditInference() {
   for (const game of games) {
     const { core, Session, roles, digest: engineSourceSha256 } = await originalRuleKernel(game);
     for (const program of [design[1], design[8]]) for (const mirror of [false, true]) {
-      const twins = [0, 1].map(side => syntheticLayout(program, side, roles)).map(spec => mirror ? mirrorLayout(spec) : spec);
+      const twins = [0, 1].map(side => syntheticLayout(program, side, roles)).map(spec => mirror ? mirrorLinkedSpec(spec) : spec);
       const policy = synthesizePublicPair(core, twins.map(spec => core.compileLevel(spec)), bounds);
       const observations = policy.status === 'solved' ? twins.map(spec =>
         playSynthesizedPolicy(openWorld(Session, spec), policy, bounds.budget)) : [];

@@ -21,7 +21,7 @@ const steps = [];
 let state = core.initialState(model);
 const history = [];
 let recovery = 0;
-for (const [index, command] of result.issued.entries()) {
+function applyRecoveries(index) {
   while (result.recoveries[recovery]?.at === index) {
     const item = result.recoveries[recovery++];
     assert.equal(hash(core.renderWorld(model, state)), item.before);
@@ -33,6 +33,9 @@ for (const [index, command] of result.issued.entries()) {
     }
     assert.equal(hash(core.renderWorld(model, state)), item.after);
   }
+}
+for (const [index, command] of result.issued.entries()) {
+  applyRecoveries(index);
   assert.equal(hash(core.renderWorld(model, state)), command.before);
   const detail = core.stepDetailed(model, state, command.id, command.data ?? undefined);
   if (JSON.stringify(detail.state) !== JSON.stringify(state) && !detail.blockedMirrorIndices?.length) history.push(state);
@@ -50,6 +53,9 @@ for (const [index, command] of result.issued.entries()) {
     activeRole: state.heroes[state.active].kind, controller: controller.at.x + ',' + controller.at.y,
     peer: peer.at.x + ',' + peer.at.y, pistonCount: detail.phases.filter(phase => phase.kind === 'piston').length });
 }
+applyRecoveries(result.issued.length);
+assert.equal(recovery, result.recoveries.length);
+assert.equal(state.complete, result.won);
 const data = { reference: reference ?? null, budget, depth, side, ordinal, first, won: result.won,
   operations: result.operations, recoveryCount: result.recoveries.length, reason: result.reason,
   trace: result.trace, steps };

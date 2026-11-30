@@ -1,0 +1,762 @@
+{
+  "engineReference": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "engineCandidate": "a49b78d2d268212aa313961734ff2920ec95b1f3",
+  "budget": {
+    "actions": 48,
+    "activeTimeMs": 60000,
+    "source": "matched_comparison"
+  },
+  "officialLevelsPlayed": 0,
+  "results": {
+    "candidateWins": 8,
+    "referenceWins": 0,
+    "pairedWorlds": 8
+  },
+  "lab": [
+    {
+      "depth": 1,
+      "side": 0,
+      "ordinal": 0,
+      "reference": {
+        "first": {
+          "rightContact": 6
+        },
+        "won": false,
+        "operations": 42,
+        "recoveryCount": 0,
+        "reason": "level_active_time_budget",
+        "trace": "df2f5dfc78ec8c1e9de1794e46419364a4b8671983d7b539884308ee78819af1"
+      },
+      "candidate": {
+        "first": {
+          "leftContact": 12,
+          "arrival": 12,
+          "arrivalConsumed": 16
+        },
+        "won": true,
+        "operations": 20,
+        "recoveryCount": 0,
+        "reason": "target_levels_completed",
+        "trace": "2a6a8b5bf0135b5f39c16a46180bfffdc2f9463bc556777d50ffb431dc56b5a8"
+      },
+      "candidateHandoff": [
+        {
+          "turn": 12,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "compare_element_responses",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 3
+        },
+        {
+          "turn": 13,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 14,
+          "action": 1,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 15,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 16,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 17,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 18,
+          "action": 1,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 19,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 20,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "3,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        }
+      ]
+    },
+    {
+      "depth": 1,
+      "side": 1,
+      "ordinal": 0,
+      "reference": {
+        "first": {
+          "rightContact": 6,
+          "arrival": 6
+        },
+        "won": false,
+        "operations": 39,
+        "recoveryCount": 0,
+        "reason": "level_active_time_budget",
+        "trace": "62af12200774fe5f8711c52c07775db8331e55ca76d1cf233bf825f36745f974"
+      },
+      "candidate": {
+        "first": {
+          "leftContact": 12,
+          "rightContact": 31,
+          "arrival": 31,
+          "arrivalConsumed": 33
+        },
+        "won": true,
+        "operations": 35,
+        "recoveryCount": 0,
+        "reason": "target_levels_completed",
+        "trace": "689145655d2c48da797df69ed1d18aa4ac79747ea94f035110652d8879924a35"
+      },
+      "candidateHandoff": [
+        {
+          "turn": 31,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "compare_element_responses",
+          "activeRole": "warrior",
+          "controller": "4,2",
+          "peer": "8,2",
+          "pistonCount": 3
+        },
+        {
+          "turn": 32,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "4,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 33,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "4,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 34,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "4,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 35,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "3,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        }
+      ]
+    },
+    {
+      "depth": 3,
+      "side": 0,
+      "ordinal": 9473,
+      "reference": {
+        "first": {
+          "leftContact": 17,
+          "arrival": 17,
+          "rightContact": 28
+        },
+        "won": false,
+        "operations": 40,
+        "recoveryCount": 0,
+        "reason": "level_active_time_budget",
+        "trace": "8b9c988bffd0dc81bbf338dd1a43902ecb6c899e885a1dba610397d23c529c1d"
+      },
+      "candidate": {
+        "first": {
+          "leftContact": 12,
+          "arrival": 12,
+          "arrivalConsumed": 16
+        },
+        "won": true,
+        "operations": 20,
+        "recoveryCount": 0,
+        "reason": "target_levels_completed",
+        "trace": "03ac3517fa632fb766ab64224d81b6464f09972ee094f1884a0ebe934a1cacec"
+      },
+      "candidateHandoff": [
+        {
+          "turn": 12,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "compare_element_responses",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 7
+        },
+        {
+          "turn": 13,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 14,
+          "action": 1,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 15,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 16,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 17,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 18,
+          "action": 1,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 19,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 20,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "3,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        }
+      ]
+    },
+    {
+      "depth": 3,
+      "side": 1,
+      "ordinal": 173,
+      "reference": {
+        "first": {
+          "leftContact": 17,
+          "rightContact": 24,
+          "arrival": 24
+        },
+        "won": false,
+        "operations": 41,
+        "recoveryCount": 0,
+        "reason": "level_active_time_budget",
+        "trace": "c77e951b6f7747921cd0c7b517fd505badcaddcb27d0ea0068398abecc995510"
+      },
+      "candidate": {
+        "first": {
+          "leftContact": 12,
+          "rightContact": 31,
+          "arrival": 31,
+          "arrivalConsumed": 33
+        },
+        "won": true,
+        "operations": 35,
+        "recoveryCount": 0,
+        "reason": "target_levels_completed",
+        "trace": "778aa564c32e033fa755f77187cadd927cbd7c6019cc94a4925f362a79dae717"
+      },
+      "candidateHandoff": [
+        {
+          "turn": 31,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "compare_element_responses",
+          "activeRole": "warrior",
+          "controller": "4,2",
+          "peer": "8,2",
+          "pistonCount": 7
+        },
+        {
+          "turn": 32,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "4,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 33,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "4,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 34,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "4,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 35,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "3,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        }
+      ]
+    },
+    {
+      "depth": 6,
+      "side": 0,
+      "ordinal": 0,
+      "reference": {
+        "first": {
+          "leftContact": 29,
+          "arrival": 29,
+          "rightContact": 40
+        },
+        "won": false,
+        "operations": 44,
+        "recoveryCount": 0,
+        "reason": "level_active_time_budget",
+        "trace": "24f3e27eb4ec29498932f7866536949a07503f7202efd3c842be6811140b5a8b"
+      },
+      "candidate": {
+        "first": {
+          "leftContact": 12,
+          "arrival": 12,
+          "arrivalConsumed": 16
+        },
+        "won": true,
+        "operations": 20,
+        "recoveryCount": 0,
+        "reason": "target_levels_completed",
+        "trace": "355ae68a9c83d173285c275fa37f1759f8040b9d2d47e319d87a57cd8e2915e3"
+      },
+      "candidateHandoff": [
+        {
+          "turn": 12,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "compare_element_responses",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 13
+        },
+        {
+          "turn": 13,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 14,
+          "action": 1,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 15,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 16,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 17,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 18,
+          "action": 1,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 19,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "2,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 20,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "3,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        }
+      ]
+    },
+    {
+      "depth": 6,
+      "side": 1,
+      "ordinal": 0,
+      "reference": {
+        "first": {
+          "leftContact": 29,
+          "rightContact": 36,
+          "arrival": 36
+        },
+        "won": false,
+        "operations": 45,
+        "recoveryCount": 0,
+        "reason": "level_active_time_budget",
+        "trace": "adea8d0c363db33c36adc562aa2866c76eccafbd06da6a0b4cc6c10b6f1a8e79"
+      },
+      "candidate": {
+        "first": {
+          "leftContact": 12,
+          "rightContact": 31,
+          "arrival": 31,
+          "arrivalConsumed": 33
+        },
+        "won": true,
+        "operations": 35,
+        "recoveryCount": 0,
+        "reason": "target_levels_completed",
+        "trace": "8f60573ac7d6e3df9074d7540bf2f53c04ab153780e68a222f64fb6803e3064d"
+      },
+      "candidateHandoff": [
+        {
+          "turn": 31,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "compare_element_responses",
+          "activeRole": "warrior",
+          "controller": "4,2",
+          "peer": "8,2",
+          "pistonCount": 13
+        },
+        {
+          "turn": 32,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "4,2",
+          "peer": "8,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 33,
+          "action": 4,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "consume_observed_held_arrival",
+          "activeRole": "thief",
+          "controller": "4,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 34,
+          "action": 6,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "4,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        },
+        {
+          "turn": 35,
+          "action": 3,
+          "owner": "sic_observed_actor_composition",
+          "mechanism": "finish_after_consumed_held_arrival",
+          "activeRole": "warrior",
+          "controller": "3,2",
+          "peer": "9,2",
+          "pistonCount": 0
+        }
+      ]
+    }
+  ],
+  "originalKernels": [
+    {
+      "reference": {
+        "reference": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+        "rules": "SS10",
+        "synthetic": true,
+        "seed": 6391,
+        "side": 0,
+        "mirror": true,
+        "paletteOffset": 7,
+        "budget": {
+          "actions": 48,
+          "activeTimeMs": 60000,
+          "source": "matched_comparison"
+        },
+        "won": false,
+        "operations": 48,
+        "reason": "session_action_budget",
+        "trace": "c615ce16a3dd5832269ff3423bf9ba4f99f4eb2dd1532b2cc5445ccfac06d117",
+        "prefix": []
+      },
+      "candidate": {
+        "reference": null,
+        "rules": "SS10",
+        "synthetic": true,
+        "seed": 6391,
+        "side": 0,
+        "mirror": true,
+        "paletteOffset": 7,
+        "budget": {
+          "actions": 48,
+          "activeTimeMs": 60000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 35,
+        "reason": "target_levels_completed",
+        "trace": "4be72811efc5305df6f18da46906b2fcf25083f04c83b03073278ab707cff3cd",
+        "prefix": [
+          [
+            32,
+            6,
+            "consume_observed_held_arrival"
+          ],
+          [
+            33,
+            3,
+            "consume_observed_held_arrival"
+          ],
+          [
+            34,
+            6,
+            "finish_after_consumed_held_arrival"
+          ],
+          [
+            35,
+            3,
+            "finish_after_consumed_held_arrival"
+          ]
+        ]
+      }
+    },
+    {
+      "reference": {
+        "reference": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+        "rules": "SS11",
+        "synthetic": true,
+        "seed": 16943,
+        "side": 1,
+        "mirror": true,
+        "paletteOffset": 11,
+        "budget": {
+          "actions": 48,
+          "activeTimeMs": 60000,
+          "source": "matched_comparison"
+        },
+        "won": false,
+        "operations": 48,
+        "reason": "session_action_budget",
+        "trace": "c0991707c1c6553ceb33c5d74d33dc2f89af126334b24a62328fffeade97a2b4",
+        "prefix": []
+      },
+      "candidate": {
+        "reference": null,
+        "rules": "SS11",
+        "synthetic": true,
+        "seed": 16943,
+        "side": 1,
+        "mirror": true,
+        "paletteOffset": 11,
+        "budget": {
+          "actions": 48,
+          "activeTimeMs": 60000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 19,
+        "reason": "target_levels_completed",
+        "trace": "976fda376ba60edc76aafda5cc683a071b4777c7cfcb630f3877867e2ea95661",
+        "prefix": [
+          [
+            13,
+            6,
+            "consume_observed_held_arrival"
+          ],
+          [
+            14,
+            1,
+            "consume_observed_held_arrival"
+          ],
+          [
+            15,
+            3,
+            "consume_observed_held_arrival"
+          ],
+          [
+            16,
+            6,
+            "finish_after_consumed_held_arrival"
+          ],
+          [
+            17,
+            1,
+            "finish_after_consumed_held_arrival"
+          ],
+          [
+            18,
+            3,
+            "finish_after_consumed_held_arrival"
+          ],
+          [
+            19,
+            4,
+            "finish_after_consumed_held_arrival"
+          ]
+        ]
+      }
+    }
+  ]
+}
