@@ -58,10 +58,11 @@ function winningPath(nodes,i,stats) {
   return {...stats,status:'solved',actions:actions.reverse()};
 }
 
-export function searchArena(core, model, {budget,stateCap,without,order}) {
+export function searchArena(core, model, {budget,stateCap,without,order,stateKeyExtra}) {
   const initial=core.initialState(model);
   const nodes=[{state:initial,depth:0,parent:-1,action:null,seenLate:false}];
-  const signature=(state,seenLate)=>stateKey(state)+(order?Number(seenLate):'');
+  const signature=(state,seenLate)=>stateKey(state)+(order?Number(seenLate):'')
+    +(stateKeyExtra?JSON.stringify(stateKeyExtra(state)):'');
   const visited=new Set([signature(initial,false)]);
   const stats={expanded:0,transitions:0,removed:0,cutAtBudget:false};
   for(let i=0;i<nodes.length;i++){

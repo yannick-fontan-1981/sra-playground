@@ -1,0 +1,869 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "sourceDigest": "3498fb9e6e39a8a9bdfe01cb6c8832c4d36a05057f391b17cd45f472c29f9924",
+  "scope": "handoff",
+  "cases": [
+    {
+      "spec": {
+        "id": "temporary-M",
+        "title": "Soutien temporaire",
+        "rows": [
+          "#############",
+          "#TM.#########",
+          "#....o#######",
+          "####1~.g~.g##",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 7,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 8,
+              "y": 3
+            },
+            "circuit": "relay",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-temporary-support/M",
+      "witness": 21,
+      "contrasts": {
+        "holder_changes_continuously": {
+          "status": "bounded_exhausted",
+          "expanded": 2196,
+          "cutAtBudget": false
+        },
+        "holder_changes_after_release": {
+          "status": "bounded_exhausted",
+          "expanded": 2526,
+          "cutAtBudget": false
+        },
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 1174,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 829,
+          "cutAtBudget": false
+        },
+        "press:mirrors": {
+          "status": "bounded_exhausted",
+          "expanded": 932,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "bounded_exhausted",
+          "expanded": 1196,
+          "cutAtBudget": false
+        },
+        "reflect_hero": {
+          "status": "solved",
+          "expanded": 613,
+          "cutAtBudget": false
+        },
+        "reflect_several_heroes": {
+          "status": "solved",
+          "expanded": 822,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-M",
+        "title": "Réflexion puis cascade",
+        "rows": [
+          "#############",
+          "#TM.#########",
+          "#....o#######",
+          "####1~.o~.gg#",
+          "######..#####",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "direction": "E",
+            "circuit": "relay",
+            "closedWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-piston-cascade/M",
+      "witness": 24,
+      "contrasts": {
+        "holder_changes_continuously": {
+          "status": "solved",
+          "expanded": 1786,
+          "cutAtBudget": false
+        },
+        "holder_changes_after_release": {
+          "status": "bounded_exhausted",
+          "expanded": 1360,
+          "cutAtBudget": false
+        },
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 1728,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 1562,
+          "cutAtBudget": false
+        },
+        "press:mirrors": {
+          "status": "solved",
+          "expanded": 1360,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "solved",
+          "expanded": 1562,
+          "cutAtBudget": false
+        },
+        "reflect_hero": {
+          "status": "solved",
+          "expanded": 1153,
+          "cutAtBudget": false
+        },
+        "reflect_several_heroes": {
+          "status": "solved",
+          "expanded": 1559,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "temporary-Z",
+        "title": "Soutien temporaire",
+        "rows": [
+          "#############",
+          "#TZ.#########",
+          "#....o#######",
+          "####1~.g~.g##",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 7,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 8,
+              "y": 3
+            },
+            "circuit": "relay",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-temporary-support/Z",
+      "witness": 23,
+      "contrasts": {
+        "holder_changes_continuously": {
+          "status": "bounded_exhausted",
+          "expanded": 1830,
+          "cutAtBudget": false
+        },
+        "holder_changes_after_release": {
+          "status": "solved",
+          "expanded": 1669,
+          "cutAtBudget": false
+        },
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 1110,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 1166,
+          "cutAtBudget": false
+        },
+        "press:mirrors": {
+          "status": "solved",
+          "expanded": 1143,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "solved",
+          "expanded": 1165,
+          "cutAtBudget": false
+        },
+        "reflect_hero": {
+          "status": "solved",
+          "expanded": 1085,
+          "cutAtBudget": false
+        },
+        "reflect_several_heroes": {
+          "status": "solved",
+          "expanded": 1233,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-Z",
+        "title": "Réflexion puis cascade",
+        "rows": [
+          "#############",
+          "#TZ.#########",
+          "#....o#######",
+          "####1~.o~.gg#",
+          "######..#####",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "direction": "E",
+            "circuit": "relay",
+            "closedWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-piston-cascade/Z",
+      "witness": 25,
+      "contrasts": {
+        "holder_changes_continuously": {
+          "status": "solved",
+          "expanded": 8646,
+          "cutAtBudget": false
+        },
+        "holder_changes_after_release": {
+          "status": "solved",
+          "expanded": 10895,
+          "cutAtBudget": false
+        },
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 10916,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 5707,
+          "cutAtBudget": false
+        },
+        "press:mirrors": {
+          "status": "solved",
+          "expanded": 6830,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "solved",
+          "expanded": 6830,
+          "cutAtBudget": false
+        },
+        "reflect_hero": {
+          "status": "solved",
+          "expanded": 8534,
+          "cutAtBudget": false
+        },
+        "reflect_several_heroes": {
+          "status": "solved",
+          "expanded": 6773,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "temporary-W",
+        "title": "Soutien temporaire",
+        "rows": [
+          "#############",
+          "#TW.#########",
+          "#....o#######",
+          "####1~.g~.g##",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 7,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 8,
+              "y": 3
+            },
+            "circuit": "relay",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-temporary-support/W",
+      "witness": 20,
+      "contrasts": {
+        "holder_changes_continuously": {
+          "status": "bounded_exhausted",
+          "expanded": 2196,
+          "cutAtBudget": false
+        },
+        "holder_changes_after_release": {
+          "status": "solved",
+          "expanded": 825,
+          "cutAtBudget": false
+        },
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 1196,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 745,
+          "cutAtBudget": false
+        },
+        "press:mirrors": {
+          "status": "bounded_exhausted",
+          "expanded": 932,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "solved",
+          "expanded": 702,
+          "cutAtBudget": false
+        },
+        "reflect_hero": {
+          "status": "solved",
+          "expanded": 585,
+          "cutAtBudget": false
+        },
+        "reflect_several_heroes": {
+          "status": "solved",
+          "expanded": 734,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-W",
+        "title": "Réflexion puis cascade",
+        "rows": [
+          "#############",
+          "#TW.#########",
+          "#....o#######",
+          "####1~.o~.gg#",
+          "######..#####",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "direction": "E",
+            "circuit": "relay",
+            "closedWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-piston-cascade/W",
+      "witness": 25,
+      "contrasts": {
+        "holder_changes_continuously": {
+          "status": "solved",
+          "expanded": 1793,
+          "cutAtBudget": false
+        },
+        "holder_changes_after_release": {
+          "status": "bounded_exhausted",
+          "expanded": 1360,
+          "cutAtBudget": false
+        },
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 1728,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 1564,
+          "cutAtBudget": false
+        },
+        "press:mirrors": {
+          "status": "solved",
+          "expanded": 1360,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "solved",
+          "expanded": 1564,
+          "cutAtBudget": false
+        },
+        "reflect_hero": {
+          "status": "solved",
+          "expanded": 1153,
+          "cutAtBudget": false
+        },
+        "reflect_several_heroes": {
+          "status": "solved",
+          "expanded": 1562,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "goal-gateway-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Wo.g...##",
+          "#M...#..g#",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "goal-and-gate-east",
+      "witness": 15,
+      "contrasts": {
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 352,
+          "cutAtBudget": false
+        },
+        "holder_changes_continuously": {
+          "status": "solved",
+          "expanded": 577,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "goal-gateway-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#WM##",
+          "#o..#",
+          "#...#",
+          "#g.##",
+          "#.###",
+          "#..##",
+          "#...#",
+          "##g##",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "stratum": "goal-and-gate-south",
+      "witness": 15,
+      "contrasts": {
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 596,
+          "cutAtBudget": false
+        },
+        "holder_changes_continuously": {
+          "status": "solved",
+          "expanded": 1021,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "swap-peer-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "############",
+          "#W.~Z.o..gg#",
+          "####.....###",
+          "############"
+        ],
+        "facing": "E"
+      },
+      "stratum": "swap-for-load-east",
+      "witness": 13,
+      "contrasts": {
+        "swap_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 520,
+          "cutAtBudget": false
+        },
+        "leave_goal_temporarily": {
+          "status": "bounded_exhausted",
+          "expanded": 1688,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "swap-peer-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "######",
+          "#W####",
+          "#.####",
+          "#~####",
+          "#Z..##",
+          "#...##",
+          "#o..##",
+          "#...##",
+          "#.g###",
+          "#g####",
+          "######"
+        ],
+        "facing": "E"
+      },
+      "stratum": "swap-for-load-south",
+      "witness": 10,
+      "contrasts": {
+        "swap_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 840,
+          "cutAtBudget": false
+        },
+        "leave_goal_temporarily": {
+          "status": "solved",
+          "expanded": 725,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "withdraw-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#W~o..g##",
+          "###...###",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 2,
+              "y": 1
+            },
+            "circuit": "hold",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "stratum": "loaded-bridge-east",
+      "witness": 7,
+      "contrasts": {
+        "platform_withdraws": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "withdraw-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#M###",
+          "#~###",
+          "#o..#",
+          "#...#",
+          "#...#",
+          "#g###",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "circuit": "hold",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "stratum": "loaded-bridge-south",
+      "witness": 7,
+      "contrasts": {
+        "platform_withdraws": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "wizard-holds-gate",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#Z..g####",
+          "#########",
+          "#W....g##",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "wizard-gate",
+      "witness": 10,
+      "contrasts": {
+        "press:wizard": {
+          "status": "bounded_exhausted",
+          "expanded": 24,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "wizard-holds-platform",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#Z...g###",
+          "#########",
+          "#M...~g##",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "hold",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "wizard-platform",
+      "witness": 10,
+      "contrasts": {
+        "press:wizard": {
+          "status": "bounded_exhausted",
+          "expanded": 32,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}

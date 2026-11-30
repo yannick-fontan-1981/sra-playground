@@ -8,7 +8,7 @@ import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
-assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'replay'].includes(mode) && output);
+assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -58,8 +58,17 @@ function holder(state, site) {
   return null;
 }
 
+function contextAtStart(model, state) {
+  return { lastHolders: model.buttons.map(site => holder(state, site)), visitedGoal: false };
+}
+
+function contextAfter(model, state, context) {
+  return { lastHolders: model.buttons.map((site, i) => holder(state, site) ?? context.lastHolders[i]),
+    visitedGoal: context.visitedGoal || state.heroes.some(hero => hasPoint(model.goals, hero.at)) };
+}
+
 // These predicates are the corresponding ones of audit-sic-custom4-problems.
-function markersIn(model, before, detail) {
+function markersIn(model, before, detail, context) {
   const found = new Set();
   for (const phase of detail.phases) {
     found.add('phase:' + phase.kind);
@@ -110,38 +119,61 @@ function markersIn(model, before, detail) {
   for (const [i, active] of (detail.state.platformActive ?? []).entries()) {
     if (active !== before.platformActive?.[i]) found.add(active ? 'platform_appears' : 'platform_withdraws');
   }
-  for (const site of model.buttons) {
+  for (const [i, site] of model.buttons.entries()) {
     const old = holder(before, site), next = holder(detail.state, site);
     if (old === next) continue;
     found.add(next ? 'press:' + next : 'control_released');
-    if (old && next && detail.phases.every(phase => holder(phase.before, site) && holder(phase.after, site)))
-      found.add('holder_changes_continuously');
+    if (next && context.lastHolders[i] && context.lastHolders[i] !== next) {
+      const continuous = old && detail.phases.every(phase => holder(phase.before, site) && holder(phase.after, site));
+      found.add(continuous ? 'holder_changes_continuously' : 'holder_changes_after_release');
+    }
   }
+  if ((context.visitedGoal || detail.state.heroes.some(hero => hasPoint(model.goals, hero.at)))
+    && before.heroes.some(hero => hasPoint(model.goals, hero.at)
+      && !detail.state.heroes.some(now => now.kind === hero.kind && same(now.at, hero.at))))
+    found.add('leave_goal_temporarily');
   if (detail.state.active !== before.active) found.add('select');
   return found;
 }
 
-function forbid(marker) {
-  return { ...core, stepDetailed(model, before, action, data) {
-    const detail = core.stepDetailed(model, before, action, data);
-    return markersIn(model, before, detail).has(marker)
-      ? { ...detail, state: { ...detail.state, failed: true } }
-      : detail;
-  } };
+function searchWithout(model, marker) {
+  const states = new WeakMap();
+  const track = ['holder_changes_continuously', 'holder_changes_after_release', 'leave_goal_temporarily'].includes(marker);
+  const wrapped = { ...core,
+    initialState(world) {
+      const state = core.initialState(world);
+      states.set(state, contextAtStart(world, state));
+      return state;
+    },
+    stepDetailed(world, before, action, data) {
+      const detail = core.stepDetailed(world, before, action, data);
+      const context = states.get(before);
+      if (markersIn(world, before, detail, context).has(marker))
+        return { ...detail, state: { ...detail.state, failed: true } };
+      states.set(detail.state, contextAfter(world, detail.state, context));
+      return detail;
+    },
+  };
+  return searchArena(wrapped, model, { ...bounds, ...(track && {
+    stateKeyExtra: state => marker === 'leave_goal_temporarily' ? states.get(state).visitedGoal : states.get(state).lastHolders,
+  }) });
 }
 
-async function qualify(suite = fixtures, runBudget = budget, metadata = {}) {
-  const cases = suite.map(({ spec, stratum, markers }) => {
+async function qualify(suite = fixtures, runBudget = budget, metadata = {}, screen = false) {
+  const assessed = suite.map(({ spec, stratum, markers }) => {
     const model = core.compileLevel(spec);
     const nominal = searchArena(core, model, bounds);
     const contrasts = Object.fromEntries(markers.map(marker => {
-      const result = searchArena(forbid(marker), model, bounds);
+      const result = searchWithout(model, marker);
       return [marker, { status: result.status, expanded: result.expanded, cutAtBudget: result.cutAtBudget }];
     }));
     return { spec, stratum, witness: nominal.actions?.length ?? null, contrasts };
   });
-  await save({ engine, budget: runBudget, bounds, ...metadata, cases });
-  console.log(JSON.stringify(cases.map(({ spec, witness, contrasts }) => ({ id: spec.id, witness,
+  const admitted = row => row.witness && Object.values(row.contrasts).some(contrast => contrast.status === 'bounded_exhausted');
+  const cases = screen ? assessed.filter(admitted) : assessed;
+  await save({ engine, budget: runBudget, bounds, ...metadata, cases,
+    ...(screen && { rejected: assessed.filter(row => !admitted(row)).map(({ spec, ...row }) => ({ id: spec.id, ...row })) }) });
+  console.log(JSON.stringify(assessed.map(({ spec, witness, contrasts }) => ({ id: spec.id, witness,
     necessary: Object.entries(contrasts).filter(([, item]) => item.status === 'bounded_exhausted').map(([marker]) => marker) }))));
 }
 
@@ -192,6 +224,42 @@ async function qualifyTransport() {
   await qualify(suite, supportBudget, { sourceDigest, scope: 'transport' });
 }
 
+async function qualifyHandoff() {
+  const { source, sourceDigest } = await archivedCases();
+  const markers = ['holder_changes_continuously', 'holder_changes_after_release', 'leave_goal_temporarily',
+    'press:wizard', 'press:mirrors', 'platform_withdraws', 'reflect_hero', 'reflect_several_heroes'];
+  const suite = source.rows.filter(row => row.family !== 'mobile-support-and-retained-load')
+    .map(({ spec, family }) => ({ spec, stratum: family + '/' + spec.id.split('-').at(-1), markers }));
+  suite.push(
+    witness('goal-gateway-east', 'goal-and-gate-east', ['##########', '#Wo.g...##', '#M...#..g#', '##########'],
+      ['leave_goal_temporarily', 'holder_changes_continuously'], plate({ x: 3, y: 1 }, { x: 5, y: 1 }, 'W')),
+    witness('goal-gateway-south', 'goal-and-gate-south', ['#####', '#WM##', '#o..#', '#...#', '#g.##', '#.###', '#..##', '#...#', '##g##', '#####'],
+      ['leave_goal_temporarily', 'holder_changes_continuously'], plate({ x: 1, y: 3 }, { x: 1, y: 5 }, 'N')),
+    witness('swap-peer-east', 'swap-for-load-east', ['############', '#W.~Z.o..gg#', '####.....###', '############'],
+      ['swap_hero', 'leave_goal_temporarily']),
+    witness('swap-peer-south', 'swap-for-load-south', ['######', '#W####', '#.####', '#~####', '#Z..##', '#...##',
+      '#o..##', '#...##', '#.g###', '#g####', '######'], ['swap_hero', 'leave_goal_temporarily']),
+    witness('withdraw-east', 'loaded-bridge-east', ['#########', '#W~o..g##', '###...###', '#########'],
+      ['platform_withdraws'], {
+        ...plate({ x: 4, y: 1 }, { x: 5, y: 1 }, 'W'),
+        platforms: [{ at: { x: 2, y: 1 }, circuit: 'hold', activeWhen: 'released' }],
+      }),
+    witness('withdraw-south', 'loaded-bridge-south', ['#####', '#M###', '#~###', '#o..#', '#...#', '#...#', '#g###', '#####'],
+      ['platform_withdraws'], {
+        ...plate({ x: 1, y: 4 }, { x: 1, y: 5 }, 'N'),
+        platforms: [{ at: { x: 1, y: 2 }, circuit: 'hold', activeWhen: 'released' }],
+      }),
+    witness('wizard-holds-gate', 'wizard-gate', ['#########', '#Z..g####', '#########', '#W....g##', '#########'],
+      ['press:wizard'], plate({ x: 4, y: 1 }, { x: 5, y: 3 }, 'W')),
+    witness('wizard-holds-platform', 'wizard-platform', ['#########', '#Z...g###', '#########', '#M...~g##', '#########'],
+      ['press:wizard'], {
+        circuits: [{ id: 'hold', color: 10, buttons: [{ x: 5, y: 1 }] }],
+        platforms: [{ at: { x: 5, y: 3 }, circuit: 'hold', activeWhen: 'pressed' }],
+      }),
+  );
+  await qualify(suite, supportBudget, { sourceDigest, scope: 'handoff' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -209,6 +277,7 @@ async function replay() {
   const model = core.compileLevel(spec);
   const play = playRosterWorld(core, spec);
   let state = core.initialState(model), operations = 0;
+  let context = contextAtStart(model, state);
   const history = [];
   const events = [];
   function agree(observation) {
@@ -222,9 +291,10 @@ async function replay() {
       operations++;
       const result = core.stepDetailed(model, state, action, data);
       if (JSON.stringify(result.state) !== JSON.stringify(state) && !result.blockedMirrorIndices?.length)
-        history.push({ state, events: events.length });
-      for (const marker of markersIn(model, state, result)) events.push({ marker, operation: operations });
+        history.push({ state, context, events: events.length });
+      for (const marker of markersIn(model, state, result, context)) events.push({ marker, operation: operations });
       state = result.state;
+      context = contextAfter(model, state, context);
       return agree(play.step(action, data));
     },
     undo() {
@@ -232,6 +302,7 @@ async function replay() {
       const restored = history.pop();
       if (restored) {
         state = restored.state;
+        context = restored.context;
         events.length = restored.events;
       }
       return agree(play.undo());
@@ -239,6 +310,7 @@ async function replay() {
     reset() {
       operations++;
       state = core.initialState(model);
+      context = contextAtStart(model, state);
       history.length = 0;
       events.length = 0;
       return agree(play.reset());
@@ -258,4 +330,5 @@ async function replay() {
 if (mode === 'qualify') await qualify();
 else if (mode === 'qualify-support') await qualifySupport();
 else if (mode === 'qualify-transport') await qualifyTransport();
+else if (mode === 'qualify-handoff') await qualifyHandoff();
 else await replay();
