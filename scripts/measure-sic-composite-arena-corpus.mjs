@@ -8,7 +8,7 @@ import { loadRosterPhysics, playRosterWorld } from './sic-roster-worlds.mjs';
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 
 const [mode, output, input, reference] = process.argv.slice(2);
-assert.ok(['scale', 'screen', 'seal', 'replay'].includes(mode) && output);
+assert.ok(['scale', 'audit', 'screen', 'seal', 'replay'].includes(mode) && output);
 const digest = data => createHash('sha256').update(data).digest('hex');
 const read = async file => JSON.parse(await readFile(file, 'utf8'));
 const write = async data => writeFile(output, JSON.stringify(data, null, 2) + '\n');
@@ -19,41 +19,51 @@ function worldKey(spec) {
   return digest(JSON.stringify([rows, facing, circuits, gates, platforms])).slice(0, 32);
 }
 
-async function scale() {
+function* strata() {
   const quotas = { 3: { nested: 11520, overlap: 3360 }, 4: { nested: 130000, overlap: 32000 },
     5: { nested: 150000, overlap: 180000 } };
+  for (const [actors, shapes] of Object.entries(quotas))
+    for (const [shape, cap] of Object.entries(shapes))
+      for (const approach of ['bridge', 'ray']) yield [Number(actors), shape, approach, cap];
+}
+
+function readShard() {
+  const shard = process.env.SIC_PHYSICAL_SHARD?.split('/').map(Number) ?? [0, 1];
+  assert.ok(shard.length === 2 && shard.every(Number.isInteger) && shard[0] >= 0 && shard[0] < shard[1]);
+  return shard;
+}
+
+async function scale() {
   const fingerprints = new Set();
   const graphs = new Set();
   const groups = {};
   const indexHash = createHash('sha256');
   const reservePool = {};
-  for (const actors of [3, 4, 5]) {
-    for (const [shape, cap] of Object.entries(quotas[actors])) for (const approach of ['bridge', 'ray']) {
-      let count = 0;
-      for (const program of networkPrograms(actors, shape, approach, cap)) {
-        const stratum = program.family;
-        const graph = actors + ':' + program.columns.join('.');
-        if (!graphs.has(graph)) {
-          assert.ok(hasDecisiveInterventions(program), graph);
-          graphs.add(graph);
-        }
-        const { spec } = compileNetwork(program);
-        const key = worldKey(spec);
-        assert.ok(!fingerprints.has(key), 'Repeated physical world: ' + spec.id);
-        fingerprints.add(key);
-        indexHash.update(key);
-        groups[stratum] = ++count;
-        // Only the content fingerprint influences selection. No SIC output is
-        // available here. A deterministic bounded reservoir covers each stratum.
-        const pool = reservePool[stratum] ??= [];
-        if (pool.length < 16 || key < pool.at(-1).key) {
-          pool.push({ program, key });
-          pool.sort((a, b) => a.key.localeCompare(b.key));
-          if (pool.length > 16) pool.pop();
-        }
+  for (const [actors, shape, approach, cap] of strata()) {
+    let count = 0;
+    for (const program of networkPrograms(actors, shape, approach, cap)) {
+      const stratum = program.family;
+      const graph = actors + ':' + program.columns.join('.');
+      if (!graphs.has(graph)) {
+        assert.ok(hasDecisiveInterventions(program), graph);
+        graphs.add(graph);
       }
-      assert.equal(count, cap, actors + ':' + shape + ':' + approach);
+      const { spec } = compileNetwork(program);
+      const key = worldKey(spec);
+      assert.ok(!fingerprints.has(key), 'Repeated physical world: ' + spec.id);
+      fingerprints.add(key);
+      indexHash.update(key);
+      groups[stratum] = ++count;
+      // Only the content fingerprint influences selection. No SIC output is
+      // available here. A deterministic bounded reservoir covers each stratum.
+      const pool = reservePool[stratum] ??= [];
+      if (pool.length < 16 || key < pool.at(-1).key) {
+        pool.push({ program, key });
+        pool.sort((a, b) => a.key.localeCompare(b.key));
+        if (pool.length > 16) pool.pop();
+      }
     }
+    assert.equal(count, cap, actors + ':' + shape + ':' + approach);
   }
   const shortPrograms = [];
   for (const { family, spec } of exchangePrograms()) {
@@ -71,6 +81,28 @@ async function scale() {
   };
   await write({ ...meta, shortPrograms, reservePool });
   console.log(JSON.stringify(meta));
+}
+
+async function audit(core) {
+  const [index, parts] = readShard();
+  const population = await read(input);
+  const groups = {};
+  const inspect = (spec, family) => {
+    const world = core.compileLevel(spec);
+    const initial = core.initialState(world);
+    assert.ok(!initial.dead && !initial.complete && initial.heroes.length === world.goals.length, spec.id);
+    groups[family] = (groups[family] ?? 0) + 1;
+  };
+  for (const [ordinal, stratum] of [...strata()].entries()) {
+    if (ordinal % parts !== index) continue;
+    for (const program of networkPrograms(...stratum)) inspect(compileNetwork(program).spec, program.family);
+  }
+  if (index === 0) for (const { spec, family } of exchangePrograms()) inspect(spec, family);
+  for (const [family, count] of Object.entries(groups)) assert.equal(count, population.groups[family]);
+  const record = { index, parts, population: population.fingerprint, groups,
+    compiledStarts: Object.values(groups).reduce((sum, count) => sum + count, 0) };
+  await write(record);
+  console.log(JSON.stringify(record));
 }
 
 const bounds = { budget: 40, stateCap: 120000 };
@@ -155,10 +187,9 @@ async function replay(core) {
   assert.deepEqual(sealed.budget, budget);
   const native = await loadNative(reference);
   const rows = [];
-  const shard = process.env.SIC_PHYSICAL_SHARD?.split('/').map(Number);
-  if (shard) assert.ok(shard.length === 2 && shard.every(Number.isInteger) && shard[0] >= 0 && shard[0] < shard[1]);
+  const [ordinal, parts] = readShard();
   for (const [index, { family, spec, key }] of sealed.cases.entries()) {
-    if (shard && index % shard[1] !== shard[0]) continue;
+    if (index % parts !== ordinal) continue;
     assert.equal(worldKey(spec), key);
     const outcome = await executePublicWorld(playRosterWorld(core, spec), native, budget, { recovery: true, pixelEvidence: true });
     const undo = outcome.recoveries.filter(item => item.method === 'undo').length;
@@ -179,7 +210,8 @@ async function replay(core) {
 if (mode === 'scale') await scale();
 else {
   const core = await loadRosterPhysics();
-  if (mode === 'screen') await write(await screen(core));
+  if (mode === 'audit') await audit(core);
+  else if (mode === 'screen') await write(await screen(core));
   else if (mode === 'seal') await seal(core);
   else await replay(core);
 }
