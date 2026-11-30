@@ -1,0 +1,2040 @@
+{
+  "source": "cycle-30-matrice-sources-ss10-ss25.json",
+  "sourceSha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+  "scope": "archive_signatures_with_same_observed_roster",
+  "targetExecutions": 0,
+  "sourceLevels": 128,
+  "syntheticProfiles": 55,
+  "totals": {
+    "levels": 128,
+    "pairs": 831,
+    "loose": 39,
+    "sameRoster": 18,
+    "complete": 0
+  },
+  "byActors": {
+    "2": {
+      "levels": 48,
+      "pairs": 287,
+      "loose": 13,
+      "sameRoster": 8,
+      "complete": 0
+    },
+    "3": {
+      "levels": 40,
+      "pairs": 299,
+      "loose": 14,
+      "sameRoster": 2,
+      "complete": 0
+    },
+    "4": {
+      "levels": 40,
+      "pairs": 245,
+      "loose": 12,
+      "sameRoster": 8,
+      "complete": 0
+    }
+  },
+  "games": {
+    "SS10": {
+      "levels": 8,
+      "pairs": 36,
+      "loose": 5,
+      "sameRoster": 5,
+      "complete": 0
+    },
+    "SS11": {
+      "levels": 8,
+      "pairs": 37,
+      "loose": 1,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS12": {
+      "levels": 8,
+      "pairs": 27,
+      "loose": 3,
+      "sameRoster": 3,
+      "complete": 0
+    },
+    "SS13": {
+      "levels": 8,
+      "pairs": 66,
+      "loose": 2,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS14": {
+      "levels": 8,
+      "pairs": 73,
+      "loose": 2,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS15": {
+      "levels": 8,
+      "pairs": 48,
+      "loose": 0,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS16": {
+      "levels": 8,
+      "pairs": 73,
+      "loose": 5,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS17": {
+      "levels": 8,
+      "pairs": 67,
+      "loose": 4,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS18": {
+      "levels": 8,
+      "pairs": 43,
+      "loose": 0,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS19": {
+      "levels": 8,
+      "pairs": 62,
+      "loose": 5,
+      "sameRoster": 2,
+      "complete": 0
+    },
+    "SS20": {
+      "levels": 8,
+      "pairs": 54,
+      "loose": 0,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS21": {
+      "levels": 8,
+      "pairs": 47,
+      "loose": 1,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS22": {
+      "levels": 8,
+      "pairs": 44,
+      "loose": 2,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS23": {
+      "levels": 8,
+      "pairs": 51,
+      "loose": 1,
+      "sameRoster": 0,
+      "complete": 0
+    },
+    "SS24": {
+      "levels": 8,
+      "pairs": 56,
+      "loose": 4,
+      "sameRoster": 4,
+      "complete": 0
+    },
+    "SS25": {
+      "levels": 8,
+      "pairs": 47,
+      "loose": 4,
+      "sameRoster": 4,
+      "complete": 0
+    }
+  },
+  "unresolved": [
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 24
+    },
+    {
+      "roster": [
+        "thief",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 22
+    },
+    {
+      "roster": [
+        "bard",
+        "thief"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 19
+    },
+    {
+      "roster": [
+        "bard",
+        "thief"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 19
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 19
+    },
+    {
+      "roster": [
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 18
+    },
+    {
+      "roster": [
+        "bard",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 18
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 17
+    },
+    {
+      "roster": [
+        "bard",
+        "thief"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 17
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 17
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 16
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 16
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 14
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 14
+    },
+    {
+      "roster": [
+        "bard",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 13
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 13
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 13
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 13
+    },
+    {
+      "roster": [
+        "thief",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 12
+    },
+    {
+      "roster": [
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 12
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 12
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 12
+    },
+    {
+      "roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 12
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 11
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 11
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 11
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 11
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 11
+    },
+    {
+      "roster": [
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 10
+    },
+    {
+      "roster": [
+        "bard",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 10
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 10
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 10
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 10
+    },
+    {
+      "roster": [
+        "bard",
+        "thief"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 9
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 9
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 9
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 9
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 9
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 8
+    },
+    {
+      "roster": [
+        "bard",
+        "thief"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 8
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 8
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 8
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 8
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 8
+    },
+    {
+      "roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 8
+    },
+    {
+      "roster": [
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 7
+    },
+    {
+      "roster": [
+        "thief",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 7
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 7
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 7
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 7
+    },
+    {
+      "roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 7
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 6
+    },
+    {
+      "roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 6
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 5
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 4
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "bard",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "bard",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 3
+    },
+    {
+      "roster": [
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 0,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 2
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 0,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "thief"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "merchant",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "warrior"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 3,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 1,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": false,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 4,
+      "pairs": 1
+    },
+    {
+      "roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": false,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 1
+    }
+  ],
+  "matched": [
+    {
+      "game": "SS10",
+      "level": 1,
+      "pair": 3,
+      "roles": [
+        "thief",
+        "warrior"
+      ],
+      "witness": {
+        "id": "97c886b1/gate-gate-platform-reuse",
+        "states": [
+          0,
+          18,
+          24
+        ]
+      }
+    },
+    {
+      "game": "SS10",
+      "level": 2,
+      "pair": 2,
+      "roles": [
+        "thief",
+        "warrior"
+      ],
+      "witness": {
+        "id": "97c886b1/gate-gate-platform-reuse",
+        "states": [
+          0,
+          18,
+          24
+        ]
+      }
+    },
+    {
+      "game": "SS10",
+      "level": 4,
+      "pair": 2,
+      "roles": [
+        "thief",
+        "warrior"
+      ],
+      "witness": {
+        "id": "e130b48d/combined-shared-door-same",
+        "states": [
+          0,
+          10,
+          13
+        ]
+      }
+    },
+    {
+      "game": "SS10",
+      "level": 7,
+      "pair": 2,
+      "roles": [
+        "thief",
+        "warrior"
+      ],
+      "witness": {
+        "id": "e130b48d/combined-shared-door-distinct",
+        "states": [
+          0,
+          25,
+          28
+        ]
+      }
+    },
+    {
+      "game": "SS10",
+      "level": 7,
+      "pair": 3,
+      "roles": [
+        "thief",
+        "warrior"
+      ],
+      "witness": {
+        "id": "e130b48d/combined-shared-door-same",
+        "states": [
+          13,
+          29,
+          36
+        ]
+      }
+    },
+    {
+      "game": "SS12",
+      "level": 1,
+      "pair": 2,
+      "roles": [
+        "bard",
+        "warrior"
+      ],
+      "witness": {
+        "id": "e130b48d/combined-shared-piston-distinct",
+        "states": [
+          13,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "game": "SS12",
+      "level": 1,
+      "pair": 6,
+      "roles": [
+        "bard",
+        "warrior"
+      ],
+      "witness": {
+        "id": "e130b48d/combined-shared-piston-distinct",
+        "states": [
+          26,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "game": "SS12",
+      "level": 8,
+      "pair": 2,
+      "roles": [
+        "bard",
+        "warrior"
+      ],
+      "witness": {
+        "id": "e130b48d/combined-shared-piston-distinct",
+        "states": [
+          17,
+          42,
+          43
+        ]
+      }
+    },
+    {
+      "game": "SS19",
+      "level": 2,
+      "pair": 16,
+      "roles": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "witness": {
+        "id": "86df2669/dual-circuit-visible-gate",
+        "states": [
+          6,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "game": "SS19",
+      "level": 3,
+      "pair": 6,
+      "roles": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "witness": {
+        "id": "86df2669/dual-circuit-visible-gate",
+        "states": [
+          0,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "game": "SS24",
+      "level": 1,
+      "pair": 2,
+      "roles": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "witness": {
+        "id": "58446cc6/quartet-handoff-24",
+        "states": [
+          7,
+          10,
+          22
+        ]
+      }
+    },
+    {
+      "game": "SS24",
+      "level": 1,
+      "pair": 15,
+      "roles": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "witness": {
+        "id": "58446cc6/quartet-handoff-24",
+        "states": [
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "game": "SS24",
+      "level": 1,
+      "pair": 16,
+      "roles": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "witness": {
+        "id": "58446cc6/quartet-handoff-24",
+        "states": [
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "game": "SS24",
+      "level": 4,
+      "pair": 6,
+      "roles": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "witness": {
+        "id": "58446cc6/quartet-handoff-24",
+        "states": [
+          0,
+          12,
+          21
+        ]
+      }
+    },
+    {
+      "game": "SS25",
+      "level": 1,
+      "pair": 2,
+      "roles": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "witness": {
+        "id": "58446cc6/quartet-handoff-25",
+        "states": [
+          7,
+          10,
+          22
+        ]
+      }
+    },
+    {
+      "game": "SS25",
+      "level": 1,
+      "pair": 14,
+      "roles": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "witness": {
+        "id": "58446cc6/quartet-handoff-25",
+        "states": [
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "game": "SS25",
+      "level": 1,
+      "pair": 15,
+      "roles": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "witness": {
+        "id": "58446cc6/quartet-handoff-25",
+        "states": [
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "game": "SS25",
+      "level": 8,
+      "pair": 1,
+      "roles": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "witness": {
+        "id": "58446cc6/quartet-handoff-25",
+        "states": [
+          4,
+          7,
+          71
+        ]
+      }
+    }
+  ]
+}

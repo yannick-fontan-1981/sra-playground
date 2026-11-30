@@ -1,0 +1,548 @@
+{
+  "scope": "synthetic_physics_no_official_target_execution",
+  "reference": "d42716035c6dea19d2a0456e4c95669ca8650038",
+  "candidate": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+  "comparisons": [
+    {
+      "before": {
+        "fixture": "quartet-handoff-23",
+        "reference": "d42716035c6dea19d2a0456e4c95669ca8650038",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "merchant",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+        "seal": "dcd3fa64444d42d03352b161cccaed45113ca96da00a8e73455ca3100d49803b",
+        "won": false,
+        "operations": 96,
+        "reason": "session_action_budget",
+        "trace": "10b127e2b505d4a2d20e3f3d6027e8431d59bfb47ddabceafb86d864a0f028d8",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      },
+      "after": {
+        "fixture": "quartet-handoff-23",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "merchant",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+        "seal": "dcd3fa64444d42d03352b161cccaed45113ca96da00a8e73455ca3100d49803b",
+        "won": false,
+        "operations": 96,
+        "reason": "session_action_budget",
+        "trace": "0098f95164d2e5273a836f9c9e2181179963efecb1d7d5e9c58978ee20f26fce",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      },
+      "physical": {
+        "fixture": "quartet-handoff-23",
+        "schema": "at_most_one_cargo_exchange",
+        "seal": "dcd3fa64444d42d03352b161cccaed45113ca96da00a8e73455ca3100d49803b",
+        "engineRules": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+        "roster": [
+          "bard",
+          "merchant",
+          "warrior",
+          "wizard"
+        ],
+        "authoredTwoSwapWin": true,
+        "examined": 46784,
+        "exhausted": true,
+        "win": false
+      },
+      "alternative": {
+        "fixture": "quartet-handoff-23",
+        "reference": "bba2ef4da1b17e708b58f92e3fa0a62252b54780",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "merchant",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+        "seal": "dcd3fa64444d42d03352b161cccaed45113ca96da00a8e73455ca3100d49803b",
+        "won": false,
+        "operations": 96,
+        "reason": "session_action_budget",
+        "trace": "0098f95164d2e5273a836f9c9e2181179963efecb1d7d5e9c58978ee20f26fce",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      }
+    },
+    {
+      "before": {
+        "fixture": "quartet-handoff-24",
+        "reference": "d42716035c6dea19d2a0456e4c95669ca8650038",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "merchant",
+          "thief",
+          "wizard"
+        ],
+        "engineRules": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+        "seal": "b5fe612f8248b5e54eddf52577cc734f865e39c35383f3b9df656450a21dbe19",
+        "won": false,
+        "operations": 96,
+        "reason": "session_action_budget",
+        "trace": "b9c9e04cf5dd4574437a6dfcf72b08edcd685b78e7cffcf917037d23ab9b522a",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      },
+      "after": {
+        "fixture": "quartet-handoff-24",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "merchant",
+          "thief",
+          "wizard"
+        ],
+        "engineRules": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+        "seal": "b5fe612f8248b5e54eddf52577cc734f865e39c35383f3b9df656450a21dbe19",
+        "won": true,
+        "operations": 87,
+        "reason": "target_levels_completed",
+        "trace": "b1d12bbc4b53a73749ac9bca4e2efb613d03df0fb8474632d7b432cf1d4a17ef",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      },
+      "physical": {
+        "fixture": "quartet-handoff-24",
+        "schema": "at_most_one_cargo_exchange",
+        "seal": "b5fe612f8248b5e54eddf52577cc734f865e39c35383f3b9df656450a21dbe19",
+        "engineRules": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+        "roster": [
+          "bard",
+          "merchant",
+          "thief",
+          "wizard"
+        ],
+        "authoredTwoSwapWin": true,
+        "examined": 46784,
+        "exhausted": true,
+        "win": false
+      },
+      "alternative": {
+        "fixture": "quartet-handoff-24",
+        "reference": "bba2ef4da1b17e708b58f92e3fa0a62252b54780",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "merchant",
+          "thief",
+          "wizard"
+        ],
+        "engineRules": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+        "seal": "b5fe612f8248b5e54eddf52577cc734f865e39c35383f3b9df656450a21dbe19",
+        "won": true,
+        "operations": 87,
+        "reason": "target_levels_completed",
+        "trace": "b1d12bbc4b53a73749ac9bca4e2efb613d03df0fb8474632d7b432cf1d4a17ef",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      }
+    },
+    {
+      "before": {
+        "fixture": "quartet-handoff-25",
+        "reference": "d42716035c6dea19d2a0456e4c95669ca8650038",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "thief",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+        "seal": "109eb9c900db916d48e31137dc3fe1d11492789991a79a63004547ec9dc1021a",
+        "won": false,
+        "operations": 96,
+        "reason": "session_action_budget",
+        "trace": "553670dd6c08e9e71084ea851e8da7816039d0fad321b42f1c4cd5c4cec6e186",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      },
+      "after": {
+        "fixture": "quartet-handoff-25",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "thief",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+        "seal": "109eb9c900db916d48e31137dc3fe1d11492789991a79a63004547ec9dc1021a",
+        "won": true,
+        "operations": 87,
+        "reason": "target_levels_completed",
+        "trace": "dda75273928a463cfa11e2ed923d469a5c92a5d132da5854cfc9f2552cb20ed7",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      },
+      "physical": {
+        "fixture": "quartet-handoff-25",
+        "schema": "at_most_one_cargo_exchange",
+        "seal": "109eb9c900db916d48e31137dc3fe1d11492789991a79a63004547ec9dc1021a",
+        "engineRules": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+        "roster": [
+          "bard",
+          "thief",
+          "warrior",
+          "wizard"
+        ],
+        "authoredTwoSwapWin": true,
+        "examined": 46784,
+        "exhausted": true,
+        "win": false
+      },
+      "alternative": {
+        "fixture": "quartet-handoff-25",
+        "reference": "bba2ef4da1b17e708b58f92e3fa0a62252b54780",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 85000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "thief",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+        "seal": "109eb9c900db916d48e31137dc3fe1d11492789991a79a63004547ec9dc1021a",
+        "won": true,
+        "operations": 87,
+        "reason": "target_levels_completed",
+        "trace": "dda75273928a463cfa11e2ed923d469a5c92a5d132da5854cfc9f2552cb20ed7",
+        "physical": {
+          "sequentialSwaps": 2,
+          "partnerBlockedByCargo": true,
+          "partnerBlockedByOccupant": true,
+          "complete": true
+        }
+      }
+    }
+  ],
+  "earlyControls": [
+    {
+      "before": {
+        "code": "SS01",
+        "reference": "86df2669b74df932d2d3120bd588688ecaf0fe92",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 36,
+        "trace": "2c3017141bb3685a9455e525d30b19f1a79d7892478bb8f51fa2c3b3f527147d",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS01",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 36,
+        "trace": "2c3017141bb3685a9455e525d30b19f1a79d7892478bb8f51fa2c3b3f527147d",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "before": {
+        "code": "SS05",
+        "reference": "86df2669b74df932d2d3120bd588688ecaf0fe92",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 36,
+        "trace": "897af3cb6fb0a14344446b939fb136887d9ebba003d17cf213c27421ee4fb33e",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS05",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 36,
+        "trace": "897af3cb6fb0a14344446b939fb136887d9ebba003d17cf213c27421ee4fb33e",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "before": {
+        "code": "SS06",
+        "reference": "86df2669b74df932d2d3120bd588688ecaf0fe92",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 42,
+        "trace": "6e575939c2cebeef5da78ec0f3d9c8328fd3e085609e9c302cf2b54a100f9cb5",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS06",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 42,
+        "trace": "6e575939c2cebeef5da78ec0f3d9c8328fd3e085609e9c302cf2b54a100f9cb5",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "before": {
+        "code": "SS07",
+        "reference": "86df2669b74df932d2d3120bd588688ecaf0fe92",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 55,
+        "trace": "9ab1f68d262abc856e3162df7ce70fb65ed705ab58bdb170714ede9a2756dd77",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS07",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 55,
+        "trace": "9ab1f68d262abc856e3162df7ce70fb65ed705ab58bdb170714ede9a2756dd77",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    }
+  ],
+  "syntheticControls": [
+    {
+      "before": {
+        "fixture": "cargo-on-exit",
+        "reference": "86df2669b74df932d2d3120bd588688ecaf0fe92",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+        "seal": "6ef8466fe280278c4e66353d82bf04368c1cd2c2e8c2777c5d8c4b00a7e05f4e",
+        "won": true,
+        "operations": 9,
+        "trace": "49882e096bba5c3daae42bb04ec852043913e912049221b5989a597377a5ed70",
+        "reason": "target_levels_completed",
+        "physical": {
+          "loadTransported": true,
+          "stationaryWizardRequired": true,
+          "blockedWhenReleasedEarly": true,
+          "exitCarriesCargo": true,
+          "complete": true
+        }
+      },
+      "after": {
+        "fixture": "cargo-on-exit",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+        "seal": "6ef8466fe280278c4e66353d82bf04368c1cd2c2e8c2777c5d8c4b00a7e05f4e",
+        "won": true,
+        "operations": 9,
+        "trace": "49882e096bba5c3daae42bb04ec852043913e912049221b5989a597377a5ed70",
+        "reason": "target_levels_completed",
+        "physical": {
+          "loadTransported": true,
+          "stationaryWizardRequired": true,
+          "blockedWhenReleasedEarly": true,
+          "exitCarriesCargo": true,
+          "complete": true
+        }
+      },
+      "sameTrace": true
+    },
+    {
+      "before": {
+        "fixture": "dual-circuit-visible-gate",
+        "reference": "86df2669b74df932d2d3120bd588688ecaf0fe92",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+        "seal": "68c747a14d29f61acb2a0fb5101b3db3d8c6487788b0ee3ebeda2d9034369d37",
+        "won": true,
+        "operations": 11,
+        "trace": "288ca2214246f11bfa5115a50d32c1a305be7a3a7525b8eb49cc4e52d1687fdf",
+        "reason": "target_levels_completed",
+        "physical": {
+          "loadTransported": true,
+          "stationaryWizardRequired": false,
+          "independentCircuitRelease": true,
+          "blockedWhenReleasedEarly": true,
+          "exitCarriesCargo": false,
+          "complete": true
+        }
+      },
+      "after": {
+        "fixture": "dual-circuit-visible-gate",
+        "reference": "58446cc61b4b3486c5e829126bf6a65f7529ae56",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+        "seal": "68c747a14d29f61acb2a0fb5101b3db3d8c6487788b0ee3ebeda2d9034369d37",
+        "won": true,
+        "operations": 11,
+        "trace": "288ca2214246f11bfa5115a50d32c1a305be7a3a7525b8eb49cc4e52d1687fdf",
+        "reason": "target_levels_completed",
+        "physical": {
+          "loadTransported": true,
+          "stationaryWizardRequired": false,
+          "independentCircuitRelease": true,
+          "blockedWhenReleasedEarly": true,
+          "exitCarriesCargo": false,
+          "complete": true
+        }
+      },
+      "sameTrace": true
+    }
+  ]
+}
