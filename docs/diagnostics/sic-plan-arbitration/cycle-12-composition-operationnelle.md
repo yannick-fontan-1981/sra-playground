@@ -110,3 +110,34 @@ Un troisième bras tente de substituer une charge à l'acteur qui tient le contr
 ### Nouvelles références hors SS09
 
 Avec eecf6c4a et les mêmes plafonds chronologiques, SWCH gagne N1 à N5 en 151 gestes, et ESCT gagne N1 à N5 en 93. Ces parcours étendent les références disponibles et ne peuvent fournir une victoire additionnelle sur ces préfixes. Ils sont séparés de la comparaison à deux bras SS03 et PORT.
+
+
+## Une charge préparée ouvre un appui au retour
+
+Un diagnostic séparé explore les transitions physiques à partir d'un état tenu. Il trouve une continuation gagnante en 31 gestes sur 13 242 états, après avoir préparé une charge dans un passage libéré, refermé le passage et déplacé les deux acteurs. Le point de reprise obtenu depuis N1 au geste 77 donne un témoin physique de 30 gestes. Ces recherches utilisent le simulateur pour établir des dépendances et des bornes. Le moteur reçoit les observations, les commandes autorisées et leurs retours.
+
+Les deux formes distantes mesurées dans les retours de fermeture et de relâche sont des passages. Leur cadre et leur repère se superposent. La lecture géométrique du cadre fermé et des trois côtés de la forme ouverte permet de les proposer comme sites de préparation. À la première tentative, le miroir disparaît du décodeur, alors que ses six pixels opaques sont toujours visibles. Le moteur ne peut continuer qu'en retrouvant une seule correspondance de son empreinte observée.
+
+Le plan qui charge un passage puis traite la réactivation comme un autre problème place correctement la charge. Au geste 24 du rejeu ciblé, un mouvement conjoint retire cette charge. Le déclenchement suivant change la phase sans effet sur le matériau. Le plan composé exige simultanément la charge et l'occupation du contrôle, et chaque sélection ou déplacement contresigne le suffixe. La première variante pouvait céder la main à une reconnaissance de couverture au milieu de cette préparation. La priorité au suffixe attesté laisse le même plan atteindre l'essai final.
+
+Sur ce retour, le moteur distingue la commande locale, le départ de la charge, son arrivée voisine, puis la nouvelle forme de l'appui. L'arrivée porte la même empreinte intérieure que la charge préparée. Le nouvel appui est le seul candidat qui passe de sa forme inactive à sa forme active. L'accès aux deux buts conserve la charge arrivée et le premier récepteur. Une nouvelle action est revalidée à chaque observation.
+
+Le point de reprise ciblé donne sa première victoire en 64 gestes. Les sept bras qui retirent la conservation de l'empreinte, la priorité au suffixe ou la réutilisation de l'appui, seuls ou ensemble, épuisent les mêmes 70 gestes sans victoire. Le bras privé seulement de la priorité et le bras privé seulement de la réutilisation peuvent encore confirmer le déplacement distant. Celui privé de l'empreinte ne confirme aucun déclenchement chargé. La version TypeScript 90d0d868 reproduit octet pour octet le reçu de commandes du bras complet au point de reprise.
+
+
+### Première victoire chronologique et contrôle de transfert
+
+Sous 160 gestes et 180 secondes actives par niveau, le prototype joue depuis N1 et gagne les sept premiers niveaux. Les six premières empreintes de trajectoire sont identiques à la référence eecf6c4a. N7 passe de 160 gestes sans victoire à une victoire en 128 gestes, après un vrai retour de déplacement distant et d'activation de l'appui. N8 est atteint, puis le watchdog arrête la partie à 147 gestes au plafond mural. La campagne donne 7/8. Elle ne prouve aucune résolution du dernier niveau.
+
+SS08 N7 à froid compare eecf6c4a et 90d0d868. Le plafond reste 160 gestes et 180 secondes actives. Les deux bras perdent avec les mêmes 160 commandes autorisées, effets et empreintes. Le gain de résolution transféré est nul sur ce témoin. Le TypeScript et les 59 tests ciblés passent. La continuité exacte de 90d0d868 est suivie dans le run 46326565667. La continuité précédente 46324265630 qualifie le point antérieur, sans couvrir ce nouveau changement.
+
+
+La campagne de 90d0d868 sans crochet expérimental se termine également à 7/8. Elle joue 761 commandes autorisées, dont 128 au N7 et 160 au N8. Les sept empreintes gagnantes reproduisent celles du prototype chronologique. Le bilan de référence à 6/8 garde les six mêmes empreintes.
+
+### Première bifurcation du dernier niveau
+
+Le rejeu complet de N8 produit 64 observations publiques, 72 répétitions exactes et six changements de contrôle. Aucune charge ne tient une case de commande et aucun acteur n'atteint un but. L'expérience de sélection depuis le départ à froid distingue deux corps sélectionnables et une troisième silhouette qui ne l'est pas. Retirer cette silhouette de la liste des acteurs après son vrai refus laisse la séquence physique inchangée dans les deux bras à 160 gestes. Cette correction locale ne suffit pas à faire progresser le niveau.
+
+Depuis la même initialisation, le contrôle expérimental de chacune des cinq commandes physiques distingue trois marches, un contact avec déplacement de charge et changement de porte, et un retour stationnaire. Le cas de contact porte sur l'unique objet contrasté adjacent à l'acteur. Il apporte une autre preuve exploitable que l'occupation temporaire du contrôle par un acteur. Le prochain contrat doit comparer ces deux rôles de détenteur, puis vérifier la persistance de l'ouverture quand l'acteur s'éloigne. Le moteur ne reçoit ni la commande discriminante de ce diagnostic ni une trajectoire tirée du simulateur.
+
+SS10 à SS25 demeurent sous scellés.
