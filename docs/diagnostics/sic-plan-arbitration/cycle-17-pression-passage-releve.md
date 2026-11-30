@@ -36,4 +36,10 @@ Pour chaque nom de profil dans `aura-relay`, `relay`, `reserve-aura`, `reserve-w
     node scripts/sic-roster-world-cycle.mjs native <profil> apres.json
     node --test tests/sic-observed-passage.test.mjs tests/sic-anchored-aura.test.mjs tests/sic-world-obligations.test.mjs tests/sic-solo-destination.test.mjs
 
-Les 13 tests ciblés et TypeScript passent. Le moteur est publié sur une branche expérimentale. [Campagne historique sur le candidat exact](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46441685140)
+Les 13 tests ciblés et TypeScript passent. Le moteur est publié sur une branche expérimentale.
+
+## Contrôles de régression
+
+Le contrôle local SS01–SS09 part de N1 avec un plafond égal de 96 gestes. Les deux moteurs produisent cinq victoires et 592 gestes au total, avec les mêmes empreintes sur les neuf trajectoires.
+
+Les 100 jeux historiques conservent **636 niveaux et 15 254 gestes**. Le rapprochement retrouve 100 lignes de synthèse identiques à la campagne précédente sur `4e794dc6`, y compris les effets physiques exportés. Le run du candidat exact a pris 15 min 24 s de sa création à sa clôture. Les 20 lots ont cumulé 100 min 26 s de rejeu, avec un pic de 19 rejeux simultanés. [Campagne historique sur le candidat exact](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46441685140) · [Campagne précédente](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46435398108)
