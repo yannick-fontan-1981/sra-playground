@@ -16,6 +16,12 @@ const transforms = {
   'marker-preserve-proven-choice': rendezvousPriority,
   'marker-field-confirmation': markerFieldCycle,
   'stack-action-cost': stackActionCost,
+  'stack-uncover-parking-observed': source => uncoverAndPark(source, false),
+  'stack-uncover-parking-question': source => uncoverAndPark(source, true),
+  'stack-preserve-parking': preserveParking,
+  'gravity-retained-frontier': retainGravityFrontier,
+  'gravity-support-obligations': diversifyGravitySupports,
+  'gravity-frontier-and-obligations': source => diversifyGravitySupports(retainGravityFrontier(source)),
 };
 if (!Object.hasOwn(transforms, arm)) throw Error('Unknown support composition arm');
 
@@ -178,6 +184,76 @@ function stackActionCost(source) {
     || Number(b.piece.selected) - Number(a.piece.selected))[0] ?? null;`);
 }
 
+
+function uncoverAndPark(source, allowUnknownBelow) {
+  const marker = "    return pick(candidates.flatMap(piece => open.flatMap(cell => offer(piece, cell, 'uncover'))));";
+  return replaceOnce(source, marker, `    const ordinary = candidates.flatMap(piece => open.flatMap(cell => offer(piece, cell, 'uncover')));
+    const vacantGoals = goals.filter(goal => !occupied.has(patternKey(goal.cell)));
+    const combined = candidates.filter(piece => !assigned.has(piece) && (${allowUnknownBelow} || buried.includes(piece))).flatMap(piece =>
+      vacantGoals.flatMap(goal => offer(piece, goal.cell, 'uncover')));
+    const cheapestOrdinary = pick(ordinary);
+    const cheapestCombined = pick(combined);
+    if (cheapestCombined && (!cheapestOrdinary || totalCost(cheapestCombined) <= totalCost(cheapestOrdinary) + 1)) return cheapestCombined;
+    return cheapestOrdinary;`);
+}
+
+function preserveParking(source) {
+  const marker = `  const park = pick(spare.flatMap(piece => parking.flatMap(goal => offer(piece, goal.cell, 'park', true))));
+  if (park) return park;
+  const align = pick([...assigned].flatMap(([piece, goal]) => {
+    const other = bySite.get(patternKey(goal.cell));
+    return offer(piece, goal.cell, 'align', !!other && !assigned.has(other));
+  }));
+  if (align) return align;`;
+  return replaceOnce(source, marker, `  const park = pick(spare.flatMap(piece => parking.flatMap(goal => offer(piece, goal.cell, 'park', true))));
+  const alignments = [...assigned].flatMap(([piece, goal]) => {
+    const other = bySite.get(patternKey(goal.cell));
+    return offer(piece, goal.cell, 'align', !!other && !assigned.has(other));
+  });
+  if (park) {
+    const preservesParking = alignments.filter(step => parking.some(goal => {
+      if (patternKey(goal.cell) === patternKey(step.goal)) return false;
+      const occupiedAfter = new Set(occupied).add(patternKey(step.goal));
+      return spare.every(piece => !!route(piece, goal.cell, occupiedAfter, true));
+    }));
+    const choice = pick(preservesParking);
+    if (choice && totalCost(choice) < totalCost(park)) return choice;
+    return park;
+  }
+  const align = pick(alignments);
+  if (align) return align;`);
+}
+
+const gravityBeam = '    beam = next.sort((a, b) => b.score - a.score).slice(0, 144);';
+
+function retainGravityFrontier(source) {
+  let candidate = replaceOnce(source, '    const next: Node[] = [];',
+    '    const next: Node[] = [];\n    const offered = new Set<string>();');
+  candidate = replaceOnce(candidate, '        if (seen.has(key)) return null;\n        seen.add(key);',
+    '        if (seen.has(key) || offered.has(key)) return null;\n        offered.add(key);');
+  return replaceOnce(candidate, gravityBeam, gravityBeam + '\n    for (const candidate of beam) seen.add(signature(candidate));');
+}
+
+function diversifyGravitySupports(source) {
+  return replaceOnce(source, gravityBeam, `    const ranked = next.sort((a, b) => b.score - a.score);
+    const representatives = new Map<string, Node>();
+    for (const candidate of ranked) {
+      const { at, direction, spread, edited, first } = candidate;
+      const footing = read(at + direction * width, spread, edited);
+      const canReverse = (inverters & ~edited) !== 0n;
+      const canApproach = entry[direction].has(at);
+      const obligation = [direction, footing, canReverse, canApproach, first?.edit].join('/');
+      if (!representatives.has(obligation)) representatives.set(obligation, candidate);
+      if (representatives.size === 36) break;
+    }
+    const chosen = new Set(representatives.values());
+    for (const candidate of ranked) {
+      if (chosen.size >= 144) break;
+      chosen.add(candidate);
+    }
+    beam = ranked.filter(candidate => chosen.has(candidate));`);
+}
+
 function auditCalibration(source) {
   const marker = '  if (areas.some((area, i) => areas.slice(0, i).some(peer => [...area].some(at => peer.has(at))))) return null;';
   return replaceOnce(source, marker, `  console.log(JSON.stringify({
@@ -194,7 +270,8 @@ ${marker}`);
 registerHooks({
   load(url, context, next) {
     const loaded = next(url, context);
-    const module = arm === 'stack-action-cost' ? 'pattern-stacks'
+    const module = arm.startsWith('stack-') ? 'pattern-stacks'
+      : arm.startsWith('gravity-') ? 'gravity-propagation-route'
       : arm === 'marker-preserve-proven-choice' ? 'marker-rendezvous'
       : arm.startsWith('marker-') ? 'observed-marker-field' : 'carried-support-route';
     if (!url.endsWith('/src/sic/' + module + '.ts')) return loaded;
