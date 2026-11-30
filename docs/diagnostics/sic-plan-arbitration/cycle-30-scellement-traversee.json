@@ -1,0 +1,152 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 45000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 36,
+    "stateCap": 120000
+  },
+  "cases": [
+    {
+      "id": "single-load",
+      "title": "Attester puis traverser",
+      "rows": [
+        "##########",
+        "#Wo....g##",
+        "#....#####",
+        "##########"
+      ],
+      "facing": "E",
+      "circuits": [
+        {
+          "id": "hold",
+          "color": 10,
+          "buttons": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "at": {
+            "x": 5,
+            "y": 1
+          },
+          "circuit": "hold",
+          "closedWhen": "released",
+          "direction": "W"
+        }
+      ]
+    },
+    {
+      "id": "relay-two-travellers",
+      "title": "Attester puis traverser",
+      "rows": [
+        "##########",
+        "#Wo....g##",
+        "#M...#..g#",
+        "##########"
+      ],
+      "facing": "E",
+      "circuits": [
+        {
+          "id": "hold",
+          "color": 10,
+          "buttons": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "at": {
+            "x": 5,
+            "y": 1
+          },
+          "circuit": "hold",
+          "closedWhen": "released",
+          "direction": "W"
+        }
+      ]
+    },
+    {
+      "id": "vertical-holder",
+      "title": "Attester puis traverser",
+      "rows": [
+        "######",
+        "#W...#",
+        "#o...#",
+        "#....#",
+        "#..###",
+        "#.####",
+        "#g####",
+        "######"
+      ],
+      "facing": "E",
+      "circuits": [
+        {
+          "id": "hold",
+          "color": 10,
+          "buttons": [
+            {
+              "x": 1,
+              "y": 3
+            }
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "at": {
+            "x": 1,
+            "y": 4
+          },
+          "circuit": "hold",
+          "closedWhen": "released",
+          "direction": "N"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "single-load",
+      "nominal": "solved",
+      "witness": 8,
+      "opening": [
+        1
+      ],
+      "withoutOpen": "bounded_exhausted",
+      "admitted": true
+    },
+    {
+      "id": "relay-two-travellers",
+      "nominal": "solved",
+      "witness": 16,
+      "opening": [
+        1
+      ],
+      "withoutOpen": "bounded_exhausted",
+      "admitted": true
+    },
+    {
+      "id": "vertical-holder",
+      "nominal": "solved",
+      "witness": 7,
+      "opening": [
+        1
+      ],
+      "withoutOpen": "bounded_exhausted",
+      "admitted": true
+    }
+  ]
+}
