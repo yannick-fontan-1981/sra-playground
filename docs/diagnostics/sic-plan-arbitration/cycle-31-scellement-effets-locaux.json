@@ -1,0 +1,574 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 45000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "cases": [
+    {
+      "spec": {
+        "id": "single-load",
+        "title": "Attester puis traverser",
+        "rows": [
+          "##########",
+          "#Wo....g##",
+          "#....#####",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "gate-W",
+      "witness": 8,
+      "contrasts": {
+        "phase:walk": {
+          "status": "bounded_exhausted",
+          "expanded": 3,
+          "cutAtBudget": false
+        },
+        "phase:push": {
+          "status": "bounded_exhausted",
+          "expanded": 7,
+          "cutAtBudget": false
+        },
+        "push": {
+          "status": "bounded_exhausted",
+          "expanded": 7,
+          "cutAtBudget": false
+        },
+        "phase:gate": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        },
+        "select": {
+          "status": "solved",
+          "expanded": 30,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "relay-two-travellers",
+        "title": "Attester puis traverser",
+        "rows": [
+          "##########",
+          "#Wo....g##",
+          "#M...#..g#",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "gate-W",
+      "witness": 16,
+      "contrasts": {
+        "phase:walk": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        },
+        "phase:push": {
+          "status": "bounded_exhausted",
+          "expanded": 228,
+          "cutAtBudget": false
+        },
+        "push": {
+          "status": "bounded_exhausted",
+          "expanded": 228,
+          "cutAtBudget": false
+        },
+        "phase:gate": {
+          "status": "bounded_exhausted",
+          "expanded": 30,
+          "cutAtBudget": false
+        },
+        "select": {
+          "status": "bounded_exhausted",
+          "expanded": 30,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "vertical-holder",
+        "title": "Attester puis traverser",
+        "rows": [
+          "######",
+          "#W...#",
+          "#o...#",
+          "#....#",
+          "#..###",
+          "#.####",
+          "#g####",
+          "######"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "stratum": "gate-N",
+      "witness": 7,
+      "contrasts": {
+        "phase:walk": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        },
+        "phase:push": {
+          "status": "bounded_exhausted",
+          "expanded": 12,
+          "cutAtBudget": false
+        },
+        "push": {
+          "status": "bounded_exhausted",
+          "expanded": 12,
+          "cutAtBudget": false
+        },
+        "phase:gate": {
+          "status": "bounded_exhausted",
+          "expanded": 11,
+          "cutAtBudget": false
+        },
+        "select": {
+          "status": "solved",
+          "expanded": 42,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "stone-chain-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Woo~~.g##",
+          "##########"
+        ],
+        "facing": "E"
+      },
+      "stratum": "chain-east",
+      "witness": 6,
+      "contrasts": {
+        "phase:walk": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        },
+        "phase:push": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "push": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "push_chain": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "stone-chain-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#W###",
+          "#o###",
+          "#o###",
+          "#~###",
+          "#~###",
+          "#g###",
+          "#####"
+        ],
+        "facing": "E"
+      },
+      "stratum": "chain-south",
+      "witness": 5,
+      "contrasts": {
+        "phase:walk": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        },
+        "phase:push": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "push": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "push_chain": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "carry-peer-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#WTo~..gg##",
+          "###########"
+        ],
+        "facing": "E"
+      },
+      "stratum": "carry-east",
+      "witness": 6,
+      "contrasts": {
+        "phase:walk": {
+          "status": "solved",
+          "expanded": 11,
+          "cutAtBudget": false
+        },
+        "phase:push": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "push": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "push_chain": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "push_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "passive_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "carry-peer-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#W###",
+          "#T###",
+          "#o###",
+          "#~###",
+          "#.###",
+          "#g###",
+          "#g###",
+          "#####"
+        ],
+        "facing": "E"
+      },
+      "stratum": "carry-south",
+      "witness": 5,
+      "contrasts": {
+        "phase:walk": {
+          "status": "solved",
+          "expanded": 9,
+          "cutAtBudget": false
+        },
+        "phase:push": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "push": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "push_chain": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "push_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "passive_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "selection-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "####",
+          "#WT#",
+          "#o.#",
+          "#..#",
+          "#..#",
+          "#.##",
+          "#..#",
+          "#g.#",
+          "##g#",
+          "####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "stratum": "relay-south",
+      "witness": null,
+      "contrasts": {
+        "select": {
+          "status": "bounded_exhausted",
+          "expanded": 30,
+          "cutAtBudget": false
+        },
+        "phase:walk": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        },
+        "phase:gate": {
+          "status": "bounded_exhausted",
+          "expanded": 30,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "pull-load-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#oT....g##",
+          "###...####",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 6,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "pull-east",
+      "witness": 7,
+      "contrasts": {
+        "phase:pull": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "pull:stone": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "phase:gate": {
+          "status": "solved",
+          "expanded": 8,
+          "cutAtBudget": false
+        },
+        "phase:walk": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "pull-load-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "######",
+          "#o####",
+          "#T####",
+          "#...##",
+          "#...##",
+          "#...##",
+          "#.####",
+          "#g####",
+          "######"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 6
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "stratum": "pull-south",
+      "witness": 7,
+      "contrasts": {
+        "phase:pull": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "pull:stone": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "phase:gate": {
+          "status": "solved",
+          "expanded": 11,
+          "cutAtBudget": false
+        },
+        "phase:walk": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ]
+}
