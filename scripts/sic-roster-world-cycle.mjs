@@ -8,7 +8,7 @@ const budget={actions:64,activeTimeMs:180000,source:'matched_comparison'};
 const sha=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const [mode,profile,output,reference]=process.argv.slice(2);
 assert.ok(['certify','native','mechanics','scale'].includes(mode)
-  && ['pilot','all','solo','relay','aura','aura-relay','reserve-aura','reserve-weights','reserve-split'].includes(profile) && output);
+  && ['pilot','all','solo','relay','aura','aura-relay','reserve-aura','reserve-weights','reserve-split','reserve-groups'].includes(profile) && output);
 const core=await loadRosterPhysics();
 const native=mode==='native'?await loadNative(reference):null;
 
@@ -55,7 +55,7 @@ function placementCertificate(spec,family,turnRoute=[[4,4],[2,3],[4,2]]) {
     for(let i=0;i<8;i++)early=core.stepDetailed(model,early,action).state;
     assert.equal(early.failed,true);
     assert.equal(early.heroes[1].at.x,model.gates[0].at.x-axis);
-  } else if(family==='aura-relay'){
+  } else if(family==='aura-relay'||family==='aura-groups'){
     const bard=first.heroes.find(hero=>hero.kind==='bard');
     const p=core.cellToPixel(bard.at);
     const axis=Math.sign(model.goals.find(goal=>goal.y===bard.at.y).x-bard.at.x);
@@ -64,6 +64,15 @@ function placementCertificate(spec,family,turnRoute=[[4,4],[2,3],[4,2]]) {
     for(let i=0;i<6;i++){
       observation=world.step(axis===1?4:3);
       count++;
+    }
+    for(const peer of first.heroes.filter(hero=>hero.at.y>bard.at.y+1)){
+      const from=core.cellToPixel(peer.at);
+      observation=world.step(6,{x:from.x+1,y:from.y+1});
+      count++;
+      for(let i=0;i<6;i++){
+        observation=world.step(axis===1?4:3);
+        count++;
+      }
     }
   } else if(family==='turn') {
     for(const [action,amount] of turnRoute) for(let i=0;i<amount;i++) {
@@ -187,8 +196,9 @@ function mirrorPassage(spec){
 async function measurePassageReserve(){
   const cases=profile==='reserve-aura'
     ?[['WB',true],['TB',false],['ZB',true],['BM',false]]
-    :[['WTZ',true],['WTZB',true],['WTZBM',true]];
-  const base=profile==='reserve-aura'?'aura-relay':profile==='reserve-split'?'relay-split':'relay';
+    :profile==='reserve-groups'?[['WTB',false],['WTZB',true],['WTZBM',false]]
+      :[['WTZ',true],['WTZB',true],['WTZBM',true]];
+  const base=profile==='reserve-aura'?'aura-relay':profile==='reserve-groups'?'aura-groups':profile==='reserve-split'?'relay-split':'relay';
   const rows=[];
   for(const [roster,reflected] of cases){
     const roles=[...roster];

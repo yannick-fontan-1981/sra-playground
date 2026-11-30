@@ -50,6 +50,17 @@ test('an observed passive holder opens a passage, and its real departure invalid
   assert.equal(family.before(crossing,0,{frame_rows:revoked.frame},current).admitted,false);
   const retry=await family.propose(current,revoked.frame,[],56);
   assert.notEqual(retry?.offer.kind,'bring_actor_through_measured_gate');
+
+  const plate=model.buttons[0];
+  world.step(6,here({x:plate.x-1,y:plate.y}));
+  world.step(4);
+  const restored=world.step(6,here(bard));
+  const live=await observe(restored,7);
+  const reopened=await family.propose(live,restored.frame,[],53);
+  assert.equal(reopened.offer.kind,'bring_actor_through_measured_gate');
+  let last=restored;
+  for(const action of reopened.actions)last=world.step(actionId(action),action.data);
+  assert.equal(last.levelsCompleted,1);
 });
 
 test('a release gathers proofs from distinct gate openings after the other actors have arrived',async()=>{
@@ -61,11 +72,20 @@ test('a release gathers proofs from distinct gate openings after the other actor
     const plan=await family.propose(observation,board.frame,[],64-revision);
     assert.ok(plan);
     if(plan.offer.kind==='finish_after_observed_peer_passage'){
-      const openings=Object.values(family.state().weightedPassages);
+      const recorded=family.state().weightedPassages;
+      const openings=Object.values(recorded);
       assert.equal(openings.length,2);
       assert.equal(new Set(openings.map(opening=>opening.after)).size,2);
       assert.ok(openings.every(opening=>plan.offer.evidence.includes(opening.before)&&plan.offer.evidence.includes(opening.after)));
       assert.ok(truth.heroes.filter(hero=>hero.kind!=='warrior').every(hero=>model.goals.some(goal=>core.equal(goal,hero.at))));
+      for(const [gate,opening] of Object.entries(recorded)){
+        delete recorded[gate];
+        const incomplete=await family.propose(observation,board.frame,[],64-revision);
+        assert.notEqual(incomplete?.offer.kind,'finish_after_observed_peer_passage');
+        recorded[gate]=opening;
+      }
+      const restored=await family.propose(observation,board.frame,[],64-revision);
+      assert.equal(restored.offer.kind,'finish_after_observed_peer_passage');
       return;
     }
     for(const [index,action] of plan.actions.entries()){

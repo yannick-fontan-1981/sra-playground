@@ -53,13 +53,19 @@ export function* roleSets() {
 }
 
 export function placementWorld(roles,family) {
-  if(family==='aura-relay'){
-    assert.ok(roles.length===2&&roles.includes('B'));
+  if(family==='aura-relay'||family==='aura-groups'){
+    assert.ok(roles.includes('B')&&(family==='aura-relay'?roles.length===2:roles.includes('W')&&roles.length>2));
     const partner=roles.find(role=>role!=='B');
+    const rows=['############','############','#..B.....g.#',`####${partner}g######`,'############'];
+    const gates=[{at:{x:9,y:2},circuit:'access',closedWhen:'released',direction:'W'}];
+    for(const role of roles.filter(role=>role!=='B'&&role!==partner)){
+      gates.push({at:{x:7,y:rows.length},circuit:'access',closedWhen:'released',direction:'W'});
+      rows.push(`#..${role}.....g.#`,'############');
+    }
     return {id:'laboratory',title:'Laboratory',facing:'E',
-      rows:['############','############','#..B.....g.#',`####${partner}g######`,'############'],
+      rows,
       circuits:[{id:'access',color:10,buttons:[{x:5,y:3}]}],
-      gates:[{at:{x:9,y:2},circuit:'access',closedWhen:'released',direction:'W'}]};
+      gates};
   }
   if(family==='relay'||family==='relay-split'){
     assert.ok(roles[0]==='W'&&roles.length>=3);
