@@ -1,0 +1,298 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "final-link",
+  "cases": [
+    {
+      "spec": {
+        "id": "piston-mate-opens-arrival",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#W.g#####",
+          "#########",
+          "#########",
+          "#########",
+          "#Tg######",
+          "#########",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "direction": "W",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "synchronous-arrival-east",
+      "witness": 2,
+      "contrasts": {
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-mate-opens-below",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#B..g#####",
+          "##########",
+          "##########",
+          "#######M##",
+          "#######g##",
+          "##########",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 7,
+              "y": 4
+            },
+            "direction": "S",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 7,
+              "y": 5
+            },
+            "direction": "N",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "synchronous-arrival-south",
+      "witness": 3,
+      "contrasts": {
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "monster-piston-completes-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#W.g######",
+          "##########",
+          "#####m.###",
+          "##########",
+          "#Tg#######",
+          "##########",
+          "##########",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "remote",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 1,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "direction": "W",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "monster-chain-opens-arrival-east",
+      "witness": 2,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "monster-piston-completes-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#B..g######",
+          "###########",
+          "###########",
+          "#######M###",
+          "#######g###",
+          "########m.#",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "remote",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 9,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 8,
+              "y": 6
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 7,
+              "y": 4
+            },
+            "direction": "S",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 7,
+              "y": 5
+            },
+            "direction": "N",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "monster-chain-opens-arrival-south",
+      "witness": 3,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}

@@ -10,7 +10,7 @@ import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 const [mode, output, input, id] = process.argv.slice(2);
 assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics',
   'qualify-local-control', 'qualify-hazards', 'qualify-frontier', 'qualify-anchors',
-  'qualify-targeted', 'replay'].includes(mode) && output);
+  'qualify-targeted', 'qualify-final-link', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -475,6 +475,41 @@ async function qualifyTargeted() {
   await qualify(suite, supportBudget, { scope: 'targeted' }, true);
 }
 
+async function qualifyFinalLink() {
+  const at = (x, y) => ({ x, y });
+  const circuit = (id, color, at) => ({ id, color, buttons: [at] });
+  const gateOn = (circuit, at, direction, closedWhen) => ({ circuit, at, direction, closedWhen });
+  const eastTransfer = circuitName => [
+    gateOn(circuitName, at(1, 5), 'E', 'pressed'),
+    gateOn(circuitName, at(2, 5), 'W', 'released'),
+  ];
+  const southTransfer = circuitName => [
+    gateOn(circuitName, at(7, 4), 'S', 'pressed'),
+    gateOn(circuitName, at(7, 5), 'N', 'released'),
+  ];
+  const suite = [
+    witness('piston-mate-opens-arrival', 'synchronous-arrival-east', layout(9, 8, [[1, 1, 3]], [
+      [1, 1, 'W'], [3, 1, 'g'], [1, 5, 'T'], [2, 5, 'g'],
+    ]), ['piston_hero'], { circuits: [circuit('hold', 10, at(3, 1))], gates: eastTransfer('hold') }),
+    witness('piston-mate-opens-below', 'synchronous-arrival-south', layout(10, 8, [[1, 1, 4]], [
+      [1, 1, 'B'], [4, 1, 'g'], [7, 4, 'M'], [7, 5, 'g'],
+    ]), ['piston_hero'], { circuits: [circuit('hold', 10, at(4, 1))], gates: southTransfer('hold') }),
+    witness('monster-piston-completes-east', 'monster-chain-opens-arrival-east', layout(10, 9, [[1, 1, 3]], [
+      [1, 1, 'W'], [3, 1, 'g'], [5, 3, 'm'], [6, 3, '.'], [1, 5, 'T'], [2, 5, 'g'],
+    ]), ['piston:monster', 'piston_hero'], {
+      circuits: [circuit('hold', 10, at(3, 1)), circuit('remote', 12, at(6, 3))],
+      gates: [gateOn('hold', at(5, 3), 'E', 'pressed'), ...eastTransfer('remote')],
+    }),
+    witness('monster-piston-completes-south', 'monster-chain-opens-arrival-south', layout(11, 9, [[1, 1, 4]], [
+      [1, 1, 'B'], [4, 1, 'g'], [8, 6, 'm'], [9, 6, '.'], [7, 4, 'M'], [7, 5, 'g'],
+    ]), ['piston:monster', 'piston_hero'], {
+      circuits: [circuit('hold', 10, at(4, 1)), circuit('remote', 12, at(9, 6))],
+      gates: [gateOn('hold', at(8, 6), 'E', 'pressed'), ...southTransfer('remote')],
+    }),
+  ];
+  await qualify(suite, supportBudget, { scope: 'final-link' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -553,4 +588,5 @@ else if (mode === 'qualify-hazards') await qualifyHazards();
 else if (mode === 'qualify-frontier') await qualifyFrontier();
 else if (mode === 'qualify-anchors') await qualifyAnchors();
 else if (mode === 'qualify-targeted') await qualifyTargeted();
+else if (mode === 'qualify-final-link') await qualifyFinalLink();
 else await replay();
