@@ -21,7 +21,7 @@ async function seal() {
   }
   const families = new Set();
   const digest = createHash('sha256');
-  let count = 0, minCost = budget.actions, maxCost = 0;
+  let count = 0, minCost = budget.actions, maxCost = 0, maxContrastCost = 0;
   const sampled = new Set();
   for (const chain of certifiedChains(library, 1000000, budget.actions)) {
     count++;
@@ -31,6 +31,7 @@ async function seal() {
     digest.update(chain.stages.join('.') + '/' + chain.links.join('') + '\n');
     minCost = Math.min(minCost, chain.total);
     maxCost = Math.max(maxCost, chain.total);
+    maxContrastCost = Math.max(maxContrastCost, ...chain.contrastCosts);
     if (sampled.size < 8 && !sampled.has(family)) {
       sampled.add(family);
       const contrast = verifyChain(library, chain);
@@ -42,7 +43,7 @@ async function seal() {
   assert.equal(cases.length, 12);
   const population = { count, localCertified: library.length,
     localWithTwoRoutes: library.filter(row => row.routes.every(Boolean)).length, families: families.size,
-    minCost, maxCost, digest: digest.digest('hex') };
+    minCost, maxCost, maxContrastCost, digest: digest.digest('hex') };
   await save({ reference, budget, population, cases });
   console.log(JSON.stringify(population));
 }

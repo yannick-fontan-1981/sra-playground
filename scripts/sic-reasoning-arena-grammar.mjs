@@ -89,14 +89,17 @@ export function transition(program, state, actionId, blockedPorts = []) {
     done: at === goal, dead: standing >= 0 && !gates[standing].open };
 }
 
-export function shortest(program, blockedPorts = [], cap = 56) {
+export function shortest(program, blockedPorts = [], cap = 56, requiredExit = null) {
   const first = begin();
-  const key = s => JSON.stringify([s.at, s.seen, s.gates]);
+  const key = s => JSON.stringify([s.at, s.seen, s.gates, s.used]);
   const visited = new Set([key(first)]);
   const queue = [{ state: first, path: [] }];
   for (let i = 0; i < queue.length; i++) {
     const { state, path } = queue[i];
-    if (state.done) return { path, expanded: i };
+    if (state.done) {
+      if (requiredExit === null || state.used === requiredExit) return { path, expanded: i };
+      continue;
+    }
     if (path.length >= cap) continue;
     for (const action of [1, 2, 3, 4]) {
       const next = transition(program, state, action, blockedPorts);
@@ -187,6 +190,9 @@ export function qualifyReasoningProgram(program) {
   }
   assert.equal(world.observe().levelsCompleted, 1);
   assert.equal(stampDigest(world.reset().frame), initial, 'Reset carried a later fact');
+  const latest = Math.max(...program.clauses.map(clause => clause.delay));
+  for (let tick = 0; tick <= latest; tick++)
+    assert.equal(stampDigest(world.step(3).frame), initial, 'A pre-reset schedule still fires');
   assert.ok(beforeOpening);
   return { nominal: winning.path.length, alternatives, firstOpening: beforeOpening.ordinal,
     opened: beforeOpening.opened, initial, undoRestoresPending: true, resetClearsPermissions: true };
@@ -201,8 +207,9 @@ export function buildReasoningLibrary() {
     seen.add(key);
     const certificate = qualifyReasoningProgram(program);
     if (!certificate) continue;
-    const routes = ports.map(port => shortest(program, [1 - port])?.path ?? null);
-    library.push({ program, certificate, routes });
+    const routes = ports.map(port => shortest(program, [1 - port], 56, port)?.path ?? null);
+    const entryRoutes = ports.map(port => shortest(program, [], 56, port)?.path ?? null);
+    library.push({ program, certificate, routes, entryRoutes });
   }
   return library;
 }
@@ -210,7 +217,7 @@ export function buildReasoningLibrary() {
 // Mixed-radix enumeration visits each ordered program and link word at most
 // once when the stride is coprime with the size of the grammar.
 export function* certifiedChains(library, count, budget) {
-  const forks = library.flatMap(({ routes }, index) => routes.every(Boolean) ? [index] : []);
+  const forks = library.flatMap(({ routes, entryRoutes }, index) => routes.every(Boolean) && entryRoutes.every(Boolean) ? [index] : []);
   const leaves = library.flatMap(({ routes }, index) => routes.filter(Boolean).length === 1 ? [index] : []);
   const capacity = forks.length ** 3 * leaves.length * 8;
   let a = capacity, b = 104729;
@@ -233,11 +240,17 @@ export function* certifiedChains(library, count, budget) {
     // Flipping any single link invalidates that early choice.
     const choices = [0, 0, 0, Number(library[leaf].routes[1] !== null)];
     for (let i = 2; i >= 0; i--) choices[i] = choices[i + 1] ^ links[i];
-    const costs = stages.map((index, i) => library[index].routes[choices[i]].length);
+    const costs = stages.map((index, i) => (i === 0 ? library[index].entryRoutes : library[index].routes)[choices[i]].length);
     const total = costs.reduce((sum, cost) => sum + cost, 0);
-    if (total > budget) continue;
+    let reversed = total;
+    const contrastCosts = links.map((_, i) => {
+      const { entryRoutes, routes } = library[stages[i]];
+      reversed += (i === 0 ? entryRoutes : routes)[1 - choices[i]].length - costs[i];
+      return reversed;
+    });
+    if (Math.max(total, ...contrastCosts) > budget) continue;
     retained++;
-    yield { ordinal, stages, links, choices, costs, total };
+    yield { ordinal, stages, links, choices, costs, total, contrastCosts };
   }
 }
 
@@ -245,11 +258,15 @@ export function verifyChain(library, chain) {
   const stages = chain.stages.map(index => library[index].program);
   const world = playReasoningWorld({ stages, links: chain.links });
   const initial = stampDigest(world.observe().frame);
-  const path = chain.stages.flatMap((index, i) => library[index].routes[chain.choices[i]]);
+  const pathFor = choices => chain.stages.flatMap((index, i) =>
+    (i === 0 ? library[index].entryRoutes : library[index].routes)[choices[i]]);
+  const path = pathFor(chain.choices);
   assert.equal(path.length, chain.total);
   let previous = initial;
+  const nominalFrames = [];
   for (const [i, action] of path.entries()) {
     const after = stampDigest(world.step(action).frame);
+    nominalFrames.push(after);
     if (i + 1 === chain.costs[0]) {
       assert.notEqual(after, previous);
       assert.equal(stampDigest(world.undo().frame), previous);
@@ -259,17 +276,43 @@ export function verifyChain(library, chain) {
   }
   assert.equal(world.observe().levelsCompleted, 1);
   assert.equal(stampDigest(world.reset().frame), initial);
+  const feedback = [];
   for (const slot of chain.links.keys()) {
     const links = chain.links.map((link, i) => i === slot ? 1 - link : link);
     const rival = playReasoningWorld({ stages, links });
     assert.equal(stampDigest(rival.observe().frame), initial);
-    for (const action of path) rival.step(action);
+    let firstDifference = null;
+    for (const [i, action] of path.entries()) {
+      const visible = stampDigest(rival.step(action).frame);
+      if (firstDifference === null && visible !== nominalFrames[i]) firstDifference = i + 1;
+    }
     assert.equal(rival.observe().levelsCompleted, 0, 'The old proof survived a changed dependency');
+    assert.ok(firstDifference > chain.costs.slice(0, slot + 1).reduce((sum, cost) => sum + cost, 0));
     const choices = chain.choices.map((port, i) => i <= slot ? 1 - port : port);
     rival.reset();
-    for (const [i, index] of chain.stages.entries())
-      for (const action of library[index].routes[choices[i]]) rival.step(action);
+    const alternative = pathFor(choices);
+    assert.equal(alternative.length, chain.contrastCosts[slot]);
+    for (const action of alternative) rival.step(action);
     assert.equal(rival.observe().levelsCompleted, 1, 'The alternative proof does not discharge its goal');
+    // This second execution branches on pixels, with no access to the hidden
+    // relation. The policy knows the two models under test, not which is real.
+    rival.reset();
+    let operations = 0;
+    for (const [i, action] of path.entries()) {
+      operations++;
+      if (stampDigest(rival.step(action).frame) === nominalFrames[i]) continue;
+      rival.reset();
+      operations++;
+      for (const move of alternative) {
+        rival.step(move);
+        operations++;
+      }
+      break;
+    }
+    assert.equal(rival.observe().levelsCompleted, 1);
+    assert.equal(operations, firstDifference + 1 + alternative.length);
+    feedback.push({ firstDifference,
+      probeThenResetOperations: Math.max(path.length, operations) });
   }
-  return { initial, changedLinks: 3, undoRestoresScope: true, resetClearsPermissions: true };
+  return { initial, changedLinks: 3, undoRestoresScope: true, resetClearsPermissions: true, feedback };
 }
