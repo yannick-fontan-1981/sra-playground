@@ -1,0 +1,87 @@
+{
+  "budget": {
+    "actions": 80,
+    "activeTimeMs": 70000,
+    "source": "matched_comparison"
+  },
+  "measured": [
+    {
+      "id": "trio16-left",
+      "game": 16,
+      "seed": 39217,
+      "depth": 2,
+      "side": 0,
+      "mirror": false,
+      "offset": 0,
+      "kernel": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "recipients": 2,
+      "restoredOnEarlyRelease": 1,
+      "witnessActions": 9
+    },
+    {
+      "id": "trio17-right-reflected",
+      "game": 17,
+      "seed": 71519,
+      "depth": 4,
+      "side": 1,
+      "mirror": true,
+      "offset": 5,
+      "kernel": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "recipients": 2,
+      "restoredOnEarlyRelease": 1,
+      "witnessActions": 9
+    },
+    {
+      "id": "trio19-bard",
+      "game": 19,
+      "seed": 61119,
+      "depth": 3,
+      "side": 0,
+      "mirror": false,
+      "offset": 11,
+      "kernel": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "recipients": 2,
+      "restoredOnEarlyRelease": 1,
+      "witnessActions": 9
+    },
+    {
+      "id": "quartet22-right",
+      "game": 22,
+      "seed": 64319,
+      "depth": 3,
+      "side": 1,
+      "mirror": false,
+      "offset": 0,
+      "kernel": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "recipients": 3,
+      "restoredOnEarlyRelease": 2,
+      "witnessActions": 11
+    },
+    {
+      "id": "quartet23-left-reflected",
+      "game": 23,
+      "seed": 91229,
+      "depth": 5,
+      "side": 0,
+      "mirror": true,
+      "offset": 7,
+      "kernel": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "recipients": 3,
+      "restoredOnEarlyRelease": 2,
+      "witnessActions": 11
+    },
+    {
+      "id": "quartet25-aura",
+      "game": 25,
+      "seed": 119123,
+      "depth": 6,
+      "side": 1,
+      "mirror": true,
+      "offset": 3,
+      "kernel": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "recipients": 3,
+      "restoredOnEarlyRelease": 2,
+      "witnessActions": 11
+    }
+  ]
+}

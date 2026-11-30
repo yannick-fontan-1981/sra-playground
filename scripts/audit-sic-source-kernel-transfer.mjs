@@ -1,11 +1,11 @@
 /** Exercise shared rule code on new laboratory layouts. No published level is imported. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
-import ts from 'typescript';
+import { writeFile } from 'node:fs/promises';
 import { causalEvaluation, linkedSpec, mirrorLinkedSpec, programAt } from './sic-linked-cascade-worlds.mjs';
 import { playLinkedPublicPolicy } from './sic-linked-public-policy.mjs';
 import { playSynthesizedPolicy, synthesizePublicPair } from './sic-public-hypothesis-policy.mjs';
+import { openSyntheticWorld as openWorld, originalRuleKernel, roleGlyph as glyph } from './sic-source-rule-kernels.mjs';
 
 const [output, ...options] = process.argv.slice(2);
 assert.ok(output);
@@ -16,26 +16,6 @@ assert.ok(games.every(game => Number.isInteger(game) && game >= 10 && game <= 25
 const design = Array.from({ length: 12 }, (_, i) => programAt(i * 71431 + 21));
 const digest = value => createHash('sha256').update(value).digest('hex');
 const stamp = frame => digest(JSON.stringify(frame));
-const glyph = { warrior: 'W', thief: 'T', wizard: 'Z', bard: 'B', merchant: 'M' };
-
-async function originalRuleKernel(game) {
-  const path = new URL('../experiments/sinking-star-ss' + game + '/src/core.ts', import.meta.url);
-  const source = await readFile(path, 'utf8');
-  const ast = ts.createSourceFile('core.ts', source, ts.ScriptTarget.Latest, true);
-  assert.ok(ast.statements.every(statement => !ts.isImportDeclaration(statement)
-    && !ts.isImportEqualsDeclaration(statement)
-    && (!ts.isExportDeclaration(statement) || !statement.moduleSpecifier)));
-  const type = ast.statements.find(statement => ts.isTypeAliasDeclaration(statement) && statement.name.text === 'HeroKind');
-  const klass = ast.statements.find(statement => ts.isClassDeclaration(statement) && statement.name?.text.endsWith('PuzzleSession'));
-  assert.ok(type && ts.isUnionTypeNode(type.type) && klass);
-  const roles = type.type.types.map(member => {
-    assert.ok(ts.isLiteralTypeNode(member) && ts.isStringLiteral(member.literal));
-    assert.ok(Object.hasOwn(glyph, member.literal.text));
-    return member.literal.text;
-  });
-  const core = await import(path.href);
-  return { core, Session: core[klass.name.text], roles, digest: digest(source) };
-}
 
 function syntheticLayout(program, side, roles) {
   const spec = linkedSpec(program, side);
@@ -78,12 +58,6 @@ function pulseProjection(core, model, side, recipient) {
   });
   return { fired: moves.map(move => move.relay), readings: moves.map(move => move.actor),
     arrival: result.state.heroes.find(hero => hero.kind === recipient).at.x === 8 };
-}
-
-function openWorld(Session, spec) {
-  const session = new Session([spec], 'LAB0');
-  return { observe: () => session.observe(), step: (id, data) => session.action(id, data),
-    undo: () => session.undo(), reset: () => session.reset() };
 }
 
 function physicalCheck({ core, Session, roles }, program) {
