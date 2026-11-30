@@ -9,7 +9,8 @@ import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
 assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics',
-  'qualify-local-control', 'qualify-hazards', 'qualify-frontier', 'qualify-anchors', 'replay'].includes(mode) && output);
+  'qualify-local-control', 'qualify-hazards', 'qualify-frontier', 'qualify-anchors',
+  'qualify-targeted', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -445,6 +446,35 @@ async function qualifyAnchors() {
   await qualify(suite, supportBudget, { scope: 'anchors' }, true);
 }
 
+async function qualifyTargeted() {
+  const point = (x, y) => ({ x, y });
+  const circuit = (id, at) => ({ id, color: id === 'hold' ? 10 : 12, buttons: [at] });
+  const gateAt = (circuit, at, direction, closedWhen) => ({ circuit, at, direction, closedWhen });
+  const suite = [
+    witness('swap-releases-gate-east', 'exchange-then-release-gate', ['###########', '#.g..oZ~Mg#', '###########'],
+      ['swap_hero'], { circuits: [circuit('hold', point(6, 1))],
+        gates: [gateAt('hold', point(3, 1), 'E', 'pressed')] }),
+    witness('swap-restores-platform-south', 'exchange-then-restore-platform', layout(6, 12, [], [
+      [1, 1, '.'], [1, 2, 'g'], [1, 3, '~'], [1, 4, '.'], [1, 5, 'o'], [1, 6, 'Z'], [1, 7, '~'],
+      [1, 8, 'M'], [1, 9, '.'], [2, 9, 'g'],
+    ]), ['swap_hero'], { circuits: [circuit('hold', point(1, 6))],
+      platforms: [{ circuit: 'hold', at: point(1, 3), activeWhen: 'released' }] }),
+    witness('monster-piston-holds-gate', 'remote-monster-piston-gate', layout(11, 8, [[5, 1, 8]], [
+      [1, 5, 'W'], [8, 5, 'g'], [3, 2, 'm'], [4, 2, '.'],
+    ]), ['piston:monster'], { circuits: [circuit('hold', point(2, 5)), circuit('remote', point(4, 2))],
+      gates: [gateAt('hold', point(3, 2), 'E', 'pressed'), gateAt('remote', point(5, 5), 'W', 'released')] }),
+    witness('monster-piston-holds-platform', 'remote-monster-piston-platform', layout(11, 8, [[5, 1, 8]], [
+      [1, 5, 'M'], [5, 5, '~'], [8, 5, 'g'], [7, 2, 'm'], [6, 2, '.'],
+    ]), ['piston:monster'], { circuits: [circuit('hold', point(2, 5)), circuit('remote', point(6, 2))],
+      gates: [gateAt('hold', point(7, 2), 'W', 'pressed')],
+      platforms: [{ circuit: 'remote', at: point(5, 5), activeWhen: 'pressed' }] }),
+    witness('pull-peer-platform', 'pull-peer-guards-a-platform', ['########', '#gg.TB##', '########', '###~M~g#', '########'],
+      ['pull:hero'], { circuits: [circuit('hold', point(2, 1))],
+        platforms: [{ circuit: 'hold', at: point(5, 3), activeWhen: 'pressed' }] }),
+  ];
+  await qualify(suite, supportBudget, { scope: 'targeted' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -522,4 +552,5 @@ else if (mode === 'qualify-local-control') await qualifyLocalControl();
 else if (mode === 'qualify-hazards') await qualifyHazards();
 else if (mode === 'qualify-frontier') await qualifyFrontier();
 else if (mode === 'qualify-anchors') await qualifyAnchors();
+else if (mode === 'qualify-targeted') await qualifyTargeted();
 else await replay();

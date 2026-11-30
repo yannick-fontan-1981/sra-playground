@@ -1,0 +1,294 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "targeted",
+  "cases": [
+    {
+      "spec": {
+        "id": "swap-releases-gate-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#.g..oZ~Mg#",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "exchange-then-release-gate",
+      "witness": 7,
+      "contrasts": {
+        "swap_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 16,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "swap-restores-platform-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "######",
+          "#.####",
+          "#g####",
+          "#~####",
+          "#.####",
+          "#o####",
+          "#Z####",
+          "#~####",
+          "#M####",
+          "#.g###",
+          "######",
+          "######"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 1,
+              "y": 3
+            },
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "stratum": "exchange-then-restore-platform",
+      "witness": 8,
+      "contrasts": {
+        "swap_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 24,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "monster-piston-holds-gate",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "###m.######",
+          "###########",
+          "###########",
+          "#W......g##",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          },
+          {
+            "id": "remote",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 3,
+              "y": 2
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 5,
+              "y": 5
+            },
+            "direction": "W",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "remote-monster-piston-gate",
+      "witness": 7,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "monster-piston-holds-platform",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "######.m###",
+          "###########",
+          "###########",
+          "#M...~..g##",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 5
+              }
+            ]
+          },
+          {
+            "id": "remote",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 7,
+              "y": 2
+            },
+            "direction": "W",
+            "closedWhen": "pressed"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "remote",
+            "at": {
+              "x": 5,
+              "y": 5
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "remote-monster-piston-platform",
+      "witness": 7,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "pull-peer-platform",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#gg.TB##",
+          "########",
+          "###~M~g#",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "pull-peer-guards-a-platform",
+      "witness": 6,
+      "contrasts": {
+        "pull:hero": {
+          "status": "bounded_exhausted",
+          "expanded": 3,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}
