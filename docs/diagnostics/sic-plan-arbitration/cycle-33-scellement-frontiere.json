@@ -1,0 +1,743 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "frontier",
+  "cases": [
+    {
+      "spec": {
+        "id": "choir-carries-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#B....g###",
+          "##########",
+          "#To~.g####",
+          "##########",
+          "##########"
+        ],
+        "facing": "E"
+      },
+      "stratum": "choir-carries-thief-east",
+      "witness": 6,
+      "contrasts": {
+        "song_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "choir-carries-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "######",
+          "#B#T##",
+          "#.#o##",
+          "#.#~##",
+          "#.#.##",
+          "#.#g##",
+          "#.####",
+          "#g####",
+          "######"
+        ],
+        "facing": "E"
+      },
+      "stratum": "choir-carries-thief-south",
+      "witness": 7,
+      "contrasts": {
+        "song_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "chorus-monster-gate",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "########",
+          "##Bg####",
+          "###m.###",
+          "##T#####",
+          "##.#####",
+          "##g#####",
+          "########",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "stratum": "stationary-peer-with-gate",
+      "witness": 5,
+      "contrasts": {
+        "song:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "song_near_stationary_peer": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "press:monsters": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "chorus-monster-platform",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#########",
+          "###B#M~g#",
+          "###gm####",
+          "####.####",
+          "#########",
+          "#########",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 6,
+              "y": 2
+            },
+            "circuit": "hold",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "stationary-peer-with-platform",
+      "witness": 4,
+      "contrasts": {
+        "song:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "song_near_stationary_peer": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "press:monsters": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "bard-walks-platform",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#oB.~.g###",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "hold",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "bard-withdrawn-platform",
+      "witness": 4,
+      "contrasts": {
+        "press:bard": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "pull-peer-west",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#gg.TB##",
+          "########",
+          "###~M.g#",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "pull-peer-while-song-is-blocked",
+      "witness": 6,
+      "contrasts": {
+        "pull:hero": {
+          "status": "bounded_exhausted",
+          "expanded": 3,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "pull-peer-north",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "########",
+          "########",
+          "#gg.TB##",
+          "########",
+          "###~Z~g#",
+          "########",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 5,
+              "y": 5
+            },
+            "circuit": "hold",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "pull-peer-with-remote-platform",
+      "witness": 6,
+      "contrasts": {
+        "pull:hero": {
+          "status": "bounded_exhausted",
+          "expanded": 3,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "swap-merchant-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#############",
+          "##...Z~M..gg#",
+          "##..o########",
+          "##...########",
+          "#############",
+          "#############"
+        ],
+        "facing": "E"
+      },
+      "stratum": "swap-merchant-offset-load-east",
+      "witness": 17,
+      "contrasts": {
+        "swap_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 730,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "swap-merchant-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#######",
+          "#######",
+          "#...###",
+          "#...###",
+          "#.o.###",
+          "#Z#####",
+          "#~#####",
+          "#M#####",
+          "#.#####",
+          "#.#####",
+          "#g#####",
+          "#g#####",
+          "#######"
+        ],
+        "facing": "E"
+      },
+      "stratum": "swap-merchant-offset-load-south",
+      "witness": 17,
+      "contrasts": {
+        "swap_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 730,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-into-contact-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "#W...m..g##",
+          "#####.#####",
+          "#####m#####",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 2
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "S"
+          }
+        ]
+      },
+      "stratum": "piston-combat-warrior",
+      "witness": 7,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-into-contact-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "##M#######",
+          "##.#######",
+          "##.#######",
+          "##m.m#####",
+          "##g#######",
+          "##########",
+          "##########",
+          "##########",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 2,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "E"
+          }
+        ]
+      },
+      "stratum": "piston-combat-merchant",
+      "witness": 4,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "crush-merchant-west",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#g.m..M##",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 3,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "stratum": "monster-crush-west",
+      "witness": 5,
+      "contrasts": {
+        "phase:crush": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-mirror-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#####W.####",
+          "######~####",
+          "#####1.~g##",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "E"
+          }
+        ]
+      },
+      "stratum": "piston-mirror-east",
+      "witness": 2,
+      "contrasts": {
+        "piston:mirror": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-mirror-west",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "###########",
+          "###########",
+          "###g~.3####",
+          "#####~#####",
+          "#####.M####",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 6,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "piston-mirror-west",
+      "witness": 2,
+      "contrasts": {
+        "piston:mirror": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-peer-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "########",
+          "#W.g####",
+          "########",
+          "#T~g####",
+          "########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 3
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "E"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 2,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "piston-peer-to-platform-east",
+      "witness": 4,
+      "contrasts": {
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-peer-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#########",
+          "##B.g##M#",
+          "#######~#",
+          "#######g#",
+          "#########",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 2
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "S"
+          }
+        ],
+        "platforms": [
+          {
+            "circuit": "hold",
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "piston-peer-to-platform-south",
+      "witness": 4,
+      "contrasts": {
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "id": "crush-merchant-north",
+      "stratum": "monster-crush-north",
+      "witness": null,
+      "contrasts": {
+        "phase:crush": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ]
+}

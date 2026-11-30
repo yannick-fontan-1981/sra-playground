@@ -9,7 +9,7 @@ import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
 assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics',
-  'qualify-local-control', 'qualify-hazards', 'replay'].includes(mode) && output);
+  'qualify-local-control', 'qualify-hazards', 'qualify-frontier', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -364,6 +364,74 @@ async function qualifyHazards() {
   await qualify(suite, supportBudget, { scope: 'hazards' }, true);
 }
 
+async function qualifyFrontier() {
+  const gate = (button, at, direction) => {
+    const devices = plate(button, at, direction);
+    devices.gates[0].closedWhen = 'pressed';
+    return devices;
+  };
+  const platform = (button, at) => ({
+    circuits: [{ id: 'hold', color: 10, buttons: [button] }],
+    platforms: [{ at, circuit: 'hold', activeWhen: 'pressed' }],
+  });
+  const hero = ['song_hero'];
+  const monster = ['song:monster', 'song_near_stationary_peer', 'press:monsters'];
+  const suite = [
+    witness('choir-carries-east', 'choir-carries-thief-east', layout(10, 6, [[1, 1, 6], [3, 1, 5]], [
+      [1, 1, 'B'], [6, 1, 'g'], [1, 3, 'T'], [2, 3, 'o'], [3, 3, '~'], [5, 3, 'g'],
+    ]), hero),
+    witness('choir-carries-south', 'choir-carries-thief-south', [
+      '######', '#B#T##', '#.#o##', '#.#~##', '#.#.##', '#.#g##', '#.####', '#g####', '######',
+    ], hero),
+    witness('chorus-monster-gate', 'stationary-peer-with-gate', layout(8, 9, [], [
+      [2, 2, 'B'], [3, 2, 'g'], [3, 3, 'm'], [4, 3, '.'], [2, 4, 'T'], [2, 5, '.'], [2, 6, 'g'],
+    ]), monster, plate({ x: 4, y: 3 }, { x: 2, y: 5 }, 'N')),
+    witness('chorus-monster-platform', 'stationary-peer-with-platform', layout(9, 8, [], [
+      [3, 2, 'B'], [3, 3, 'g'], [4, 3, 'm'], [4, 4, '.'], [5, 2, 'M'], [6, 2, '~'], [7, 2, 'g'],
+    ]), monster, platform({ x: 4, y: 4 }, { x: 6, y: 2 })),
+    witness('bard-walks-platform', 'bard-withdrawn-platform', ['##########', '#oB.~.g###', '##########'],
+      ['press:bard'], platform({ x: 3, y: 1 }, { x: 4, y: 1 })),
+    witness('pull-peer-west', 'pull-peer-while-song-is-blocked', ['########', '#gg.TB##', '########', '###~M.g#', '########'],
+      ['pull:hero'], plate({ x: 2, y: 1 }, { x: 5, y: 3 }, 'W')),
+    witness('pull-peer-north', 'pull-peer-with-remote-platform', layout(8, 8, [[3, 1, 5]], [
+      [1, 3, 'g'], [2, 3, 'g'], [4, 3, 'T'], [5, 3, 'B'],
+      [3, 5, '~'], [4, 5, 'Z'], [5, 5, '~'], [6, 5, 'g'],
+    ]), ['pull:hero'], platform({ x: 2, y: 3 }, { x: 5, y: 5 })),
+    witness('swap-merchant-east', 'swap-merchant-offset-load-east', layout(13, 6, [[1, 2, 11], [2, 2, 4], [3, 2, 4]], [
+      [5, 1, 'Z'], [6, 1, '~'], [7, 1, 'M'], [10, 1, 'g'], [11, 1, 'g'], [4, 2, 'o'],
+    ]), ['swap_hero']),
+    witness('swap-merchant-south', 'swap-merchant-offset-load-south', layout(7, 13, [
+      [2, 1, 3], [3, 1, 3], [4, 1, 3],
+    ], [
+      [1, 5, 'Z'], [1, 6, '~'], [1, 7, 'M'], [1, 8, '.'], [1, 9, '.'], [1, 10, 'g'], [1, 11, 'g'], [2, 4, 'o'],
+    ]), ['swap_hero']),
+    witness('piston-into-contact-east', 'piston-combat-warrior', layout(11, 7, [[2, 1, 8]], [
+      [1, 2, 'W'], [5, 2, 'm'], [5, 3, '.'], [5, 4, 'm'], [8, 2, 'g'],
+    ]), ['piston:monster'], gate({ x: 2, y: 2 }, { x: 5, y: 2 }, 'S')),
+    witness('piston-into-contact-south', 'piston-combat-merchant', layout(10, 10, [], [
+      [2, 1, 'M'], [2, 2, '.'], [2, 3, '.'], [2, 4, 'm'], [3, 4, '.'], [4, 4, 'm'], [2, 5, 'g'],
+    ]), ['piston:monster'], gate({ x: 2, y: 2 }, { x: 2, y: 4 }, 'E')),
+    witness('crush-merchant-west', 'monster-crush-west', ['#########', '#g.m..M##', '#########'],
+      ['phase:crush'], gate({ x: 5, y: 1 }, { x: 3, y: 1 }, 'N')),
+    witness('crush-merchant-north', 'monster-crush-north', ['#####', '#g###', '#m###', '#.###', '#M###', '#####'],
+      ['phase:crush'], gate({ x: 1, y: 3 }, { x: 1, y: 2 }, 'W')),
+    witness('piston-mirror-east', 'piston-mirror-east', layout(11, 6, [], [
+      [5, 1, 'W'], [6, 1, '.'], [6, 2, '~'], [5, 3, '1'], [6, 3, '.'], [7, 3, '~'], [8, 3, 'g'],
+    ]), ['piston:mirror'], gate({ x: 6, y: 1 }, { x: 5, y: 3 }, 'E')),
+    witness('piston-mirror-west', 'piston-mirror-west', layout(11, 8, [], [
+      [6, 6, 'M'], [5, 6, '.'], [5, 5, '~'], [6, 4, '3'], [5, 4, '.'], [4, 4, '~'], [3, 4, 'g'],
+    ]), ['piston:mirror'], gate({ x: 5, y: 6 }, { x: 6, y: 4 }, 'W')),
+    witness('piston-peer-east', 'piston-peer-to-platform-east', ['########', '#W.g####', '########', '#T~g####', '########'],
+      ['piston_hero'], { ...gate({ x: 3, y: 1 }, { x: 1, y: 3 }, 'E'),
+        platforms: [{ circuit: 'hold', at: { x: 2, y: 3 }, activeWhen: 'pressed' }] }),
+    witness('piston-peer-south', 'piston-peer-to-platform-south', layout(9, 7, [], [
+      [2, 2, 'B'], [3, 2, '.'], [4, 2, 'g'], [7, 2, 'M'], [7, 3, '~'], [7, 4, 'g'],
+    ]), ['piston_hero'], { ...gate({ x: 4, y: 2 }, { x: 7, y: 2 }, 'S'),
+      platforms: [{ circuit: 'hold', at: { x: 7, y: 3 }, activeWhen: 'pressed' }] }),
+  ];
+  await qualify(suite, supportBudget, { scope: 'frontier' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -439,4 +507,5 @@ else if (mode === 'qualify-handoff') await qualifyHandoff();
 else if (mode === 'qualify-optics') await qualifyOptics();
 else if (mode === 'qualify-local-control') await qualifyLocalControl();
 else if (mode === 'qualify-hazards') await qualifyHazards();
+else if (mode === 'qualify-frontier') await qualifyFrontier();
 else await replay();
