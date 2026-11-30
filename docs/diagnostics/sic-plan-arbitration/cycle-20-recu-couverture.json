@@ -1,0 +1,233 @@
+{
+  "scan": {
+    "grammar": "connected-physical-control-v1",
+    "coverage": [
+      {
+        "actors": 1,
+        "approach": "open",
+        "wiringShapes": 1,
+        "worlds": 3,
+        "allThreeEffects": 0,
+        "noCommonWindow": 0,
+        "factoredAssignments": 16,
+        "decisiveWireContrasts": 4,
+        "physicalReplays": 3,
+        "physicalActions": 322,
+        "maxActions": 142,
+        "pressureChanges": 12,
+        "pistons": 1,
+        "platformChanges": 0
+      },
+      {
+        "actors": 2,
+        "approach": "open",
+        "wiringShapes": 10,
+        "worlds": 90,
+        "allThreeEffects": 0,
+        "noCommonWindow": 16,
+        "factoredAssignments": 160,
+        "decisiveWireContrasts": 60,
+        "physicalReplays": 90,
+        "physicalActions": 12636,
+        "maxActions": 212,
+        "pressureChanges": 456,
+        "pistons": 60,
+        "platformChanges": 34
+      },
+      {
+        "actors": 2,
+        "approach": "bridge",
+        "wiringShapes": 10,
+        "worlds": 90,
+        "allThreeEffects": 0,
+        "noCommonWindow": 16,
+        "factoredAssignments": 160,
+        "decisiveWireContrasts": 60,
+        "physicalReplays": 90,
+        "physicalActions": 16896,
+        "maxActions": 264,
+        "pressureChanges": 456,
+        "pistons": 60,
+        "platformChanges": 34
+      },
+      {
+        "actors": 3,
+        "approach": "open",
+        "wiringShapes": 135,
+        "worlds": 3645,
+        "allThreeEffects": 810,
+        "noCommonWindow": 1314,
+        "factoredAssignments": 2160,
+        "decisiveWireContrasts": 1035,
+        "physicalReplays": 3645,
+        "physicalActions": 655343,
+        "maxActions": 339,
+        "pressureChanges": 24413,
+        "pistons": 3645,
+        "platformChanges": 3219
+      },
+      {
+        "actors": 3,
+        "approach": "bridge",
+        "wiringShapes": 135,
+        "worlds": 3645,
+        "allThreeEffects": 810,
+        "noCommonWindow": 1314,
+        "factoredAssignments": 2160,
+        "decisiveWireContrasts": 1035,
+        "physicalReplays": 3645,
+        "physicalActions": 830117,
+        "maxActions": 393,
+        "pressureChanges": 24413,
+        "pistons": 3645,
+        "platformChanges": 3219
+      },
+      {
+        "actors": 4,
+        "approach": "open",
+        "wiringShapes": 1992,
+        "worlds": 161352,
+        "allThreeEffects": 71712,
+        "noCommonWindow": 84864,
+        "factoredAssignments": 31872,
+        "decisiveWireContrasts": 18708,
+        "physicalReplays": 8192,
+        "physicalActions": 1804426,
+        "maxActions": 420,
+        "pressureChanges": 68648,
+        "pistons": 10926,
+        "platformChanges": 12900
+      },
+      {
+        "actors": 4,
+        "approach": "bridge",
+        "wiringShapes": 1992,
+        "worlds": 161352,
+        "allThreeEffects": 71712,
+        "noCommonWindow": 84864,
+        "factoredAssignments": 31872,
+        "decisiveWireContrasts": 18708,
+        "physicalReplays": 8192,
+        "physicalActions": 2200136,
+        "maxActions": 474,
+        "pressureChanges": 68648,
+        "pistons": 10926,
+        "platformChanges": 12900
+      },
+      {
+        "actors": 5,
+        "approach": "open",
+        "wiringShapes": 30166,
+        "worlds": 7330338,
+        "allThreeEffects": 4524900,
+        "noCommonWindow": 4843740,
+        "factoredAssignments": 482656,
+        "decisiveWireContrasts": 338515,
+        "physicalReplays": 8192,
+        "physicalActions": 2148858,
+        "maxActions": 467,
+        "pressureChanges": 82828,
+        "pistons": 13648,
+        "platformChanges": 19965
+      },
+      {
+        "actors": 5,
+        "approach": "bridge",
+        "wiringShapes": 30166,
+        "worlds": 7330338,
+        "allThreeEffects": 4524900,
+        "noCommonWindow": 4843740,
+        "factoredAssignments": 482656,
+        "decisiveWireContrasts": 338515,
+        "physicalReplays": 8192,
+        "physicalActions": 2547016,
+        "maxActions": 517,
+        "pressureChanges": 82828,
+        "pistons": 13648,
+        "platformChanges": 19965
+      }
+    ],
+    "totals": {
+      "worlds": 14990853,
+      "allThreeEffects": 9194844,
+      "noCommonWindow": 9859868,
+      "factoredAssignments": 1033712,
+      "decisiveWireContrasts": 716640,
+      "physicalReplays": 40241,
+      "physicalActions": 10215750
+    },
+    "sha256": "43208a27f3ea6f5c989a41911e15d7ec74cff84472a49f9e5317857833405eed"
+  },
+  "probe": {
+    "coverage": [
+      {
+        "actors": 1,
+        "approach": "open",
+        "experiments": 3,
+        "assignments": 48,
+        "physicalActions": 1215
+      },
+      {
+        "actors": 2,
+        "approach": "open",
+        "experiments": 27,
+        "assignments": 432,
+        "physicalActions": 10962
+      },
+      {
+        "actors": 2,
+        "approach": "bridge",
+        "experiments": 27,
+        "assignments": 432,
+        "physicalActions": 11826
+      },
+      {
+        "actors": 3,
+        "approach": "open",
+        "experiments": 81,
+        "assignments": 1296,
+        "physicalActions": 32886
+      },
+      {
+        "actors": 3,
+        "approach": "bridge",
+        "experiments": 81,
+        "assignments": 1296,
+        "physicalActions": 35478
+      },
+      {
+        "actors": 4,
+        "approach": "open",
+        "experiments": 243,
+        "assignments": 3888,
+        "physicalActions": 98658
+      },
+      {
+        "actors": 4,
+        "approach": "bridge",
+        "experiments": 243,
+        "assignments": 3888,
+        "physicalActions": 106434
+      },
+      {
+        "actors": 5,
+        "approach": "open",
+        "experiments": 729,
+        "assignments": 11664,
+        "physicalActions": 295974
+      },
+      {
+        "actors": 5,
+        "approach": "bridge",
+        "experiments": 729,
+        "assignments": 11664,
+        "physicalActions": 319302
+      }
+    ],
+    "totals": {
+      "experiments": 2163,
+      "assignments": 34608,
+      "physicalActions": 912735
+    }
+  }
+}
