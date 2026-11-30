@@ -22,11 +22,12 @@ async function substituteReference(reference) {
   const {registerHooks}=await import('node:module');
   const entryPoints=['src/sic/observed-actor-composition.ts','src/sic/guarded-ferry.ts'];
   const allowed=[...entryPoints,'src/sic/anchored-aura.ts','src/sic/anchored-aura.drm.json',
-    'src/sic/condition-composition.ts','src/sic/observed-relay-plan.ts','src/sic/causal-frontier.ts','src/sic/contingent-plan.ts'];
-  const changed=execFileSync('git',['diff','--name-only',reference,'--','src'],{encoding:'utf8'}).trim().split(/\r?\n/);
+    'src/sic/condition-composition.ts','src/sic/observed-relay-plan.ts','src/sic/causal-frontier.ts','src/sic/contingent-plan.ts',
+    'src/sic/observed-pixel-transport.ts'];
+  const changed=execFileSync('git',['diff','--name-only',reference,'--','src'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean);
   // Override the changed consumers as well as any shared contract present in
   // both revisions. A pre-contract entry point never imports the new files.
-  assert.ok(changed.length>0&&changed.every(path=>allowed.includes(path)));
+  assert.ok(changed.every(path=>allowed.includes(path)));
   const sources=new Map();
   for(const path of changed){
     const files=execFileSync('git',['ls-tree','--name-only',reference,'--',path],{encoding:'utf8'}).trim();
@@ -40,7 +41,7 @@ async function substituteReference(reference) {
   }});
 }
 
-export async function executePublicWorld(world,native,budget,{recovery=false}={}) {
+export async function executePublicWorld(world,native,budget,{recovery=false,pixelEvidence=false}={}) {
   const {createNativeV6Runtime,BrowserV6Agent,V6AgentService,defaultRecoveryPack,common,strategy}=native;
   let board=world.observe();
   const issued=[];
@@ -88,6 +89,10 @@ export async function executePublicWorld(world,native,budget,{recovery=false}={}
     if (agent.snapshot.status==='error') throw Error(agent.snapshot.message);
     return {won:board.levelsCompleted===1,actions:issued.length,reason:agent.snapshot.reason,
       families:familiesUsed,trace:sha(recovery?[issued,recovered]:issued),issued,
+      ...(pixelEvidence?{pixelReturns:agent.snapshot.trace.filter(event=>event.kind==='actual_outcome'
+        &&typeof event.reason==='string'&&event.reason.startsWith('pixel_mechanism_'))
+        .map(({reason,matched,observation_ref})=>({reason,matched,observation:observation_ref
+          .split(':').slice(-6).join(':')}))}:{}),
       ...(recovery?{operations:used(),recoveries:recovered}: {})};
   } finally {
     agent.dispose();
