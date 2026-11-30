@@ -1,0 +1,2205 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "target": 1000000,
+  "topologyTypes": 16807,
+  "loadWords": 729,
+  "compiledSequenceSha256": "6ecdbb53fe2dfe7f6476a2245d15056c9cf049c7f2d3de85e4c6cfd515c430a1",
+  "abstractAblations": 12000000,
+  "physicallyCompleted": 512,
+  "physicalFaults": 128,
+  "minCost": 6,
+  "maxCost": 9,
+  "samples": [
+    {
+      "index": 0,
+      "topology": "1212121212",
+      "loads": "010101010101",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "72550377fa30243d6c37dbab7463593b4b0a2b1e16d52bb6d10923d5795d17de"
+    },
+    {
+      "index": 7812,
+      "topology": "1232311332",
+      "loads": "010112011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "e1a92d25a5348922627e4def4f1732732a404afe2bdf2d39975e0e343184d1bb"
+    },
+    {
+      "index": 15625,
+      "topology": "2132333123",
+      "loads": "120202121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "6a7c769bd7718376f622e3c16d46755d70c2497aafd0dfdb4da283a82f9068d8"
+    },
+    {
+      "index": 23437,
+      "topology": "2131313321",
+      "loads": "120201011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "62454d11142d757ff91f65ac2f1c61fbef08f4d54af48fdd3658be0c9b308408"
+    },
+    {
+      "index": 31250,
+      "topology": "3223332112",
+      "loads": "020112121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "2f31a26c6b6365c90a74c38dc8996446a419318298560cb656b5f9411373946c"
+    },
+    {
+      "index": 39062,
+      "topology": "3221313133",
+      "loads": "020102011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "930a5e5b552f0c14db2fea14401605619f62a8b4b8b23ebd8db1bd2eca598533"
+    },
+    {
+      "index": 46875,
+      "topology": "1221331231",
+      "loads": "011202121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "0120fd043b9a36ec43a47760baefc885a761c430e4fa591695feeacf2629be29"
+    },
+    {
+      "index": 54687,
+      "topology": "1213312123",
+      "loads": "011201011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "6afbd262edbf1ec7bc487f14c647a74e324d5ac77b6dea69eacc2e3afba6d906"
+    },
+    {
+      "index": 62500,
+      "topology": "2312333213",
+      "loads": "120112121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "fe73d7f2f32a32d9ec4ba12c594d3f0baa4e70da51ca7d164df0b3ac70978706"
+    },
+    {
+      "index": 70312,
+      "topology": "2333231212",
+      "loads": "120102121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "0dd7082a6d9a62c83b4a8dc45c79452e0e793b6fc7220be3a295ce4f46ff2130"
+    },
+    {
+      "index": 78125,
+      "topology": "3233332332",
+      "loads": "021201021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "4b0d550414db3bc3f98d8ad19d161b82baa1010c1e92f20c6cc90346c1c5111a"
+    },
+    {
+      "index": 85937,
+      "topology": "3231233223",
+      "loads": "021212121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "a5954490da4402eb4070215f3e583669e75ea328ff3896181219082ef1502ee4"
+    },
+    {
+      "index": 93750,
+      "topology": "1331331321",
+      "loads": "010212021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "5742fd011f8d2e559e51493f27929ac55dd02678de35d1eacbe4c44b8a906c0e"
+    },
+    {
+      "index": 101562,
+      "topology": "1323232312",
+      "loads": "010202121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "e4f995317c619b3ec6d772db49e48d71d4725f2ba980fd94388ab709368bc4a2"
+    },
+    {
+      "index": 109375,
+      "topology": "2323333333",
+      "loads": "121201021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "abbf1b82727c4afe08476e54b88add84def944cd4b5c82626bcc8aeb3cf8dccf"
+    },
+    {
+      "index": 117187,
+      "topology": "2313231331",
+      "loads": "121212121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "19a9f4c4fe5efdf55f32865451d9f9edb4213219e7b2b802d395ed749e76d16f"
+    },
+    {
+      "index": 125000,
+      "topology": "3313333123",
+      "loads": "020202021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "87b10e74c66d3c2ec89aeb13238159bd28fbbb0cca476fb87d9fe0a3dde8ea16"
+    },
+    {
+      "index": 132812,
+      "topology": "3312233313",
+      "loads": "020201121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "98124d3add2bd54e751059996d11c75e7ff912d76ede7ba907c6954ad37819c3"
+    },
+    {
+      "index": 140625,
+      "topology": "2112332112",
+      "loads": "010101021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "8a20f85c476bc4b754645db3d02a88ab36ed96f9f76fc48be629ff15090cc3f1"
+    },
+    {
+      "index": 148437,
+      "topology": "2132233132",
+      "loads": "010112021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "3c93ac7d67500e840fc7c19e024dd63dc79de4e3f6a3a312bc2ae1eb019631f5"
+    },
+    {
+      "index": 156250,
+      "topology": "3132331231",
+      "loads": "120202011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "0eab225bcdcd8cf184f1518dec85e06a98bfff6adb712832a38e0043e8d7cd0d"
+    },
+    {
+      "index": 164062,
+      "topology": "3131232121",
+      "loads": "120201021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "8245ddd71b77ec750ed28f817fbd8e2a513d0d1f789ea1b4bd034883b42ec1d1"
+    },
+    {
+      "index": 171875,
+      "topology": "1231333212",
+      "loads": "020101011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "e486d47175cf6fdc191e63351ec1271c2f2bdc1a9edaf0438d3e00d9617142c3"
+    },
+    {
+      "index": 179687,
+      "topology": "1221231233",
+      "loads": "020112021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "f6d5ccb8a47f470c538e04caadb3462677f3f89ba151e0f537fcdfe405d69761"
+    },
+    {
+      "index": 187500,
+      "topology": "2121332331",
+      "loads": "011202011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "9f64922f290a43a744dedecf2d9ad9b66e0131b7ec269d6852cdd8f6bedb3187"
+    },
+    {
+      "index": 195312,
+      "topology": "2113233223",
+      "loads": "011201021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "3bdb5d7854d4600c0a4fba41c12b23cc3bf3d3ace326eb7c92899c4bce8fedc0"
+    },
+    {
+      "index": 203125,
+      "topology": "3212331313",
+      "loads": "120112011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "dc814fb18be8f333a3eee1705c80384c6e9670a10f00f864cf0cf712ca1d1d74"
+    },
+    {
+      "index": 210937,
+      "topology": "3233232312",
+      "loads": "120102011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "ab2b4123fd32270ab9ee525db288ad9555d8840baea4e543a75c2243e8420449"
+    },
+    {
+      "index": 218750,
+      "topology": "1233323332",
+      "loads": "021202121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "bfe5522f44dcefb735c2aea65dfbd7311f23f00fed37c52fc1874d86a13ee49a"
+    },
+    {
+      "index": 226562,
+      "topology": "1232231331",
+      "loads": "021201011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "086a47b4e08b2eaa812617e325e826b0e8c28877ec3abd7e203221d6b4870403"
+    },
+    {
+      "index": 234375,
+      "topology": "2331323121",
+      "loads": "010212121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "3846d6d6bc9801a88e433cefffc3fc9aa982fb6f527bf3d484c744e866c9531f"
+    },
+    {
+      "index": 242187,
+      "topology": "2323233312",
+      "loads": "010202011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "6d200d36d4e989325a4afc5e9a0d54effc9a8f64e241e91865930d109ea1f274"
+    },
+    {
+      "index": 250000,
+      "topology": "3223322133",
+      "loads": "121201121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "32cd454271b004579bc644d49c05454dc52027bb646a4088736e9b20d94e48b4"
+    },
+    {
+      "index": 257812,
+      "topology": "3213233131",
+      "loads": "121212011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "5de7f48814ae0842c4db389f41d6135b8d01d7866ff37974ae8daaaa173d5bb9"
+    },
+    {
+      "index": 265625,
+      "topology": "1313321223",
+      "loads": "020212121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "2b8faec9a6500eef178ec2dd99e2a77225512261572d85fe5c1e95e52c3e6f30"
+    },
+    {
+      "index": 273437,
+      "topology": "1312232113",
+      "loads": "020202011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "5b2fe03ec094fdc190a2b8931acb60171531bce52b9504f42b2439c6231c6fdf"
+    },
+    {
+      "index": 281250,
+      "topology": "3112323212",
+      "loads": "010101121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "1ab9715629b6e22e6f71b3dbfaae25496503a7e3d7226ad70b1d3f253f889850"
+    },
+    {
+      "index": 289062,
+      "topology": "3132211232",
+      "loads": "010112121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "89db49c5aebc955dccd8cb44997de20a3dd5fd788b7284219def45df75bdf7e0"
+    },
+    {
+      "index": 296875,
+      "topology": "3332322331",
+      "loads": "120202021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "e924d24e973f6d19932825764dc849a13bda3553fbd8230efa03893fc2610aa2"
+    },
+    {
+      "index": 304687,
+      "topology": "3331213221",
+      "loads": "120201121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "4a0ca1fc863439adc6531f28f156b3896f7c4069be3c625173b44f9738cd2490"
+    },
+    {
+      "index": 312500,
+      "topology": "2131321313",
+      "loads": "020101021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "e09a1c5618961d80b174cb7a8d3d955b977b58b0d174a70ba88056e333a98d85"
+    },
+    {
+      "index": 320312,
+      "topology": "2121212333",
+      "loads": "020112121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "54c7c5ce27bdeb34bc061561adfb2c3f4a12ab37eac1fd38741ab6dc33a38c61"
+    },
+    {
+      "index": 328125,
+      "topology": "3121323331",
+      "loads": "011202021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "671d11460bf04f3dbca9fbd824e5a9f7024506b02cb7acbfb432eb11c8820513"
+    },
+    {
+      "index": 335937,
+      "topology": "3113211323",
+      "loads": "011201121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "cea1fb451bf25f8710c8ccf5258bb1f35ff0495cb1f2e474e3f15826f3956501"
+    },
+    {
+      "index": 343750,
+      "topology": "1213323113",
+      "loads": "120101021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "cc887340a9857ba6fb4bad5520a180002890999ee7db88f4c9ea799c811bf3ea"
+    },
+    {
+      "index": 351562,
+      "topology": "1233213312",
+      "loads": "120112021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "c934caa90010992845e0bc5967aaf052d7ea9152b7708a766b3f27e2f1617a0b"
+    },
+    {
+      "index": 359375,
+      "topology": "2133322132",
+      "loads": "021202011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "9744d1d62299aa4802146e16bf7c5ab0b88ec1376cab9ce495503dc65831ff48"
+    },
+    {
+      "index": 367187,
+      "topology": "2132213131",
+      "loads": "021201021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "96f1a35c6184bea256d64ef53e6b285e42f3579a870c60f8894855a95360eca0"
+    },
+    {
+      "index": 375000,
+      "topology": "3231321221",
+      "loads": "010212011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "114535afca791be8d9091b1c36d32c0919d478a8a4efd3d3c7c5643e7879863c"
+    },
+    {
+      "index": 382812,
+      "topology": "3223212113",
+      "loads": "010202021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "5a66f7b8a7557345768a1cb1ea6ff11db1796b0a4360a6cd6f64ddac09d3ba32"
+    },
+    {
+      "index": 390625,
+      "topology": "1223323233",
+      "loads": "121202011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "f9a83140808911d0c70aef35ab4be035e2e84872dec33ca1ab21bdbb24cc18d1"
+    },
+    {
+      "index": 398437,
+      "topology": "1221211232",
+      "loads": "121201021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "fa55d57850c6627a375958a5871f05b57f035e52b62b3f0e2da53438dac21429"
+    },
+    {
+      "index": 406250,
+      "topology": "2313322323",
+      "loads": "020212011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "24f5660df949c9b78b194530a18f585a9fd0a5b7abca7e1310f47c3f88ecf2f5"
+    },
+    {
+      "index": 414062,
+      "topology": "2312213213",
+      "loads": "020202021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "9ddc706240483062034c45759832bb973d134914a0b81f19088cf41d10084e73"
+    },
+    {
+      "index": 421875,
+      "topology": "3312321312",
+      "loads": "010101011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "625ab2d958509c14e885a9f59ea0781b3fb947e445cedcbb52b621ee730ee646"
+    },
+    {
+      "index": 429687,
+      "topology": "3332212332",
+      "loads": "010112011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "6d9a0c0b6e5eae4a08248e46557eedb84c81f9a74dcd25987f79c0164e21db01"
+    },
+    {
+      "index": 437500,
+      "topology": "1332313331",
+      "loads": "120212121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "118add40b2b0ed7df5d9918bcf7276bb21747a539d788142f57f3189cd53e8c7"
+    },
+    {
+      "index": 445312,
+      "topology": "1331211321",
+      "loads": "120202011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "6bb33ab2f7aac858761dbbb42b9b483dd1596db150e812a4182382c45957095a"
+    },
+    {
+      "index": 453125,
+      "topology": "3131313113",
+      "loads": "020101121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "bf723b2a447b9f8813af0bd222183349c896d71243d1fa411589f876818d125d"
+    },
+    {
+      "index": 460937,
+      "topology": "3121213333",
+      "loads": "020112011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "da301ad5998cb3d76ad5b33d9054e5b20ca2ccc181652f536cbfaa0c2e84ef5f"
+    },
+    {
+      "index": 468750,
+      "topology": "3321312132",
+      "loads": "011202121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "45e93d8346d4cf8bf3c41f668f01c97917177d9ce267a7d5e41c0ba998c0d4a1"
+    },
+    {
+      "index": 476562,
+      "topology": "3313213123",
+      "loads": "011201011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "46ec6b421bdd2810b258d726496dd7c1d21ede2cbcb4b4ab0ed2427fedb0c45c"
+    },
+    {
+      "index": 484375,
+      "topology": "2113311221",
+      "loads": "120101121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "da5c95dd13b4f2f3d7a947ee3bf75b1b0ea698987d6b25423ca834d6c0d2672f"
+    },
+    {
+      "index": 492187,
+      "topology": "2133132112",
+      "loads": "120112121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "7540cc8a00c25310e5fa221b0b47f093e294ae0d1d1445b6c747197fdcdd041a"
+    },
+    {
+      "index": 500000,
+      "topology": "3133313232",
+      "loads": "021202021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "cdb843274dfda60ece358e423bd9c054e61e755576f3e9f5fc476a92bcd65fef"
+    },
+    {
+      "index": 507812,
+      "topology": "3132131231",
+      "loads": "021201121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "f8e9aada0ccee9e2c810e07c1da3dca3690a7e9f8825319b38f1219672304ae9"
+    },
+    {
+      "index": 515625,
+      "topology": "1232312321",
+      "loads": "010201021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "505bd6a465dc948b1d7be3f636baf4ac513dfc4b756da1014c800e5b57e55109"
+    },
+    {
+      "index": 523437,
+      "topology": "1223133213",
+      "loads": "010212121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "e4d58a18b351a80ae76e0c958eacb5850f226cde1b383098a5bed3673624365b"
+    },
+    {
+      "index": 531250,
+      "topology": "2123311333",
+      "loads": "121202021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "987e510e33bab051453a19a96fbd57a7c616fb387c19bf29546984324cc1ad6e"
+    },
+    {
+      "index": 539062,
+      "topology": "2121132332",
+      "loads": "121201121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "9a6a79595780b61726a8a5b5f58c8e76665fda505a23c95437075524bd9ee120"
+    },
+    {
+      "index": 546875,
+      "topology": "3213313323",
+      "loads": "020212021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "fd2369a2c102c44632d284b79c758a1ab7e81b81473509152f118f425f32cdf2"
+    },
+    {
+      "index": 554687,
+      "topology": "3212131321",
+      "loads": "020202121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "d82f833b5f387d40c45e4078d473b2503335bb5e46d1c931820e86fd7f0c65d5"
+    },
+    {
+      "index": 562500,
+      "topology": "1312313112",
+      "loads": "010102021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "768473266838087390d20ad8801ab2f2b8552ff2432e7e34142c31ad6726428e"
+    },
+    {
+      "index": 570312,
+      "topology": "1333133332",
+      "loads": "010101021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "2f4deeefc7bcd21bdae1788d558814d52d4a3d77989630008cbaaa0cb0b2c0c9"
+    },
+    {
+      "index": 578125,
+      "topology": "2332312131",
+      "loads": "120212011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "e44e708977b476a303922ba53094025a26b658b04b00421039935dddaecdfade"
+    },
+    {
+      "index": 585937,
+      "topology": "2331133121",
+      "loads": "120202021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "8d968e7abe355823dcd9eea4406c378121f068136d256b85e469ffa56c67a6c2"
+    },
+    {
+      "index": 593750,
+      "topology": "3331311213",
+      "loads": "020101011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "f790a5920ebd2b893f34b8dfcbfdb1aa4e833662d6a7d73dcba9fb14e44083ba"
+    },
+    {
+      "index": 601562,
+      "topology": "3321132133",
+      "loads": "020112021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "6aa29d82c8ad69894a4fd8b566f2942c54b8edc1d6b5ec083bde23cc046dd2ab"
+    },
+    {
+      "index": 609375,
+      "topology": "1321313232",
+      "loads": "011212011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "dad563a2dd3c84feebe674d76746082d9d95c68d618076b6889be4898fcf5c84"
+    },
+    {
+      "index": 617187,
+      "topology": "1313131223",
+      "loads": "011202021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "7bccfd1b802d25371bf601a35c8d88bc3054f0c60c5798b89056d685d2d96e14"
+    },
+    {
+      "index": 625000,
+      "topology": "3113312321",
+      "loads": "120101011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "d1a80e4399f126373fdbbcbd35861da0104eaf666814a775005aa4bf87ef2365"
+    },
+    {
+      "index": 632812,
+      "topology": "3133133212",
+      "loads": "120112011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "083f586e24f134ea5cb21e8eaee819379b25072b7d2d2fc0dfa8d9ac8229aa47"
+    },
+    {
+      "index": 640625,
+      "topology": "3333231333",
+      "loads": "021202121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "446ba7cf37fc16ef01259f62f576275fb01acfcfc910a4437a85d93b1b672604"
+    },
+    {
+      "index": 648437,
+      "topology": "3332132331",
+      "loads": "021201011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "2ab8c57296c0c689249c54e97ad798730da99e6039fc932094324f356d50c394"
+    },
+    {
+      "index": 656250,
+      "topology": "2132233321",
+      "loads": "010201121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "46d318e88a99dd64870bbcee03313a8cba9cead755d6c7c6a305bb8df40d5a37"
+    },
+    {
+      "index": 664062,
+      "topology": "2123131313",
+      "loads": "010212011202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "15a6fa36e62593eaa7600b3391ee60c6057b45893bf961692222027ddb6eb8ff"
+    },
+    {
+      "index": 671875,
+      "topology": "3123233133",
+      "loads": "121202121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "5c994070541d63ce277e664e6ae53985dd8ab3b579e00f3e5b3104f22d213c6c"
+    },
+    {
+      "index": 679687,
+      "topology": "3121133332",
+      "loads": "121201011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "bdc5ec0f1c0d55d9b7cb99735bc4d6ee0478ff6e0b739f376a3cab708b95d85f"
+    },
+    {
+      "index": 687500,
+      "topology": "1221232123",
+      "loads": "020201121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "bd3472623065c316bd27a0272eb722c259993cb61b4cb4b1a799fb28b940998d"
+    },
+    {
+      "index": 695312,
+      "topology": "1212133121",
+      "loads": "020212011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "d8c0ba29aced8a95c129975c8cdede91aa5b09b7d27127b53096b06d3468af59"
+    },
+    {
+      "index": 703125,
+      "topology": "2312231212",
+      "loads": "010102121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "fed7d88fc73dfe6d5e6e7bb3db9ddbd733b319397d454a955129af76c926ada6"
+    },
+    {
+      "index": 710937,
+      "topology": "2333122133",
+      "loads": "010101121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "95c359dfbce6ed339f99cbb76655dcb924c65ec9a3e4fe198267b4287f559251"
+    },
+    {
+      "index": 718750,
+      "topology": "3232233231",
+      "loads": "120212021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "e628e80ff08afa56a8932b66b9ecd2abb8772a1157143781e05fb8192f84da3e"
+    },
+    {
+      "index": 726562,
+      "topology": "3231121223",
+      "loads": "120202121201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "3b01de21284f53811da5a470a0a985f94487939a0b73bfac3f0d46e393c83535"
+    },
+    {
+      "index": 734375,
+      "topology": "1331232313",
+      "loads": "020102021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "770bcfbf6f074ce0ef773c72fa25a3081bee5bfd45578f31697f463d99ff1634"
+    },
+    {
+      "index": 742187,
+      "topology": "1323123233",
+      "loads": "020101121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "872fb7366bed205d855b6cf729694d8ea9d39629f8dbdb91d9f9a398ad7993b1"
+    },
+    {
+      "index": 750000,
+      "topology": "2321231332",
+      "loads": "011212021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "67a653d30bffd338da74f643d7c00b4487ef01bd8f08d36cec0101cbe2b3e8c3"
+    },
+    {
+      "index": 757812,
+      "topology": "2313122323",
+      "loads": "011202121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "583a6878dd5c37ab6bee1882ffa5878843aa4b1e14cc02aab48f3b4f8c37e321"
+    },
+    {
+      "index": 765625,
+      "topology": "3313233321",
+      "loads": "120101021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "d68ccb4631834d746409e439278e8effb4f9f8cd51189d3a28c0076138d1c984"
+    },
+    {
+      "index": 773437,
+      "topology": "3333121312",
+      "loads": "120112021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "fd2c9d953b9395785ae9cd29b250eb60b89cedf9eb8602ad5d360aeb93d87d5a"
+    },
+    {
+      "index": 781250,
+      "topology": "1333233133",
+      "loads": "021212011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "d71283842acc290837245375b951932bd6b0804613e22e51e8a0e4ac4fdaf920"
+    },
+    {
+      "index": 789062,
+      "topology": "1332123331",
+      "loads": "021202021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "25c03bb7ff26170653aed3183e4129bcf5feb19429c1653a237042b539af8d5b"
+    },
+    {
+      "index": 796875,
+      "topology": "3132232123",
+      "loads": "010201011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "c848f591c53b7131d6750ab83f9d1b40b8388f06723b255afcf9c32647022635"
+    },
+    {
+      "index": 804687,
+      "topology": "3123123113",
+      "loads": "010212021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "05166b438914a731f21cfab41ba4c8d6c92aaeb5e5d083868aedb5ef2dcba478"
+    },
+    {
+      "index": 812500,
+      "topology": "3323231212",
+      "loads": "121202011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "63db873040137d4128eae2bc6323d55cb027ebff6cbfc66f52f2b625b00b2b11"
+    },
+    {
+      "index": 820312,
+      "topology": "3321122132",
+      "loads": "121201021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "d4c8eed817728f80ef9d54b65e2111454232fb7f02d862fe743146fae1766834"
+    },
+    {
+      "index": 828125,
+      "topology": "2121233223",
+      "loads": "020201011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "474fce1d5b9828645c6a7d3b050c1ae6dc938e5a485dcb4de556df6859ba9eeb"
+    },
+    {
+      "index": 835937,
+      "topology": "2112121221",
+      "loads": "020212021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "220c0410e3658a0edb94036d1022e7949f9ac654ea90e0e175496675c7272378"
+    },
+    {
+      "index": 843750,
+      "topology": "3212232312",
+      "loads": "010102011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "49751a7aeab90b3fed2e76ade10d04b7eaecde91aa0aa976cab43004f57ea68e"
+    },
+    {
+      "index": 851562,
+      "topology": "3233123233",
+      "loads": "010101011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "971bb6652760ed27227ca498872d0fe8e50c7383070d5beb6111e8baae4847f2"
+    },
+    {
+      "index": 859375,
+      "topology": "1233211331",
+      "loads": "120201121212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "e787ab76692e6676c573667e17512ef942296820ffd6825c94eec35d9ac87933"
+    },
+    {
+      "index": 867187,
+      "topology": "1231122323",
+      "loads": "120212011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "ab5657737df316bb5a778e03530bea8b11929d7819595445a6199156f9bc5b58"
+    },
+    {
+      "index": 875000,
+      "topology": "2331213313",
+      "loads": "020102121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "58d354f4564d30f771062d47728256453e4b5a3fac6258e1eb742876ae07f6d3"
+    },
+    {
+      "index": 882812,
+      "topology": "2323121312",
+      "loads": "020101011201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "f5eb208ba99b4e7bc71059a7cbd91bb936c57f5f24b9b0d533734d9b6bab4a84"
+    },
+    {
+      "index": 890625,
+      "topology": "3221213132",
+      "loads": "011212121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "d915c258878f5a008c8ed3a0b54aba647c1454d8c98d41998c3a6538ad43f4b2"
+    },
+    {
+      "index": 898437,
+      "topology": "3213123323",
+      "loads": "011202011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "a81130fd091fe59b3dd1479e019faf7684f06158698b3c9af584aa160fe02574"
+    },
+    {
+      "index": 906250,
+      "topology": "1313212121",
+      "loads": "120102121202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 8,
+      "initialPixelsSha256": "a2aa24ddf713dd426b525a12f3da79b406d878b6ef6435b2ee00628af41f759f"
+    },
+    {
+      "index": 914062,
+      "topology": "1312123112",
+      "loads": "120101011212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 9,
+      "initialPixelsSha256": "399a508595f59cd2f0c0093d26c92e70f9f0e3de0f014269eb373811ea9521b3"
+    },
+    {
+      "index": 921875,
+      "topology": "2333211233",
+      "loads": "021212021202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 10,
+      "initialPixelsSha256": "a453a582744128ca989b16c4f50e8a1034ab6d886b2773d521a1b241f783fc8f"
+    },
+    {
+      "index": 929687,
+      "topology": "2332332131",
+      "loads": "021202120212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 11,
+      "initialPixelsSha256": "876c9ea6813d448fd75ba26125a84b5953880af19ad99e9ce30f9f8a5f65d1e6"
+    },
+    {
+      "index": 937500,
+      "topology": "3332213223",
+      "loads": "010201021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 0,
+      "initialPixelsSha256": "eb86ef80a163715635f5050d1fc1f915cdcc1ea7e5bd4ac0858eacddd93107c7"
+    },
+    {
+      "index": 945312,
+      "topology": "3323331213",
+      "loads": "010212120212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 1,
+      "initialPixelsSha256": "6fe6f63a754a70b43b96722f3f33532b643f868b58ece4ae0c8178d524562974"
+    },
+    {
+      "index": 953125,
+      "topology": "1323212312",
+      "loads": "121212021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 2,
+      "initialPixelsSha256": "e41284cb1bfd1daab43270dfcdd89a4b11c847f8018522ab66325d3675a8d898"
+    },
+    {
+      "index": 960937,
+      "topology": "1321333232",
+      "loads": "121202120202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 3,
+      "initialPixelsSha256": "ce389a63e7673da266af233c5b87c841e3c09bd7000498687d0eecd2e9e06080"
+    },
+    {
+      "index": 968750,
+      "topology": "3121211331",
+      "loads": "020201021201",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 4,
+      "initialPixelsSha256": "ef9718f60ddded64d40c26d594dd2cbd81870007ec39546d1788143ba6052400"
+    },
+    {
+      "index": 976562,
+      "topology": "3112332321",
+      "loads": "020212120202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 5,
+      "initialPixelsSha256": "cd7d3f41074fcc2b7131d65c7337ab95603beb17b632f412567fe14efd9c27e4"
+    },
+    {
+      "index": 984375,
+      "topology": "1212213312",
+      "loads": "010112021212",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 6,
+      "initialPixelsSha256": "7e3f33c4934ec29da3d7cc22ecc4d768c8bb59c9161cf587cad3d9b44e443163"
+    },
+    {
+      "index": 992187,
+      "topology": "1233331333",
+      "loads": "010102020202",
+      "outcomes": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "removedRelay": 7,
+      "initialPixelsSha256": "973f99e25d478468d5c63dc7d972f97b8d631e4cf6543bc0e4c7b132d048dfde"
+    }
+  ],
+  "nativePreselection": [
+    0,
+    125000,
+    250000,
+    375000,
+    500000,
+    625000,
+    750000,
+    875000
+  ]
+}
