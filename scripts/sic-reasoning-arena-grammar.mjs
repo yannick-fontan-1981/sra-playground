@@ -214,6 +214,86 @@ export function buildReasoningLibrary() {
   return library;
 }
 
+// Before a changed link is consumed, the two worlds have exactly the same
+// state. At the next room's initial state only the permitted exit differs.
+// Compute the first *rendered* difference on the old route for both polarities.
+export function restrictedObservationDifferences(library) {
+  return library.map(({ program, routes }) => routes.map((route, exit) => {
+    if (route === null) return null;
+    let nominal = begin(), alternative = begin();
+    for (const [i, action] of route.entries()) {
+      nominal = transition(program, nominal, action, [1 - exit]);
+      alternative = transition(program, alternative, action, [exit]);
+      if (stampDigest(render(nominal, 0)) !== stampDigest(render(alternative, 0))) {
+        assert.ok(!nominal.done && !alternative.done, 'Difference must precede the next room');
+        return i + 1;
+      }
+    }
+    throw new Error('A swapped permission has no public contrast on its certified route');
+  }));
+}
+
+export function certifyCommonFeedback(chain, differences, budget) {
+  let prefix = 0;
+  let worst = chain.total;
+  const cases = chain.links.map((_, slot) => {
+    prefix += chain.costs[slot];
+    const next = slot + 1;
+    const local = differences[chain.stages[next]][chain.choices[next]];
+    assert.ok(local > 0 && local < chain.costs[next]);
+    const firstDifference = prefix + local;
+    const operations = firstDifference + 1 + chain.contrastCosts[slot];
+    worst = Math.max(worst, operations);
+    return { firstDifference, operations };
+  });
+  assert.ok(cases.every((proof, i) => i === 0 || proof.firstDifference > cases[i - 1].firstDifference));
+  return { cases, worst, admissible: worst <= budget };
+}
+
+// Independently execute the same public-only policy on all four worlds. The
+// evaluator constructs the worlds; the policy only sees their observations.
+export function verifyCommonFeedback(library, chain, certificate) {
+  const stages = chain.stages.map(index => library[index].program);
+  const pathFor = choices => chain.stages.flatMap((index, i) =>
+    (i === 0 ? library[index].entryRoutes : library[index].routes)[choices[i]]);
+  const nominal = pathFor(chain.choices);
+  const nominalWorld = playReasoningWorld({ stages, links: chain.links });
+  const initial = stampDigest(nominalWorld.observe().frame);
+  const expected = nominal.map(action => stampDigest(nominalWorld.step(action).frame));
+  const reactions = new Map(certificate.cases.map(({ firstDifference }, slot) =>
+    [firstDifference, pathFor(chain.choices.map((exit, i) => i <= slot ? 1 - exit : exit))]));
+
+  function runPolicy(world) {
+    let observation = world.observe();
+    assert.equal(stampDigest(observation.frame), initial);
+    let operations = 0;
+    for (const [i, action] of nominal.entries()) {
+      observation = world.step(action);
+      operations++;
+      if (stampDigest(observation.frame) === expected[i]) continue;
+      const reaction = reactions.get(i + 1);
+      assert.ok(reaction, 'A public difference has no uniquely identified continuation');
+      assert.equal(stampDigest(world.reset().frame), initial);
+      operations++;
+      for (const move of reaction) {
+        observation = world.step(move);
+        operations++;
+      }
+      break;
+    }
+    assert.equal(observation.levelsCompleted, 1);
+    return operations;
+  }
+
+  const operations = [runPolicy(playReasoningWorld({ stages, links: chain.links }))];
+  for (const slot of chain.links.keys()) {
+    const links = chain.links.map((link, i) => i === slot ? 1 - link : link);
+    operations.push(runPolicy(playReasoningWorld({ stages, links })));
+  }
+  assert.deepEqual(operations, [chain.total, ...certificate.cases.map(row => row.operations)]);
+  return operations;
+}
+
 // Mixed-radix enumeration visits each ordered program and link word at most
 // once when the stride is coprime with the size of the grammar.
 export function* certifiedChains(library, count, budget) {
