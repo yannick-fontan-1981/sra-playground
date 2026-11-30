@@ -51,3 +51,37 @@ test('an observed passive holder opens a passage, and its real departure invalid
   const retry=await family.propose(current,revoked.frame,[],56);
   assert.notEqual(retry?.offer.kind,'bring_actor_through_measured_gate');
 });
+
+test('a release gathers proofs from distinct gate openings after the other actors have arrived',async()=>{
+  const spec=placementWorld(['W','T','Z'],'relay-split');
+  const world=playRosterWorld(core,spec), model=core.compileLevel(spec);
+  let board=world.observe(), observation=await observe(board,0), truth=core.initialState(model), revision=0;
+  const family=createObservedActorComposition();
+  while(revision<64){
+    const plan=await family.propose(observation,board.frame,[],64-revision);
+    assert.ok(plan);
+    if(plan.offer.kind==='finish_after_observed_peer_passage'){
+      const openings=Object.values(family.state().weightedPassages);
+      assert.equal(openings.length,2);
+      assert.equal(new Set(openings.map(opening=>opening.after)).size,2);
+      assert.ok(openings.every(opening=>plan.offer.evidence.includes(opening.before)&&plan.offer.evidence.includes(opening.after)));
+      assert.ok(truth.heroes.filter(hero=>hero.kind!=='warrior').every(hero=>model.goals.some(goal=>core.equal(goal,hero.at))));
+      return;
+    }
+    for(const [index,action] of plan.actions.entries()){
+      if(!family.before(plan,index,{frame_rows:board.frame},observation).admitted){
+        assert.ok(index>0,'The first step must be admitted');
+        break;
+      }
+      const returned=world.step(actionId(action),action.data);
+      const next=await observe(returned,++revision);
+      const decision=family.after(plan,index,observation,next,board.frame,returned.frame);
+      family.record(observation,next,action,board.frame,returned.frame,plan,index,returned.frames);
+      truth=core.stepDetailed(model,truth,actionId(action),action.data).state;
+      board=returned;
+      observation=next;
+      if(decision.seal_prefix)break;
+    }
+  }
+  assert.fail('No guarded release was offered');
+});

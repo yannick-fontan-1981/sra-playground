@@ -98,7 +98,7 @@ type LoadHeldGate = {
 };
 type History = {
   layeredPressure?: LayeredPressure;
-  weightedPassage?: { actor:number; gates:Cell[]; controls:Cell[]; capacity:number; before:string; after:string };
+  weightedPassages?: Record<Cell,{ actor:number; controls:Cell[]; capacity:number; before:string; after:string }>;
   loadHeldGate?: LoadHeldGate;
   detachedStroke?: DetachedStroke;
   detachedQuestionResults?: Record<Cell,{observation:string;isolated:boolean}>;
@@ -1475,10 +1475,16 @@ function finishAfterHeldPassage(scene:Scene,h:History,o:NativeObservation,remain
   const weights=scene.plates.filter(site=>scene.tiles.get(site)?.object&&!scene.tiles.get(site)?.mirror);
   const accents=new Set(weights.map(site=>h.switches[site]));
   const exits=[...scene.tiles].filter(([,tile])=>tile.gate?.open&&accents.has(tile.gate.accent));
-  const witness=h.weightedPassage;
-  if(!goal||!witness||witness.actor!==actor.ink||!role?.capacity||!weights.length||!exits.length
-    ||!witness.controls.every(site=>weights.includes(site))||!exits.every(([site])=>witness.gates.includes(site))
-    ||walks(scene,h,actor).has(goal))return;
+  if(!goal||!role?.capacity||!weights.length||!exits.length||walks(scene,h,actor).has(goal))return;
+  const evidence=new Set<string>();
+  let capacity=0;
+  for(const [site] of exits){
+    const witness=h.weightedPassages?.[site];
+    if(!witness||witness.actor!==actor.ink||!witness.controls.every(control=>weights.includes(control)))return;
+    capacity=Math.max(capacity,witness.capacity);
+    evidence.add(witness.before);
+    evidence.add(witness.after);
+  }
   // Treat every pressure-dependent exit as unavailable after the release.
   // No remaining part of this plan can depend on its staying open.
   const tiles=new Map(scene.tiles);
@@ -1486,14 +1492,14 @@ function finishAfterHeldPassage(scene:Scene,h:History,o:NativeObservation,remain
     if(portable(tile)||scene.actors.some(peer=>peer.cell===site))return;
     tiles.set(site,{...tile,passable:false,gate:{...tile.gate!,open:false}});
   }
-  const path=pressureRoute({...scene,tiles},h,o,actor,goal,'actor',[],[],witness.capacity);
+  const path=pressureRoute({...scene,tiles},h,o,actor,goal,'actor',[],[],capacity);
   if(!path?.length||path.some(step=>step.loads?.support)
     ||!path.some(step=>weights.some(site=>step.loads?.from.includes(site)&&!step.loads.to.includes(site))))return;
   const steps=actor.ink===scene.active.ink?path:[actorSwitch(scene,h,actor),...path];
   if(steps.length>remaining)return;
   const roster=scene.actors.filter(peer=>peer.ink!==actor.ink).map(({ink,cell})=>({ink,cell}));
   return {ink:actor.ink,steps:steps.map(step=>({...step,roster})),kind:'finish_after_observed_peer_passage',
-    target:goal,score:1000-steps.length,evidence:[witness.before,witness.after]};
+    target:goal,score:1000-steps.length,evidence:[...evidence]};
 }
 
 function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,action:NativeCommand) {
@@ -1506,7 +1512,7 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
     && before.tiles.get(next(site,[-motion.axis[0],-motion.axis[1]]))?.object);
   const accents=new Set(controls.filter(site=>!pressureHeld(before,site)).map(site=>h.switches[site]));
   const gates=[...before.tiles].filter(([site,tile])=>tile.gate?.open===false
-    &&accents.has(tile.gate.accent)&&after.tiles.get(site)?.gate?.open).map(([site])=>site);
+    &&accents.has(tile.gate.accent)&&after.tiles.get(site)?.gate?.open);
   if(!gates.length||!h.shape)return;
   let cargo=after.active.cell;
   const arrivals=new Set<Cell>();
@@ -1517,7 +1523,10 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
     cargo=landing;
   }
   if(!controls.every(site=>arrivals.has(site)))return;
-  h.weightedPassage={actor:actor.ink,controls,gates,capacity:arrivals.size,before:b.observation_ref,after:a.observation_ref};
+  for(const [gate,tile] of gates){
+    const marks=controls.filter(site=>h.switches[site]===tile.gate!.accent);
+    (h.weightedPassages??={})[gate]={actor:actor.ink,controls:marks,capacity:arrivals.size,before:b.observation_ref,after:a.observation_ref};
+  }
 }
 
 function hasIndependentRelayControls(scene:Scene,h:History) {
@@ -4572,7 +4581,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         h.transfer.directions=h.directions;
       }
       recordLayeredOpening(h,before,after,b,a);
-      if(!h.weightedPassage)recordWeightedOpening(h,before,after,b,a,action);
+      recordWeightedOpening(h,before,after,b,a,action);
       if(observed.ink===actor.ink&&observed.cell!==actor.cell) role.moved=true;
       if(step.to&&step.to!==observed.cell){
         h.guarded.push(JSON.stringify([actor.ink,actor.cell,action.action_ref,step.tile??step.to]));

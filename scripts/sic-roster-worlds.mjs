@@ -61,7 +61,7 @@ export function placementWorld(roles,family) {
       circuits:[{id:'access',color:10,buttons:[{x:5,y:3}]}],
       gates:[{at:{x:9,y:2},circuit:'access',closedWhen:'released',direction:'W'}]};
   }
-  if(family==='relay'){
+  if(family==='relay'||family==='relay-split'){
     assert.ok(roles[0]==='W'&&roles.length>=3);
     const width=15,height=3*roles.length+2;
     const rows=Array.from({length:height},()=>Array(width).fill('#'));
@@ -71,11 +71,13 @@ export function placementWorld(roles,family) {
       rows[y].fill('.',1,width-1);
       rows[y][1]=glyph;
       rows[y][11]='g';
-      if(index>0)gates.push({at:{x:8,y},circuit:'q',closedWhen:'released',direction:'W'});
+      if(index>0)gates.push({at:{x:8,y},circuit:family==='relay-split'&&index%2===0?'r':'q',closedWhen:'released',direction:'W'});
     });
     rows[1][3]=rows[1][4]='o';
-    return {id:'laboratory',title:'Laboratory',facing:'E',rows:rows.map(row=>row.join('')),
-      circuits:[{id:'q',color:10,buttons:[{x:4,y:1},{x:5,y:1}]}],gates};
+    const first={x:4,y:1}, second={x:5,y:1};
+    const circuits=family==='relay-split'?[{id:'q',color:10,buttons:[second]},{id:'r',color:12,buttons:[{x:6,y:1}]}]
+      :[{id:'q',color:10,buttons:[first,second]}];
+    return {id:'laboratory',title:'Laboratory',facing:'E',rows:rows.map(row=>row.join('')),circuits,gates};
   }
   if(family==='turn') {
     assert.equal(roles.length,1);

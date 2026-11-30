@@ -8,7 +8,7 @@ const budget={actions:64,activeTimeMs:180000,source:'matched_comparison'};
 const sha=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const [mode,profile,output,reference]=process.argv.slice(2);
 assert.ok(['certify','native','mechanics','scale'].includes(mode)
-  && ['pilot','all','solo','relay','aura','aura-relay','reserve-aura','reserve-weights'].includes(profile) && output);
+  && ['pilot','all','solo','relay','aura','aura-relay','reserve-aura','reserve-weights','reserve-split'].includes(profile) && output);
 const core=await loadRosterPhysics();
 const native=mode==='native'?await loadNative(reference):null;
 
@@ -19,16 +19,17 @@ function placementCertificate(spec,family,turnRoute=[[4,4],[2,3],[4,2]]) {
   const first=core.initialState(model);
   const world=playRosterWorld(core,spec);
   let observation=world.observe(), count=0;
-  if(family==='relay') {
+  if(family==='relay'||family==='relay-split') {
     const firstGoal=model.goals.find(goal=>goal.y===first.heroes[0].at.y);
     const axis=Math.sign(firstGoal.x-first.heroes[0].at.x);
     const action=axis===1?4:3;
+    const preparation=family==='relay-split'?3:2;
     const choose=hero=>{const p=core.cellToPixel(hero.at);return world.step(6,{x:p.x+1,y:p.y+1});};
     const walk=(amount,board)=>{
       for(let i=0;i<amount;i++){board=world.step(action);count++;}
       return board;
     };
-    observation=walk(2,observation);
+    observation=walk(preparation,observation);
     for(const hero of first.heroes.slice(1)){
       observation=choose(hero);
       count++;
@@ -36,15 +37,19 @@ function placementCertificate(spec,family,turnRoute=[[4,4],[2,3],[4,2]]) {
       assert.ok(goal);
       observation=walk(Math.abs(goal.x-hero.at.x),observation);
     }
-    const firstHero={at:{...first.heroes[0].at,x:first.heroes[0].at.x+2*axis}};
+    const firstHero={at:{...first.heroes[0].at,x:first.heroes[0].at.x+preparation*axis}};
     observation=choose(firstHero);
     count++;
     observation=walk(Math.abs(firstGoal.x-firstHero.at.x),observation);
     // Contrast: leaving both controls behind before the other actors cross
     // withdraws the first weight. The real game refuses the later passage.
     let early=first;
-    for(let i=0;i<4;i++)early=core.stepDetailed(model,early,action).state;
-    assert.ok(early.gateClosed.every(Boolean));
+    for(let i=0;i<preparation+2;i++){
+      early=core.stepDetailed(model,early,action).state;
+      if(family==='relay-split'&&i===1)assert.ok(early.gateClosed.some(Boolean)&&early.gateClosed.some(closed=>!closed));
+      if(i===preparation-1)assert.ok(early.gateClosed.every(closed=>!closed));
+    }
+    assert.equal(early.gateClosed[0],true);
     const p=core.cellToPixel(first.heroes[1].at);
     early=core.stepDetailed(model,early,6,{x:p.x+1,y:p.y+1}).state;
     for(let i=0;i<8;i++)early=core.stepDetailed(model,early,action).state;
@@ -183,7 +188,7 @@ async function measurePassageReserve(){
   const cases=profile==='reserve-aura'
     ?[['WB',true],['TB',false],['ZB',true],['BM',false]]
     :[['WTZ',true],['WTZB',true],['WTZBM',true]];
-  const base=profile==='reserve-aura'?'aura-relay':'relay';
+  const base=profile==='reserve-aura'?'aura-relay':profile==='reserve-split'?'relay-split':'relay';
   const rows=[];
   for(const [roster,reflected] of cases){
     const roles=[...roster];
