@@ -8,7 +8,8 @@ import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
-assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics', 'replay'].includes(mode) && output);
+assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics',
+  'qualify-local-control', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -310,6 +311,27 @@ async function qualifyOptics() {
   await qualify(suite, supportBudget, { scope: 'optics' }, true);
 }
 
+async function qualifyLocalControl() {
+  const wizard = ['press:wizard', 'platform_withdraws'];
+  const suite = [
+    witness('wizard-crossing-east', 'wizard-held-platform-east', ['##########', '#Z~..o.g##', '##########'],
+      wizard, {
+        ...plate({ x: 3, y: 1 }, { x: 4, y: 1 }, 'W'),
+        platforms: [{ at: { x: 2, y: 1 }, circuit: 'hold', activeWhen: 'released' }],
+      }),
+    witness('wizard-crossing-south', 'wizard-held-platform-south', ['#####', '#Z###', '#~###', '#.###',
+      '#.###', '#o..#', '###g#', '#####'], wizard, {
+      ...plate({ x: 1, y: 3 }, { x: 1, y: 4 }, 'N'),
+      platforms: [{ at: { x: 1, y: 2 }, circuit: 'hold', activeWhen: 'released' }],
+    }),
+    witness('bard-crossing-east', 'bard-load-following-east', ['##########', '#oB...g###', '##########'],
+      ['press:bard'], plate({ x: 3, y: 1 }, { x: 4, y: 1 }, 'W')),
+    witness('bard-crossing-south', 'bard-load-following-south', ['#####', '#o###', '#B###', '#.###',
+      '#.###', '#...#', '###g#', '#####'], ['press:bard'], plate({ x: 1, y: 3 }, { x: 1, y: 4 }, 'N')),
+  ];
+  await qualify(suite, supportBudget, { scope: 'local-control' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -318,7 +340,7 @@ async function replay() {
     const archive = await read(new URL('../docs/diagnostics/sic-plan-arbitration/cycle-26-recu-appuis.json', import.meta.url));
     assert.equal(sealed.sourceDigest, archive.manifestSha256);
   }
-  const scripted = sealed.sourceDigest === undefined && sealed.scope !== 'optics';
+  const scripted = sealed.sourceDigest === undefined && sealed.scope === undefined;
   const runBudget = scripted ? budget : supportBudget;
   assert.deepEqual(sealed.budget, runBudget);
   const entry = sealed.cases.find(row => row.spec.id === id);
@@ -383,4 +405,5 @@ else if (mode === 'qualify-support') await qualifySupport();
 else if (mode === 'qualify-transport') await qualifyTransport();
 else if (mode === 'qualify-handoff') await qualifyHandoff();
 else if (mode === 'qualify-optics') await qualifyOptics();
+else if (mode === 'qualify-local-control') await qualifyLocalControl();
 else await replay();

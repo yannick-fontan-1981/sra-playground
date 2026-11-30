@@ -1,0 +1,232 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "local-control",
+  "cases": [
+    {
+      "spec": {
+        "id": "wizard-crossing-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#Z~..o.g##",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 2,
+              "y": 1
+            },
+            "circuit": "hold",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "stratum": "wizard-held-platform-east",
+      "witness": 5,
+      "contrasts": {
+        "press:wizard": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "wizard-crossing-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#Z###",
+          "#~###",
+          "#.###",
+          "#.###",
+          "#o..#",
+          "###g#",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "circuit": "hold",
+            "activeWhen": "released"
+          }
+        ]
+      },
+      "stratum": "wizard-held-platform-south",
+      "witness": 6,
+      "contrasts": {
+        "press:wizard": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "bard-crossing-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#oB...g###",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "bard-load-following-east",
+      "witness": 4,
+      "contrasts": {
+        "press:bard": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "bard-crossing-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#o###",
+          "#B###",
+          "#.###",
+          "#.###",
+          "#...#",
+          "###g#",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "stratum": "bard-load-following-south",
+      "witness": 6,
+      "contrasts": {
+        "press:bard": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}
