@@ -167,9 +167,46 @@ La version TypeScript b9cf16db reproduit exactement les 79 commandes du bras com
 
 Le rejeu du commit b9cf16db depuis N1, sans crochets de diagnostic, confirme **8/8 sur SS09**. Il reproduit les **724 effets** du prototype, les **huit empreintes** et les mêmes deux resets, sans undo. Les gestes par niveau sont 130, 35, 49, 117, 22, 120, 128 et 123. Le moteur de référence 90d0d868 termine à 7/8, avec un N8 arrêté à 160 gestes. Les deux bras conservent le budget de 160 gestes et 180 secondes actives par niveau. La nouvelle victoire est obtenue après 123 gestes au N8, sans lecture des solutions du diagnostic.
 
-La campagne de continuité 46326565667 sur 90d0d868 a réussi. Le run 46328790009 concerne le nouveau moteur b9cf16db. L'évaluation de SS08 depuis N1 est un contrôle séparé et porte sur le même budget chronologique. SS10 à SS25 demeurent fermés.
+La campagne de continuité 46326565667 sur 90d0d868 a réussi. Le run 46328790009 sur b9cf16db se termine à 28/28 groupes, agrégation comprise. L'évaluation de SS08 depuis N1 est un contrôle séparé et porte sur le même budget chronologique. SS10 à SS25 demeurent fermés.
 
 
 ### Comparaison hors SS09
 
 Sur SS08 depuis N1, 90d0d868 et b9cf16db terminent tous les deux à **8/8 en 393 gestes**. Les 393 effets, les huit empreintes et le reset unique concordent. C'est un contrôle de continuité à pleine profondeur. Il ne change pas le nombre de victoires transférées, qui reste à zéro sur ce témoin. SC25 et COMB constituent le lot suivant, avec toutes leurs profondeurs et les mêmes plafonds par niveau. Les cas qui échouent dans le bras de référence serviront à vérifier des articulations différentes dans un autre contexte.
+
+
+## Diversifier les liens entre preuves et mesurer le transfert
+
+Le banc [sic-composed-handoff-reserve.mjs](../../../scripts/sic-composed-handoff-reserve.mjs) assigne une loi à chacune de six commandes dans huit graphes de dépendance. Les lois changent ce que la commande exige, conserve, produit ou invalide. Elles font aussi varier le retard de l'effet, l'acteur à qui le fait s'applique et le remplacement d'un détenteur par un autre. Une suite peut donc cesser d'être valide avec les mêmes commandes disponibles et le même but. Un interpréteur indépendant vérifie chaque état traversé et la longueur minimale avec un plafond commun de huit commandes et 256 états examinés.
+
+| Dépendances | Affectations | Affectations solubles | Ordres gagnants distincts choisis | Échec détecté seulement en retirant plusieurs classes |
+|---|---:|---:|---:|---:|
+| Chaîne | 262 144 | 96 696 | 429 | 5 109 |
+| Jonction parallèle | 262 144 | 169 513 | 368 | 348 |
+| Réemploi | 262 144 | 162 882 | 452 | 328 |
+| Cycle | 262 144 | 93 898 | 445 | 449 |
+| Relais | 262 144 | 100 757 | 544 | 5 097 |
+| Alternance | 262 144 | 169 666 | 627 | 118 |
+| Deux maintiens | 262 144 | 146 430 | 472 | 171 |
+| Preuves concurrentes | 262 144 | 113 315 | 227 | 12 432 |
+| Total | 2 097 152 | 1 053 157 | | 24 052 |
+
+Le composeur et l'interpréteur concordent sur toutes les affectations. L'interpréteur vérifie 6 442 368 transitions des plans retenus. Parmi ces plans, 823 916 changent l'acteur propriétaire d'un fait et 112 373 attendent un retour différé. Les ordres distincts sont dédupliqués par graphe. Les affectations de lois peuvent avoir des comportements équivalents sur les états atteignables, ce qui limite la portée du total brut.
+
+Les sept retraits portent sur les préconditions, le maintien pendant l'action et la confirmation après l'action, seuls et combinés. Un essai sans plan après retrait compte séparément d'un plan invalide. Sur le cas 32 811 du graphe des preuves concurrentes, le maintien peut changer de détenteur. Le plan correct change d'abord le détenteur, puis exécute le transport. Retirer uniquement les préconditions ou uniquement le maintien conserve un plan admissible. Retirer ensemble ces deux classes fait passer le transport en premier et l'interpréteur le refuse. Le cas se reproduit avec `node scripts/sic-composed-handoff-reserve.mjs 1 competing-witnesses 32811`. Sans arguments, le script parcourt les 2 097 152 affectations.
+
+### Rejeux natifs à budget égal
+
+Tous les rejeux partent de N1 avec un worker, 160 gestes autorisés et 180 secondes actives par niveau.
+
+- SC25 termine à 6/6 en 153 gestes sur 90d0d868 et b9cf16db. COMB termine à 6/6 en 90 gestes sur les deux. Les effets et les douze empreintes concordent.
+- SIGN et SNAR atteignent déjà 6/6 sur b9cf16db, en 271 et 163 gestes. Ils mesurent la couverture du moteur actif dans ces deux familles à la profondeur testée.
+- DC22 atteint 4/6 sur b9cf16db. Au N5, il épuise les 160 gestes après quatre niveaux gagnés en 187 gestes. Il dépense 36 commandes à mesurer des phases d'appui, et 25 commandes ne changent aucun pixel.
+
+Le consensus sur le rail comporte deux modifications expérimentales. Il autorise la construction de tracés avec des vecteurs déjà acquis même si d'autres manquent, puis retient les emplacements communs aux tracés compatibles avec les arêtes déjà mesurées. Le premier effet divergent arrive au geste global 197, au N5/T10. Le bras augmente à 44 le nombre de commandes stationnaires et s'arrête à 4/6. Le fait de pouvoir projeter davantage de positions ne suffit donc pas à rendre leur usage pertinent. Cette articulation est rejetée dans cette forme.
+
+La réutilisation d'un cycle à sa première fermeture intervient lorsque les phases vues sont distinctes et que le support de l'acteur est stable. Le moteur conserve la comparaison physique ordinaire sur chaque commande projetée. Premier écart au geste global 287, au N5/T100. Les gestes dédiés à mesurer des phases passent de 36 à 30 et le score reste à 4/6. Les quatre premières empreintes concordent dans les deux bras. La réduction des mesures ne produit pas de traversée supplémentaire. Le bras reste expérimental.
+
+Les deux essais se reproduisent en réglant `SIC_SUPPORT_COMPOSITION_ARM` à `consensus` ou `first-closure`, puis en lançant `node --import ./scripts/sic-support-composition-ablation.mjs scripts/check-sic-chronological.mjs DC22 6 <reçu> 1 sic`. Utiliser `SIC_COMPARISON_ACTION_CAP=160` et `SIC_COMPARISON_TIME_CAP_MS=180000`. Le témoin utilise la même commande sans l'import.
+
+Le gain natif hors SS09 reste à zéro pour ces essais. SS10 à SS25 restent sous scellés. Le prochain contraste vérifie quelle condition empêche le consommateur de reprendre la traversée après acquisition des phases. Il devra montrer un effet de la preuve sur un vrai retour, puis une nouvelle victoire à budget égal sur un autre contexte qui échoue en référence.
