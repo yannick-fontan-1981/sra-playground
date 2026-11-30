@@ -1,0 +1,109 @@
+name: SIC source 100 regression
+
+on:
+  push:
+    branches: ['audit/sic-source100-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.partition.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/checkout@v4
+        with:
+          ref: 6877b0e9255754bf06610d8e15115cb8cbf5395f
+          path: historical
+          sparse-checkout: docs/diagnostics/sic-coexistence-0aef4289
+          persist-credentials: false
+      - id: partition
+        run: |
+          archive=historical/docs/diagnostics/sic-coexistence-0aef4289/recus.zip
+          echo "565a1b2f47465bccb732728dd8d5e756e5b72328722bb168915eeafc2ed68f54  $archive" | sha256sum -c
+          unzip -p "$archive" 'sic-107-0aef4289-shard-*/results.jsonl' > "$RUNNER_TEMP/sic-source100-reference.jsonl"
+          SIC_SOURCE100_REFERENCE="$RUNNER_TEMP/sic-source100-reference.jsonl" node scripts/sic-source100-regression.mjs plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sic-source100-plan
+          path: source100/plan.json
+          if-no-files-found: error
+          retention-days: 14
+
+  replay:
+    name: Source games / ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SIC_SHARD: ${{ matrix.id }}
+      SIC_GAMES: ${{ matrix.games }}
+      SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/prepare-python.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: sic-source100-plan
+          path: source100
+      - name: Replay from level one and retain comparative receipts
+        run: |
+          node scripts/sic-source100-regression.mjs verify-shard "$SIC_SHARD" "$SIC_GAMES"
+          node scripts/check-sic-chronological.mjs "$SIC_GAMES" auto source100/raw.jsonl 1 sic
+          node scripts/sic-source100-regression.mjs shard "$SIC_SHARD" "$SIC_GAMES" source100/raw.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sic-source100-shard-${{ matrix.id }}
+          path: source100/shard-${{ matrix.id }}.json
+          if-no-files-found: error
+          retention-days: 14
+
+  aggregate:
+    name: Reconcile all 100 source games
+    needs: [plan, replay]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sic-source100-shard-*
+          path: source100
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: sic-source100-plan
+          path: source100
+      - run: node scripts/sic-source100-regression.mjs aggregate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-source100-comparison
+          path: source100/
+          if-no-files-found: error
+          retention-days: 14
