@@ -7,13 +7,13 @@ import { loadRosterPhysics, mechanicalWorlds, passageCapacity, passageVariant, p
 const budget={actions:64,activeTimeMs:180000,source:'matched_comparison'};
 const sha=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const [mode,profile,output,reference]=process.argv.slice(2);
-assert.ok(['certify','native','mechanics','scale'].includes(mode) && ['pilot','all','solo','relay'].includes(profile) && output);
+assert.ok(['certify','native','mechanics','scale'].includes(mode) && ['pilot','all','solo','relay','aura'].includes(profile) && output);
 const core=await loadRosterPhysics();
 const native=mode==='native'?await loadNative(reference):null;
 
 // This certificate is mechanically checked in the game before calling SIC.
 // Its commands never enter the public observation or the native service.
-function placementCertificate(spec,family) {
+function placementCertificate(spec,family,turnRoute=[[4,4],[2,3],[4,2]]) {
   const model=core.compileLevel(spec);
   const first=core.initialState(model);
   const world=playRosterWorld(core,spec);
@@ -47,7 +47,7 @@ function placementCertificate(spec,family) {
     assert.equal(early.failed,true);
     assert.equal(early.heroes[1].at.x,model.gates[0].at.x-1);
   } else if(family==='turn') {
-    for(const [action,amount] of [[4,4],[2,3],[4,2]]) for(let i=0;i<amount;i++) {
+    for(const [action,amount] of turnRoute) for(let i=0;i<amount;i++) {
       observation=world.step(action);
       count++;
     }
@@ -131,6 +131,31 @@ async function measurePlacement(){
   return rows;
 }
 
+async function measureAura(){
+  const rows=[];
+  const roles=['B'];
+  const start=placementWorld(roles,'turn');
+  for(const reflected of [false,true]){
+    let grid=reflected?start.rows.map(row=>[...row].reverse().join('')):start.rows;
+    let direction=reflected?3:4, down=2;
+    const rotate={1:4,4:2,2:3,3:1};
+    for(let turns=0;turns<4;turns++){
+      const family=`aura-turn-${turns}-${reflected?'reflected':'direct'}`;
+      const spec={...start,rows:grid,facing:['N','S','W','E'][direction-1]};
+      const certificate=placementCertificate(spec,'turn',[[direction,4],[down,3],[direction,2]]);
+      const firstView=sha(playRosterWorld(core,spec).observe().frame);
+      const outcome=native?await executePublicWorld(playRosterWorld(core,spec),native,budget):null;
+      rows.push({family,roles,certificate,firstView,outcome});
+      console.log(family,certificate,outcome?.won??'',outcome?.actions??'');
+      grid=Array.from(grid[0],(_,index)=>grid.map(line=>line[index]).reverse().join(''));
+      direction=rotate[direction];
+      down=rotate[down];
+    }
+  }
+  assert.equal(new Set(rows.map(row=>row.firstView)).size,rows.length);
+  return rows;
+}
+
 function scaleMechanics(count) {
   assert.ok(Number.isSafeInteger(count)&&count>0);
   const templates=[...mechanicalWorlds()];
@@ -176,6 +201,6 @@ if(mode==='scale'){
   console.log(JSON.stringify({cases:rows.length,mechanisms:Object.keys(summary).length,
     legacyMatches:rows.filter(row=>row.legacyMatch).length,phases:[...new Set(rows.flatMap(row=>row.phases))].sort()}));
 } else {
-  const rows=await measurePlacement();
+  const rows=profile==='aura'?await measureAura():await measurePlacement();
   await writeFile(output,JSON.stringify({mode,profile,budget,reference:reference??null,rows})+'\n');
 }

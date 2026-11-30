@@ -20,13 +20,22 @@ async function substituteReference(reference) {
   assert.match(reference,/^[0-9a-f]{8,40}$/);
   const {execFileSync}=await import('node:child_process');
   const {registerHooks}=await import('node:module');
-  const path='src/sic/observed-actor-composition.ts';
-  // A paired replay accepts a reference with a single, audited source difference.
-  assert.equal(execFileSync('git',['diff','--name-only',reference,'--','src'],{encoding:'utf8'}).trim(),path);
-  const source=execFileSync('git',['show',reference+':'+path]);
+  const entryPoints=['src/sic/observed-actor-composition.ts','src/sic/guarded-ferry.ts'];
+  const allowed=[...entryPoints,'src/sic/anchored-aura.ts','src/sic/anchored-aura.drm.json'];
+  const changed=execFileSync('git',['diff','--name-only',reference,'--','src'],{encoding:'utf8'}).trim().split(/\r?\n/);
+  // Override the changed consumers as well as any shared contract present in
+  // both revisions. A pre-contract entry point never imports the new files.
+  assert.ok(changed.length>0&&changed.every(path=>allowed.includes(path)));
+  const sources=new Map();
+  for(const path of changed){
+    const files=execFileSync('git',['ls-tree','--name-only',reference,'--',path],{encoding:'utf8'}).trim();
+    if(files) sources.set(path,execFileSync('git',['show',reference+':'+path]));
+  }
   registerHooks({load(url,context,next){
     const loaded=next(url,context);
-    return new URL(url).pathname.endsWith('/'+path)?{...loaded,source}:loaded;
+    const pathname=new URL(url).pathname;
+    const path=[...sources.keys()].find(file=>pathname.endsWith('/'+file));
+    return path?{...loaded,source:sources.get(path)}:loaded;
   }});
 }
 

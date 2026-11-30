@@ -1,0 +1,15 @@
+{
+  "relation": "field_anchored_to_observed_body",
+  "layers": ["body", "field_appearance", "substrate"],
+  "surfaceProjection": "uniform_uncovered_pixels",
+  "effectEvidence": "independent_public_return",
+  "dottedPerimeter": {
+    "minimumRadiusInTiles": 1,
+    "maximumRadiusInTiles": 3,
+    "minimumAgreement": 0.65,
+    "minimumAlternation": 0.7,
+    "minimumTransverseContrast": 0.55,
+    "minimumVisibleSides": 2,
+    "minimumSamples": 8
+  }
+}

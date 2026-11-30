@@ -19,6 +19,7 @@ import { planConditionalAccess } from './access-policy.ts';
 import { observeTransport, poseId, readTransport, transportState, type TransportMemory, type TransportStep, type TransportForecast } from './transport-observations.ts';
 import { observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
 import { proposeCoverage } from './plan-controlled-coverage.ts';
+import { measureDottedAura, projectAuraSubstrate } from './anchored-aura.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
@@ -29,7 +30,7 @@ export const observedActorCompositionId = 'sic_observed_actor_composition';
 type Point = readonly [number, number];
 type Cell = string;
 type Actor = { ink: number; cell: Cell; marker: number | null };
-type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; witnessedPeerRim?: true };
+type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; witnessedPeerRim?: true; dottedAura?: true };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string;
@@ -688,17 +689,26 @@ function spotSoloDestination(o: NativeObservation, rows: NativeRows): {shape:Sha
   for(let vy=0;vy<pitch;vy++)for(let vx=0;vx<pitch;vx++){
     // A selected cross has a missing spoke. A uniform floor and a lone
     // destination must also explain the whole lattice before binding its role.
-    const bodies:{ink:number;floor:number}[]=[];
+    const bodies:{ink:number;floor:number;x:number;y:number}[]=[];
     const ornament:number[][]=[];
     const ground=new Map<number,number>();
+    const decorated:{x:number;y:number;pixels:number[]}[]=[];
+    const addGround=(ink:number)=>ground.set(ink,1+(ground.get(ink)??0));
     for(let y=vy;y+pitch<=rows.length;y+=pitch)for(let x=vx;x+pitch<=rows[0]!.length;x+=pitch){
       const pixels=readTile(rows,x,y,pitch), body=motif(pixels,mask);
-      if(body&&body.marker!==null&&body.marker!==4&&body.floor!==backing)bodies.push(body);
-      else if(pixels.every(value=>value===pixels[0]))ground.set(pixels[0]!,1+(ground.get(pixels[0]!)??0));
+      if(body&&body.marker!==null&&body.marker!==4&&body.floor!==backing)bodies.push({...body,x,y});
+      else if(pixels.every(value=>value===pixels[0]))addGround(pixels[0]!);
+      else decorated.push({x,y,pixels});
+    }
+    if(bodies.length!==1)continue;
+    const {ink,floor,x,y}=bodies[0]!;
+    const aura=decorated.length>1?measureDottedAura(rows,[x+1,y+1],pitch,[vx,vy]):undefined;
+    for(const tile of decorated){
+      const pixels=projectAuraSubstrate(tile.pixels,tile.x,tile.y,pitch,aura);
+      if(pixels.every(value=>value===pixels[0]))addGround(pixels[0]!);
       else ornament.push(pixels);
     }
-    if(bodies.length!==1||ornament.length>1)continue;
-    const {ink,floor}=bodies[0]!;
+    if(ornament.length>1)continue;
     if((ground.get(floor)??0)<2)continue;
     const fills=[...ground].filter(([color])=>color!==floor&&color!==backing);
     if(fills.length+ornament.length!==1)continue;
@@ -706,7 +716,7 @@ function spotSoloDestination(o: NativeObservation, rows: NativeRows): {shape:Sha
     if(frame&&(frame[4]!==floor||frame[0]===floor||frame.some((value,index)=>index!==4&&value!==frame[0])))continue;
     const goalInk=frame?.[0]??(fills[0]?.[1]===1?fills[0][0]:undefined);
     if(goalInk===undefined||goalInk===ink||goalInk===backing)continue;
-    candidates.push({shape:{pitch,phase:[vx,vy],mask,inks:[ink],floor,backing},goalInk});
+    candidates.push({shape:{pitch,phase:[vx,vy],mask,inks:[ink],floor,backing,...(aura?{dottedAura:true}:{})},goalInk});
   }
   return candidates.length===1?candidates[0]:undefined;
 }
@@ -805,6 +815,21 @@ function coveredDestinationGroup(tiles: ReadonlyMap<Cell, Tile>, actors: readonl
   return candidates.length===1 ? candidates[0] : undefined;
 }
 
+function selectedAura(rows: NativeRows, {pitch,phase,mask,inks,floor}: Shape, active?: Actor) {
+  const candidates:Point[]=[];
+  const center=(pitch-1)/2;
+  if(active&&active.marker!==null){
+    const [x,y]=point(active.cell);
+    return measureDottedAura(rows,[phase[0]+x*pitch+center,phase[1]+y*pitch+center],pitch,phase);
+  }
+  for(let y=phase[1];y+pitch<=rows.length;y+=pitch)for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
+    const body=motif(readTile(rows,x,y,pitch),mask);
+    if(body&&body.marker!==null&&body.marker!==Math.floor(pitch*pitch/2)&&body.floor===floor&&inks.includes(body.ink))
+      candidates.push([x+center,y+center]);
+  }
+  return candidates.length===1?measureDottedAura(rows,candidates[0]!,pitch,phase):undefined;
+}
+
 function decode(rows: NativeRows, shape: Shape, history: History): Scene | null {
   const {pitch,phase,mask,floor,inks} = shape, actors: Actor[] = [], tiles = new Map<Cell,Tile>();
   const solidColors = new Map<number,Cell[]>();
@@ -812,10 +837,17 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   const mid = Math.floor(pitch*pitch/2);
   const pressureCorners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
   let pigments: ReturnType<typeof gatePigments> | undefined;
+  const aura=shape.dottedAura?selectedAura(rows,shape):undefined;
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
-    const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), pixels=readTile(rows,x,y,pitch);
+    const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), raw=readTile(rows,x,y,pitch);
     const marked=history.plates.includes(cell)||history.supports[cell]||history.gateGlyphs?.[cell]
       ||history.platformField?.bindings[encode(cell)]||history.hydraulic?.bindings[encode(cell)];
+    const reserved=marked||aura&&history.goals.includes(cell);
+    let pixels=aura&&!reserved?projectAuraSubstrate(raw,x,y,pitch,aura):raw;
+    if(aura&&!reserved&&pixels===raw){
+      const peer=motif(raw,mask,floor);
+      if(peer&&inks.includes(peer.ink))pixels=projectAuraSubstrate(raw,x,y,pitch,aura,{mask,floor});
+    }
     const ordinaryBody=motif(pixels,mask,marked?floor:undefined);
     const candidate = !ordinaryBody ? motif(pixels, mask, floor) : null;
     const control = candidate && inks.includes(candidate.ink)
@@ -3853,6 +3885,15 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(Number.isInteger(ink)&&ink>=0)h.goalInk=ink;
       }
       let scene=decode(rows,shape,h);
+      if(shape.pitch===3&&shape.inks.length>1&&!shape.dottedAura&&selectedAura(rows,shape,scene?.active)){
+        const layered:Shape={...shape,dottedAura:true};
+        const layeredScene=decode(rows,layered,h);
+        if(layeredScene){
+          shape=layered;
+          scene=layeredScene;
+          if(h.shape)h.shape=layered;
+        }
+      }
       if(h.shape&&o.state==='NOT_FINISHED'&&(!scene||Object.keys(h.transfer?.roles??{}).length>shape.inks.length)){
         const rebound=rebindKnownActors(o,rows,h.transfer,h.shape,h.rosterReviewAt===o.observation_ref);
         if(rebound&&rebound.inks.join(',')!==shape.inks.join(',')){

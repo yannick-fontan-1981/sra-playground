@@ -1,6 +1,7 @@
 import { center, contains, find_body } from '../logos-engine/v6-object-binding-geometry.ts';
 import type { NativeBox, NativeEntity, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { startRecoveredDelivery, type DeliveryModel } from './sequential-ferry.ts';
+import { measureSolidAura } from './anchored-aura.ts';
 
 type Bank = 0 | 1;
 type Passenger = { ink: number; area: number; shape: NativeBox; berths: readonly [NativeBox, NativeBox]; centers: readonly [NativePoint, NativePoint] };
@@ -18,23 +19,6 @@ const shift = ([l, t, r, b]: NativeBox, x: number, y: number): NativeBox => [l +
 const distance = ([x, y]: NativePoint, [u, v]: NativePoint) => Math.max(Math.abs(x - u), Math.abs(y - v));
 const otherBank = (bank: Bank): Bank => bank === 0 ? 1 : 0;
 const pairKey = (hazard: Hazard) => hazard.join(',');
-
-function measureField(rows: NativeRows, [x, y]: NativePoint, bodySide: number) {
-  const fits: number[] = [];
-  for (let radius = bodySide; radius <= Math.min(x, y, rows[0]!.length - 1 - x, rows.length - 1 - y); radius++) {
-    const lines: number[][] = [[], [], [], []];
-    for (let offset = -radius + 1; offset < radius; offset++) {
-      lines[0]!.push(rows[y - radius]![x + offset]!);
-      lines[1]!.push(rows[y + radius]![x + offset]!);
-      lines[2]!.push(rows[y + offset]![x - radius]!);
-      lines[3]!.push(rows[y + offset]![x + radius]!);
-    }
-    const corners = [rows[y - radius]![x - radius], rows[y - radius]![x + radius], rows[y + radius]![x + radius], rows[y + radius]![x - radius]];
-    if (corners.every(ink => ink === corners[0]) && lines.every(line => line.every(ink => ink === corners[0]))
-      && rows[y + radius + 1]?.[x] !== corners[0] && rows[y - radius - 1]?.[x] !== corners[0]) fits.push(radius);
-  }
-  return fits.length === 1 ? fits[0]! : null;
-}
 
 function incomingPassenger(observation: NativeObservation, rows: NativeRows, example: NativeBox, known: number[]) {
   const [l, , r] = example, height = example[3] - example[1], candidates: { body: NativeEntity; frame: NativeBox }[] = [];
@@ -94,7 +78,7 @@ export function measureGuardedFerry(observation: NativeObservation, rows: Native
   const occupied = incomingPassenger(observation, rows, ordinary[0]!.frame.bbox, ordinary.map(pair => pair.object.palette_value));
   if (!occupied && (previous?.epoch !== observation.level_epoch - 1 || !previous.hazards.length)) return null;
   const observed = midpoint(body.bbox), span = body.bbox[2] - body.bbox[0] + 1;
-  const radius = measureField(rows, observed, span);
+  const radius = measureSolidAura(rows, observed, span);
   if (radius === null) return null;
   const centers = ordinary.map(entry => [midpoint(entry.object.bbox)[0], midpoint(entry.frame.interior_bbox)[0]] as const);
   if (centers.some(center => !same(center, centers[0]!))) return null;
