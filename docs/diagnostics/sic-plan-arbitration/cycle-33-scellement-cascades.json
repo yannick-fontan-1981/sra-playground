@@ -1,0 +1,514 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "cascade-variants",
+  "cases": [
+    {
+      "spec": {
+        "id": "cascade-release-to-arrival",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#Wg########",
+          "###########",
+          "#####m.####",
+          "###########",
+          "##Tg#######",
+          "###########",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "source",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "arrival",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "source",
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 3,
+              "y": 5
+            },
+            "direction": "W",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "release-initiates-monster-cascade",
+      "witness": 1,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "cascade-press-before-arrival",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#W.g#######",
+          "###########",
+          "#####.m####",
+          "###########",
+          "##Tg#######",
+          "###########",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "source",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "arrival",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "source",
+            "at": {
+              "x": 6,
+              "y": 3
+            },
+            "direction": "W",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 3,
+              "y": 5
+            },
+            "direction": "W",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "temporary-pressure-before-a-separate-goal",
+      "witness": 2,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "cascade-reach-around-corner",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#W.########",
+          "##g########",
+          "######m####",
+          "######.####",
+          "##Tg#######",
+          "###########",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "source",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "arrival",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "source",
+            "at": {
+              "x": 6,
+              "y": 3
+            },
+            "direction": "S",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 3,
+              "y": 5
+            },
+            "direction": "W",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "corner-approach-with-vertical-monster-pulse",
+      "witness": 2,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "cascade-vertical-arrival",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#Wg########",
+          "###########",
+          "#####m.####",
+          "###########",
+          "##T########",
+          "##g########",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "source",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "arrival",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "source",
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "direction": "S",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 2,
+              "y": 6
+            },
+            "direction": "N",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "horizontal-monster-pulse-with-vertical-peer-arrival",
+      "witness": 1,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "cascade-double-axis",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#Wg########",
+          "###########",
+          "######.####",
+          "######m####",
+          "##T########",
+          "##g########",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "source",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "arrival",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "source",
+            "at": {
+              "x": 6,
+              "y": 4
+            },
+            "direction": "N",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "direction": "S",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 2,
+              "y": 6
+            },
+            "direction": "N",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "vertical-monster-pulse-and-peer-arrival",
+      "witness": 1,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "cascade-release-with-tail",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#W.g#######",
+          "###########",
+          "#####m.####",
+          "###########",
+          "##Tg#######",
+          "###########",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "source",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": "arrival",
+            "color": 12,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "circuit": "source",
+            "at": {
+              "x": 5,
+              "y": 3
+            },
+            "direction": "E",
+            "closedWhen": "released"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 2,
+              "y": 5
+            },
+            "direction": "E",
+            "closedWhen": "pressed"
+          },
+          {
+            "circuit": "arrival",
+            "at": {
+              "x": 3,
+              "y": 5
+            },
+            "direction": "W",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "release-with-a-later-independent-controller-goal",
+      "witness": 2,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}

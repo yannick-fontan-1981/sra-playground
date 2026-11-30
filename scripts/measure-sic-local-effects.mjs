@@ -10,7 +10,7 @@ import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 const [mode, output, input, id] = process.argv.slice(2);
 assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics',
   'qualify-local-control', 'qualify-hazards', 'qualify-frontier', 'qualify-anchors',
-  'qualify-targeted', 'qualify-final-link', 'qualify-peer-variants', 'replay'].includes(mode) && output);
+  'qualify-targeted', 'qualify-final-link', 'qualify-peer-variants', 'qualify-cascade-variants', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -535,6 +535,42 @@ async function qualifyPeerVariants() {
   await qualify(suite, supportBudget, { scope: 'peer-variants' }, true);
 }
 
+async function qualifyCascadeVariants() {
+  const makeCase = (id, stratum, marks, button, monster, direction, trigger, arrivalDirection = 'E') => {
+    const { x, y } = monster;
+    const [dx, dy] = { E: [1, 0], W: [-1, 0], S: [0, 1], N: [0, -1] }[direction];
+    const monsterTarget = { x: x + dx, y: y + dy };
+    const from = { x: 2, y: 5 };
+    const to = arrivalDirection === 'E' ? { x: 3, y: 5 } : { x: 2, y: 6 };
+    const reverse = arrivalDirection === 'E' ? 'W' : 'N';
+    return witness(id, stratum, layout(11, 9, [], [
+      ...marks, [x, y, 'm'], [monsterTarget.x, monsterTarget.y, '.'],
+      [from.x, from.y, 'T'], [to.x, to.y, 'g'],
+    ]), ['piston:monster', 'piston_hero'], {
+      circuits: [{ id: 'source', color: 10, buttons: [button] },
+        { id: 'arrival', color: 12, buttons: [monsterTarget] }],
+      gates: [{ circuit: 'source', at: monster, direction, closedWhen: trigger },
+        { circuit: 'arrival', at: from, direction: arrivalDirection, closedWhen: 'pressed' },
+        { circuit: 'arrival', at: to, direction: reverse, closedWhen: 'released' }],
+    });
+  };
+  const suite = [
+    makeCase('cascade-release-to-arrival', 'release-initiates-monster-cascade',
+      [[1, 1, 'W'], [2, 1, 'g']], { x: 1, y: 1 }, { x: 5, y: 3 }, 'E', 'released'),
+    makeCase('cascade-press-before-arrival', 'temporary-pressure-before-a-separate-goal',
+      [[1, 1, 'W'], [2, 1, '.'], [3, 1, 'g']], { x: 2, y: 1 }, { x: 6, y: 3 }, 'W', 'pressed'),
+    makeCase('cascade-reach-around-corner', 'corner-approach-with-vertical-monster-pulse',
+      [[1, 1, 'W'], [2, 1, '.'], [2, 2, 'g']], { x: 2, y: 2 }, { x: 6, y: 3 }, 'S', 'pressed'),
+    makeCase('cascade-vertical-arrival', 'horizontal-monster-pulse-with-vertical-peer-arrival',
+      [[1, 1, 'W'], [2, 1, 'g']], { x: 2, y: 1 }, { x: 5, y: 3 }, 'E', 'pressed', 'S'),
+    makeCase('cascade-double-axis', 'vertical-monster-pulse-and-peer-arrival',
+      [[1, 1, 'W'], [2, 1, 'g']], { x: 2, y: 1 }, { x: 6, y: 4 }, 'N', 'pressed', 'S'),
+    makeCase('cascade-release-with-tail', 'release-with-a-later-independent-controller-goal',
+      [[1, 1, 'W'], [2, 1, '.'], [3, 1, 'g']], { x: 1, y: 1 }, { x: 5, y: 3 }, 'E', 'released'),
+  ];
+  await qualify(suite, supportBudget, { scope: 'cascade-variants' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -615,4 +651,5 @@ else if (mode === 'qualify-anchors') await qualifyAnchors();
 else if (mode === 'qualify-targeted') await qualifyTargeted();
 else if (mode === 'qualify-final-link') await qualifyFinalLink();
 else if (mode === 'qualify-peer-variants') await qualifyPeerVariants();
+else if (mode === 'qualify-cascade-variants') await qualifyCascadeVariants();
 else await replay();
