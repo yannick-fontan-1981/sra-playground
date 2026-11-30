@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { loadRosterPhysics, playRosterWorld } from '../scripts/sic-roster-worlds.mjs';
+import { loadRosterPhysics, playRosterWorld, roleSets } from '../scripts/sic-roster-worlds.mjs';
 import * as earlyOptics from '../experiments/sinking-star-ss15/src/core.ts';
 
 const core=await loadRosterPhysics();
@@ -42,29 +42,49 @@ test('a support responds to a song only while unoccupied in the same terrain',()
   assert.equal(held.state.dead,false);
 });
 
-test('a field moves a nearby actor onto a control and the resulting return opens a distant gate',()=>{
-  for(const near of [true,false]){
-    const empty='#..........#';
-    const placement='#...W......#';
-    const spec={id:'lab-song-relay',title:'Laboratory',facing:'E',
-      rows:['############',empty,'#..B.......#',near?placement:empty,
-        '#........gg#',empty,near?empty:placement,'############'],
-      circuits:[{id:'access',color:10,buttons:[{x:5,y:3}]}],
-      gates:[{at:{x:9,y:4},circuit:'access',closedWhen:'released',direction:'W'}]};
+test('the scope of a field composes with several control requirements and both gate polarities',()=>{
+  const partners=[...roleSets()].filter(roles=>roles.length>1&&roles.includes('B')).flatMap(roles=>
+    roles.filter(role=>role!=='B').map(role=>({role,others:roles.filter(other=>other!=='B'&&other!==role)})));
+  const contrasts=partners.flatMap(partner=>
+    [true,false].flatMap(near=>
+      ['actor','partner','both'].flatMap(required=>
+        ['released','pressed'].map(polarity=>({partner,near,required,polarity})))));
+  assert.equal(contrasts.length,384);
+  const roleKinds={W:'warrior',T:'thief',Z:'wizard',M:'merchant'};
+  for(const {partner,near,required,polarity} of contrasts){
+    const grid=Array.from({length:11},(_,y)=>
+      Array.from({length:12},(_,x)=>x===0||x===11||y===0||y===10?'#':'.'));
+    grid[2][3]='B';
+    grid[near?3:7][4]=partner.role;
+    grid[4][9]='g';
+    grid[5][10]='g';
+    partner.others.forEach((role,i)=>{
+      grid[8][3+i]=role;
+      grid[6][1+i]='g';
+    });
+    const buttons=[];
+    if(required!=='partner')buttons.push({x:4,y:2});
+    if(required!=='actor')buttons.push({x:5,y:3});
+    const spec={id:'lab-song-relay',title:'Laboratory',facing:'E',rows:grid.map(row=>row.join('')),
+      circuits:[{id:'access',color:10,buttons}],
+      gates:[{at:{x:9,y:4},circuit:'access',closedWhen:polarity,direction:'W'}]};
     const model=core.compileLevel(spec), initial=core.initialState(model);
     const game=playRosterWorld(core,spec);
-    const bard=initial.heroes[1];
+    const bard=initial.heroes.find(hero=>hero.kind==='bard');
     const origin=core.cellToPixel(bard.at);
     const click={x:origin.x+1,y:origin.y+1};
     const selected=core.stepDetailed(model,initial,6,click).state;
     game.step(6,click);
     const result=core.stepDetailed(model,selected,4);
     assert.deepEqual(game.step(4).frame,core.renderWorld(model,result.state));
-    assert.equal(core.gateClosed(model,selected,0),true);
-    assert.equal(core.gateClosed(model,result.state,0),!near);
-    assert.equal(result.phases.some(phase=>phase.kind==='gate'),near);
-    assert.equal(result.state.heroes[0].at.x,selected.heroes[0].at.x+Number(near));
-    assert.equal(result.state.heroes[1].at.x,selected.heroes[1].at.x+1);
+    const pressed=required==='actor'||near;
+    assert.equal(core.gateClosed(model,selected,0),polarity==='released');
+    assert.equal(core.gateClosed(model,result.state,0),polarity==='pressed'?pressed:!pressed);
+    assert.equal(result.phases.some(phase=>phase.kind==='gate'),pressed);
+    for(const hero of result.state.heroes){
+      const before=selected.heroes.find(part=>part.kind===hero.kind);
+      assert.equal(hero.at.x,before.at.x+Number(hero.kind==='bard'||hero.kind===roleKinds[partner.role]&&near));
+    }
   }
 });
 
@@ -83,9 +103,20 @@ test('the independent obstruction of each ray is necessary even when a return sh
       const blockers=model.mirrors.flatMap((mirror,index)=>mirror.facing==='SW'?[index]:[]);
       const result=physics.stepDetailed(model,initial,5);
       if(blockers.length){
-        assert.deepEqual(result.blockedMirrorIndices,physics===earlyOptics?blockers.slice(0,1):blockers);
+        const expected=physics===earlyOptics?blockers.slice(0,1):blockers;
+        assert.deepEqual(result.blockedMirrorIndices,expected);
         assert.deepEqual(result.state.stones,initial.stones);
         assert.equal(result.phases.length,0);
+        const Session=physics===earlyOptics?earlyOptics.DuoPuzzleSession:core.QuartetPuzzleSession;
+        const game=new Session([spec],'LAB0');
+        const before=game.observe().frame;
+        const returned=game.action(5);
+        const warnings=model.mirrors.flatMap((mirror,index)=>{
+          const {x,y}=physics.cellToPixel(mirror.at);
+          return returned.frames.some(frame=>[0,1,2].some(dy=>[0,1,2].some(dx=>frame[y+dy][x+dx]!==before[y+dy][x+dx])))
+            ?[index]:[];
+        });
+        assert.deepEqual(warnings,expected);
       }else{
         assert.equal(result.phases[0]?.kind,'reflect');
         assert.equal(result.phases[0]?.moves.filter(move=>move.actor==='stone').length,2);
