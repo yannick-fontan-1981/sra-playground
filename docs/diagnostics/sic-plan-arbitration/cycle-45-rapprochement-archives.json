@@ -1,0 +1,199 @@
+{
+  "engine": "e130b48d4b2fe2ce9fb6b111af5d07058ea90fdc",
+  "source": "cycle-30-matrice-sources-ss10-ss25.json",
+  "sourceSha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+  "prior": "cycle-38-registre-compositions.json",
+  "priorSha256": "5033bc9c486dff658ee5227c355bebe08ad00fb0018aec299d4d7bc86adfb7bb",
+  "scope": "archived_checkpoint_signatures_only",
+  "profiles": [
+    "combined-shared-door-distinct",
+    "combined-shared-door-same",
+    "combined-shared-piston-distinct",
+    "combined-shared-piston-same",
+    "combined-shared-platform-distinct",
+    "combined-shared-platform-same",
+    "detour-shared-door-distinct",
+    "detour-shared-door-same",
+    "detour-shared-piston-distinct",
+    "detour-shared-piston-same",
+    "detour-shared-platform-distinct",
+    "detour-shared-platform-same",
+    "gate-then-platform",
+    "piston-then-platform",
+    "platform-then-platform",
+    "shared-door-distinct",
+    "shared-door-same",
+    "shared-piston-distinct",
+    "shared-piston-same",
+    "shared-platform-distinct",
+    "shared-platform-same",
+    "turn-shared-door-distinct",
+    "turn-shared-door-same",
+    "turn-shared-piston-distinct",
+    "turn-shared-piston-same",
+    "turn-shared-platform-distinct",
+    "turn-shared-platform-same"
+  ],
+  "levels": 128,
+  "totalPairs": 831,
+  "oldPairs": 14,
+  "matchedPairs": 14,
+  "unionPairs": 25,
+  "completeSequences": 0,
+  "unionCompleteSequences": 0,
+  "gained": [
+    {
+      "game": "SS10",
+      "level": 4,
+      "additions": [
+        {
+          "pair": 2,
+          "id": "combined-shared-door-same",
+          "states": [
+            0,
+            10,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "game": "SS10",
+      "level": 7,
+      "additions": [
+        {
+          "pair": 2,
+          "id": "combined-shared-door-distinct",
+          "states": [
+            0,
+            25,
+            28
+          ]
+        },
+        {
+          "pair": 3,
+          "id": "combined-shared-door-same",
+          "states": [
+            13,
+            29,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "game": "SS12",
+      "level": 8,
+      "additions": [
+        {
+          "pair": 2,
+          "id": "combined-shared-piston-distinct",
+          "states": [
+            17,
+            42,
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 1,
+      "additions": [
+        {
+          "pair": 10,
+          "id": "combined-shared-door-same",
+          "states": [
+            0,
+            13,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 8,
+      "additions": [
+        {
+          "pair": 3,
+          "id": "combined-shared-door-same",
+          "states": [
+            13,
+            29,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 7,
+      "additions": [
+        {
+          "pair": 3,
+          "id": "combined-shared-door-same",
+          "states": [
+            0,
+            13,
+            17
+          ]
+        },
+        {
+          "pair": 4,
+          "id": "combined-shared-door-same",
+          "states": [
+            0,
+            10,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 2,
+      "additions": [
+        {
+          "pair": 15,
+          "id": "combined-shared-door-distinct",
+          "states": [
+            0,
+            13,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 3,
+      "additions": [
+        {
+          "pair": 8,
+          "id": "combined-shared-piston-distinct",
+          "states": [
+            17,
+            42,
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "game": "SS21",
+      "level": 1,
+      "additions": [
+        {
+          "pair": 2,
+          "id": "combined-shared-door-same",
+          "states": [
+            13,
+            31,
+            32
+          ]
+        }
+      ]
+    }
+  ]
+}

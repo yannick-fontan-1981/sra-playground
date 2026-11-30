@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
-import { checkpoints } from './sic-ordered-checkpoints.mjs';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { adjacentWitness, checkpoints, completeWitness, indexHistory } from './sic-ordered-checkpoints.mjs';
 import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-rule-kernels.mjs';
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 
-const [mode, output, input, caseId, engine] = process.argv.slice(2);
+const [mode, output, input, caseId, engine, profilePath] = process.argv.slice(2);
 assert.ok(output && ['seal', 'seal-independent', 'seal-shared-twins', 'seal-routed-twins',
-  'seal-combined-twins', 'native', 'audit-necessity'].includes(mode));
+  'seal-combined-twins', 'seal-platform-second', 'native', 'audit-necessity', 'audit-sources'].includes(mode));
 const budget={actions:80,activeTimeMs:70000,source:'matched_comparison'};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const save=value=>writeFile(output,JSON.stringify(value,null,2)+'\n');
@@ -35,6 +36,9 @@ const routedTwinCases=['turn','detour'].flatMap((routing,index)=>sharedTwinCases
 })));
 const combinedTwinCases=sharedTwinCases.map(row=>({
   ...row,id:'combined-'+row.id,routing:'turn-detour',offset:(row.offset+7)%16,
+}));
+const platformSecondCases=sharedTwinCases.filter(row=>row.branch==='distinct').map(row=>({
+  ...row,id:row.interface+'-then-platform',routing:'detour',secondInterface:'platform',offset:(row.offset+1)%16,
 }));
 
 function sharedTwin(row,roles){
@@ -76,11 +80,15 @@ function sharedTwin(row,roles){
     {id:'join',color:11,buttons:[at(9,8)]},
   ];
   const inward=row.mirror?'E':'W',outward=row.mirror?'W':'E';
+  const secondCrossing=at(7,detour?7:8);
   const gates=[
-    {circuit:'second',at:at(7,detour?7:8),direction:inward,closedWhen:'released'},
     {circuit:'join',at:at(9,10),direction:inward,closedWhen:'released'},
   ];
   const platforms=[];
+  if(row.secondInterface==='platform'){
+    mark(7,detour?7:8,'~');
+    platforms.push({circuit:'second',at:secondCrossing,activeWhen:'pressed'});
+  }else gates.unshift({circuit:'second',at:secondCrossing,direction:inward,closedWhen:'released'});
   if(row.interface==='platform'){
     mark(5,8,'~');
     platforms.push({circuit:'first',at:at(5,8),activeWhen:'pressed'});
@@ -91,7 +99,7 @@ function sharedTwin(row,roles){
   return {spec,recipient,load:[at(2,2),at(3,2),second],alternateStone:at(2,sideRow),
     middle:at(6,8),end:at(9,8),
     ...(turning?{turnFrom:at(4,2),turnTo:at(4,1)}:{}),
-    ...(detour?{waypoint:at(6,7)}:{})};
+    ...(detour?{waypoint:at(6,7)}:{}),requireSecondSurface:row.secondInterface==='platform'};
 }
 
 function fixture(row,roles){
@@ -217,7 +225,8 @@ function shortestPhysicalWin(core,test,restriction,ignoreUnusableFacing=false){
       const movedAroundTurn=restriction==='omit-load-turn'&&state.stones.some(stone=>same(stone,test.turnFrom))
         &&!state.stones.some(stone=>same(stone,test.turnTo))&&next.stones.some(stone=>same(stone,test.turnTo));
       const enteredDetour=restriction==='omit-public-detour'&&!same(before,test.waypoint)&&same(after,test.waypoint);
-      if(movedAroundTurn||enteredDetour){
+      const poweredSecond=restriction==='omit-second-power'&&core.circuitPressed(model,next,'second');
+      if(movedAroundTurn||enteredDetour||poweredSecond){
         excluded++;
         continue;
       }
@@ -249,12 +258,64 @@ function auditNecessity(core,test,shared){
     noActiveSupport:run('no-active-support'),secondBeforeMiddle:run('require-early-second'),
     ...(test.turnFrom?{omitLoadTurn:run('omit-load-turn')}:{}),
     ...(test.waypoint?{omitPublicDetour:run('omit-public-detour')}:{}),
+    ...(test.requireSecondSurface?{omitSecondPower:run('omit-second-power')}:{}),
     ...(shared?{keepFirstLoad:run('keep-first-load')}:{})};
 }
 
-if(['seal-shared-twins','seal-routed-twins','seal-combined-twins'].includes(mode)){
+async function auditSourceCoverage(profileDirectory, reference){
+  assert.match(reference,/^[0-9a-f]{40}$/);
+  const archive=new URL('../docs/diagnostics/sic-plan-arbitration/',import.meta.url);
+  const source='cycle-30-matrice-sources-ss10-ss25.json';
+  const priorFile='cycle-38-registre-compositions.json';
+  const sourceRaw=await readFile(new URL(source,archive));
+  const priorRaw=await readFile(new URL(priorFile,archive));
+  const {levels}=JSON.parse(sourceRaw), prior=JSON.parse(priorRaw);
+  assert.equal(levels.length,128);
+  assert.equal(prior.sourceSha256,digest(sourceRaw));
+  const oldByLevel=new Map(prior.levels.map(row=>[row.game+'/'+row.level,row]));
+  const runs=[];
+  for(const name of (await readdir(profileDirectory)).filter(name=>name.endsWith('.json')).sort()){
+    const {receipt,states}=JSON.parse(await readFile(join(profileDirectory,name)));
+    assert.equal(receipt.engine,reference);
+    assert.equal(receipt.won,true);
+    assert.ok(receipt.trace&&receipt.seal&&states.length>1);
+    runs.push(indexHistory({id:receipt.id,states}));
+  }
+  assert.ok(runs.length&&new Set(runs.map(run=>run.id)).size===runs.length);
+  let oldPairs=0, matchedPairs=0, unionPairs=0, completeSequences=0, unionCompleteSequences=0, totalPairs=0;
+  const gained=[];
+  for(const {game,level,checkpoints} of levels){
+    const [initial,...steps]=checkpoints;
+    const old=oldByLevel.get(game+'/'+level);
+    assert.equal(old.adjacent.length,steps.length-1);
+    const additions=[];
+    for(let i=0;i<steps.length-1;i++){
+      const witness=adjacentWitness(steps[i],steps[i+1],runs);
+      totalPairs++;
+      if(old.adjacent[i])oldPairs++;
+      if(witness)matchedPairs++;
+      if(witness||old.adjacent[i])unionPairs++;
+      if(witness&&!old.adjacent[i])additions.push({pair:i+1,...witness});
+    }
+    const complete=completeWitness(initial,steps,runs);
+    if(complete)completeSequences++;
+    if(complete||old.complete)unionCompleteSequences++;
+    if(additions.length||complete)gained.push({game,level,additions,...(complete?{complete}:{})});
+  }
+  return {engine:reference,source,sourceSha256:digest(sourceRaw),prior:priorFile,priorSha256:digest(priorRaw),
+    scope:'archived_checkpoint_signatures_only',profiles:runs.map(run=>run.id),levels:levels.length,
+    totalPairs,oldPairs,matchedPairs,unionPairs,completeSequences,unionCompleteSequences,gained};
+}
+
+if(mode==='audit-sources'){
+  const result=await auditSourceCoverage(input,caseId);
+  await save(result);
+  const {gained,...summary}=result;
+  console.log(JSON.stringify({...summary,gainedLevels:gained.length}));
+}else if(['seal-shared-twins','seal-routed-twins','seal-combined-twins','seal-platform-second'].includes(mode)){
   const rows=[];
-  const arenaCases=mode==='seal-routed-twins'?routedTwinCases:mode==='seal-combined-twins'?combinedTwinCases:sharedTwinCases;
+  const arenaCases=mode==='seal-routed-twins'?routedTwinCases:mode==='seal-combined-twins'?combinedTwinCases:
+    mode==='seal-platform-second'?platformSecondCases:sharedTwinCases;
   for(const row of arenaCases){
     const {core,roles,digest:kernel}=await originalRuleKernel(row.game);
     const arena=sharedTwin(row,roles);
@@ -271,6 +332,7 @@ if(['seal-shared-twins','seal-routed-twins','seal-combined-twins'].includes(mode
     }
     if(proof.omitLoadTurn)assert.equal(proof.omitLoadTurn.steps,row.branch==='same'?null:proof.normal.steps);
     if(proof.omitPublicDetour)assert.equal(proof.omitPublicDetour.steps,null);
+    if(proof.omitSecondPower)assert.equal(proof.omitSecondPower.steps,null);
     rows.push({...row,kernel,proof});
   }
   await save({budget,rows});
@@ -350,5 +412,7 @@ if(['seal-shared-twins','seal-routed-twins','seal-combined-twins'].includes(mode
     recoveries:result.recoveries.length,reason:result.reason,trace:result.trace,first,certifiedOrder:passage>=0&&final>passage,
     materialBinding};
   await save(receipt);
+  if(profilePath&&receipt.won)
+    await writeFile(profilePath,JSON.stringify({receipt,states:analysis.states})+'\n');
   console.log(JSON.stringify(receipt));
 }
