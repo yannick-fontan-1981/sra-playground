@@ -5,9 +5,10 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { loadRosterPhysics, playRosterWorld } from './sic-roster-worlds.mjs';
 import { searchArena } from './sic-shared-arena-search.mjs';
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
+import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
-assert.ok(['qualify', 'qualify-support', 'replay'].includes(mode) && output);
+assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -44,6 +45,10 @@ const fixtures = [
 
 const same = (a, b) => a.x === b.x && a.y === b.y;
 const hasPoint = (items, point) => items.some(item => same(item, point));
+const bends = path => path?.slice(2).some((point, i) => {
+  const first = path[i], middle = path[i + 1];
+  return (middle.x - first.x) * (point.y - middle.y) !== (middle.y - first.y) * (point.x - middle.x);
+});
 function holder(state, site) {
   const hero = state.heroes.find(item => !item.dead && same(item.at, site));
   if (hero) return hero.kind;
@@ -61,6 +66,7 @@ function markersIn(model, before, detail) {
     const active = phase.before.heroes[phase.before.active];
     const heroes = phase.moves.filter(move => move.actor === 'hero');
     const payload = phase.moves.filter(move => move.actor !== 'hero');
+    if (phase.moves.some(move => move.actor === 'mirror')) found.add('move_mirror');
     if (heroes.some(move => !same(move.from, active.at))) found.add('passive_hero');
     if (phase.kind === 'push') {
       if (payload.length || heroes.length > 1) found.add('push');
@@ -72,6 +78,17 @@ function markersIn(model, before, detail) {
       if (heroes.length) found.add('piston_hero');
       for (const move of payload) found.add('piston:' + move.actor);
     }
+    if (phase.kind === 'reflect') {
+      if (heroes.length) found.add('reflect_hero');
+      if (heroes.length > 1) found.add('reflect_several_heroes');
+      for (const move of payload) found.add('reflect:' + move.actor);
+    }
+    if (phase.kind === 'swap') {
+      if (heroes.length > 1) found.add('swap_hero');
+      if (phase.paths?.some(bends)) found.add('bent_swap');
+      for (const move of payload) found.add('swap:' + move.actor);
+    }
+    if (phase.kind === 'combat' && phase.before.monsters.length > phase.after.monsters.length) found.add('monster_removed');
     if (phase.kind === 'song') {
       if (heroes.length > 1) found.add('song_hero');
       for (const move of payload) found.add('song:' + move.actor);
@@ -128,13 +145,18 @@ async function qualify(suite = fixtures, runBudget = budget, metadata = {}) {
     necessary: Object.entries(contrasts).filter(([, item]) => item.status === 'bounded_exhausted').map(([marker]) => marker) }))));
 }
 
-async function qualifySupport() {
+async function archivedCases() {
   const archive = await read(new URL('../docs/diagnostics/sic-plan-arbitration/cycle-26-recu-appuis.json', import.meta.url));
   const raw = await readFile(input);
   const sourceDigest = createHash('sha256').update(raw).digest('hex');
   assert.equal(sourceDigest, archive.manifestSha256);
   const source = JSON.parse(raw);
   assert.equal(source.rows.length, 9);
+  return { source, sourceDigest };
+}
+
+async function qualifySupport() {
+  const { source, sourceDigest } = await archivedCases();
   const suite = source.rows.map(({ spec, family, status }) => {
     assert.equal(status, 'certified');
     const markers = {
@@ -151,6 +173,23 @@ async function qualifySupport() {
   for (const { spec, stratum } of fixtures.filter(fixture => fixture.stratum.startsWith('carry-')))
     suite.push({ spec, stratum, markers: ['use_support'] });
   await qualify(suite, supportBudget, { sourceDigest });
+}
+
+async function qualifyTransport() {
+  const { source, sourceDigest } = await archivedCases();
+  const suite = source.rows.map(({ spec, family, status }) => {
+    assert.equal(status, 'certified');
+    const markers = family === 'mobile-support-and-retained-load'
+      ? ['phase:pull', 'pull:stone', 'pull:hero']
+      : ['phase:pull', 'pull:stone', 'pull:mirror', 'pull:hero', 'move_mirror',
+        'reflect_hero', 'reflect_several_heroes', 'reflect:stone'];
+    return { spec, stratum: family + '/' + spec.id.split('-').at(-1), markers };
+  });
+  for (const { spec } of exchangePrograms()) {
+    if (!['exchange-supply-W', 'exchange-supply-M'].includes(spec.id)) continue;
+    suite.push({ spec, stratum: spec.id, markers: ['swap:stone', 'swap_hero', 'bent_swap', 'phase:pull', 'pull:stone'] });
+  }
+  await qualify(suite, supportBudget, { sourceDigest, scope: 'transport' });
 }
 
 async function replay() {
@@ -218,4 +257,5 @@ async function replay() {
 
 if (mode === 'qualify') await qualify();
 else if (mode === 'qualify-support') await qualifySupport();
+else if (mode === 'qualify-transport') await qualifyTransport();
 else await replay();
