@@ -6,7 +6,7 @@ import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 
 const [mode, output, input, caseId, engine] = process.argv.slice(2);
-assert.ok(output && ['seal', 'seal-independent', 'native', 'audit-necessity'].includes(mode));
+assert.ok(output && ['seal', 'seal-independent', 'seal-shared-twins', 'native', 'audit-necessity'].includes(mode));
 const budget={actions:80,activeTimeMs:70000,source:'matched_comparison'};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const save=value=>writeFile(output,JSON.stringify(value,null,2)+'\n');
@@ -22,6 +22,54 @@ const independentCases=[
   {id:'second-load-east',game:10,variant:'independent',mirror:false,offset:0},
   {id:'second-load-west-reflected',game:12,variant:'independent',mirror:true,offset:9},
 ];
+
+const sharedTwinCases=[
+  {id:'shared-door',game:10,interface:'gate',mirror:false,offset:0},
+  {id:'shared-piston',game:12,interface:'piston',mirror:true,offset:4},
+  {id:'shared-platform',game:12,interface:'platform',mirror:false,offset:9},
+].flatMap(row=>['same','distinct'].map(branch=>({...row,id:row.id+'-'+branch,branch})));
+
+function sharedTwin(row,roles){
+  const layout=Array.from({length:20},()=>Array(20).fill('#'));
+  const at=(x,y)=>({x:row.mirror?19-x:x,y});
+  const mark=(x,y,glyph='.')=>{layout[y][at(x,y).x]=glyph;};
+  const recipient=roles.find(role=>role!=='warrior');
+  assert.ok(roles.length===2&&recipient);
+  for(let x=1;x<=5;x++)mark(x,2);
+  for(let x=1;x<=3;x++)mark(x,4);
+  for(let y=3;y<=10;y++)mark(1,y);
+  for(let x=1;x<=10;x++)mark(x,10);
+  for(let y=8;y<=10;y++)mark(10,y);
+  for(let x=4;x<=11;x++)mark(x,8);
+  mark(1,2,'W');
+  mark(2,2,'o');
+  mark(2,4,'o');
+  mark(4,8,roleGlyph[recipient]);
+  mark(9,8,'g');
+  mark(11,8,'g');
+
+  const second=row.branch==='same'?at(5,2):at(3,4);
+  const circuits=[
+    {id:'first',color:10,buttons:[at(2,2),at(3,2)]},
+    {id:'second',color:12,buttons:[second]},
+    {id:'join',color:11,buttons:[at(9,8)]},
+  ];
+  const inward=row.mirror?'E':'W',outward=row.mirror?'W':'E';
+  const gates=[
+    {circuit:'second',at:at(7,8),direction:inward,closedWhen:'released'},
+    {circuit:'join',at:at(9,10),direction:inward,closedWhen:'released'},
+  ];
+  const platforms=[];
+  if(row.interface==='platform'){
+    mark(5,8,'~');
+    platforms.push({circuit:'first',at:at(5,8),activeWhen:'pressed'});
+  }else gates.push({circuit:'first',at:at(5,8),direction:inward,closedWhen:'released'});
+  if(row.interface==='piston')gates.push({circuit:'first',at:at(4,8),direction:outward,closedWhen:'pressed'});
+  const spec={id:row.id,title:'Relais de charge et chambre commune',
+    rows:layout.map(cells=>cells.join('')),circuits,gates,platforms};
+  return {spec,recipient,load:[at(2,2),at(3,2),second],alternateStone:at(2,4),
+    middle:at(6,8),end:at(9,8)};
+}
 
 function fixture(row,roles){
   const layout=Array.from({length:20},()=>Array(20).fill('#'));
@@ -105,12 +153,19 @@ function physicalProof(core,fixture,variant){
   return {firstPlacement:true,consumedBeforeMovingSameLoad:true,secondPlacement:true,earlyMovementBlocked:true};
 }
 
-function shortestPhysicalWin(core,test,restriction){
+function shortestPhysicalWin(core,test,restriction,ignoreUnusableFacing=false){
   const model=core.compileLevel(test.spec);
   const initial=core.initialState(model);
   const queue=[{state:initial,depth:0,reachedMiddle:false,activatedSecondEarly:false}];
-  const key=entry=>JSON.stringify(entry.state)+(restriction==='require-early-second'
-    ?JSON.stringify([entry.reachedMiddle,entry.activatedSecondEarly]):'');
+  if(ignoreUnusableFacing)assert.equal(model.mirrors.length,0);
+  const key=entry=>{
+    const state=entry.state;
+    // Without mirrors, facing and refusal change the view but never the next physical effect.
+    const physical=ignoreUnusableFacing?{...state,failed:false,
+      heroes:state.heroes.map(actor=>({...actor,facing:null}))}:state;
+    return JSON.stringify(physical)+(restriction==='require-early-second'
+      ?JSON.stringify([entry.reachedMiddle,entry.activatedSecondEarly]):'');
+  };
   const visited=new Set([key(queue[0])]);
   let excluded=0;
   for(let i=0;i<queue.length;i++){
@@ -121,7 +176,7 @@ function shortestPhysicalWin(core,test,restriction){
       continue;
     }
     assert.ok(queue.length<20000,'staged load graph exceeds the audit state cap');
-    const commands=[1,2,3,4,5].map(id=>({id}));
+    const commands=(ignoreUnusableFacing?[1,2,3,4]:[1,2,3,4,5]).map(id=>({id}));
     for(const [index,actor] of state.heroes.entries()){
       if(index===state.active||actor.dead)continue;
       const pixel=core.cellToPixel(actor.at);
@@ -136,6 +191,11 @@ function shortestPhysicalWin(core,test,restriction){
       const supportActive=core.circuitPressed(model,next,'first');
       const heldByLoad=core.circuitPressed(model,state,'first')
         &&[state,next].every(scene=>scene.stones.some(stone=>same(stone,test.load[1])));
+      if(restriction==='keep-first-load'&&!next.stones.some(stone=>same(stone,test.load[0])||
+        same(stone,test.load[1]))){
+        excluded++;
+        continue;
+      }
       if(enteredMiddle&&supportActive&&
         (restriction==='no-active-support'||restriction==='no-retained-load'&&heldByLoad)){
         excluded++;
@@ -153,17 +213,42 @@ function shortestPhysicalWin(core,test,restriction){
   return {steps:null,visited:visited.size,excluded};
 }
 
-if(mode==='audit-necessity'){
+function auditNecessity(core,test,shared){
+  const run=restriction=>shortestPhysicalWin(core,test,restriction,shared);
+  return {normal:run(null),noRetainedLoad:run('no-retained-load'),
+    noActiveSupport:run('no-active-support'),secondBeforeMiddle:run('require-early-second'),
+    ...(shared?{keepFirstLoad:run('keep-first-load')}:{})};
+}
+
+if(mode==='seal-shared-twins'){
+  const rows=[];
+  for(const row of sharedTwinCases){
+    const {core,roles,digest:kernel}=await originalRuleKernel(row.game);
+    const arena=sharedTwin(row,roles);
+    const proof=auditNecessity(core,arena,true);
+    assert.ok(Number.isInteger(proof.normal.steps)&&proof.normal.steps<=budget.actions);
+    assert.equal(proof.noRetainedLoad.steps,null);
+    assert.equal(proof.noActiveSupport.steps,null);
+    if(row.branch==='same'){
+      assert.equal(proof.keepFirstLoad.steps,null);
+      assert.equal(proof.secondBeforeMiddle.steps,null);
+    }else{
+      assert.equal(proof.keepFirstLoad.steps,proof.normal.steps);
+      assert.ok(Number.isInteger(proof.secondBeforeMiddle.steps)&&proof.secondBeforeMiddle.steps<=budget.actions);
+    }
+    rows.push({...row,kernel,proof});
+  }
+  await save({budget,rows});
+  console.log(JSON.stringify(rows.map(({id,proof})=>({id,...Object.fromEntries(
+    Object.entries(proof).map(([key,result])=>[key,result.steps]))}))));
+}else if(mode==='audit-necessity'){
   const raw=await readFile(input);
   const results=[];
   for(const row of JSON.parse(raw).rows){
     const {core,roles,digest:kernel}=await originalRuleKernel(row.game);
     assert.equal(row.kernel,kernel);
-    const test=fixture(row,roles);
-    results.push({id:row.id,normal:shortestPhysicalWin(core,test,null),
-      noRetainedLoad:shortestPhysicalWin(core,test,'no-retained-load'),
-      noActiveSupport:shortestPhysicalWin(core,test,'no-active-support'),
-      secondBeforeMiddle:shortestPhysicalWin(core,test,'require-early-second')});
+    const test=row.branch?sharedTwin(row,roles):fixture(row,roles);
+    results.push({id:row.id,...auditNecessity(core,test,!!row.branch)});
   }
   await save({seal:digest(raw),results});
   console.log(JSON.stringify(results.map(({id,normal,noRetainedLoad,noActiveSupport,secondBeforeMiddle})=>({
@@ -185,7 +270,7 @@ if(mode==='audit-necessity'){
   assert.ok(row);
   const {core,roles,Session,digest:kernel}=await originalRuleKernel(row.game);
   assert.equal(row.kernel,kernel);
-  const test=fixture(row,roles);
+  const test=row.branch?sharedTwin(row,roles):fixture(row,roles);
   const open=openSyntheticWorld(Session,test.spec);
   const recolor=frame=>frame.map(line=>line.map(ink=>(ink+row.offset)%16));
   const observe=board=>({...board,frame:recolor(board.frame),frames:board.frames.map(recolor),
@@ -202,6 +287,7 @@ if(mode==='audit-necessity'){
     if(same(actor.at,test.middle))first.firstConsumed??=turn;
     if(core.circuitPressed(model,after,'second'))first.secondPressed??=turn;
     if(same(actor.at,test.end))first.secondConsumed??=turn;
+    if(row.branch&&core.circuitPressed(model,after,'join'))first.sharedRoomOpened??=turn;
     if(core.circuitPressed(model,before,'first')&&!core.circuitPressed(model,after,'first')&&!same(actor.at,test.middle))
       first.earlyRelease??=turn;
   }});
@@ -213,7 +299,14 @@ if(mode==='audit-necessity'){
   const stoneAt=({x,y})=>20*y+x;
   const stoneStates=analysis.states.map(state=>state.materials.stones);
   const lastStones=stoneStates.at(-1);
-  const materialBinding=row.variant==='independent'
+  const materialBinding=row.branch==='same'
+    ?{inactiveBranchStayed:stoneStates.every(stones=>stones.includes(stoneAt(test.alternateStone))),
+      firstSiteOccupied:passage>=0&&stoneStates[passage].includes(stoneAt(test.load[1])),
+      reusedAtSecond:final>=0&&stoneStates[final].includes(stoneAt(test.load[2]))}
+    :row.branch==='distinct'
+    ?{firstKeptWhenSecondUsed:final>=0&&stoneStates[final].includes(stoneAt(test.load[1])),
+      otherLoadAtSecond:final>=0&&stoneStates[final].includes(stoneAt(test.load[2]))}
+    :row.variant==='independent'
     ?{distinctWeightsRetained:lastStones.includes(stoneAt(test.load[1]))&&lastStones.includes(stoneAt(test.load[2]))}
     :{spectatorStayed:stoneStates.every(stones=>stones.length===2&&stones.includes(stoneAt(test.inactiveLoad))),
       firstSiteOccupied:passage>=0&&stoneStates[passage].includes(stoneAt(test.load[1])),
