@@ -97,6 +97,8 @@ type LoadHeldGate = {
   retained?: string;
 };
 type History = {
+  layeredPressure?: LayeredPressure;
+  weightedPassage?: { actor:number; gates:Cell[]; controls:Cell[]; capacity:number; before:string; after:string };
   loadHeldGate?: LoadHeldGate;
   detachedStroke?: DetachedStroke;
   detachedQuestionResults?: Record<Cell,{observation:string;isolated:boolean}>;
@@ -176,7 +178,8 @@ type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boo
   mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null;
   reflectorOnControl?: ReflectorOnControl };
 type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[];
-  destinationGroups:Cell[][]; destinationsByInk?:Record<number,Cell>; provisionalGoals?:true };
+  destinationGroups:Cell[][]; destinationsByInk?:Record<number,Cell>; provisionalGoals?:true; layeredPressure?: LayeredPressure };
+type LayeredPressure = { control:Cell; gate:Cell; goals:Cell[]; ink:number; frame:number; accent:number; closed:string };
 type ObservedObject = { cell:Cell; glyph:string; kind:'actor'|'load'|'reflector'|'undetermined' };
 type AccessTrial = { actor:number; goal:Cell; blocker:Cell };
 type GateHolder = { ink:number; cell:Cell };
@@ -815,6 +818,29 @@ function coveredDestinationGroup(tiles: ReadonlyMap<Cell, Tile>, actors: readonl
   return candidates.length===1 ? candidates[0] : undefined;
 }
 
+function layeredPressureMarks(tiles: ReadonlyMap<Cell,Tile>, actors: readonly Actor[], solidColors:ReadonlyMap<number,Cell[]>, pitch:number, floor:number) {
+  if(pitch!==3 || actors.length<2)return;
+  const corners=[0,2,6,8], sides=[1,3,5,7], candidates:LayeredPressure[]=[];
+  for(const [gate,tile] of tiles){
+    if(tile.uniform||tile.gate||tile.mirror||tile.preview||tile.plate||actors.some(actor=>actor.cell===gate))continue;
+    const ink=tile.pixels[0]!;
+    if(ink===floor||corners.some(i=>tile.pixels[i]!==ink))continue;
+    const frame=sides.map(i=>tile.pixels[i]!).find(value=>value!==ink&&value!==floor&&sides.filter(i=>tile.pixels[i]===value).length===1);
+    if(frame===undefined)continue;
+    const reconstructed=gateMark(tile.pixels.map((value,i)=>corners.includes(i)?frame:value),pitch,floor);
+    if(!reconstructed||reconstructed.open)continue;
+    const accent=reconstructed.accent;
+    const additional=solidColors.get(ink)??[];
+    if(additional.length+2!==actors.length)continue;
+    for(const [control,mark] of tiles){
+      if(control===gate||mark.gate||mark.mirror||mark.preview||actors.some(actor=>actor.cell===control)
+        ||mark.pixels[4]!==accent||mark.pixels.some((value,i)=>i!==4&&value!==ink))continue;
+      candidates.push({control,gate,goals:[control,gate,...additional],ink,frame,accent,closed:tileKey(tile)});
+    }
+  }
+  return candidates.length===1?candidates[0]:undefined;
+}
+
 function selectedAura(rows: NativeRows, {pitch,phase,mask,inks,floor}: Shape, active?: Actor) {
   const candidates:Point[]=[];
   const center=(pitch-1)/2;
@@ -850,8 +876,9 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     }
     const ordinaryBody=motif(pixels,mask,marked?floor:undefined);
     const candidate = !ordinaryBody ? motif(pixels, mask, floor) : null;
+    const layer=history.layeredPressure;
     const control = candidate && inks.includes(candidate.ink)
-      ? occupiedControl(pixels, mask, pitch, floor, pigments ??= gatePigments(rows, pitch, phase, floor)) : undefined;
+      ? occupiedControl(pixels, mask, pitch, floor, layer?.control===cell?[layer]:(pigments ??= gatePigments(rows, pitch, phase, floor))) : undefined;
     // Selection can repaint the rim of a peer without changing its body.
     // Bind that rim to the uniquely selected actor before accepting the peer.
     const rimOwner=overlayOwners&&candidate&&candidate.marker===null&&inks.includes(candidate.ink)
@@ -943,6 +970,20 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     if(match)tile.plateAccent=match.accent;
   }
   const plates=[...new Set([...history.plates,...[...tiles].filter(([,tile])=>tile.plateAccent!==null).map(([cell])=>cell)])];
+  const layeredPressure=history.layeredPressure??layeredPressureMarks(tiles,actors,solidColors,pitch,floor);
+  if(layeredPressure){
+    const lock=tiles.get(layeredPressure.gate), control=tiles.get(layeredPressure.control);
+    const closed=tileKey(lock)===layeredPressure.closed;
+    const opened=lock?.pixels.every((value,i)=>value===(i===mid?floor:layeredPressure.ink));
+    const occupied=actors.some(actor=>actor.cell===layeredPressure.control);
+    if(lock&&control&&(closed||opened)&&(occupied||control.pixels.every((value,i)=>
+      value===(i===mid?layeredPressure.accent:layeredPressure.ink)))){
+      tiles.set(layeredPressure.gate,{...lock,object:false,passable:!closed,gate:{accent:layeredPressure.accent,open:!closed}});
+      tiles.set(layeredPressure.control,{...control,object:false,passable:true,plate:true,plateAccent:layeredPressure.accent});
+      return {actors,active:active[0]!,tiles,goals:layeredPressure.goals,plates:[...new Set([...plates,layeredPressure.control])],
+        destinationGroups:[layeredPressure.goals],layeredPressure};
+    }
+  }
   if(history.cargoPattern)for(const cell of plates){
     const tile=tiles.get(cell)!;
     if(!tile.plate&&!tile.preview&&!tile.mirror&&!actors.some(actor=>actor.cell===cell)
@@ -1013,6 +1054,7 @@ function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>
     const rear=next(cell,[-direction.axis[0],-direction.axis[1]]);
     if(h.roles[actor.ink]?.pull&&(bodies?.has(rear)||portable(scene.tiles.get(rear))||scene.actors.some(peer=>peer.ink!==actor.ink&&peer.cell===rear)))continue;
     if (paths.has(dest) || !tile || bodies?.has(dest) || tile.object || tile.mirror || scene.actors.some(a=>a.cell===dest)
+      || scene.layeredPressure?.gate===dest&&tile.gate?.open===false
       || !tile.plate&&tile.plateAccent!==null
       || !(tile.passable||scene.goals.includes(dest)||supported(scene,h,dest))
       || routeLossWasObserved(scene,h,actor.ink,cell,dest,direction.action)
@@ -1370,9 +1412,9 @@ const pressureStepKey=(actor:number,from:Cell,action:string,loads:Cell[],tile:Ti
   JSON.stringify(['pressure_step',actor,from,action,loads,tileKey(tile)]);
 
 function pressureRoute(scene:Scene,h:History,o:NativeObservation,actor:Actor,target:Cell,
-  outcome:PressureOutcome,reserve:readonly Cell[],clear:readonly Cell[]):Step[] | undefined {
+  outcome:PressureOutcome,reserve:readonly Cell[],clear:readonly Cell[],capacityLimit=Infinity):Step[] | undefined {
   const original=loadCells(scene), peers=new Set(scene.actors.filter(peer=>peer!==actor).map(peer=>peer.cell));
-  const directions=observedDirections(h,actor.ink), capacity=h.roles[actor.ink]?.capacity??0;
+  const directions=observedDirections(h,actor.ink), capacity=Math.min(h.roles[actor.ink]?.capacity??0,capacityLimit);
   const reachable=(cell:Cell,foundations:readonly Cell[])=>{
     const tile=scene.tiles.get(cell);
     return !peers.has(cell) && !tile?.mirror && (!tile?.gate||tile.gate.open)
@@ -1421,6 +1463,61 @@ function pressureRoute(scene:Scene,h:History,o:NativeObservation,actor:Actor,tar
     }
   };
   return solutions(false)??solutions(true);
+}
+
+function finishAfterHeldPassage(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
+  if(scene.provisionalGoals||scene.actors.length<2||scene.goals.length!==scene.actors.length)return;
+  const assignment=scene.destinationsByInk;
+  const outstanding=scene.actors.filter(actor=>assignment?assignment[actor.ink]!==actor.cell:!scene.goals.includes(actor.cell));
+  if(outstanding.length!==1)return;
+  const actor=outstanding[0]!, role=h.roles[actor.ink];
+  const goal=assignment?.[actor.ink]??scene.goals.find(site=>!scene.actors.some(peer=>peer.cell===site));
+  const weights=scene.plates.filter(site=>scene.tiles.get(site)?.object&&!scene.tiles.get(site)?.mirror);
+  const accents=new Set(weights.map(site=>h.switches[site]));
+  const exits=[...scene.tiles].filter(([,tile])=>tile.gate?.open&&accents.has(tile.gate.accent));
+  const witness=h.weightedPassage;
+  if(!goal||!witness||witness.actor!==actor.ink||!role?.capacity||!weights.length||!exits.length
+    ||!witness.controls.every(site=>weights.includes(site))||!exits.every(([site])=>witness.gates.includes(site))
+    ||walks(scene,h,actor).has(goal))return;
+  // Treat every pressure-dependent exit as unavailable after the release.
+  // No remaining part of this plan can depend on its staying open.
+  const tiles=new Map(scene.tiles);
+  for(const [site,tile] of exits){
+    if(portable(tile)||scene.actors.some(peer=>peer.cell===site))return;
+    tiles.set(site,{...tile,passable:false,gate:{...tile.gate!,open:false}});
+  }
+  const path=pressureRoute({...scene,tiles},h,o,actor,goal,'actor',[],[],witness.capacity);
+  if(!path?.length||path.some(step=>step.loads?.support)
+    ||!path.some(step=>weights.some(site=>step.loads?.from.includes(site)&&!step.loads.to.includes(site))))return;
+  const steps=actor.ink===scene.active.ink?path:[actorSwitch(scene,h,actor),...path];
+  if(steps.length>remaining)return;
+  const roster=scene.actors.filter(peer=>peer.ink!==actor.ink).map(({ink,cell})=>({ink,cell}));
+  return {ink:actor.ink,steps:steps.map(step=>({...step,roster})),kind:'finish_after_observed_peer_passage',
+    target:goal,score:1000-steps.length,evidence:[witness.before,witness.after]};
+}
+
+function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,action:NativeCommand) {
+  if(!after.plates.length)return;
+  const actor=before.active;
+  const motion=observedDirections(h,actor.ink).find(direction=>direction.action===action.action_ref);
+  if(!motion||after.active.ink!==actor.ink||after.active.cell!==next(actor.cell,motion.axis)
+    ||before.actors.some(peer=>peer.ink!==actor.ink&&!after.actors.some(now=>now.ink===peer.ink&&now.cell===peer.cell)))return;
+  const controls=after.plates.filter(site=>after.tiles.get(site)?.object
+    && before.tiles.get(next(site,[-motion.axis[0],-motion.axis[1]]))?.object);
+  const accents=new Set(controls.filter(site=>!pressureHeld(before,site)).map(site=>h.switches[site]));
+  const gates=[...before.tiles].filter(([site,tile])=>tile.gate?.open===false
+    &&accents.has(tile.gate.accent)&&after.tiles.get(site)?.gate?.open).map(([site])=>site);
+  if(!gates.length||!h.shape)return;
+  let cargo=after.active.cell;
+  const arrivals=new Set<Cell>();
+  while(before.tiles.get(cargo)?.object){
+    const landing=next(cargo,motion.axis), moved=after.tiles.get(landing);
+    if(!moved?.object||inset(before.tiles.get(cargo)!.pixels,h.shape.pitch)!==inset(moved.pixels,h.shape.pitch))return;
+    arrivals.add(landing);
+    cargo=landing;
+  }
+  if(!controls.every(site=>arrivals.has(site)))return;
+  h.weightedPassage={actor:actor.ink,controls,gates,capacity:arrivals.size,before:b.observation_ref,after:a.observation_ref};
 }
 
 function hasIndependentRelayControls(scene:Scene,h:History) {
@@ -2396,6 +2493,20 @@ function actorSwitch(scene:Scene,h:History,actor:Actor):Step {
   return {action:address(actor.cell,h.shape!),from:scene.active.cell,actor:scene.active.ink,select:actor.ink};
 }
 
+function testPassageActor(scene:Scene,h:History):Offer|undefined {
+  const layer=scene.layeredPressure;
+  if(!layer||scene.tiles.get(layer.gate)?.gate?.open!==false||scene.actors.length!==2||h.directions.length
+    ||Object.keys(h.selections).length||!h.available?.includes('ACTION6')||distance(scene.active.cell,layer.control)!==1
+    ||pressureHeld(scene,layer.control))return;
+  const peer=scene.actors.find(actor=>actor.ink!==scene.active.ink)!;
+  if(distance(peer.cell,layer.control)<=1
+    ||h.guarded.includes(JSON.stringify([scene.active.ink,scene.active.cell,'ACTION6',peer.ink])))return;
+  const floor=new Set([...scene.tiles].flatMap(([site,tile])=>
+    site===layer.gate||tile.passable&&!tile.object&&!tile.mirror&&site!==scene.active.cell?[encode(site)]:[]));
+  if(!floorComponent(floor,encode(peer.cell)).has(encode(layer.gate)))return;
+  return {ink:peer.ink,steps:[actorSwitch(scene,h,peer)],kind:'select_actor_to_test_pressure_dependent_access',score:900};
+}
+
 function atOpportunity(scene:Scene,h:History,actor:Actor,steps:Step[],kind:string,score:number,test:string,target:Cell):Offer {
   return {ink:actor.ink,steps:actor.ink===scene.active.ink?steps:[actorSwitch(scene,h,actor),...steps],kind,score,test,target};
 }
@@ -2455,6 +2566,16 @@ function recordAccessTrial(h:History,before:Scene,after:Scene,trials:readonly Ac
     if(route?.some(step=>step.from===blocker||step.to===blocker))
       (h.accessTrials??={})[goal]={actor,cleared:blocker,reference,...(holder?{holder}:{}),...(phase?{phase}:{})};
   }
+}
+
+function recordLayeredOpening(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation) {
+  const layer=before.layeredPressure;
+  if(!layer||after.layeredPressure?.gate!==layer.gate||pressureHeld(before,layer.control)
+    ||before.tiles.get(layer.gate)?.gate?.open!==false||after.tiles.get(layer.gate)?.gate?.open!==true)return;
+  const holder=after.actors.find(actor=>actor.cell===layer.control);
+  if(!holder)return;
+  recordAccessTrial(h,before,after,after.actors.filter(peer=>peer.ink!==holder.ink).map(peer=>
+    ({actor:peer.ink,goal:layer.gate,blocker:layer.gate})),a.observation_ref,holder,[b.observation_ref]);
 }
 
 function hasHeldGate(scene:Scene,trial:PendingGate,open:boolean):boolean {
@@ -3916,6 +4037,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(h.projectionInk!==undefined)scene=decode(rows,shape,h);
         if(!scene)return null;
       }
+      if(scene.layeredPressure)h.layeredPressure=scene.layeredPressure;
       if (!scene.provisionalGoals) h.goals=scene.goals;
       if(scene.destinationGroups.length&&!scene.provisionalGoals)h.destinationGroups=scene.destinationGroups;
       else if(h.destinationsByInk)delete h.destinationGroups;
@@ -4018,7 +4140,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       if(h.mobileSupportRestart?.at===o.observation_ref)return null;
       const measuredContact=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
-      const planned=measuredContact??early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      const finish=finishAfterHeldPassage(scene,h,o,remaining);
+      const accessTrial=testPassageActor(scene,h);
+      const planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)??measureIndependentControls(scene,h,o,remaining)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
@@ -4053,7 +4177,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(measuredContact||gateTrial||phaseTrial||question||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -4447,6 +4571,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         h.transfer.roles[color(a,actor.ink)]=role;
         h.transfer.directions=h.directions;
       }
+      recordLayeredOpening(h,before,after,b,a);
+      if(!h.weightedPassage)recordWeightedOpening(h,before,after,b,a,action);
       if(observed.ink===actor.ink&&observed.cell!==actor.cell) role.moved=true;
       if(step.to&&step.to!==observed.cell){
         h.guarded.push(JSON.stringify([actor.ink,actor.cell,action.action_ref,step.tile??step.to]));

@@ -8,7 +8,7 @@ const budget={actions:64,activeTimeMs:180000,source:'matched_comparison'};
 const sha=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const [mode,profile,output,reference]=process.argv.slice(2);
 assert.ok(['certify','native','mechanics','scale'].includes(mode)
-  && ['pilot','all','solo','relay','aura','aura-relay'].includes(profile) && output);
+  && ['pilot','all','solo','relay','aura','aura-relay','reserve-aura','reserve-weights'].includes(profile) && output);
 const core=await loadRosterPhysics();
 const native=mode==='native'?await loadNative(reference):null;
 
@@ -20,9 +20,12 @@ function placementCertificate(spec,family,turnRoute=[[4,4],[2,3],[4,2]]) {
   const world=playRosterWorld(core,spec);
   let observation=world.observe(), count=0;
   if(family==='relay') {
+    const firstGoal=model.goals.find(goal=>goal.y===first.heroes[0].at.y);
+    const axis=Math.sign(firstGoal.x-first.heroes[0].at.x);
+    const action=axis===1?4:3;
     const choose=hero=>{const p=core.cellToPixel(hero.at);return world.step(6,{x:p.x+1,y:p.y+1});};
     const walk=(amount,board)=>{
-      for(let i=0;i<amount;i++){board=world.step(4);count++;}
+      for(let i=0;i<amount;i++){board=world.step(action);count++;}
       return board;
     };
     observation=walk(2,observation);
@@ -31,28 +34,30 @@ function placementCertificate(spec,family,turnRoute=[[4,4],[2,3],[4,2]]) {
       count++;
       const goal=model.goals.find(point=>point.y===hero.at.y);
       assert.ok(goal);
-      observation=walk(goal.x-hero.at.x,observation);
+      observation=walk(Math.abs(goal.x-hero.at.x),observation);
     }
-    const firstHero={at:{...first.heroes[0].at,x:first.heroes[0].at.x+2}};
+    const firstHero={at:{...first.heroes[0].at,x:first.heroes[0].at.x+2*axis}};
     observation=choose(firstHero);
     count++;
-    observation=walk(model.goals[0].x-firstHero.at.x,observation);
+    observation=walk(Math.abs(firstGoal.x-firstHero.at.x),observation);
     // Contrast: leaving both controls behind before the other actors cross
     // withdraws the first weight. The real game refuses the later passage.
     let early=first;
-    for(let i=0;i<4;i++)early=core.stepDetailed(model,early,4).state;
+    for(let i=0;i<4;i++)early=core.stepDetailed(model,early,action).state;
     assert.ok(early.gateClosed.every(Boolean));
     const p=core.cellToPixel(first.heroes[1].at);
     early=core.stepDetailed(model,early,6,{x:p.x+1,y:p.y+1}).state;
-    for(let i=0;i<8;i++)early=core.stepDetailed(model,early,4).state;
+    for(let i=0;i<8;i++)early=core.stepDetailed(model,early,action).state;
     assert.equal(early.failed,true);
-    assert.equal(early.heroes[1].at.x,model.gates[0].at.x-1);
+    assert.equal(early.heroes[1].at.x,model.gates[0].at.x-axis);
   } else if(family==='aura-relay'){
-    const p=core.cellToPixel(first.heroes[1].at);
+    const bard=first.heroes.find(hero=>hero.kind==='bard');
+    const p=core.cellToPixel(bard.at);
+    const axis=Math.sign(model.goals.find(goal=>goal.y===bard.at.y).x-bard.at.x);
     observation=world.step(6,{x:p.x+1,y:p.y+1});
     count++;
     for(let i=0;i<6;i++){
-      observation=world.step(4);
+      observation=world.step(axis===1?4:3);
       count++;
     }
   } else if(family==='turn') {
@@ -166,6 +171,32 @@ async function measureAura(){
   return rows;
 }
 
+function mirrorPassage(spec){
+  const at=point=>({...point,x:spec.rows[0].length-1-point.x});
+  const heading={E:'W',W:'E',N:'N',S:'S'};
+  return {...spec,facing:heading[spec.facing],rows:spec.rows.map(row=>[...row].reverse().join('')),
+    circuits:spec.circuits.map(circuit=>({...circuit,buttons:circuit.buttons.map(at)})),
+    gates:spec.gates.map(gate=>({...gate,at:at(gate.at),direction:heading[gate.direction]}))};
+}
+
+async function measurePassageReserve(){
+  const cases=profile==='reserve-aura'
+    ?[['WB',true],['TB',false],['ZB',true],['BM',false]]
+    :[['WTZ',true],['WTZB',true],['WTZBM',true]];
+  const base=profile==='reserve-aura'?'aura-relay':'relay';
+  const rows=[];
+  for(const [roster,reflected] of cases){
+    const roles=[...roster];
+    const original=placementWorld(roles,base),spec=reflected?mirrorPassage(original):original;
+    const certificate=placementCertificate(spec,base);
+    const firstView=sha(playRosterWorld(core,spec).observe().frame);
+    const outcome=native?await executePublicWorld(playRosterWorld(core,spec),native,budget):null;
+    rows.push({family:profile,roles,reflected,certificate,firstView,outcome});
+    console.log(profile,roster,reflected,certificate,outcome?.won??'',outcome?.actions??'');
+  }
+  return rows;
+}
+
 function scaleMechanics(count) {
   assert.ok(Number.isSafeInteger(count)&&count>0);
   const templates=[...mechanicalWorlds()];
@@ -211,6 +242,6 @@ if(mode==='scale'){
   console.log(JSON.stringify({cases:rows.length,mechanisms:Object.keys(summary).length,
     legacyMatches:rows.filter(row=>row.legacyMatch).length,phases:[...new Set(rows.flatMap(row=>row.phases))].sort()}));
 } else {
-  const rows=profile==='aura'?await measureAura():await measurePlacement();
+  const rows=profile.startsWith('reserve-')?await measurePassageReserve():profile==='aura'?await measureAura():await measurePlacement();
   await writeFile(output,JSON.stringify({mode,profile,budget,reference:reference??null,rows})+'\n');
 }
