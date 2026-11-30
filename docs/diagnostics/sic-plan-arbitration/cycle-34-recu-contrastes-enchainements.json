@@ -1,0 +1,50 @@
+{
+  "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "pairedContrasts": [
+    {
+      "base": "swap-releases-gate-east",
+      "held": "swap-releases-gate-east__hold__held",
+      "latch": "swap-releases-gate-east__hold__stone",
+      "activationPrefix": 4,
+      "releaseAction": 4,
+      "outputs": [
+        false,
+        true
+      ],
+      "heldStates": 12,
+      "latchSuffix": 5
+    },
+    {
+      "base": "swap-releases-gate-west",
+      "held": "swap-releases-gate-west__hold__held",
+      "latch": "swap-releases-gate-west__hold__stone",
+      "activationPrefix": 4,
+      "releaseAction": 3,
+      "outputs": [
+        false,
+        true
+      ],
+      "heldStates": 12,
+      "latchSuffix": 5
+    },
+    {
+      "base": "swap-releases-gate-turn",
+      "held": "swap-releases-gate-turn__hold__held",
+      "latch": "swap-releases-gate-turn__hold__stone",
+      "activationPrefix": 4,
+      "releaseAction": 4,
+      "outputs": [
+        false,
+        true
+      ],
+      "heldStates": 12,
+      "latchSuffix": 6
+    }
+  ]
+}

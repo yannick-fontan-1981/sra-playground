@@ -1,0 +1,4828 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+  "source": "cycle-30-matrice-sources-ss10-ss25.json",
+  "sourceSha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+  "summary": {
+    "inventoriedLevels": 128,
+    "levelsWithMatchedAdjacent": 3,
+    "adjacentPairs": 831,
+    "matchedAdjacentPairs": 3,
+    "matchedAdjacentWithRelay": 0,
+    "matchedAdjacentRefined": 1,
+    "completeProjectedSequences": 0,
+    "completeRefinedSequences": 0,
+    "replays": 20,
+    "wins": 7
+  },
+  "receipts": [
+    {
+      "id": "single-load__hold__held",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 57,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "94037910d680fd900cf4acdde3f45cc71209d431d2dac0518abfe8aab6dffbd1",
+      "relayRaised": false,
+      "resultSha256": "fdcde65f438106fef1afb4bc7ef1a1af4a3dd782881fe148930dc3f928b7bed9",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "relay-two-travellers__hold__stone",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": true,
+      "operations": 27,
+      "reason": "target_levels_completed",
+      "recoveries": 0,
+      "trace": "be3c1cd99effa2b6862bcacdac70cf1e015eea8ced2ffac1613571a45bd77e3f",
+      "relayRaised": true,
+      "resultSha256": "ffc57f664ac57f70a1a96c4ca1daf6e07aaf6fe442647c06a28b11e2013cda7d",
+      "retainedProjectedStates": 28
+    },
+    {
+      "id": "vertical-holder__hold__monster",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": true,
+      "operations": 15,
+      "reason": "target_levels_completed",
+      "recoveries": 0,
+      "trace": "782fba4c31a237f4329989b85b604247ad5a5ca69d9ab4ea3eb00ad00f2d2284",
+      "relayRaised": true,
+      "resultSha256": "357fb2af813b17f4cf86066bb76a1c633b76e4eac66f3ef705bf7978c80ac22b",
+      "retainedProjectedStates": 15
+    },
+    {
+      "id": "wizard-crossing-east__hold__held",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 59,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "99e6cd6a0ef00198e0a40a1274fb24a3e713a88f96e1e83fc868852229f77c50",
+      "relayRaised": false,
+      "resultSha256": "3686c6fa39453e448c5848817241f3385ccce464aed929789af24229d9748c54",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "wizard-crossing-south__hold__stone",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 59,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "7686d73d827a68161817f567076dc67bbb6894355ebfdd768495d99cadd340f3",
+      "relayRaised": false,
+      "resultSha256": "303b7e9be56e4c1eabc72040be9ada0a05e6b153f01039edffd5ab63d914a0e6",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "bard-crossing-east__hold__held",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 60,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "1d1bb8f26bb739621b49e5bdaf8303f701a37a213a394b8be0fd79fa5ac0ca76",
+      "relayRaised": false,
+      "resultSha256": "ce610bc770b1a3a0df8a7263d5cfe1c2b67742c6b5c85ec937cfa7aeb2abbd17",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "bard-crossing-south__hold__stone",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 96,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "c353d85e24e5f2f9e152e492f383dd7ffe9bd88a1e24f99156d59775458c7e20",
+      "relayRaised": false,
+      "resultSha256": "71b687c9992458dc45ef1b14deb29be87287c69db172ee3f0d6a05a5332737a0",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "chorus-monster-gate__hold__monster",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": true,
+      "operations": 12,
+      "reason": "target_levels_completed",
+      "recoveries": 0,
+      "trace": "7c39bb90d34cfef6d311ddd1a80d72050c37f5b72f74049256f6de6ee593139a",
+      "relayRaised": true,
+      "resultSha256": "679a544189afba7077601d0f3f9763a986f14836feecf562b723624616953516",
+      "retainedProjectedStates": 13
+    },
+    {
+      "id": "monster-holds-gate__hold__held",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 71,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "66fdc05babd488d71d0afceaf90169705dfa33e91a214dbae8aa6fa5d0d696f9",
+      "relayRaised": false,
+      "resultSha256": "2b7b474e689ab46b87654e7eda7130a764e8a1b3f02a079b34e73cfd67651eff",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "piston-mirror-east__hold__stone",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": true,
+      "operations": 9,
+      "reason": "target_levels_completed",
+      "recoveries": 0,
+      "trace": "425d373ef4f20240b521db602149fbe05f4b0b9c43eaeb7089a76a53c4b40197",
+      "relayRaised": true,
+      "resultSha256": "3f32f1e48f6fcbfd922e066ab23ff4ca2fc54891f09be72729534b929c3cd676",
+      "retainedProjectedStates": 10
+    },
+    {
+      "id": "piston-mirror-west__hold__monster",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": true,
+      "operations": 30,
+      "reason": "target_levels_completed",
+      "recoveries": 0,
+      "trace": "3ac0aafae2928c4ef688e5aac61b452573b997d6deae3f034c44a00ff2f46bec",
+      "relayRaised": true,
+      "resultSha256": "7dc665915548d712fcdfb73bf8d6cb765500b19215e62362c2c69a57a96b325a",
+      "retainedProjectedStates": 15
+    },
+    {
+      "id": "withdraw-east__hold__held",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 96,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "1f0334ef4019ef21db1370ea1f316a6afacf89d8b205b9f6d51b907caf387709",
+      "relayRaised": false,
+      "resultSha256": "7222f6ea21d2ffc135804be7d063740607d5df406600825c3b26741d9970efad",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "withdraw-south__hold__stone",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 96,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "7a1ab06d810bcb936c7f438363d84525d8795d29fa77777c73ec10ef344ab459",
+      "relayRaised": false,
+      "resultSha256": "845257c76de4b6ee569a0aaf22de5d47042e9663d3593997c4f4731db31cebef",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "swap-releases-gate-east__hold__held",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 83,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "f0f1185e597c9aa42719cd776017db24e5d6806ff86cc606cf1459ef409e623c",
+      "relayRaised": false,
+      "resultSha256": "884760553dd627fd98e1dc2ed340e716f6e32d58a61224e54a89d67ac208f33a",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "swap-releases-gate-west__hold__stone",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 96,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "e65ce5badec8e48941ae68495f3c82f99a36971fa828abc3785311187cebebfe",
+      "relayRaised": false,
+      "resultSha256": "956e46eaa72f1e5b5ae3886c957bfe9982c1877e8a749f88779e6f7279361940",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "swap-releases-gate-turn__hold__monster",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 96,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "7cff9cbc12551700cab733aa82673fc5953ff7a76a503e8a215f79cd56e4df19",
+      "relayRaised": false,
+      "resultSha256": "b92af6e2e88688f351dba62c20f80497f131d2b8b08ebf6c58a78556a7abcfe4",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "monster-piston-holds-platform__hold__held",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": true,
+      "operations": 82,
+      "reason": "target_levels_completed",
+      "recoveries": 0,
+      "trace": "e87f157f89f55e6417b285179723639fcb6055a66ebf7228a8985407b9023aa0",
+      "relayRaised": true,
+      "resultSha256": "bc6e5e99ab009b14869a4a601fd2ec73615406ed8296638f516439c8a1414cfb",
+      "retainedProjectedStates": 48
+    },
+    {
+      "id": "piston-peer-east__hold__stone",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 96,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "90c2cfe300df1be89fcf9dddbcc4143ccf32211297bfbb847e4e4576b58c5241",
+      "relayRaised": false,
+      "resultSha256": "75b16debb859946d8ec9d2af97d7bace2934e305047d9879619a499dc467c2a5",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "piston-peer-south__hold__monster",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": false,
+      "operations": 96,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "58317ecca36ae2ca84091d4ce1ab180bf166de1be842796d769db6b3a91879be",
+      "relayRaised": false,
+      "resultSha256": "47e7dbca1715c601038b6c5179670234a93aec173ecd2f520e5e60d34b7b7c19",
+      "retainedProjectedStates": 0
+    },
+    {
+      "id": "pull-peer-west__hold__held",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+      "won": true,
+      "operations": 9,
+      "reason": "target_levels_completed",
+      "recoveries": 0,
+      "trace": "910f7e1380e35e6d17469c874d8a08c9deddef57c063bb93a8db30e3691b3cc7",
+      "relayRaised": true,
+      "resultSha256": "34c2e98fe277bbcb307c7ac1879c1cc61b2a4d4955954c50429d4cce34160bdc",
+      "retainedProjectedStates": 10
+    }
+  ],
+  "levels": [
+    {
+      "game": "SS10",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS10",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS10",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS10",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS10",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 2,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS10",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS10",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS10",
+      "level": 8,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS11",
+      "level": 1,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 2,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS11",
+      "level": 2,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS11",
+      "level": 3,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS11",
+      "level": 4,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS11",
+      "level": 5,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS11",
+      "level": 6,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS11",
+      "level": 7,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS11",
+      "level": 8,
+      "archivedWin": "without_published_hash_bound_report",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS12",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 1,
+      "adjacent": [
+        null,
+        {
+          "id": "relay-two-travellers__hold__stone",
+          "states": [
+            6,
+            17,
+            18
+          ]
+        },
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS12",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 1,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null
+      ],
+      "adjacentWithRelay": [
+        null
+      ],
+      "adjacentRefined": [
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS12",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 2,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS12",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS12",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 2,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS12",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 1,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null
+      ],
+      "adjacentWithRelay": [
+        null
+      ],
+      "adjacentRefined": [
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS12",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS12",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS13",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS13",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS13",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS13",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS13",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 1,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "chorus-monster-gate__hold__monster",
+          "states": [
+            7,
+            11,
+            12
+          ]
+        }
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS13",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS13",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 15,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS13",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 22,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS14",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 8,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS14",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS14",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS14",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS14",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 8,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS14",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 12,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS14",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 12,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS14",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 16,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS15",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS15",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 2,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS15",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS15",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 9,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS15",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS15",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 8,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS15",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS15",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 9,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS16",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 15,
+      "matchedAdjacent": 1,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "relay-two-travellers__hold__stone",
+          "states": [
+            6,
+            17,
+            21
+          ]
+        },
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS16",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 10,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS16",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 11,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS16",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS16",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 11,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS16",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS16",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS16",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 10,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS17",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 16,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS17",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS17",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS17",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS17",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 8,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS17",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS17",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 11,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS17",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 13,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS18",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS18",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS18",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 11,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS18",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS18",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS18",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS18",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS18",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 9,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS19",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS19",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 17,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "id": "relay-two-travellers__hold__stone",
+          "states": [
+            0,
+            6,
+            9
+          ]
+        },
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS19",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 8,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS19",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS19",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 8,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS19",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS19",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS19",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS20",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 16,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS20",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS20",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS20",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS20",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS20",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 2,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS20",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS20",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 9,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS21",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 12,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS21",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS21",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS21",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS21",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 8,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS21",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS21",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS21",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS22",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 19,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS22",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 2,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS22",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS22",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS22",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS22",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS22",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS22",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS23",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 15,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS23",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS23",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS23",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS23",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS23",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS23",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS23",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS24",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 17,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS24",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 7,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS24",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 8,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS24",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 6,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS24",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS24",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS24",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS24",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS25",
+      "level": 1,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 18,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS25",
+      "level": 2,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS25",
+      "level": 3,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS25",
+      "level": 4,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS25",
+      "level": 5,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS25",
+      "level": 6,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 5,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS25",
+      "level": 7,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 4,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    },
+    {
+      "game": "SS25",
+      "level": 8,
+      "archivedWin": "hash_bound",
+      "adjacentCount": 3,
+      "matchedAdjacent": 0,
+      "adjacent": [
+        null,
+        null,
+        null
+      ],
+      "adjacentWithRelay": [
+        null,
+        null,
+        null
+      ],
+      "adjacentRefined": [
+        null,
+        null,
+        null
+      ],
+      "complete": null,
+      "completeRefined": null
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "summary": {
+    "runs": 16,
+    "wins": 0,
+    "operations": 1100,
+    "reasons": {
+      "level_active_time_budget": 16
+    }
+  },
+  "receipts": [
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 0,
+      "side": 0,
+      "won": false,
+      "operations": 88,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "1f067779d88d0ce9dcfa9382e3d812bb734bbb65b2a437558287815633b8bd8e",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 32,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 26
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 0,
+      "side": 1,
+      "won": false,
+      "operations": 60,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "dc1f9b4ea8e5750e925eea8ef1e601b203d4210d914f450a36719e8712e63495",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 24,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 6
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 125000,
+      "side": 0,
+      "won": false,
+      "operations": 68,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "839506d13847b7ff0f85d0a3d0a26e16dd1a39fdf59b59cf53c6786ae0d2edaf",
+      "families": {
+        "sic_cavity_access": 32,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 31,
+        "sic_test_observed_compositions": 1
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 125000,
+      "side": 1,
+      "won": false,
+      "operations": 43,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "249cf3365214090d1b9e1315e389fcf04694b4b42e22e83585837e5fefb68885",
+      "families": {
+        "sic_cavity_access": 29,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 10
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 250000,
+      "side": 0,
+      "won": false,
+      "operations": 82,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "3404f2807f5b6e454d6ad745fbc351db85ba4261d88f27fd3ebdf79544d625a3",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 32,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 20
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 250000,
+      "side": 1,
+      "won": false,
+      "operations": 58,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "79450d06c1df72d77afa1b29d7348d5a722a6c9f843ffb5e6976deb1511fc365",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 23,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 5
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 375000,
+      "side": 0,
+      "won": false,
+      "operations": 84,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "b8d01c04c73fcf41e9de9413750d185ad8c8f4b17179256a432d74babce4494a",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 32,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 22
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 375000,
+      "side": 1,
+      "won": false,
+      "operations": 58,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "e1ebcdca27916f8aee6d8c983a73ad98cee19bb27259abd6a02ce74f9fa7aebe",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 23,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 5
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 500000,
+      "side": 0,
+      "won": false,
+      "operations": 82,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "bc074ebcc4816d031c4be149608b458a79da000c26c3ebc80d2fb7ef84877ab6",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 32,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 20
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 500000,
+      "side": 1,
+      "won": false,
+      "operations": 57,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "281ba2ecd57b67d29d4b8efe3ee7b3fa7ea77659525a70e227eefbec7b231b84",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 22,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 5
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 625000,
+      "side": 0,
+      "won": false,
+      "operations": 82,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "eb6911efb3dd313661edb80e9ec4645e6e3266995c609d8a15cb5c90199cbcc2",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 32,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 20
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 625000,
+      "side": 1,
+      "won": false,
+      "operations": 57,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "b23a43b2b7fd481a9a77729e05ce3ed98d146ebd791e5848732be35c51054c64",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 22,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 5
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 750000,
+      "side": 0,
+      "won": false,
+      "operations": 83,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "37dcf59e3372a849dfd2e735efde922a42fba656b9a5f59cac1083e4d28fc3a6",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 32,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 21
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 750000,
+      "side": 1,
+      "won": false,
+      "operations": 57,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "032cebdd0b5eff8439725de083ad2a00044e524964a60287797b159de43345cc",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 22,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 5
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 875000,
+      "side": 0,
+      "won": false,
+      "operations": 83,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "44ecd9ae6a7407b1388b60819ee8310f461a69936e149bb8ba3657066b60cc2d",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 32,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 21
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 875000,
+      "side": 1,
+      "won": false,
+      "operations": 58,
+      "reason": "level_active_time_budget",
+      "recoveries": 0,
+      "trace": "865be021a246b31a34f4eecf040e70225f65d4d75ca7ddb0d5e2968670a72f88",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 13,
+        "sic_cavity_access": 23,
+        "sic_public_input_exploration": 4,
+        "sic_test_prepared_effects": 5
+      }
+    }
+  ],
+  "prefixDiagnostics": [
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 16,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 0,
+      "side": 0,
+      "won": false,
+      "operations": 16,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "16b73181e8c116379e02057dd7f545c6c0aedb88277c7550b068e111cb167a32",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 3
+      },
+      "first": {},
+      "firstDecision": {
+        "id": 6,
+        "family": "sic_subset_experiment"
+      }
+    },
+    {
+      "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+      "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+      "budget": {
+        "actions": 16,
+        "activeTimeMs": 90000,
+        "source": "matched_comparison"
+      },
+      "index": 0,
+      "side": 1,
+      "won": false,
+      "operations": 16,
+      "reason": "session_action_budget",
+      "recoveries": 0,
+      "trace": "16b73181e8c116379e02057dd7f545c6c0aedb88277c7550b068e111cb167a32",
+      "families": {
+        "sic_subset_experiment": 13,
+        "sic_learn_scope_effects": 3
+      },
+      "first": {},
+      "firstDecision": {
+        "id": 6,
+        "family": "sic_subset_experiment"
+      }
+    }
+  ]
+}

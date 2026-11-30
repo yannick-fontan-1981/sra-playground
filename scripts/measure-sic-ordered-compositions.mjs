@@ -7,7 +7,7 @@ import { loadRosterPhysics, playRosterWorld } from './sic-roster-worlds.mjs';
 import { searchArena, transitionEffects } from './sic-shared-arena-search.mjs';
 
 const [mode, output, input, ...args] = process.argv.slice(2);
-assert.ok(output && ['seal', 'native', 'audit'].includes(mode));
+assert.ok(output && ['seal', 'native', 'audit', 'contrast'].includes(mode));
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 90000, source: 'matched_comparison' };
 const bounds = { budget: budget.actions, stateCap: 2200 };
@@ -128,27 +128,45 @@ async function native() {
 async function audit() {
   const raw = await readFile(input);
   const sealed = JSON.parse(raw);
-  const receipts = await Promise.all(args.map(path => parse(path)));
+  const receipts = await Promise.all(args.map(async path => {
+    const bytes = await readFile(path);
+    return { ...JSON.parse(bytes), resultSha256: digest(bytes) };
+  }));
   assert.deepEqual(new Set(receipts.map(row => row.id)), new Set(sealed.nativePreselection));
   assert.equal(receipts.length, sealed.nativePreselection.length);
-  assert.ok(receipts.every(row => row.engine === engine && row.seal === digest(raw)
-    && row.operations <= budget.actions && row.budget.actions === budget.actions));
+  for (const row of receipts) {
+    assert.deepEqual(row.budget, budget);
+    assert.ok(row.engine === engine && row.seal === digest(raw) && row.operations <= budget.actions);
+  }
   const wins = receipts.filter(receipt => receipt.won && receipt.relayRaised);
-  const runs = wins.map(row => indexHistory({ id: row.id, states: row.winning.states }));
+  const nativeHistories = wins.map(row => ({
+    id: row.id, states: row.winning.states, fixture: sealed.admitted.find(candidate => candidate.id === row.id),
+  }));
+  const runs = nativeHistories.map(({ id, states, fixture }) => indexHistory({ id, states, relay: fixture.relay }));
+  const refinedRuns = nativeHistories.map(({ id, states, fixture }) => indexHistory({
+    id, states, relay: fixture.relay, projectState: publicInterface(fixture),
+  }));
   const matrixRaw = await readFile(new URL(source, directory));
   const { levels } = JSON.parse(matrixRaw);
   assert.equal(levels.length, 128);
   const ledger = levels.map(level => {
     const [initial, ...steps] = level.checkpoints;
     const adjacent = steps.slice(1).map((next, i) => adjacentWitness(steps[i], next, runs));
+    const adjacentWithRelay = steps.slice(1).map((next, i) => adjacentWitness(steps[i], next, runs, true));
+    const adjacentRefined = steps.slice(1).map((next, i) => adjacentWitness(steps[i], next, refinedRuns, true));
     const complete = completeWitness(initial, steps, runs);
+    const completeRefined = completeWitness(initial, steps, refinedRuns);
     return { game: level.game, level: level.level, archivedWin: level.archivedWin,
-      adjacentCount: adjacent.length, matchedAdjacent: adjacent.filter(Boolean).length, adjacent, complete };
+      adjacentCount: adjacent.length, matchedAdjacent: adjacent.filter(Boolean).length, adjacent, adjacentWithRelay,
+      adjacentRefined, complete, completeRefined };
   });
   const summary = { inventoriedLevels: ledger.length, levelsWithMatchedAdjacent: ledger.filter(row => row.matchedAdjacent).length,
     adjacentPairs: ledger.reduce((sum, row) => sum + row.adjacentCount, 0),
     matchedAdjacentPairs: ledger.reduce((sum, row) => sum + row.matchedAdjacent, 0),
+    matchedAdjacentWithRelay: ledger.reduce((sum, row) => sum + row.adjacentWithRelay.filter(Boolean).length, 0),
+    matchedAdjacentRefined: ledger.reduce((sum, row) => sum + row.adjacentRefined.filter(Boolean).length, 0),
     completeProjectedSequences: ledger.filter(row => row.complete).length,
+    completeRefinedSequences: ledger.filter(row => row.completeRefined).length,
     replays: receipts.length, wins: wins.length };
   await save({ engine, budget, seal: digest(raw), source, sourceSha256: digest(matrixRaw), summary,
     receipts: receipts.map(({ winning, ...row }) => ({ ...row, retainedProjectedStates: winning?.states.length ?? 0 })),
@@ -156,6 +174,66 @@ async function audit() {
   console.log(JSON.stringify(summary));
 }
 
+// Hide only the laboratory relay's implementation material and private
+// internal circuit from the comparison with the published checkpoint schema.
+// The relay must still have physically fired to credit a refined pair.
+function publicInterface(fixture) {
+  const relay = core.compileLevel(fixture.spec).gates.at(-1).at;
+  const cell = 20 * relay.y + relay.x;
+  const load = { stone: 'stones', monster: 'monsters' }[fixture.variant];
+  return state => ({
+    ...state, pressure: state.pressure.filter(id => id !== fixture.relay),
+    materials: load ? { ...state.materials, [load]: state.materials[load].filter(site => site !== cell && site !== cell + 1) }
+      : state.materials,
+  });
+}
+
+async function contrast() {
+  const raw = await readFile(input);
+  const sealed = JSON.parse(raw);
+  const keeps = [];
+  for (const held of sealed.admitted.filter(row => row.variant === 'held')) {
+    const latch = sealed.admitted.find(row => row.from === held.from && row.producer === held.producer
+      && row.variant === 'stone');
+    if (!latch) continue;
+    const models = [held, latch].map(row => core.compileLevel(row.spec));
+    const path = searchArena(core, models[0], bounds);
+    assert.equal(path.status, 'solved');
+    let states = models.map(model => core.initialState(model));
+    const initial = core.circuitPressed(models[0], states[0], held.producer);
+    for (const [index, action] of path.actions.entries()) {
+      states = states.map((state, i) => core.stepDetailed(models[i], state, action.id, action.data).state);
+      const sourceIsOn = states.every((state, i) => core.circuitPressed(models[i], state, held.producer) !== initial);
+      if (!sourceIsOn || states.some((state, i) => state.dead || state.complete
+        || !core.circuitPressed(models[i], state, held.relay))) continue;
+      for (const id of [1, 2, 3, 4]) {
+        const next = states.map((state, i) => core.stepDetailed(models[i], state, id).state);
+        if (next.some((state, i) => state.dead || state.failed
+          || core.circuitPressed(models[i], state, held.producer) !== initial)) continue;
+        const outputs = next.map((state, i) => core.circuitPressed(models[i], state, held.relay));
+        if (outputs[0] || !outputs[1]) continue;
+        const remaining = next.map((point, i) => {
+          const restricted = { ...core, initialState: () => point, stepDetailed(model, before, actionId, data) {
+            const reply = core.stepDetailed(model, before, actionId, data);
+            if (core.circuitPressed(model, reply.state, held.producer) === initial) return reply;
+            return { state: { ...before, failed: true }, phases: [] };
+          } };
+          return searchArena(restricted, models[i], { ...bounds, budget: bounds.budget - index - 2 });
+        });
+        if (remaining[0].status === 'bounded_exhausted' && remaining[1].status === 'solved') {
+          keeps.push({ base: held.from, held: held.id, latch: latch.id, activationPrefix: index + 1,
+            releaseAction: id, outputs, heldStates: remaining[0].expanded, latchSuffix: remaining[1].actions.length });
+          break;
+        }
+      }
+      if (keeps.at(-1)?.base === held.from) break;
+    }
+  }
+  await save({ seal: digest(raw), engine, budget, pairedContrasts: keeps });
+  console.log(JSON.stringify({ matched: keeps.length, first: keeps[0] ?? null }));
+}
+
 if (mode === 'seal') await seal();
 else if (mode === 'native') await native();
-else await audit();
+else if (mode === 'audit') await audit();
+else await contrast();

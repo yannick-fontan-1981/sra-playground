@@ -90,13 +90,16 @@ function bindings(steps, initial = []) {
   return JSON.stringify([...words.values()].sort());
 }
 
-export function indexHistory({ id, states }) {
+export function indexHistory({ id, states, relay, projectState }) {
+  const experimental = states;
+  if (projectState) states = states.map(projectState);
   const byKey = new Map();
   const byStart = states.map(() => new Map());
   for (let start = 0; start < states.length - 1; start++) for (let end = start + 1; end < states.length; end++) {
     const movement = delta(states[start], states[end]);
     const key = signature(movement);
-    const edge = { start, end, movement };
+    const relayRaised = !experimental[start].pressure.includes(relay) && experimental[end].pressure.includes(relay);
+    const edge = { start, end, movement, relayRaised };
     if (!byKey.has(key)) byKey.set(key, []);
     byKey.get(key).push(edge);
     if (!byStart[start].has(key)) byStart[start].set(key, []);
@@ -105,10 +108,11 @@ export function indexHistory({ id, states }) {
   return { id, states, byKey, byStart };
 }
 
-export function adjacentWitness(first, second, runs) {
+export function adjacentWitness(first, second, runs, requireRelay = false) {
   const start = signature(first), end = signature(second);
   const pressure = bindings([first, second]);
   for (const run of runs) for (const left of run.byKey.get(start) ?? []) {
+    if (requireRelay && !left.relayRaised) continue;
     for (const right of run.byStart[left.end].get(end) ?? []) {
       if (bindings([left.movement, right.movement]) === pressure)
         return { id: run.id, states: [left.start, left.end, right.end] };

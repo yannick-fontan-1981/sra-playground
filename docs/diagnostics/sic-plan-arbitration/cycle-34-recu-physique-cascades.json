@@ -1,0 +1,6 @@
+{
+  "seal": "2844f625dc082be996c59b3210f701d4960a64fedcb4528b3ce718c02536f3bc",
+  "samples": 128,
+  "physicalPulses": 512,
+  "physicalFaults": 3072
+}

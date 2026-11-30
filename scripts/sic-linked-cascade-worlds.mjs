@@ -87,17 +87,17 @@ export function linkedSpec(program, side) {
 export function causalEvaluation(program, on, fault) {
   let previous = on ? 1 : 0;
   const readings = [];
+  const fired = [];
   for (const [layer, pair] of program.layers.entries()) {
     let next = 0;
     for (const [port, node] of pair.entries()) {
       if (number(layer, port) !== fault && (previous & node.mask) === node.mask) {
         next |= 1 << port;
         readings.push(weights[node.type]);
+        fired.push(number(layer, port));
       }
     }
     previous = next;
   }
-  return { arrival: previous === 3, readings };
+  return { arrival: previous === 3, readings, fired };
 }
-
-export const linkedWeights = weights;
