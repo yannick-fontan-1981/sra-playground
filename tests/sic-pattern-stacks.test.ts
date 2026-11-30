@@ -42,6 +42,32 @@ test('the planner exposes a needed lower piece and keeps a matching top with a d
   assert.equal(park.intent, 'park');
 });
 
+test('a surplus top can expose an unknown layer and occupy a future cover site in the same move', () => {
+  const matching: PatternPiece = { color: 8, cell: [0, 0], selected: false };
+  const top: PatternPiece = { color: 8, cell: [0, 1], selected: true };
+  const availableGoal = [1, 1] as const;
+  const goals = [
+    { color: 8, cell: matching.cell, box: [0, 0, 0, 0] as const },
+    { color: 9, cell: availableGoal, box: [1, 1, 1, 1] as const },
+  ];
+  const piles: PatternPiles = {
+    '0,0': { colors: [8], unknownBelow: false },
+    '0,1': { colors: [8], unknownBelow: true },
+  };
+  const route = (piece: PatternPiece, goal: NativePoint) => {
+    const length = Math.abs(piece.cell[0] - goal[0]) + Math.abs(piece.cell[1] - goal[1]);
+    return length ? { command: 'ACTION4', step: goal, length } : null;
+  };
+  const combined = chooseStackStep(grid, [matching, top], goals, piles, route);
+  assert.equal(combined?.intent, 'uncover');
+  assert.equal(combined?.piece, top);
+  assert.deepEqual(combined?.goal, availableGoal);
+
+  const stillNeeded = chooseStackStep(grid, [top], goals, piles, route);
+  assert.equal(stillNeeded?.intent, 'uncover');
+  assert.notDeepEqual(stillNeeded?.goal, availableGoal);
+});
+
 test('the stack planner charges for selection and preserves it when complete routes tie', () => {
   const selected: PatternPiece = { color: 8, cell: [0, 0], selected: true };
   const nearer: PatternPiece = { color: 9, cell: [0, 1], selected: false };

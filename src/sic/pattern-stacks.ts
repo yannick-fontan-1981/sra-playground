@@ -106,7 +106,13 @@ export function chooseStackStep(grid: PatternGrid, pieces: PatternPiece[], goals
     const buried = pieces.filter(piece => piles[patternKey(piece.cell)]?.colors.slice(1)
       .some(color => missing.some(goal => goal.color === color)));
     const candidates = buried.length ? buried : pieces.filter(piece => piles[patternKey(piece.cell)]?.unknownBelow);
-    return pick(candidates.flatMap(piece => open.flatMap(cell => offer(piece, cell, 'uncover'))));
+    const ordinary = pick(candidates.flatMap(piece => open.flatMap(cell => offer(piece, cell, 'uncover'))));
+    const vacantGoals = goals.filter(goal => !occupied.has(patternKey(goal.cell)));
+    const combined = pick(candidates.filter(piece => !assigned.has(piece)).flatMap(piece =>
+      vacantGoals.flatMap(goal => offer(piece, goal.cell, 'uncover'))));
+    // Parking separately would cost at least one further move.
+    if (combined && (!ordinary || totalCost(combined) <= totalCost(ordinary) + 1)) return combined;
+    return ordinary;
   }
   const spare = pieces.filter(piece => !assigned.has(piece) && !targetSites.has(patternKey(piece.cell)));
   const parking = goals.filter(goal => {
