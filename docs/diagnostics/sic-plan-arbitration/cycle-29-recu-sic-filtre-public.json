@@ -1,0 +1,15 @@
+{
+  "chain": 53901,
+  "seal": "9afb9c9b1ffa061dab960cee4b10fb3249e3e778a7bafcff74c389db329aff69",
+  "population": "dd1fc6e560fd22992e009d74d56db979425ea1e2e0ee8a7001f9b3ddeecd4fde",
+  "budget": {"actions":112,"activeTimeMs":45000,"source":"matched_comparison"},
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "wins": 0,
+  "cases": 4,
+  "worlds": [
+    {"variant":0,"controllerOperations":59,"won":false,"operations":88,"undo":0,"reset":0,"roomsSeen":1,"activatedBridge":true,"trace":"83e3b57d4c2ea4188dac34512eb2c2da26c42bcd1eb79dfe6680eea2d18c4b15","reason":"level_active_time_budget"},
+    {"variant":1,"controllerOperations":77,"won":false,"operations":85,"undo":0,"reset":0,"roomsSeen":1,"activatedBridge":true,"trace":"efc49468acf526017143c99741588c206a10082768d8ccfb6ebf05e05a7fb5b5","reason":"level_active_time_budget"},
+    {"variant":2,"controllerOperations":92,"won":false,"operations":86,"undo":0,"reset":0,"roomsSeen":1,"activatedBridge":true,"trace":"8efe4a7a352286617724cf5dee8fb15e9505df2a5e61e1d5e1f85029c00db881","reason":"level_active_time_budget"},
+    {"variant":3,"controllerOperations":111,"won":false,"operations":87,"undo":0,"reset":0,"roomsSeen":1,"activatedBridge":true,"trace":"bd25db174bc6cd46f346e2ae17a71afa1a6ebb9e87d2bdf331edc5166f4b6025","reason":"level_active_time_budget"}
+  ]
+}
