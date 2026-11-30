@@ -43,3 +43,13 @@ Les 13 tests ciblés et TypeScript passent. Le moteur est publié sur une branch
 Le contrôle local SS01–SS09 part de N1 avec un plafond égal de 96 gestes. Les deux moteurs produisent cinq victoires et 592 gestes au total, avec les mêmes empreintes sur les neuf trajectoires.
 
 Les 100 jeux historiques conservent **636 niveaux et 15 254 gestes**. Le rapprochement retrouve 100 lignes de synthèse identiques à la campagne précédente sur `4e794dc6`, y compris les effets physiques exportés. Le run du candidat exact a pris 15 min 24 s de sa création à sa clôture. Les 20 lots ont cumulé 100 min 26 s de rejeu, avec un pic de 19 rejeux simultanés. [Campagne historique sur le candidat exact](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46441685140) · [Campagne précédente](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46435398108)
+
+## Mesure du transfert sur SS10–SS25
+
+La campagne chronologique part de N1 en SIC strict, avec un worker par jeu, 160 gestes et 180 secondes actives par niveau. Les 16 jeux totalisent 128 niveaux. Le lot teste le moteur exact `b02d8a0e` avec l’arbre source `27b602607b572ed03d7fdc8e0c2e5eb1de0a96d7`. Le commit de rejeu `ee1d26fc` adapte uniquement le workflow historique à cette version. La référence chronologique `dbed4b56` a le même protocole. [Campagne du candidat](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46445626496) · [Campagne de référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46341217088)
+
+**1/128 → 1/128 (0,78 %)**. SS14 reste à **1/8**. Son N1 passe de 68 à 147 gestes et son N2 atteint toujours le plafond de 160 gestes. SS10–SS13 et SS15–SS25 restent chacun à **0/8** après 160 gestes sur leur N1. Le total de la cohorte passe de **2 628 à 2 707 gestes**. Les empreintes de N1 changent dans SS12, SS14, SS15, SS18, SS19, SS20, SS22, SS24 et SS25. Ces changements de trajectoire donnent zéro nouvelle victoire au budget testé.
+
+Les 16 lots se terminent et l’agrégat confirme la couverture. Le run prend 3 min 19 s jusqu’à sa clôture. Les étapes de rejeu cumulent 15 min 46 s avec un pic de 15 étapes simultanées. Les reçus confirment l’autorisation SIC de chaque geste.
+
+Le banc de 17 salles regroupe des parcours complets conçus pour isoler des obligations de pression et de passage. Le corpus au million couvre la génération de mondes de un à cinq acteurs avec une transition physique contrôlée par monde. Les 17 parcours autonomes restent un échantillon ciblé de trajectoires gagnantes. [Bilan de la génération au million](cycle-15-un-a-cinq-acteurs.md)
