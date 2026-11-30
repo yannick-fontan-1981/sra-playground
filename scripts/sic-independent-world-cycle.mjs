@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { families, worldSpec, physicalGrammar, playWorld, certify, verified, physicalReturns } from './sic-independent-worlds.mjs';
 import { createHash } from 'node:crypto';
+import { loadNative, executePublicWorld } from './sic-public-world-replay.mjs';
 
 const budget={actions:36,activeTimeMs:180000,source:'matched_comparison'};
 const searchCap=160000;
@@ -10,70 +11,9 @@ const limit=Number(limitText);
 assert.ok(['certify','native','grammar','challenge'].includes(mode) && ['development','reserve'].includes(split) && output && Number.isInteger(limit) && limit>=1);
 const seed=split==='development'?20261130:7214723;
 const sha = data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
-const native = mode==='native' || mode==='challenge' ? await loadNative() : null;
-
-async function loadNative() {
-  if(reference) await substituteReference();
-  const base=new URL('../reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6/',import.meta.url);
-  const json=async path=>JSON.parse(await readFile(new URL(path,base),'utf8'));
-  const [runtime,browser,service,recovery,common,strategy]=await Promise.all([
-    import('../src/logos-engine/v6-native-runtime.ts'),import('../src/runtime/v6-agent.ts'),
-    import('../src/runtime/v6-agent-service.ts'),import('../src/sic/active-recovery.ts'),
-    json('laya_proto/common_frontier_policy.drm.json'),json('morphology_policy/strategy.drm'),
-  ]);
-  return {...runtime,...browser,...service,...recovery,common,strategy};
-}
-
-async function substituteReference() {
-  assert.ok(sealedPlan && /^[0-9a-f]{8,40}$/.test(reference));
-  const {execFileSync}=await import('node:child_process');
-  const {registerHooks}=await import('node:module');
-  const path='src/sic/observed-actor-composition.ts';
-  // All other production files must be byte-identical before a paired replay.
-  assert.equal(execFileSync('git',['diff','--name-only',reference,'--','src'],{encoding:'utf8'}).trim(),path);
-  const source=execFileSync('git',['show',reference+':'+path]);
-  registerHooks({load(url,context,next){
-    const loaded=next(url,context);
-    return new URL(url).pathname.endsWith('/'+path)?{...loaded,source}:loaded;
-  }});
-}
-
-async function execute(spec) {
-  const {createNativeV6Runtime,BrowserV6Agent,V6AgentService,defaultRecoveryPack,common,strategy}=native;
-  const world=playWorld(spec);
-  let board=world.observe();
-  const issued=[];
-  const familiesUsed={};
-  const pack={...defaultRecoveryPack,solver:'sic'};
-  const service=new V6AgentService(async recovery=>createNativeV6Runtime({common,strategy},{recovery}));
-  const agent=new BrowserV6Agent({
-    transport:{request:operation=>service.handle(operation),reset:()=>{},dispose:()=>{}},
-    targetLevels:1,levelBudgets:[budget],parallelWorkers:1,
-    getObservation:()=>board, canDispatch:()=>true, onState:()=>{},
-    recoveryConfiguration:()=>pack,
-    dispatch:async action=>{
-      const plan=agent.snapshot.trace.findLast(event=>event.kind==='sic_native_plan');
-      assert.ok(plan,'A gesture lacks native SIC authority');
-      const before=sha(board.frame);
-      const started=performance.now();
-      board=world.step(action.id,action.data);
-      const executionMs=performance.now()-started;
-      const family=plan.family, strategy=plan.strategy;
-      familiesUsed[family]=(familiesUsed[family]??0)+1;
-      issued.push({id:action.id,data:action.data??null,before,after:sha(board.frame),phase:sha(board.frames),family,strategy});
-      return {observation:board,executionMs};
-    },
-  });
-  try {
-    await agent.run(budget.actions);
-    assert.ok(issued.length<=budget.actions);
-    if (agent.snapshot.status==='error') throw Error(agent.snapshot.message);
-    return {won:board.levelsCompleted===1,actions:issued.length,reason:agent.snapshot.reason,
-      families:familiesUsed,trace:sha(issued),issued};
-  } finally {
-    agent.dispose();
-  }
-}
+if(reference) assert.ok(sealedPlan);
+const native = mode==='native' || mode==='challenge' ? await loadNative(reference) : null;
+const execute = spec => executePublicWorld(playWorld(spec),native,budget);
 
 // The native process can replay a sealed list of fixtures. The session and the
 // controller exchange observations and commands; route certificates are discarded.

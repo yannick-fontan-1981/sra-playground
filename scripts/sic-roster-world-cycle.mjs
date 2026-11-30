@@ -1,0 +1,181 @@
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { loadNative, executePublicWorld } from './sic-public-world-replay.mjs';
+import { loadRosterPhysics, mechanicalWorlds, passageCapacity, passageVariant, playRosterWorld, placementWorld, roleSets, roleGlyphs } from './sic-roster-worlds.mjs';
+
+const budget={actions:64,activeTimeMs:180000,source:'matched_comparison'};
+const sha=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
+const [mode,profile,output,reference]=process.argv.slice(2);
+assert.ok(['certify','native','mechanics','scale'].includes(mode) && ['pilot','all','solo','relay'].includes(profile) && output);
+const core=await loadRosterPhysics();
+const native=mode==='native'?await loadNative(reference):null;
+
+// This certificate is mechanically checked in the game before calling SIC.
+// Its commands never enter the public observation or the native service.
+function placementCertificate(spec,family) {
+  const model=core.compileLevel(spec);
+  const first=core.initialState(model);
+  const world=playRosterWorld(core,spec);
+  let observation=world.observe(), count=0;
+  if(family==='relay') {
+    const choose=hero=>{const p=core.cellToPixel(hero.at);return world.step(6,{x:p.x+1,y:p.y+1});};
+    const walk=(amount,board)=>{
+      for(let i=0;i<amount;i++){board=world.step(4);count++;}
+      return board;
+    };
+    observation=walk(2,observation);
+    for(const hero of first.heroes.slice(1)){
+      observation=choose(hero);
+      count++;
+      const goal=model.goals.find(point=>point.y===hero.at.y);
+      assert.ok(goal);
+      observation=walk(goal.x-hero.at.x,observation);
+    }
+    const firstHero={at:{...first.heroes[0].at,x:first.heroes[0].at.x+2}};
+    observation=choose(firstHero);
+    count++;
+    observation=walk(model.goals[0].x-firstHero.at.x,observation);
+    // Contrast: leaving both controls behind before the other actors cross
+    // withdraws the first weight. The real game refuses the later passage.
+    let early=first;
+    for(let i=0;i<4;i++)early=core.stepDetailed(model,early,4).state;
+    assert.ok(early.gateClosed.every(Boolean));
+    const p=core.cellToPixel(first.heroes[1].at);
+    early=core.stepDetailed(model,early,6,{x:p.x+1,y:p.y+1}).state;
+    for(let i=0;i<8;i++)early=core.stepDetailed(model,early,4).state;
+    assert.equal(early.failed,true);
+    assert.equal(early.heroes[1].at.x,model.gates[0].at.x-1);
+  } else if(family==='turn') {
+    for(const [action,amount] of [[4,4],[2,3],[4,2]]) for(let i=0;i<amount;i++) {
+      observation=world.step(action);
+      count++;
+    }
+  } else for(const [index,hero] of first.heroes.entries()){
+    if(index>0){
+      const origin=core.cellToPixel(hero.at);
+      observation=world.step(6,{x:origin.x+1,y:origin.y+1});
+      count++;
+    }
+    const dest=model.goals.find(goal=>goal.y===hero.at.y);
+    assert.ok(dest);
+    for(let x=hero.at.x;x<dest.x;x++){
+      observation=world.step(4);
+      count++;
+    }
+  }
+  assert.equal(observation.levelsCompleted,1);
+  assert.ok(count<=budget.actions);
+  return count;
+}
+
+async function measureMechanics() {
+  const quartet=await import('../experiments/sinking-star-ss25/src/core.ts');
+  const merchant=await import('../experiments/sinking-star-ss23/src/core.ts');
+  const rows=[];
+  const canonical=state=>({...state,active:state.heroes[state.active].kind,
+    heroes:[...state.heroes].sort((a,b)=>a.kind.localeCompare(b.kind))});
+  for(const experiment of mechanicalWorlds()){
+    const {name,roles,focus,reflected,spec,action,post}=experiment;
+    const model=core.compileLevel(spec), initial=core.initialState(model);
+    const world=playRosterWorld(core,spec);
+    const active=roles.indexOf(focus);
+    let before=initial;
+    if(active>0){
+      const p=core.cellToPixel(initial.heroes[active].at);
+      const data={x:p.x+1,y:p.y+1};
+      const selected=core.stepDetailed(model,initial,6,data);
+      assert.deepEqual(selected.phases,[]);
+      assert.equal(selected.state.active,active);
+      assert.deepEqual(selected.state.heroes,initial.heroes);
+      before=selected.state;
+      assert.deepEqual(world.step(6,data).frame,core.renderWorld(model,before));
+    }
+    const result=core.stepDetailed(model,before,action);
+    assert.ok(post(result,roles),`${name} ${roles.join('')} reflected=${reflected}: ${result.phases.map(p=>p.kind)}`);
+    const returned=world.step(action);
+    assert.deepEqual(returned.frame,core.renderWorld(model,result.state));
+    assert.equal(returned.state==='GAME_OVER',result.state.dead);
+    const legacy=roles.join('')==='WTZB'?quartet:roles.join('')==='WZBM'&&focus==='M'?merchant:null;
+    if(legacy){
+      const otherModel=legacy.compileLevel(spec), otherInitial=legacy.initialState(otherModel);
+      const p=core.cellToPixel(initial.heroes[active].at);
+      const otherBefore=legacy.stepDetailed(otherModel,otherInitial,6,{x:p.x+1,y:p.y+1}).state;
+      const otherResult=legacy.stepDetailed(otherModel,otherBefore,action);
+      assert.deepEqual(otherResult.phases.map(phase=>[phase.kind,phase.moves]),result.phases.map(phase=>[phase.kind,phase.moves]));
+      assert.deepEqual(canonical(otherResult.state),canonical(result.state));
+      assert.deepEqual(legacy.renderWorld(otherModel,otherResult.state),returned.frame);
+    }
+    rows.push({name,arity:roles.length,roles,reflected,phases:result.phases.map(phase=>phase.kind),
+      refused:result.state.failed,dead:result.state.dead,frames:returned.frames.length,legacyMatch:!!legacy});
+  }
+  assert.deepEqual([...new Set(rows.map(row=>row.arity))].sort(),[1,2,3,4,5]);
+  return rows;
+}
+
+async function measurePlacement(){
+  const selected=profile==='pilot'?['W','WT','WTZ','WTZB','WTZBM','M']
+    :profile==='relay'?['WTZ','WTZB','WTZBM']:null;
+  const rows=[];
+  for(const family of profile==='solo'?['turn']:profile==='relay'?['relay']:['lanes','crossed']) {
+    for(const roles of roleSets()) {
+      if(selected&&!selected.includes(roles.join(''))||profile==='solo'&&roles.length!==1)continue;
+      const spec=placementWorld(roles,family);
+      const certificate=placementCertificate(spec,family);
+      const firstView=sha(playRosterWorld(core,spec).observe().frame);
+      const outcome=native?await executePublicWorld(playRosterWorld(core,spec),native,budget):null;
+      rows.push({family,roles,certificate,firstView,outcome});
+      console.log(family,roles.join(''),certificate,outcome?.won??'',outcome?.actions??'',outcome?.reason??'');
+    }
+  }
+  return rows;
+}
+
+function scaleMechanics(count) {
+  assert.ok(Number.isSafeInteger(count)&&count>0);
+  const templates=[...mechanicalWorlds()];
+  const capacity=templates.length*passageCapacity;
+  assert.ok(count<=capacity);
+  const seen=new Set(), byArity={}, byMechanism={};
+  const digest=createHash('sha256');
+  let duplicate=0, rejected=0, visits=0;
+  // The odd step is coprime to the capacity of the frozen template catalogue.
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  assert.equal(gcd(65537,capacity),1);
+  for(;visits<capacity&&seen.size<count;visits++){
+    const ordinal=(visits*65537+1369101)%capacity;
+    const experiment=templates[ordinal%templates.length];
+    const spec=passageVariant(experiment,Math.floor(ordinal/templates.length));
+    const key=sha([spec.rows,spec.circuits,spec.gates,spec.platforms]);
+    if(seen.has(key)){duplicate++;continue;}
+    const model=core.compileLevel(spec), initial=core.initialState(model);
+    const active=experiment.roles.indexOf(experiment.focus);
+    const before={...initial,active};
+    const result=core.stepDetailed(model,before,experiment.action);
+    if(!experiment.post(result,experiment.roles)){rejected++;continue;}
+    seen.add(key);
+    digest.update(key);
+    const arity=experiment.roles.length;
+    byArity[arity]=(byArity[arity]??0)+1;
+    byMechanism[experiment.name]=(byMechanism[experiment.name]??0)+1;
+  }
+  assert.equal(seen.size,count);
+  return {count,capacity,visits,duplicate,rejected,byArity,byMechanism,orderedDigest:digest.digest('hex')};
+}
+
+if(mode==='scale'){
+  const report=scaleMechanics(Number(reference));
+  await writeFile(output,JSON.stringify({mode,...report})+'\n');
+  console.log(JSON.stringify(report));
+} else if(mode==='mechanics'){
+  const rows=await measureMechanics();
+  const summary=Object.fromEntries([...new Set(rows.map(row=>row.name))].map(name=>[
+    name,rows.filter(row=>row.name===name).length,
+  ]));
+  await writeFile(output,JSON.stringify({mode,roles:roleGlyphs,rows,summary})+'\n');
+  console.log(JSON.stringify({cases:rows.length,mechanisms:Object.keys(summary).length,
+    legacyMatches:rows.filter(row=>row.legacyMatch).length,phases:[...new Set(rows.flatMap(row=>row.phases))].sort()}));
+} else {
+  const rows=await measurePlacement();
+  await writeFile(output,JSON.stringify({mode,profile,budget,reference:reference??null,rows})+'\n');
+}
