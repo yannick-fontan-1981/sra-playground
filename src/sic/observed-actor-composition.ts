@@ -36,6 +36,7 @@ type Cell = string;
 type Actor = { ink: number; cell: Cell; marker: number | null };
 type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; witnessedPeerRim?: true; dottedAura?: true };
 type HeldPassenger = { ink: number; landing: Cell; exit: Cell };
+type WeightedCrossing = { gate:Cell; controls:{cell:Cell;imprint:string}[] };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string;
@@ -220,7 +221,7 @@ type CrossingPrediction = {
   gates:{cell:Cell;open:boolean}[];
   platforms:{cell:Cell;medium:number;accent:number;frame:number;active:boolean}[];
 };
-type Step = { pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
@@ -1821,6 +1822,49 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
   for(const [gate,tile] of gates){
     const marks=controls.filter(site=>h.switches[site]===tile.gate!.accent);
     (h.weightedPassages??={})[gate]={actor:actor.ink,controls:marks,capacity:arrivals.size,before:b.observation_ref,after:a.observation_ref};
+  }
+}
+
+function weightedCrossingStillHeld(scene:Scene,witness:WeightedCrossing) {
+  return scene.tiles.get(witness.gate)?.gate?.open===true
+    &&witness.controls.every(control=>tileKey(scene.tiles.get(control.cell))===control.imprint);
+}
+
+function consumeWeightedCrossing(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
+  if(!h.weightedPassages||scene.provisionalGoals||scene.goals.length<2)return;
+  for(const [gate,proof] of Object.entries(h.weightedPassages)){
+    if(!proof.controls.length||!proof.controls.every(cell=>scene.tiles.get(cell)?.object))continue;
+    const witness={gate,controls:proof.controls.map(cell=>({cell,imprint:tileKey(scene.tiles.get(cell))}))};
+    if(!weightedCrossingStillHeld(scene,witness))continue;
+    // Analyze which regions are separated by this gate even with other
+    // visible gates open. The dispatched route still uses measured terrain.
+    const relaxed=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==gate&&!portable(tile)
+      &&(tile.passable||tile.gate||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell))
+      ?[encode(cell)]:[]));
+    for(const peer of scene.actors){
+      if(peer.ink===proof.actor||scene.goals.includes(peer.cell))continue;
+      const near=floorComponent(relaxed,encode(peer.cell));
+      if(!cardinal.some(axis=>near.has(encode(next(gate,axis)))))continue;
+      const assigned=scene.destinationsByInk?.[peer.ink];
+      const exits=cardinal.map(axis=>next(gate,axis)).filter(cell=>{
+        if(!relaxed.has(encode(cell))||near.has(encode(cell)))return false;
+        const far=floorComponent(relaxed,encode(cell));
+        return scene.goals.some(goal=>(!assigned||assigned===goal)&&far.has(encode(goal))
+          &&!scene.actors.some(actor=>actor.cell===goal));
+      });
+      const route=exits.flatMap(cell=>{
+        const path=walks(scene,h,peer).get(cell)?.route;
+        return path?.some(step=>step.to===gate)?[{cell,path}]:[];
+      }).sort((a,b)=>a.path.length-b.path.length)[0];
+      if(!route)continue;
+      const selected=peer.ink===scene.active.ink;
+      if(!selected&&!o.available_action_refs.includes('ACTION6')||route.path.length+Number(!selected)>remaining)continue;
+      const roster=scene.actors.filter(actor=>actor.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
+      const steps=selected?route.path:[actorSwitch(scene,h,peer)];
+      return {kind:'consume_opening_held_by_observed_load',ink:peer.ink,score:1040,target:route.cell,
+        steps:steps.map(step=>({...step,roster,gateHold:gate,weightedCrossing:witness})),
+        evidence:[proof.before,proof.after,o.observation_ref]};
+    }
   }
 }
 
@@ -4986,6 +5030,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const finish=finishAfterHeldPassage(scene,h,o,remaining);
       const heldArrival=continueHeldArrival(scene,h,o);
       const sharedPress=!heldArrival?sharedPressOffer(scene,h,o):undefined;
+      const weightedCrossing=!heldArrival&&!sharedPress?consumeWeightedCrossing(scene,h,o,remaining):undefined;
       const accessTrial=testPassageActor(scene,h);
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
         ?await pixelTransportOffer(scene,h,o,rows,execution,remaining):undefined;
@@ -5019,7 +5064,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
       const continuing=h.detachedControlOutput?.continuation?.at===o.observation_ref||!!h.detachedControlOutput?.finished?.confirmed;
       const question=!gateTrial&&!phaseTrial&&(!planned||continuing)?(await finishDetachedAccess(scene,h,o,remaining,execution)??await prepareDetachedPayload(scene,h,o,remaining,execution)??await proposeDetachedControlQuestion(scene,h,o,remaining,execution)):undefined;
-      const choices=[heldArrival,sharedPress,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const choices=[heldArrival,sharedPress,weightedCrossing,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
@@ -5033,7 +5078,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(heldArrival||sharedPress||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -5070,6 +5115,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if(step.weightedCrossing&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing)))
+        return {admitted:false,reason:'load_holding_passage_changed'};
       if(scene&&movesObservedHolder(scene,h,step))
         return {admitted:false,reason:'conditional_crossing_would_displace_holder'};
       if(scene&&step.crossing&&supportPhase(scene,h)!==step.crossing.phase)
@@ -5143,6 +5190,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
+      if(step.weightedCrossing&&!boundary&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing)))
+        return {matched:false,seal_prefix:true,reason:'load_no_longer_holds_passage'};
       if(step.crossing){
         const matched=boundary?true:a.state==='GAME_OVER'?false:scene?crossingMatches(scene,h,step.crossing):null;
         return {matched,seal_prefix:true,reason:boundary?'official_boundary':matched===null?'conditional_crossing_occluded'
