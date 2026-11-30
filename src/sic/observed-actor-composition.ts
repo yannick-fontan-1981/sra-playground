@@ -1834,12 +1834,37 @@ function sharedPressOffer(scene:Scene,h:History,o:NativeObservation):Offer|undef
 function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,action:NativeCommand) {
   if(!after.plates.length)return;
   const actor=before.active;
-  const motion=observedDirections(h,actor.ink).find(direction=>direction.action===action.action_ref);
-  if(!motion||after.active.ink!==actor.ink||after.active.cell!==next(actor.cell,motion.axis))return;
+  const observedMotion=observedDirections(h,actor.ink).find(direction=>direction.action===action.action_ref);
+  const axis=cardinal.find(axis=>next(actor.cell,axis)===after.active.cell);
+  if(!axis||after.active.ink!==actor.ink||observedMotion&&key(observedMotion.axis)!==key(axis))return;
   const displaced=before.actors.filter(peer=>peer.ink!==actor.ink
     &&!after.actors.some(now=>now.ink===peer.ink&&now.cell===peer.cell));
+  if(!h.cargoPattern&&h.shape){
+    const source=after.active.cell, destination=next(source,axis);
+    const covered=before.tiles.get(source), bare=before.tiles.get(destination), moved=after.tiles.get(destination);
+    const accent=covered?.plateAccent;
+    if(covered&&bare?.plate&&moved&&accent!==null&&accent!==undefined&&moved.plateAccent===accent
+      &&bare.plateAccent===accent&&tileKey(covered)===tileKey(moved)&&tileKey(bare)!==tileKey(moved)
+      &&!covered.uniform&&!covered.mirror&&!covered.preview&&!moved.mirror&&!moved.preview
+      &&!before.actors.some(peer=>peer.cell===source)&&!after.actors.some(peer=>peer.cell===destination)){
+      const visibleOpening=[...before.tiles].some(([cell,tile])=>{
+        const nextTile=after.tiles.get(cell);
+        if(tile.gate?.open===false&&tile.gate.accent===accent&&nextTile?.gate?.open===true)return true;
+        if(tile.pressurePlatform?.active===false&&tile.pressurePlatform.accent===accent
+          &&nextTile?.pressurePlatform?.active===true)return true;
+        return tile.gate?.open===false&&tile.gate.accent===accent&&displaced.some(peer=>
+          after.actors.some(updated=>updated.ink===peer.ink&&updated.cell===cell)
+          &&after.tiles.get(peer.cell)?.gate?.open===false&&after.tiles.get(peer.cell)?.gate?.accent===accent);
+      });
+      if(visibleOpening){
+        h.cargoPattern=inset(moved.pixels,h.shape.pitch);
+        covered.object=true;
+        moved.object=true;
+      }
+    }
+  }
   const controls=after.plates.filter(site=>after.tiles.get(site)?.object
-    && before.tiles.get(next(site,[-motion.axis[0],-motion.axis[1]]))?.object);
+    && before.tiles.get(next(site,[-axis[0],-axis[1]]))?.object);
   const accents=new Set(controls.filter(site=>!pressureHeld(before,site)).map(site=>h.switches[site]));
   const gates=[...before.tiles].filter(([site,tile])=>tile.gate?.open===false
     &&accents.has(tile.gate.accent)&&after.tiles.get(site)?.gate?.open);
@@ -1853,7 +1878,7 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
   let cargo=after.active.cell;
   const arrivals=new Set<Cell>();
   while(before.tiles.get(cargo)?.object){
-    const landing=next(cargo,motion.axis), moved=after.tiles.get(landing);
+    const landing=next(cargo,axis), moved=after.tiles.get(landing);
     if(!moved?.object||inset(before.tiles.get(cargo)!.pixels,h.shape.pitch)!==inset(moved.pixels,h.shape.pitch))return;
     arrivals.add(landing);
     cargo=landing;
@@ -1958,18 +1983,23 @@ function advanceLoadAfterPassage(scene:Scene,h:History,o:NativeObservation,remai
     delete h.passageProgress;
     return;
   }
-  const blockedGates=new Map<Cell,number>();
+  const blockedSites=new Map<Cell,number>();
+  const blockedAccent=(cell:Cell)=>{
+    const tile=scene.tiles.get(cell);
+    if(tile?.gate?.open===false)return tile.gate.accent;
+    if(tile?.pressurePlatform?.active===false)return tile.pressurePlatform.accent;
+  };
   // Follow the recipient's known stable side, excluding the conditional crossing
   // behind it. A circuit further along a bend can still be its next obligation.
-  const localGates=cardinal.map(axis=>next(peer.cell,axis)).filter(cell=>scene.tiles.get(cell)?.gate?.open===false);
-  const visible=localGates.length?localGates:[...walks(scene,h,peer,new Set([progress.passage])).keys()]
+  const neighbors=cardinal.map(axis=>next(peer.cell,axis)).filter(cell=>blockedAccent(cell)!==undefined);
+  const visible=neighbors.length?neighbors:[...walks(scene,h,peer,new Set([progress.passage])).keys()]
     .flatMap(cell=>cardinal.map(axis=>next(cell,axis)));
   for(const cell of visible){
-    const gate=scene.tiles.get(cell)?.gate;
-    if(gate?.open===false)blockedGates.set(cell,gate.accent);
+    const accent=blockedAccent(cell);
+    if(accent!==undefined&&cell!==progress.passage)blockedSites.set(cell,accent);
   }
-  if(blockedGates.size!==1)return;
-  const accent=[...blockedGates.values()][0]!;
+  if(blockedSites.size!==1)return;
+  const accent=[...blockedSites.values()][0]!;
   const direction=observedDirections(h,actor.ink).find(candidate=>next(actor.cell,candidate.axis)===progress.cargo);
   const targets=scene.plates.filter(site=>h.switches[site]===accent&&!pressureHeld(scene,site));
   const empty=(cell:Cell)=>{
@@ -2011,6 +2041,47 @@ function advanceLoadAfterPassage(scene:Scene,h:History,o:NativeObservation,remai
     steps:[{...step,roster}],evidence:[progress.before,progress.after,o.observation_ref]};
 }
 
+function measureJointHeldPassage(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined{
+  if(scene.provisionalGoals||scene.goals.length!==scene.actors.length)return;
+  const loads=loadCells(scene), attempts:Offer[]=[];
+  for(const actor of scene.actors){
+    // An earlier physical push established a carrier, but the response of
+    // these two inputs is still a question. Keep the other loads fixed.
+    if((h.roles[actor.ink]?.capacity??0)<1)continue;
+    const blocked=new Set<number>();
+    for(const peer of scene.actors){
+      if(peer.ink===actor.ink||scene.goals.includes(peer.cell))continue;
+      for(const axis of cardinal){
+        const tile=scene.tiles.get(next(peer.cell,axis));
+        if(tile?.gate?.open===false)blocked.add(tile.gate.accent);
+        if(tile?.pressurePlatform?.active===false)blocked.add(tile.pressurePlatform.accent);
+      }
+    }
+    const directions=observedDirections(h,actor.ink);
+    for(const accent of blocked){
+      const sites=scene.plates.filter(site=>h.switches[site]===accent);
+      if(sites.length!==2)continue;
+      const cargo=sites.find(site=>loads.includes(site)), landing=sites.find(site=>!pressureHeld(scene,site));
+      if(!cargo||!landing)continue;
+      const motion=directions.find(direction=>next(cargo,direction.axis)===landing);
+      const land=scene.tiles.get(landing);
+      if(!motion||!land?.passable||land.gate||land.mirror||land.pressurePlatform)continue;
+      const behind=next(cargo,[-motion.axis[0],-motion.axis[1]]);
+      const route=walks(scene,h,actor).get(behind)?.route;
+      if(!route||route.some(step=>step.to!==undefined&&scene.plates.includes(step.to))
+        ||route.length+1+Number(actor.ink!==scene.active.ink)>remaining
+        ||h.guarded.includes(pressureStepKey(actor.ink,behind,motion.action,loads,scene.tiles.get(cargo))))continue;
+      const push:Step={action:command(motion.action),actor:actor.ink,from:behind,to:cargo,
+        tile:tileKey(scene.tiles.get(cargo)),loads:{from:loads,to:loads.map(cell=>cell===cargo?landing:cell).sort()}};
+      const steps=actor.ink===scene.active.ink?[...route,push]:[actorSwitch(scene,h,actor)];
+      const roster=scene.actors.filter(peer=>peer.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
+      attempts.push({kind:'test_joint_pressure_with_observed_load',ink:actor.ink,target:landing,score:1035,
+        steps:steps.map(step=>({...step,roster})),evidence:[motion.evidence,o.observation_ref]});
+    }
+  }
+  return attempts.length===1?attempts[0]:undefined;
+}
+
 function consumeWeightedCrossing(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
   if((!h.weightedPassages&&!h.weightedPlatforms)||scene.provisionalGoals||scene.goals.length<2)return;
   const passages:PlatformPassage[]=Object.entries(h.weightedPassages??{}).flatMap(([gate,proof])=>
@@ -2021,10 +2092,10 @@ function consumeWeightedCrossing(scene:Scene,h:History,o:NativeObservation,remai
   const prerequisites=new Set(held.map(({witness})=>witness.gate));
   for(const proof of held){
     const witness=proof.witness, gate=witness.gate;
-    // Analyze which regions are separated by this gate even with other
-    // visible gates open. The dispatched route still uses measured terrain.
+    // Infer which side leads toward the goal if other measured conditions
+    // can eventually be satisfied. The issued route still uses live terrain.
     const relaxed=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==gate&&!portable(tile)
-      &&(tile.passable||tile.gate||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell))
+      &&(tile.passable||tile.gate||tile.pressurePlatform||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell))
       ?[encode(cell)]:[]));
     for(const peer of scene.actors){
       if(peer.ink===proof.actor||scene.goals.includes(peer.cell))continue;
@@ -5225,6 +5296,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const sharedPress=!heldArrival?sharedPressOffer(scene,h,o):undefined;
       const weightedArrival=consumeWeightedArrival(scene,h,o);
       const passageProgress=advanceLoadAfterPassage(scene,h,o,remaining);
+      const jointPressure=measureJointHeldPassage(scene,h,o,remaining);
       const weightedCrossing=!heldArrival&&!sharedPress?consumeWeightedCrossing(scene,h,o,remaining):undefined;
       const accessTrial=testPassageActor(scene,h);
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
@@ -5259,7 +5331,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
       const continuing=h.detachedControlOutput?.continuation?.at===o.observation_ref||!!h.detachedControlOutput?.finished?.confirmed;
       const question=!gateTrial&&!phaseTrial&&(!planned||continuing)?(await finishDetachedAccess(scene,h,o,remaining,execution)??await prepareDetachedPayload(scene,h,o,remaining,execution)??await proposeDetachedControlQuestion(scene,h,o,remaining,execution)):undefined;
-      const choices=[weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const choices=[weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,jointPressure,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
@@ -5273,7 +5345,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(passageProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(jointPressure||passageProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
