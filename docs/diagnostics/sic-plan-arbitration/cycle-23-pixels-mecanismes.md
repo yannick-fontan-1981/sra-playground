@@ -26,6 +26,8 @@ L’hôte présente au service natif la vue pixellisée et les actions publiques
 
 Deux compositions deviennent faisables en partant d’une relation géométrique visible. SIC utilise la même préparation pour une charge isolée et pour une charge dont l’accès nécessite un réflecteur déplacé. Il apprend à traiter une surface matérialisée comme candidat à la traversée, avec une preuve de déplacement vérifiée dans deux configurations. La capacité à réviser une hypothèse optique dépendante de plusieurs dispositifs ou d’un appui qui disparaît reste ouverte.
 
+Sur le moteur `ffaeb56f`, les **neuf arènes réservées du cycle 22 restent à 0/9**. Les trois familles du lot combinent rayon et appui temporaire, rayon et cascade de piston, ou déplacement d’appui et maintien d’une charge. Le rejeu consomme 855 opérations dont sept resets et aucun undo. Les neuf trajectoires sont identiques au premier passage de ce cycle. [Reçu comparatif](cycle-23-recu-pixels.json)
+
 Les deux témoins de continuité `gate-WM` et `platform-WM` restent gagnés en 27 et 40 gestes. Le raccord réutilise le planificateur de déplacements et l’affectation des acteurs existants. Le changement concerne les hypothèses qu’ils reçoivent et le contrôle de leurs retours.
 
 Le prochain raccord à éprouver est le passage de l’effet local à un mécanisme en chaîne. Une surface produite ou déplacée doit devenir une condition suivie par le moteur, y compris quand un acteur change, qu’un circuit se déclenche ou qu’une récupération restaure une vue ancienne.
@@ -37,6 +39,8 @@ node scripts/measure-sic-pixels-mechanisms.mjs seal reserve.json
 node scripts/measure-sic-pixels-mechanisms.mjs measure reference.json reserve.json bcc34198c202e64c8ed6e8ffa281a7f97ea95a30
 node scripts/measure-sic-pixels-mechanisms.mjs measure candidat.json reserve.json
 node scripts/measure-sic-pixels-mechanisms.mjs goals-only destinations-seules.json reserve.json
+node scripts/measure-sic-physical-transfer.mjs qualify cycle-22-reserve.json
+node scripts/measure-sic-physical-transfer.mjs recover cycle-22-rejeu.json cycle-22-reserve.json
 node --test tests/sic-pixel-transport.test.ts tests/sic-generated-hazard-recovery.test.mjs tests/sic-recovery.test.ts
 npm run typecheck
 ```

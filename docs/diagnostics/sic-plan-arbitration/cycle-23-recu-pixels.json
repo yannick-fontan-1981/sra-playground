@@ -47,5 +47,19 @@
         {"id": "support-T", "family": "move-a-walkable-surface", "won": true, "gestures": 12, "operations": 12, "reset": 0, "undo": 0, "reason": "target_levels_completed", "trace": "d61404f43d49393c0ecb4980d95bb50f76b627e2eb0c790b9d461510a647b41a", "hypotheses": [], "pixelReturns": [], "physicalEffects": {"song": [7, 8, 9, 10, 11, 12], "passive_hero": [7, 8, 9, 10, 11, 12], "move_support": [7]}}
       ]
     }
+  },
+  "cycle22": {
+    "engine": "ffaeb56f",
+    "rows": [
+      {"id": "temporary-M", "family": "ray-and-temporary-support", "won": false, "operations": 96, "resets": 0, "undos": 0, "pixelReturns": 0, "reason": "session_action_budget", "trace": "4568c2595fbf862d53cbf2eeb84fa2655fd7c7f468e17e955f0598422577d139"},
+      {"id": "piston-M", "family": "ray-and-piston-cascade", "won": false, "operations": 96, "resets": 0, "undos": 0, "pixelReturns": 0, "reason": "session_action_budget", "trace": "7e18bf02d8de26e1842f3cb11bfeca28a1ed468413a33b1d078744af73b6e2e1"},
+      {"id": "temporary-Z", "family": "ray-and-temporary-support", "won": false, "operations": 96, "resets": 1, "undos": 0, "pixelReturns": 0, "reason": null, "trace": "d4bb22cb501b7027fa64134289c4a86c64f480cb47576482b5dcf6f0cda812a5"},
+      {"id": "piston-Z", "family": "ray-and-piston-cascade", "won": false, "operations": 96, "resets": 0, "undos": 0, "pixelReturns": 0, "reason": "session_action_budget", "trace": "424a78aa1c1e111a95887cf977964426359e1e0b01d61ad979869b924cf264b9"},
+      {"id": "temporary-W", "family": "ray-and-temporary-support", "won": false, "operations": 87, "resets": 3, "undos": 0, "pixelReturns": 0, "reason": "no_admissible_prefix", "trace": "d190c9be956bdfa6eaf079117c477de19e4fba0f7e313f95ad3e92085300c4f3"},
+      {"id": "piston-W", "family": "ray-and-piston-cascade", "won": false, "operations": 96, "resets": 3, "undos": 0, "pixelReturns": 0, "reason": null, "trace": "64a83af157b1a9373a8af324d61d26922b83f18818df76f9e205b0754a3d58b8"},
+      {"id": "mobile-W", "family": "mobile-support-and-retained-load", "won": false, "operations": 96, "resets": 0, "undos": 0, "pixelReturns": 0, "reason": "session_action_budget", "trace": "1d781e0df4f5863a24cf51a4d3adcc9633b7ec8d8f9d6ada041a905dd32b8cb2"},
+      {"id": "mobile-T", "family": "mobile-support-and-retained-load", "won": false, "operations": 96, "resets": 0, "undos": 0, "pixelReturns": 0, "reason": "session_action_budget", "trace": "0a9b38a0c63cd6c7ecb700e2e7d2fbdc8318fa94f1cd9d26da49caf81822184a"},
+      {"id": "mobile-M", "family": "mobile-support-and-retained-load", "won": false, "operations": 96, "resets": 0, "undos": 0, "pixelReturns": 0, "reason": "session_action_budget", "trace": "cbe480a5a459c7fbf2914597d464c75ffcd66e7057df085ded2af1d01bf411b7"}
+    ]
   }
 }
