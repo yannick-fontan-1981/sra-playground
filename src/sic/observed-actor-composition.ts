@@ -36,6 +36,8 @@ type Cell = string;
 type Actor = { ink: number; cell: Cell; marker: number | null };
 type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; witnessedPeerRim?: true; dottedAura?: true };
 type HeldPassenger = { ink: number; landing: Cell; exit: Cell };
+type WeightedArrival = { passenger:number; origin:Cell; landing:Cell; exit:Cell; accent:number;
+  controls:({cell:Cell; imprint:string}|{cell:Cell; holder:number})[]; evidence:string[]; trials:string[] };
 type WeightedCrossing = { gate:Cell; controls:{cell:Cell;imprint:string}[] };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
@@ -121,6 +123,7 @@ type History = {
   pixelRelays?: Record<Cell, SupportProof>;
   pixelTrials?: string[];
   layeredPressure?: LayeredPressure;
+  weightedArrival?:WeightedArrival;
   weightedPassages?: Record<Cell,{ actor:number; controls:Cell[]; capacity:number; before:string; after:string }>;
   loadHeldGate?: LoadHeldGate;
   detachedStroke?: DetachedStroke;
@@ -221,7 +224,7 @@ type CrossingPrediction = {
   gates:{cell:Cell;open:boolean}[];
   platforms:{cell:Cell;medium:number;accent:number;frame:number;active:boolean}[];
 };
-type Step = { pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
@@ -1802,14 +1805,15 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
   if(!after.plates.length)return;
   const actor=before.active;
   const motion=observedDirections(h,actor.ink).find(direction=>direction.action===action.action_ref);
-  if(!motion||after.active.ink!==actor.ink||after.active.cell!==next(actor.cell,motion.axis)
-    ||before.actors.some(peer=>peer.ink!==actor.ink&&!after.actors.some(now=>now.ink===peer.ink&&now.cell===peer.cell)))return;
+  if(!motion||after.active.ink!==actor.ink||after.active.cell!==next(actor.cell,motion.axis))return;
+  const displaced=before.actors.filter(peer=>peer.ink!==actor.ink
+    &&!after.actors.some(now=>now.ink===peer.ink&&now.cell===peer.cell));
   const controls=after.plates.filter(site=>after.tiles.get(site)?.object
     && before.tiles.get(next(site,[-motion.axis[0],-motion.axis[1]]))?.object);
   const accents=new Set(controls.filter(site=>!pressureHeld(before,site)).map(site=>h.switches[site]));
   const gates=[...before.tiles].filter(([site,tile])=>tile.gate?.open===false
     &&accents.has(tile.gate.accent)&&after.tiles.get(site)?.gate?.open);
-  if(!gates.length||!h.shape)return;
+  if(!controls.length||(!gates.length&&!displaced.length)||!h.shape)return;
   let cargo=after.active.cell;
   const arrivals=new Set<Cell>();
   while(before.tiles.get(cargo)?.object){
@@ -1819,10 +1823,72 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
     cargo=landing;
   }
   if(!controls.every(site=>arrivals.has(site)))return;
+  if(displaced.length){
+    if(displaced.length===1)recordWeightedArrival(h,before,after,b,a,displaced[0]!,controls,accents);
+    return;
+  }
   for(const [gate,tile] of gates){
     const marks=controls.filter(site=>h.switches[site]===tile.gate!.accent);
     (h.weightedPassages??={})[gate]={actor:actor.ink,controls:marks,capacity:arrivals.size,before:b.observation_ref,after:a.observation_ref};
   }
+}
+
+function recordWeightedArrival(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,
+  peer:Actor,arrivals:Cell[],accents:Set<number|undefined>){
+  const passenger=after.actors.find(actor=>actor.ink===peer.ink);
+  if(!passenger||distance(peer.cell,passenger.cell)!==1
+    ||distance(peer.cell,before.active.cell)<=1)return;
+  const landingBefore=before.tiles.get(passenger.cell)?.gate;
+  const closingOrigin=after.tiles.get(peer.cell)?.gate;
+  if(landingBefore?.open!==false||closingOrigin?.open!==false
+    ||landingBefore.accent!==closingOrigin.accent||!accents.has(landingBefore.accent)
+    ||before.tiles.get(peer.cell)?.gate?.open===false
+    ||after.tiles.get(passenger.cell)?.gate?.open===false)return;
+  const axis=cardinal.find(axis=>next(peer.cell,axis)===passenger.cell);
+  if(!axis)return;
+  const exit=next(passenger.cell,axis);
+  const ground=after.tiles.get(exit);
+  if(!ground?.passable||ground.gate||portable(ground)||after.actors.some(actor=>actor.cell===exit))return;
+  const sites=after.plates.filter(cell=>h.switches[cell]===landingBefore.accent);
+  if(!sites.length||!sites.some(cell=>arrivals.includes(cell))||!sites.every(cell=>pressureHeld(after,cell)))return;
+  const controls=sites.map(cell=>{
+    const holder=after.actors.find(actor=>actor.cell===cell);
+    return holder?{cell,holder:holder.ink}:{cell,imprint:tileKey(after.tiles.get(cell))};
+  });
+  h.weightedArrival={passenger:peer.ink,origin:peer.cell,landing:passenger.cell,exit,accent:landingBefore.accent,
+    controls,evidence:[b.observation_ref,a.observation_ref],trials:[]};
+}
+
+function weightedArrivalStillHeld(scene:Scene,arrival:WeightedArrival){
+  const gate=scene.tiles.get(arrival.origin)?.gate;
+  return gate?.open===false&&gate.accent===arrival.accent
+    &&scene.tiles.get(arrival.landing)?.gate?.open!==false
+    &&arrival.controls.every(control=>'holder' in control
+      ?scene.actors.some(actor=>actor.ink===control.holder&&actor.cell===control.cell)
+      :portable(scene.tiles.get(control.cell))&&tileKey(scene.tiles.get(control.cell))===control.imprint);
+}
+
+function consumeWeightedArrival(scene:Scene,h:History,o:NativeObservation):Offer|undefined{
+  const witness=h.weightedArrival;
+  if(!witness)return;
+  const peer=scene.actors.find(actor=>actor.ink===witness.passenger);
+  if(peer?.cell!==witness.landing||!weightedArrivalStillHeld(scene,witness)){
+    delete h.weightedArrival;
+    return;
+  }
+  const exit=scene.tiles.get(witness.exit);
+  if(!exit?.passable||exit.gate||portable(exit)||scene.actors.some(actor=>actor.cell===witness.exit))return;
+  const roster=scene.actors.filter(actor=>actor.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
+  const directions=observedDirections(h,peer.ink);
+  const known=directions.find(dir=>next(peer.cell,dir.axis)===witness.exit);
+  const candidates=peer.ink!==scene.active.ink?['ACTION6']:known?[known.action]:
+    o.available_action_refs.filter(ref=>ref!=='ACTION6'&&ref!==h.trigger&&!directions.some(dir=>dir.action===ref));
+  const reference=candidates.find(ref=>o.available_action_refs.includes(ref)&&!witness.trials.includes(ref));
+  if(!reference)return;
+  const step:Step=reference==='ACTION6'?actorSwitch(scene,h,peer):
+    {action:command(reference),from:peer.cell,actor:peer.ink,...(known?{to:witness.exit}:{})};
+  return {kind:'consume_arrival_held_by_observed_load',ink:peer.ink,score:1110,target:witness.exit,
+    test:reference,steps:[{...step,roster,weightedArrival:witness}],evidence:[...witness.evidence,o.observation_ref]};
 }
 
 function weightedCrossingStillHeld(scene:Scene,witness:WeightedCrossing,coveredBy?:number) {
@@ -5033,6 +5099,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const finish=finishAfterHeldPassage(scene,h,o,remaining);
       const heldArrival=continueHeldArrival(scene,h,o);
       const sharedPress=!heldArrival?sharedPressOffer(scene,h,o):undefined;
+      const weightedArrival=consumeWeightedArrival(scene,h,o);
       const weightedCrossing=!heldArrival&&!sharedPress?consumeWeightedCrossing(scene,h,o,remaining):undefined;
       const accessTrial=testPassageActor(scene,h);
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
@@ -5067,7 +5134,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
       const continuing=h.detachedControlOutput?.continuation?.at===o.observation_ref||!!h.detachedControlOutput?.finished?.confirmed;
       const question=!gateTrial&&!phaseTrial&&(!planned||continuing)?(await finishDetachedAccess(scene,h,o,remaining,execution)??await prepareDetachedPayload(scene,h,o,remaining,execution)??await proposeDetachedControlQuestion(scene,h,o,remaining,execution)):undefined;
-      const choices=[heldArrival,sharedPress,weightedCrossing,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const choices=[weightedArrival,heldArrival,sharedPress,weightedCrossing,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
@@ -5081,7 +5148,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -5118,6 +5185,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if(step.weightedArrival&&(!scene||!weightedArrivalStillHeld(scene,step.weightedArrival)
+        ||!scene.actors.some(actor=>actor.ink===step.weightedArrival!.passenger&&actor.cell===step.weightedArrival!.landing)))
+        return {admitted:false,reason:'load_holding_arrival_changed'};
       if(step.weightedCrossing&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing,
         step.from===step.weightedCrossing.gate?step.actor:undefined)))
         return {admitted:false,reason:'load_holding_passage_changed'};
@@ -5194,6 +5264,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
+      if(step.weightedArrival&&!boundary&&(!scene||!weightedArrivalStillHeld(scene,step.weightedArrival)))
+        return {matched:false,seal_prefix:true,reason:'load_no_longer_holds_arrival'};
       if(step.weightedCrossing&&!boundary&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing,
         step.to===step.weightedCrossing.gate?step.actor:undefined)))
         return {matched:false,seal_prefix:true,reason:'load_no_longer_holds_passage'};
@@ -5266,6 +5338,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[]};
+      if(h.weightedArrival&&p.offer.kind==='consume_arrival_held_by_observed_load'&&p.offer.test)
+        h.weightedArrival.trials.push(p.offer.test);
       if(h.heldArrival&&p.offer.test&&(p.offer.kind==='consume_observed_held_arrival'||p.offer.kind==='finish_after_consumed_held_arrival'))
         h.heldArrival.trials.push(p.offer.test);
       const shared=h.sharedPress;
