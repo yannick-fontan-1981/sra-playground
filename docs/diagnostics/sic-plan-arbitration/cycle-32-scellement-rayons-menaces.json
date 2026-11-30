@@ -1,0 +1,345 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "optics",
+  "cases": [
+    {
+      "spec": {
+        "id": "joint-rays-ne-sw",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "############",
+          "##W#########",
+          "##~#########",
+          "##1~g#######",
+          "############",
+          "#######g~3##",
+          "#########~##",
+          "#########T##",
+          "############"
+        ],
+        "facing": "E"
+      },
+      "stratum": "two-crossings-ne-sw",
+      "witness": 1,
+      "contrasts": {
+        "reflect_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "reflect_several_heroes": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "joint-rays-nw-se",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "################",
+          "#####M##########",
+          "#####~##########",
+          "#####~##########",
+          "##g~~4##########",
+          "################",
+          "##########2~g###",
+          "##########~#####",
+          "##########Z#####",
+          "################",
+          "################"
+        ],
+        "facing": "E"
+      },
+      "stratum": "two-crossings-nw-se",
+      "witness": 1,
+      "contrasts": {
+        "reflect_hero": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        },
+        "reflect_several_heroes": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "bend-exchange-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###Z#######",
+          "###~#######",
+          "###~#######",
+          "###1~o...g#",
+          "###########",
+          "##1m#######",
+          "###########"
+        ],
+        "facing": "E"
+      },
+      "stratum": "bend-stone-ne",
+      "witness": 5,
+      "contrasts": {
+        "bent_swap": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "bend-exchange-west",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "############",
+          "#########Z##",
+          "#########~##",
+          "#########~##",
+          "##g....m~4##",
+          "############",
+          "###m4#######",
+          "############"
+        ],
+        "facing": "E"
+      },
+      "stratum": "bend-monster-nw",
+      "witness": 6,
+      "contrasts": {
+        "bent_swap": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        },
+        "swap:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "reflect-threat-ne",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "#W...m..g##",
+          "#####~#####",
+          "#####1~~###",
+          "###########",
+          "###########"
+        ],
+        "facing": "E"
+      },
+      "stratum": "hazard-to-water-north",
+      "witness": 8,
+      "contrasts": {
+        "reflect:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 3,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "reflect-threat-sw",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "###########",
+          "###~~3#####",
+          "#####~#####",
+          "#g...m..M##",
+          "###########",
+          "###########"
+        ],
+        "facing": "E"
+      },
+      "stratum": "hazard-to-water-south",
+      "witness": 8,
+      "contrasts": {
+        "reflect:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "exchange-threat-3",
+        "title": "Déplacer une menace pour neutraliser le passage",
+        "rows": [
+          "##########",
+          "##m#######",
+          "#.Z..m.gg#",
+          "#W########",
+          "##########"
+        ]
+      },
+      "stratum": "threat-retarget-warrior",
+      "witness": 10,
+      "contrasts": {
+        "swap:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        },
+        "monster_removed": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "exchange-threat-merchant",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "##.M#",
+          "#mZ##",
+          "##.##",
+          "##.##",
+          "##.##",
+          "##.##",
+          "##m##",
+          "##.##",
+          "##g##",
+          "##g##",
+          "#####"
+        ],
+        "facing": "E"
+      },
+      "stratum": "threat-retarget-merchant-transposed",
+      "witness": 11,
+      "contrasts": {
+        "swap:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        },
+        "monster_removed": {
+          "status": "bounded_exhausted",
+          "expanded": 6,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "bard-holds-gate",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#B..g####",
+          "#########",
+          "#########",
+          "#W....g##",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "bard-gate",
+      "witness": 10,
+      "contrasts": {
+        "press:bard": {
+          "status": "bounded_exhausted",
+          "expanded": 24,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "bard-holds-platform",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#########",
+          "#B...g###",
+          "#########",
+          "#########",
+          "#M...~g##",
+          "#########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 5,
+              "y": 4
+            },
+            "circuit": "hold",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "bard-platform",
+      "witness": 10,
+      "contrasts": {
+        "press:bard": {
+          "status": "bounded_exhausted",
+          "expanded": 32,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}

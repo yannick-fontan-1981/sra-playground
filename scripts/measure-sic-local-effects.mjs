@@ -8,7 +8,7 @@ import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
-assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'replay'].includes(mode) && output);
+assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -260,6 +260,56 @@ async function qualifyHandoff() {
   await qualify(suite, supportBudget, { sourceDigest, scope: 'handoff' }, true);
 }
 
+function layout(width, height, spans, marks) {
+  const rows = Array.from({ length: height }, () => Array(width).fill('#'));
+  for (const [y, start, end] of spans) rows[y].fill('.', start, end + 1);
+  for (const [x, y, glyph] of marks) rows[y][x] = glyph;
+  return rows.map(row => row.join(''));
+}
+
+async function qualifyOptics() {
+  const simultaneous = ['reflect_hero', 'reflect_several_heroes'];
+  const threat = ['swap:monster', 'monster_removed'];
+  const straight = [...exchangePrograms()].find(row => row.spec.id === 'exchange-threat-3').spec;
+  const turn = [...exchangePrograms()].find(row => row.spec.id === 'exchange-threat-5').spec;
+  const transpose = Array.from({ length: turn.rows[0].length }, (_, x) =>
+    turn.rows.map(row => row[x] === 'W' ? 'M' : row[x]).join(''));
+  const suite = [
+    witness('joint-rays-ne-sw', 'two-crossings-ne-sw', layout(12, 9, [], [
+      [2, 1, 'W'], [2, 2, '~'], [2, 3, '1'], [3, 3, '~'], [4, 3, 'g'],
+      [9, 7, 'T'], [9, 6, '~'], [9, 5, '3'], [8, 5, '~'], [7, 5, 'g'],
+    ]), simultaneous),
+    witness('joint-rays-nw-se', 'two-crossings-nw-se', layout(16, 11, [], [
+      [5, 1, 'M'], [5, 2, '~'], [5, 3, '~'], [5, 4, '4'], [4, 4, '~'], [3, 4, '~'], [2, 4, 'g'],
+      [10, 8, 'Z'], [10, 7, '~'], [10, 6, '2'], [11, 6, '~'], [12, 6, 'g'],
+    ]), simultaneous),
+    witness('bend-exchange-east', 'bend-stone-ne', layout(11, 8, [[4, 5, 9]], [
+      [3, 1, 'Z'], [3, 2, '~'], [3, 3, '~'], [3, 4, '1'], [4, 4, '~'], [5, 4, 'o'], [9, 4, 'g'],
+      [2, 6, '1'], [3, 6, 'm'],
+    ]), ['bent_swap']),
+    witness('bend-exchange-west', 'bend-monster-nw', layout(12, 8, [[4, 2, 7]], [
+      [9, 1, 'Z'], [9, 2, '~'], [9, 3, '~'], [9, 4, '4'], [8, 4, '~'], [7, 4, 'm'], [2, 4, 'g'],
+      [4, 6, '4'], [3, 6, 'm'],
+    ]), ['bent_swap', 'swap:monster']),
+    witness('reflect-threat-ne', 'hazard-to-water-north', layout(11, 7, [[2, 1, 8]], [
+      [1, 2, 'W'], [5, 2, 'm'], [8, 2, 'g'], [5, 3, '~'], [5, 4, '1'], [6, 4, '~'], [7, 4, '~'],
+    ]), ['reflect:monster']),
+    witness('reflect-threat-sw', 'hazard-to-water-south', layout(11, 8, [[5, 1, 8]], [
+      [8, 5, 'M'], [5, 5, 'm'], [1, 5, 'g'], [5, 4, '~'], [5, 3, '3'], [4, 3, '~'], [3, 3, '~'],
+    ]), ['reflect:monster']),
+    { spec: straight, stratum: 'threat-retarget-warrior', markers: threat },
+    witness('exchange-threat-merchant', 'threat-retarget-merchant-transposed', transpose, threat),
+    witness('bard-holds-gate', 'bard-gate', ['#########', '#B..g####', '#########', '#########', '#W....g##', '#########'],
+      ['press:bard'], plate({ x: 4, y: 1 }, { x: 5, y: 4 }, 'W')),
+    witness('bard-holds-platform', 'bard-platform', ['#########', '#B...g###', '#########', '#########', '#M...~g##', '#########'],
+      ['press:bard'], {
+        circuits: [{ id: 'hold', color: 10, buttons: [{ x: 5, y: 1 }] }],
+        platforms: [{ at: { x: 5, y: 4 }, circuit: 'hold', activeWhen: 'pressed' }],
+      }),
+  ];
+  await qualify(suite, supportBudget, { scope: 'optics' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -268,11 +318,12 @@ async function replay() {
     const archive = await read(new URL('../docs/diagnostics/sic-plan-arbitration/cycle-26-recu-appuis.json', import.meta.url));
     assert.equal(sealed.sourceDigest, archive.manifestSha256);
   }
-  const runBudget = sealed.sourceDigest === undefined ? budget : supportBudget;
+  const scripted = sealed.sourceDigest === undefined && sealed.scope !== 'optics';
+  const runBudget = scripted ? budget : supportBudget;
   assert.deepEqual(sealed.budget, runBudget);
   const entry = sealed.cases.find(row => row.spec.id === id);
   assert.ok(entry?.witness);
-  if (sealed.sourceDigest === undefined) assert.deepEqual(entry.spec, fixtures.find(row => row.spec.id === id).spec);
+  if (scripted) assert.deepEqual(entry.spec, fixtures.find(row => row.spec.id === id).spec);
   const { spec } = entry;
   const model = core.compileLevel(spec);
   const play = playRosterWorld(core, spec);
@@ -331,4 +382,5 @@ if (mode === 'qualify') await qualify();
 else if (mode === 'qualify-support') await qualifySupport();
 else if (mode === 'qualify-transport') await qualifyTransport();
 else if (mode === 'qualify-handoff') await qualifyHandoff();
+else if (mode === 'qualify-optics') await qualifyOptics();
 else await replay();
