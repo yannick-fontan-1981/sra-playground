@@ -1,0 +1,340 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "hazards",
+  "cases": [
+    {
+      "spec": {
+        "id": "piston-hazard-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#W...m..g#",
+          "#####~####",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "S"
+          }
+        ]
+      },
+      "stratum": "monster-piston-east",
+      "witness": 7,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-hazard-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#M###",
+          "#.###",
+          "#.###",
+          "#m~##",
+          "#.###",
+          "#g###",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "E"
+          }
+        ]
+      },
+      "stratum": "monster-piston-south",
+      "witness": 5,
+      "contrasts": {
+        "piston:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "crush-hazard-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#W...m..g#",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "S"
+          }
+        ]
+      },
+      "stratum": "monster-crush-east",
+      "witness": 7,
+      "contrasts": {
+        "phase:crush": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "crush-hazard-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#M###",
+          "#.###",
+          "#.###",
+          "#m###",
+          "#.###",
+          "#g###",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "E"
+          }
+        ]
+      },
+      "stratum": "monster-crush-south",
+      "witness": 5,
+      "contrasts": {
+        "phase:crush": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "monster-holds-gate",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "####m######",
+          "####~######",
+          "####1~.####",
+          "###########",
+          "###########",
+          "###########",
+          "#W......g##",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 5,
+              "y": 7
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "reflected-monster-gate",
+      "witness": 8,
+      "contrasts": {
+        "reflect:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        },
+        "press:monsters": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "monster-holds-platform",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#######m###",
+          "#######~###",
+          "#####.~4###",
+          "###########",
+          "###########",
+          "###########",
+          "#M...~..g##",
+          "###########",
+          "###########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 5,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 5,
+              "y": 7
+            },
+            "circuit": "hold",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "reflected-monster-platform",
+      "witness": 8,
+      "contrasts": {
+        "reflect:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        },
+        "press:monsters": {
+          "status": "bounded_exhausted",
+          "expanded": 4,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "reflect-threat-nw",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "###########",
+          "#g...m..M##",
+          "#####~#####",
+          "###~~4#####",
+          "###########",
+          "###########",
+          "###########"
+        ],
+        "facing": "E"
+      },
+      "stratum": "hazard-to-water-northwest",
+      "witness": 8,
+      "contrasts": {
+        "reflect:monster": {
+          "status": "bounded_exhausted",
+          "expanded": 2,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}

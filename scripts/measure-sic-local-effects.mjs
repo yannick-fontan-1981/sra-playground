@@ -9,7 +9,7 @@ import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
 assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics',
-  'qualify-local-control', 'replay'].includes(mode) && output);
+  'qualify-local-control', 'qualify-hazards', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -332,6 +332,38 @@ async function qualifyLocalControl() {
   await qualify(suite, supportBudget, { scope: 'local-control' }, true);
 }
 
+async function qualifyHazards() {
+  const automatic = (button, at, direction) => {
+    const devices = plate(button, at, direction);
+    devices.gates[0].closedWhen = 'pressed';
+    return devices;
+  };
+  const reflectedPressure = ['reflect:monster', 'press:monsters'];
+  const suite = [
+    witness('piston-hazard-east', 'monster-piston-east', ['##########', '#W...m..g#', '#####~####', '##########'],
+      ['piston:monster'], automatic({ x: 2, y: 1 }, { x: 5, y: 1 }, 'S')),
+    witness('piston-hazard-south', 'monster-piston-south', ['#####', '#M###', '#.###', '#.###', '#m~##', '#.###',
+      '#g###', '#####'], ['piston:monster'], automatic({ x: 1, y: 2 }, { x: 1, y: 4 }, 'E')),
+    witness('crush-hazard-east', 'monster-crush-east', ['##########', '#W...m..g#', '##########'],
+      ['phase:crush'], automatic({ x: 2, y: 1 }, { x: 5, y: 1 }, 'S')),
+    witness('crush-hazard-south', 'monster-crush-south', ['#####', '#M###', '#.###', '#.###', '#m###', '#.###',
+      '#g###', '#####'], ['phase:crush'], automatic({ x: 1, y: 2 }, { x: 1, y: 4 }, 'E')),
+    witness('monster-holds-gate', 'reflected-monster-gate', layout(11, 10, [[7, 1, 8]], [
+      [4, 1, 'm'], [4, 2, '~'], [4, 3, '1'], [5, 3, '~'], [6, 3, '.'], [1, 7, 'W'], [8, 7, 'g'],
+    ]), reflectedPressure, plate({ x: 6, y: 3 }, { x: 5, y: 7 }, 'W')),
+    witness('monster-holds-platform', 'reflected-monster-platform', layout(11, 10, [[7, 1, 8]], [
+      [7, 1, 'm'], [7, 2, '~'], [7, 3, '4'], [6, 3, '~'], [5, 3, '.'], [1, 7, 'M'], [5, 7, '~'], [8, 7, 'g'],
+    ]), reflectedPressure, {
+      circuits: [{ id: 'hold', color: 10, buttons: [{ x: 5, y: 3 }] }],
+      platforms: [{ at: { x: 5, y: 7 }, circuit: 'hold', activeWhen: 'pressed' }],
+    }),
+    witness('reflect-threat-nw', 'hazard-to-water-northwest', layout(11, 8, [[2, 1, 8]], [
+      [8, 2, 'M'], [5, 2, 'm'], [1, 2, 'g'], [5, 3, '~'], [5, 4, '4'], [4, 4, '~'], [3, 4, '~'],
+    ]), ['reflect:monster']),
+  ];
+  await qualify(suite, supportBudget, { scope: 'hazards' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -406,4 +438,5 @@ else if (mode === 'qualify-transport') await qualifyTransport();
 else if (mode === 'qualify-handoff') await qualifyHandoff();
 else if (mode === 'qualify-optics') await qualifyOptics();
 else if (mode === 'qualify-local-control') await qualifyLocalControl();
+else if (mode === 'qualify-hazards') await qualifyHazards();
 else await replay();
