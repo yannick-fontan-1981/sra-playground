@@ -6,7 +6,7 @@ import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 
 const [mode, output, input, caseId, engine] = process.argv.slice(2);
-assert.ok(output && ['seal', 'seal-independent', 'native'].includes(mode));
+assert.ok(output && ['seal', 'seal-independent', 'native', 'audit-necessity'].includes(mode));
 const budget={actions:80,activeTimeMs:70000,source:'matched_comparison'};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const save=value=>writeFile(output,JSON.stringify(value,null,2)+'\n');
@@ -105,7 +105,72 @@ function physicalProof(core,fixture,variant){
   return {firstPlacement:true,consumedBeforeMovingSameLoad:true,secondPlacement:true,earlyMovementBlocked:true};
 }
 
-if(mode==='seal'||mode==='seal-independent'){
+function shortestPhysicalWin(core,test,restriction){
+  const model=core.compileLevel(test.spec);
+  const initial=core.initialState(model);
+  const queue=[{state:initial,depth:0,reachedMiddle:false,activatedSecondEarly:false}];
+  const key=entry=>JSON.stringify(entry.state)+(restriction==='require-early-second'
+    ?JSON.stringify([entry.reachedMiddle,entry.activatedSecondEarly]):'');
+  const visited=new Set([key(queue[0])]);
+  let excluded=0;
+  for(let i=0;i<queue.length;i++){
+    const {state,depth,reachedMiddle,activatedSecondEarly}=queue[i];
+    if(state.complete){
+      if(restriction!=='require-early-second'||activatedSecondEarly)
+        return {steps:depth,visited:visited.size,excluded};
+      continue;
+    }
+    assert.ok(queue.length<20000,'staged load graph exceeds the audit state cap');
+    const commands=[1,2,3,4,5].map(id=>({id}));
+    for(const [index,actor] of state.heroes.entries()){
+      if(index===state.active||actor.dead)continue;
+      const pixel=core.cellToPixel(actor.at);
+      commands.push({id:6,data:{x:pixel.x+1,y:pixel.y+1}});
+    }
+    for(const {id,data} of commands){
+      const next=core.stepDetailed(model,state,id,data).state;
+      if(next.dead)continue;
+      const before=state.heroes.find(actor=>actor.kind===test.recipient).at;
+      const after=next.heroes.find(actor=>actor.kind===test.recipient).at;
+      const enteredMiddle=!same(before,test.middle)&&same(after,test.middle);
+      const supportActive=core.circuitPressed(model,next,'first');
+      const heldByLoad=core.circuitPressed(model,state,'first')
+        &&[state,next].every(scene=>scene.stones.some(stone=>same(stone,test.load[1])));
+      if(enteredMiddle&&supportActive&&
+        (restriction==='no-active-support'||restriction==='no-retained-load'&&heldByLoad)){
+        excluded++;
+        continue;
+      }
+      const entry={state:next,depth:depth+1,reachedMiddle:reachedMiddle||enteredMiddle,
+        activatedSecondEarly:activatedSecondEarly||(!reachedMiddle&&!enteredMiddle
+          &&core.circuitPressed(model,next,'second'))};
+      const fingerprint=key(entry);
+      if(visited.has(fingerprint))continue;
+      visited.add(fingerprint);
+      queue.push(entry);
+    }
+  }
+  return {steps:null,visited:visited.size,excluded};
+}
+
+if(mode==='audit-necessity'){
+  const raw=await readFile(input);
+  const results=[];
+  for(const row of JSON.parse(raw).rows){
+    const {core,roles,digest:kernel}=await originalRuleKernel(row.game);
+    assert.equal(row.kernel,kernel);
+    const test=fixture(row,roles);
+    results.push({id:row.id,normal:shortestPhysicalWin(core,test,null),
+      noRetainedLoad:shortestPhysicalWin(core,test,'no-retained-load'),
+      noActiveSupport:shortestPhysicalWin(core,test,'no-active-support'),
+      secondBeforeMiddle:shortestPhysicalWin(core,test,'require-early-second')});
+  }
+  await save({seal:digest(raw),results});
+  console.log(JSON.stringify(results.map(({id,normal,noRetainedLoad,noActiveSupport,secondBeforeMiddle})=>({
+    id,shortest:normal.steps,withoutLoad:noRetainedLoad.steps,withoutSupport:noActiveSupport.steps,
+    supportAblationStates:noActiveSupport.visited,earlySecond:secondBeforeMiddle.steps
+  }))));
+}else if(mode==='seal'||mode==='seal-independent'){
   const rows=[];
   for(const item of mode==='seal'?cases:independentCases){
     const {core,roles,digest:kernel}=await originalRuleKernel(item.game);

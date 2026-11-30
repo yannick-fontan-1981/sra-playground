@@ -29,6 +29,22 @@ Dans les deux victoires nouvelles, le partenaire sort du premier passage alors q
 
 ## Continuité et portée
 
+### Ce que ces arènes imposent
+
+La comparaison statique porte sur les 128 plans archivés, les 73 compositions mixtes admises au cycle 34, les six appuis collectifs et les huit charges de ce cycle. Après alignement des masques de terrain sur les translations, les rotations et les miroirs, aucun des 87 masques synthétiques ne coïncide avec un plan archivé. Les murs et les blancs sont seuls exclus du masque. Cette distance géométrique ne mesure pas la nouveauté du raisonnement.
+
+| Lot | Arènes | Masques géométriques distincts | Cases hors murs | Composantes de terrain par arène |
+| --- | ---: | ---: | ---: | ---: |
+| Plans archivés SS10–SS25 | 128 | 128 | 30–399 | 1–3, dont 113 plans d'un seul tenant |
+| Compositions mixtes admises | 73 | 23 | 8–19 | 2–3 |
+| Appuis collectifs | 6 | 6 | 27–60 | 7–16 |
+| Charge présentée comme réutilisée | 6 | 2 | 12–13 | 3 |
+| Charges distinctes | 2 | 1 | 14 | 2 |
+
+Le témoin scellé rejoue un déplacement prématuré de la caisse et montre un premier franchissement manqué dans ce préfixe. Le nouvel audit parcourt les états physiques des six arènes synthétiques en interdisant une classe de transitions à la fois. Aucun chemin gagnant ne subsiste quand l'arrivée du partenaire au milieu avec le premier circuit actif est interdite. Les graphes restants s'épuisent entre 528 et 1 020 états. Quand seule l'arrivée sous une caisse restée en place est interdite, les six arènes gardent le même minimum physique de 10 à 12 commandes. Le contrôleur peut tenir la première plaque à la place de la caisse. Les six arènes admettent aussi une victoire après activation du second circuit avant la première arrivée au milieu, en 11 à 15 commandes. Dans les deux arènes à charges distinctes, interdire le passage avec la caisse maintenue rend le but inaccessible dans le graphe exploré.
+
+Les deux victoires SIC suivent bien le trajet avec la caisse. Elles attestent le trajet effectivement trouvé. Pour compter la réutilisation sous un ordre obligatoire, il faudra rejeter les arènes qui admettent une victoire après retrait de cette relation ou après inversion de l'ordre. Ces contre-épreuves utilisent le noyau physique, donc leurs minima ne mesurent pas une politique jouée à l'aveugle. Le graphe couvre les actions physiques depuis le départ synthétique. Undo et reset reviennent à des états déjà atteignables dans ce graphe.
+
 TypeScript et quatre tests ciblés passent. La continuité du cycle 36 s’arrête sur SS06 N2. Le rejeu chronologique depuis N1 reproduit le même résultat sur la référence `443108f7`, le cycle 36, le cycle 37 et le candidat pondéré. N1 finit en 42 gestes. N2 s’arrête à 125 gestes, dont 90 retours réitérés, avec la même empreinte de trajectoire. Cette suite protégée reste ouverte. Le correctif pondéré est publié sur une branche expérimentale distincte. Le moteur de la branche suivie conserve l’arbre d’exécution de `dfa30589`.
 
 Les niveaux officiels SS10–SS25 restent sous scellés. Les effets à piston, la plateforme et l’enchaînement avec d’autres familles demeurent des bornes à lever avant la preuve des 128 résolutions. [Reçus des contrastes natifs](cycle-38-recu-charge-reutilisee.json)
@@ -39,5 +55,7 @@ Les niveaux officiels SS10–SS25 restent sous scellés. Les effets à piston, l
 node scripts/audit-sic-material-continuities.mjs continuite.json
 node scripts/measure-sic-staged-loads.mjs seal charge.json
 node scripts/measure-sic-staged-loads.mjs seal-independent distinctes.json
+node scripts/measure-sic-staged-loads.mjs audit-necessity necessite.json charge.json
+node scripts/measure-sic-staged-loads.mjs audit-necessity necessite-distinctes.json distinctes.json
 node scripts/measure-sic-staged-loads.mjs native porte.json charge.json gate-near a3d0aba204dfa24712b1ef636fb15913c16ac6bb
 ```
