@@ -110,6 +110,8 @@ type History = {
   crossingSearches?:string[];
   crossingContext?:true;
   heldFieldCrossing?:true;
+  heldArrival?:{ holder:number; control:Cell; origin:Cell; peer:number; landing:Cell; exit:Cell;
+    evidence:[string,string]; trials:string[] };
   opticalRevisits?:Record<string,{count:number; reference:string}>;
   pixelTerrain?: Record<Cell, number>;
   pixelRelays?: Record<Cell, SupportProof>;
@@ -714,6 +716,32 @@ function spotSelectableRoster(o: NativeObservation, rows: NativeRows, expand: bo
     || visible.phase.join(',') !== covered.phase.join(',') || visible.mask.join(',') !== covered.mask.join(',')
     || !covered.inks.some(ink => visible.inks.includes(ink))) return covered;
   return { ...visible, inks: [...new Set([...visible.inks, ...covered.inks])].sort((a,b)=>a-b) };
+}
+
+function spotGateFramedRoster(o: NativeObservation, rows: NativeRows): Shape | undefined {
+  if (!o.available_action_refs.includes('ACTION6') || o.available_action_refs.length<5) return;
+  const pitch=3, mask=[1,3,4,5,7], center=4;
+  const proposals:Shape[]=[];
+  const backing=backingColor(rows);
+  for (let py=0;py<pitch;py++) for (let px=0;px<pitch;px++) {
+    const phase:Point=[px,py];
+    const bodyTiles:NonNullable<ReturnType<typeof motif>>[]=[];
+    for(let y=py;y+pitch<=rows.length;y+=pitch) for(let x=px;x+pitch<=rows[0]!.length;x+=pitch) {
+      const body=motif(readTile(rows,x,y,pitch),mask);
+      if(body&&body.floor!==backing)bodyTiles.push(body);
+    }
+    const selected=bodyTiles.filter(body=>body.marker!==null&&body.marker!==center);
+    if(selected.length!==1)continue;
+    const [actor]=selected;
+    const frames=new Set(gatePigments(rows,pitch,phase,actor!.floor).map(gate=>gate.frame));
+    if(!frames.size)continue;
+    const peers=bodyTiles.filter(body=>body.marker===null&&(body.floor===actor!.floor||frames.has(body.floor)));
+    if(!peers.some(peer=>frames.has(peer.floor)))continue;
+    const inks=[actor!.ink,...peers.map(peer=>peer.ink)].sort((a,b)=>a-b);
+    if(inks.length>4||inks.length!==new Set(inks).size)continue;
+    proposals.push({pitch,phase,mask,inks,floor:actor!.floor,backing});
+  }
+  return proposals.length===1?proposals[0]:undefined;
 }
 
 function spotSoloDestination(o: NativeObservation, rows: NativeRows): {shape:Shape;goalInk:number}|undefined {
@@ -1634,6 +1662,58 @@ function finishAfterHeldPassage(scene:Scene,h:History,o:NativeObservation,remain
   const roster=scene.actors.filter(peer=>peer.ink!==actor.ink).map(({ink,cell})=>({ink,cell}));
   return {ink:actor.ink,steps:steps.map(step=>({...step,roster})),kind:'finish_after_observed_peer_passage',
     target:goal,score:1000-steps.length,evidence:[...evidence]};
+}
+
+function measureHeldArrival(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation) {
+  const holder=before.active;
+  const control=after.active.cell;
+  if(after.active.ink!==holder.ink||distance(holder.cell,control)!==1
+    ||!before.goals.includes(holder.cell)||!before.plates.includes(control)
+    ||pressureHeld(before,control)||!pressureHeld(after,control))return;
+  const moved=before.actors.flatMap(peer=>{
+    if(peer.ink===holder.ink)return [];
+    const updated=after.actors.find(actor=>actor.ink===peer.ink);
+    return updated&&updated.cell!==peer.cell?[{peer,updated}]:[];
+  });
+  if(moved.length!==1)return;
+  const {peer,updated}=moved[0]!;
+  if(distance(peer.cell,holder.cell)<=1||distance(peer.cell,control)<=1
+    ||distance(peer.cell,updated.cell)!==1||before.tiles.get(updated.cell)?.gate?.open!==false)return;
+  const exits=before.goals.filter(goal=>goal!==holder.cell&&distance(goal,updated.cell)===1
+    &&!before.actors.some(actor=>actor.cell===goal)&&!before.tiles.get(goal)?.gate);
+  if(exits.length!==1)return;
+  h.heldArrival={holder:holder.ink,control,origin:holder.cell,peer:peer.ink,landing:updated.cell,exit:exits[0]!,
+    evidence:[b.observation_ref,a.observation_ref],trials:[]};
+}
+
+function continueHeldArrival(scene:Scene,h:History,o:NativeObservation):Offer|undefined {
+  const witness=h.heldArrival;
+  if(!witness)return;
+  const holder=scene.actors.find(actor=>actor.ink===witness.holder);
+  const peer=scene.actors.find(actor=>actor.ink===witness.peer);
+  if(holder?.cell!==witness.control||!peer||![witness.landing,witness.exit].includes(peer.cell)){
+    delete h.heldArrival;
+    return;
+  }
+  const through=peer.cell===witness.landing;
+  const actor=through?peer:holder, target=through?witness.exit:witness.origin;
+  const terrain=scene.tiles.get(target);
+  if(!terrain||!scene.goals.includes(target)||terrain.gate?.open===false||scene.actors.some(other=>other.cell===target))return;
+  const directions=observedDirections(h,actor.ink);
+  const known=directions.find(dir=>next(actor.cell,dir.axis)===target);
+  const available=o.available_action_refs.filter(ref=>ref!=='ACTION6'&&ref!==h.trigger
+    &&!directions.some(dir=>dir.action===ref));
+  const options=actor.ink===scene.active.ink
+    ?[...(known?[known.action]:[]),...available]
+    :o.available_action_refs.includes('ACTION6')?['ACTION6']:[];
+  const reference=options.find(ref=>!witness.trials.includes(JSON.stringify([actor.ink,actor.cell,ref])));
+  if(!reference)return;
+  const roster=scene.actors.filter(other=>other.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
+  const trial=JSON.stringify([actor.ink,actor.cell,reference]);
+  const step:Step=reference==='ACTION6'?{...actorSwitch(scene,h,actor),roster}
+    :{action:command(reference),from:actor.cell,actor:actor.ink,roster,...(reference===known?.action?{to:target}:{})};
+  return {kind:through?'consume_observed_held_arrival':'finish_after_consumed_held_arrival',ink:actor.ink,score:1100,
+    target,test:trial,steps:[step],evidence:witness.evidence};
 }
 
 function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,action:NativeCommand) {
@@ -4682,6 +4762,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       let shape=h.shape??(h.transfer
         ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
         : spotSelectableRoster(o,rows,true)??spotSelectableRoster(o,rows,false));
+      shape??=spotGateFramedRoster(o,rows);
       if(!shape&&!h.transfer){
         const solo=spotSoloDestination(o,rows);
         if(solo){shape=solo.shape;h.goalInk=solo.goalInk;}
@@ -4821,6 +4902,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(h.mobileSupportRestart?.at===o.observation_ref)return null;
       const measuredContact=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
       const finish=finishAfterHeldPassage(scene,h,o,remaining);
+      const heldArrival=continueHeldArrival(scene,h,o);
       const accessTrial=testPassageActor(scene,h);
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
         ?await pixelTransportOffer(scene,h,o,rows,execution,remaining):undefined;
@@ -4854,7 +4936,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
       const continuing=h.detachedControlOutput?.continuation?.at===o.observation_ref||!!h.detachedControlOutput?.finished?.confirmed;
       const question=!gateTrial&&!phaseTrial&&(!planned||continuing)?(await finishDetachedAccess(scene,h,o,remaining,execution)??await prepareDetachedPayload(scene,h,o,remaining,execution)??await proposeDetachedControlQuestion(scene,h,o,remaining,execution)):undefined;
-      const choices=[gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const choices=[heldArrival,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
@@ -4868,7 +4950,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(heldArrival||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -5047,6 +5129,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[]};
+      if(h.heldArrival&&p.offer.test&&(p.offer.kind==='consume_observed_held_arrival'||p.offer.kind==='finish_after_consumed_held_arrival'))
+        h.heldArrival.trials.push(p.offer.test);
+      if(after&&a.state==='NOT_FINISHED'&&b.levels_completed===a.levels_completed)measureHeldArrival(h,before,after,b,a);
       if (p.offer.battery && (a.state==='GAME_OVER' || !after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed))
         recordInterruptedTest(h.battery??=observedBattery(h),p.offer.battery,a.observation_ref,
           a.state==='GAME_OVER'?'game_over':'element_observation_incomplete',

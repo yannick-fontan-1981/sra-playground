@@ -9,10 +9,36 @@ import { SS08_LEVELS } from '../experiments/sinking-star-ss08/src/levels.ts';
 import { createObservedActorComposition } from '../src/sic/observed-actor-composition.ts';
 import { relayGateClosed } from '../src/sic/observed-relay-plan.ts';
 import { sicObservedGameOver, sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
+import { linkedSpec, programAt } from '../scripts/sic-linked-cascade-worlds.mjs';
+import { loadRosterPhysics, playRosterWorld } from '../scripts/sic-roster-worlds.mjs';
 
 type Point = readonly [number, number];
 const same = (a: Point,b: Point) => a[0]===b[0] && a[1]===b[1];
 const add = (a: Point,b: Point): Point => [a[0]+b[0],a[1]+b[1]];
+
+test('a peer framed by a piston remains a selectable actor in a sparse scene', async () => {
+  const core=await loadRosterPhysics(), graph=programAt(173);
+  const spec=linkedSpec({...graph,layers:graph.layers.slice(0,3)},1);
+  const withoutVisibleGate={...spec,gates:spec.gates.filter(gate=>gate.at.x!==8||gate.at.y!==2)};
+  for(const offset of [0,5,11]){
+    const recolor=(ink:number)=>(ink+offset)%16;
+    for(const [fixture,shouldRecognize] of [[spec,true],[withoutVisibleGate,false]] as const){
+      const board=playRosterWorld(core,fixture).observe();
+      const rows=board.frame.map((row:number[])=>row.map(recolor));
+      const observation=await measureNativeObservation({frame_rows:rows,frame_hash:await publicFrameHash(rows),
+        level:1,levels_completed:0,state:'NOT_FINISHED',available_action_refs:board.availableActionIds.map((id:number)=>'ACTION'+id)},0,'framed-actor');
+      const family=createObservedActorComposition();
+      const offer=await family.propose(observation,rows,[],48);
+      if(!shouldRecognize){
+        assert.equal(family.state().shape,undefined);
+        assert.equal(offer,null);
+        continue;
+      }
+      assert.deepEqual(family.state().shape?.inks,[recolor(8),recolor(14)].sort((a,b)=>a-b));
+      assert.equal(offer?.actions[0]?.action_ref,'ACTION6');
+    }
+  }
+});
 
 test('a covered control keeps the real companion distinct from reflection previews', async () => {
   const board = createSs08Backend().dispatch({ type: 'load', code: 'SS08', level: 1 });

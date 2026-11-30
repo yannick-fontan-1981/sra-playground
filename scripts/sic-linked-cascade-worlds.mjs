@@ -77,7 +77,8 @@ export function linkedSpec(program, side) {
     if (node.type === 2) mirrors.push({ at, facing: 'NE' });
     gate(id(relay), at);
   }
-  copies([number(layerCount - 1, 0), number(layerCount - 1, 1)], 'arrival');
+  const terminal = program.layers.length - 1;
+  copies([number(terminal, 0), number(terminal, 1)], 'arrival');
   gate('arrival', from);
   gate('arrival', to, 'W', 'released');
   return { id: 'ordered-relays-' + program.index, title: 'Relais physiques ordonnés',
