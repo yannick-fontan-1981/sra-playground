@@ -23,6 +23,7 @@ export type RelayModel = {
   rayTransparent?: ReadonlySet<number>;
   trialSupport?: boolean;
   trialSubjectMotion?: boolean;
+  allowIntermediatePeerPush?: boolean;
   nearestReflection?: boolean;
   finishAtPlate?: boolean;
   settleSubjectOnControl?: boolean;
@@ -253,7 +254,7 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
           const moves=new Map([[at,dest]]);
           let p=dest, count=0;
           for(;occupied(s,p)&&count<model.capacity[actor]!;p+=axis){
-            if(s.actors.includes(p)?!model.goals.includes(p+axis):keepPrepared)break;
+            if(s.actors.includes(p)?!model.allowIntermediatePeerPush&&!model.goals.includes(p+axis):keepPrepared)break;
             if(blocked(model,s,p+axis))break;
             moves.set(p,p+axis);
             count++;
