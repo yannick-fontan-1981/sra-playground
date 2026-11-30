@@ -33,7 +33,7 @@ const fixtures = [
   witness('carry-peer-east', 'carry-east', ['###########', '#WTo~..gg##', '###########'], carriers),
   witness('carry-peer-south', 'carry-south', ['#####', '#W###', '#T###', '#o###', '#~###', '#.###', '#g###', '#g###', '#####'],
     carriers),
-  witness('selection-south', 'relay-south', ['####', '#WT#', '#o.#', '#..#', '#..#', '#.##', '#..#', '#g.#', '##g#', '####'],
+  witness('selection-south', 'relay-south', ['#####', '#WM##', '#o..#', '#...#', '#..##', '#.###', '#..##', '#g..#', '##g##', '#####'],
     [...select, 'phase:gate'], plate({ x: 1, y: 3 }, { x: 1, y: 5 }, 'N')),
   witness('pull-load-east', 'pull-east', ['##########', '#oT....g##', '###...####', '##########'],
     ['phase:pull', 'pull:stone', 'phase:gate', 'phase:walk'], plate({ x: 2, y: 1 }, { x: 6, y: 1 }, 'W')),

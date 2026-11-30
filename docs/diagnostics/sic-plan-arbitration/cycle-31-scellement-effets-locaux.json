@@ -389,16 +389,16 @@
         "id": "selection-south",
         "title": "Effets et conditions de consommation",
         "rows": [
-          "####",
-          "#WT#",
-          "#o.#",
-          "#..#",
-          "#..#",
-          "#.##",
-          "#..#",
-          "#g.#",
-          "##g#",
-          "####"
+          "#####",
+          "#WM##",
+          "#o..#",
+          "#...#",
+          "#..##",
+          "#.###",
+          "#..##",
+          "#g..#",
+          "##g##",
+          "#####"
         ],
         "facing": "E",
         "circuits": [
@@ -426,11 +426,11 @@
         ]
       },
       "stratum": "relay-south",
-      "witness": null,
+      "witness": 16,
       "contrasts": {
         "select": {
           "status": "bounded_exhausted",
-          "expanded": 30,
+          "expanded": 39,
           "cutAtBudget": false
         },
         "phase:walk": {
@@ -440,7 +440,7 @@
         },
         "phase:gate": {
           "status": "bounded_exhausted",
-          "expanded": 30,
+          "expanded": 112,
           "cutAtBudget": false
         }
       }
