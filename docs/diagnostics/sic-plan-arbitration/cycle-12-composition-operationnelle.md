@@ -216,3 +216,20 @@ Donner la priorité à un trajet déjà prouvé par les cycles acquis reproduit 
 Le bras combiné échoue aussi au contrôle unitaire de conservation de la période 4 sous prolongation de la mesure avec deux phases visuellement égales. Une première fermeture peut servir d'hypothèse, et sa portée doit rester révisable en cours de mesure. Aucun de ces bras n'est intégré. Le premier échec après les 17 marches physiques devient le prochain point de départ pour tester la relation entre appui projeté, pas réellement possible et reprise de la traversée.
 
 Le gain natif hors SS09 reste à zéro pour ces essais. SS10 à SS25 restent sous scellés.
+
+
+## Vérifier les 100 jeux historiques avant de retenir un candidat
+
+Le contrôle de continuité 46328790009 couvre 27 jeux dans 26 groupes de rejeu. Les 28 jobs incluent les contrats et l'agrégation. La campagne [46332080273](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46332080273) couvre les 100 jeux des quatre premiers groupes du catalogue. Elle porte sur les 636 niveaux et part de N1 avec un worker par jeu. Le commit audité f0e77f0b contient exactement l'arbre moteur de b9cf16db, qui résout SS09.
+
+La [qualification historique](https://github.com/yannick-fontan-1981/sra-playground/blob/6877b0e9/docs/diagnostics/sic-coexistence-0aef4289.md) donne 636 niveaux et 15 295 gestes pour ces mêmes 100 jeux. Le nouveau contrôle extrait cette référence de l'archive vérifiée et conserve les budgets historiques par niveau. Il compare les gains, les arrêts, les gestes, les récupérations et les empreintes des retours physiques. Toute perte de niveau, exécution non scellée ou comparaison sous un autre budget fait échouer le contrôle. Une hausse des gestes ou des récupérations reste visible dans le verdict pour examen. Le comparateur a rendu la parité sur les 100 reçus de référence comparés à eux-mêmes. Un reçu remplacé par un échec de harnais a bien fait tomber le contrôle.
+
+### Quand une même apparence appartient à deux phases différentes
+
+Le rejeu instrumenté du retour stationnaire de DC22 au geste global 315 confirme un sol homogène dans la vue publique, hors de la plateforme portée et hors des quatre empreintes de phase apprises. Le retour garde l'acteur immobile sans trame intermédiaire. Le modèle peut donc encore confondre la présence d'un sol avec la possibilité de l'atteindre depuis cette pose.
+
+Une seconde erreur apparaît dans la composition du détour. Le bras qui clôt au premier retour apparent conserve les périodes 6, 6, 2, 2. Le témoin prolongé mesure 6, 8, 2, 2. Avec 176 gestes et 180 secondes, le bras à fermeture précoce reste à 4/6 et s'arrête à 176 gestes au N5. Les deux rejeux de référence à ce plafond s'arrêtent à la limite murale avant d'épuiser leurs gestes. Ce contraste montre le défaut de périodicité, avec un score inchangé dans les bornes observées. Il ne départage pas les bras jusqu'au plafond de gestes. Le contrôle historique plus large finit le N5 en 185 gestes, dont 37 après le pas stationnaire.
+
+Sur SIGN, le même principe de fermeture anticipée change le choix dès N4/T9. La référence continue les acquisitions connues autour d'un marqueur stationnaire. Le candidat quitte ce parcours pour une pause à deux tours estimée sur le marqueur mobile. À 76 gestes et 180 secondes par niveau, les trois premiers niveaux restent identiques. La référence gagne le N4 en 22 gestes puis termine à 5/6. Le candidat épuise 76 gestes au N4 et reste à 3/6. Les dix tests du marqueur passent malgré cette perte native. Le mode `marker-confirmed-alias` conserve ce contre-exemple reproductible. Une périodicité plausible doit rester distincte d'une fenêtre de contact réellement attestée.
+
+SS10 à SS25 restent sous scellés.

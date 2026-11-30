@@ -9,6 +9,10 @@ const transforms = {
   'first-closure': firstClosure,
   'route-before-calibration': prioritizeProvenRoute,
   'route-and-observed-loop': source => prioritizeProvenRoute(firstObservedLoop(source)),
+  'revisable-first-loop': source => revisableRoute(source, 'first-return'),
+  'revisable-distinct-loop': source => revisableRoute(source, 'distinct'),
+  'revisable-confirmed-alias': source => revisableRoute(source, 'confirm-alias'),
+  'marker-confirmed-alias': markerCycle,
 };
 if (!Object.hasOwn(transforms, arm)) throw Error('Unknown support composition arm');
 
@@ -58,6 +62,59 @@ function firstObservedLoop(source) {
 ${marker}`);
 }
 
+
+function revisableRoute(source, evidence) {
+  const history = `  const start = previous?.start ?? paint(before);
+  const image = paint(after);
+  const delta = Object.fromEntries(Object.entries(image).filter(([at, ink]) => ink !== start[at]));
+  const phases = [...(previous?.phases ?? [{}]), delta];`;
+  const coherent = replaceOnce(source, history, `  const beforeImage = paint(before), image = paint(after);
+  if (previous?.period) {
+    const next = (previous.current + 1) % previous.period;
+    const expected = previous.phases[next]!;
+    const changesAgree = Object.keys(image).every(at => Object.hasOwn(previous.start, at)
+      ? image[at] === (expected[at] ?? previous.start[at]) : image[at] === beforeImage[at]);
+    if (changesAgree) return state.switchCycles!.map(cycle => cycle === previous ? { ...cycle, current: next } : cycle);
+  }
+  const open = previous?.period ? undefined : previous;
+  const start = open?.start ?? beforeImage;
+  const delta = Object.fromEntries(Object.entries(image).filter(([at, ink]) => ink !== start[at]));
+  const phases = [...(open?.phases ?? [{}]), delta];`);
+  const shortest = replaceOnce(coherent,
+    'const rank = node.depth + distance(node.actor, target) * 2 / pitch;',
+    'const rank = node.depth + distance(node.actor, target) / pitch;');
+  if (evidence === 'first-return') return prioritizeProvenRoute(firstObservedLoop(shortest));
+  const marker = '  if (phases.length >= 27 && period === undefined) period = 0;';
+  const closure = evidence === 'distinct' ? `    const observations = phases.slice(0, -1).map(phase => JSON.stringify(phase));
+    if (!Object.keys(phases.at(-1)!).length && new Set(observations).size === observations.length) period = observations.length;`
+    : `    const observations = phases.map(phase => JSON.stringify(phase));
+    for (let window = 2; window < observations.length; window++) {
+      if (observations[window] !== observations[0]) continue;
+      const distinguishing = new Set(observations.slice(0, window)).size === window;
+      if (!distinguishing && observations.length <= window + 1) continue;
+      if (!observations.slice(window).every((reading, i) => reading === observations[i % window])) continue;
+      period = window;
+      break;
+    }`;
+  return prioritizeProvenRoute(replaceOnce(shortest, marker, `  if (period === undefined && phases.length >= 3 && state.stableActor) {
+${closure}
+  }
+${marker}`));
+}
+
+function markerCycle(source) {
+  const marker = 'export function findMarkerCycle(history: NativePoint[]): MarkerCycle | null {';
+  return replaceOnce(source, marker, `${marker}
+  const observations = history.map(key);
+  for (let window = 2; window < observations.length && window <= 12; window++) {
+    if (observations[window] !== observations[0]) continue;
+    const distinct = new Set(observations.slice(0, window)).size;
+    if (distinct < 2 || distinct < window && observations.length <= window + 1) continue;
+    if (!observations.slice(window).every((reading, i) => reading === observations[i % window])) continue;
+    return { positions: history.slice(-window), phase: window - 1 };
+  }`);
+}
+
 function auditCalibration(source) {
   const marker = '  if (areas.some((area, i) => areas.slice(0, i).some(peer => [...area].some(at => peer.has(at))))) return null;';
   return replaceOnce(source, marker, `  console.log(JSON.stringify({
@@ -74,7 +131,8 @@ ${marker}`);
 registerHooks({
   load(url, context, next) {
     const loaded = next(url, context);
-    if (!url.endsWith('/src/sic/carried-support-route.ts')) return loaded;
+    const module = arm === 'marker-confirmed-alias' ? 'observed-marker-field' : 'carried-support-route';
+    if (!url.endsWith('/src/sic/' + module + '.ts')) return loaded;
     const source = String(loaded.source ?? readFileSync(fileURLToPath(url), 'utf8'));
     return { ...loaded, source: transforms[arm](source) };
   },
