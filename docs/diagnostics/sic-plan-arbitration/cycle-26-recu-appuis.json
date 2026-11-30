@@ -1,0 +1,24 @@
+{
+  "reference": "369f4dafd971cf0ebdf1dd2bbf2d7ece60f3ddb1",
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "manifestSha256": "3498fb9e6e39a8a9bdfe01cb6c8832c4d36a05057f391b17cd45f472c29f9924",
+  "budget": {"actions":96,"activeTimeMs":180000,"source":"matched_comparison"},
+  "undoAndResetCountAgainstBudget": true,
+  "native": [
+    {"id":"temporary-M","family":"ray-and-temporary-support","won":true,"actions":26,"reason":"target_levels_completed","supportEvidence":{"pixel_mechanism_confirmed":1,"conditional_crossing_verified":11,"conditional_crossing_refuted":2},"digest":"5043350f2cda018f2e7738111608173e62ed3844383a419f629a175c71ad7cde","novelProbes":0,"operations":26,"resets":0,"undos":0,"repeats":0},
+    {"id":"piston-M","family":"ray-and-piston-cascade","won":true,"actions":35,"reason":"target_levels_completed","supportEvidence":{"pixel_mechanism_confirmed":1,"conditional_crossing_verified":18,"conditional_crossing_refuted":1,"conditional_crossing_occluded":2},"digest":"c8cf21a5a2515ab48ba08ce8b7c93930d97a38a6d5173ddb1f208095909a682f","novelProbes":0,"operations":35,"resets":0,"undos":0,"repeats":0},
+    {"id":"temporary-Z","family":"ray-and-temporary-support","won":true,"actions":28,"reason":"target_levels_completed","supportEvidence":{"pixel_mechanism_confirmed":1,"conditional_crossing_verified":11,"conditional_crossing_refuted":3},"digest":"f32c4ddbfdd822b83a8711bb2667ecd9e5295b819a06b38070cebb27d28cb726","novelProbes":0,"operations":28,"resets":0,"undos":0,"repeats":0},
+    {"id":"piston-Z","family":"ray-and-piston-cascade","won":true,"actions":35,"reason":"target_levels_completed","supportEvidence":{"pixel_mechanism_confirmed":1,"conditional_crossing_verified":18,"conditional_crossing_refuted":1,"conditional_crossing_occluded":2},"digest":"4fd347614620eff5c44309e40408776d09627a6d777e4f6b6460640e9003b278","novelProbes":0,"operations":35,"resets":0,"undos":0,"repeats":0},
+    {"id":"temporary-W","family":"ray-and-temporary-support","won":true,"actions":77,"reason":"target_levels_completed","supportEvidence":{"conditional_crossing_verified":20,"pixel_mechanism_confirmed":1,"conditional_crossing_refuted":2},"digest":"40a4e42f2347faa8a93cd956106d3064dc37f349dfd17856b0360db645f9ffdc","novelProbes":0,"operations":79,"resets":2,"undos":0,"repeats":21},
+    {"id":"piston-W","family":"ray-and-piston-cascade","won":true,"actions":86,"reason":"target_levels_completed","supportEvidence":{"conditional_crossing_verified":27,"pixel_mechanism_confirmed":1,"conditional_crossing_refuted":1,"conditional_crossing_occluded":2},"digest":"6342312edb15b0fbf3c1b14d344546a11d89e202eb1fc226bd4e003f812be88e","novelProbes":0,"operations":88,"resets":2,"undos":0,"repeats":21},
+    {"id":"mobile-W","family":"mobile-support-and-retained-load","won":true,"actions":31,"reason":"target_levels_completed","supportEvidence":{"pixel_mechanism_confirmed":1,"conditional_crossing_verified":10},"digest":"085b57e35bd1003ff0b28e18c85ceb377e5449dd7316bcdcb4fd1e181e245779","novelProbes":0,"operations":31,"resets":0,"undos":0,"repeats":0},
+    {"id":"mobile-T","family":"mobile-support-and-retained-load","won":true,"actions":38,"reason":"target_levels_completed","supportEvidence":{"pixel_mechanism_confirmed":1,"conditional_crossing_verified":16,"conditional_crossing_refuted":1,"conditional_crossing_occluded":1},"digest":"f7610f3f4a16898a3c02c08b994db4a794a5703e92e2a56afa965e8aa7a0bbb5","novelProbes":0,"operations":38,"resets":0,"undos":0,"repeats":0},
+    {"id":"mobile-M","family":"mobile-support-and-retained-load","won":true,"actions":29,"reason":"target_levels_completed","supportEvidence":{"pixel_mechanism_confirmed":1,"conditional_crossing_verified":10},"digest":"ccd00f6f0afaa4988611bede20ddb4e8d807ade8586faeee702757ffed6d7ef6","novelProbes":0,"operations":29,"resets":0,"undos":0,"repeats":0}
+  ],
+  "simpleContinuity": [
+    {"id":"pivot-M","won":true,"gestures":35,"operations":35,"trace":"208bcc01916628ff92de1e9d4a227e9a4625fa08f4b7b8dd68992e5044822947","sameTraceAsReference":true},
+    {"id":"binding-M","won":true,"gestures":35,"operations":35,"trace":"ca9f3120cf81abdbe0578b33f39a0e225b64b25a055c00a4847411d0d917f5da","sameTraceAsReference":true},
+    {"id":"support-W","won":true,"gestures":12,"operations":12,"trace":"6b9f215970b640773aa9dfb42ac3cc10033d1e4175eabe9ca7c5e492c0b3056e","sameTraceAsReference":false},
+    {"id":"support-T","won":true,"gestures":12,"operations":12,"trace":"6cb82c57b2fc9fc4ec6cb525a165629733ca0f864dd49761eea459c528064171","sameTraceAsReference":false}
+  ]
+}
