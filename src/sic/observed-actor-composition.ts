@@ -175,7 +175,7 @@ type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boo
   mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null;
   reflectorOnControl?: ReflectorOnControl };
 type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[];
-  destinationGroups:Cell[][]; destinationsByInk?:Record<number,Cell> };
+  destinationGroups:Cell[][]; destinationsByInk?:Record<number,Cell>; provisionalGoals?:true };
 type ObservedObject = { cell:Cell; glyph:string; kind:'actor'|'load'|'reflector'|'undetermined' };
 type AccessTrial = { actor:number; goal:Cell; blocker:Cell };
 type GateHolder = { ink:number; cell:Cell };
@@ -749,6 +749,32 @@ function diagonalAperture(pixels: number[], pitch: number, floor: number,
   return null;
 }
 
+function coveredDestinationGroup(tiles: ReadonlyMap<Cell, Tile>, actors: readonly Actor[], pitch: number, floor: number) {
+  if (actors.length < 2 || pitch < 3 || pitch % 2 === 0) return;
+  const accents = new Set([...tiles.values()].flatMap(tile => tile.plateAccent === null ? [] : [tile.plateAccent]));
+  const occupied = new Set(actors.map(actor => actor.cell));
+  const last = pitch*pitch-1, mid = Math.floor(last/2);
+  const corners = [0,pitch-1,last-pitch+1,last];
+  const groups = new Map<number,{cell:Cell;accent:number}[]>();
+  for (const [cell,tile] of tiles) {
+    if (occupied.has(cell) || tile.gate || tile.mirror || tile.preview || tile.plate || tile.uniform) continue;
+    const {pixels} = tile, ornament = pixels[0]!;
+    if (ornament === floor || corners.some(i=>pixels[i]!==ornament)) continue;
+    const sides = [-pitch,pitch,-1,1].map(offset=>pixels[mid+offset]!);
+    const body = sides.find(ink=>ink!==ornament && ink!==floor && sides.filter(v=>v===ink).length===1);
+    if (body===undefined) continue;
+    const restored = [...pixels];
+    for (const i of corners) restored[i]=body;
+    const gate = gateMark(restored,pitch,floor);
+    if (!gate || gate.open || !accents.has(gate.accent) || pixels[mid]===ornament) continue;
+    const group=groups.get(ornament)??[];
+    group.push({cell,accent:gate.accent});
+    groups.set(ornament,group);
+  }
+  const candidates = [...groups.values()].filter(group=>group.length===actors.length);
+  return candidates.length===1 ? candidates[0] : undefined;
+}
+
 function decode(rows: NativeRows, shape: Shape, history: History): Scene | null {
   const {pitch,phase,mask,floor,inks} = shape, actors: Actor[] = [], tiles = new Map<Cell,Tile>();
   const solidColors = new Map<number,Cell[]>();
@@ -859,6 +885,17 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     const tile=tiles.get(cell)!;
     if(!tile.plate&&!tile.preview&&!tile.mirror&&!actors.some(actor=>actor.cell===cell)
       && inset(tile.pixels,pitch)===history.cargoPattern)tile.object=true;
+  }
+  if (!goals.length && !destinationGroups.length) {
+    const covered=coveredDestinationGroup(tiles,actors,pitch,floor);
+    if (covered) {
+      const targets=covered.map(({cell,accent})=>{
+        const tile=tiles.get(cell)!;
+        tiles.set(cell,{...tile,object:false,passable:false,gate:{accent,open:false}});
+        return cell;
+      });
+      return {actors,active:active[0]!,tiles,goals:targets,plates,destinationGroups:[targets],provisionalGoals:true};
+    }
   }
   return {actors,active:active[0]!,tiles,goals,plates,destinationGroups,destinationsByInk};
 }
@@ -1742,6 +1779,8 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
         const test=JSON.stringify([actor.ink,cell,direction.action,tileKey(tile),count,tileKey(landing)]);
         if (h.guarded.includes(test)) continue;
         const pressure=scene.plates.includes(end);
+        const verifyCoveredAccess=scene.provisionalGoals && pressure && landing.plateAccent!==null
+          && openGoals.some(goal=>scene.tiles.get(goal)?.gate?.accent===landing.plateAccent);
         const medium=!landing.passable&&!supported(scene,h,end)&&!scene.goals.includes(end);
         const knownMedium=medium&&isKnownMedium(landing,h,o);
         const supportAccess=knownMedium&&bestKnown&&bestKnown.capacity>=count
@@ -1755,7 +1794,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
         add([...route,{action:command(direction.action),from:cell,actor:actor.ink,tile:tileKey(tile),
           ...(supportAccess?{supportAccess,to:cargo,probeLanding:{cell:end,glyph:tileKey(landing)}}:{})}],
           pressure?'compose_object_with_stationary_mark':count>1?'contrast_capacity_at_a_row_of_objects':'test_reachable_object_contact',
-          200+relevance+(pressure?160:0)+(medium?80:0)+(pressure||medium?guide*4:guide*2)
+          200+relevance+(verifyCoveredAccess?900:pressure?160:0)+(medium?80:0)+(pressure||medium?guide*4:guide*2)
           +(count>1?70:0)+(continues?45:0)-route.length*7,test,cargo);
       }
       if(!bestKnown?.contact || openGoals.some(goal=>distance(goal,cell)<=2)) {
@@ -3802,8 +3841,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(h.projectionInk!==undefined)scene=decode(rows,shape,h);
         if(!scene)return null;
       }
-      h.goals=scene.goals;
-      if(scene.destinationGroups.length)h.destinationGroups=scene.destinationGroups;
+      if (!scene.provisionalGoals) h.goals=scene.goals;
+      if(scene.destinationGroups.length&&!scene.provisionalGoals)h.destinationGroups=scene.destinationGroups;
       else if(h.destinationsByInk)delete h.destinationGroups;
       if(scene.destinationsByInk)h.destinationsByInk=scene.destinationsByInk;
       else delete h.destinationsByInk;
