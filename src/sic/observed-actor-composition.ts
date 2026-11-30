@@ -681,6 +681,36 @@ function spotSelectableRoster(o: NativeObservation, rows: NativeRows, expand: bo
   return { ...visible, inks: [...new Set([...visible.inks, ...covered.inks])].sort((a,b)=>a-b) };
 }
 
+function spotSoloDestination(o: NativeObservation, rows: NativeRows): {shape:Shape;goalInk:number}|undefined {
+  if(!o.available_action_refs.includes('ACTION6')||o.available_action_refs.length<5)return;
+  const pitch=3, mask=[1,3,4,5,7], backing=backingColor(rows);
+  const candidates:{shape:Shape;goalInk:number}[]=[];
+  for(let vy=0;vy<pitch;vy++)for(let vx=0;vx<pitch;vx++){
+    // A selected cross has a missing spoke. A uniform floor and a lone
+    // destination must also explain the whole lattice before binding its role.
+    const bodies:{ink:number;floor:number}[]=[];
+    const ornament:number[][]=[];
+    const ground=new Map<number,number>();
+    for(let y=vy;y+pitch<=rows.length;y+=pitch)for(let x=vx;x+pitch<=rows[0]!.length;x+=pitch){
+      const pixels=readTile(rows,x,y,pitch), body=motif(pixels,mask);
+      if(body&&body.marker!==null&&body.marker!==4&&body.floor!==backing)bodies.push(body);
+      else if(pixels.every(value=>value===pixels[0]))ground.set(pixels[0]!,1+(ground.get(pixels[0]!)??0));
+      else ornament.push(pixels);
+    }
+    if(bodies.length!==1||ornament.length>1)continue;
+    const {ink,floor}=bodies[0]!;
+    if((ground.get(floor)??0)<2)continue;
+    const fills=[...ground].filter(([color])=>color!==floor&&color!==backing);
+    if(fills.length+ornament.length!==1)continue;
+    const frame=ornament[0];
+    if(frame&&(frame[4]!==floor||frame[0]===floor||frame.some((value,index)=>index!==4&&value!==frame[0])))continue;
+    const goalInk=frame?.[0]??(fills[0]?.[1]===1?fills[0][0]:undefined);
+    if(goalInk===undefined||goalInk===ink||goalInk===backing)continue;
+    candidates.push({shape:{pitch,phase:[vx,vy],mask,inks:[ink],floor,backing},goalInk});
+  }
+  return candidates.length===1?candidates[0]:undefined;
+}
+
 function compatibleRoles(o:NativeObservation,previous:RoleTransfer) {
   const inputs=o.available_action_refs, known=previous.interface.split(',');
   return [...inputs].sort().join(',')===previous.interface
@@ -3813,6 +3843,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       let shape=h.shape??(h.transfer
         ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
         : spotSelectableRoster(o,rows,true)??spotSelectableRoster(o,rows,false));
+      if(!shape&&!h.transfer){
+        const solo=spotSoloDestination(o,rows);
+        if(solo){shape=solo.shape;h.goalInk=solo.goalInk;}
+      }
       if (!shape) return null;
       if(shape.inks.length===1&&h.transfer?.goalColor!==undefined){
         const ink=o.palette?o.palette.indexOf(h.transfer.goalColor):Number(h.transfer.goalColor);
