@@ -264,11 +264,21 @@ function extendSwitchCycle(state: CarriedSupport, index: number, before: NativeR
   const anchor = key(actor);
   const observed = surfaceCells(state.layout, actor).filter(p => !same(p, actor));
   const paint = (rows: NativeRows) => Object.fromEntries(observed.map(p => [key(p), tileKey(rows, p, state.layout.pitch)]));
-  const previous = state.switchCycles?.find(cycle => cycle.index === index && cycle.anchor === anchor);
-  const start = previous?.start ?? paint(before);
-  const image = paint(after);
+  const cycles = state.switchCycles ?? [];
+  const previous = cycles.find(cycle => cycle.index === index && cycle.anchor === anchor);
+  const beforeImage = paint(before), image = paint(after);
+  if (previous?.period) {
+    const next = (previous.current + 1) % previous.period;
+    const expected = previous.phases[next]!;
+    const matches = Object.keys(image).every(at => Object.hasOwn(previous.start, at)
+      ? image[at] === (expected[at] ?? previous.start[at])
+      : image[at] === beforeImage[at]);
+    if (matches) return cycles.map(cycle => cycle === previous ? { ...cycle, current: next } : cycle);
+  }
+  const open = previous?.period ? undefined : previous;
+  const start = open?.start ?? beforeImage;
   const delta = Object.fromEntries(Object.entries(image).filter(([at, ink]) => ink !== start[at]));
-  const phases = [...(previous?.phases ?? [{}]), delta];
+  const phases = [...(open?.phases ?? [{}]), delta];
   const cellsByPhase = phases.map(phase => Object.keys(phase));
   let period: number | undefined;
   for (let candidate = 1; candidate < phases.length / 2; candidate++) {
@@ -281,13 +291,25 @@ function extendSwitchCycle(state: CarriedSupport, index: number, before: NativeR
       break;
     }
   }
+  if (period === undefined && phases.length >= 3 && state.stableActor) {
+    const observations = phases.map(phase => JSON.stringify(phase));
+    for (let window = 2; window < observations.length; window++) {
+      if (observations[window] !== observations[0]) continue;
+      // Visually equal phases can have different successors. Check the first transition again.
+      const distinguishable = new Set(observations.slice(0, window)).size === window;
+      if (!distinguishable && observations.length <= window + 1) continue;
+      if (!observations.slice(window).every((reading, i) => reading === observations[i % window])) continue;
+      period = window;
+      break;
+    }
+  }
   if (phases.length >= 27 && period === undefined) period = 0;
   const cycle = period === undefined ? phases : phases.slice(0, period);
   const footprint = new Set(cycle.flatMap(phase => Object.keys(phase)));
   const baseline = period === undefined ? start : Object.fromEntries([...footprint].map(at => [at, start[at]!]));
   const updated: SwitchCycle = { index, anchor, start: baseline, phases: cycle,
     current: period ? (phases.length - 1) % period : 0, ...(period === undefined ? {} : { period }) };
-  return [...(state.switchCycles ?? []).filter(cycle => cycle.index !== index), updated].sort((a, b) => a.index - b.index);
+  return [...cycles.filter(cycle => cycle.index !== index), updated].sort((a, b) => a.index - b.index);
 }
 
 function planMeasuredCycles(state: CarriedSupport, rows: NativeRows, pose: Pose, poses: Map<string, NativePoint>, remaining: number) {
@@ -329,7 +351,7 @@ function planMeasuredCycles(state: CarriedSupport, rows: NativeRows, pose: Pose,
     const token = routeKey(node);
     if ((visitedDepth.get(token) ?? Infinity) <= node.depth) return;
     visitedDepth.set(token, node.depth);
-    const rank = node.depth + distance(node.actor, target) * 2 / pitch;
+    const rank = node.depth + distance(node.actor, target) / pitch;
     const items = pending.get(rank);
     if (items) items.push(node);
     else pending.set(rank, [node]);
@@ -466,6 +488,9 @@ export function nextCarriedStep(state: CarriedSupport, rows: NativeRows, remaini
   if (state.grip === 'held') {
     const experiment = state.stableActor ? buttonStep(state, tool, remaining) : null;
     const poses = projectedRail(state, pose, rows[0]!.length) ?? (!experiment ? knownPoses(state) : null);
+    const hasMeasuredPhases = state.switchCycles?.some(cycle => cycle.period && cycle.period > 1);
+    const measuredRoute = poses && hasMeasuredPhases ? planMeasuredCycles(state, rows, pose, poses, remaining) : null;
+    if (state.acquiredControl && measuredRoute) return measuredRoute;
     if (state.acquiredControl && state.stableActor) {
       const index = state.layout.switches.findIndex((_, candidate) => !state.portals.some(portal => portal.index === candidate)
         && !state.interruptedSwitches?.some(item => item.index === candidate && item.actor === key(pose.actor))
@@ -473,10 +498,9 @@ export function nextCarriedStep(state: CarriedSupport, rows: NativeRows, remaini
       if (index >= 0) return { kind: 'switch', index, point: center(state.layout.switches[index]!.box), probe: true,
         measureCycle: true, label: 'Measure successive support phases from a stable footing' };
     }
-    const route = poses && (state.switchCycles?.some(cycle => cycle.period && cycle.period > 1)
-      ? planMeasuredCycles(state, rows, pose, poses, remaining) : planPassage(state, rows, pose, poses, remaining));
+    const route = hasMeasuredPhases ? measuredRoute : poses && planPassage(state, rows, pose, poses, remaining);
     if (route) return route;
-    if (poses && state.stableActor && !state.switchCycles?.some(cycle => cycle.period && cycle.period > 1)) {
+    if (poses && state.stableActor && !hasMeasuredPhases) {
       const source = switchScope(state.layout, rows, pose.actor);
       const candidates = state.layout.switches.flatMap((_, index) => {
         if (state.interruptedSwitches?.some(item => item.index === index && item.actor === key(pose.actor))) return [];

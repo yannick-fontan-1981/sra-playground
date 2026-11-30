@@ -81,6 +81,24 @@ test('support phase calibration keeps distinct steps with the same visible terra
     { '3,1': '4,4,4,4', '1,3': '4,4,4,4' }, { '3,1': '6,6,6,6', '1,3': '6,6,6,6' }]);
 });
 
+test('a return to the same appearance needs another transition if phases are aliased', () => {
+  let state = fixture(), before = scene(1);
+  const step = nextCarriedStep(state, before, 30);
+  assert.ok(step?.kind === 'switch');
+  for (const [index, ink] of [4, 4, 0, 6, 0, 4, 4, 0].entries()) {
+    const after = scene(1);
+    after[1]!.fill(ink, 3, 5);
+    after[2]!.fill(ink, 3, 5);
+    const updated = observeCarriedStep(state, { ...step, measureCycle: true }, before, after, 'phase');
+    assert.ok(updated);
+    const cycle = updated.switchCycles?.[0];
+    assert.equal(cycle?.period, index < 5 ? undefined : 5);
+    if (index >= 5) assert.equal(cycle?.current, index - 4);
+    before = after;
+    state = updated;
+  }
+});
+
 test('a measured bridge can share the paint of the carried support', () => {
   const state = fixture();
   state.switchCycles = [{ index: 0, anchor: '1,5', period: 2, current: 0,
