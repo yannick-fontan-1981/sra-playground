@@ -23,7 +23,7 @@ async function substituteReference(reference) {
   const entryPoints=['src/sic/observed-actor-composition.ts','src/sic/guarded-ferry.ts'];
   const allowed=[...entryPoints,'src/sic/anchored-aura.ts','src/sic/anchored-aura.drm.json',
     'src/sic/condition-composition.ts','src/sic/observed-relay-plan.ts','src/sic/causal-frontier.ts','src/sic/contingent-plan.ts',
-    'src/sic/observed-pixel-transport.ts'];
+    'src/sic/observed-pixel-transport.ts','src/sic/observed-support-ledger.ts'];
   const changed=execFileSync('git',['diff','--name-only',reference,'--','src'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean);
   // Override the changed consumers as well as any shared contract present in
   // both revisions. A pre-contract entry point never imports the new files.
@@ -47,6 +47,22 @@ export async function executePublicWorld(world,native,budget,{recovery=false,pix
   const issued=[];
   const recovered=[];
   const familiesUsed={};
+  const pixelReturns=[];
+  let previousTrace=[];
+  const collectPixelReturns=snapshot=>{
+    const trace=snapshot.trace.map(event=>JSON.stringify(event));
+    let overlap=Math.min(previousTrace.length,trace.length);
+    while(overlap&&!trace.slice(0,overlap).every((event,index)=>event===previousTrace[previousTrace.length-overlap+index]))overlap--;
+    for(const event of snapshot.trace.slice(overlap)){
+      const {reason,matched,admitted,observation_ref}=event;
+      if(typeof reason!=='string'||!(
+        event.kind==='actual_outcome'&&reason.startsWith('pixel_mechanism_')
+        ||event.kind==='before_guard'&&reason.startsWith('pixel_support_')))continue;
+      pixelReturns.push({reason,matched:matched??admitted,
+        ...(observation_ref?{observation:observation_ref.split(':').slice(-6).join(':')}:{})});
+    }
+    previousTrace=trace;
+  };
   const pack={...defaultRecoveryPack,solver:'sic'};
   const service=new V6AgentService(async recovery=>createNativeV6Runtime({common,strategy},{recovery}));
   const used=()=>issued.length+recovered.length;
@@ -61,7 +77,7 @@ export async function executePublicWorld(world,native,budget,{recovery=false,pix
   const agent=new BrowserV6Agent({
     transport:{request:operation=>service.handle(operation),reset:()=>{},dispose:()=>{}},
     targetLevels:1,levelBudgets:[budget],parallelWorkers:1,
-    getObservation:()=>board, canDispatch:()=>true, onState:()=>{},
+    getObservation:()=>board, canDispatch:()=>true, onState:pixelEvidence?collectPixelReturns:()=>{},
     recoveryConfiguration:()=>pack,
     ...(recovery? {
       canUndoAction:()=>board.canUndo&&canRecover(),
@@ -89,10 +105,7 @@ export async function executePublicWorld(world,native,budget,{recovery=false,pix
     if (agent.snapshot.status==='error') throw Error(agent.snapshot.message);
     return {won:board.levelsCompleted===1,actions:issued.length,reason:agent.snapshot.reason,
       families:familiesUsed,trace:sha(recovery?[issued,recovered]:issued),issued,
-      ...(pixelEvidence?{pixelReturns:agent.snapshot.trace.filter(event=>event.kind==='actual_outcome'
-        &&typeof event.reason==='string'&&event.reason.startsWith('pixel_mechanism_'))
-        .map(({reason,matched,observation_ref})=>({reason,matched,observation:observation_ref
-          .split(':').slice(-6).join(':')}))}:{}),
+      ...(pixelEvidence?{pixelReturns}:{}),
       ...(recovery?{operations:used(),recoveries:recovered}: {})};
   } finally {
     agent.dispose();

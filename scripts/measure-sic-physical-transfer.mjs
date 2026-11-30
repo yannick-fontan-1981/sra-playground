@@ -6,6 +6,8 @@ import {loadRosterPhysics,playRosterWorld} from './sic-roster-worlds.mjs';
 import {executePublicWorld,loadNative} from './sic-public-world-replay.mjs';
 
 const [mode,output,input,reference]=process.argv.slice(2);
+const shard=process.env.SIC_PHYSICAL_SHARD?.split('/').map(Number);
+if(shard)assert.ok(shard.length===2&&shard.every(Number.isInteger)&&shard[1]>0&&shard[0]>=0&&shard[0]<shard[1]);
 assert.ok(output&&['qualify','replay','recover'].includes(mode));
 const core=await loadRosterPhysics();
 const bounds={budget:40,stateCap:140000};
@@ -69,10 +71,13 @@ if(mode==='qualify') {
   const budget={actions:96,activeTimeMs:180000,source:'matched_comparison'};
   const rows=[];
   const recovery=mode==='recover';
-  for(const row of approved){
-    const outcome=await executePublicWorld(playRosterWorld(core,row.spec),native,budget,{recovery});
+  for(const [index,row] of approved.entries()){
+    if(shard&&index%shard[1]!==shard[0])continue;
+    const outcome=await executePublicWorld(playRosterWorld(core,row.spec),native,budget,{recovery,pixelEvidence:true});
     const probes=outcome.issued.filter(item=>/revisit|competing_control_conditions/.test(item.strategy));
-    const record={id:row.spec.id,family:row.family,won:outcome.won,actions:outcome.actions,reason:outcome.reason,
+    const supportEvidence={};
+    for(const item of outcome.pixelReturns)supportEvidence[item.reason]=(supportEvidence[item.reason]??0)+1;
+    const record={id:row.spec.id,family:row.family,won:outcome.won,actions:outcome.actions,reason:outcome.reason,supportEvidence,
       digest:outcome.trace,novelProbes:probes.length,
       ...(recovery?{operations:outcome.operations,resets:outcome.recoveries.filter(item=>item.method==='reset').length,
         undos:outcome.recoveries.filter(item=>item.method==='undo').length}:{}),

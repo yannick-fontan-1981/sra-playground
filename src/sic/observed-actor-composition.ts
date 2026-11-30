@@ -20,6 +20,7 @@ import { observeTransport, poseId, readTransport, transportState, type Transport
 import { observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
 import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { measureDottedAura, projectAuraSubstrate } from './anchored-aura.ts';
+import { revalidateSupport, usableSupport, type SupportProof } from './observed-support-ledger.ts';
 import { alternatingSurface, uniqueCargoRay } from './observed-pixel-transport.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
@@ -101,7 +102,7 @@ type LoadHeldGate = {
 };
 type History = {
   pixelTerrain?: Record<Cell, number>;
-  pixelRelays?: Record<Cell, {glyph:string; evidence:string}>;
+  pixelRelays?: Record<Cell, SupportProof>;
   pixelTrials?: string[];
   layeredPressure?: LayeredPressure;
   weightedPassages?: Record<Cell,{ actor:number; controls:Cell[]; capacity:number; before:string; after:string }>;
@@ -197,7 +198,7 @@ type PendingGate = { gate:GateTrial; holder:GateHolder; targets:AccessTrial[]; r
 type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark: number; subject: string; gates: Cell[] };
 type PixelTrial = {source:Cell; landing:Cell; sourceGlyph:string; landingGlyph:string;
   optic?:{cell:Cell; glyph:string}; key:string; kind:'cargo'|'surface'};
-type Step = { pixelTrial?: PixelTrial; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { pixelTrial?: PixelTrial; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
@@ -2153,8 +2154,46 @@ function pixelTransportConfirmed(step:Step,before:Scene,after:Scene,pitch:number
     before.actors.some(previous=>previous.ink===actor.ink&&previous.cell===actor.cell));
 }
 
+function supportPhase(scene:Scene,h:History){
+  return JSON.stringify([
+    scene.plates.map(cell=>[cell,pressureHeld(scene,cell)]),
+    [...scene.tiles].flatMap(([cell,tile])=>tile.gate?[[cell,tile.gate.open]]:[]),
+    Object.keys(h.hydraulic?.bindings??{}).map(id=>{
+      const cell=decodeCell(Number(id));
+      return [cell,tileKey(scene.tiles.get(cell))];
+    }),
+
+  ]);
+}
+
+function refreshPixelSupports(scene:Scene,h:History,observation:NativeObservation){
+  if(!h.pixelRelays)return;
+  const phase=supportPhase(scene,h);
+  for(const [cell,proof] of Object.entries(h.pixelRelays)){
+    const current=pixelSupportAt(scene,cell,proof,phase,observation);
+    h.pixelRelays[cell]=current;
+    if(usableSupport(current))h.supports[cell]=current.glyph;
+    else if(h.supports[cell]===current.glyph)delete h.supports[cell];
+  }
+}
+
+function pixelSupportAt(scene:Scene,cell:Cell,proof:SupportProof,phase:string,observation:NativeObservation){
+  const tile=scene.tiles.get(cell);
+  const covered=!tile||scene.actors.some(actor=>actor.cell===cell)||tile.preview||tile.object||!!tile.mirror;
+  return revalidateSupport(proof,tileKey(tile),covered,phase,observation.observation_ref);
+}
+
+function bindPixelSupport(scene:Scene,h:History,observation:NativeObservation,site:Cell){
+  const glyph=tileKey(scene.tiles.get(site));
+  (h.pixelRelays??={})[site]={glyph,evidence:observation.observation_ref,checked:observation.observation_ref,
+    presence:'visible',phase:supportPhase(scene,h)};
+  h.supports[site]=glyph;
+}
+
 async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,rows:NativeRows,execution:NativeExecution|undefined,remaining:number):Promise<Offer|undefined>{
-  if(remaining<1 || scene.plates.length || [...scene.tiles.values()].some(tile=>tile.gate)) return;
+  if(remaining<1)return;
+  const controlled=new Set([...scene.plates,...[...scene.tiles].flatMap(([cell,tile])=>tile.gate?[cell]:[])]);
+  const conditional=controlled.size>0;
   const shape=h.shape!;
   const optics=relayReflectors(scene);
   const loads=loadCells(scene);
@@ -2185,14 +2224,14 @@ async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,row
   for(const [cell,tile] of scene.tiles){
     const id=encode(cell);
     const covered=bodySites.has(cell)||tile.object||Boolean(tile.mirror);
-    if(covered||goals.has(cell)||tile.passable&&!tile.preview||terrain[cell]===shape.floor)floor.add(id);
+    if(controlled.has(cell))continue;
+    if(covered||goals.has(cell)||tile.passable&&!tile.preview||terrain[cell]===shape.floor||supported(scene,h,cell))floor.add(id);
     if(!goals.has(cell)&&!supported(scene,h,cell)&&!covered
       &&(terrain[cell]!==undefined&&terrain[cell]!==shape.floor||tile.preview&&terrain[cell]===undefined))medium.add(id);
     if(floor.has(id)||medium.has(id)||surfaces.includes(cell))transparent.add(id);
   }
-  const supportSites=Object.entries(h.pixelRelays??{}).filter(([cell,proof])=>
-    bodySites.has(cell)||tileKey(scene.tiles.get(cell))===proof.glyph);
-  if(supportSites.length&&inferredGoals?.length===scene.actors.length){
+  const supportSites=Object.entries(h.pixelRelays??{}).filter(([,proof])=>usableSupport(proof));
+  if(!conditional&&supportSites.length&&inferredGoals?.length===scene.actors.length){
     const last=arrangeActors({...scene,goals:inferredGoals,destinationGroups:[inferredGoals]},h);
     if(last) return {...last,kind:'pixel_support_compose_traversal',evidence:supportSites.map(([,proof])=>proof.evidence)};
   }
@@ -4306,6 +4345,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(!scene)return null;
       }
       if(scene.layeredPressure)h.layeredPressure=scene.layeredPressure;
+      refreshPixelSupports(scene,h,o);
       if (!scene.provisionalGoals) h.goals=scene.goals;
       if(scene.destinationGroups.length&&!scene.provisionalGoals)h.destinationGroups=scene.destinationGroups;
       else if(h.destinationsByInk)delete h.destinationGroups;
@@ -4462,13 +4502,20 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const conditionEvidence=offer.steps[0]?.relay?h.relayField?.gates.flatMap(gate=>gate.condition?.evidence??[])??[]:[];
-      const evidence=[...new Set([o.observation_ref,...(offer.evidence??[]),...conditionEvidence,...(h.relayField?.revisionRelay?h.revisionCause?.evidence??[]:[]),...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
+      const supportEvidence:string[]=[];
+      const steps=offer.steps.slice(0,Math.min(remaining,16)).map(step=>{
+        const site=step.supportAccess??step.to;
+        const proof=!site?undefined:h.pixelRelays?.[site];
+        if(!site||!proof||!usableSupport(proof))return step;
+        supportEvidence.push(proof.evidence,proof.checked);
+        return {...step,pixelSupport:{site,glyph:proof.glyph}};
+      });
+      const evidence=[...new Set([o.observation_ref,...supportEvidence,...(offer.evidence??[]),...conditionEvidence,...(h.relayField?.revisionRelay?h.revisionCause?.evidence??[]:[]),...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
         ...Object.values(h.roles).flatMap(role=>Object.values(role.exchange??{})),
         ...Object.values(h.roles).flatMap(role=>role.pull?[role.pull]:[]),
         ...Object.values(h.releasedControls??{}),...Object.values(h.circuitTrials??{}),...Object.values(h.controlTrials??{}).map(trial=>trial.evidence),...(h.transfer?.triggerEvidence?[h.transfer.triggerEvidence]:[]),
         ...(h.transfer?.gateReaction?[h.transfer.gateReaction]:[]),...(h.transfer?.support?[h.transfer.support.evidence]:[]),
         ...(h.hydraulic?.evidence?[h.hydraulic.evidence]:[]),...(h.nearestReflectionProof?[h.nearestReflectionProof]:[])])];
-      const steps=offer.steps.slice(0,Math.min(remaining,16));
       const first=steps[0]!;
       if(first.select!==undefined){
         const locus:Point=[first.action.data.x!,first.action.data.y!];
@@ -4478,6 +4525,12 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if(scene&&step.pixelSupport){
+        const previous=h.pixelRelays?.[step.pixelSupport.site];
+        const proof=previous&&pixelSupportAt(scene,step.pixelSupport.site,previous,supportPhase(scene,h),o);
+        if(!proof||!usableSupport(proof)||proof.glyph!==step.pixelSupport.glyph)
+          return {admitted:false,reason:'pixel_support_phase_changed'};
+      }
       const destination=step.contact??step.to??(step.tile&&observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)
         ?next(step.from,observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)!.axis):undefined);
       const admitted=!!scene && (!p.offer.battery || p.offer.battery.from===batteryState(o))
@@ -4534,7 +4587,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         &&(!pixel.optic||tileKey(scene.tiles.get(pixel.optic.cell))===pixel.optic.glyph)
         &&!scene.actors.some(actor=>actor.cell===pixel.landing);
       const valid=admitted&&pixelBound&&setupBound&&coverageBound&&controlBound&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound&&measurementBound;
-      return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
+      return {admitted:valid,reason:valid?(step.pixelSupport?'pixel_support_revalidated':'observed_actor_and_local_contact_preserved'):'actor_or_contact_changed'};
     },
     after(p,index,b,a,first,second) {
       const step=p.steps[index]!;
@@ -4615,9 +4668,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const trial=step.pixelTrial;
         const confirmed=after&&a.state!=='GAME_OVER'&&pixelTransportConfirmed(step,before,after,h.shape.pitch);
         if(after&&confirmed&&!step.reflectorMove){
-          const glyph=tileKey(after.tiles.get(trial.landing));
-          (h.pixelRelays??={})[trial.landing]={glyph,evidence:a.observation_ref};
-          h.supports[trial.landing]=glyph;
+          bindPixelSupport(after,h,a,trial.landing);
           if(trial.kind==='cargo')h.trigger=action.action_ref;
         }else if(!confirmed&&(after||a.state==='GAME_OVER')){
           (h.pixelTrials??=[]).push(trial.key);
@@ -4630,6 +4681,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {events:[]};
       }
       if(!after) return {events:[]};
+      refreshPixelSupports(after,h,a);
       learnLoadHeldGate(h,step,before,after,b,a,frames);
       const weight=h.loadHeldGate;
       if(weight&&!weight.retained&&weight.evidence.at(-1)!==a.observation_ref&&tileKey(after.tiles.get(weight.control))===weight.weight
@@ -5041,6 +5093,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         }
       }
       if(before&&after){
+        refreshPixelSupports(after,h,a);
         if(h.battery && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed)
           recordBatteryEdge(h.battery,batteryState(b),command,batteryState(a),a.observation_ref);
         if(a.state==='NOT_FINISHED'&&b.levels_completed===a.levels_completed){
@@ -5114,8 +5167,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         recoveredCycles:[...(h.recoveredCycles??[]),h.motion.cycle]};
     },
     stateAfterActionUndo(entry){
-      if(!h.materialLoss)return;
-      const recovered=structuredClone(entry as unknown as History);
+      const prior=entry as unknown as History;
+      if(!h.materialLoss&&!prior.pixelRelays)return;
+      const recovered=structuredClone(prior);
+      if(recovered.pixelRelays)for(const proof of Object.values(recovered.pixelRelays))proof.checked='';
+      if(!h.materialLoss)return recovered as unknown as NativeRecord;
       if(h.battery)recovered.battery={...structuredClone(h.battery),awaitingUndo:true};
       recovered.rejectedLossChoices=[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])];
       recovered.rejectedLossRoutes={...h.rejectedLossRoutes,...(h.materialLoss.route?{[h.materialLoss.route]:h.materialLoss.evidence}:{})};
