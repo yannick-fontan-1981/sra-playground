@@ -56,7 +56,7 @@ export async function executePublicWorld(world,native,budget,{recovery=false,pix
     for(const event of snapshot.trace.slice(overlap)){
       const {reason,matched,admitted,observation_ref}=event;
       if(typeof reason!=='string'||!(
-        event.kind==='actual_outcome'&&reason.startsWith('pixel_mechanism_')
+        event.kind==='actual_outcome'&&(reason.startsWith('pixel_mechanism_')||reason.startsWith('conditional_crossing_'))
         ||event.kind==='before_guard'&&reason.startsWith('pixel_support_')))continue;
       pixelReturns.push({reason,matched:matched??admitted,
         ...(observation_ref?{observation:observation_ref.split(':').slice(-6).join(':')}:{})});

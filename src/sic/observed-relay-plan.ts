@@ -34,6 +34,7 @@ export type RelayModel = {
   observedPistons?: Readonly<Record<number,number>>;
   sinkingSubjects?:boolean;
   observedLoadSupport?:boolean;
+  withdrawsEquipment?:boolean;
   cancelAdjacentSubjects?:boolean;
   trialControl?: number;
   trialWeightOnly?: boolean;
@@ -103,7 +104,14 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,s
     after.subjects=after.subjects.filter(p=>!after.subjects!.some(q=>[1,-1,64,-64].includes(p-q)));
   if(m.unoccupiedControls?.some(cell=>occupied(after,cell)))return;
   if(m.heldLoadControls?.some(cell=>!after.loads.includes(cell)))return;
-  if(!after.actors.every(p=>stands(m,after,p))||!after.reflectors.every(p=>stands(m,after,p)))return;
+  if(!after.actors.every(p=>stands(m,after,p)))return;
+  for(const [index,site] of after.reflectors.entries()){
+    if(site<0||stands(m,after,site))continue;
+    const withdrawn=m.platforms?.some(platform=>platform.cell===site&&relayPlatformAvailable(platform,before)
+      &&!relayPlatformAvailable(platform,after));
+    if(!m.withdrawsEquipment||!withdrawn)return;
+    after.reflectors[index]=-1;
+  }
   if(m.platforms&&!m.observedLoadSupport&&after.loads.some(p=>!stands(m,after,p)&&!m.platforms!.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,before))))return;
   after.loads=after.loads.filter(p=>{
     if(stands(m,after,p))return true;
@@ -132,6 +140,7 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,s
 function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|undefined {
   const transfers=new Map<number,number>(), ray=new Set<number>();
   for(const [index,reflector] of s.reflectors.entries()){
+    if(reflector<0)continue;
     const [a,b]=m.arms[index]!;
     if(a===undefined||b===undefined)return;
     const candidates:{origin:number;destination:number;span:number;outgoing:number}[]=[];

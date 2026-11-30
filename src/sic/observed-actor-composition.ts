@@ -101,6 +101,14 @@ type LoadHeldGate = {
   retained?: string;
 };
 type History = {
+  pixelPlatforms?:Record<Cell,{medium:number; accent:number; frame:number}>;
+  crossingRadii?:Record<number,{radius:number; evidence:string}>;
+  crossingRefutations?:Record<string,string[]>;
+  crossingTried?:Record<string,string[]>;
+  crossingSearches?:string[];
+  crossingContext?:true;
+  heldFieldCrossing?:true;
+  opticalRevisits?:Record<string,{count:number; reference:string}>;
   pixelTerrain?: Record<Cell, number>;
   pixelRelays?: Record<Cell, SupportProof>;
   pixelTrials?: string[];
@@ -198,7 +206,14 @@ type PendingGate = { gate:GateTrial; holder:GateHolder; targets:AccessTrial[]; r
 type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark: number; subject: string; gates: Cell[] };
 type PixelTrial = {source:Cell; landing:Cell; sourceGlyph:string; landingGlyph:string;
   optic?:{cell:Cell; glyph:string}; key:string; kind:'cargo'|'surface'};
-type Step = { pixelTrial?: PixelTrial; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type CrossingPrediction = {
+  model:string; transition:string; phase:string;
+  controlProbe?:Cell;
+  actors:{ink:number;cell:Cell}[]; loads:Cell[]; reflectors:Cell[]; placed:Cell[]; removed:Cell[];
+  gates:{cell:Cell;open:boolean}[];
+  platforms:{cell:Cell;medium:number;accent:number;frame:number;active:boolean}[];
+};
+type Step = { pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
@@ -880,7 +895,8 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), raw=readTile(rows,x,y,pitch);
     const marked=history.plates.includes(cell)||history.supports[cell]||history.gateGlyphs?.[cell]
-      ||history.platformField?.bindings[encode(cell)]||history.hydraulic?.bindings[encode(cell)];
+      ||history.platformField?.bindings[encode(cell)]||history.hydraulic?.bindings[encode(cell)]
+      ||history.pixelRelays&&(history.gates[cell]||history.goals.includes(cell)||history.pixelPlatforms?.[cell]);
     const reserved=marked||aura&&history.goals.includes(cell);
     let pixels=aura&&!reserved?projectAuraSubstrate(raw,x,y,pitch,aura):raw;
     if(aura&&!reserved&&pixels===raw){
@@ -2141,6 +2157,16 @@ function relayReflectors(scene:Scene){
     .sort((a,b)=>a.arms[0]!-b.arms[0]!||a.arms[1]!-b.arms[1]!||a.cell-b.cell);
 }
 
+function rememberReflectorMasks(scene:Scene,h:History){
+  const masks=h.reflectorMasks??=[];
+  for(const [cell,tile] of scene.tiles){
+    if(!tile.mirror||tile.preview||scene.plates.includes(cell))continue;
+    const mask={arms:tile.mirror,opaque:tile.pixels.map(ink=>ink===h.shape!.floor?null:ink)};
+    if(!masks.some(previous=>previous.arms[0]!.join()===mask.arms[0]!.join()
+      &&previous.arms[1]!.join()===mask.arms[1]!.join()))masks.push(mask);
+  }
+}
+
 function pixelTransportConfirmed(step:Step,before:Scene,after:Scene,pitch:number){
   const trial=step.pixelTrial!;
   const from=before.tiles.get(trial.source), left=after.tiles.get(trial.source);
@@ -2162,6 +2188,9 @@ function supportPhase(scene:Scene,h:History){
       const cell=decodeCell(Number(id));
       return [cell,tileKey(scene.tiles.get(cell))];
     }),
+    Object.entries(h.pixelPlatforms??{}).map(([cell,cue])=>[cell,
+      platformGlyph(scene.tiles.get(cell),h.shape!.pitch,cue.medium,cue.accent,cue.frame)?.active
+        ??(scene.actors.some(actor=>actor.cell===cell)?'covered':'unobserved')]),
 
   ]);
 }
@@ -2190,10 +2219,205 @@ function bindPixelSupport(scene:Scene,h:History,observation:NativeObservation,si
   h.supports[site]=glyph;
 }
 
+function pixelPlatformCues(scene:Scene,h:History,terrain:Readonly<Record<Cell,number>>,goals:ReadonlySet<Cell>){
+  const shape=h.shape!, center=Math.floor(shape.pitch**2/2);
+  const media=new Set(Object.entries(terrain).flatMap(([cell,ink])=>
+    !goals.has(cell)&&ink!==shape.floor&&ink!==shape.backing?[ink]:[]));
+  for(const [cell,tile] of scene.tiles){
+    if(goals.has(cell)||tile.uniform||tile.gate||scene.plates.includes(cell)
+      ||scene.actors.some(actor=>actor.cell===cell))continue;
+    const matches=[...media].flatMap(ink=>{
+      const accent=tile.pixels[center]!, glyph=platformGlyph(tile,shape.pitch,ink,accent);
+      return glyph&&!glyph.active?[{medium:ink,accent,frame:glyph.frame}]:[];
+    });
+    if(matches.length===1)(h.pixelPlatforms??={})[cell]=matches[0]!;
+  }
+  return Object.entries(h.pixelPlatforms??{}).flatMap(([cell,cue])=>{
+    const glyph=platformGlyph(scene.tiles.get(cell),shape.pitch,cue.medium,cue.accent,cue.frame);
+    if(glyph?.frame===cue.frame)return [{cell,...cue,active:glyph.active}];
+    return scene.actors.some(actor=>actor.cell===cell)?[{cell,...cue,active:true}]:[];
+  });
+}
+
+type PixelPlatform = ReturnType<typeof pixelPlatformCues>[number];
+function observeCrossingRadius(rows:NativeRows,scene:Scene,h:History,o:NativeObservation){
+  const shape=h.shape!, aura=selectedAura(rows,shape,scene.active);
+  if(!aura||!aura.pixels.size)return;
+  const [x,y]=point(scene.active.cell);
+  const origin=[shape.phase[0]+x*shape.pitch+(shape.pitch-1)/2,shape.phase[1]+y*shape.pitch+(shape.pitch-1)/2];
+  const radius=Math.floor(Math.max(...[...aura.pixels].map(pixel=>{
+    const [px,py]=point(pixel);
+    return Math.max(Math.abs(px-origin[0]!),Math.abs(py-origin[1]!));
+  }))/shape.pitch);
+  const memory=h.crossingRadii??={};
+  if(radius>(memory[scene.active.ink]?.radius??0))memory[scene.active.ink]={radius,evidence:o.observation_ref};
+}
+
+function movesObservedHolder(scene:Scene,h:History,step:Step|undefined){
+  if(!step?.gateHold||!step.to||!step.roster||step.actor!==scene.active.ink)return false;
+  const radius=h.crossingRadii?.[step.actor]?.radius;
+  if(radius===undefined)return false;
+  const [x,y]=point(step.from),[u,v]=point(step.to);
+  if(Math.abs(x-u)+Math.abs(y-v)!==1)return false;
+  return step.roster.some(holder=>{
+    if(holder.ink===step.actor||!scene.plates.includes(holder.cell))return false;
+    const [px,py]=point(holder.cell);
+    if(Math.max(Math.abs(px-x),Math.abs(py-y))>radius)return false;
+    const to=next(holder.cell,[u-x,v-y]), tile=scene.tiles.get(to);
+    return tile?.gate?.open!==false&&!portable(tile)
+      &&(!!tile?.passable||scene.goals.includes(to)||supported(scene,h,to));
+  });
+}
+
+function crossingMatches(scene:Scene,h:History,expected:CrossingPrediction){
+  if(!expected.actors.every(({ink,cell})=>scene.actors.some(actor=>actor.ink===ink&&actor.cell===cell)))return false;
+  const footing=(cell:Cell)=>alternatingSurface(scene.tiles.get(cell)?.pixels??[],h.shape!.pitch);
+  return expected.loads.every(cell=>portable(scene.tiles.get(cell)))
+    &&expected.reflectors.every(cell=>!!scene.tiles.get(cell)?.mirror)
+    &&expected.placed.every(cell=>footing(cell)||scene.actors.some(actor=>actor.cell===cell))
+    &&expected.removed.every(cell=>!footing(cell))
+    &&expected.gates.every(({cell,open})=>scene.tiles.get(cell)?.gate?.open===open||open&&scene.actors.some(actor=>actor.cell===cell))
+    &&expected.platforms.every(cue=>{
+      const glyph=platformGlyph(scene.tiles.get(cue.cell),h.shape!.pitch,cue.medium,cue.accent,cue.frame);
+      return glyph?.frame===cue.frame&&glyph.active===cue.active
+        ||cue.active&&scene.actors.some(actor=>actor.cell===cue.cell);
+    });
+}
+
+function recordCrossingControl(h:History,control:Cell,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
+  if(pressureHeld(before,control)===pressureHeld(after,control))return;
+  const accent=h.switches[control]??before.tiles.get(control)?.plateAccent;
+  if(accent===undefined||accent===null)return;
+  const outputs=[...after.tiles].flatMap(([cell,tile])=>{
+    const prior=before.tiles.get(cell);
+    if(cell===control||tile.gate?.accent!==accent)return [];
+    if(prior?.gate?.open===tile.gate.open||!prior?.gate&&!portable(prior))return [];
+    return [{cell,open:tile.gate.open,tile}];
+  });
+  if(outputs.length!==1)return;
+  const {cell,open,tile}=outputs[0]!;
+  const axis=pistonAxis(tile.pixels,h.shape!.pitch,accent);
+  (h.revisionGateLaws??={})[cell]={control,closedWhenPressed:open!==pressureHeld(after,control),
+    evidence:[b.observation_ref,a.observation_ref],...(axis!==undefined?{axis}:{})};
+  if(h.transfer)h.transfer.gateReaction=a.observation_ref;
+  for(const [site,surface] of after.tiles){
+    if(h.pixelTerrain?.[site]===undefined||h.pixelTerrain[site]===h.shape!.floor
+      ||!alternatingSurface(surface.pixels,h.shape!.pitch)
+      ||alternatingSurface(before.tiles.get(site)?.pixels??[],h.shape!.pitch))continue;
+    const deltas=[...after.tiles].filter(([other,t])=>other!==site&&t.object&&!before.tiles.get(other)?.object);
+    if(deltas.length)continue;
+    bindPixelSupport(after,h,a,site);
+  }
+}
+
+async function planConditionalPixelCrossing(scene:Scene,h:History,o:NativeObservation,goals:ReadonlySet<Cell>,
+    platforms:readonly PixelPlatform[],floor:ReadonlySet<number>,medium:ReadonlySet<number>,cargo:number[],
+    surfaces:readonly Cell[],execution?:NativeExecution):Promise<Offer|undefined>{
+  if(h.directions.length!==4||goals.size!==scene.actors.length||scene.actors.length!==2||platforms.length>1)return;
+  const poseId=o.frame_hash;
+  const knownRoles=scene.actors.map(a=>h.roles[a.ink]);
+  const fields=scene.actors.map(a=>h.crossingRadii?.[a.ink]?.radius??h.roles[a.ink]?.parallel?.radius);
+  const mirrors=relayReflectors(scene);
+  const gates:RelayModel['gates']=[];
+  const pistons:Record<number,number>={};
+  const underDevices=new Set<number>();
+  for(const [cell,tile] of scene.tiles){
+    if(!tile.gate)continue;
+    const law=h.revisionGateLaws?.[cell];
+    const candidates=scene.plates.filter(site=>site!==cell&&(h.switches[site]??scene.tiles.get(site)?.plateAccent)===tile.gate!.accent);
+    const control=law?.control??(candidates.length===1?candidates[0]:undefined);
+    if(!control)return;
+    const index=encode(cell), condition=law?.closedWhenPressed??(tile.gate.open!==pressureHeld(scene,control));
+    gates.push({cell:index,control:encode(control),closedWhenPressed:condition});
+    underDevices.add(encode(control));
+    underDevices.add(index);
+    const axis=law?.axis??pistonAxis(tile.pixels,h.shape!.pitch,tile.gate.accent);
+    if(axis!==undefined)pistons[index]=axis;
+  }
+  for(const [cell,law] of Object.entries(h.revisionGateLaws??{})){
+    const site=encode(cell), tile=scene.tiles.get(cell);
+    if(gates.some(gate=>gate.cell===site)||!tile||!scene.plates.includes(law.control)
+      ||!scene.actors.some(actor=>actor.cell===cell)&&!portable(tile))continue;
+    gates.push({cell:site,control:encode(law.control),closedWhenPressed:law.closedWhenPressed});
+    underDevices.add(site);
+    underDevices.add(encode(law.control));
+    if(law.axis!==undefined)pistons[site]=law.axis;
+  }
+  const [platform]=platforms;
+  const visibleControls=scene.plates.filter(cell=>!scene.tiles.get(cell)?.gate);
+  const unknownControl=!platform&&!gates.length&&mirrors.length===1&&visibleControls.length===1
+    &&Object.values(h.pixelRelays??{}).some(usableSupport)?visibleControls[0]:undefined;
+  if(!platform&&!gates.length&&!unknownControl)return;
+  const platformSite=platform&&encode(platform.cell);
+  const controls=platform?[...new Set([
+    ...scene.plates.filter(cell=>h.switches[cell]===platform.accent),
+    ...[...goals].filter(cell=>distance(cell,platform.cell)===1),
+  ])]:[undefined];
+  const supportSites=[...new Set([...surfaces,...Object.entries(h.pixelRelays??{}).filter(([,proof])=>usableSupport(proof)).map(([cell])=>cell)])];
+  if(!mirrors.length&&!supportSites.length)return;
+  const supports=supportSites.map(encode).sort((a,b)=>a-b);
+  const water=new Set([...medium,...supports.filter(site=>h.pixelTerrain?.[decodeCell(site)]!==h.shape!.floor)]);
+  if(platformSite!==undefined)water.add(platformSite);
+  const ground=new Set([...floor].filter(site=>!water.has(site)));
+  for(const site of [...underDevices,...scene.plates.map(encode),...[...goals].map(encode)])ground.add(site);
+  const pose:RelayState={actors:scene.actors.map(actor=>encode(actor.cell)),
+    loads:cargo.filter(site=>!supports.includes(site)).sort((a,b)=>a-b),reflectors:mirrors.map(m=>m.cell),supports};
+  if(pose.actors.some(site=>!ground.has(site)&&!supports.includes(site)&&site!==platformSite))return;
+  const unclassified=o.available_action_refs.filter(ref=>ref!=='ACTION6'&&!h.directions.some(dir=>dir.action===ref));
+  const trigger=mirrors.length?(h.trigger??(unclassified.length===1?unclassified[0]! : '')):'';
+  const methods=knownRoles.map((role,index)=>{
+    const measured={push:role?.verifiedPush?role.capacity:0,pull:!!role?.pull,exchange:role?.exchange};
+    if(role?.verifiedPush||role?.pull||role?.exchange||fields[index]!==undefined)return [measured];
+    return [measured,{...measured,push:1},{...measured,pull:true},
+      {...measured,exchange:{actor:'hypothesis',cargo:'hypothesis',bent:'hypothesis'}}];
+  });
+  const scope=JSON.stringify([poseId,pose,methods,controls,fields,gates,[...ground],[...water]]);
+  if(h.crossingSearches?.includes(scope))return;
+  const choices=methods[0]!.flatMap(first=>methods[1]!.map(second=>[first,second]))
+    .sort((x,y)=>x.filter(role=>role.push||role.pull||role.exchange).length-y.filter(role=>role.push||role.pull||role.exchange).length);
+  for(const contact of controls)for(const pair of choices){
+    const modelId=JSON.stringify([scene.actors.map(actor=>actor.ink),pair,fields,gates,contact]);
+    const active=scene.actors.indexOf(scene.active);
+    const failedAtOrigin=o.available_action_refs.filter(ref=>h.rejectedLossChoices?.includes(materialChoice(o,command(ref))))
+      .map(ref=>relayTransitionKey(pose,active,ref));
+    const model:RelayModel={floor:ground,water,gates,plate:null,goals:[...goals].map(encode),
+      controls:scene.actors.map(actor=>observedDirections(h,actor.ink).map(dir=>({action:dir.action,axis:toAxis(dir.axis)}))),
+      capacity:pair.map(role=>role.push),pull:pair.map(role=>role.pull),exchanges:pair.map(role=>role.exchange),
+      parallel:fields,mobileSupports:fields,arms:mirrors.map(m=>m.arms),trigger,activeActor:active,
+      nearestReflection:true,observedPistons:pistons,allowIntermediatePeerPush:true,trialSupport:true,jointActorsRequireSupport:true,
+      observedLoadSupport:true,withdrawsEquipment:true,
+      refuted:new Set([...(h.crossingRefutations?.[modelId]??[]),...(h.crossingTried?.[modelId]??[]),...failedAtOrigin]),
+      ...(unknownControl?{plate:encode(unknownControl),finishAtPlate:true}:{}),
+      ...(platform&&contact?{platforms:[{cell:encode(platform.cell),control:encode(contact),
+        activeWhenPressed:platform.active===pressureHeld(scene,contact)}]}:{})};
+    const plan=await findRelayPlan(model,pose,{maxNodes:1500,singleStep:true,
+      yieldControl:()=>execution?.yieldControl()??Promise.resolve(),signal:execution?.signal});
+    const first=plan?.[0];
+    if(!first)continue;
+    const actor=scene.actors[first.actor]!, after=first.after;
+    const evidence=[o.observation_ref,...Object.values(h.pixelRelays??{}).filter(usableSupport).map(proof=>proof.evidence),
+      ...Object.values(h.crossingRadii??{}).map(field=>field.evidence)];
+    if(actor.ink!==scene.active.ink){
+      if(!o.available_action_refs.includes('ACTION6'))continue;
+      return {ink:scene.active.ink,kind:'conditional_crossing_select_actor',score:193,steps:[actorSwitch(scene,h,actor)],evidence};
+    }
+    const crossing:CrossingPrediction={model:modelId,transition:relayTransitionKey(pose,first.actor,first.action),
+      ...(unknownControl?{controlProbe:unknownControl}:{}),
+      phase:supportPhase(scene,h),actors:scene.actors.map((body,i)=>({ink:body.ink,cell:decodeCell(after.actors[i]!)})),
+      loads:after.loads.map(decodeCell),reflectors:after.reflectors.filter(site=>site>=0).map(decodeCell),
+      placed:after.supports.filter(site=>!pose.supports.includes(site)).map(decodeCell),
+      removed:pose.supports.filter(site=>!after.supports.includes(site)).map(decodeCell),
+      gates:gates.map(g=>({cell:decodeCell(g.cell),open:!relayGateClosed(g,after,null)})),
+      platforms:platform&&model.platforms?.length?[{...platform,active:relayPlatformAvailable(model.platforms[0]!,after)}]:[]};
+    return {ink:actor.ink,kind:unknownControl?'conditional_crossing_test_control':'conditional_crossing_verify_transition',score:193,
+      steps:[{action:command(first.action),from:actor.cell,actor:actor.ink,crossing}],evidence};
+  }
+  h.crossingSearches=[...(h.crossingSearches??[]).slice(-63),scope];
+}
+
 async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,rows:NativeRows,execution:NativeExecution|undefined,remaining:number):Promise<Offer|undefined>{
   if(remaining<1)return;
   const controlled=new Set([...scene.plates,...[...scene.tiles].flatMap(([cell,tile])=>tile.gate?[cell]:[])]);
-  const conditional=controlled.size>0;
   const shape=h.shape!;
   const optics=relayReflectors(scene);
   const loads=loadCells(scene);
@@ -2211,26 +2435,71 @@ async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,row
   }
   const goalGroups=[...solid.values()].filter(sites=>sites.length===scene.actors.length
     &&sites.every(site=>cardinal.some(axis=>scene.tiles.get(next(site,axis))?.passable)));
-  const inferredGoals=h.goals.length?h.goals:scene.goals.length?scene.goals:goalGroups.length===1?goalGroups[0]!:undefined;
-  if(inferredGoals && !h.goals.length && !scene.goals.length && (h.pixelRelays || surfaces.length || optics.length===1)){
+  const actorCount=scene.actors.length;
+  const remembered=h.goals.length?h.goals:scene.goals;
+  const refinements=goalGroups.filter(group=>remembered.every(cell=>group.includes(cell)));
+  const inferredGoals=remembered.length!==actorCount&&refinements.length===1?refinements[0]:remembered;
+  if(inferredGoals&&inferredGoals.length===actorCount&&remembered.length<actorCount){
     // Retain the same candidate destinations while bodies partly occlude them.
     h.goals=inferredGoals;
     h.destinationGroups=[inferredGoals];
   }
   const goals=new Set(inferredGoals??[]);
+  const platforms=optics.length||h.pixelPlatforms?pixelPlatformCues(scene,h,terrain,goals):[];
+  const compoundGoals=new Set<Cell>();
+  if(platforms.length===1&&goals.size>0){
+    const [platform]=platforms, center=Math.floor(shape.pitch**2/2);
+    const goalInk=[...goals].map(cell=>scene.tiles.get(cell)).find(tile=>tile?.uniform)?.pixels[0];
+    const adjacent=cardinal.map(axis=>next(platform!.cell,axis)).filter(cell=>{
+      const tile=scene.tiles.get(cell);
+      return goalInk!==undefined&&goalInk!==platform!.accent&&tile?.pixels[center]===platform!.accent
+        &&tile.pixels.every((ink,index)=>index===center||ink===goalInk);
+    });
+    if(adjacent.length===1){
+      const goal=adjacent[0]!;
+      compoundGoals.add(goal);
+      if(goals.size===actorCount-1){
+        goals.add(goal);
+        h.goals=[...goals];
+        h.destinationGroups=[[...goals]];
+      }
+    }
+  }
+  const conditional=controlled.size>0||platforms.length>0;
+  if(conditional&&optics.length){
+    h.crossingContext=true;
+    rememberReflectorMasks(scene,h);
+  }
+  const inPhase=new Set(platforms.map(platform=>platform.cell));
   const actors=scene.actors.map(actor=>encode(actor.cell));
   const bodySites=new Set(scene.actors.map(actor=>actor.cell));
   const floor=new Set<number>(), medium=new Set<number>(), transparent=new Set<number>();
+  const projections=new Set<Cell>();
   for(const [cell,tile] of scene.tiles){
     const id=encode(cell);
+    const substrate=terrain[cell];
+    const concealedMedium=conditional&&substrate!==undefined&&substrate!==shape.floor&&!goals.has(cell)
+      &&!supported(scene,h,cell)&&!inPhase.has(cell);
+    if(concealedMedium&&tile.object&&optics.length){
+      projections.add(cell);
+      medium.add(id);
+      transparent.add(id);
+      continue;
+    }
     const covered=bodySites.has(cell)||tile.object||Boolean(tile.mirror);
-    if(controlled.has(cell))continue;
+    if(controlled.has(cell)||inPhase.has(cell))continue;
     if(covered||goals.has(cell)||tile.passable&&!tile.preview||terrain[cell]===shape.floor||supported(scene,h,cell))floor.add(id);
     if(!goals.has(cell)&&!supported(scene,h,cell)&&!covered
       &&(terrain[cell]!==undefined&&terrain[cell]!==shape.floor||tile.preview&&terrain[cell]===undefined))medium.add(id);
     if(floor.has(id)||medium.has(id)||surfaces.includes(cell))transparent.add(id);
   }
   const supportSites=Object.entries(h.pixelRelays??{}).filter(([,proof])=>usableSupport(proof));
+  if(conditional&&(h.crossingContext||h.pixelPlatforms||h.heldFieldCrossing)&&(!platforms.length||supportSites.length)){
+    observeCrossingRadius(rows,scene,h,o);
+    const cargo=loads.filter(cell=>!inPhase.has(cell)&&!projections.has(cell)&&!compoundGoals.has(cell)).map(encode);
+    const crossing=await planConditionalPixelCrossing(scene,h,o,goals,platforms,floor,medium,cargo,surfaces,execution);
+    if(crossing)return crossing;
+  }
   if(!conditional&&supportSites.length&&inferredGoals?.length===scene.actors.length){
     const last=arrangeActors({...scene,goals:inferredGoals,destinationGroups:[inferredGoals]},h);
     if(last) return {...last,kind:'pixel_support_compose_traversal',evidence:supportSites.map(([,proof])=>proof.evidence)};
@@ -2265,8 +2534,9 @@ async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,row
       }
     }
   }
-  if(optics.length!==1||!loads.length||!medium.size||supportSites.length||h.directions.length<4)return;
-  const optic=optics[0]!, cargo=loads.map(encode);
+  const cargo=loads.filter(cell=>!inPhase.has(cell)&&!projections.has(cell)&&!compoundGoals.has(cell)).map(encode);
+  if(optics.length!==1||!cargo.length||!medium.size||supportSites.length||h.directions.length<4)return;
+  const optic=optics[0]!;
   const remainingInputs=o.available_action_refs.filter(ref=>ref!=='ACTION6'&&!h.directions.some(dir=>dir.action===ref));
   const trigger=h.trigger??(remainingInputs.length===1?remainingInputs[0]:undefined);
   if(!trigger || !o.available_action_refs.includes(trigger))return;
@@ -2301,17 +2571,38 @@ async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,row
     capacity:scene.actors.map(actor=>h.roles[actor.ink]?.verifiedPush?h.roles[actor.ink]!.capacity:0),
     pull:scene.actors.map(actor=>Boolean(h.roles[actor.ink]?.pull)),trigger:'',
     activeActor:scene.actors.indexOf(scene.active)};
-  const plan=await findRelayPlan(model,{actors,loads:cargo,reflectors:[optic.cell],supports:[]},{
-    maxNodes:1400,yieldControl:() => execution?.yieldControl() ?? Promise.resolve(),signal:execution?.signal,singleStep:true,
-    objective:{accept:pose=>!!ray(pose.reflectors[0]!,pose.loads,pose.actors),rank:()=>0}});
-  const first=plan?.[0];
-  if(!first)return;
-  const actor=scene.actors[first.actor]!, to=decodeCell(first.after.actors[first.actor]!);
-  if(actor.ink!==scene.active.ink && !o.available_action_refs.includes('ACTION6'))return;
-  const step=actor.ink===scene.active.ink
-    ?{action:command(first.action),actor:actor.ink,from:actor.cell,to,tile:tileKey(scene.tiles.get(to))}
-    :actorSwitch(scene,h,actor);
-  return offer(step,'pixel_ray_prepare_cargo_alignment');
+  const start:RelayState={actors,loads:cargo.sort((a,b)=>a-b),reflectors:[optic.cell],supports:[]};
+  const candidates=[{id:'observed',model}];
+  const novelty=JSON.stringify([o.frame_hash,scene.active.ink,model.pull,model.capacity]);
+  const revisits=h.opticalRevisits??={};
+  const prior=revisits[novelty];
+  const attempts=prior?.reference===o.observation_ref?prior.count:(prior?.count??0)+1;
+  revisits[novelty]={count:attempts,reference:o.observation_ref};
+  if(platforms.length&&attempts>=2&&!model.pull?.some(Boolean))for(const [index,actor] of scene.actors.entries()){
+    const role=h.roles[actor.ink];
+    if(role?.pull||role?.verifiedPush||role?.exchange)continue;
+    candidates.push({id:'withdrawal:'+actor.ink,model:{...model,pull:actors.map((_,i)=>i===index||model.pull?.[i]===true)}});
+  }
+  for(const candidate of candidates){
+    const refuted=new Set([...(h.crossingRefutations?.[candidate.id]??[]),...(h.crossingTried?.[candidate.id]??[])]);
+    const plan=await findRelayPlan({...candidate.model,refuted},start,{
+      maxNodes:1400,yieldControl:() => execution?.yieldControl() ?? Promise.resolve(),signal:execution?.signal,singleStep:true,
+      objective:{accept:pose=>!!ray(pose.reflectors[0]!,pose.loads,pose.actors),rank:()=>0}});
+    const first=plan?.[0];
+    if(!first)continue;
+    const actor=scene.actors[first.actor]!, to=decodeCell(first.after.actors[first.actor]!);
+    if(actor.ink!==scene.active.ink){
+      if(!o.available_action_refs.includes('ACTION6'))continue;
+      return offer(actorSwitch(scene,h,actor),'pixel_ray_prepare_cargo_alignment');
+    }
+    const crossing:CrossingPrediction|undefined=candidate.id==='observed'?undefined:{
+      model:candidate.id,phase:supportPhase(scene,h),transition:relayTransitionKey(start,first.actor,first.action),
+      actors:scene.actors.map((body,index)=>({ink:body.ink,cell:decodeCell(first.after.actors[index]!)})),
+      loads:first.after.loads.map(decodeCell),reflectors:first.after.reflectors.map(decodeCell),
+      placed:[],removed:[],gates:[],platforms:[]};
+    return offer({action:command(first.action),actor:actor.ink,from:actor.cell,to,tile:tileKey(scene.tiles.get(to)),
+      ...(crossing?{crossing}:{})},'pixel_ray_prepare_cargo_alignment');
+  }
 }
 
 function observedObjects(scene:Scene,h:History,o:NativeObservation):ObservedObject[]{
@@ -2430,6 +2721,8 @@ function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:Na
   const unexpected=[...after.tiles.keys()].filter(cell=>{
     const at=encode(cell);
     return cell!==trialSupport&&cell!==step.loads?.support&&cell!==step.supportAccess&&!expected.includes(at)
+      &&!step.crossing?.placed.includes(cell)
+      &&!(step.crossing?.controlProbe&&h.pixelRelays?.[cell]?.evidence===a.observation_ref)
       &&(isKnownMedium(before.tiles.get(cell),h,b)||!!h.hydraulic?.bindings[at])
       &&!matchesSupport(before,h,b,cell)&&matchesSupport(after,h,a,cell);
   });
@@ -4420,14 +4713,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           h.relayLoads=[...new Set([...scene.tiles.values()].filter(tile=>tile.object).map(tile=>tile.pixels[marked]!))];
         }
       }
-      if(h.relayField?.independentControls){
-        const masks=h.reflectorMasks??=[];
-        for(const [cell,tile] of scene.tiles){
-          if(!tile.mirror||tile.preview||scene.plates.includes(cell)||masks.some(mask=>key(mask.arms[0]!)===key(tile.mirror![0]!)
-            &&key(mask.arms[1]!)===key(tile.mirror![1]!)))continue;
-          masks.push({arms:tile.mirror,opaque:tile.pixels.map(ink=>ink===shape.floor?null:ink)});
-        }
-      }
+      if(h.relayField?.independentControls)rememberReflectorMasks(scene,h);
       h.revisionStartMirrors??=revisionMirrorKey(scene);
       const revision=h.revisionCause?.signature===o.frame_hash?h.revisionCause
         :h.revisionResetProof?{signature:o.frame_hash,evidence:h.revisionResetProof}:undefined;
@@ -4450,9 +4736,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const measuredContact=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
       const finish=finishAfterHeldPassage(scene,h,o,remaining);
       const accessTrial=testPassageActor(scene,h);
-      const pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
+      let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
         ?await pixelTransportOffer(scene,h,o,rows,execution,remaining):undefined;
-      const planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
         ??(handoff?measureCompoundControls(scene,h,o,remaining):undefined)??measureIndependentControls(scene,h,o,remaining)
@@ -4460,6 +4746,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ??cooperativeCoverageOffer(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution,handoff))
         ??continueMeasuredGateAccess(scene,h,remaining)??arrangeActors(scene,h);
+      if(h.pixelRelays&&planned?.steps[0]?.gateHold){
+        observeCrossingRadius(rows,scene,h,o);
+        if(movesObservedHolder(scene,h,planned.steps[0])){
+          h.heldFieldCrossing=true;
+          pixelPlan=await pixelTransportOffer(scene,h,o,rows,execution,remaining);
+          planned=pixelPlan;
+        }
+      }
       const directOffers=!planned||revision?draft(scene,h,o):[];
       const direct=planned?undefined:directOffers[0];
       const directed=scene.goals.length&&direct&&direct.score>155&&!direct.repeatedEffect?direct:undefined;
@@ -4525,6 +4819,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if(scene&&movesObservedHolder(scene,h,step))
+        return {admitted:false,reason:'conditional_crossing_would_displace_holder'};
+      if(scene&&step.crossing&&supportPhase(scene,h)!==step.crossing.phase)
+        return {admitted:false,reason:'conditional_crossing_phase_changed'};
       if(scene&&step.pixelSupport){
         const previous=h.pixelRelays?.[step.pixelSupport.site];
         const proof=previous&&pixelSupportAt(scene,step.pixelSupport.site,previous,supportPhase(scene,h),o);
@@ -4594,6 +4892,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
+      if(step.crossing){
+        const matched=boundary||!!scene&&crossingMatches(scene,h,step.crossing);
+        return {matched,seal_prefix:true,reason:boundary?'official_boundary':matched?'conditional_crossing_verified':'conditional_crossing_refuted'};
+      }
       if(step.pixelTrial){
         const matched=boundary||!!prior&&!!scene&&pixelTransportConfirmed(step,prior,scene,h.shape!.pitch);
         return {matched,seal_prefix:true,reason:boundary?'official_boundary':matched?'pixel_mechanism_confirmed':'pixel_mechanism_refuted'};
@@ -4664,12 +4966,36 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           [...batteryElements(before,h,b).keys()],batteryInputs(before,h,b));
       else if(after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed)
         recordBatteryOutcome(h,before,after,b,a,action,p.offer.battery);
+      if(step.crossing&&b.levels_completed===a.levels_completed){
+        const tried=h.crossingTried??={};
+        const visited=tried[step.crossing.model]??[];
+        tried[step.crossing.model]=[...new Set([...visited.slice(-95),step.crossing.transition])];
+        if(!after||a.state==='GAME_OVER'||!crossingMatches(after,h,step.crossing)){
+          const refusals=h.crossingRefutations??={};
+          const known=refusals[step.crossing.model]??[];
+          refusals[step.crossing.model]=[...new Set([...known.slice(-95),step.crossing.transition])];
+        }
+        if(after&&a.state==='NOT_FINISHED')for(const cell of step.crossing.placed){
+          if(alternatingSurface(after.tiles.get(cell)?.pixels??[],h.shape.pitch))bindPixelSupport(after,h,a,cell);
+        }
+        if(after&&a.state==='NOT_FINISHED'&&step.crossing.controlProbe)
+          recordCrossingControl(h,step.crossing.controlProbe,before,after,b,a);
+      }
       if(step.pixelTrial){
         const trial=step.pixelTrial;
         const confirmed=after&&a.state!=='GAME_OVER'&&pixelTransportConfirmed(step,before,after,h.shape.pitch);
         if(after&&confirmed&&!step.reflectorMove){
           bindPixelSupport(after,h,a,trial.landing);
-          if(trial.kind==='cargo')h.trigger=action.action_ref;
+          if(trial.kind==='cargo'){
+            h.trigger=action.action_ref;
+            const substrate=h.pixelTerrain?.[trial.landing], surface=after.tiles.get(trial.landing);
+            if(h.crossingContext&&h.transfer&&surface&&substrate!==undefined
+              &&substrate!==h.shape.floor&&substrate!==h.shape.backing){
+              h.transfer.trigger=h.trigger;
+              h.transfer.triggerEvidence=a.observation_ref;
+              h.transfer.support??={medium:color(b,substrate),pattern:surface.pixels.map(ink=>color(a,ink)),evidence:a.observation_ref};
+            }
+          }
         }else if(!confirmed&&(after||a.state==='GAME_OVER')){
           (h.pixelTrials??=[]).push(trial.key);
         }
@@ -5125,6 +5451,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     stateAfterLevelReset(o,_rows,_entry,cause) {
       if(h.battery?.pending)observeBatteryRecovery(h.battery,'level_reset',batteryState(o),o.observation_ref);
+      const rejectedCrossings=h.crossingRefutations?{crossingRefutations:h.crossingRefutations}:{};
       if(cause===sicObservedRecoverableSupportRoute&&h.mobileSupportRestart){
         const base={...fresh(o.level_epoch),transfer:h.transfer,mobileSupportRestarted:true as const,
           ...(h.battery?{battery:h.battery}:{})};
@@ -5144,12 +5471,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(cause===sicObservedGameOver&&h.terminalMovement){
         return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
+          ...rejectedCrossings,
           ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
           rejectedLossRoutes:{...h.rejectedLossRoutes,...(h.terminalMovement.route?{[h.terminalMovement.route]:h.terminalMovement.evidence}:{})},
           rejectedLossChoices:[...new Set([...(h.rejectedLossChoices??[]),...(h.terminalMovement.choice?[h.terminalMovement.choice]:[])])]};
       }
       if(cause===sicObservedUnplannedMaterialLoss&&h.materialLoss){
         return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
+          ...rejectedCrossings,
           ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
           rejectedLossRoutes:{...h.rejectedLossRoutes,...(h.materialLoss.route?{[h.materialLoss.route]:h.materialLoss.evidence}:{})},
           rejectedLossChoices:[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])]};
@@ -5162,15 +5491,17 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(cause!==sicObservedMotionCycle||!h.motion?.cycle)return;
       return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
+        ...rejectedCrossings,
         ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
         ...(h.rejectedLossRoutes?{rejectedLossRoutes:h.rejectedLossRoutes}:{}),
         recoveredCycles:[...(h.recoveredCycles??[]),h.motion.cycle]};
     },
     stateAfterActionUndo(entry){
       const prior=entry as unknown as History;
-      if(!h.materialLoss&&!prior.pixelRelays)return;
+      if(!h.materialLoss&&!prior.pixelRelays&&!h.crossingRefutations)return;
       const recovered=structuredClone(prior);
       if(recovered.pixelRelays)for(const proof of Object.values(recovered.pixelRelays))proof.checked='';
+      if(h.crossingRefutations)recovered.crossingRefutations=structuredClone(h.crossingRefutations);
       if(!h.materialLoss)return recovered as unknown as NativeRecord;
       if(h.battery)recovered.battery={...structuredClone(h.battery),awaitingUndo:true};
       recovered.rejectedLossChoices=[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])];
