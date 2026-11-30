@@ -1825,8 +1825,11 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
   }
 }
 
-function weightedCrossingStillHeld(scene:Scene,witness:WeightedCrossing) {
-  return scene.tiles.get(witness.gate)?.gate?.open===true
+function weightedCrossingStillHeld(scene:Scene,witness:WeightedCrossing,coveredBy?:number) {
+  const gate=scene.tiles.get(witness.gate)?.gate;
+  const covered=gate===null&&coveredBy!==undefined
+    &&scene.actors.some(actor=>actor.ink===coveredBy&&actor.cell===witness.gate);
+  return (gate?.open===true||covered)
     &&witness.controls.every(control=>tileKey(scene.tiles.get(control.cell))===control.imprint);
 }
 
@@ -1862,7 +1865,7 @@ function consumeWeightedCrossing(scene:Scene,h:History,o:NativeObservation,remai
       const roster=scene.actors.filter(actor=>actor.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
       const steps=selected?route.path:[actorSwitch(scene,h,peer)];
       return {kind:'consume_opening_held_by_observed_load',ink:peer.ink,score:1040,target:route.cell,
-        steps:steps.map(step=>({...step,roster,gateHold:gate,weightedCrossing:witness})),
+        steps:steps.map(step=>({...step,roster,weightedCrossing:witness})),
         evidence:[proof.before,proof.after,o.observation_ref]};
     }
   }
@@ -5115,7 +5118,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
-      if(step.weightedCrossing&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing)))
+      if(step.weightedCrossing&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing,
+        step.from===step.weightedCrossing.gate?step.actor:undefined)))
         return {admitted:false,reason:'load_holding_passage_changed'};
       if(scene&&movesObservedHolder(scene,h,step))
         return {admitted:false,reason:'conditional_crossing_would_displace_holder'};
@@ -5190,7 +5194,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
-      if(step.weightedCrossing&&!boundary&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing)))
+      if(step.weightedCrossing&&!boundary&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing,
+        step.to===step.weightedCrossing.gate?step.actor:undefined)))
         return {matched:false,seal_prefix:true,reason:'load_no_longer_holds_passage'};
       if(step.crossing){
         const matched=boundary?true:a.state==='GAME_OVER'?false:scene?crossingMatches(scene,h,step.crossing):null;
