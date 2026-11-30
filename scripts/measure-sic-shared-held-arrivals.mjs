@@ -6,7 +6,7 @@ import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-rule-kernels.mjs';
 
 const [mode, output, sealFile, caseId, reference] = process.argv.slice(2);
-assert.ok(output && ['seal', 'native'].includes(mode));
+assert.ok(output && ['seal', 'native', 'course'].includes(mode));
 const budget = { actions: 80, activeTimeMs: 70000, source: 'matched_comparison' };
 const hash = value => createHash('sha256').update(value).digest('hex');
 const stamp = frame => hash(JSON.stringify(frame));
@@ -102,6 +102,14 @@ async function prepare(entry) {
   return { ...kernel, board: fixture(roles, entry) };
 }
 
+function publicCanvas(base, offset) {
+  const recolor=frame=>frame.map(row=>row.map(ink=>(ink+offset)%16));
+  const observe=board=>({...board,frame:recolor(board.frame),frames:board.frames.map(recolor),
+    palette:board.palette?.map((_,i)=>board.palette[(i-offset+16)%16])});
+  return { recolor, world:{observe:()=>observe(base.observe()),step:(id,data)=>observe(base.step(id,data)),
+    undo:()=>observe(base.undo()),reset:()=>observe(base.reset())} };
+}
+
 if (mode === 'seal') {
   const measured = [];
   for (const entry of cases) {
@@ -127,12 +135,28 @@ if (mode === 'seal') {
   assert.ok(entry);
   const { core, board, Session, digest } = await prepare(entry);
   assert.equal(digest, entry.kernel);
-  const base = openSyntheticWorld(Session, board.spec);
-  const recolor = frame => frame.map(row => row.map(ink => (ink + entry.offset) % 16));
-  const observe = board => ({ ...board, frame: recolor(board.frame), frames: board.frames.map(recolor),
-    palette: board.palette?.map((_, i) => board.palette[(i - entry.offset + 16) % 16]) });
-  const world = { observe: () => observe(base.observe()), step: (id,data) => observe(base.step(id,data)),
-    undo: () => observe(base.undo()), reset: () => observe(base.reset()) };
+  if(mode==='course'){
+    const next={...entry,seed:entry.seed+4451,side:1-entry.side,mirror:!entry.mirror};
+    const following=await prepare(next);
+    proof(core,following.board);
+    const session=new Session([board.spec,following.board.spec],'LAB0');
+    const {world}=publicCanvas({observe:()=>session.observe(),step:(id,data)=>session.action(id,data),
+      undo:()=>session.undo(),reset:()=>session.reset()},entry.offset);
+    const result=await executePublicWorld(world,await loadNative(reference),budget,{recovery:true,targetLevels:2});
+    const levels=Array.from({length:2},(_,i)=>{
+      const steps=result.issued.filter(step=>step.level===i+1);
+      const start=result.issued.findIndex(step=>step.level===i+1);
+      return {level:i+1,commands:steps.length,completed:steps.some(step=>step.levelsCompleted>=i+1),
+        heldArrival:steps.flatMap((step,j)=>step.strategy==='consume_observed_held_arrival'?[start+j+1]:[])};
+    });
+    const receipt={fixture:caseId,seal:hash(raw),reference:reference??null,budget,
+      second:{seed:next.seed,side:next.side,mirror:next.mirror},won:result.won,
+      levelsCompleted:result.levelsCompleted,operations:result.operations,reason:result.reason,trace:result.trace,levels};
+    await save(receipt);
+    console.log(JSON.stringify(receipt));
+    process.exit(0);
+  }
+  const {recolor,world}=publicCanvas(openSyntheticWorld(Session,board.spec),entry.offset);
   const result = await executePublicWorld(world, await loadNative(reference), budget, { recovery: true });
   const model = core.compileLevel(board.spec), trail = [];
   let state = core.initialState(model), recovery = 0;

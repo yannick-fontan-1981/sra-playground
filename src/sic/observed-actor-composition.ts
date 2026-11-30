@@ -35,6 +35,7 @@ type Point = readonly [number, number];
 type Cell = string;
 type Actor = { ink: number; cell: Cell; marker: number | null };
 type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; witnessedPeerRim?: true; dottedAura?: true };
+type HeldPassenger = { ink: number; landing: Cell; exit: Cell };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string;
@@ -110,8 +111,10 @@ type History = {
   crossingSearches?:string[];
   crossingContext?:true;
   heldFieldCrossing?:true;
-  heldArrival?:{ holder:number; control:Cell; origin:Cell; peer:number; landing:Cell; exit:Cell;
+  heldArrival?:{ holder:number; control:Cell; origin:Cell; peers:HeldPassenger[];
     evidence:[string,string]; trials:string[] };
+  sharedPress?:{ holder:number; home:Cell; waiters:{ink:number;cell:Cell}[]; controls:Cell[];
+    checked:Cell[]; tried:string[]; evidence:string };
   opticalRevisits?:Record<string,{count:number; reference:string}>;
   pixelTerrain?: Record<Cell, number>;
   pixelRelays?: Record<Cell, SupportProof>;
@@ -1675,14 +1678,32 @@ function measureHeldArrival(h:History,before:Scene,after:Scene,b:NativeObservati
     const updated=after.actors.find(actor=>actor.ink===peer.ink);
     return updated&&updated.cell!==peer.cell?[{peer,updated}]:[];
   });
-  if(moved.length!==1)return;
-  const {peer,updated}=moved[0]!;
-  if(distance(peer.cell,holder.cell)<=1||distance(peer.cell,control)<=1
-    ||distance(peer.cell,updated.cell)!==1||before.tiles.get(updated.cell)?.gate?.open!==false)return;
-  const exits=before.goals.filter(goal=>goal!==holder.cell&&distance(goal,updated.cell)===1
-    &&!before.actors.some(actor=>actor.cell===goal)&&!before.tiles.get(goal)?.gate);
-  if(exits.length!==1)return;
-  h.heldArrival={holder:holder.ink,control,origin:holder.cell,peer:peer.ink,landing:updated.cell,exit:exits[0]!,
+  if(!moved.length)return;
+  const options:{ink:number;landing:Cell;exits:Cell[]}[]=[];
+  for(const {peer,updated} of moved){
+    if(distance(peer.cell,holder.cell)<=1||distance(peer.cell,control)<=1
+      ||distance(peer.cell,updated.cell)!==1||before.tiles.get(updated.cell)?.gate?.open!==false)return;
+    const assigned=before.destinationsByInk?.[peer.ink];
+    const exits=before.goals.filter(goal=>goal!==holder.cell&&distance(goal,updated.cell)===1
+      &&(!assigned||goal===assigned)&&!before.actors.some(actor=>actor.cell===goal)&&!before.tiles.get(goal)?.gate);
+    if(!exits.length)return;
+    options.push({ink:peer.ink,landing:updated.cell,exits});
+  }
+  const assignments:HeldPassenger[][]=[];
+  const visit=(chosen:HeldPassenger[])=>{
+    if(assignments.length>1)return;
+    const next=options[chosen.length];
+    if(!next){
+      assignments.push(chosen);
+      return;
+    }
+    for(const exit of next.exits){
+      if(!chosen.some(peer=>peer.exit===exit))visit([...chosen,{ink:next.ink,landing:next.landing,exit}]);
+    }
+  };
+  visit([]);
+  if(assignments.length!==1)return;
+  h.heldArrival={holder:holder.ink,control,origin:holder.cell,peers:assignments[0]!,
     evidence:[b.observation_ref,a.observation_ref],trials:[]};
 }
 
@@ -1690,30 +1711,78 @@ function continueHeldArrival(scene:Scene,h:History,o:NativeObservation):Offer|un
   const witness=h.heldArrival;
   if(!witness)return;
   const holder=scene.actors.find(actor=>actor.ink===witness.holder);
-  const peer=scene.actors.find(actor=>actor.ink===witness.peer);
-  if(holder?.cell!==witness.control||!peer||![witness.landing,witness.exit].includes(peer.cell)){
+  const passengers=witness.peers.map(peer=>({peer,actor:scene.actors.find(actor=>actor.ink===peer.ink)}));
+  if(holder?.cell!==witness.control||passengers.some(({peer,actor})=>!actor
+    ||actor.cell!==peer.landing&&actor.cell!==peer.exit)){
     delete h.heldArrival;
     return;
   }
-  const through=peer.cell===witness.landing;
-  const actor=through?peer:holder, target=through?witness.exit:witness.origin;
-  const terrain=scene.tiles.get(target);
-  if(!terrain||!scene.goals.includes(target)||terrain.gate?.open===false||scene.actors.some(other=>other.cell===target))return;
-  const directions=observedDirections(h,actor.ink);
-  const known=directions.find(dir=>next(actor.cell,dir.axis)===target);
-  const available=o.available_action_refs.filter(ref=>ref!=='ACTION6'&&ref!==h.trigger
-    &&!directions.some(dir=>dir.action===ref));
-  const options=actor.ink===scene.active.ink
-    ?[...(known?[known.action]:[]),...available]
+  const pending=passengers.flatMap(({peer,actor})=>actor?.cell===peer.landing?[{actor,target:peer.exit}]:[]);
+  const through=pending.length>0;
+  const nextActors=through?pending:[{actor:holder,target:witness.origin}];
+  nextActors.sort((first,second)=>Number(second.actor.ink===scene.active.ink)-Number(first.actor.ink===scene.active.ink));
+  for(const {actor,target} of nextActors){
+    const terrain=scene.tiles.get(target);
+    if(!terrain||!scene.goals.includes(target)||terrain.gate?.open===false||scene.actors.some(other=>other.cell===target))continue;
+    const directions=observedDirections(h,actor.ink);
+    const known=directions.find(dir=>next(actor.cell,dir.axis)===target);
+    const available=o.available_action_refs.filter(ref=>ref!=='ACTION6'&&ref!==h.trigger
+      &&!directions.some(dir=>dir.action===ref));
+    const options=actor.ink===scene.active.ink
+      ?[...(known?[known.action]:[]),...available]
+      :o.available_action_refs.includes('ACTION6')?['ACTION6']:[];
+    const reference=options.find(ref=>!witness.trials.includes(JSON.stringify([actor.ink,actor.cell,ref])));
+    if(!reference)continue;
+    const roster=scene.actors.filter(other=>other.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
+    const trial=JSON.stringify([actor.ink,actor.cell,reference]);
+    const step:Step=reference==='ACTION6'?{...actorSwitch(scene,h,actor),roster}
+      :{action:command(reference),from:actor.cell,actor:actor.ink,roster,...(reference===known?.action?{to:target}:{})};
+    return {kind:through?'consume_observed_held_arrival':'finish_after_consumed_held_arrival',ink:actor.ink,score:1100,
+      target,test:trial,steps:[step],evidence:witness.evidence};
+  }
+}
+
+function sharedPressOffer(scene:Scene,h:History,o:NativeObservation):Offer|undefined {
+  if(scene.actors.length<3||scene.goals.length!==scene.actors.length||scene.provisionalGoals)return;
+  if(!h.sharedPress){
+    for(const holder of scene.actors){
+      if(!scene.goals.includes(holder.cell))continue;
+      const controls=scene.plates.filter(cell=>distance(cell,holder.cell)===1
+        &&scene.tiles.get(cell)?.plate&&!scene.tiles.get(cell)?.gate&&!pressureHeld(scene,cell));
+      if(controls.length<2)continue;
+      const waiters=scene.actors.filter(actor=>actor.ink!==holder.ink);
+      const landings=waiters.map(peer=>cardinal.map(axis=>next(peer.cell,axis)).filter(landing=>
+        scene.tiles.get(landing)?.gate?.open===false&&scene.goals.some(goal=>goal!==holder.cell
+          &&distance(goal,landing)===1&&!scene.actors.some(actor=>actor.cell===goal))));
+      if(landings.some(options=>options.length!==1)||new Set(landings.map(options=>options[0])).size!==waiters.length)continue;
+      h.sharedPress={holder:holder.ink,home:holder.cell,waiters,controls,checked:[],tried:[],evidence:o.observation_ref};
+      break;
+    }
+  }
+  const plan=h.sharedPress;
+  if(!plan)return;
+  const holder=scene.actors.find(actor=>actor.ink===plan.holder);
+  if(!holder||distance(holder.cell,plan.home)>1||!plan.waiters.every(peer=>
+    scene.actors.some(actor=>actor.ink===peer.ink&&actor.cell===peer.cell))){
+    delete h.sharedPress;
+    return;
+  }
+  const controls=plan.controls.filter(cell=>!plan.checked.includes(cell)&&!pressureHeld(scene,cell));
+  if(!controls.length)return;
+  const targets=holder.cell===plan.home?controls:[plan.home];
+  const directions=observedDirections(h,holder.ink);
+  const informed=directions.filter(dir=>targets.includes(next(holder.cell,dir.axis))).map(dir=>dir.action);
+  const uncertain=o.available_action_refs.filter(ref=>ref!=='ACTION6'&&ref!==h.trigger&&!directions.some(dir=>dir.action===ref));
+  const choices=holder.ink===scene.active.ink?[...informed,...uncertain]
     :o.available_action_refs.includes('ACTION6')?['ACTION6']:[];
-  const reference=options.find(ref=>!witness.trials.includes(JSON.stringify([actor.ink,actor.cell,ref])));
-  if(!reference)return;
-  const roster=scene.actors.filter(other=>other.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
-  const trial=JSON.stringify([actor.ink,actor.cell,reference]);
-  const step:Step=reference==='ACTION6'?{...actorSwitch(scene,h,actor),roster}
-    :{action:command(reference),from:actor.cell,actor:actor.ink,roster,...(reference===known?.action?{to:target}:{})};
-  return {kind:through?'consume_observed_held_arrival':'finish_after_consumed_held_arrival',ink:actor.ink,score:1100,
-    target,test:trial,steps:[step],evidence:witness.evidence};
+  const action=choices.find(ref=>!plan.tried.includes(JSON.stringify([holder.cell,scene.active.ink,ref])));
+  if(!action)return;
+  const test=JSON.stringify([holder.cell,scene.active.ink,action]);
+  const departure=directions.find(dir=>dir.action===action);
+  const roster=scene.actors.filter(actor=>actor.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
+  const step:Step=action==='ACTION6'?{...actorSwitch(scene,h,holder),roster}
+    :{action:command(action),actor:holder.ink,from:holder.cell,roster,...(departure?{to:next(holder.cell,departure.axis)}:{})};
+  return {kind:'test_control_for_waiting_passengers',ink:holder.ink,score:1080,steps:[step],test,evidence:[plan.evidence]};
 }
 
 function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,action:NativeCommand) {
@@ -4903,6 +4972,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const measuredContact=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
       const finish=finishAfterHeldPassage(scene,h,o,remaining);
       const heldArrival=continueHeldArrival(scene,h,o);
+      const sharedPress=!heldArrival?sharedPressOffer(scene,h,o):undefined;
       const accessTrial=testPassageActor(scene,h);
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
         ?await pixelTransportOffer(scene,h,o,rows,execution,remaining):undefined;
@@ -4936,7 +5006,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
       const continuing=h.detachedControlOutput?.continuation?.at===o.observation_ref||!!h.detachedControlOutput?.finished?.confirmed;
       const question=!gateTrial&&!phaseTrial&&(!planned||continuing)?(await finishDetachedAccess(scene,h,o,remaining,execution)??await prepareDetachedPayload(scene,h,o,remaining,execution)??await proposeDetachedControlQuestion(scene,h,o,remaining,execution)):undefined;
-      const choices=[heldArrival,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const choices=[heldArrival,sharedPress,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
@@ -4950,7 +5020,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(heldArrival||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(heldArrival||sharedPress||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -5131,6 +5201,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(!before) return {events:[]};
       if(h.heldArrival&&p.offer.test&&(p.offer.kind==='consume_observed_held_arrival'||p.offer.kind==='finish_after_consumed_held_arrival'))
         h.heldArrival.trials.push(p.offer.test);
+      const shared=h.sharedPress;
+      if(shared&&p.offer.kind==='test_control_for_waiting_passengers'&&p.offer.test){
+        shared.tried.push(p.offer.test);
+        if(after&&after.active.ink===shared.holder&&after.active.cell!==before.active.cell&&shared.controls.includes(after.active.cell)
+          &&shared.waiters.every(peer=>after.actors.some(actor=>actor.ink===peer.ink&&actor.cell===peer.cell)))
+          shared.checked.push(after.active.cell);
+      }
       if(after&&a.state==='NOT_FINISHED'&&b.levels_completed===a.levels_completed)measureHeldArrival(h,before,after,b,a);
       if (p.offer.battery && (a.state==='GAME_OVER' || !after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed))
         recordInterruptedTest(h.battery??=observedBattery(h),p.offer.battery,a.observation_ref,

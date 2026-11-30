@@ -41,7 +41,7 @@ async function substituteReference(reference) {
   }});
 }
 
-export async function executePublicWorld(world,native,budget,{recovery=false,pixelEvidence=false}={}) {
+export async function executePublicWorld(world,native,budget,{recovery=false,pixelEvidence=false,targetLevels=1}={}) {
   const {createNativeV6Runtime,BrowserV6Agent,V6AgentService,defaultRecoveryPack,common,strategy}=native;
   let board=world.observe();
   const issued=[];
@@ -76,7 +76,7 @@ export async function executePublicWorld(world,native,budget,{recovery=false,pix
   };
   const agent=new BrowserV6Agent({
     transport:{request:operation=>service.handle(operation),reset:()=>{},dispose:()=>{}},
-    targetLevels:1,levelBudgets:[budget],parallelWorkers:1,
+    targetLevels,levelBudgets:Array.from({length:targetLevels},()=>budget),parallelWorkers:1,
     getObservation:()=>board, canDispatch:()=>true, onState:pixelEvidence?collectPixelReturns:()=>{},
     recoveryConfiguration:()=>pack,
     ...(recovery? {
@@ -89,22 +89,30 @@ export async function executePublicWorld(world,native,budget,{recovery=false,pix
       const plan=agent.snapshot.trace.findLast(event=>event.kind==='sic_native_plan');
       assert.ok(plan,'A gesture lacks native SIC authority');
       const before=sha(board.frame);
+      const level=board.level;
       const started=performance.now();
       board=world.step(action.id,action.data);
       const executionMs=performance.now()-started;
       const {family,strategy}=plan;
       familiesUsed[family]=(familiesUsed[family]??0)+1;
-      issued.push({id:action.id,data:action.data??null,before,after:sha(board.frame),phase:sha(board.frames),family,strategy});
+      issued.push({id:action.id,data:action.data??null,before,after:sha(board.frame),phase:sha(board.frames),family,strategy,
+        ...(targetLevels>1?{level,levelsCompleted:board.levelsCompleted}:{})});
       if(recovery&&used()===budget.actions)agent.pause();
       return {observation:board,executionMs};
     },
   });
   try {
-    await agent.run(budget.actions);
+    let previous;
+    do {
+      previous=board.levelsCompleted;
+      await agent.run(budget.actions-used());
+    } while(targetLevels>1&&board.levelsCompleted>previous&&board.levelsCompleted<targetLevels
+      &&used()<budget.actions&&agent.snapshot.status==='paused');
     assert.ok(used()<=budget.actions);
     if (agent.snapshot.status==='error') throw Error(agent.snapshot.message);
-    return {won:board.levelsCompleted===1,actions:issued.length,reason:agent.snapshot.reason,
+    return {won:board.levelsCompleted===targetLevels,actions:issued.length,reason:agent.snapshot.reason,
       families:familiesUsed,trace:sha(recovery?[issued,recovered]:issued),issued,
+      ...(targetLevels>1?{levelsCompleted:board.levelsCompleted}:{}),
       ...(pixelEvidence?{pixelReturns}:{}),
       ...(recovery?{operations:used(),recoveries:recovered}: {})};
   } finally {
