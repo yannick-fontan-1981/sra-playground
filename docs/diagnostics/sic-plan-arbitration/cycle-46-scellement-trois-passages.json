@@ -1,0 +1,549 @@
+{
+  "budget": {
+    "actions": 108,
+    "activeTimeMs": 100000,
+    "source": "matched_comparison"
+  },
+  "rows": [
+    {
+      "interfaces": [
+        "gate",
+        "gate",
+        "platform"
+      ],
+      "game": 10,
+      "mirror": false,
+      "offset": 4,
+      "id": "gate-gate-platform-reuse",
+      "sequence": "reuse",
+      "kernel": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "proof": {
+        "normal": {
+          "steps": 45,
+          "visited": 936,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 248,
+          "excluded": 1
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 248,
+          "excluded": 1
+        },
+        "secondBeforeMiddle": {
+          "steps": null,
+          "visited": 1319,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 194,
+          "excluded": 2
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 454,
+          "excluded": 3
+        },
+        "thirdBeforeSecond": {
+          "steps": null,
+          "visited": 1319,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": null,
+          "visited": 1319,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": null,
+          "visited": 114,
+          "excluded": 3
+        }
+      }
+    },
+    {
+      "interfaces": [
+        "gate",
+        "gate",
+        "platform"
+      ],
+      "game": 10,
+      "mirror": false,
+      "offset": 4,
+      "id": "gate-gate-platform-independent",
+      "sequence": "independent",
+      "kernel": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "proof": {
+        "normal": {
+          "steps": 39,
+          "visited": 960,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 320,
+          "excluded": 4
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 320,
+          "excluded": 4
+        },
+        "secondBeforeMiddle": {
+          "steps": 43,
+          "visited": 2322,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 234,
+          "excluded": 6
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 314,
+          "excluded": 8
+        },
+        "thirdBeforeSecond": {
+          "steps": 39,
+          "visited": 1846,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": 45,
+          "visited": 2141,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": 39,
+          "visited": 960,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "interfaces": [
+        "gate",
+        "gate",
+        "platform"
+      ],
+      "game": 10,
+      "mirror": false,
+      "offset": 4,
+      "id": "gate-gate-platform-interleave",
+      "sequence": "interleave",
+      "kernel": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "proof": {
+        "normal": {
+          "steps": 41,
+          "visited": 1152,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 324,
+          "excluded": 2
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 324,
+          "excluded": 2
+        },
+        "secondBeforeMiddle": {
+          "steps": 45,
+          "visited": 3044,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 278,
+          "excluded": 7
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 562,
+          "excluded": 6
+        },
+        "thirdBeforeSecond": {
+          "steps": 41,
+          "visited": 2224,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": null,
+          "visited": 1853,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": null,
+          "visited": 314,
+          "excluded": 8
+        }
+      }
+    },
+    {
+      "interfaces": [
+        "piston",
+        "platform",
+        "gate"
+      ],
+      "game": 12,
+      "mirror": true,
+      "offset": 9,
+      "id": "piston-platform-gate-reuse",
+      "sequence": "reuse",
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "normal": {
+          "steps": 41,
+          "visited": 931,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 246,
+          "excluded": 1
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 246,
+          "excluded": 1
+        },
+        "secondBeforeMiddle": {
+          "steps": null,
+          "visited": 2422,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 192,
+          "excluded": 2
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 452,
+          "excluded": 3
+        },
+        "thirdBeforeSecond": {
+          "steps": null,
+          "visited": 2422,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": null,
+          "visited": 2422,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": null,
+          "visited": 112,
+          "excluded": 2
+        }
+      }
+    },
+    {
+      "interfaces": [
+        "piston",
+        "platform",
+        "gate"
+      ],
+      "game": 12,
+      "mirror": true,
+      "offset": 9,
+      "id": "piston-platform-gate-independent",
+      "sequence": "independent",
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "normal": {
+          "steps": 33,
+          "visited": 949,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 312,
+          "excluded": 4
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 312,
+          "excluded": 4
+        },
+        "secondBeforeMiddle": {
+          "steps": 37,
+          "visited": 2286,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 230,
+          "excluded": 6
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 310,
+          "excluded": 8
+        },
+        "thirdBeforeSecond": {
+          "steps": 33,
+          "visited": 1777,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": 41,
+          "visited": 2162,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": 33,
+          "visited": 949,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "interfaces": [
+        "piston",
+        "platform",
+        "gate"
+      ],
+      "game": 12,
+      "mirror": true,
+      "offset": 9,
+      "id": "piston-platform-gate-interleave",
+      "sequence": "interleave",
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "normal": {
+          "steps": 35,
+          "visited": 1145,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 320,
+          "excluded": 2
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 320,
+          "excluded": 2
+        },
+        "secondBeforeMiddle": {
+          "steps": 39,
+          "visited": 3022,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 276,
+          "excluded": 7
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 558,
+          "excluded": 6
+        },
+        "thirdBeforeSecond": {
+          "steps": 35,
+          "visited": 2167,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": null,
+          "visited": 3524,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": null,
+          "visited": 310,
+          "excluded": 6
+        }
+      }
+    },
+    {
+      "interfaces": [
+        "platform",
+        "gate",
+        "gate"
+      ],
+      "game": 12,
+      "mirror": false,
+      "offset": 2,
+      "id": "platform-gate-gate-reuse",
+      "sequence": "reuse",
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "normal": {
+          "steps": 42,
+          "visited": 936,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 248,
+          "excluded": 1
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 248,
+          "excluded": 1
+        },
+        "secondBeforeMiddle": {
+          "steps": null,
+          "visited": 2424,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 194,
+          "excluded": 2
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 454,
+          "excluded": 3
+        },
+        "thirdBeforeSecond": {
+          "steps": null,
+          "visited": 2424,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": null,
+          "visited": 2424,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": null,
+          "visited": 114,
+          "excluded": 2
+        }
+      }
+    },
+    {
+      "interfaces": [
+        "platform",
+        "gate",
+        "gate"
+      ],
+      "game": 12,
+      "mirror": false,
+      "offset": 2,
+      "id": "platform-gate-gate-independent",
+      "sequence": "independent",
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "normal": {
+          "steps": 32,
+          "visited": 798,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 316,
+          "excluded": 2
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 316,
+          "excluded": 2
+        },
+        "secondBeforeMiddle": {
+          "steps": 36,
+          "visited": 1852,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 194,
+          "excluded": 5
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 152,
+          "excluded": 6
+        },
+        "thirdBeforeSecond": {
+          "steps": 32,
+          "visited": 1194,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": 32,
+          "visited": 1194,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": 32,
+          "visited": 798,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "interfaces": [
+        "platform",
+        "gate",
+        "gate"
+      ],
+      "game": 12,
+      "mirror": false,
+      "offset": 2,
+      "id": "platform-gate-gate-interleave",
+      "sequence": "interleave",
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "normal": {
+          "steps": 36,
+          "visited": 1152,
+          "excluded": 0
+        },
+        "noRetainedLoad": {
+          "steps": null,
+          "visited": 324,
+          "excluded": 2
+        },
+        "noActiveSupport": {
+          "steps": null,
+          "visited": 324,
+          "excluded": 2
+        },
+        "secondBeforeMiddle": {
+          "steps": 40,
+          "visited": 3035,
+          "excluded": 0
+        },
+        "omitSecondPower": {
+          "steps": null,
+          "visited": 278,
+          "excluded": 7
+        },
+        "omitThirdPower": {
+          "steps": null,
+          "visited": 562,
+          "excluded": 6
+        },
+        "thirdBeforeSecond": {
+          "steps": 36,
+          "visited": 2177,
+          "excluded": 0
+        },
+        "thirdBeforeFirst": {
+          "steps": null,
+          "visited": 3552,
+          "excluded": 0
+        },
+        "keepFirstLoad": {
+          "steps": null,
+          "visited": 314,
+          "excluded": 6
+        }
+      }
+    }
+  ]
+}

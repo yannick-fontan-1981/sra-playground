@@ -1,0 +1,794 @@
+{
+  "officialSS10ThroughSS25Played": 0,
+  "candidate": "464810d5b4776e3eb655b9665c99366a101b2d87",
+  "reference": "720cd5e138e87545d3f00fff0205a51889542444",
+  "rows": [
+    {
+      "id": "gate-gate-platform-reuse",
+      "before": {
+        "id": "gate-gate-platform-reuse",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": false,
+        "operations": 108,
+        "recoveries": 1,
+        "reason": null,
+        "trace": "eed7c180977bb0d7f5bbd2003913bc2aeab117455891536f44b2b70c0ff59584",
+        "first": {
+          "firstPressed": 9,
+          "earlyRelease": 14,
+          "secondPressed": 25,
+          "thirdPressed": 33
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstSiteOccupied": false,
+          "secondSiteOccupied": false,
+          "thirdSiteOccupied": false,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": false
+        }
+      },
+      "after": {
+        "id": "gate-gate-platform-reuse",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": false,
+        "operations": 108,
+        "recoveries": 1,
+        "reason": null,
+        "trace": "eed7c180977bb0d7f5bbd2003913bc2aeab117455891536f44b2b70c0ff59584",
+        "first": {
+          "firstPressed": 9,
+          "earlyRelease": 14,
+          "secondPressed": 25,
+          "thirdPressed": 33
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstSiteOccupied": false,
+          "secondSiteOccupied": false,
+          "thirdSiteOccupied": false,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": false
+        }
+      },
+      "sameTrace": true
+    },
+    {
+      "id": "gate-gate-platform-independent",
+      "before": {
+        "id": "gate-gate-platform-independent",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 81,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "7ed92f1a9b07c21b57ed5b2bb26b9b42fc8ef21607c137a8686db14d6a0d315e",
+        "first": {
+          "secondPressed": 14,
+          "thirdPressed": 21,
+          "firstPressed": 45,
+          "firstConsumed": 48,
+          "secondConsumed": 50,
+          "secondSafe": 50,
+          "thirdSafe": 52,
+          "sharedRoomOpened": 55,
+          "earlyRelease": 57
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": true,
+          "secondRetainedAtThird": true
+        }
+      },
+      "after": {
+        "id": "gate-gate-platform-independent",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 65,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "4f3dd5a3cc39750838a9870b626149e2c883f448b298e173b4b304ced1c2dd7e",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 21,
+          "firstConsumed": 24,
+          "secondConsumed": 26,
+          "secondSafe": 26,
+          "earlyRelease": 30,
+          "thirdPressed": 35,
+          "thirdSafe": 38,
+          "sharedRoomOpened": 41
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": true,
+          "secondRetainedAtThird": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "gate-gate-platform-interleave",
+      "before": {
+        "id": "gate-gate-platform-interleave",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 93,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "77be35114825c6de809f48fecae119c018e23c8efba2e3c9b836b7ca3308c2b5",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 26,
+          "firstConsumed": 31,
+          "secondConsumed": 33,
+          "secondSafe": 33,
+          "earlyRelease": 45,
+          "thirdPressed": 57,
+          "thirdSafe": 60,
+          "sharedRoomOpened": 63
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": true
+        }
+      },
+      "after": {
+        "id": "gate-gate-platform-interleave",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 69,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "e9ae55b64dcb70c7b7369494b922f5ed60f270f88b7d4d090575502a8d5f1de6",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 21,
+          "firstConsumed": 24,
+          "secondConsumed": 29,
+          "secondSafe": 29,
+          "thirdPressed": 33,
+          "thirdSafe": 36,
+          "sharedRoomOpened": 39
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "piston-platform-gate-reuse",
+      "before": {
+        "id": "piston-platform-gate-reuse",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": false,
+        "operations": 108,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "c32f53e91facf9057e664120b2f37bd9b5a684fbcf850b74a6940895664e677e",
+        "first": {
+          "firstPressed": 8,
+          "earlyRelease": 11,
+          "secondPressed": 18,
+          "thirdPressed": 26
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstSiteOccupied": false,
+          "secondSiteOccupied": false,
+          "thirdSiteOccupied": false,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": false
+        }
+      },
+      "after": {
+        "id": "piston-platform-gate-reuse",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 76,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "5afa1e246fe5806294aa4f38263639a00e35c6d3821c32f2ceb8b916dcf2b321",
+        "first": {
+          "firstPressed": 8,
+          "firstConsumed": 10,
+          "secondPressed": 32,
+          "secondConsumed": 35,
+          "secondSafe": 35,
+          "thirdPressed": 38,
+          "thirdSafe": 41,
+          "sharedRoomOpened": 44
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": false
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "piston-platform-gate-independent",
+      "before": {
+        "id": "piston-platform-gate-independent",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": false,
+        "operations": 108,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "ae988f683e2016be21f5d855d20baf3c74170f2a45e86e48a6a6463755f8e842",
+        "first": {
+          "secondPressed": 14,
+          "thirdPressed": 21
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstSiteOccupied": false,
+          "secondSiteOccupied": false,
+          "thirdSiteOccupied": false,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": false
+        }
+      },
+      "after": {
+        "id": "piston-platform-gate-independent",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 64,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "74b14e32627437c8ee4d836ead5243e54a0e6aa7da717b2ab5005e539fd2bb67",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 21,
+          "firstConsumed": 23,
+          "secondConsumed": 25,
+          "secondSafe": 25,
+          "earlyRelease": 29,
+          "thirdPressed": 34,
+          "thirdSafe": 37,
+          "sharedRoomOpened": 40
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": true,
+          "secondRetainedAtThird": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "piston-platform-gate-interleave",
+      "before": {
+        "id": "piston-platform-gate-interleave",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 73,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "025982e950cf82c4e3d2abd4821c63448d924d916287c6b0529d09719f9fb9f0",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 26,
+          "firstConsumed": 28,
+          "secondConsumed": 33,
+          "secondSafe": 33,
+          "thirdPressed": 37,
+          "thirdSafe": 40,
+          "sharedRoomOpened": 43
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": true
+        }
+      },
+      "after": {
+        "id": "piston-platform-gate-interleave",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 68,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "e28af474180ff09fd3ee6722b1cc207f24eee62114c28e2495acb14b70ff35cd",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 21,
+          "firstConsumed": 23,
+          "secondConsumed": 28,
+          "secondSafe": 28,
+          "thirdPressed": 32,
+          "thirdSafe": 35,
+          "sharedRoomOpened": 38
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "platform-gate-gate-reuse",
+      "before": {
+        "id": "platform-gate-gate-reuse",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": false,
+        "operations": 108,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "a01e0ad6ba9206b652a84c098f6f4660d991fc05cda6881611c7ca823cbdb07f",
+        "first": {
+          "firstPressed": 73,
+          "earlyRelease": 94
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstSiteOccupied": false,
+          "secondSiteOccupied": false,
+          "thirdSiteOccupied": false,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": false
+        }
+      },
+      "after": {
+        "id": "platform-gate-gate-reuse",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": false,
+        "operations": 108,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "ad3547bce98e07897d98949a4eb202f2db3d68f7d98ce9ddadb445c3d5607850",
+        "first": {
+          "firstPressed": 73,
+          "firstConsumed": 76
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": false,
+          "thirdSiteOccupied": false,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": false
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "platform-gate-gate-independent",
+      "before": {
+        "id": "platform-gate-gate-independent",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": false,
+        "operations": 108,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "ec321eebf4444512258b2cde265fc63037dfc6309c335e0fb00e4843f468e440",
+        "first": {
+          "secondPressed": 14,
+          "thirdPressed": 21
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstSiteOccupied": false,
+          "secondSiteOccupied": false,
+          "thirdSiteOccupied": false,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": false
+        }
+      },
+      "after": {
+        "id": "platform-gate-gate-independent",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 55,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "391e4c17db7f4aecf7460b6103193e46c02cd586018c3bb5e81a67c060575e24",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 21,
+          "thirdPressed": 23,
+          "firstConsumed": 24,
+          "secondConsumed": 26,
+          "secondSafe": 26,
+          "thirdSafe": 30,
+          "sharedRoomOpened": 31,
+          "earlyRelease": 33
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": true,
+          "secondRetainedAtThird": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "platform-gate-gate-interleave",
+      "before": {
+        "id": "platform-gate-gate-interleave",
+        "engine": "720cd5e138e87545d3f00fff0205a51889542444",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 72,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "6cbcddb75cfb76f6de3652cdfb6881e628ef03412520d6dd670113a302323813",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 32,
+          "firstConsumed": 35,
+          "thirdPressed": 38,
+          "secondConsumed": 41,
+          "secondSafe": 41,
+          "thirdSafe": 43,
+          "sharedRoomOpened": 46
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": true
+        }
+      },
+      "after": {
+        "id": "platform-gate-gate-interleave",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 108,
+          "activeTimeMs": 100000,
+          "source": "matched_comparison"
+        },
+        "seal": "58ca4d1ab9ddf2046543b2544f6b121dac3c605016a52ee6e0a18a0f8492ce5c",
+        "won": true,
+        "operations": 65,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "909b6dbb4b8541351bcf0087881181b9fdec8265ad33df665f44b674da0af14c",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 21,
+          "firstConsumed": 24,
+          "secondConsumed": 29,
+          "secondSafe": 29,
+          "thirdPressed": 33,
+          "thirdSafe": 36,
+          "sharedRoomOpened": 39
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true,
+          "thirdSiteOccupied": true,
+          "firstRetainedAtThird": false,
+          "secondRetainedAtThird": true
+        }
+      },
+      "sameTrace": false
+    }
+  ],
+  "archiveSignatures": {
+    "newPairsSinceCycle45": 5,
+    "totalPairs": 831,
+    "historicalUnion": 30,
+    "completeProjectedSequences": 0,
+    "scope": "union_of_observed_archive_signatures_across_two_candidate_revisions"
+  },
+  "controls": [
+    {
+      "before": {
+        "id": "combined-shared-platform-distinct",
+        "engine": "e130b48d4b2fe2ce9fb6b111af5d07058ea90fdc",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+        "won": true,
+        "operations": 66,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "2f373e883acbf43a80c6e9089c9a382530854a77f22aed510d71effe89b78a9c",
+        "first": {
+          "secondPressed": 15,
+          "firstPressed": 34,
+          "firstConsumed": 37,
+          "secondConsumed": 44,
+          "sharedRoomOpened": 44,
+          "earlyRelease": 46
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstKeptWhenSecondUsed": true,
+          "otherLoadAtSecond": true
+        }
+      },
+      "after": {
+        "id": "combined-shared-platform-distinct",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+        "won": true,
+        "operations": 55,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "8e2883f379070ada7e177fa326e84a52124c8e12981136157e6780850dcc8047",
+        "first": {
+          "secondPressed": 15,
+          "firstPressed": 23,
+          "firstConsumed": 26,
+          "secondConsumed": 33,
+          "sharedRoomOpened": 33,
+          "earlyRelease": 35
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstKeptWhenSecondUsed": true,
+          "otherLoadAtSecond": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "before": {
+        "id": "shared-door-same",
+        "engine": "e130b48d4b2fe2ce9fb6b111af5d07058ea90fdc",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 68,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "42e0a07eb5c0eb817313143b9cbeb4b17944b6c2d0032764aed6aa75981361da",
+        "first": {
+          "firstPressed": 26,
+          "firstConsumed": 29,
+          "secondPressed": 34,
+          "secondConsumed": 40,
+          "sharedRoomOpened": 40
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "inactiveBranchStayed": false,
+          "firstSiteOccupied": true,
+          "reusedAtSecond": true
+        }
+      },
+      "after": {
+        "id": "shared-door-same",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 61,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "8e21909bc4b211561c06daff0afc662b148f235160bef0d7f008645a44fd0828",
+        "first": {
+          "firstPressed": 21,
+          "firstConsumed": 24,
+          "secondPressed": 27,
+          "secondConsumed": 33,
+          "sharedRoomOpened": 33
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "inactiveBranchStayed": false,
+          "firstSiteOccupied": true,
+          "reusedAtSecond": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "before": {
+        "id": "shared-piston-same",
+        "engine": "e130b48d4b2fe2ce9fb6b111af5d07058ea90fdc",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 67,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "1951b944ce5883312fb20d5c89fbe00aa494a6a9a21cf29017b649a96c6678eb",
+        "first": {
+          "firstPressed": 26,
+          "firstConsumed": 28,
+          "secondPressed": 33,
+          "secondConsumed": 39,
+          "sharedRoomOpened": 39
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "inactiveBranchStayed": false,
+          "firstSiteOccupied": true,
+          "reusedAtSecond": true
+        }
+      },
+      "after": {
+        "id": "shared-piston-same",
+        "engine": "464810d5b4776e3eb655b9665c99366a101b2d87",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 60,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "da882b351f1074d1c310fe289ab9cde189058a6b5832c1656b5023347b878e4e",
+        "first": {
+          "firstPressed": 21,
+          "firstConsumed": 23,
+          "secondPressed": 26,
+          "secondConsumed": 32,
+          "sharedRoomOpened": 32
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "inactiveBranchStayed": false,
+          "firstSiteOccupied": true,
+          "reusedAtSecond": true
+        }
+      },
+      "sameTrace": false
+    }
+  ],
+  "typecheckErrors": 0,
+  "targetedTestsPassed": 7
+}

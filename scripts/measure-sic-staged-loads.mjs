@@ -8,8 +8,9 @@ import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 
 const [mode, output, input, caseId, engine, profilePath] = process.argv.slice(2);
 assert.ok(output && ['seal', 'seal-independent', 'seal-shared-twins', 'seal-routed-twins',
-  'seal-combined-twins', 'seal-platform-second', 'native', 'audit-necessity', 'audit-sources'].includes(mode));
+  'seal-combined-twins', 'seal-platform-second', 'seal-three-passages', 'native', 'audit-necessity', 'audit-sources'].includes(mode));
 const budget={actions:80,activeTimeMs:70000,source:'matched_comparison'};
+const chainBudget={actions:108,activeTimeMs:100000,source:'matched_comparison'};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const save=value=>writeFile(output,JSON.stringify(value,null,2)+'\n');
 const cases=[
@@ -40,6 +41,70 @@ const combinedTwinCases=sharedTwinCases.map(row=>({
 const platformSecondCases=sharedTwinCases.filter(row=>row.branch==='distinct').map(row=>({
   ...row,id:row.interface+'-then-platform',routing:'detour',secondInterface:'platform',offset:(row.offset+1)%16,
 }));
+const chainedCases=[
+  {interfaces:['gate','gate','platform'],game:10,mirror:false,offset:4},
+  {interfaces:['piston','platform','gate'],game:12,mirror:true,offset:9},
+  {interfaces:['platform','gate','gate'],game:12,mirror:false,offset:2},
+].flatMap(row=>['reuse','independent','interleave'].map(sequence=>({
+  ...row,id:row.interfaces.join('-')+'-'+sequence,sequence,
+})));
+
+function stagedChain(row,roles){
+  const layout=Array.from({length:20},()=>Array(20).fill('#'));
+  const at=(x,y)=>({x:row.mirror?19-x:x,y});
+  const mark=(x,y,glyph='.')=>{layout[y][at(x,y).x]=glyph;};
+  const recipient=roles.find(role=>role!=='warrior');
+  assert.ok(roles.length===2&&recipient&&row.interfaces.length===3);
+  const reuse=row.sequence==='reuse', independent=row.sequence==='independent';
+  const last=independent?3:reuse?7:5;
+  for(let x=1;x<=last;x++)mark(x,2);
+  for(let y=3;y<=10;y++)mark(1,y);
+  if(!reuse){
+    for(let x=1;x<=3;x++)mark(x,4);
+    mark(2,4,'o');
+  }
+  if(independent){
+    for(let x=1;x<=3;x++)mark(x,6);
+    mark(2,6,'o');
+  }
+  for(let x=1;x<=12;x++)mark(x,10);
+  mark(12,9);
+  for(let x=4;x<=13;x++)mark(x,8);
+  mark(1,2,'W');
+  mark(2,2,'o');
+  mark(4,8,roleGlyph[recipient]);
+  mark(11,8,'g');
+  mark(13,8,'g');
+
+  const second=reuse?at(5,2):at(3,4), third=independent?at(3,6):at(last,2);
+  const circuits=[
+    {id:'first',color:10,buttons:[at(2,2),at(3,2)]},
+    {id:'second',color:12,buttons:reuse?[at(4,2),second]:[second]},
+    {id:'third',color:14,buttons:[third]},
+    {id:'join',color:11,buttons:[at(11,8)]},
+  ];
+  const inward=row.mirror?'E':'W',outward=row.mirror?'W':'E';
+  const gates=[{circuit:'join',at:at(11,10),direction:inward,closedWhen:'released'}], platforms=[];
+  row.interfaces.forEach((mechanism,index)=>{
+    const x=5+2*index,circuit=circuits[index].id;
+    if(mechanism==='platform'){
+      mark(x,8,'~');
+      platforms.push({circuit,at:at(x,8),activeWhen:'pressed'});
+    }else{
+      gates.push({circuit,at:at(x,8),direction:inward,closedWhen:'released'});
+      if(mechanism==='piston')gates.push({circuit,at:at(x-1,8),direction:outward,closedWhen:'pressed'});
+    }
+  });
+  const spec={id:row.id,title:'Trois passages et une chambre commune',
+    rows:layout.map(cells=>cells.join('')),circuits,gates,platforms};
+  return {spec,recipient,load:[at(2,2),at(3,2),second],third,afterSecond:at(8,8),afterThird:at(10,8),
+    middle:at(6,8),end:at(11,8),requireSecondSurface:row.interfaces[1]==='platform'};
+}
+
+function fixtureFor(row,roles){
+  if(row.sequence)return stagedChain(row,roles);
+  return row.branch?sharedTwin(row,roles):fixture(row,roles);
+}
 
 function sharedTwin(row,roles){
   const layout=Array.from({length:20},()=>Array(20).fill('#'));
@@ -187,22 +252,23 @@ function physicalProof(core,fixture,variant){
 function shortestPhysicalWin(core,test,restriction,ignoreUnusableFacing=false){
   const model=core.compileLevel(test.spec);
   const initial=core.initialState(model);
-  const queue=[{state:initial,depth:0,reachedMiddle:false,activatedSecondEarly:false}];
+  const queue=[{state:initial,depth:0,reachedMiddle:false,reachedAfterSecond:false,activatedEarly:false}];
+  const early=restriction.startsWith('require-early-');
   if(ignoreUnusableFacing)assert.equal(model.mirrors.length,0);
   const key=entry=>{
     const state=entry.state;
     // Without mirrors, facing and refusal change the view but never the next physical effect.
     const physical=ignoreUnusableFacing?{...state,failed:false,
       heroes:state.heroes.map(actor=>({...actor,facing:null}))}:state;
-    return JSON.stringify(physical)+(restriction==='require-early-second'
-      ?JSON.stringify([entry.reachedMiddle,entry.activatedSecondEarly]):'');
+    return JSON.stringify(physical)+(early
+      ?JSON.stringify([entry.reachedMiddle,entry.reachedAfterSecond,entry.activatedEarly]):'');
   };
   const visited=new Set([key(queue[0])]);
   let excluded=0;
   for(let i=0;i<queue.length;i++){
-    const {state,depth,reachedMiddle,activatedSecondEarly}=queue[i];
+    const {state,depth,reachedMiddle,reachedAfterSecond,activatedEarly}=queue[i];
     if(state.complete){
-      if(restriction!=='require-early-second'||activatedSecondEarly)
+      if(!early||activatedEarly)
         return {steps:depth,visited:visited.size,excluded};
       continue;
     }
@@ -219,6 +285,7 @@ function shortestPhysicalWin(core,test,restriction,ignoreUnusableFacing=false){
       const before=state.heroes.find(actor=>actor.kind===test.recipient).at;
       const after=next.heroes.find(actor=>actor.kind===test.recipient).at;
       const enteredMiddle=!same(before,test.middle)&&same(after,test.middle);
+      const enteredAfterSecond=test.afterSecond&&!same(before,test.afterSecond)&&same(after,test.afterSecond);
       const supportActive=core.circuitPressed(model,next,'first');
       const heldByLoad=core.circuitPressed(model,state,'first')
         &&[state,next].every(scene=>scene.stones.some(stone=>same(stone,test.load[1])));
@@ -226,7 +293,8 @@ function shortestPhysicalWin(core,test,restriction,ignoreUnusableFacing=false){
         &&!state.stones.some(stone=>same(stone,test.turnTo))&&next.stones.some(stone=>same(stone,test.turnTo));
       const enteredDetour=restriction==='omit-public-detour'&&!same(before,test.waypoint)&&same(after,test.waypoint);
       const poweredSecond=restriction==='omit-second-power'&&core.circuitPressed(model,next,'second');
-      if(movedAroundTurn||enteredDetour||poweredSecond){
+      const poweredThird=restriction==='omit-third-power'&&core.circuitPressed(model,next,'third');
+      if(movedAroundTurn||enteredDetour||poweredSecond||poweredThird){
         excluded++;
         continue;
       }
@@ -240,9 +308,13 @@ function shortestPhysicalWin(core,test,restriction,ignoreUnusableFacing=false){
         excluded++;
         continue;
       }
+      const thirdEarly=restriction==='require-early-third'&& !reachedAfterSecond&&!enteredAfterSecond
+        ||restriction==='require-early-third-before-first'&&!reachedMiddle&&!enteredMiddle;
+      const secondEarly=restriction==='require-early-second'&&!reachedMiddle&&!enteredMiddle;
       const entry={state:next,depth:depth+1,reachedMiddle:reachedMiddle||enteredMiddle,
-        activatedSecondEarly:activatedSecondEarly||(!reachedMiddle&&!enteredMiddle
-          &&core.circuitPressed(model,next,'second'))};
+        reachedAfterSecond:reachedAfterSecond||Boolean(enteredAfterSecond),
+        activatedEarly:activatedEarly||Boolean(thirdEarly&&core.circuitPressed(model,next,'third')
+          ||secondEarly&&core.circuitPressed(model,next,'second'))};
       const fingerprint=key(entry);
       if(visited.has(fingerprint))continue;
       visited.add(fingerprint);
@@ -253,12 +325,14 @@ function shortestPhysicalWin(core,test,restriction,ignoreUnusableFacing=false){
 }
 
 function auditNecessity(core,test,shared){
-  const run=restriction=>shortestPhysicalWin(core,test,restriction,shared);
-  return {normal:run(null),noRetainedLoad:run('no-retained-load'),
+  const run=(restriction='')=>shortestPhysicalWin(core,test,restriction,shared);
+  return {normal:run(),noRetainedLoad:run('no-retained-load'),
     noActiveSupport:run('no-active-support'),secondBeforeMiddle:run('require-early-second'),
     ...(test.turnFrom?{omitLoadTurn:run('omit-load-turn')}:{}),
     ...(test.waypoint?{omitPublicDetour:run('omit-public-detour')}:{}),
-    ...(test.requireSecondSurface?{omitSecondPower:run('omit-second-power')}:{}),
+    ...(test.requireSecondSurface||test.third?{omitSecondPower:run('omit-second-power')}:{}),
+    ...(test.third?{omitThirdPower:run('omit-third-power'),thirdBeforeSecond:run('require-early-third'),
+      thirdBeforeFirst:run('require-early-third-before-first')}:{}),
     ...(shared?{keepFirstLoad:run('keep-first-load')}:{})};
 }
 
@@ -312,18 +386,36 @@ if(mode==='audit-sources'){
   await save(result);
   const {gained,...summary}=result;
   console.log(JSON.stringify({...summary,gainedLevels:gained.length}));
-}else if(['seal-shared-twins','seal-routed-twins','seal-combined-twins','seal-platform-second'].includes(mode)){
+}else if(['seal-shared-twins','seal-routed-twins','seal-combined-twins','seal-platform-second','seal-three-passages'].includes(mode)){
   const rows=[];
   const arenaCases=mode==='seal-routed-twins'?routedTwinCases:mode==='seal-combined-twins'?combinedTwinCases:
-    mode==='seal-platform-second'?platformSecondCases:sharedTwinCases;
+    mode==='seal-platform-second'?platformSecondCases:mode==='seal-three-passages'?chainedCases:sharedTwinCases;
+  const selectedBudget=mode==='seal-three-passages'?chainBudget:budget;
   for(const row of arenaCases){
     const {core,roles,digest:kernel}=await originalRuleKernel(row.game);
-    const arena=sharedTwin(row,roles);
+    const arena=fixtureFor(row,roles);
     const proof=auditNecessity(core,arena,true);
-    assert.ok(Number.isInteger(proof.normal.steps)&&proof.normal.steps<=budget.actions);
+    assert.ok(Number.isInteger(proof.normal.steps)&&proof.normal.steps<=selectedBudget.actions);
     assert.equal(proof.noRetainedLoad.steps,null);
     assert.equal(proof.noActiveSupport.steps,null);
-    if(row.branch==='same'){
+    if(row.sequence){
+      assert.equal(proof.omitThirdPower.steps,null);
+      assert.equal(proof.omitSecondPower.steps,null);
+      if(row.sequence==='reuse'){
+        assert.equal(proof.secondBeforeMiddle.steps,null);
+        assert.equal(proof.thirdBeforeSecond.steps,null);
+      }else{
+        assert.ok(Number.isInteger(proof.secondBeforeMiddle.steps));
+        assert.ok(Number.isInteger(proof.thirdBeforeSecond.steps));
+      }
+      if(row.sequence==='independent'){
+        assert.equal(proof.keepFirstLoad.steps,proof.normal.steps);
+        assert.ok(Number.isInteger(proof.thirdBeforeFirst.steps));
+      }else{
+        assert.equal(proof.keepFirstLoad.steps,null);
+        assert.equal(proof.thirdBeforeFirst.steps,null);
+      }
+    }else if(row.branch==='same'){
       assert.equal(proof.keepFirstLoad.steps,null);
       assert.equal(proof.secondBeforeMiddle.steps,null);
     }else{
@@ -335,7 +427,7 @@ if(mode==='audit-sources'){
     if(proof.omitSecondPower)assert.equal(proof.omitSecondPower.steps,null);
     rows.push({...row,kernel,proof});
   }
-  await save({budget,rows});
+  await save({budget:selectedBudget,rows});
   console.log(JSON.stringify(rows.map(({id,proof})=>({id,...Object.fromEntries(
     Object.entries(proof).map(([key,result])=>[key,result.steps]))}))));
 }else if(mode==='audit-necessity'){
@@ -344,8 +436,8 @@ if(mode==='audit-sources'){
   for(const row of JSON.parse(raw).rows){
     const {core,roles,digest:kernel}=await originalRuleKernel(row.game);
     assert.equal(row.kernel,kernel);
-    const test=row.branch?sharedTwin(row,roles):fixture(row,roles);
-    results.push({id:row.id,...auditNecessity(core,test,!!row.branch)});
+    const test=fixtureFor(row,roles);
+    results.push({id:row.id,...auditNecessity(core,test,Boolean(row.branch||row.sequence))});
   }
   await save({seal:digest(raw),results});
   console.log(JSON.stringify(results.map(({id,normal,noRetainedLoad,noActiveSupport,secondBeforeMiddle})=>({
@@ -367,14 +459,15 @@ if(mode==='audit-sources'){
   assert.ok(row);
   const {core,roles,Session,digest:kernel}=await originalRuleKernel(row.game);
   assert.equal(row.kernel,kernel);
-  const test=row.branch?sharedTwin(row,roles):fixture(row,roles);
+  const test=fixtureFor(row,roles);
+  const selectedBudget=row.sequence?chainBudget:budget;
   const open=openSyntheticWorld(Session,test.spec);
   const recolor=frame=>frame.map(line=>line.map(ink=>(ink+row.offset)%16));
   const observe=board=>({...board,frame:recolor(board.frame),frames:board.frames.map(recolor),
     palette:board.palette?.map((_,i)=>board.palette[(i-row.offset+16)%16])});
   const world={observe:()=>observe(open.observe()),step:(id,data)=>observe(open.step(id,data)),
     undo:()=>observe(open.undo()),reset:()=>observe(open.reset())};
-  const result=await executePublicWorld(world,await loadNative(engine),budget,{recovery:true});
+  const result=await executePublicWorld(world,await loadNative(engine),selectedBudget,{recovery:true});
   const model=core.compileLevel(test.spec);
   const observerCore={ ...core, renderWorld:(world,state)=>recolor(core.renderWorld(world,state)) };
   const first={};
@@ -383,8 +476,13 @@ if(mode==='audit-sources'){
     if(core.circuitPressed(model,after,'first'))first.firstPressed??=turn;
     if(same(actor.at,test.middle))first.firstConsumed??=turn;
     if(core.circuitPressed(model,after,'second'))first.secondPressed??=turn;
-    if(same(actor.at,test.end))first.secondConsumed??=turn;
-    if(row.branch&&core.circuitPressed(model,after,'join'))first.sharedRoomOpened??=turn;
+    if(same(actor.at,test.afterSecond??test.end))first.secondConsumed??=turn;
+    if((row.branch||row.sequence)&&core.circuitPressed(model,after,'join'))first.sharedRoomOpened??=turn;
+    if(test.third){
+      if(same(actor.at,test.afterSecond))first.secondSafe??=turn;
+      if(core.circuitPressed(model,after,'third'))first.thirdPressed??=turn;
+      if(same(actor.at,test.afterThird))first.thirdSafe??=turn;
+    }
     if(core.circuitPressed(model,before,'first')&&!core.circuitPressed(model,after,'first')&&!same(actor.at,test.middle))
       first.earlyRelease??=turn;
   }});
@@ -392,11 +490,21 @@ if(mode==='audit-sources'){
   const middle=20*test.middle.y+test.middle.x;
   const end=20*test.end.y+test.end.x;
   const passage=inspect.findIndex(state=>state.held.includes('first')&&state.recipient===middle);
-  const final=inspect.findIndex((state,i)=>i>passage&&state.held.includes('second')&&state.recipient===end);
   const stoneAt=({x,y})=>20*y+x;
+  const secondExit=test.afterSecond?stoneAt(test.afterSecond):end;
+  const final=inspect.findIndex((state,i)=>i>passage&&state.held.includes('second')&&state.recipient===secondExit);
+  const thirdExit=test.afterThird?stoneAt(test.afterThird):undefined;
+  const thirdPassage=thirdExit===undefined?-1:
+    inspect.findIndex((state,i)=>i>final&&state.held.includes('third')&&state.recipient===thirdExit);
   const stoneStates=analysis.states.map(state=>state.materials.stones);
   const lastStones=stoneStates.at(-1);
-  const materialBinding=row.branch==='same'
+  const materialBinding=row.sequence
+    ?{firstSiteOccupied:passage>=0&&stoneStates[passage].includes(stoneAt(test.load[1])),
+      secondSiteOccupied:final>=0&&stoneStates[final].includes(stoneAt(test.load[2])),
+      thirdSiteOccupied:thirdPassage>=0&&stoneStates[thirdPassage].includes(stoneAt(test.third)),
+      firstRetainedAtThird:thirdPassage>=0&&stoneStates[thirdPassage].includes(stoneAt(test.load[1])),
+      secondRetainedAtThird:thirdPassage>=0&&stoneStates[thirdPassage].includes(stoneAt(test.load[2]))}
+    :row.branch==='same'
     ?{inactiveBranchStayed:stoneStates.every(stones=>stones.includes(stoneAt(test.alternateStone))),
       firstSiteOccupied:passage>=0&&stoneStates[passage].includes(stoneAt(test.load[1])),
       reusedAtSecond:final>=0&&stoneStates[final].includes(stoneAt(test.load[2]))}
@@ -408,8 +516,9 @@ if(mode==='audit-sources'){
     :{spectatorStayed:stoneStates.every(stones=>stones.length===2&&stones.includes(stoneAt(test.inactiveLoad))),
       firstSiteOccupied:passage>=0&&stoneStates[passage].includes(stoneAt(test.load[1])),
       secondSiteOccupied:final>=0&&stoneStates[final].includes(stoneAt(test.load[2]))};
-  const receipt={id:row.id,engine,budget,seal:digest(raw),won:result.won,operations:result.operations,
-    recoveries:result.recoveries.length,reason:result.reason,trace:result.trace,first,certifiedOrder:passage>=0&&final>passage,
+  const receipt={id:row.id,engine,budget:selectedBudget,seal:digest(raw),won:result.won,operations:result.operations,
+    recoveries:result.recoveries.length,reason:result.reason,trace:result.trace,first,
+    certifiedOrder:passage>=0&&final>passage&&(!test.third||thirdPassage>final),
     materialBinding};
   await save(receipt);
   if(profilePath&&receipt.won)

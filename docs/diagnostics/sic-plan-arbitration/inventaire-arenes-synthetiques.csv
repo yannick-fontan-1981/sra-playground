@@ -1,0 +1,829 @@
+﻿cycle,lot,identifiant_ou_adresse,nom,qualification_ou_variante,source
+13,Mondes physiques et lois de pression,floor/free/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/free/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/free/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/single-shared/pressed/pressed/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/single-shared/pressed/pressed/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/single-shared/pressed/pressed/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/single-shared/released/released/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/single-shared/released/released/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/single-shared/released/released/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/double-shared/pressed/pressed/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/double-shared/pressed/pressed/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/double-shared/pressed/pressed/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/double-shared/released/released/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/double-shared/released/released/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/double-shared/released/released/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/pressed/pressed/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/pressed/pressed/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/pressed/pressed/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/pressed/released/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/pressed/released/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/pressed/released/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/released/pressed/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/released/pressed/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/released/pressed/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/released/released/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/released/released/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,floor/separate/released/released/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/free/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/free/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/free/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/single-shared/pressed/pressed/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/single-shared/pressed/pressed/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/single-shared/pressed/pressed/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/single-shared/released/released/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/single-shared/released/released/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/single-shared/released/released/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/double-shared/pressed/pressed/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/double-shared/pressed/pressed/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/double-shared/pressed/pressed/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/double-shared/released/released/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/double-shared/released/released/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/double-shared/released/released/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/pressed/pressed/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/pressed/pressed/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/pressed/pressed/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/pressed/released/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/pressed/released/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/pressed/released/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/released/pressed/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/released/pressed/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/released/pressed/2,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/released/released/0,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/released/released/1,Laboratory,,cycle-13-mondes-physiques.md
+13,Mondes physiques et lois de pression,water/separate/released/released/2,Laboratory,,cycle-13-mondes-physiques.md
+17,"Banc pression, passage et relève",aura-relay/WB/normal,Chant et destination verrouillée,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",relay/WTZ/normal,Relève par poids,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",relay/WTZB/normal,Relève par poids,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",relay/WTZBM/normal,Relève par poids,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-aura/WB/miroir,Pression par le chant,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-aura/TB/normal,Pression par le chant,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-aura/ZB/miroir,Pression par le chant,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-aura/BM/normal,Pression par le chant,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-weights/WTZ/miroir,Transfert de relève,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-weights/WTZB/miroir,Transfert de relève,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-weights/WTZBM/miroir,Transfert de relève,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-split/WTZ/miroir,Deux circuits distincts,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-split/WTZB/miroir,Deux circuits distincts,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-split/WTZBM/miroir,Deux circuits distincts,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-groups/WTB/normal,Maintien durant plusieurs traversées,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-groups/WTZB/miroir,Maintien durant plusieurs traversées,,cycle-17-pression-passage-releve.md
+17,"Banc pression, passage et relève",reserve-groups/WTZBM/normal,Maintien durant plusieurs traversées,,cycle-17-pression-passage-releve.md
+19,Candidats aux salles partagées,gate-WT,Arène commune,common_pressure / WT,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,platform-WT,Arène commune,conditional_crossing / WT,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,gate-WM,Arène commune,common_pressure / WM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,platform-WM,Arène commune,conditional_crossing / WM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,gate-WB,Arène commune,common_pressure / WB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,platform-WB,Arène commune,conditional_crossing / WB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,gate-WZ,Arène commune,common_pressure / WZ,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,platform-WZ,Arène commune,conditional_crossing / WZ,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,gate-WTB,Arène commune,common_pressure / WTB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,platform-WTB,Arène commune,conditional_crossing / WTB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,pressure-WTZM,Arène commune,common_pressure / WTZM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,reflect-TM,Arène commune,prepare_reflection / TM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,reflect-TB,Arène commune,prepare_reflection / TB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,reflect-TZ,Arène commune,prepare_reflection / TZ,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,reflect-BM,Arène commune,prepare_reflection / BM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,reflect-TBM,Arène commune,prepare_reflection / TBM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,reflect-TBMZ,Arène commune,prepare_reflection / TBMZ,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,reflect-aligned,Arène commune,prepare_reflection / TM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,relocate-WB,Arène commune,relocate_support / WB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,relocate-TB,Arène commune,relocate_support / TB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,relocate-WBM,Arène commune,relocate_support / WBM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,relocate-WBZ,Arène commune,relocate_support / WBZ,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,relocate-WTB,Arène commune,relocate_support / WTB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,release-TZ-0,Arène commune,press_and_release / TZ,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,release-TZ-1,Arène commune,press_and_release / TZ,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,release-TZB-0,Arène commune,press_and_release / TZB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,release-TZB-1,Arène commune,press_and_release / TZB,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,two-cuts-TM,Arène commune,two_water_cuts / TM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,two-cuts-TWM,Arène commune,two_water_cuts / TWM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,two-cuts-TZWM,Arène commune,two_water_cuts / TZWM,cycle-19-arenes-communes.md
+19,Candidats aux salles partagées,release-crowded,Arène commune,press_and_release / WTZM,cycle-19-arenes-communes.md
+21,Références natives antérieures,gate-WM,,,cycle-21-recu-couverture.json
+21,Références natives antérieures,platform-WM,,,cycle-21-recu-couverture.json
+21,Références natives antérieures,reflect-TM,,,cycle-21-recu-couverture.json
+21,Références natives antérieures,relocate-TB,,,cycle-21-recu-couverture.json
+21,Références natives antérieures,two-cuts-TM,,,cycle-21-recu-couverture.json
+21,Références natives antérieures,release-crowded,,,cycle-21-recu-couverture.json
+21,Références natives antérieures,wiring-pressure,,,cycle-21-recu-couverture.json
+21,Références natives antérieures,wiring-other,,,cycle-21-recu-couverture.json
+21,Réserve native de conditions composées,network-2-1.2.3.3-19-ray-extended-4,,,cycle-21-recu-couverture.json
+21,Réserve native de conditions composées,network-3-1.2.5.7-92-bridge-extended-11,,,cycle-21-recu-couverture.json
+21,Réserve native de conditions composées,network-3-2.3.4.7-75-open-extended-5,,,cycle-21-recu-couverture.json
+21,Réserve native de conditions composées,network-4-3.6.9.15-340-ray-extended-3,,,cycle-21-recu-couverture.json
+22,Qualification physique des compositions à branches,temporary-M,,ray-and-temporary-support,cycle-22-recu-contrastes.json
+22,Qualification physique des compositions à branches,piston-M,,ray-and-piston-cascade,cycle-22-recu-contrastes.json
+22,Qualification physique des compositions à branches,temporary-Z,,ray-and-temporary-support,cycle-22-recu-contrastes.json
+22,Qualification physique des compositions à branches,piston-Z,,ray-and-piston-cascade,cycle-22-recu-contrastes.json
+22,Qualification physique des compositions à branches,temporary-W,,ray-and-temporary-support,cycle-22-recu-contrastes.json
+22,Qualification physique des compositions à branches,piston-W,,ray-and-piston-cascade,cycle-22-recu-contrastes.json
+22,Qualification physique des compositions à branches,mobile-W,,mobile-support-and-retained-load,cycle-22-recu-contrastes.json
+22,Qualification physique des compositions à branches,mobile-T,,mobile-support-and-retained-load,cycle-22-recu-contrastes.json
+22,Qualification physique des compositions à branches,mobile-M,,mobile-support-and-retained-load,cycle-22-recu-contrastes.json
+23,Réserve pixels et mécanismes,pivot-M,Déplacer le rayon,relocate-a-reflector,cycle-23-recu-pixels.json
+23,Réserve pixels et mécanismes,pivot-Z,Déplacer le rayon,relocate-a-reflector,cycle-23-recu-pixels.json
+23,Réserve pixels et mécanismes,pivot-T,Déplacer le rayon,relocate-a-reflector,cycle-23-recu-pixels.json
+23,Réserve pixels et mécanismes,binding-M,Réemployer le matériau,reinterpret-projectable-material,cycle-23-recu-pixels.json
+23,Réserve pixels et mécanismes,binding-T,Réemployer le matériau,reinterpret-projectable-material,cycle-23-recu-pixels.json
+23,Réserve pixels et mécanismes,binding-Z,Réemployer le matériau,reinterpret-projectable-material,cycle-23-recu-pixels.json
+23,Réserve pixels et mécanismes,support-W,Déplacer l’appui,move-a-walkable-surface,cycle-23-recu-pixels.json
+23,Réserve pixels et mécanismes,support-T,Déplacer l’appui,move-a-walkable-surface,cycle-23-recu-pixels.json
+23,Réserve pixels et mécanismes,support-M,Déplacer l’appui,move-a-walkable-surface,cycle-23-recu-pixels.json
+24,Chaînes d’appui,temporary-M,,ray-and-temporary-support,cycle-24-recu-appui.json
+24,Chaînes d’appui,piston-M,,ray-and-piston-cascade,cycle-24-recu-appui.json
+24,Chaînes d’appui,temporary-Z,,ray-and-temporary-support,cycle-24-recu-appui.json
+24,Chaînes d’appui,piston-Z,,ray-and-piston-cascade,cycle-24-recu-appui.json
+24,Chaînes d’appui,temporary-W,,ray-and-temporary-support,cycle-24-recu-appui.json
+24,Chaînes d’appui,piston-W,,ray-and-piston-cascade,cycle-24-recu-appui.json
+24,Chaînes d’appui,mobile-W,,mobile-support-and-retained-load,cycle-24-recu-appui.json
+24,Chaînes d’appui,mobile-T,,mobile-support-and-retained-load,cycle-24-recu-appui.json
+24,Chaînes d’appui,mobile-M,,mobile-support-and-retained-load,cycle-24-recu-appui.json
+25,Circuits masqués,temporary-M,,ray-and-temporary-support,cycle-25-recu-circuits.json
+25,Circuits masqués,piston-M,,ray-and-piston-cascade,cycle-25-recu-circuits.json
+25,Circuits masqués,temporary-Z,,ray-and-temporary-support,cycle-25-recu-circuits.json
+25,Circuits masqués,piston-Z,,ray-and-piston-cascade,cycle-25-recu-circuits.json
+25,Circuits masqués,temporary-W,,ray-and-temporary-support,cycle-25-recu-circuits.json
+25,Circuits masqués,piston-W,,ray-and-piston-cascade,cycle-25-recu-circuits.json
+25,Circuits masqués,mobile-W,,mobile-support-and-retained-load,cycle-25-recu-circuits.json
+25,Circuits masqués,mobile-T,,mobile-support-and-retained-load,cycle-25-recu-circuits.json
+25,Circuits masqués,mobile-M,,mobile-support-and-retained-load,cycle-25-recu-circuits.json
+26,Corps et appuis superposés,temporary-M,,ray-and-temporary-support,cycle-26-recu-appuis.json
+26,Corps et appuis superposés,piston-M,,ray-and-piston-cascade,cycle-26-recu-appuis.json
+26,Corps et appuis superposés,temporary-Z,,ray-and-temporary-support,cycle-26-recu-appuis.json
+26,Corps et appuis superposés,piston-Z,,ray-and-piston-cascade,cycle-26-recu-appuis.json
+26,Corps et appuis superposés,temporary-W,,ray-and-temporary-support,cycle-26-recu-appuis.json
+26,Corps et appuis superposés,piston-W,,ray-and-piston-cascade,cycle-26-recu-appuis.json
+26,Corps et appuis superposés,mobile-W,,mobile-support-and-retained-load,cycle-26-recu-appuis.json
+26,Corps et appuis superposés,mobile-T,,mobile-support-and-retained-load,cycle-26-recu-appuis.json
+26,Corps et appuis superposés,mobile-M,,mobile-support-and-retained-load,cycle-26-recu-appuis.json
+27,Réserve composite,exchange-supply-W,,exchange_supplies_crossing,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,exchange-supply-M,,exchange_supplies_crossing,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,exchange-threat-3,,exchange_relocates_threat,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,exchange-threat-4,,exchange_relocates_threat,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,exchange-threat-5,,exchange_relocates_threat,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,two-conditions-M,,two_conditions_control_lease,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,two-conditions-T,,two_conditions_control_lease,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,network-3-1.3.5.6-64-bridge-extended-3,,3:overlap:bridge:persistent-and-conditional,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,network-3-3.5.6.7-11-bridge-extended-6,,3:overlap:bridge:persistent-and-conditional,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,network-4-1.7.9.11-556-ray-extended-12,,4:nested:ray:persistent-and-conditional,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,network-4-6.12.13.15-58-ray-extended-12,,4:nested:ray:persistent-and-conditional,cycle-27-scellement-corpus-composite.json
+27,Réserve composite,network-5-7.9.18.28-1670-ray-extended-10,,5:overlap:ray:persistent-and-conditional,cycle-27-scellement-corpus-composite.json
+28,Composition des raisonnements,single-0,,single,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,single-1,,single,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,parallel-0,,parallel,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,parallel-1,,parallel,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,chain-0,,rival>rival>rival>single/000,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,chain-1,,expiry>rival>rival>serial/100,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,chain-2,,handoff>rival>rival>single/010,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,chain-3,,parallel>rival>rival>serial/110,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,chain-4,,parallel>parallel>rival>single/001,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,chain-5,,rival>parallel>rival>serial/101,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,chain-6,,expiry>parallel>rival>single/011,cycle-28-scellement-raisonnements.json
+28,Composition des raisonnements,chain-7,,handoff>parallel>rival>serial/111,cycle-28-scellement-raisonnements.json
+29,Contrôles physiques de la grammaire,4266936,single/000,"[47, 61, 98, 3] étapes, [0, 0, 0] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,2498329,serial/100,"[49, 14, 53, 34] étapes, [1, 0, 0] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,4072964,single/001,"[18, 95, 49, 4] étapes, [0, 0, 1] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,2940430,single/011,"[10, 97, 60, 3] étapes, [0, 1, 1] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,3013985,single/100,"[83, 112, 100, 3] étapes, [1, 0, 0] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,2128563,single/110,"[107, 100, 94, 3] étapes, [1, 1, 0] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,1783069,single/101,"[22, 69, 24, 2] étapes, [1, 0, 1] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,3171767,single/111,"[93, 44, 75, 7] étapes, [1, 1, 1] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,860042,single/010,"[62, 71, 47, 7] étapes, [0, 1, 0] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,53901,serial/101,"[104, 44, 104, 32] étapes, [1, 0, 1] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,4213572,serial/001,"[99, 49, 52, 32] étapes, [0, 0, 1] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,4202399,serial/111,"[10, 93, 14, 32] étapes, [1, 1, 1] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,3266043,serial/110,"[46, 18, 51, 32] étapes, [1, 1, 0] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,3022656,serial/000,"[16, 98, 44, 32] étapes, [0, 0, 0] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,2364434,serial/010,"[96, 50, 47, 32] étapes, [0, 1, 0] liaisons",cycle-29-recu-filtre-public.json
+29,Contrôles physiques de la grammaire,133910,serial/011,"[95, 97, 14, 32] étapes, [0, 1, 1] liaisons",cycle-29-recu-filtre-public.json
+29,Variantes jouées par SIC,variant-0,Contrôle de politique publique,,cycle-29-recu-sic-filtre-public.json
+29,Variantes jouées par SIC,variant-1,Contrôle de politique publique,,cycle-29-recu-sic-filtre-public.json
+29,Variantes jouées par SIC,variant-2,Contrôle de politique publique,,cycle-29-recu-sic-filtre-public.json
+29,Variantes jouées par SIC,variant-3,Contrôle de politique publique,,cycle-29-recu-sic-filtre-public.json
+30,Traversée sous charge,single-load,Attester puis traverser,,cycle-30-scellement-traversee-poids.json
+30,Traversée sous charge,relay-two-travellers,Attester puis traverser,,cycle-30-scellement-traversee-poids.json
+30,Traversée sous charge,vertical-holder,Attester puis traverser,,cycle-30-scellement-traversee-poids.json
+30,Traversée sous pression,single-load,Attester puis traverser,,cycle-30-scellement-traversee.json
+30,Traversée sous pression,relay-two-travellers,Attester puis traverser,,cycle-30-scellement-traversee.json
+30,Traversée sous pression,vertical-holder,Attester puis traverser,,cycle-30-scellement-traversee.json
+31,Appuis et circuits,temporary-M,Soutien temporaire,ray-and-temporary-support/M,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,piston-M,Réflexion puis cascade,ray-and-piston-cascade/M,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,temporary-Z,Soutien temporaire,ray-and-temporary-support/Z,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,piston-Z,Réflexion puis cascade,ray-and-piston-cascade/Z,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,temporary-W,Soutien temporaire,ray-and-temporary-support/W,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,piston-W,Réflexion puis cascade,ray-and-piston-cascade/W,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,mobile-W,Déplacer puis immobiliser,mobile-support-and-retained-load/W,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,mobile-T,Déplacer puis immobiliser,mobile-support-and-retained-load/T,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,mobile-M,Déplacer puis immobiliser,mobile-support-and-retained-load/M,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,carry-peer-east,Effets et conditions de consommation,carry-east,cycle-31-scellement-appuis-circuits.json
+31,Appuis et circuits,carry-peer-south,Effets et conditions de consommation,carry-south,cycle-31-scellement-appuis-circuits.json
+31,Effets locaux,single-load,Attester puis traverser,gate-W,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,relay-two-travellers,Attester puis traverser,gate-W,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,vertical-holder,Attester puis traverser,gate-N,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,stone-chain-east,Effets et conditions de consommation,chain-east,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,stone-chain-south,Effets et conditions de consommation,chain-south,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,carry-peer-east,Effets et conditions de consommation,carry-east,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,carry-peer-south,Effets et conditions de consommation,carry-south,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,selection-south,Effets et conditions de consommation,relay-south,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,pull-load-east,Effets et conditions de consommation,pull-east,cycle-31-scellement-effets-locaux.json
+31,Effets locaux,pull-load-south,Effets et conditions de consommation,pull-south,cycle-31-scellement-effets-locaux.json
+31,Transports,temporary-M,Soutien temporaire,ray-and-temporary-support/M,cycle-31-scellement-transports.json
+31,Transports,piston-M,Réflexion puis cascade,ray-and-piston-cascade/M,cycle-31-scellement-transports.json
+31,Transports,temporary-Z,Soutien temporaire,ray-and-temporary-support/Z,cycle-31-scellement-transports.json
+31,Transports,piston-Z,Réflexion puis cascade,ray-and-piston-cascade/Z,cycle-31-scellement-transports.json
+31,Transports,temporary-W,Soutien temporaire,ray-and-temporary-support/W,cycle-31-scellement-transports.json
+31,Transports,piston-W,Réflexion puis cascade,ray-and-piston-cascade/W,cycle-31-scellement-transports.json
+31,Transports,mobile-W,Déplacer puis immobiliser,mobile-support-and-retained-load/W,cycle-31-scellement-transports.json
+31,Transports,mobile-T,Déplacer puis immobiliser,mobile-support-and-retained-load/T,cycle-31-scellement-transports.json
+31,Transports,mobile-M,Déplacer puis immobiliser,mobile-support-and-retained-load/M,cycle-31-scellement-transports.json
+31,Transports,exchange-supply-W,Transférer la ressource avant le passage,exchange-supply-W,cycle-31-scellement-transports.json
+31,Transports,exchange-supply-M,Transférer la ressource avant le passage,exchange-supply-M,cycle-31-scellement-transports.json
+32,Commandes locales,wizard-crossing-east,Effets et conditions de consommation,wizard-held-platform-east,cycle-32-scellement-commandes-locales.json
+32,Commandes locales,wizard-crossing-south,Effets et conditions de consommation,wizard-held-platform-south,cycle-32-scellement-commandes-locales.json
+32,Commandes locales,bard-crossing-east,Effets et conditions de consommation,bard-load-following-east,cycle-32-scellement-commandes-locales.json
+32,Commandes locales,bard-crossing-south,Effets et conditions de consommation,bard-load-following-south,cycle-32-scellement-commandes-locales.json
+32,Dangers,piston-hazard-east,Effets et conditions de consommation,monster-piston-east,cycle-32-scellement-dangers.json
+32,Dangers,piston-hazard-south,Effets et conditions de consommation,monster-piston-south,cycle-32-scellement-dangers.json
+32,Dangers,crush-hazard-east,Effets et conditions de consommation,monster-crush-east,cycle-32-scellement-dangers.json
+32,Dangers,crush-hazard-south,Effets et conditions de consommation,monster-crush-south,cycle-32-scellement-dangers.json
+32,Dangers,monster-holds-gate,Effets et conditions de consommation,reflected-monster-gate,cycle-32-scellement-dangers.json
+32,Dangers,monster-holds-platform,Effets et conditions de consommation,reflected-monster-platform,cycle-32-scellement-dangers.json
+32,Dangers,reflect-threat-nw,Effets et conditions de consommation,hazard-to-water-northwest,cycle-32-scellement-dangers.json
+32,Rayons et menaces,joint-rays-ne-sw,Effets et conditions de consommation,two-crossings-ne-sw,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,joint-rays-nw-se,Effets et conditions de consommation,two-crossings-nw-se,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,bend-exchange-east,Effets et conditions de consommation,bend-stone-ne,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,bend-exchange-west,Effets et conditions de consommation,bend-monster-nw,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,reflect-threat-ne,Effets et conditions de consommation,hazard-to-water-north,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,reflect-threat-sw,Effets et conditions de consommation,hazard-to-water-south,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,exchange-threat-3,Déplacer une menace pour neutraliser le passage,threat-retarget-warrior,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,exchange-threat-merchant,Effets et conditions de consommation,threat-retarget-merchant-transposed,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,bard-holds-gate,Effets et conditions de consommation,bard-gate,cycle-32-scellement-rayons-menaces.json
+32,Rayons et menaces,bard-holds-platform,Effets et conditions de consommation,bard-platform,cycle-32-scellement-rayons-menaces.json
+32,Relèves,temporary-M,Soutien temporaire,ray-and-temporary-support/M,cycle-32-scellement-releves.json
+32,Relèves,piston-M,Réflexion puis cascade,ray-and-piston-cascade/M,cycle-32-scellement-releves.json
+32,Relèves,temporary-Z,Soutien temporaire,ray-and-temporary-support/Z,cycle-32-scellement-releves.json
+32,Relèves,piston-Z,Réflexion puis cascade,ray-and-piston-cascade/Z,cycle-32-scellement-releves.json
+32,Relèves,temporary-W,Soutien temporaire,ray-and-temporary-support/W,cycle-32-scellement-releves.json
+32,Relèves,piston-W,Réflexion puis cascade,ray-and-piston-cascade/W,cycle-32-scellement-releves.json
+32,Relèves,goal-gateway-east,Effets et conditions de consommation,goal-and-gate-east,cycle-32-scellement-releves.json
+32,Relèves,goal-gateway-south,Effets et conditions de consommation,goal-and-gate-south,cycle-32-scellement-releves.json
+32,Relèves,swap-peer-east,Effets et conditions de consommation,swap-for-load-east,cycle-32-scellement-releves.json
+32,Relèves,swap-peer-south,Effets et conditions de consommation,swap-for-load-south,cycle-32-scellement-releves.json
+32,Relèves,withdraw-east,Effets et conditions de consommation,loaded-bridge-east,cycle-32-scellement-releves.json
+32,Relèves,withdraw-south,Effets et conditions de consommation,loaded-bridge-south,cycle-32-scellement-releves.json
+32,Relèves,wizard-holds-gate,Effets et conditions de consommation,wizard-gate,cycle-32-scellement-releves.json
+32,Relèves,wizard-holds-platform,Effets et conditions de consommation,wizard-platform,cycle-32-scellement-releves.json
+33,Arrivées,piston-mate-opens-arrival,Effets et conditions de consommation,synchronous-arrival-east,cycle-33-scellement-arrivees.json
+33,Arrivées,piston-mate-opens-below,Effets et conditions de consommation,synchronous-arrival-south,cycle-33-scellement-arrivees.json
+33,Arrivées,monster-piston-completes-east,Effets et conditions de consommation,monster-chain-opens-arrival-east,cycle-33-scellement-arrivees.json
+33,Arrivées,monster-piston-completes-south,Effets et conditions de consommation,monster-chain-opens-arrival-south,cycle-33-scellement-arrivees.json
+33,Cascades,cascade-release-to-arrival,Effets et conditions de consommation,release-initiates-monster-cascade,cycle-33-scellement-cascades.json
+33,Cascades,cascade-press-before-arrival,Effets et conditions de consommation,temporary-pressure-before-a-separate-goal,cycle-33-scellement-cascades.json
+33,Cascades,cascade-reach-around-corner,Effets et conditions de consommation,corner-approach-with-vertical-monster-pulse,cycle-33-scellement-cascades.json
+33,Cascades,cascade-vertical-arrival,Effets et conditions de consommation,horizontal-monster-pulse-with-vertical-peer-arrival,cycle-33-scellement-cascades.json
+33,Cascades,cascade-double-axis,Effets et conditions de consommation,vertical-monster-pulse-and-peer-arrival,cycle-33-scellement-cascades.json
+33,Cascades,cascade-release-with-tail,Effets et conditions de consommation,release-with-a-later-independent-controller-goal,cycle-33-scellement-cascades.json
+33,Contreparties,swap-releases-gate-east,Effets et conditions de consommation,exchange-then-release-gate,cycle-33-scellement-contreparties.json
+33,Contreparties,swap-restores-platform-south,Effets et conditions de consommation,exchange-then-restore-platform,cycle-33-scellement-contreparties.json
+33,Contreparties,monster-piston-holds-gate,Effets et conditions de consommation,remote-monster-piston-gate,cycle-33-scellement-contreparties.json
+33,Contreparties,monster-piston-holds-platform,Effets et conditions de consommation,remote-monster-piston-platform,cycle-33-scellement-contreparties.json
+33,Contreparties,pull-peer-platform,Effets et conditions de consommation,pull-peer-guards-a-platform,cycle-33-scellement-contreparties.json
+33,Frontières,choir-carries-east,Effets et conditions de consommation,choir-carries-thief-east,cycle-33-scellement-frontiere.json
+33,Frontières,choir-carries-south,Effets et conditions de consommation,choir-carries-thief-south,cycle-33-scellement-frontiere.json
+33,Frontières,chorus-monster-gate,Effets et conditions de consommation,stationary-peer-with-gate,cycle-33-scellement-frontiere.json
+33,Frontières,chorus-monster-platform,Effets et conditions de consommation,stationary-peer-with-platform,cycle-33-scellement-frontiere.json
+33,Frontières,bard-walks-platform,Effets et conditions de consommation,bard-withdrawn-platform,cycle-33-scellement-frontiere.json
+33,Frontières,pull-peer-west,Effets et conditions de consommation,pull-peer-while-song-is-blocked,cycle-33-scellement-frontiere.json
+33,Frontières,pull-peer-north,Effets et conditions de consommation,pull-peer-with-remote-platform,cycle-33-scellement-frontiere.json
+33,Frontières,swap-merchant-east,Effets et conditions de consommation,swap-merchant-offset-load-east,cycle-33-scellement-frontiere.json
+33,Frontières,swap-merchant-south,Effets et conditions de consommation,swap-merchant-offset-load-south,cycle-33-scellement-frontiere.json
+33,Frontières,piston-into-contact-east,Effets et conditions de consommation,piston-combat-warrior,cycle-33-scellement-frontiere.json
+33,Frontières,piston-into-contact-south,Effets et conditions de consommation,piston-combat-merchant,cycle-33-scellement-frontiere.json
+33,Frontières,crush-merchant-west,Effets et conditions de consommation,monster-crush-west,cycle-33-scellement-frontiere.json
+33,Frontières,piston-mirror-east,Effets et conditions de consommation,piston-mirror-east,cycle-33-scellement-frontiere.json
+33,Frontières,piston-mirror-west,Effets et conditions de consommation,piston-mirror-west,cycle-33-scellement-frontiere.json
+33,Frontières,piston-peer-east,Effets et conditions de consommation,piston-peer-to-platform-east,cycle-33-scellement-frontiere.json
+33,Frontières,piston-peer-south,Effets et conditions de consommation,piston-peer-to-platform-south,cycle-33-scellement-frontiere.json
+33,Partenaires,pull-peer-east-turned-goal,Effets et conditions de consommation,pull-east-with-a-turned-goal,cycle-33-scellement-partenaires.json
+33,Partenaires,pull-peer-guarded-north,Effets et conditions de consommation,pull-north-with-a-guard,cycle-33-scellement-partenaires.json
+33,Partenaires,swap-releases-gate-west,Effets et conditions de consommation,exchange-then-release-west,cycle-33-scellement-partenaires.json
+33,Partenaires,swap-releases-gate-turn,Effets et conditions de consommation,exchange-then-release-around-corner,cycle-33-scellement-partenaires.json
+33,Témoins,bard-crossing-east,Effets et conditions de consommation,bard-load-following-east,cycle-33-scellement-temoins.json
+33,Témoins,crush-hazard-south,Effets et conditions de consommation,monster-crush-south,cycle-33-scellement-temoins.json
+34,Cascades liées,0,1212121212,présélection SIC,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,7812,1232311332,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,15625,2132333123,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,23437,2131313321,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,31250,3223332112,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,39062,3221313133,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,46875,1221331231,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,54687,1213312123,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,62500,2312333213,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,70312,2333231212,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,78125,3233332332,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,85937,3231233223,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,93750,1331331321,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,101562,1323232312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,109375,2323333333,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,117187,2313231331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,125000,3313333123,présélection SIC,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,132812,3312233313,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,140625,2112332112,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,148437,2132233132,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,156250,3132331231,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,164062,3131232121,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,171875,1231333212,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,179687,1221231233,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,187500,2121332331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,195312,2113233223,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,203125,3212331313,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,210937,3233232312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,218750,1233323332,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,226562,1232231331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,234375,2331323121,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,242187,2323233312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,250000,3223322133,présélection SIC,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,257812,3213233131,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,265625,1313321223,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,273437,1312232113,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,281250,3112323212,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,289062,3132211232,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,296875,3332322331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,304687,3331213221,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,312500,2131321313,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,320312,2121212333,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,328125,3121323331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,335937,3113211323,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,343750,1213323113,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,351562,1233213312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,359375,2133322132,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,367187,2132213131,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,375000,3231321221,présélection SIC,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,382812,3223212113,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,390625,1223323233,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,398437,1221211232,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,406250,2313322323,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,414062,2312213213,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,421875,3312321312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,429687,3332212332,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,437500,1332313331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,445312,1331211321,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,453125,3131313113,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,460937,3121213333,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,468750,3321312132,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,476562,3313213123,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,484375,2113311221,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,492187,2133132112,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,500000,3133313232,présélection SIC,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,507812,3132131231,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,515625,1232312321,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,523437,1223133213,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,531250,2123311333,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,539062,2121132332,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,546875,3213313323,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,554687,3212131321,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,562500,1312313112,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,570312,1333133332,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,578125,2332312131,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,585937,2331133121,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,593750,3331311213,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,601562,3321132133,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,609375,1321313232,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,617187,1313131223,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,625000,3113312321,présélection SIC,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,632812,3133133212,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,640625,3333231333,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,648437,3332132331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,656250,2132233321,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,664062,2123131313,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,671875,3123233133,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,679687,3121133332,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,687500,1221232123,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,695312,1212133121,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,703125,2312231212,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,710937,2333122133,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,718750,3232233231,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,726562,3231121223,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,734375,1331232313,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,742187,1323123233,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,750000,2321231332,présélection SIC,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,757812,2313122323,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,765625,3313233321,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,773437,3333121312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,781250,1333233133,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,789062,1332123331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,796875,3132232123,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,804687,3123123113,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,812500,3323231212,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,820312,3321122132,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,828125,2121233223,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,835937,2112121221,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,843750,3212232312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,851562,3233123233,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,859375,1233211331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,867187,1231122323,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,875000,2331213313,présélection SIC,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,882812,2323121312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,890625,3221213132,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,898437,3213123323,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,906250,1313212121,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,914062,1312123112,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,921875,2333211233,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,929687,2332332131,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,937500,3332213223,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,945312,3323331213,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,953125,1323212312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,960937,1321333232,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,968750,3121211331,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,976562,3112332321,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,984375,1212213312,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Cascades liées,992187,1233331333,échantillon physique,cycle-34-scellement-cascades-liees.json
+34,Enchaînements admis,single-load__hold__held,Attester puis traverser,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,relay-two-travellers__hold__held,Attester puis traverser,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,relay-two-travellers__hold__stone,Attester puis traverser,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,relay-two-travellers__hold__monster,Attester puis traverser,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,vertical-holder__hold__held,Attester puis traverser,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,vertical-holder__hold__stone,Attester puis traverser,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,vertical-holder__hold__monster,Attester puis traverser,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,selection-south__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,wizard-crossing-east__hold__held,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,wizard-crossing-east__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,wizard-crossing-east__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,wizard-crossing-south__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,wizard-crossing-south__hold__stone,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,wizard-crossing-south__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,bard-crossing-east__hold__held,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,bard-crossing-east__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,bard-crossing-east__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,bard-crossing-south__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,bard-crossing-south__hold__stone,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,bard-crossing-south__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,monster-holds-gate__hold__held,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,monster-holds-gate__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,monster-holds-gate__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,goal-gateway-east__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,goal-gateway-east__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,goal-gateway-east__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,goal-gateway-south__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,goal-gateway-south__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,goal-gateway-south__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,withdraw-east__hold__held,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,withdraw-east__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,withdraw-east__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,withdraw-south__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,withdraw-south__hold__stone,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,withdraw-south__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-east__hold__held,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-east__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-east__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,monster-piston-holds-platform__hold__held,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,monster-piston-holds-platform__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,monster-piston-holds-platform__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,chorus-monster-gate__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,chorus-monster-gate__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,chorus-monster-gate__hold__monster,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-west__hold__held,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-west__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-west__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-into-contact-east__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-into-contact-south__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-mirror-east__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-mirror-east__hold__stone,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-mirror-east__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-mirror-west__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-mirror-west__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-mirror-west__hold__monster,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-peer-east__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-peer-east__hold__stone,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-peer-east__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-peer-south__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-peer-south__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,piston-peer-south__hold__monster,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-east-turned-goal__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-east-turned-goal__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-east-turned-goal__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-guarded-north__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-guarded-north__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,pull-peer-guarded-north__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-west__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-west__hold__stone,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-west__hold__monster,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-turn__hold__held,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-turn__hold__stone,Effets et conditions de consommation,admis physiquement,cycle-34-scellement-enchainements.json
+34,Enchaînements admis,swap-releases-gate-turn__hold__monster,Effets et conditions de consommation,présélection SIC,cycle-34-scellement-enchainements.json
+35,Politiques cachées sur noyaux d’origine,SS10/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS10/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS10/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS10/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS11/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS11/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS11/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS11/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS12/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS12/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS12/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS12/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS13/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS13/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS13/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS13/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS14/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS14/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS14/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS14/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS15/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS15/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS15/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS15/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS16/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS16/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS16/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS16/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS17/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS17/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS17/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS17/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS18/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS18/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS18/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS18/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS19/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS19/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS19/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS19/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS20/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS20/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS20/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS20/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS21/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS21/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS21/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS21/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS22/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS22/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS22/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS22/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS23/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS23/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS23/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS23/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS24/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS24/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS24/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS24/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS25/71452/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS25/71452/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS25/571469/normal,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Politiques cachées sur noyaux d’origine,SS25/571469/miroir,Départ synthétique sur noyau d’origine,solved,cycle-35-recu-politiques-cachees.json
+35,Adresses du banc des seize noyaux,SS10/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS10/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS11/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS12/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS13/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS14/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS15/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS16/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS17/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS18/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS19/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS20/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS21/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS22/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS23/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS24/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/21,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/71452,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/142883,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/214314,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/285745,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/357176,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/428607,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/500038,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/571469,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/642900,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/714331,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+35,Adresses du banc des seize noyaux,SS25/785762,Paire de loi synthétique,voir matrice des variantes,cycle-35-recu-noyaux.json
+36,Arrivées natives,labo/0/0,Cascade de laboratoire,profondeur 1,cycle-36-recu-arrivees-natives.json
+36,Arrivées natives,labo/0/1,Cascade de laboratoire,profondeur 1,cycle-36-recu-arrivees-natives.json
+36,Arrivées natives,labo/9473/0,Cascade de laboratoire,profondeur 3,cycle-36-recu-arrivees-natives.json
+36,Arrivées natives,labo/173/1,Cascade de laboratoire,profondeur 3,cycle-36-recu-arrivees-natives.json
+36,Arrivées natives,labo/0/0,Cascade de laboratoire,profondeur 6,cycle-36-recu-arrivees-natives.json
+36,Arrivées natives,labo/0/1,Cascade de laboratoire,profondeur 6,cycle-36-recu-arrivees-natives.json
+36,Arrivées natives,SS10/6391/0/miroir,Noyau de règles d’origine,,cycle-36-recu-arrivees-natives.json
+36,Arrivées natives,SS11/16943/1/miroir,Noyau de règles d’origine,,cycle-36-recu-arrivees-natives.json
+37,Appuis collectifs,trio16-left,,,cycle-37-scellement-appuis-collectifs.json
+37,Appuis collectifs,trio17-right-reflected,,,cycle-37-scellement-appuis-collectifs.json
+37,Appuis collectifs,trio19-bard,,,cycle-37-scellement-appuis-collectifs.json
+37,Appuis collectifs,quartet22-right,,,cycle-37-scellement-appuis-collectifs.json
+37,Appuis collectifs,quartet23-left-reflected,,,cycle-37-scellement-appuis-collectifs.json
+37,Appuis collectifs,quartet25-aura,,,cycle-37-scellement-appuis-collectifs.json
+38,Charge réutilisée,gate-near,,gate,cycle-38-scellement-charge-reutilisee.json
+38,Charge réutilisée,gate-wide-reflected,,gate,cycle-38-scellement-charge-reutilisee.json
+38,Charge réutilisée,piston-near,,piston,cycle-38-scellement-charge-reutilisee.json
+38,Charge réutilisée,piston-wide-reflected,,piston,cycle-38-scellement-charge-reutilisee.json
+38,Charge réutilisée,platform-near,,platform,cycle-38-scellement-charge-reutilisee.json
+38,Charge réutilisée,platform-wide,,platform,cycle-38-scellement-charge-reutilisee.json
+38,Charges distinctes,second-load-east,,independent,cycle-38-scellement-charges-distinctes.json
+38,Charges distinctes,second-load-west-reflected,,independent,cycle-38-scellement-charges-distinctes.json
+41,Atelier commun,shared-door-same,,same,cycle-41-scellement-atelier-commun.json
+41,Atelier commun,shared-door-distinct,,distinct,cycle-41-scellement-atelier-commun.json
+41,Atelier commun,shared-piston-same,,same,cycle-41-scellement-atelier-commun.json
+41,Atelier commun,shared-piston-distinct,,distinct,cycle-41-scellement-atelier-commun.json
+41,Atelier commun,shared-platform-same,,same,cycle-41-scellement-atelier-commun.json
+41,Atelier commun,shared-platform-distinct,,distinct,cycle-41-scellement-atelier-commun.json
+44,Virage et détour combinés,combined-shared-door-same,,same,cycle-44-scellement-combinaison.json
+44,Virage et détour combinés,combined-shared-door-distinct,,distinct,cycle-44-scellement-combinaison.json
+44,Virage et détour combinés,combined-shared-piston-same,,same,cycle-44-scellement-combinaison.json
+44,Virage et détour combinés,combined-shared-piston-distinct,,distinct,cycle-44-scellement-combinaison.json
+44,Virage et détour combinés,combined-shared-platform-same,,same,cycle-44-scellement-combinaison.json
+44,Virage et détour combinés,combined-shared-platform-distinct,,distinct,cycle-44-scellement-combinaison.json
+44,Virages et détours,turn-shared-door-same,,same,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,turn-shared-door-distinct,,distinct,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,turn-shared-piston-same,,same,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,turn-shared-piston-distinct,,distinct,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,turn-shared-platform-same,,same,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,turn-shared-platform-distinct,,distinct,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,detour-shared-door-same,,same,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,detour-shared-door-distinct,,distinct,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,detour-shared-piston-same,,same,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,detour-shared-piston-distinct,,distinct,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,detour-shared-platform-same,,same,cycle-44-scellement-reprise-hors-axe.json
+44,Virages et détours,detour-shared-platform-distinct,,distinct,cycle-44-scellement-reprise-hors-axe.json
+45,Plateforme en seconde position,gate-then-platform,,distinct,cycle-45-scellement-plateforme-distante.json
+45,Plateforme en seconde position,piston-then-platform,,distinct,cycle-45-scellement-plateforme-distante.json
+45,Plateforme en seconde position,platform-then-platform,,distinct,cycle-45-scellement-plateforme-distante.json
+46,Trois passages consécutifs,gate-gate-platform-reuse,porte puis porte puis plateforme,même caisse aux trois passages,cycle-46-scellement-trois-passages.json
+46,Trois passages consécutifs,gate-gate-platform-independent,porte puis porte puis plateforme,trois caisses indépendantes,cycle-46-scellement-trois-passages.json
+46,Trois passages consécutifs,gate-gate-platform-interleave,porte puis porte puis plateforme,première caisse réutilisée au troisième passage,cycle-46-scellement-trois-passages.json
+46,Trois passages consécutifs,piston-platform-gate-reuse,piston puis plateforme puis porte,même caisse aux trois passages,cycle-46-scellement-trois-passages.json
+46,Trois passages consécutifs,piston-platform-gate-independent,piston puis plateforme puis porte,trois caisses indépendantes,cycle-46-scellement-trois-passages.json
+46,Trois passages consécutifs,piston-platform-gate-interleave,piston puis plateforme puis porte,première caisse réutilisée au troisième passage,cycle-46-scellement-trois-passages.json
+46,Trois passages consécutifs,platform-gate-gate-reuse,plateforme puis porte puis porte,même caisse aux trois passages,cycle-46-scellement-trois-passages.json
+46,Trois passages consécutifs,platform-gate-gate-independent,plateforme puis porte puis porte,trois caisses indépendantes,cycle-46-scellement-trois-passages.json
+46,Trois passages consécutifs,platform-gate-gate-interleave,plateforme puis porte puis porte,première caisse réutilisée au troisième passage,cycle-46-scellement-trois-passages.json
