@@ -1843,7 +1843,10 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
     const source=after.active.cell, destination=next(source,axis);
     const covered=before.tiles.get(source), bare=before.tiles.get(destination), moved=after.tiles.get(destination);
     const accent=covered?.plateAccent;
-    if(covered&&bare?.plate&&moved&&accent!==null&&accent!==undefined&&moved.plateAccent===accent
+    // The loaded plate may lose its decoded accent when the corresponding
+    // gate opens. The exposed destination in the actual before-view binds it.
+    if(covered&&bare?.plate&&moved&&accent!==null&&accent!==undefined
+      &&(moved.plateAccent===null||moved.plateAccent===accent)
       &&bare.plateAccent===accent&&tileKey(covered)===tileKey(moved)&&tileKey(bare)!==tileKey(moved)
       &&!covered.uniform&&!covered.mirror&&!covered.preview&&!moved.mirror&&!moved.preview
       &&!before.actors.some(peer=>peer.cell===source)&&!after.actors.some(peer=>peer.cell===destination)){
