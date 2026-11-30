@@ -1,0 +1,4038 @@
+{
+  "summary": {
+    "levels": 128,
+    "adjacent": 831,
+    "stoneToStone": 279,
+    "stoneToStoneSingleMove": 169,
+    "stoneJointOverlap": 178,
+    "stoneJointOverlapSingleMove": 124,
+    "stoneJointDisjointSingleMove": 45,
+    "stoneUniqueAtAllThree": 35
+  },
+  "source": "docs/diagnostics/sic-plan-arbitration/cycle-30-matrice-sources-ss10-ss25.json",
+  "sourceSha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+  "scope": "endpoint_occupancy_at_the_shared_archived_checkpoint",
+  "rows": [
+    {
+      "game": "SS10",
+      "level": 1,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS10",
+      "level": 2,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS10",
+      "level": 3,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS10",
+      "level": 4,
+      "adjacent": 3,
+      "junctions": []
+    },
+    {
+      "game": "SS10",
+      "level": 5,
+      "adjacent": 2,
+      "junctions": []
+    },
+    {
+      "game": "SS10",
+      "level": 6,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS10",
+      "level": 7,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS10",
+      "level": 8,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS11",
+      "level": 1,
+      "adjacent": 2,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS11",
+      "level": 2,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS11",
+      "level": 3,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS11",
+      "level": 4,
+      "adjacent": 3,
+      "junctions": []
+    },
+    {
+      "game": "SS11",
+      "level": 5,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS11",
+      "level": 6,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS11",
+      "level": 7,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS11",
+      "level": 8,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS12",
+      "level": 1,
+      "adjacent": 7,
+      "junctions": []
+    },
+    {
+      "game": "SS12",
+      "level": 2,
+      "adjacent": 1,
+      "junctions": []
+    },
+    {
+      "game": "SS12",
+      "level": 3,
+      "adjacent": 2,
+      "junctions": []
+    },
+    {
+      "game": "SS12",
+      "level": 4,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS12",
+      "level": 5,
+      "adjacent": 2,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS12",
+      "level": 6,
+      "adjacent": 1,
+      "junctions": []
+    },
+    {
+      "game": "SS12",
+      "level": 7,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "supports": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "supports": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS12",
+      "level": 8,
+      "adjacent": 6,
+      "junctions": []
+    },
+    {
+      "game": "SS13",
+      "level": 1,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS13",
+      "level": 2,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS13",
+      "level": 3,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS13",
+      "level": 4,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS13",
+      "level": 5,
+      "adjacent": 5,
+      "junctions": []
+    },
+    {
+      "game": "SS13",
+      "level": 6,
+      "adjacent": 6,
+      "junctions": []
+    },
+    {
+      "game": "SS13",
+      "level": 7,
+      "adjacent": 15,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 13,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 14,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS13",
+      "level": 8,
+      "adjacent": 22,
+      "junctions": [
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 11,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 20,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS14",
+      "level": 1,
+      "adjacent": 8,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS14",
+      "level": 2,
+      "adjacent": 5,
+      "junctions": []
+    },
+    {
+      "game": "SS14",
+      "level": 3,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS14",
+      "level": 4,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS14",
+      "level": 5,
+      "adjacent": 8,
+      "junctions": []
+    },
+    {
+      "game": "SS14",
+      "level": 6,
+      "adjacent": 12,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS14",
+      "level": 7,
+      "adjacent": 12,
+      "junctions": []
+    },
+    {
+      "game": "SS14",
+      "level": 8,
+      "adjacent": 16,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS15",
+      "level": 1,
+      "adjacent": 5,
+      "junctions": []
+    },
+    {
+      "game": "SS15",
+      "level": 2,
+      "adjacent": 2,
+      "junctions": []
+    },
+    {
+      "game": "SS15",
+      "level": 3,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS15",
+      "level": 4,
+      "adjacent": 9,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS15",
+      "level": 5,
+      "adjacent": 4,
+      "junctions": []
+    },
+    {
+      "game": "SS15",
+      "level": 6,
+      "adjacent": 8,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS15",
+      "level": 7,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS15",
+      "level": 8,
+      "adjacent": 9,
+      "junctions": [
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 1,
+      "adjacent": 15,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 13,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 14,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 2,
+      "adjacent": 10,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 3,
+      "adjacent": 11,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 4,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 5,
+      "adjacent": 11,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 2,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 6,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 2,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 2,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 7,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS16",
+      "level": 8,
+      "adjacent": 10,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 1,
+      "adjacent": 16,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 11,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 12,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 15,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 2,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 3,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 4,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 5,
+      "adjacent": 8,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 6,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 2,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 7,
+      "adjacent": 11,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS17",
+      "level": 8,
+      "adjacent": 13,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "monsters": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "mirrors": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 12,
+          "materials": {
+            "mirrors": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS18",
+      "level": 1,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS18",
+      "level": 2,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS18",
+      "level": 3,
+      "adjacent": 11,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS18",
+      "level": 4,
+      "adjacent": 3,
+      "junctions": []
+    },
+    {
+      "game": "SS18",
+      "level": 5,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "monsters": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS18",
+      "level": 6,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS18",
+      "level": 7,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS18",
+      "level": 8,
+      "adjacent": 9,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 1,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "monsters": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 2,
+      "adjacent": 17,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 3,
+      "adjacent": 8,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 4,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "monsters": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 5,
+      "adjacent": 8,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 6,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 7,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS19",
+      "level": 8,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS20",
+      "level": 1,
+      "adjacent": 16,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 11,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 12,
+          "materials": {
+            "supports": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 15,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS20",
+      "level": 2,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS20",
+      "level": 3,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 2,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS20",
+      "level": 4,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS20",
+      "level": 5,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS20",
+      "level": 6,
+      "adjacent": 2,
+      "junctions": []
+    },
+    {
+      "game": "SS20",
+      "level": 7,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS20",
+      "level": 8,
+      "adjacent": 9,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS21",
+      "level": 1,
+      "adjacent": 12,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 9,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 10,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 11,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS21",
+      "level": 2,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS21",
+      "level": 3,
+      "adjacent": 6,
+      "junctions": []
+    },
+    {
+      "game": "SS21",
+      "level": 4,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS21",
+      "level": 5,
+      "adjacent": 8,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS21",
+      "level": 6,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS21",
+      "level": 7,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS21",
+      "level": 8,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS22",
+      "level": 1,
+      "adjacent": 19,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 11,
+          "materials": {
+            "monsters": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 18,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS22",
+      "level": 2,
+      "adjacent": 2,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS22",
+      "level": 3,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS22",
+      "level": 4,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS22",
+      "level": 5,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS22",
+      "level": 6,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS22",
+      "level": 7,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "supports": {
+              "overlap": 2,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "supports": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS22",
+      "level": 8,
+      "adjacent": 3,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS23",
+      "level": 1,
+      "adjacent": 15,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "supports": {
+              "overlap": 2,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 13,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 14,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS23",
+      "level": 2,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS23",
+      "level": 3,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS23",
+      "level": 4,
+      "adjacent": 7,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS23",
+      "level": 5,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "monsters": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS23",
+      "level": 6,
+      "adjacent": 3,
+      "junctions": []
+    },
+    {
+      "game": "SS23",
+      "level": 7,
+      "adjacent": 5,
+      "junctions": []
+    },
+    {
+      "game": "SS23",
+      "level": 8,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 7,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS24",
+      "level": 1,
+      "adjacent": 17,
+      "junctions": [
+        {
+          "afterCheckpoint": 13,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 14,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 15,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 16,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS24",
+      "level": 2,
+      "adjacent": 7,
+      "junctions": []
+    },
+    {
+      "game": "SS24",
+      "level": 3,
+      "adjacent": 8,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 6,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 7,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 8,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS24",
+      "level": 4,
+      "adjacent": 6,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 5,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS24",
+      "level": 5,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS24",
+      "level": 6,
+      "adjacent": 5,
+      "junctions": []
+    },
+    {
+      "game": "SS24",
+      "level": 7,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS24",
+      "level": 8,
+      "adjacent": 4,
+      "junctions": []
+    },
+    {
+      "game": "SS25",
+      "level": 1,
+      "adjacent": 18,
+      "junctions": [
+        {
+          "afterCheckpoint": 12,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 13,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 14,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 15,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS25",
+      "level": 2,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS25",
+      "level": 3,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS25",
+      "level": 4,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS25",
+      "level": 5,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            },
+            "mirrors": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": true
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 3,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 4,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS25",
+      "level": 6,
+      "adjacent": 5,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        },
+        {
+          "afterCheckpoint": 2,
+          "materials": {
+            "stones": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            },
+            "supports": {
+              "overlap": 0,
+              "singleMove": false,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS25",
+      "level": 7,
+      "adjacent": 4,
+      "junctions": [
+        {
+          "afterCheckpoint": 1,
+          "materials": {
+            "stones": {
+              "overlap": 1,
+              "singleMove": true,
+              "uniquePopulation": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "game": "SS25",
+      "level": 8,
+      "adjacent": 3,
+      "junctions": []
+    }
+  ]
+}

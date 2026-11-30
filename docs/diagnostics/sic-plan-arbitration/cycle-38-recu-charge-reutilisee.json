@@ -1,0 +1,4267 @@
+{
+  "officialSS10ThroughSS25Played": 0,
+  "referenceEngine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+  "weightedCandidate": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+  "sameResource": [
+    {
+      "id": "gate-near",
+      "reference": {
+        "id": "gate-near",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 78,
+        "recoveries": 1,
+        "reason": "level_active_time_budget",
+        "trace": "9de5bd97f168107c63cfcf016ac3446ae959f0fa6328a39bc18df9d9812d867e",
+        "first": {
+          "firstPressed": 6,
+          "secondPressed": 50,
+          "earlyRelease": 50
+        },
+        "certifiedOrder": false
+      },
+      "candidate": {
+        "id": "gate-near",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": true,
+        "operations": 71,
+        "recoveries": 1,
+        "reason": "target_levels_completed",
+        "trace": "0c14239f0cfa9c101c9159d2c95194180c3b157a20203bf7f050d3bcdd89c8dc",
+        "first": {
+          "firstPressed": 6,
+          "firstConsumed": 9,
+          "secondPressed": 64,
+          "secondConsumed": 70
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "spectatorStayed": true,
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true
+        }
+      }
+    },
+    {
+      "id": "gate-wide-reflected",
+      "reference": {
+        "id": "gate-wide-reflected",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 72,
+        "recoveries": 0,
+        "reason": "level_active_time_budget",
+        "trace": "7fc4c4456a997409963e083f290e2d54079658393a2a50fc7e820f1880ab42ec",
+        "first": {
+          "firstPressed": 5,
+          "earlyRelease": 16,
+          "secondPressed": 24
+        },
+        "certifiedOrder": false
+      },
+      "candidate": {
+        "id": "gate-wide-reflected",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": true,
+        "operations": 38,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "afe5786244b089278ba76d21daf59bb18ab23fcb6c05d9440d89cb7154e6bc25",
+        "first": {
+          "firstPressed": 5,
+          "firstConsumed": 8,
+          "secondPressed": 32,
+          "secondConsumed": 38
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "spectatorStayed": true,
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": true
+        }
+      }
+    },
+    {
+      "id": "piston-near",
+      "reference": {
+        "id": "piston-near",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 2,
+        "reason": null,
+        "trace": "a89dd40fcad7f4c7532c1fb98426e4f9c0b5a69f77cbd7ad80dd4c254c88ecdb",
+        "first": {
+          "firstPressed": 6,
+          "firstConsumed": 67
+        },
+        "certifiedOrder": false
+      },
+      "candidate": {
+        "id": "piston-near",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 2,
+        "reason": null,
+        "trace": "a89dd40fcad7f4c7532c1fb98426e4f9c0b5a69f77cbd7ad80dd4c254c88ecdb",
+        "first": {
+          "firstPressed": 6,
+          "firstConsumed": 67
+        },
+        "certifiedOrder": false
+      }
+    },
+    {
+      "id": "piston-wide-reflected",
+      "reference": {
+        "id": "piston-wide-reflected",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 73,
+        "recoveries": 0,
+        "reason": "level_active_time_budget",
+        "trace": "5f31e9f34b2f4abf6bc0419042d6a1075451ef3d749318f53499981ca90ade1f",
+        "first": {
+          "firstPressed": 5,
+          "earlyRelease": 16,
+          "secondPressed": 24
+        },
+        "certifiedOrder": false
+      },
+      "candidate": {
+        "id": "piston-wide-reflected",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "95263012797417494d7ca69de9fdc2de41bb7c390c715d019b9a2578dd58fd06",
+        "first": {
+          "firstPressed": 5,
+          "earlyRelease": 16,
+          "secondPressed": 24
+        },
+        "certifiedOrder": false
+      }
+    },
+    {
+      "id": "platform-near",
+      "reference": {
+        "id": "platform-near",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 1,
+        "reason": null,
+        "trace": "9b36de9f0382590bd6dd8dc67513147c47541fb13e730217110d4aac8b33ab44",
+        "first": {
+          "firstPressed": 5
+        },
+        "certifiedOrder": false
+      },
+      "candidate": {
+        "id": "platform-near",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 1,
+        "reason": null,
+        "trace": "9b36de9f0382590bd6dd8dc67513147c47541fb13e730217110d4aac8b33ab44",
+        "first": {
+          "firstPressed": 5
+        },
+        "certifiedOrder": false
+      }
+    },
+    {
+      "id": "platform-wide",
+      "reference": {
+        "id": "platform-wide",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 76,
+        "recoveries": 0,
+        "reason": "level_active_time_budget",
+        "trace": "af1b1ebe2d436b70a4b6745196f5945cae0feb1068ef9d85b1ddd5726fde3bbb",
+        "first": {
+          "firstPressed": 6,
+          "earlyRelease": 30,
+          "secondPressed": 38
+        },
+        "certifiedOrder": false
+      },
+      "candidate": {
+        "id": "platform-wide",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "ecafd2bb1f8c14cc51e9bcc5ebed677deea5ac0dda277bda8dc2cbc98cf16b20",
+        "first": {
+          "firstPressed": 6,
+          "earlyRelease": 30,
+          "secondPressed": 38
+        },
+        "certifiedOrder": false
+      }
+    }
+  ],
+  "independentResources": [
+    {
+      "id": "second-load-east",
+      "reference": {
+        "id": "second-load-east",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "efff62bc0234db82f333602c4bc35c19c8b0c574bf44736e0886612b38a35816",
+        "won": true,
+        "operations": 22,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "ba4625aba9c9cf7cf4c313a72c4a1a02419696c67773ea4e7772d2088bd2ecf3",
+        "first": {
+          "firstPressed": 9,
+          "secondPressed": 15,
+          "firstConsumed": 19,
+          "secondConsumed": 22
+        },
+        "certifiedOrder": true
+      },
+      "candidate": {
+        "id": "second-load-east",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "efff62bc0234db82f333602c4bc35c19c8b0c574bf44736e0886612b38a35816",
+        "won": true,
+        "operations": 25,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "8f55967b192be3ba5892083a5a412db38b276be3406d86377c37809fc945b28f",
+        "first": {
+          "firstPressed": 9,
+          "firstConsumed": 12,
+          "secondPressed": 19,
+          "secondConsumed": 23
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "distinctWeightsRetained": true
+        }
+      }
+    },
+    {
+      "id": "second-load-west-reflected",
+      "reference": {
+        "id": "second-load-west-reflected",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "efff62bc0234db82f333602c4bc35c19c8b0c574bf44736e0886612b38a35816",
+        "won": true,
+        "operations": 23,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "78ff9237286ff487a66ba21b40c41894ff9b8e42540c81df0d45b54fb727c45d",
+        "first": {
+          "firstPressed": 8,
+          "secondPressed": 16,
+          "firstConsumed": 20,
+          "secondConsumed": 23
+        },
+        "certifiedOrder": true
+      },
+      "candidate": {
+        "id": "second-load-west-reflected",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "efff62bc0234db82f333602c4bc35c19c8b0c574bf44736e0886612b38a35816",
+        "won": true,
+        "operations": 28,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "1edb9f9db30db92ecbc904075fd66c26c5eb84f8efd1277670561377b4e0bce4",
+        "first": {
+          "firstPressed": 8,
+          "firstConsumed": 11,
+          "secondPressed": 21,
+          "secondConsumed": 26
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "distinctWeightsRetained": true
+        }
+      }
+    }
+  ],
+  "historicalClockControls": [
+    {
+      "id": "wizard-crossing-east__hold__held",
+      "reference": {
+        "id": "wizard-crossing-east__hold__held",
+        "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 180000,
+          "source": "matched_comparison"
+        },
+        "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+        "won": true,
+        "operations": 72,
+        "reason": "target_levels_completed",
+        "recoveries": 0,
+        "trace": "f47003f1b6440422810cc7b10aedae945d8476a7922584f00220eb52b28c7289",
+        "relayRaised": true,
+        "winning": {
+          "states": [
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 170
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 172
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            }
+          ],
+          "phases": [
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 5
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 8
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 26
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 38
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 40
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 41
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 41
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 41
+            },
+            {
+              "kind": "platform",
+              "gateIndex": null,
+              "at": 41
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 47
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 48
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 54
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 59
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 66
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 67
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 68
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 69
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 71
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 72
+            }
+          ]
+        },
+        "first": {
+          "producer_changed": {
+            "turn": 41,
+            "strategy": "witnessedPreview"
+          },
+          "relay_raised": {
+            "turn": 41,
+            "strategy": "witnessedPreview"
+          },
+          "platform_change": {
+            "turn": 41,
+            "strategy": "witnessedPreview"
+          },
+          "swap": {
+            "turn": 47,
+            "strategy": "witnessedPreview"
+          }
+        },
+        "initialDecisions": [
+          {
+            "id": 6,
+            "family": "sic_test_prepared_effects",
+            "strategy": "selectMarkedCursor"
+          },
+          {
+            "id": 1,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 3,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 2,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 4,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 1,
+            "family": "sic_verify_coupled_route",
+            "strategy": "P05"
+          },
+          {
+            "id": 2,
+            "family": "sic_verify_coupled_route",
+            "strategy": "P05"
+          },
+          {
+            "id": 3,
+            "family": "sic_verify_coupled_route",
+            "strategy": "P05"
+          }
+        ]
+      },
+      "candidate": {
+        "id": "wizard-crossing-east__hold__held",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 180000,
+          "source": "matched_comparison"
+        },
+        "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+        "won": true,
+        "operations": 72,
+        "reason": "target_levels_completed",
+        "recoveries": 0,
+        "trace": "f47003f1b6440422810cc7b10aedae945d8476a7922584f00220eb52b28c7289",
+        "relayRaised": true,
+        "winning": {
+          "states": [
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 166
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 167
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  170
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 170
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 168
+              },
+              "materials": {
+                "stones": [
+                  171
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "wizard": 172
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            }
+          ],
+          "phases": [
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 5
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 8
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 26
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 38
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 40
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 41
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 41
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 41
+            },
+            {
+              "kind": "platform",
+              "gateIndex": null,
+              "at": 41
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 47
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 48
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 54
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 59
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 66
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 67
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 68
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 69
+            },
+            {
+              "kind": "swap",
+              "gateIndex": null,
+              "at": 71
+            },
+            {
+              "kind": "walk",
+              "gateIndex": null,
+              "at": 72
+            }
+          ]
+        },
+        "first": {
+          "producer_changed": {
+            "turn": 41,
+            "strategy": "witnessedPreview"
+          },
+          "relay_raised": {
+            "turn": 41,
+            "strategy": "witnessedPreview"
+          },
+          "platform_change": {
+            "turn": 41,
+            "strategy": "witnessedPreview"
+          },
+          "swap": {
+            "turn": 47,
+            "strategy": "witnessedPreview"
+          }
+        },
+        "initialDecisions": [
+          {
+            "id": 6,
+            "family": "sic_test_prepared_effects",
+            "strategy": "selectMarkedCursor"
+          },
+          {
+            "id": 1,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 3,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 2,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 4,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 1,
+            "family": "sic_verify_coupled_route",
+            "strategy": "P05"
+          },
+          {
+            "id": 2,
+            "family": "sic_verify_coupled_route",
+            "strategy": "P05"
+          },
+          {
+            "id": 3,
+            "family": "sic_verify_coupled_route",
+            "strategy": "P05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bard-crossing-east__hold__held",
+      "reference": {
+        "id": "bard-crossing-east__hold__held",
+        "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 180000,
+          "source": "matched_comparison"
+        },
+        "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+        "won": true,
+        "operations": 75,
+        "reason": "target_levels_completed",
+        "recoveries": 0,
+        "trace": "34f4fae0b184ec90bfba3fa2a90cf7cb29b64bda03ee0f657650293ee2d16be8",
+        "relayRaised": true,
+        "winning": {
+          "states": [
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 170
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 170
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            }
+          ],
+          "phases": [
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 4
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 4
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 4
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 19
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 19
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 19
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 27
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 27
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 27
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 39
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 39
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 39
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 48
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 48
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 48
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 50
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 53
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 55
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "piston",
+              "gateIndex": 0,
+              "at": 56
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 57
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 57
+            },
+            {
+              "kind": "piston",
+              "gateIndex": 0,
+              "at": 57
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 57
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 57
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 62
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 62
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 62
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 63
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 63
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 63
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 64
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 65
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 66
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 66
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 66
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 67
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 67
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 67
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 68
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 68
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 68
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 72
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 72
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 72
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 73
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 74
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 74
+            },
+            {
+              "kind": "piston",
+              "gateIndex": 0,
+              "at": 74
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 74
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 74
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 75
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 75
+            },
+            {
+              "kind": "piston",
+              "gateIndex": 0,
+              "at": 75
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 75
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 75
+            }
+          ]
+        },
+        "first": {
+          "producer_changed": {
+            "turn": 4,
+            "strategy": "compare_public_input"
+          },
+          "relay_raised": {
+            "turn": 4,
+            "strategy": "compare_public_input"
+          },
+          "song": {
+            "turn": 4,
+            "strategy": "compare_public_input"
+          }
+        },
+        "initialDecisions": [
+          {
+            "id": 1,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 3,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 2,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 4,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 5,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 6,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 6,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 6,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          }
+        ]
+      },
+      "candidate": {
+        "id": "bard-crossing-east__hold__held",
+        "engine": "dfa30589bf587d752851704d5c00e2d26eb08e54",
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 180000,
+          "source": "matched_comparison"
+        },
+        "seal": "fb8e0d34b9a1bc2ce476fa232e172b979c40b0b26332092ec39aa16e5b7dda39",
+        "won": true,
+        "operations": 75,
+        "reason": "target_levels_completed",
+        "recoveries": 0,
+        "trace": "34f4fae0b184ec90bfba3fa2a90cf7cb29b64bda03ee0f657650293ee2d16be8",
+        "relayRaised": true,
+        "winning": {
+          "states": [
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 170
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 167
+              },
+              "materials": {
+                "stones": [
+                  166
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": []
+            },
+            {
+              "heroes": {
+                "bard": 168
+              },
+              "materials": {
+                "stones": [
+                  167
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 169
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 170
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            },
+            {
+              "heroes": {
+                "bard": 171
+              },
+              "materials": {
+                "stones": [
+                  168
+                ],
+                "supports": [],
+                "monsters": [],
+                "mirrors": []
+              },
+              "facing": {},
+              "pressure": [
+                "hold",
+                "lab-output"
+              ]
+            }
+          ],
+          "phases": [
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 4
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 4
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 4
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 19
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 19
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 19
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 27
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 27
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 27
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 39
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 39
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 39
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 48
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 48
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 48
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 50
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 53
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 55
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "piston",
+              "gateIndex": 0,
+              "at": 56
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 56
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 57
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 57
+            },
+            {
+              "kind": "piston",
+              "gateIndex": 0,
+              "at": 57
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 57
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 57
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 62
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 62
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 62
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 63
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 63
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 63
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 64
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 65
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 66
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 66
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 66
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 67
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 67
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 67
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 68
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 68
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 68
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 72
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 72
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 72
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 73
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 74
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 74
+            },
+            {
+              "kind": "piston",
+              "gateIndex": 0,
+              "at": 74
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 74
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 74
+            },
+            {
+              "kind": "song",
+              "gateIndex": null,
+              "at": 75
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 75
+            },
+            {
+              "kind": "piston",
+              "gateIndex": 0,
+              "at": 75
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 75
+            },
+            {
+              "kind": "gate",
+              "gateIndex": null,
+              "at": 75
+            }
+          ]
+        },
+        "first": {
+          "producer_changed": {
+            "turn": 4,
+            "strategy": "compare_public_input"
+          },
+          "relay_raised": {
+            "turn": 4,
+            "strategy": "compare_public_input"
+          },
+          "song": {
+            "turn": 4,
+            "strategy": "compare_public_input"
+          }
+        },
+        "initialDecisions": [
+          {
+            "id": 1,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 3,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 2,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 4,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 5,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 6,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 6,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          },
+          {
+            "id": 6,
+            "family": "sic_public_input_exploration",
+            "strategy": "compare_public_input"
+          }
+        ]
+      }
+    }
+  ],
+  "preservedSyntheticTraces": [
+    {
+      "id": "quartet25-aura",
+      "trace": "5f917ae8ef73ae88531364bc4a748845c50ee11320f48cbea6d6e3355b2952e0",
+      "operations": 18
+    },
+    {
+      "id": "trio16-left",
+      "trace": "6e84ccbc0ae84c5dd3a0e1aa5df9d7bdebe90a5ca9f12754e936c397b35df51d",
+      "operations": 28
+    }
+  ],
+  "chronologicalProtectedSS06": [
+    {
+      "ref": "base",
+      "trajectory": "31817498f144d253fd1941674075584219f5065c0a59ea9a604758e2f8c0477d",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 42,
+          "reason": null,
+          "replayed": 0
+        },
+        {
+          "level": 2,
+          "won": false,
+          "actions": 125,
+          "reason": "level_action_budget",
+          "replayed": 90
+        }
+      ]
+    },
+    {
+      "ref": "cycle36",
+      "trajectory": "31817498f144d253fd1941674075584219f5065c0a59ea9a604758e2f8c0477d",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 42,
+          "reason": null,
+          "replayed": 0
+        },
+        {
+          "level": 2,
+          "won": false,
+          "actions": 125,
+          "reason": "level_action_budget",
+          "replayed": 90
+        }
+      ]
+    },
+    {
+      "ref": "release37",
+      "trajectory": "31817498f144d253fd1941674075584219f5065c0a59ea9a604758e2f8c0477d",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 42,
+          "reason": null,
+          "replayed": 0
+        },
+        {
+          "level": 2,
+          "won": false,
+          "actions": 125,
+          "reason": "level_action_budget",
+          "replayed": 90
+        }
+      ]
+    },
+    {
+      "ref": "weighted",
+      "trajectory": "31817498f144d253fd1941674075584219f5065c0a59ea9a604758e2f8c0477d",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 42,
+          "reason": null,
+          "replayed": 0
+        },
+        {
+          "level": 2,
+          "won": false,
+          "actions": 125,
+          "reason": "level_action_budget",
+          "replayed": 90
+        }
+      ]
+    }
+  ]
+}

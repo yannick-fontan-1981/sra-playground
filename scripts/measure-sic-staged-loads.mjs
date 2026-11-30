@@ -6,7 +6,7 @@ import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 
 const [mode, output, input, caseId, engine] = process.argv.slice(2);
-assert.ok(output && ['seal', 'native'].includes(mode));
+assert.ok(output && ['seal', 'seal-independent', 'native'].includes(mode));
 const budget={actions:80,activeTimeMs:70000,source:'matched_comparison'};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const save=value=>writeFile(output,JSON.stringify(value,null,2)+'\n');
@@ -18,6 +18,10 @@ const cases=[
   {id:'platform-near',game:10,variant:'platform',gap:1,mirror:true,offset:0},
   {id:'platform-wide',game:12,variant:'platform',gap:2,mirror:false,offset:7},
 ];
+const independentCases=[
+  {id:'second-load-east',game:10,variant:'independent',mirror:false,offset:0},
+  {id:'second-load-west-reflected',game:12,variant:'independent',mirror:true,offset:9},
+];
 
 function fixture(row,roles){
   const layout=Array.from({length:20},()=>Array(20).fill('#'));
@@ -26,16 +30,22 @@ function fixture(row,roles){
   const mark=(x,y,glyph='.')=>{layout[y][effective(x)]=glyph;};
   const [recipient]=roles.filter(role=>role!=='warrior');
   assert.ok(roles.includes('warrior')&&roles.length===2);
-  const first=3,second=4+row.gap;
+  const independent=row.variant==='independent';
+  const first=3,second=independent?3:4+row.gap;
   for(let x=1;x<=second;x++)mark(x,2);
   mark(1,2,'W');
   mark(2,2,'o');
-  mark(second-1,2,'g');
+  if(independent){
+    mark(1,3);
+    for(let x=1;x<=3;x++)mark(x,4);
+    mark(2,4,'o');
+    mark(2,5,'g');
+  }else mark(second-1,2,'g');
   for(let x=4;x<=9;x++)mark(x,8);
   mark(4,8,roleGlyph[recipient]);
   mark(9,8,'g');
-  mark(13,4,'o');
-  const circuits=[{id:'first',color:10,buttons:[at(first,2)]},{id:'second',color:12,buttons:[at(second,2)]}];
+  if(!independent)mark(13,4,'o');
+  const circuits=[{id:'first',color:10,buttons:[at(first,2)]},{id:'second',color:12,buttons:[at(second,independent?4:2)]}];
   const inward=row.mirror?'E':'W',outward=row.mirror?'W':'E';
   const gates=[{circuit:'second',at:at(7,8),direction:inward,closedWhen:'released'}];
   if(row.variant!=='platform')gates.push({circuit:'first',at:at(5,8),direction:inward,closedWhen:'released'});
@@ -47,8 +57,8 @@ function fixture(row,roles){
   }
   const spec={id:row.id,title:'Deux fonctions successives pour le même poids',
     rows:layout.map(cells=>cells.join('')),circuits,gates,platforms};
-  return {spec,recipient,load:[at(2,2),at(first,2),at(second,2)],inactiveLoad:at(13,4),
-    middle:at(6,8),end:at(9,8),second,forward:row.mirror?3:4};
+  return {spec,recipient,load:[at(2,2),at(first,2),at(second,independent?4:2)],inactiveLoad:at(13,4),
+    middle:at(6,8),end:at(9,8),second,forward:row.mirror?3:4,reverse:row.mirror?4:3};
 }
 
 const same=(p,q)=>p.x===q.x&&p.y===q.y;
@@ -63,6 +73,19 @@ function physicalProof(core,fixture,variant){
   const advance=state=>core.stepDetailed(model,state,fixture.forward).state;
   const first=advance(select(reset(),'warrior'));
   assert.ok(first.stones.some(point=>same(point,fixture.load[1]))&&core.circuitPressed(model,first,'first'));
+  if(variant==='independent'){
+    const blocked=advance(first);
+    assert.ok(blocked.stones.some(point=>same(point,fixture.load[1]))&&!core.circuitPressed(model,blocked,'second'));
+    let staged=advance(advance(select(first,fixture.recipient)));
+    assert.ok(same(find(staged,fixture.recipient).at,fixture.middle));
+    staged=select(staged,'warrior');
+    for(const action of [fixture.reverse,2,2,fixture.forward,2])staged=core.stepDetailed(model,staged,action).state;
+    assert.ok(staged.stones.some(point=>same(point,fixture.load[1]))&&staged.stones.some(point=>same(point,fixture.load[2])));
+    assert.ok(core.circuitPressed(model,staged,'first')&&core.circuitPressed(model,staged,'second'));
+    staged=advance(advance(advance(select(staged,fixture.recipient))));
+    assert.ok(staged.complete);
+    return {distinctWeightAtSecondControl:true,firstWeightStaysInPlace:true,advancingFirstWeightCannotSetSecondControl:true};
+  }
   let early=first;
   for(let position=3;position<fixture.second;position++)early=advance(early);
   assert.ok(early.stones.some(point=>same(point,fixture.load[2]))&&core.circuitPressed(model,early,'second'));
@@ -82,9 +105,9 @@ function physicalProof(core,fixture,variant){
   return {firstPlacement:true,consumedBeforeMovingSameLoad:true,secondPlacement:true,earlyMovementBlocked:true};
 }
 
-if(mode==='seal'){
+if(mode==='seal'||mode==='seal-independent'){
   const rows=[];
-  for(const item of cases){
+  for(const item of mode==='seal'?cases:independentCases){
     const {core,roles,digest:kernel}=await originalRuleKernel(item.game);
     rows.push({...item,kernel,proof:physicalProof(core,fixture(item,roles),item.variant)});
   }
@@ -122,8 +145,17 @@ if(mode==='seal'){
   const end=20*test.end.y+test.end.x;
   const passage=inspect.findIndex(state=>state.held.includes('first')&&state.recipient===middle);
   const final=inspect.findIndex((state,i)=>i>passage&&state.held.includes('second')&&state.recipient===end);
+  const stoneAt=({x,y})=>20*y+x;
+  const stoneStates=analysis.states.map(state=>state.materials.stones);
+  const lastStones=stoneStates.at(-1);
+  const materialBinding=row.variant==='independent'
+    ?{distinctWeightsRetained:lastStones.includes(stoneAt(test.load[1]))&&lastStones.includes(stoneAt(test.load[2]))}
+    :{spectatorStayed:stoneStates.every(stones=>stones.length===2&&stones.includes(stoneAt(test.inactiveLoad))),
+      firstSiteOccupied:passage>=0&&stoneStates[passage].includes(stoneAt(test.load[1])),
+      secondSiteOccupied:final>=0&&stoneStates[final].includes(stoneAt(test.load[2]))};
   const receipt={id:row.id,engine,budget,seal:digest(raw),won:result.won,operations:result.operations,
-    recoveries:result.recoveries.length,reason:result.reason,trace:result.trace,first,certifiedOrder:passage>=0&&final>passage};
+    recoveries:result.recoveries.length,reason:result.reason,trace:result.trace,first,certifiedOrder:passage>=0&&final>passage,
+    materialBinding};
   await save(receipt);
   console.log(JSON.stringify(receipt));
 }

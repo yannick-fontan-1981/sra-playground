@@ -112,12 +112,15 @@ async function native() {
   const sealed = JSON.parse(raw);
   const id = args[0];
   const testedEngine = args[1] ?? engine;
+  const timeOverride = args[2] === undefined ? null : Number(args[2]);
+  assert.ok(timeOverride === null || Number.isSafeInteger(timeOverride) && timeOverride >= budget.activeTimeMs);
+  const runBudget = timeOverride === null ? budget : { ...budget, activeTimeMs: timeOverride };
   assert.equal(sealed.engine, engine);
   assert.deepEqual(sealed.budget, budget);
   assert.ok(sealed.nativePreselection.includes(id));
   const row = sealed.admitted.find(row => row.id === id);
   const world = playRosterWorld(core, row.spec);
-  const result = await executePublicWorld(world, await loadNative(testedEngine), budget, { recovery: true });
+  const result = await executePublicWorld(world, await loadNative(testedEngine), runBudget, { recovery: true });
   const model = core.compileLevel(row.spec);
   const first = {};
   const analysis = args[1] !== undefined;
@@ -135,7 +138,7 @@ async function native() {
     { requireWin: result.won, onReturn }) : null;
   const winning = result.won ? measured : null;
   const relayRaised = winning?.states.some(state => state.pressure.includes(row.relay)) ?? false;
-  await save({ id, engine: testedEngine, budget, seal: digest(raw), won: result.won, operations: result.operations,
+  await save({ id, engine: testedEngine, budget:runBudget, seal: digest(raw), won: result.won, operations: result.operations,
     reason: result.reason, recoveries: result.recoveries.length, trace: result.trace, relayRaised, winning,
     ...(analysis ? { first, initialDecisions: result.issued.slice(0,8).map(({id,family,strategy})=>({id,family,strategy})) } : {}) });
   console.log(JSON.stringify({ id, won: result.won, operations: result.operations, relayRaised }));
