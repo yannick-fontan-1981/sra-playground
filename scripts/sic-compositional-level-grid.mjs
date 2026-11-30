@@ -5,6 +5,7 @@ const stations = [[4, 4], [11, 4], [4, 11], [11, 11]];
 const roles = ['W', 'M', 'T', 'Z'];
 const roleNames = { W: 'warrior', M: 'merchant', T: 'thief', Z: 'wizard', B: 'bard' };
 export const modes = ['gate', 'platform', 'piston'];
+export const extendedModes = [...modes, 'release_gate', 'held_platform'];
 const width = 20;
 const homeRow = 16;
 const goalX = 19;
@@ -35,10 +36,10 @@ export function incoming(columns, outlet) {
   return columns.reduce((mask, column, index) => mask | ((column >> outlet & 1) << index), 0);
 }
 
-export function outputModes(count, code) {
+export function outputModes(count, code, kinds = modes) {
   return Array.from({ length: count }, () => {
-    const mode = modes[code % modes.length];
-    code = Math.floor(code / modes.length);
+    const mode = kinds[code % kinds.length];
+    code = Math.floor(code / kinds.length);
     return mode;
   });
 }
@@ -51,21 +52,25 @@ export function truthTable(count, columns) {
   return { needs, truth };
 }
 
-export function buildLevel(count, columns, code, approach = 'open') {
+const platformMode = kind => kind === 'platform' || kind === 'held_platform';
+const needsPressure = kind => kind === 'gate' || kind === 'held_platform';
+
+export function buildLevel(count, columns, code, approach = 'open', kinds = modes, initialMask = 0, sharedGoals = false) {
   const bridge = approach === 'bridge';
-  assert.ok(approach === 'open' || bridge && count >= 2);
-  const bardRow = bridge ? 18 : homeRow;
+  const ray = approach === 'ray';
+  assert.ok(approach === 'open' || (bridge || ray) && count >= 2);
+  const bardRow = bridge || ray ? 18 : homeRow;
   const selected = [...roles.slice(0, count - 1), 'B'];
-  const kinds = outputModes(count, code);
+  const devices = outputModes(count, code, kinds);
   const rows = Array.from({ length: bardRow + 2 }, (_, y) => {
     const row = Array(width).fill('#');
     if (y >= 1 && y <= homeRow || y === bardRow) row.fill('.', 1, 17);
     return row;
   });
-  for (const station of stations) {
+  for (const [bank, station] of stations.entries()) {
     for (let slot = 0; slot < 5; slot++) {
       const { x, y } = stoneAt(station, slot);
-      rows[y][x] = 'o';
+      rows[y][x + (initialMask >> bank & 1)] = 'o';
       for (const wallY of [y - 1, y + 1]) {
         rows[wallY][x] = '#';
         rows[wallY][x + 1] = '#';
@@ -75,19 +80,31 @@ export function buildLevel(count, columns, code, approach = 'open') {
   const endpoints = selected.map((role, index) => {
     const y = role === 'B' ? bardRow : 2 + index * 3;
     rows[y].fill('.', 17, 20);
-    if (!bridge || role !== 'W') rows[y][role === 'B' ? 1 : 16] = role;
+    if ((!bridge && !ray) || role !== 'W') rows[y][role === 'B' ? ray ? 5 : 1 : 16] = role;
     rows[y][goalX] = 'g';
-    if (kinds[index] === 'platform') rows[y][17] = '~';
-    if (kinds[index] === 'piston') {
+    if (platformMode(devices[index])) rows[y][17] = '~';
+    if (devices[index] === 'piston') {
       rows[y][17] = 'o';
       rows[y][18] = '~';
     }
-    return { role, kind: kinds[index], y, circuit: 'outlet-' + index, need: incoming(columns, index) };
+    return { role, kind: devices[index], y, circuit: 'outlet-' + index, need: incoming(columns, index) };
   });
   if (bridge) {
     rows[homeRow - 1][1] = 'W';
     rows[homeRow][1] = 'o';
     rows[homeRow + 1][1] = '~';
+  }
+  if (ray) {
+    rows[16][1] = 'W';
+    rows[15][3] = 'o';
+    rows[17].fill('.', 1, 5);
+    rows[17][2] = '1';
+    rows[17][5] = '~';
+    rows[18].fill('#', 1, 5);
+  }
+  if(sharedGoals){
+    assert.ok(count>=2);
+    for(let y=endpoints[0].y;y<bardRow;y++)if(rows[y][goalX]==='#')rows[y][goalX]='.';
   }
 
   const circuits = endpoints.map(({ circuit, need }, outlet) => ({
@@ -105,19 +122,20 @@ export function buildLevel(count, columns, code, approach = 'open') {
   }).filter(Boolean));
   if (other.length) circuits.push({ id: 'unwired', color: 10, buttons: other });
   const spec = {
-    id: 'network-' + count + '-' + columns.join('.') + '-' + code + '-' + approach,
+    id: 'network-' + count + '-' + columns.join('.') + '-' + code + '-' + approach
+      + (kinds === modes ? '' : '-extended-' + initialMask) + (sharedGoals ? '-gallery' : ''),
     title: 'Circuits couplés', facing: 'E',
     rows: rows.map(row => row.join('')),
     circuits,
-    gates: endpoints.filter(({ kind }) => kind !== 'platform').map(({ y, circuit, kind }) => ({
-      at: position(17, y), circuit, direction: 'E', closedWhen: kind === 'piston' ? 'pressed' : 'released',
+    gates: endpoints.filter(({ kind }) => !platformMode(kind)).map(({ y, circuit, kind }) => ({
+      at: position(17, y), circuit, direction: 'E', closedWhen: kind === 'gate' ? 'released' : 'pressed',
     })),
-    platforms: endpoints.filter(({ kind }) => kind === 'platform').map(({ y, circuit }) => ({
-      at: position(17, y), circuit, activeWhen: 'released',
+    platforms: endpoints.filter(({ kind }) => platformMode(kind)).map(({ y, circuit, kind }) => ({
+      at: position(17, y), circuit, activeWhen: kind === 'platform' ? 'released' : 'pressed',
     })),
   };
 
-  return { spec, endpoints, columns, approach };
+  return { spec, endpoints, columns, approach, initialMask, sharedGoals };
 }
 
 export function verifyWiring(core, count, columns, approach = 'open') {
@@ -151,10 +169,10 @@ export function verifyWiring(core, count, columns, approach = 'open') {
 }
 
 export function playCertificate(core, world, { inspectAssignments = false } = {}) {
-  const { spec, endpoints, approach } = world;
+  const { spec, endpoints, approach, initialMask } = world;
   const model = core.compileLevel(spec);
   let state = core.initialState(model);
-  let pressed = 0, changes = 0, pistons = 0, platformChanges = 0;
+  let pressed = initialMask, changes = 0, pistons = 0, platformChanges = 0;
   const actions = [];
   const active = () => state.heroes[state.active];
   const offsetY = Math.floor((20 - spec.rows.length) / 2);
@@ -213,9 +231,24 @@ export function playCertificate(core, world, { inspectAssignments = false } = {}
 
   if (approach === 'bridge') {
     select('W');
-    assert.equal(state.supports.length, 0);
+    assert.ok(!state.supports.some(p => inside(p, 1, row(homeRow + 1))));
     issue(2);
     assert.ok(state.supports.some(p => inside(p, 1, row(homeRow + 1))));
+    toX(15);
+    toY(endpoints[0].y);
+    toX(16);
+    select('B');
+    toY(homeRow);
+  }
+  if (approach === 'ray') {
+    select('W');
+    issue(2);
+    issue(4);
+    assert.ok(state.mirrors.some(mirror => inside(mirror.at, 3, row(17))));
+    issue(5);
+    assert.ok(state.supports.some(p => inside(p, 5, row(17))));
+    toX(1);
+    toY(homeRow);
     toX(15);
     toY(endpoints[0].y);
     toX(16);
@@ -237,9 +270,9 @@ export function playCertificate(core, world, { inspectAssignments = false } = {}
       }
       for (const { kind, circuit, y, need } of endpoints) {
         const on = (assignment & need) === need;
-        if (kind === 'platform') {
+        if (platformMode(kind)) {
           const index = model.platforms.findIndex(platform => platform.circuit === circuit);
-          assert.equal(core.platformActive(model, state, index), !on);
+          assert.equal(core.platformActive(model, state, index), kind === 'platform' ? !on : on);
         } else {
           const index = model.gates.findIndex(gate => gate.circuit === circuit);
           assert.equal(core.gateClosed(model, state, index), kind === 'gate' ? !on : on);
@@ -257,10 +290,10 @@ export function playCertificate(core, world, { inspectAssignments = false } = {}
       if (!state.supports.some(p => inside(p, 18, row(y)))) setPressure(need);
       assert.ok(state.supports.some(p => inside(p, 18, row(y))), spec.id + ' missing permanent support');
     }
-    setPressure(kind === 'gate' ? need : need & (need - 1));
+    setPressure(needsPressure(kind) ? need : need & (need - 1));
     select(role);
-    if (role === 'B' && approach === 'bridge') {
-      toX(1);
+    if (role === 'B' && approach !== 'open') {
+      toX(approach === 'ray' ? 5 : 1);
       toY(y);
     }
     assert.equal(active().at.y, row(y));

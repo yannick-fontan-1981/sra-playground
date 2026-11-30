@@ -8,7 +8,8 @@ export type RelayMotion = { action: string; axis: number };
 export type RelayState = { actors: number[]; loads: number[]; reflectors: number[]; supports: number[]; subjects?: number[] };
 export type RelayStep = { actor: number; action: string; before: RelayState; after: RelayState; projected: number[] };
 export type RelayPlatform = { cell:number; control:number; activeWhenPressed:boolean };
-type Gate = { cell: number; closedWhenPressed: boolean; control?: number };
+type Gate = { cell: number; closedWhenPressed: boolean; control?: number;
+  condition?: { cells: readonly number[]; mode: 'all' | 'any'; evidence: readonly string[] } };
 export type RelayModel = {
   floor: Set<number>; water: Set<number>; gates: Gate[]; plate: number | null;
   goals: number[]; orderedGoals?:number[]; cargoGoal?:boolean; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
@@ -48,7 +49,12 @@ const occupied = (s: RelayState, cell:number) => s.reflectors.includes(cell)||s.
 export { occupied as relayControlOccupied };
 export const relayControlWeighted = (s:RelayState,cell:number) => s.reflectors.includes(cell)||s.loads.includes(cell)||!!s.subjects?.includes(cell);
 const pressed = (s:RelayState,plate:number|null) => plate!==null&&occupied(s,plate);
-export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.closedWhenPressed===pressed(s,gate.control??plate);
+function gatePressed(gate:Gate,s:RelayState,plate:number|null) {
+  const condition=gate.condition;
+  if(!condition)return pressed(s,gate.control??plate);
+  return condition.mode==='all' ? condition.cells.every(cell=>pressed(s,cell)) : condition.cells.some(cell=>pressed(s,cell));
+}
+export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.closedWhenPressed===gatePressed(gate,s,plate);
 
 /** The gate can remain unmeasured only for a witnessed local translation that leaves it untouched. */
 export function relayTranslationIndependentOfGate(step:RelayStep,gate:Gate,plate:number|null,witnessedAxis:number|undefined):boolean {
@@ -187,7 +193,8 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
         out.push({state:after,steps:[...path,{actor,action,before:s,after,projected}]});
       };
       const pressureChanged=pressed(origin,model.plate)!==pressed(s,model.plate)||model.gates.some(gate=>
-        gate.control!==undefined&&pressed(origin,gate.control)!==pressed(s,gate.control))
+        gate.condition ? gate.condition.cells.some(cell=>pressed(origin,cell)!==pressed(s,cell))
+          : gate.control!==undefined&&pressed(origin,gate.control)!==pressed(s,gate.control))
         ||!!model.platforms?.some(platform=>pressed(origin,platform.control)!==pressed(s,platform.control));
       if(path.length&&(pressureChanged||model.trialControl===at||model.goals.includes(at)||model.observedTargets?.includes(at))){
         out.push({state:s,steps:path});

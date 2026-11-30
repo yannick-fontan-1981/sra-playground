@@ -21,7 +21,8 @@ async function substituteReference(reference) {
   const {execFileSync}=await import('node:child_process');
   const {registerHooks}=await import('node:module');
   const entryPoints=['src/sic/observed-actor-composition.ts','src/sic/guarded-ferry.ts'];
-  const allowed=[...entryPoints,'src/sic/anchored-aura.ts','src/sic/anchored-aura.drm.json'];
+  const allowed=[...entryPoints,'src/sic/anchored-aura.ts','src/sic/anchored-aura.drm.json',
+    'src/sic/condition-composition.ts','src/sic/observed-relay-plan.ts'];
   const changed=execFileSync('git',['diff','--name-only',reference,'--','src'],{encoding:'utf8'}).trim().split(/\r?\n/);
   // Override the changed consumers as well as any shared contract present in
   // both revisions. A pre-contract entry point never imports the new files.

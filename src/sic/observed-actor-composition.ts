@@ -22,6 +22,7 @@ import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { measureDottedAura, projectAuraSubstrate } from './anchored-aura.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
+import { compatibleConditions, discriminatingConditionProbe, type ObservedCondition } from './condition-composition.ts';
 import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
   type BatteryDecision, type BatteryMemory, type TestInput } from './element-test-battery.ts';
 
@@ -111,6 +112,7 @@ type History = {
   obstruction?: { ink: number; stance: Cell; object: Cell };
   handoffTrial?:string;
   repeatedTransitions?: TransitionMemory;
+  conditionalGates?:Record<Cell,{ controls:Cell[]; samples:ObservedCondition[] }>;
   transportUsefulness?: EffectUsefulnessMemory;
   cooperativeCoverage?: Coverage;
   parallelObservations?: Record<number,{radius:number;reference:string}>;
@@ -1405,6 +1407,56 @@ function learnMobileSupportMotion(h:History,before:Scene,after:Scene,action:Nati
 
 function pressureHeld(scene: Scene, cell: Cell) {
   return scene.actors.some(actor=>actor.cell===cell)||portable(scene.tiles.get(cell));
+}
+
+function readPressureAssignment(scene:Scene,controls:readonly Cell[]) {
+  let inputs=0;
+  for(const [i, cell] of controls.entries()){
+    const tile=scene.tiles.get(cell);
+    if(!scene.plates.includes(cell)||!tile)return;
+    if(pressureHeld(scene,cell))inputs|=1<<i;
+    else if(!tile.plate)return;
+  }
+  return inputs;
+}
+
+function compoundGate(h:History,cell:Cell,controls:readonly Cell[]) {
+  const memory=h.conditionalGates?.[cell];
+  if(!memory||memory.controls.join(';')!==controls.join(';')
+    ||!memory.samples.some(sample=>sample.output)||!memory.samples.some(sample=>!sample.output))return;
+  const laws=compatibleConditions(controls.length,memory.samples);
+  const law=laws[0];
+  if(laws.length!==1||!law||(law.mask&(law.mask-1))===0)return;
+  return {cell:encode(cell),closedWhenPressed:!law.polarity,condition:{
+    cells:controls.flatMap((control,i)=>law.mask&1<<i?[encode(control)]:[]),mode:law.mode,
+    evidence:memory.samples.map(sample=>sample.reference),
+  }};
+}
+
+function recordCompoundGates(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation) {
+  for(const [cell,tile] of after.tiles){
+    const gate=tile.gate, prior=before.tiles.get(cell)?.gate;
+    if(!gate||!prior||gate.accent!==prior.accent)continue;
+    const controls=h.plates.filter(mark=>h.switches[mark]===gate.accent).sort();
+    if(controls.length<2||controls.length>8)continue;
+    const from=readPressureAssignment(before,controls),to=readPressureAssignment(after,controls);
+    if(from===undefined||to===undefined||from===to&&prior.open===gate.open)continue;
+    const mem=h.conditionalGates??={};
+    const key=controls.join(';');
+    const previous=mem[cell]?.controls.join(';')===key?mem[cell]!.samples:[];
+    const samples=[...previous];
+    for(const sample of [{inputs:from,output:prior.open,reference:b.observation_ref},
+      {inputs:to,output:gate.open,reference:a.observation_ref}]){
+      if(!samples.some(prior=>prior.inputs===sample.inputs&&prior.output===sample.output))samples.push(sample);
+    }
+    mem[cell]={controls,samples};
+    if(h.relayField?.gates.some(gate=>gate.cell===encode(cell)&&gate.condition)
+      &&!compoundGate(h,cell,controls)){
+      delete h.relayField;
+      delete h.relay;
+      h.relayChecked=[];
+    }
+  }
 }
 
 type PressureOutcome = 'actor'|'load'|'either'|'release';
@@ -3318,6 +3370,43 @@ function measureIndependentControls(scene: Scene, h: History, o: NativeObservati
   return offers.sort((a,b)=>b.score-a.score)[0];
 }
 
+function measureCompoundControls(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
+  if(h.relayField||scene.goals.length!==scene.actors.length)return;
+  let best:Offer|undefined;
+  for(const memory of Object.values(h.conditionalGates??{})){
+    const {controls,samples}=memory;
+    if(!samples.some(row=>row.output)||!samples.some(row=>!row.output))continue;
+    const laws=compatibleConditions(controls.length,samples);
+    // Defer to established single-control plans until they are ruled out.
+    if(laws.length<2||laws.some(law=>(law.mask&(law.mask-1))===0))continue;
+    const current=readPressureAssignment(scene,controls);
+    if(current===undefined)continue;
+    const options:{inputs:number;actor:Actor;route:Step[]}[]=[];
+    for(const actor of scene.actors){
+      if(scene.plates.includes(actor.cell))continue;
+      const paths=walks(scene,h,actor);
+      for(const [i,control] of controls.entries()){
+        const bit=1<<i;
+        if(current&bit)continue;
+        const route=paths.get(control)?.route;
+        if(!route?.length||route.length+Number(actor.ink!==scene.active.ink)>remaining
+          ||route.slice(0,-1).some(step=>step.to&&scene.plates.includes(step.to)))continue;
+        options.push({inputs:current|bit,actor,route});
+      }
+    }
+    const probe=discriminatingConditionProbe(laws,options.map(option=>option.inputs));
+    if(!probe)continue;
+    const option=options.filter(option=>option.inputs===probe.inputs)
+      .sort((a,b)=>a.route.length-b.route.length)[0]!;
+    const {actor,route}=option;
+    const offer={ink:actor.ink,steps:actor.ink===scene.active.ink?route:[actorSwitch(scene,h,actor)],
+      kind:'distinguish_competing_control_conditions',score:probe.separatesAtLeast*10-route.length,
+      evidence:[o.observation_ref,...samples.map(row=>row.reference)]};
+    if(!best||offer.score>best.score)best=offer;
+  }
+  return best;
+}
+
 function controlChainSubjectPatterns(scene:Scene,h:History,o:NativeObservation){
   return [...new Set([...scene.tiles].filter(([cell,tile])=>alternatingBody(tile)
     && !h.supports[cell]&&!matchesSupport(scene,h,o,cell)).map(([,tile])=>tileKey(tile)))]
@@ -3325,14 +3414,15 @@ function controlChainSubjectPatterns(scene:Scene,h:History,o:NativeObservation){
 }
 
 function bindIndependentControls(scene: Scene, h: History, o: NativeObservation, partialChain=false): RelayField | undefined {
-  if (!h.trigger || h.directions.length !== 4 || scene.goals.length !== scene.actors.length
-    || !scene.actors.some(actor => h.roles[actor.ink]?.parallel)) return;
+  if (h.directions.length !== 4 || scene.goals.length !== scene.actors.length) return;
   const gates: RelayModel['gates'] = [];
   const independentControls: Record<number,Cell> = {};
   const unmeasured: number[] = [];
   for (const [cell, gate] of Object.entries(h.gates)) {
     const law = h.revisionGateLaws?.[cell];
-    const marks = scene.plates.filter(control => h.switches[control] === gate.accent);
+    const marks = scene.plates.filter(control => h.switches[control] === gate.accent).sort();
+    const compound=compoundGate(h,cell,marks);
+    if(compound){gates.push(compound);continue;}
     if (marks.length !== 1) return;
     if (law) gates.push({cell:encode(cell),control:encode(law.control),closedWhenPressed:law.closedWhenPressed});
     else {
@@ -3341,11 +3431,15 @@ function bindIndependentControls(scene: Scene, h: History, o: NativeObservation,
       unmeasured.push(control);
     }
   }
+  const hasCompound=gates.some(gate=>gate.condition);
+  if(!hasCompound&&(!h.trigger||!scene.actors.some(actor=>h.roles[actor.ink]?.parallel)))return;
+  if(hasCompound&&unmeasured.length)return;
   const mirrors = relayReflectors(scene);
-  if (!mirrors.length||!partialChain&&Object.keys(h.gates).length<2) return;
+  if(!hasCompound&&(!mirrors.length||!partialChain&&Object.keys(h.gates).length<2))return;
   const subjectPatterns=partialChain?controlChainSubjectPatterns(scene,h,o):[];
   const floor = [...scene.tiles].filter(([cell, tile]) => {
-    if (tile.gate) return tile.gate.open || !!h.revisionGateLaws?.[cell];
+    if (tile.gate) return tile.gate.open || !!h.revisionGateLaws?.[cell]
+      ||gates.some(gate=>gate.cell===encode(cell)&&gate.condition);
     return tile.passable || tile.mirror || portable(tile) || isRelaySubject(scene,{subjectPatterns,trialSubjectOverlay:true},cell,tile,h.shape!.pitch)
       || scene.plates.includes(cell)
       || scene.goals.includes(cell) || scene.actors.some(actor => actor.cell === cell);
@@ -3362,6 +3456,7 @@ function bindIndependentControls(scene: Scene, h: History, o: NativeObservation,
     return sameMedium;
   }).map(([cell]) => encode(cell));
   return {floor,water,waterInks,plate:null,gates,linkedControls:true,learnedMobility:true,
+    ...(hasCompound&&!mirrors.length ? {measuredGround:true} : {}),
     arms:mirrors.map(mirror => mirror.arms),goals:scene.goals.map(encode),independentControls,rayTransparent,
     ...(subjectPatterns.length ? {subjectPatterns,trialSubjectOverlay:true,observedAdjacentResponse:!!h.adjacentSubjectEffect} : {}),
     ...(unmeasured.length ? {experimentControls:[...new Set(unmeasured)]} : {})};
@@ -4153,7 +4248,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const accessTrial=testPassageActor(scene,h);
       const planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
-        ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)??measureIndependentControls(scene,h,o,remaining)
+        ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
+        ??(handoff?measureCompoundControls(scene,h,o,remaining):undefined)??measureIndependentControls(scene,h,o,remaining)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
         ??cooperativeCoverageOffer(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution,handoff))
@@ -4196,7 +4292,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const offer=survey && (surveyDue || preflight) ? survey : usual;
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
-      const evidence=[...new Set([o.observation_ref,...(offer.evidence??[]),...(h.relayField?.revisionRelay?h.revisionCause?.evidence??[]:[]),...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
+      const conditionEvidence=offer.steps[0]?.relay?h.relayField?.gates.flatMap(gate=>gate.condition?.evidence??[])??[]:[];
+      const evidence=[...new Set([o.observation_ref,...(offer.evidence??[]),...conditionEvidence,...(h.relayField?.revisionRelay?h.revisionCause?.evidence??[]:[]),...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
         ...Object.values(h.roles).flatMap(role=>Object.values(role.exchange??{})),
         ...Object.values(h.roles).flatMap(role=>role.pull?[role.pull]:[]),
         ...Object.values(h.releasedControls??{}),...Object.values(h.circuitTrials??{}),...Object.values(h.controlTrials??{}).map(trial=>trial.evidence),...(h.transfer?.triggerEvidence?[h.transfer.triggerEvidence]:[]),
@@ -4496,7 +4593,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           ...(failedRoute?{route:failedRoute}:{})};
         return {events:[]};
       }
-      if(handoff)recordRepeatedTransition(h,b,a,action);
+      if(handoff){
+        recordRepeatedTransition(h,b,a,action);
+        recordCompoundGates(h,before,after,b,a);
+      }
       if(p.offer.kind==='test_observed_object_interaction'&&!p.offer.testsAccessTo?.length&&step.to!==undefined
         &&!step.relay&&h.transfer?.verifiedRoster&&before.actors.length<h.transfer.verifiedRoster.colors.length){
         const prior=h.incompleteRosterReturns;

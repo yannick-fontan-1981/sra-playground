@@ -1,0 +1,872 @@
+{
+  "generation": {
+    "separate": {
+      "grammar": "connected-physical-control-v2",
+      "coverage": [
+        {
+          "actors": 1,
+          "approach": "open",
+          "offset": 0,
+          "worlds": 25,
+          "wiringShapes": 1,
+          "assignments": 16,
+          "contrasts": 4,
+          "physicalPasses": 25,
+          "physicalActions": 1618,
+          "pistonReturns": 4,
+          "platformReturns": 5
+        },
+        {
+          "actors": 2,
+          "approach": "open",
+          "offset": 25,
+          "worlds": 2275,
+          "wiringShapes": 10,
+          "assignments": 160,
+          "contrasts": 60,
+          "physicalPasses": 2048,
+          "physicalActions": 243356,
+          "pistonReturns": 632,
+          "platformReturns": 1455
+        },
+        {
+          "actors": 2,
+          "approach": "bridge",
+          "offset": 2300,
+          "worlds": 2275,
+          "wiringShapes": 10,
+          "assignments": 160,
+          "contrasts": 60,
+          "physicalPasses": 2048,
+          "physicalActions": 340246,
+          "pistonReturns": 632,
+          "platformReturns": 1455
+        },
+        {
+          "actors": 2,
+          "approach": "ray",
+          "offset": 4575,
+          "worlds": 2275,
+          "wiringShapes": 10,
+          "assignments": 160,
+          "contrasts": 60,
+          "physicalPasses": 2048,
+          "physicalActions": 326460,
+          "pistonReturns": 632,
+          "platformReturns": 1455
+        },
+        {
+          "actors": 3,
+          "approach": "open",
+          "offset": 6850,
+          "worlds": 205250,
+          "wiringShapes": 135,
+          "assignments": 2160,
+          "contrasts": 1035,
+          "physicalPasses": 2048,
+          "physicalActions": 332400,
+          "pistonReturns": 947,
+          "platformReturns": 2940
+        },
+        {
+          "actors": 3,
+          "approach": "bridge",
+          "offset": 212100,
+          "worlds": 205250,
+          "wiringShapes": 135,
+          "assignments": 2160,
+          "contrasts": 1035,
+          "physicalPasses": 2048,
+          "physicalActions": 431142,
+          "pistonReturns": 947,
+          "platformReturns": 2940
+        },
+        {
+          "actors": 3,
+          "approach": "ray",
+          "offset": 417350,
+          "worlds": 205250,
+          "wiringShapes": 135,
+          "assignments": 2160,
+          "contrasts": 1035,
+          "physicalPasses": 2048,
+          "physicalActions": 416910,
+          "pistonReturns": 947,
+          "platformReturns": 2940
+        },
+        {
+          "actors": 4,
+          "approach": "open",
+          "offset": 622600,
+          "worlds": 17450625,
+          "wiringShapes": 1992,
+          "assignments": 31872,
+          "contrasts": 18708,
+          "physicalPasses": 2048,
+          "physicalActions": 420914,
+          "pistonReturns": 1173,
+          "platformReturns": 4886
+        },
+        {
+          "actors": 4,
+          "approach": "bridge",
+          "offset": 18073225,
+          "worlds": 17450625,
+          "wiringShapes": 1992,
+          "assignments": 31872,
+          "contrasts": 18708,
+          "physicalPasses": 2048,
+          "physicalActions": 520420,
+          "pistonReturns": 1173,
+          "platformReturns": 4886
+        },
+        {
+          "actors": 4,
+          "approach": "ray",
+          "offset": 35523850,
+          "worlds": 17450625,
+          "wiringShapes": 1992,
+          "assignments": 31872,
+          "contrasts": 18708,
+          "physicalPasses": 2048,
+          "physicalActions": 506008,
+          "pistonReturns": 1173,
+          "platformReturns": 4886
+        },
+        {
+          "actors": 5,
+          "approach": "open",
+          "offset": 52974475,
+          "worlds": 1415781250,
+          "wiringShapes": 30166,
+          "assignments": 482656,
+          "contrasts": 338515,
+          "physicalPasses": 2048,
+          "physicalActions": 513656,
+          "pistonReturns": 1536,
+          "platformReturns": 7145
+        },
+        {
+          "actors": 5,
+          "approach": "bridge",
+          "offset": 1468755725,
+          "worlds": 1415781250,
+          "wiringShapes": 30166,
+          "assignments": 482656,
+          "contrasts": 338515,
+          "physicalPasses": 2048,
+          "physicalActions": 613666,
+          "pistonReturns": 1536,
+          "platformReturns": 7145
+        },
+        {
+          "actors": 5,
+          "approach": "ray",
+          "offset": 2884536975,
+          "worlds": 1415781250,
+          "wiringShapes": 30166,
+          "assignments": 482656,
+          "contrasts": 338515,
+          "physicalPasses": 2048,
+          "physicalActions": 599146,
+          "pistonReturns": 1536,
+          "platformReturns": 7145
+        }
+      ],
+      "totals": {
+        "worlds": 4300318225,
+        "assignments": 1550560,
+        "contrasts": 1074958,
+        "physicalPasses": 24601,
+        "physicalActions": 5265942,
+        "pistonReturns": 12868,
+        "platformReturns": 49283
+      },
+      "sha256": "55b6a515c3931f24a537d26706b73e1ed6c03ca627f197aaef536156f72a511e",
+      "scope": "separate"
+    },
+    "gallery": {
+      "grammar": "connected-physical-control-v2",
+      "scope": "gallery",
+      "coverage": [
+        {
+          "actors": 2,
+          "approach": "open",
+          "offset": 0,
+          "worlds": 2275,
+          "wiringShapes": 10,
+          "assignments": 160,
+          "contrasts": 60,
+          "physicalPasses": 768,
+          "physicalActions": 91192,
+          "pistonReturns": 235,
+          "platformReturns": 541
+        },
+        {
+          "actors": 2,
+          "approach": "bridge",
+          "offset": 2275,
+          "worlds": 2275,
+          "wiringShapes": 10,
+          "assignments": 160,
+          "contrasts": 60,
+          "physicalPasses": 768,
+          "physicalActions": 127486,
+          "pistonReturns": 235,
+          "platformReturns": 541
+        },
+        {
+          "actors": 2,
+          "approach": "ray",
+          "offset": 4550,
+          "worlds": 2275,
+          "wiringShapes": 10,
+          "assignments": 160,
+          "contrasts": 60,
+          "physicalPasses": 768,
+          "physicalActions": 122306,
+          "pistonReturns": 235,
+          "platformReturns": 541
+        },
+        {
+          "actors": 3,
+          "approach": "open",
+          "offset": 6825,
+          "worlds": 205250,
+          "wiringShapes": 135,
+          "assignments": 2160,
+          "contrasts": 1035,
+          "physicalPasses": 768,
+          "physicalActions": 127556,
+          "pistonReturns": 365,
+          "platformReturns": 1138
+        },
+        {
+          "actors": 3,
+          "approach": "bridge",
+          "offset": 212075,
+          "worlds": 205250,
+          "wiringShapes": 135,
+          "assignments": 2160,
+          "contrasts": 1035,
+          "physicalPasses": 768,
+          "physicalActions": 164416,
+          "pistonReturns": 365,
+          "platformReturns": 1138
+        },
+        {
+          "actors": 3,
+          "approach": "ray",
+          "offset": 417325,
+          "worlds": 205250,
+          "wiringShapes": 135,
+          "assignments": 2160,
+          "contrasts": 1035,
+          "physicalPasses": 768,
+          "physicalActions": 159124,
+          "pistonReturns": 365,
+          "platformReturns": 1138
+        },
+        {
+          "actors": 4,
+          "approach": "open",
+          "offset": 622575,
+          "worlds": 17450625,
+          "wiringShapes": 1992,
+          "assignments": 31872,
+          "contrasts": 18708,
+          "physicalPasses": 768,
+          "physicalActions": 160764,
+          "pistonReturns": 480,
+          "platformReturns": 1963
+        },
+        {
+          "actors": 4,
+          "approach": "bridge",
+          "offset": 18073200,
+          "worlds": 17450625,
+          "wiringShapes": 1992,
+          "assignments": 31872,
+          "contrasts": 18708,
+          "physicalPasses": 768,
+          "physicalActions": 198108,
+          "pistonReturns": 480,
+          "platformReturns": 1963
+        },
+        {
+          "actors": 4,
+          "approach": "ray",
+          "offset": 35523825,
+          "worlds": 17450625,
+          "wiringShapes": 1992,
+          "assignments": 31872,
+          "contrasts": 18708,
+          "physicalPasses": 768,
+          "physicalActions": 192752,
+          "pistonReturns": 480,
+          "platformReturns": 1963
+        },
+        {
+          "actors": 5,
+          "approach": "open",
+          "offset": 52974450,
+          "worlds": 1415781250,
+          "wiringShapes": 30166,
+          "assignments": 482656,
+          "contrasts": 338515,
+          "physicalPasses": 768,
+          "physicalActions": 192912,
+          "pistonReturns": 617,
+          "platformReturns": 2751
+        },
+        {
+          "actors": 5,
+          "approach": "bridge",
+          "offset": 1468755700,
+          "worlds": 1415781250,
+          "wiringShapes": 30166,
+          "assignments": 482656,
+          "contrasts": 338515,
+          "physicalPasses": 768,
+          "physicalActions": 230192,
+          "pistonReturns": 617,
+          "platformReturns": 2751
+        },
+        {
+          "actors": 5,
+          "approach": "ray",
+          "offset": 2884536950,
+          "worlds": 1415781250,
+          "wiringShapes": 30166,
+          "assignments": 482656,
+          "contrasts": 338515,
+          "physicalPasses": 768,
+          "physicalActions": 224842,
+          "pistonReturns": 617,
+          "platformReturns": 2751
+        }
+      ],
+      "totals": {
+        "worlds": 4300318200,
+        "assignments": 1550544,
+        "contrasts": 1074954,
+        "physicalPasses": 9216,
+        "physicalActions": 1991650,
+        "pistonReturns": 5091,
+        "platformReturns": 19179
+      },
+      "sha256": "341d8252e5204e59b200fa233d2a299ce4d51325b3fce68ecdc43b35d29a4052"
+    }
+  },
+  "recovery": [
+    {
+      "actors": 1,
+      "approach": "open",
+      "games": 16,
+      "replays": 18,
+      "cuts": {
+        "song": 14,
+        "piston": 3,
+        "platform": 2
+      }
+    },
+    {
+      "actors": 2,
+      "approach": "open",
+      "games": 16,
+      "replays": 21,
+      "cuts": {
+        "song": 16,
+        "platform": 5,
+        "piston": 2
+      }
+    },
+    {
+      "actors": 2,
+      "approach": "bridge",
+      "games": 16,
+      "replays": 37,
+      "cuts": {
+        "push": 16,
+        "song": 16,
+        "platform": 5,
+        "piston": 2
+      }
+    },
+    {
+      "actors": 2,
+      "approach": "ray",
+      "games": 16,
+      "replays": 53,
+      "cuts": {
+        "push": 16,
+        "reflect": 16,
+        "song": 16,
+        "platform": 5,
+        "piston": 2
+      }
+    },
+    {
+      "actors": 3,
+      "approach": "open",
+      "games": 16,
+      "replays": 29,
+      "cuts": {
+        "song": 16,
+        "platform": 12,
+        "piston": 5
+      }
+    },
+    {
+      "actors": 3,
+      "approach": "bridge",
+      "games": 16,
+      "replays": 45,
+      "cuts": {
+        "push": 16,
+        "song": 16,
+        "platform": 12,
+        "piston": 5
+      }
+    },
+    {
+      "actors": 3,
+      "approach": "ray",
+      "games": 16,
+      "replays": 61,
+      "cuts": {
+        "push": 16,
+        "reflect": 16,
+        "song": 16,
+        "platform": 12,
+        "piston": 5
+      }
+    },
+    {
+      "actors": 4,
+      "approach": "open",
+      "games": 16,
+      "replays": 30,
+      "cuts": {
+        "song": 16,
+        "platform": 13,
+        "piston": 6
+      }
+    },
+    {
+      "actors": 4,
+      "approach": "bridge",
+      "games": 16,
+      "replays": 46,
+      "cuts": {
+        "push": 16,
+        "song": 16,
+        "platform": 13,
+        "piston": 6
+      }
+    },
+    {
+      "actors": 4,
+      "approach": "ray",
+      "games": 16,
+      "replays": 62,
+      "cuts": {
+        "push": 16,
+        "reflect": 16,
+        "song": 16,
+        "platform": 13,
+        "piston": 6
+      }
+    },
+    {
+      "actors": 5,
+      "approach": "open",
+      "games": 16,
+      "replays": 30,
+      "cuts": {
+        "song": 16,
+        "platform": 14,
+        "piston": 8
+      }
+    },
+    {
+      "actors": 5,
+      "approach": "bridge",
+      "games": 16,
+      "replays": 46,
+      "cuts": {
+        "push": 16,
+        "song": 16,
+        "platform": 14,
+        "piston": 8
+      }
+    },
+    {
+      "actors": 5,
+      "approach": "ray",
+      "games": 16,
+      "replays": 62,
+      "cuts": {
+        "push": 16,
+        "reflect": 16,
+        "song": 16,
+        "platform": 14,
+        "piston": 8
+      }
+    },
+    {
+      "actors": 2,
+      "approach": "open",
+      "games": 8,
+      "replays": 13,
+      "cuts": {
+        "song": 8,
+        "piston": 3,
+        "platform": 4
+      }
+    },
+    {
+      "actors": 2,
+      "approach": "bridge",
+      "games": 8,
+      "replays": 21,
+      "cuts": {
+        "push": 8,
+        "song": 8,
+        "piston": 3,
+        "platform": 4
+      }
+    },
+    {
+      "actors": 2,
+      "approach": "ray",
+      "games": 8,
+      "replays": 29,
+      "cuts": {
+        "push": 8,
+        "reflect": 8,
+        "song": 8,
+        "piston": 3,
+        "platform": 4
+      }
+    },
+    {
+      "actors": 3,
+      "approach": "open",
+      "games": 8,
+      "replays": 14,
+      "cuts": {
+        "song": 8,
+        "piston": 3,
+        "platform": 5
+      }
+    },
+    {
+      "actors": 3,
+      "approach": "bridge",
+      "games": 8,
+      "replays": 22,
+      "cuts": {
+        "push": 8,
+        "song": 8,
+        "piston": 3,
+        "platform": 5
+      }
+    },
+    {
+      "actors": 3,
+      "approach": "ray",
+      "games": 8,
+      "replays": 30,
+      "cuts": {
+        "push": 8,
+        "reflect": 8,
+        "song": 8,
+        "piston": 3,
+        "platform": 5
+      }
+    },
+    {
+      "actors": 4,
+      "approach": "open",
+      "games": 8,
+      "replays": 17,
+      "cuts": {
+        "song": 8,
+        "piston": 5,
+        "platform": 4
+      }
+    },
+    {
+      "actors": 4,
+      "approach": "bridge",
+      "games": 8,
+      "replays": 25,
+      "cuts": {
+        "push": 8,
+        "song": 8,
+        "piston": 5,
+        "platform": 4
+      }
+    },
+    {
+      "actors": 4,
+      "approach": "ray",
+      "games": 8,
+      "replays": 33,
+      "cuts": {
+        "push": 8,
+        "reflect": 8,
+        "song": 8,
+        "piston": 5,
+        "platform": 4
+      }
+    },
+    {
+      "actors": 5,
+      "approach": "open",
+      "games": 8,
+      "replays": 14,
+      "cuts": {
+        "song": 8,
+        "platform": 7,
+        "piston": 4
+      }
+    },
+    {
+      "actors": 5,
+      "approach": "bridge",
+      "games": 8,
+      "replays": 22,
+      "cuts": {
+        "push": 8,
+        "song": 8,
+        "platform": 7,
+        "piston": 4
+      }
+    },
+    {
+      "actors": 5,
+      "approach": "ray",
+      "games": 8,
+      "replays": 30,
+      "cuts": {
+        "push": 8,
+        "reflect": 8,
+        "song": 8,
+        "platform": 7,
+        "piston": 4
+      }
+    }
+  ],
+  "condition": {
+    "coverage": [
+      {
+        "actors": 1,
+        "scenes": 1,
+        "effects": 2,
+        "singletonRepresentable": 0,
+        "compoundRecovered": 2,
+        "probes": 12,
+        "maxProbes": 6,
+        "heldOut": 20,
+        "contradictionsRejected": 2
+      },
+      {
+        "actors": 2,
+        "scenes": 10,
+        "effects": 40,
+        "singletonRepresentable": 4,
+        "compoundRecovered": 36,
+        "probes": 240,
+        "maxProbes": 6,
+        "heldOut": 400,
+        "contradictionsRejected": 40
+      },
+      {
+        "actors": 3,
+        "scenes": 135,
+        "effects": 810,
+        "singletonRepresentable": 132,
+        "compoundRecovered": 678,
+        "probes": 4794,
+        "maxProbes": 6,
+        "heldOut": 8166,
+        "contradictionsRejected": 810
+      },
+      {
+        "actors": 4,
+        "scenes": 1992,
+        "effects": 15936,
+        "singletonRepresentable": 3264,
+        "compoundRecovered": 12672,
+        "probes": 93580,
+        "maxProbes": 6,
+        "heldOut": 161396,
+        "contradictionsRejected": 15936
+      },
+      {
+        "actors": 5,
+        "scenes": 30166,
+        "effects": 301660,
+        "singletonRepresentable": 69720,
+        "compoundRecovered": 231940,
+        "probes": 1763356,
+        "maxProbes": 6,
+        "heldOut": 3063204,
+        "contradictionsRejected": 301660
+      }
+    ],
+    "totals": {
+      "scenes": 32304,
+      "effects": 318448,
+      "singletonRepresentable": 73120,
+      "compoundRecovered": 245328,
+      "probes": 1861982,
+      "heldOut": 3233186,
+      "contradictionsRejected": 318448
+    },
+    "uniqueTruthTables": 30
+  },
+  "native": {
+    "reference": "62f67523cd65ac5ba04c9ed65378f4ec3d8ee041",
+    "previous": {
+      "budget": {
+        "actions": 64,
+        "activeTimeMs": 180000,
+        "source": "matched_comparison"
+      },
+      "rows": [
+        {
+          "id": "gate-WM",
+          "referenceWin": true,
+          "candidateWin": true,
+          "referenceActions": 27,
+          "candidateActions": 27,
+          "reason": "target_levels_completed",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "platform-WM",
+          "referenceWin": true,
+          "candidateWin": true,
+          "referenceActions": 40,
+          "candidateActions": 40,
+          "reason": "target_levels_completed",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "reflect-TM",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 26,
+          "candidateActions": 26,
+          "reason": "sic_observed_game_over",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "relocate-TB",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 64,
+          "candidateActions": 64,
+          "reason": "session_action_budget",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "two-cuts-TM",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 26,
+          "candidateActions": 26,
+          "reason": "sic_observed_game_over",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "release-crowded",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 64,
+          "candidateActions": 64,
+          "reason": "session_action_budget",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "wiring-pressure",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 64,
+          "candidateActions": 64,
+          "reason": "session_action_budget",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "wiring-other",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 64,
+          "candidateActions": 64,
+          "reason": "session_action_budget",
+          "sameTrace": true,
+          "candidateProbes": 0
+        }
+      ]
+    },
+    "reserved": {
+      "budget": {
+        "actions": 128,
+        "activeTimeMs": 180000,
+        "source": "matched_comparison"
+      },
+      "rows": [
+        {
+          "id": "network-2-1.2.3.3-19-ray-extended-4",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 128,
+          "candidateActions": 128,
+          "reason": "session_action_budget",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "network-3-1.2.5.7-92-bridge-extended-11",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 128,
+          "candidateActions": 128,
+          "reason": "session_action_budget",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "network-3-2.3.4.7-75-open-extended-5",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 128,
+          "candidateActions": 128,
+          "reason": "session_action_budget",
+          "sameTrace": true,
+          "candidateProbes": 0
+        },
+        {
+          "id": "network-4-3.6.9.15-340-ray-extended-3",
+          "referenceWin": false,
+          "candidateWin": false,
+          "referenceActions": 128,
+          "candidateActions": 128,
+          "reason": "session_action_budget",
+          "sameTrace": true,
+          "candidateProbes": 0
+        }
+      ]
+    }
+  }
+}
