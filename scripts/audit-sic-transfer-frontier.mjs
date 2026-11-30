@@ -59,17 +59,24 @@ if (collectiveProfiles) {
   }
 }
 
+let activeRevision;
 assert.equal(extensions.length % 2, 0, 'Expected pairs of receipt file and profile directory');
 for (let index = 0; index < extensions.length; index += 2) {
   const [newReceipts, newProfiles] = extensions.slice(index, index + 2);
-  const { comparisons } = await read(newReceipts);
+  const { comparisons, activeCandidate } = await read(newReceipts);
+  if (activeCandidate !== undefined) {
+    assert.equal(activeRevision, undefined, 'Only one active engine can be audited');
+    assert.match(activeCandidate, /^[0-9a-f]{40}$/);
+    assert.ok(comparisons.every(({ after }) => after.reference === activeCandidate));
+    activeRevision = activeCandidate;
+  }
   for (const { after } of comparisons) {
     if (!after.won) continue;
     const { receipt, states } = await read(join(newProfiles, after.fixture + '.json'));
     assert.deepEqual(receipt, after);
     const roles = roleKey(Object.keys(states[0].heroes));
     assert.equal(roles, roleKey(receipt.roles));
-    profiles.push({ roles, run: indexHistory({ id: receipt.reference.slice(0, 8) + '/' + receipt.fixture, states }) });
+    profiles.push({ roles, reference: receipt.reference, run: indexHistory({ id: receipt.reference.slice(0, 8) + '/' + receipt.fixture, states }) });
   }
 }
 const retainedByLevel = new Map(historical.levels.map(row => [row.game + '/' + row.level, row]));
@@ -80,6 +87,8 @@ for (const { listed } of cohorts) {
   }
 }
 const byRoleCount = new Map(), byGame = new Map(), unresolved = new Map(), gained = [];
+const activeProfiles = activeRevision ? profiles.filter(profile => profile.reference === activeRevision) : [];
+const activeMatched = [], activeComplete = [];
 const makeTally = () => ({ levels: 0, pairs: 0, loose: 0, sameRoster: 0, complete: 0 });
 const group = (map, key) => {
   if (!map.has(key)) map.set(key, makeTally());
@@ -91,6 +100,11 @@ for (const level of levels) {
   const [initial, ...stages] = checkpoints;
   const roster = roleKey(initial.observedRoles);
   const matchingRuns = profiles.filter(profile => profile.roles === roster).map(profile => profile.run);
+  const activeRuns = activeProfiles.filter(profile => profile.roles === roster).map(profile => profile.run);
+  if (activeRuns.length) {
+    const witness = completeWitness(initial, stages, activeRuns);
+    if (witness) activeComplete.push({ game, level: number, witness });
+  }
   const retained = retainedByLevel.get(game + '/' + number);
   assert.equal(retained.adjacent.length, stages.length - 1);
   const tallies = [group(byRoleCount, initial.observedRoles.length), group(byGame, game)];
@@ -108,6 +122,10 @@ for (const level of levels) {
       tally.pairs++;
       if (looseMatch || matching) tally.loose++;
       if (matching) tally.sameRoster++;
+    }
+    if (activeRuns.length) {
+      const witness = adjacentWitness(stages[i], stages[i + 1], activeRuns);
+      if (witness) activeMatched.push({ game, level: number, pair: i + 1, roles: initial.observedRoles, witness });
     }
     if (matching) {
       gained.push({ game, level: number, pair: i + 1, roles: initial.observedRoles, witness: matching });
@@ -135,6 +153,9 @@ const result = {
   targetExecutions: 0, sourceLevels: levels.length, syntheticProfiles: profiles.length, totals, byActors, games,
   unresolved: [...unresolved.values()].sort((a, b) => b.pairs - a.pairs),
   matched: gained,
+  ...(activeRevision ? { active: { revision: activeRevision, syntheticProfiles: activeProfiles.length,
+    matchingPairs: activeMatched.length, completeLevels: activeComplete.length,
+    matched: activeMatched, complete: activeComplete } } : {}),
 };
 await writeFile(output, JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify({ totals, byActors, syntheticProfiles: profiles.length, targetExecutions: 0 }));

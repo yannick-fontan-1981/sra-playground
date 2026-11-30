@@ -5,11 +5,15 @@ import { checkpoints } from './sic-ordered-checkpoints.mjs';
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-rule-kernels.mjs';
 
-const [kernelText, output, reference, profilePath] = process.argv.slice(2);
+const [kernelText, output, reference, profilePath, layout = 'direct'] = process.argv.slice(2);
+assert.match(layout, /^(direct|elbow)$/);
 assert.match(kernelText, /^(23|24|25)$/);
 if (reference !== 'physical') assert.match(reference, /^[0-9a-f]{40}$/);
 assert.ok(output);
 const kernel = Number(kernelText);
+const elbow = layout === 'elbow';
+const suffix = elbow ? '-elbow' : '';
+const fixture = 'quartet-handoff-' + kernel + suffix;
 const { core, Session, roles, digest } = await originalRuleKernel(kernel);
 assert.equal(roles.length, 4);
 assert.ok(roles.includes('wizard'));
@@ -24,9 +28,15 @@ put(3, 2, '.');
 put(4, 2, '.');
 put(5, 2, 'o');
 put(5, 3, '.');
-put(5, 4, 'g');
+put(5, 4, elbow ? '.' : 'g');
+if (elbow) {
+  put(4, 4, '.');
+  put(3, 4, 'g');
+}
 const exit = recipient === 'merchant' ? { x: 5, y: 6, action: 2 } : { x: 4, y: 5, action: 3 };
-put(exit.x, exit.y, 'g');
+put(exit.x, exit.y, elbow ? '.' : 'g');
+const openerGoal = { x: exit.x, y: exit.y + Number(elbow) };
+if (elbow) put(openerGoal.x, openerGoal.y, 'g');
 put(5, 5, 'o');
 put(6, 5, roleGlyph[recipient]);
 
@@ -38,7 +48,7 @@ put(13, 10, '.');
 put(11, 10, roleGlyph[later[1]]);
 put(12, 10, 'g');
 
-const spec = { id: 'quartet-cargo-handoff', title: 'Deux échanges puis passage du partenaire',
+const spec = { id: 'quartet-cargo-handoff' + suffix, title: 'Deux échanges puis passage du partenaire',
   rows: cells.map(row => row.join('')) };
 const model = core.compileLevel(spec);
 const initial = core.initialState(model);
@@ -61,6 +71,12 @@ assert.ok(at(reserved, recipient, 6, 5));
 const clear = move(select(second, 'wizard'), exit.action);
 let reached = move(move(select(clear, recipient), 3), 1);
 assert.ok(at(reached, 'wizard', exit.x, exit.y) && at(reached, recipient, 5, 4));
+if (elbow) {
+  reached = move(move(reached, 3), 3);
+  assert.ok(at(reached, recipient, 3, 4));
+  reached = move(select(reached, 'wizard'), 2);
+  assert.ok(at(reached, 'wizard', openerGoal.x, openerGoal.y));
+}
 for (const [index, role] of later.entries()) {
   reached = move(select(reached, role), 4);
   if (index === 0) reached = move(reached, 4);
@@ -99,7 +115,7 @@ function withoutSecondCargoExchange(limit) {
 
 if (reference === 'physical') {
   const ablation = withoutSecondCargoExchange(200000);
-  const proof = { fixture: 'quartet-handoff-' + kernel, schema: 'at_most_one_cargo_exchange',
+  const proof = { fixture, schema: 'at_most_one_cargo_exchange',
     seal: createHash('sha256').update(JSON.stringify(spec)).digest('hex'),
     engineRules: digest, roster: [...roles].sort(), authoredTwoSwapWin: true, ...ablation };
   await writeFile(output, JSON.stringify(proof, null, 2) + '\n');
@@ -110,7 +126,7 @@ if (reference === 'physical') {
 const world = openSyntheticWorld(Session, spec);
 const result = await executePublicWorld(world, await loadNative(reference), budget, { recovery: true });
 const receipt = {
-  fixture: 'quartet-handoff-' + kernel, reference, budget, roles: [...roles].sort(),
+  fixture, reference, budget, roles: [...roles].sort(),
   engineRules: digest, seal: createHash('sha256').update(JSON.stringify(spec)).digest('hex'),
   won: result.won, operations: result.operations, reason: result.reason, trace: result.trace,
   physical: { sequentialSwaps: 2, partnerBlockedByCargo: true, partnerBlockedByOccupant: true, complete: true },
