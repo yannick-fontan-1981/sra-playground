@@ -21,7 +21,7 @@ import { observeCoverage, readCoverage, registerCoverage, type Coverage } from '
 import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { measureDottedAura, projectAuraSubstrate } from './anchored-aura.ts';
 import { revalidateSupport, usableSupport, type SupportProof } from './observed-support-ledger.ts';
-import { alternatingSurface, uniqueCargoRay } from './observed-pixel-transport.ts';
+import { alternatingSurface, matchesLayeredSupport, uniqueCargoRay } from './observed-pixel-transport.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import { compatibleConditions, discriminatingConditionProbe, plannedConditionProbe, type ObservedCondition } from './condition-composition.ts';
@@ -103,6 +103,7 @@ type LoadHeldGate = {
 type History = {
   pixelPlatforms?:Record<Cell,{medium:number; accent:number; frame:number}>;
   crossingRadii?:Record<number,{radius:number; evidence:string}>;
+  crossingDenied?:Record<number,{push?:string; pull?:string; exchangeCargo?:string}>;
   crossingRefutations?:Record<string,string[]>;
   crossingTried?:Record<string,string[]>;
   crossingSearches?:string[];
@@ -194,7 +195,7 @@ type History = {
 type ReflectorOnControl = { accent: number; arms: Point[] };
 type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boolean; plate: boolean;
   mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null;
-  reflectorOnControl?: ReflectorOnControl };
+  reflectorOnControl?: ReflectorOnControl; supportUnderReflector?:string };
 type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[];
   destinationGroups:Cell[][]; destinationsByInk?:Record<number,Cell>; provisionalGoals?:true; layeredPressure?: LayeredPressure };
 type LayeredPressure = { control:Cell; gate:Cell; goals:Cell[]; ink:number; frame:number; accent:number; closed:string };
@@ -275,7 +276,7 @@ function keepMotionEvidence(h: History,b: NativeObservation,a: NativeObservation
 function supported(scene: Scene, h: History, cell: Cell) {
   const bound=h.supports[cell], tile=scene.tiles.get(cell);
   if(!bound||!tile)return false;
-  if(bound===tileKey(tile))return true;
+  if(bound===tileKey(tile)||bound===tile.supportUnderReflector)return true;
   if(!tile.preview||h.projectionInk===undefined)return false;
   const imprint=bound.split(',').map(Number), ink=h.projectionInk;
   // A display-only prediction can hide part of an established foothold.
@@ -347,7 +348,8 @@ function learnParallelMotion(h: History, before: Scene, after: Scene, action: Na
 
 function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:string,o:NativeObservation) {
   const actor=before.active, moved=after.active;
-  if((before.actors.length<3&&!h.transport&&!h.roles[actor.ink]?.exchange)||actor.ink!==moved.ink||actor.cell===moved.cell)return;
+  if((before.actors.length<3&&!h.transport&&!h.crossingContext&&!h.heldFieldCrossing&&!h.roles[actor.ink]?.exchange)
+    ||actor.ink!==moved.ink||actor.cell===moved.cell)return;
   const dir=observedDirections(h,actor.ink).find(direction=>direction.action===action);
   if(!dir)return;
   let axis=dir.axis, bent=false;
@@ -930,8 +932,13 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     const partialReflectors=knownControl!==undefined&&!body&&!uniform
       ? history.reflectorMasks?.filter(pattern=>pattern.opaque.length===pixels.length
         &&pattern.opaque.every((ink,index)=>ink===null||pixels[index]===ink)) : undefined;
+    const support=history.pixelRelays?.[cell]?.glyph;
+    const visibleSupport=support?.split(',').map(Number);
+    const matchingSupportReflectors=visibleSupport&&!body&&!uniform
+      ?history.reflectorMasks?.filter(mask=>matchesLayeredSupport(pixels,visibleSupport,mask.opaque)):undefined;
+    const supportReflector=matchingSupportReflectors?.length===1?matchingSupportReflectors[0]:undefined;
     const matchedReflector=acquiredForm?.accent===knownControl&&acquiredForm?acquiredForm.arms
-      :partialReflectors?.length===1?partialReflectors[0]!.arms:null;
+      :supportReflector?.arms??(partialReflectors?.length===1?partialReflectors[0]!.arms:null);
     const reflectorOnControl=matchedReflector&&knownControl!==undefined?{accent:knownControl,arms:matchedReflector}:undefined;
     const moved=hypothesisReflector(history,cell,pixels);
     const mirror=matchedReflector??(!body&&moved?moved:undefined)??(!body&&!object&&!uniform
@@ -949,7 +956,7 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     tiles.set(cell,{pixels,uniform,
       passable:gate?gate.open:onBoard>=Math.ceil(pixels.length/2)||preview||plate||!!control,object:!!retainedCarrier||object&&!gateGlyph&&!mirror,plate,mirror,preview,gate,
       plateAccent:reflectorOnControl?.accent??control?.accent??(plate?pixels[mid]!:null),
-      ...(reflectorOnControl?{reflectorOnControl}:{})});
+      ...(reflectorOnControl?{reflectorOnControl}:{}),...(supportReflector&&support?{supportUnderReflector:support}:{})});
     const outline = edge.every(value => value===edge[0]) && edge[0]!==floor && pixels[mid]===floor;
     if ((uniform||outline) && pixels[0]!==floor && pixels[0]!==shape.backing) {
       const list = solidColors.get(pixels[0]!) ?? [];
@@ -1173,6 +1180,53 @@ function learnProbedCargo(h: History, before: Scene, after: Scene, step: Step, e
     h.relayChecked=[];
   }
   return count;
+}
+
+function learnCrossingRole(h:History,before:Scene,after:Scene,action:NativeCommand,o:NativeObservation){
+  if(!h.crossingContext&&!h.heldFieldCrossing&&!h.pixelRelays)return;
+  const actor=before.active, end=after.active;
+  if(actor.ink!==end.ink||before.actors.length!==after.actors.length
+    ||h.crossingRadii?.[actor.ink]||h.roles[actor.ink]?.parallel)return;
+  const direction=observedDirections(h,actor.ink).find(move=>move.action===action.action_ref);
+  if(!direction)return;
+  const [dx,dy]=direction.axis;
+  const front=next(actor.cell,direction.axis), rear=next(actor.cell,[-dx,-dy]);
+  const bodyPersists=(site:Cell)=>before.tiles.get(site)?.object&&tileKey(before.tiles.get(site))===tileKey(after.tiles.get(site));
+  const dry=(site:Cell)=>{
+    const tile=before.tiles.get(site);
+    return !!tile?.uniform&&tile.pixels[0]===h.shape!.floor&&!h.gates[site]&&!before.plates.includes(site)
+      &&!before.actors.some(body=>body.cell===site);
+  };
+  if(!h.gates[actor.cell]&&!before.plates.includes(actor.cell)&&actor.cell===end.cell&&bodyPersists(front)
+    &&!h.gates[front]&&!before.plates.includes(front)&&dry(next(front,direction.axis))){
+    const denied=(h.crossingDenied??={})[actor.ink]??={};
+    denied.push??=o.observation_ref;
+    denied.exchangeCargo??=o.observation_ref;
+  }
+  if(front!==end.cell)return;
+  if(!h.gates[actor.cell]&&!before.plates.includes(actor.cell)&&!h.gates[rear]
+    &&!before.plates.includes(rear)&&dry(front)&&bodyPersists(rear)){
+    const denied=(h.crossingDenied??={})[actor.ink]??={};
+    denied.pull??=o.observation_ref;
+  }
+  for(const contact of [front,rear]){
+    if(before.tiles.get(contact)?.object&&!before.tiles.get(contact)?.gate
+      &&!after.tiles.get(next(contact,direction.axis))?.gate){
+      learnProbedCargo(h,before,after,{actor:actor.ink,from:actor.cell,action,contact},o);
+    }
+  }
+  const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
+  for(const peer of before.actors){
+    if(peer.ink===actor.ink||peer.cell!==front&&peer.cell!==rear)continue;
+    const target=next(peer.cell,direction.axis);
+    if(h.gates[peer.cell]||h.gates[target]||before.tiles.get(peer.cell)?.gate||after.tiles.get(target)?.gate
+      ||!after.actors.some(body=>body.ink===peer.ink&&body.cell===target))continue;
+    if(peer.cell===rear)role.pull??=o.observation_ref;
+    else {
+      role.verifiedPush??=o.observation_ref;
+      role.capacity=Math.max(1,role.capacity);
+    }
+  }
 }
 
 const background = (tile: Tile | undefined, shape: Shape) => !tile || tile.uniform&&tile.pixels[0]===shape.backing;
@@ -2208,6 +2262,8 @@ function refreshPixelSupports(scene:Scene,h:History,observation:NativeObservatio
 
 function pixelSupportAt(scene:Scene,cell:Cell,proof:SupportProof,phase:string,observation:NativeObservation){
   const tile=scene.tiles.get(cell);
+  if(tile?.supportUnderReflector===proof.glyph)
+    return revalidateSupport(proof,proof.glyph,false,phase,observation.observation_ref);
   const covered=!tile||scene.actors.some(actor=>actor.cell===cell)||tile.preview||tile.object||!!tile.mirror;
   return revalidateSupport(proof,tileKey(tile),covered,phase,observation.observation_ref);
 }
@@ -2269,19 +2325,32 @@ function movesObservedHolder(scene:Scene,h:History,step:Step|undefined){
   });
 }
 
-function crossingMatches(scene:Scene,h:History,expected:CrossingPrediction){
+function crossingMatches(scene:Scene,h:History,expected:CrossingPrediction):boolean|null{
   if(!expected.actors.every(({ink,cell})=>scene.actors.some(actor=>actor.ink===ink&&actor.cell===cell)))return false;
   const footing=(cell:Cell)=>alternatingSurface(scene.tiles.get(cell)?.pixels??[],h.shape!.pitch);
-  return expected.loads.every(cell=>portable(scene.tiles.get(cell)))
-    &&expected.reflectors.every(cell=>!!scene.tiles.get(cell)?.mirror)
-    &&expected.placed.every(cell=>footing(cell)||scene.actors.some(actor=>actor.cell===cell))
-    &&expected.removed.every(cell=>!footing(cell))
-    &&expected.gates.every(({cell,open})=>scene.tiles.get(cell)?.gate?.open===open||open&&scene.actors.some(actor=>actor.cell===cell))
-    &&expected.platforms.every(cue=>{
-      const glyph=platformGlyph(scene.tiles.get(cue.cell),h.shape!.pitch,cue.medium,cue.accent,cue.frame);
-      return glyph?.frame===cue.frame&&glyph.active===cue.active
-        ||cue.active&&scene.actors.some(actor=>actor.cell===cue.cell);
-    });
+  if(expected.loads.some(cell=>!portable(scene.tiles.get(cell)))
+    ||expected.reflectors.some(cell=>!scene.tiles.get(cell)?.mirror)
+    ||expected.removed.some(footing))return false;
+  const occupied=(cell:Cell)=>scene.actors.some(actor=>actor.cell===cell)||portable(scene.tiles.get(cell));
+  let masked=false;
+  for(const cell of expected.placed){
+    if(footing(cell))continue;
+    if(!occupied(cell))return false;
+    masked=true;
+  }
+  for(const {cell,open} of expected.gates){
+    const gate=scene.tiles.get(cell)?.gate;
+    if(gate){if(gate.open!==open)return false;continue;}
+    if(!open||!occupied(cell))return false;
+    masked=true;
+  }
+  for(const cue of expected.platforms){
+    const glyph=platformGlyph(scene.tiles.get(cue.cell),h.shape!.pitch,cue.medium,cue.accent,cue.frame);
+    if(glyph?.frame===cue.frame){if(glyph.active!==cue.active)return false;continue;}
+    if(!cue.active||!occupied(cue.cell))return false;
+    masked=true;
+  }
+  return masked?null:true;
 }
 
 function recordCrossingControl(h:History,control:Cell,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
@@ -2368,15 +2437,17 @@ async function planConditionalPixelCrossing(scene:Scene,h:History,o:NativeObserv
   const methods=knownRoles.map((role,index)=>{
     const measured={push:role?.verifiedPush?role.capacity:0,pull:!!role?.pull,exchange:role?.exchange};
     if(role?.verifiedPush||role?.pull||role?.exchange||fields[index]!==undefined)return [measured];
-    return [measured,{...measured,push:1},{...measured,pull:true},
-      {...measured,exchange:{actor:'hypothesis',cargo:'hypothesis',bent:'hypothesis'}}];
+    const denied=h.crossingDenied?.[scene.actors[index]!.ink];
+    return [measured,...(denied?.push?[]:[{...measured,push:1}]),...(denied?.pull?[]:[{...measured,pull:true}]),
+      {...measured,exchange:{actor:'hypothesis',...(denied?.exchangeCargo?{}:{cargo:'hypothesis'}),bent:'hypothesis'}}];
   });
   const scope=JSON.stringify([poseId,pose,methods,controls,fields,gates,[...ground],[...water]]);
   if(h.crossingSearches?.includes(scope))return;
   const choices=methods[0]!.flatMap(first=>methods[1]!.map(second=>[first,second]))
     .sort((x,y)=>x.filter(role=>role.push||role.pull||role.exchange).length-y.filter(role=>role.push||role.pull||role.exchange).length);
   for(const contact of controls)for(const pair of choices){
-    const modelId=JSON.stringify([scene.actors.map(actor=>actor.ink),pair,fields,gates,contact]);
+    const abilities=pair.map(role=>[role.push,role.pull,!!role.exchange?.actor,!!role.exchange?.cargo,!!role.exchange?.bent]);
+    const modelId=JSON.stringify([scene.actors.map(actor=>actor.ink),abilities,fields,gates,contact]);
     const active=scene.actors.indexOf(scene.active);
     const failedAtOrigin=o.available_action_refs.filter(ref=>h.rejectedLossChoices?.includes(materialChoice(o,command(ref))))
       .map(ref=>relayTransitionKey(pose,active,ref));
@@ -2395,8 +2466,12 @@ async function planConditionalPixelCrossing(scene:Scene,h:History,o:NativeObserv
     const first=plan?.[0];
     if(!first)continue;
     const actor=scene.actors[first.actor]!, after=first.after;
-    const evidence=[o.observation_ref,...Object.values(h.pixelRelays??{}).filter(usableSupport).map(proof=>proof.evidence),
-      ...Object.values(h.crossingRadii??{}).map(field=>field.evidence)];
+    const roleEvidence=knownRoles.flatMap((role,index)=>[role?.verifiedPush,role?.pull,role?.exchange?.actor,role?.exchange?.cargo,
+      role?.exchange?.bent,...Object.values(h.crossingDenied?.[scene.actors[index]!.ink]??{})])
+      .filter((ref):ref is string=>ref!==undefined);
+    const gateEvidence=gates.flatMap(gate=>h.revisionGateLaws?.[decodeCell(gate.cell)]?.evidence??[]);
+    const evidence=[...new Set([o.observation_ref,...Object.values(h.pixelRelays??{}).filter(usableSupport).map(proof=>proof.evidence),
+      ...Object.values(h.crossingRadii??{}).map(field=>field.evidence),...roleEvidence,...gateEvidence])];
     if(actor.ink!==scene.active.ink){
       if(!o.available_action_refs.includes('ACTION6'))continue;
       return {ink:scene.active.ink,kind:'conditional_crossing_select_actor',score:193,steps:[actorSwitch(scene,h,actor)],evidence};
@@ -2578,9 +2653,9 @@ async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,row
   const prior=revisits[novelty];
   const attempts=prior?.reference===o.observation_ref?prior.count:(prior?.count??0)+1;
   revisits[novelty]={count:attempts,reference:o.observation_ref};
-  if(platforms.length&&attempts>=2&&!model.pull?.some(Boolean))for(const [index,actor] of scene.actors.entries()){
+  if(conditional&&attempts>=2&&!model.pull?.some(Boolean))for(const [index,actor] of scene.actors.entries()){
     const role=h.roles[actor.ink];
-    if(role?.pull||role?.verifiedPush||role?.exchange)continue;
+    if(role?.pull||role?.verifiedPush||role?.exchange||h.crossingDenied?.[actor.ink]?.pull)continue;
     candidates.push({id:'withdrawal:'+actor.ink,model:{...model,pull:actors.map((_,i)=>i===index||model.pull?.[i]===true)}});
   }
   for(const candidate of candidates){
@@ -4893,8 +4968,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
       if(step.crossing){
-        const matched=boundary||!!scene&&crossingMatches(scene,h,step.crossing);
-        return {matched,seal_prefix:true,reason:boundary?'official_boundary':matched?'conditional_crossing_verified':'conditional_crossing_refuted'};
+        const matched=boundary?true:a.state==='GAME_OVER'?false:scene?crossingMatches(scene,h,step.crossing):null;
+        return {matched,seal_prefix:true,reason:boundary?'official_boundary':matched===null?'conditional_crossing_occluded'
+          :matched?'conditional_crossing_verified':'conditional_crossing_refuted'};
       }
       if(step.pixelTrial){
         const matched=boundary||!!prior&&!!scene&&pixelTransportConfirmed(step,prior,scene,h.shape!.pitch);
@@ -4970,7 +5046,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const tried=h.crossingTried??={};
         const visited=tried[step.crossing.model]??[];
         tried[step.crossing.model]=[...new Set([...visited.slice(-95),step.crossing.transition])];
-        if(!after||a.state==='GAME_OVER'||!crossingMatches(after,h,step.crossing)){
+        if(a.state==='GAME_OVER'||after&&crossingMatches(after,h,step.crossing)===false){
           const refusals=h.crossingRefutations??={};
           const known=refusals[step.crossing.model]??[];
           refusals[step.crossing.model]=[...new Set([...known.slice(-95),step.crossing.transition])];
@@ -4986,6 +5062,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const confirmed=after&&a.state!=='GAME_OVER'&&pixelTransportConfirmed(step,before,after,h.shape.pitch);
         if(after&&confirmed&&!step.reflectorMove){
           bindPixelSupport(after,h,a,trial.landing);
+          if(trial.kind==='surface'){
+            const [x,y]=point(before.active.cell),[u,v]=point(trial.source);
+            const radius=Math.max(Math.abs(x-u),Math.abs(y-v));
+            const fields=h.crossingRadii??={};
+            if(radius>(fields[before.active.ink]?.radius??0))
+              fields[before.active.ink]={radius,evidence:a.observation_ref};
+          }
           if(trial.kind==='cargo'){
             h.trigger=action.action_ref;
             const substrate=h.pixelTerrain?.[trial.landing], surface=after.tiles.get(trial.landing);
@@ -5151,6 +5234,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if (step.select !== undefined && p.offer.test && (p.offer.kind === 'compare_controller_for_cooperative_coverage'
         || p.offer.kind === 'verify_controller_for_cooperative_coverage')) h.guarded.push(p.offer.test);
       learnParallelMotion(h,before,after,action,a);
+      learnCrossingRole(h,before,after,action,a);
       learnDirectionalExchange(h,before,after,action.action_ref,a);
       if(step.hydraulicTrial&&(after.active.cell===step.hydraulicTrial||step.hydraulicRelease))
         learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);
@@ -5428,6 +5512,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         }
         keepMotionEvidence(h,b,a,before,after);
         learnTransport(h,before,after,first,second,command,b,a);
+        learnCrossingRole(h,before,after,command,a);
         learnDirectionalExchange(h,before,after,command.action_ref,a);
       }
     },
@@ -5451,7 +5536,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     stateAfterLevelReset(o,_rows,_entry,cause) {
       if(h.battery?.pending)observeBatteryRecovery(h.battery,'level_reset',batteryState(o),o.observation_ref);
-      const rejectedCrossings=h.crossingRefutations?{crossingRefutations:h.crossingRefutations}:{};
+      const rejectedCrossings={...(h.crossingRefutations?{crossingRefutations:h.crossingRefutations}:{}),
+        ...(h.crossingDenied?{crossingDenied:h.crossingDenied}:{})};
       if(cause===sicObservedRecoverableSupportRoute&&h.mobileSupportRestart){
         const base={...fresh(o.level_epoch),transfer:h.transfer,mobileSupportRestarted:true as const,
           ...(h.battery?{battery:h.battery}:{})};
@@ -5498,10 +5584,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     },
     stateAfterActionUndo(entry){
       const prior=entry as unknown as History;
-      if(!h.materialLoss&&!prior.pixelRelays&&!h.crossingRefutations)return;
+      if(!h.materialLoss&&!prior.pixelRelays&&!h.crossingRefutations&&!h.crossingDenied)return;
       const recovered=structuredClone(prior);
       if(recovered.pixelRelays)for(const proof of Object.values(recovered.pixelRelays))proof.checked='';
       if(h.crossingRefutations)recovered.crossingRefutations=structuredClone(h.crossingRefutations);
+      if(h.crossingDenied)recovered.crossingDenied=structuredClone(h.crossingDenied);
       if(!h.materialLoss)return recovered as unknown as NativeRecord;
       if(h.battery)recovered.battery={...structuredClone(h.battery),awaitingUndo:true};
       recovered.rejectedLossChoices=[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])];

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { alternatingSurface, uniqueCargoRay } from '../src/sic/observed-pixel-transport.ts';
+import { alternatingSurface, matchesLayeredSupport, uniqueCargoRay } from '../src/sic/observed-pixel-transport.ts';
 
 test('assigns a ray to the nearest cargo and its empty exit', () => {
   const origin = 130, cargo = 2, landing = 132;
@@ -24,4 +24,12 @@ test('recognizes a surface motif independently of its two pigments', () => {
   assert.ok(alternatingSurface([2, 9, 2, 9, 2, 9, 2, 9, 2], 3));
   assert.equal(alternatingSurface([2, 9, 2, 9, 2, 9, 2, 9, 4], 3), false);
   assert.equal(alternatingSurface(Array(9).fill(2), 3), false);
+});
+test('binds the reflector and its support from the exposed two-pigment imprint', () => {
+  const substrate = [10, 13, 10, 13, 10, 13, 10, 13, 10];
+  const opaque = [0, null, null, 5, 0, null, 5, 5, 0];
+  const pixels = opaque.map((ink, i) => ink ?? substrate[i]!);
+  assert.ok(matchesLayeredSupport(pixels, substrate, opaque));
+  assert.equal(matchesLayeredSupport(pixels.map((ink, i) => i === 1 ? 3 : ink), substrate, opaque), false);
+  assert.equal(matchesLayeredSupport(opaque.map(ink => ink ?? 3), Array(9).fill(3), opaque), false);
 });

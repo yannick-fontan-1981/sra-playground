@@ -40,3 +40,15 @@ export function alternatingSurface(pixels: readonly number[], pitch: number): bo
   return pitch >= 3 && pixels.length === pitch * pitch && first !== second
     && pixels.every((ink, index) => ink === ((index % pitch + Math.floor(index / pitch)) % 2 ? second : first));
 }
+
+export function matchesLayeredSupport(
+  pixels: readonly number[], substrate: readonly number[], opaque: readonly (number | null)[],
+): boolean {
+  if (pixels.length !== substrate.length || pixels.length !== opaque.length) return false;
+  const visible = new Set<number>();
+  for (const [i, ink] of opaque.entries()) {
+    if (ink === null) visible.add(substrate[i]!);
+    if (pixels[i] !== (ink ?? substrate[i])) return false;
+  }
+  return visible.size >= 2;
+}

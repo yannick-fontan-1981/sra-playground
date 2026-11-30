@@ -58,7 +58,7 @@ export async function executePublicWorld(world,native,budget,{recovery=false,pix
       if(typeof reason!=='string'||!(
         event.kind==='actual_outcome'&&(reason.startsWith('pixel_mechanism_')||reason.startsWith('conditional_crossing_'))
         ||event.kind==='before_guard'&&reason.startsWith('pixel_support_')))continue;
-      pixelReturns.push({reason,matched:matched??admitted,
+      pixelReturns.push({reason,matched:matched===undefined?admitted:matched,
         ...(observation_ref?{observation:observation_ref.split(':').slice(-6).join(':')}:{})});
     }
     previousTrace=trace;
