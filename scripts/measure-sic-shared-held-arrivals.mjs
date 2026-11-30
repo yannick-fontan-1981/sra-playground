@@ -6,7 +6,7 @@ import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-rule-kernels.mjs';
 
 const [mode, output, sealFile, caseId, reference] = process.argv.slice(2);
-assert.ok(output && ['seal', 'native', 'course'].includes(mode));
+assert.ok(output && ['seal', 'native', 'course', 'cold'].includes(mode));
 const budget = { actions: 80, activeTimeMs: 70000, source: 'matched_comparison' };
 const hash = value => createHash('sha256').update(value).digest('hex');
 const stamp = frame => hash(JSON.stringify(frame));
@@ -48,6 +48,7 @@ function fixture(roles, { seed, depth, side, mirror }) {
 }
 
 const atPoint = ({ x, y }, [column, row]) => x === column && y === row;
+const nextRoom = entry => ({ ...entry, seed: entry.seed + 4451, side: 1 - entry.side, mirror: !entry.mirror });
 function proof(core, board) {
   const model = core.compileLevel(board.spec);
   const start = core.initialState(model);
@@ -133,10 +134,11 @@ if (mode === 'seal') {
   assert.deepEqual(seal.budget, budget);
   const entry = seal.measured.find(item => item.id === caseId);
   assert.ok(entry);
-  const { core, board, Session, digest } = await prepare(entry);
+  const activeEntry = mode === 'cold' ? nextRoom(entry) : entry;
+  const { core, board, Session, digest } = await prepare(activeEntry);
   assert.equal(digest, entry.kernel);
   if(mode==='course'){
-    const next={...entry,seed:entry.seed+4451,side:1-entry.side,mirror:!entry.mirror};
+    const next=nextRoom(entry);
     const following=await prepare(next);
     proof(core,following.board);
     const session=new Session([board.spec,following.board.spec],'LAB0');
@@ -147,7 +149,8 @@ if (mode === 'seal') {
       const steps=result.issued.filter(step=>step.level===i+1);
       const start=result.issued.findIndex(step=>step.level===i+1);
       return {level:i+1,commands:steps.length,completed:steps.some(step=>step.levelsCompleted>=i+1),
-        heldArrival:steps.flatMap((step,j)=>step.strategy==='consume_observed_held_arrival'?[start+j+1]:[])};
+        heldArrival:steps.flatMap((step,j)=>step.strategy==='consume_observed_held_arrival'?[start+j+1]:[]),
+        firstDecisions:steps.slice(0,12).map(({id,family,strategy})=>({id,family,strategy}))};
     });
     const receipt={fixture:caseId,seal:hash(raw),reference:reference??null,budget,
       second:{seed:next.seed,side:next.side,mirror:next.mirror},won:result.won,
@@ -187,7 +190,8 @@ if (mode === 'seal') {
   assert.equal(recovery, result.recoveries.length);
   assert.equal(state.complete, result.won);
   const receipt = { fixture: caseId, seal: hash(raw), reference: reference ?? null, budget, won: result.won,
-    operations: result.operations, recoveries: result.recoveries.length, trace: result.trace, reason: result.reason, trail };
+    operations: result.operations, recoveries: result.recoveries.length, trace: result.trace, reason: result.reason, trail,
+    ...(mode==='cold'?{cold:{seed:activeEntry.seed,side:activeEntry.side,mirror:activeEntry.mirror}}:{}) };
   await save(receipt);
   console.log(JSON.stringify({ fixture: caseId, won: result.won, operations: result.operations, reason: result.reason,
     maximumArrivals: Math.max(0,...trail.map(step => step.arrivals)), maximumConsumed: Math.max(0,...trail.map(step => step.consumed)) }));

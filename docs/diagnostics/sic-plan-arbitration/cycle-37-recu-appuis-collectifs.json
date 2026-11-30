@@ -1,0 +1,1750 @@
+{
+  "sourceCandidateSha256": "e81273dd5cda156354899ac8f5acbc2fc1ef520cc9abf8268266371a641ba668",
+  "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+  "budget": {
+    "actions": 80,
+    "activeTimeMs": 70000,
+    "source": "matched_comparison"
+  },
+  "referenceCommit": "5564ebfc59db3c9e44d6baaaedc2fd3bfe1fee62",
+  "officialLevelsPlayed": 0,
+  "singleRooms": [
+    {
+      "id": "trio16-left",
+      "reference": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "508cac15e81b14d71a6acab5874dace45854f005c442e5c03820c1b030e79be8",
+        "reason": "session_action_budget"
+      },
+      "withoutControlProbe": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "508cac15e81b14d71a6acab5874dace45854f005c442e5c03820c1b030e79be8",
+        "reason": "session_action_budget"
+      },
+      "candidate": {
+        "won": true,
+        "operations": 15,
+        "recoveries": 0,
+        "trace": "4d37eda3362bb0634fb42647ef3b81ff7a2faf3eb7f012eab05c62289bf7bd55",
+        "reason": "target_levels_completed"
+      },
+      "firstAllArrived": 5,
+      "firstAllConsumed": 11,
+      "criticalTrace": [
+        {
+          "turn": 5,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "test_control_for_waiting_passengers",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 0
+        },
+        {
+          "turn": 6,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 0
+        },
+        {
+          "turn": 7,
+          "command": 2,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 8,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 9,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 10,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 11,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 12,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 13,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 14,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 15,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": false,
+          "arrivals": 0,
+          "consumed": 2
+        }
+      ]
+    },
+    {
+      "id": "trio17-right-reflected",
+      "reference": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "41c86adf64968270c57230ae599d4ff1436e3ab492b98e567d6bdfd6dcb27d50",
+        "reason": "session_action_budget"
+      },
+      "withoutControlProbe": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "41c86adf64968270c57230ae599d4ff1436e3ab492b98e567d6bdfd6dcb27d50",
+        "reason": "session_action_budget"
+      },
+      "candidate": {
+        "won": true,
+        "operations": 14,
+        "recoveries": 0,
+        "trace": "ab49d24fccfe2da9e7a3a70d350650ea889f7f38515e77d9f8d2370e55c4c5de",
+        "reason": "target_levels_completed"
+      },
+      "firstAllArrived": 5,
+      "firstAllConsumed": 10,
+      "criticalTrace": [
+        {
+          "turn": 5,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "test_control_for_waiting_passengers",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 0
+        },
+        {
+          "turn": 6,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 0
+        },
+        {
+          "turn": 7,
+          "command": 2,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 8,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 9,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 10,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 11,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 12,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 13,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 14,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": false,
+          "arrivals": 0,
+          "consumed": 2
+        }
+      ]
+    },
+    {
+      "id": "trio19-bard",
+      "reference": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "8eefbf8f6e6a9bb4470c6c04908d6a92a64612d66574cc76b89e6b97b07adb18",
+        "reason": "session_action_budget"
+      },
+      "withoutControlProbe": {
+        "won": true,
+        "operations": 57,
+        "recoveries": 0,
+        "trace": "76c35a441ff396bf359a3c81bc2bd8f0129e14089aa18a431b04d7f745eb6a3f",
+        "reason": "target_levels_completed"
+      },
+      "candidate": {
+        "won": true,
+        "operations": 15,
+        "recoveries": 0,
+        "trace": "81882b702376ae06d96f798c0c52b47a92f9c1bd21f220cda77fd93fd9b9f054",
+        "reason": "target_levels_completed"
+      },
+      "firstAllArrived": 5,
+      "firstAllConsumed": 11,
+      "criticalTrace": [
+        {
+          "turn": 5,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "test_control_for_waiting_passengers",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 0
+        },
+        {
+          "turn": 6,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 0
+        },
+        {
+          "turn": 7,
+          "command": 2,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 8,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 9,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 10,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 1
+        },
+        {
+          "turn": 11,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 12,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 13,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 14,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 2
+        },
+        {
+          "turn": 15,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": false,
+          "arrivals": 0,
+          "consumed": 2
+        }
+      ]
+    },
+    {
+      "id": "quartet22-right",
+      "reference": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "b705c257a3b61e1b149849cffddd9fd489a89fd2bcbf2defd367bf8949413c38",
+        "reason": "session_action_budget"
+      },
+      "withoutControlProbe": {
+        "won": true,
+        "operations": 67,
+        "recoveries": 0,
+        "trace": "3861137c99fd8ae3bba1698271eade27dd3b6d4632751eb7207a4bae6f75a940",
+        "reason": "target_levels_completed"
+      },
+      "candidate": {
+        "won": true,
+        "operations": 21,
+        "recoveries": 0,
+        "trace": "0929196e80ab25181fc7553fae59024f954ec1017c315fa0adee182fa8d59aee",
+        "reason": "target_levels_completed"
+      },
+      "firstAllArrived": 9,
+      "firstAllConsumed": 18,
+      "criticalTrace": [
+        {
+          "turn": 9,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "test_control_for_waiting_passengers",
+          "control": true,
+          "arrivals": 3,
+          "consumed": 0
+        },
+        {
+          "turn": 10,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 3,
+          "consumed": 0
+        },
+        {
+          "turn": 11,
+          "command": 2,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 12,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 13,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 14,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 15,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 16,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 17,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 18,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 19,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 20,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 21,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": false,
+          "arrivals": 0,
+          "consumed": 3
+        }
+      ]
+    },
+    {
+      "id": "quartet23-left-reflected",
+      "reference": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "6b3388e256bd9dd8c6d07b76f24225f0b1a83eff6f14337c071539548b51a512",
+        "reason": "session_action_budget"
+      },
+      "withoutControlProbe": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "6b3388e256bd9dd8c6d07b76f24225f0b1a83eff6f14337c071539548b51a512",
+        "reason": "session_action_budget"
+      },
+      "candidate": {
+        "won": true,
+        "operations": 21,
+        "recoveries": 0,
+        "trace": "d910eee51ecfd8af2ee2044ff9160679696eadef17295bd4eace5fc7deac0755",
+        "reason": "target_levels_completed"
+      },
+      "firstAllArrived": 9,
+      "firstAllConsumed": 18,
+      "criticalTrace": [
+        {
+          "turn": 9,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "test_control_for_waiting_passengers",
+          "control": true,
+          "arrivals": 3,
+          "consumed": 0
+        },
+        {
+          "turn": 10,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 3,
+          "consumed": 0
+        },
+        {
+          "turn": 11,
+          "command": 2,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 12,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 13,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 14,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 15,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 16,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 17,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 18,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 19,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 20,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 21,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": false,
+          "arrivals": 0,
+          "consumed": 3
+        }
+      ]
+    },
+    {
+      "id": "quartet25-aura",
+      "reference": {
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "trace": "2fdd9bd5c9d3fb924c8044b2cfad54a6597ec42d66b4fbf00d78eed39496138b",
+        "reason": "session_action_budget"
+      },
+      "withoutControlProbe": {
+        "won": true,
+        "operations": 56,
+        "recoveries": 0,
+        "trace": "090d1f196fe4a875aab1a3f9bf06380acc5ee54d229ca152dc196bac75b67eb8",
+        "reason": "target_levels_completed"
+      },
+      "candidate": {
+        "won": true,
+        "operations": 18,
+        "recoveries": 0,
+        "trace": "5f917ae8ef73ae88531364bc4a748845c50ee11320f48cbea6d6e3355b2952e0",
+        "reason": "target_levels_completed"
+      },
+      "firstAllArrived": 5,
+      "firstAllConsumed": 14,
+      "criticalTrace": [
+        {
+          "turn": 5,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "test_control_for_waiting_passengers",
+          "control": true,
+          "arrivals": 3,
+          "consumed": 0
+        },
+        {
+          "turn": 6,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 3,
+          "consumed": 0
+        },
+        {
+          "turn": 7,
+          "command": 2,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 8,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 9,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 10,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 2,
+          "consumed": 1
+        },
+        {
+          "turn": 11,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 12,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 13,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 1,
+          "consumed": 2
+        },
+        {
+          "turn": 14,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "consume_observed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 15,
+          "command": 6,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 16,
+          "command": 1,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 17,
+          "command": 3,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": true,
+          "arrivals": 0,
+          "consumed": 3
+        },
+        {
+          "turn": 18,
+          "command": 4,
+          "family": "sic_observed_actor_composition",
+          "kind": "finish_after_consumed_held_arrival",
+          "control": false,
+          "arrivals": 0,
+          "consumed": 3
+        }
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "quartet22-right",
+      "prior": {
+        "fixture": "quartet22-right",
+        "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+        "reference": null,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "second": {
+          "seed": 68770,
+          "side": 0,
+          "mirror": true
+        },
+        "won": false,
+        "levelsCompleted": 1,
+        "operations": 80,
+        "reason": null,
+        "trace": "032e30a2b28acec57925bffb3265738562e42494a35bea6ed13ea26e28e45658",
+        "levels": [
+          {
+            "level": 1,
+            "commands": 21,
+            "completed": true,
+            "heldArrival": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "level": 2,
+            "commands": 59,
+            "completed": false,
+            "heldArrival": []
+          }
+        ]
+      },
+      "cold": {
+        "won": true,
+        "operations": 21,
+        "trace": "8e298600ceb2053bc6fc24f5d8b3d6c9c818c0d90a366c8f96ca7f74fe07585e",
+        "cold": {
+          "seed": 68770,
+          "side": 0,
+          "mirror": true
+        }
+      },
+      "candidate": {
+        "fixture": "quartet22-right",
+        "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+        "reference": null,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "second": {
+          "seed": 68770,
+          "side": 0,
+          "mirror": true
+        },
+        "won": true,
+        "levelsCompleted": 2,
+        "operations": 41,
+        "reason": "target_levels_completed",
+        "trace": "2846d4a29359e6a9adb5c5882f909c445a4ab822f7bfaa6f225d6ef8605fd6f9",
+        "levels": [
+          {
+            "level": 1,
+            "commands": 21,
+            "completed": true,
+            "heldArrival": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "firstDecisions": [
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "calibrate_actor_action"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "calibrate_actor_action"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 4,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 4,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "commands": 20,
+            "completed": true,
+            "heldArrival": [
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ],
+            "firstDecisions": [
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "bring_actor_to_unoccupied_destination"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 4,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 4,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "quartet25-aura",
+      "prior": {
+        "fixture": "quartet25-aura",
+        "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+        "reference": null,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "second": {
+          "seed": 123574,
+          "side": 0,
+          "mirror": false
+        },
+        "won": false,
+        "levelsCompleted": 1,
+        "operations": 80,
+        "reason": null,
+        "trace": "710bd6400ac401a20f918d7453f454f644d0778c0376ac00c3f7fa99142ad8b3",
+        "levels": [
+          {
+            "level": 1,
+            "commands": 18,
+            "completed": true,
+            "heldArrival": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "level": 2,
+            "commands": 62,
+            "completed": false,
+            "heldArrival": []
+          }
+        ]
+      },
+      "cold": {
+        "won": true,
+        "operations": 18,
+        "trace": "61e9c362df9c99157232f9d79544bb12360ab2e4b74f774d3e89f8492fd11c48",
+        "cold": {
+          "seed": 123574,
+          "side": 0,
+          "mirror": false
+        }
+      },
+      "candidate": {
+        "fixture": "quartet25-aura",
+        "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+        "reference": null,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "second": {
+          "seed": 123574,
+          "side": 0,
+          "mirror": false
+        },
+        "won": true,
+        "levelsCompleted": 2,
+        "operations": 35,
+        "reason": "target_levels_completed",
+        "trace": "5b96900db25c95699736d2fe5ba75e0d0584e4964d6d1ff7433859261af8be40",
+        "levels": [
+          {
+            "level": 1,
+            "commands": 18,
+            "completed": true,
+            "heldArrival": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "firstDecisions": [
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "calibrate_actor_action"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "calibrate_actor_action"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 4,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "commands": 17,
+            "completed": true,
+            "heldArrival": [
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "firstDecisions": [
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "bring_actor_to_unoccupied_destination"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 4,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trio16-left",
+      "prior": {
+        "fixture": "trio16-left",
+        "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+        "reference": null,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "second": {
+          "seed": 43668,
+          "side": 1,
+          "mirror": true
+        },
+        "won": false,
+        "levelsCompleted": 1,
+        "operations": 80,
+        "reason": null,
+        "trace": "637254ffa6b71c204df56e1aa2d07ac66717fbbd33de4f693d4756a27f589745",
+        "levels": [
+          {
+            "level": 1,
+            "commands": 15,
+            "completed": true,
+            "heldArrival": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "level": 2,
+            "commands": 65,
+            "completed": false,
+            "heldArrival": []
+          }
+        ]
+      },
+      "cold": {
+        "won": true,
+        "operations": 14,
+        "trace": "7f07072ef3bf83b2122247223ccadbe9037f6e90eadfa2a49d200c0e83a9ca9a",
+        "cold": {
+          "seed": 43668,
+          "side": 1,
+          "mirror": true
+        }
+      },
+      "candidate": {
+        "fixture": "trio16-left",
+        "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+        "reference": null,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "second": {
+          "seed": 43668,
+          "side": 1,
+          "mirror": true
+        },
+        "won": true,
+        "levelsCompleted": 2,
+        "operations": 28,
+        "reason": "target_levels_completed",
+        "trace": "6e84ccbc0ae84c5dd3a0e1aa5df9d7bdebe90a5ca9f12754e936c397b35df51d",
+        "levels": [
+          {
+            "level": 1,
+            "commands": 15,
+            "completed": true,
+            "heldArrival": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "firstDecisions": [
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "calibrate_actor_action"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "calibrate_actor_action"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 4,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "finish_after_consumed_held_arrival"
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "commands": 13,
+            "completed": true,
+            "heldArrival": [
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "firstDecisions": [
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "bring_actor_to_unoccupied_destination"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "finish_after_consumed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "finish_after_consumed_held_arrival"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "finish_after_consumed_held_arrival"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trio17-right-reflected",
+      "prior": {
+        "fixture": "trio17-right-reflected",
+        "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+        "reference": null,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "second": {
+          "seed": 75970,
+          "side": 0,
+          "mirror": false
+        },
+        "won": false,
+        "levelsCompleted": 1,
+        "operations": 80,
+        "reason": null,
+        "trace": "9ef54f79b0abc6f542da081ddc8390c14fc58b981fe13c3dc2220b72a0ba77c8",
+        "levels": [
+          {
+            "level": 1,
+            "commands": 14,
+            "completed": true,
+            "heldArrival": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "level": 2,
+            "commands": 66,
+            "completed": false,
+            "heldArrival": []
+          }
+        ]
+      },
+      "cold": {
+        "won": true,
+        "operations": 15,
+        "trace": "603d09719f1a2b3c3053f001037842c0ad17cad330fa361bfa228737b12c7d39",
+        "cold": {
+          "seed": 75970,
+          "side": 0,
+          "mirror": false
+        }
+      },
+      "candidate": {
+        "fixture": "trio17-right-reflected",
+        "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+        "reference": null,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "second": {
+          "seed": 75970,
+          "side": 0,
+          "mirror": false
+        },
+        "won": true,
+        "levelsCompleted": 2,
+        "operations": 28,
+        "reason": "target_levels_completed",
+        "trace": "7b2a2fa399e5639d19d26c51957e22ed17d6b0fd1b3c2fd27a3e608b496f2905",
+        "levels": [
+          {
+            "level": 1,
+            "commands": 14,
+            "completed": true,
+            "heldArrival": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "firstDecisions": [
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "calibrate_actor_action"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "calibrate_actor_action"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "finish_after_consumed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "finish_after_consumed_held_arrival"
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "commands": 14,
+            "completed": true,
+            "heldArrival": [
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            "firstDecisions": [
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "bring_actor_to_unoccupied_destination"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "test_control_for_waiting_passengers"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 2,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 3,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 4,
+                "family": "sic_observed_actor_composition",
+                "strategy": "consume_observed_held_arrival"
+              },
+              {
+                "id": 6,
+                "family": "sic_observed_actor_composition",
+                "strategy": "finish_after_consumed_held_arrival"
+              },
+              {
+                "id": 1,
+                "family": "sic_observed_actor_composition",
+                "strategy": "finish_after_consumed_held_arrival"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
