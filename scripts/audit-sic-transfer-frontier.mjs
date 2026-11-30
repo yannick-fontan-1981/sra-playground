@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { adjacentWitness, completeWitness, indexHistory } from './sic-ordered-checkpoints.mjs';
 
-const [output, profiles45, profiles46, profiles47, collectiveProfiles] = process.argv.slice(2);
+const [output, profiles45, profiles46, profiles47, collectiveProfiles, newReceipts, newProfiles] = process.argv.slice(2);
 assert.ok(output && profiles45 && profiles46);
 const archive = new URL('../docs/diagnostics/sic-plan-arbitration/', import.meta.url);
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -59,6 +59,18 @@ if (collectiveProfiles) {
   }
 }
 
+if (newReceipts || newProfiles) {
+  assert.ok(newReceipts && newProfiles);
+  const { comparisons } = await read(newReceipts);
+  for (const { after } of comparisons) {
+    if (!after.won) continue;
+    const { receipt, states } = await read(join(newProfiles, after.fixture + '.json'));
+    assert.deepEqual(receipt, after);
+    const roles = roleKey(Object.keys(states[0].heroes));
+    assert.equal(roles, roleKey(receipt.roles));
+    profiles.push({ roles, run: indexHistory({ id: receipt.reference.slice(0, 8) + '/' + receipt.fixture, states }) });
+  }
+}
 const retainedByLevel = new Map(historical.levels.map(row => [row.game + '/' + row.level, row]));
 const loose = new Set();
 for (const { listed } of cohorts) {

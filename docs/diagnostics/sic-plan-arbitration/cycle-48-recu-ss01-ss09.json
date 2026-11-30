@@ -1,0 +1,293 @@
+{
+  "scope": "official_ss01_to_ss09_first_level_only",
+  "comparisons": [
+    {
+      "game": "SS01",
+      "before": {
+        "code": "SS01",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 36,
+        "trace": "2c3017141bb3685a9455e525d30b19f1a79d7892478bb8f51fa2c3b3f527147d",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS01",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 36,
+        "trace": "2c3017141bb3685a9455e525d30b19f1a79d7892478bb8f51fa2c3b3f527147d",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "game": "SS02",
+      "before": {
+        "code": "SS02",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 40,
+        "trace": "7d96bf6e09f206787d8768d40a05635a0a0d41081687eb0aa8b3c6e6e461b6cd",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS02",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 40,
+        "trace": "7d96bf6e09f206787d8768d40a05635a0a0d41081687eb0aa8b3c6e6e461b6cd",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "game": "SS03",
+      "before": {
+        "code": "SS03",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 47,
+        "trace": "822637f920b89dfbea4452dc0efcc3b42caf861169088ee450255f89af98d53c",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS03",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 47,
+        "trace": "822637f920b89dfbea4452dc0efcc3b42caf861169088ee450255f89af98d53c",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "game": "SS04",
+      "before": {
+        "code": "SS04",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 51,
+        "trace": "7b45d07ccdc3e3d4bf118bb12e21592144f445522044870f627ea276e56d3efb",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS04",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 51,
+        "trace": "7b45d07ccdc3e3d4bf118bb12e21592144f445522044870f627ea276e56d3efb",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "game": "SS05",
+      "before": {
+        "code": "SS05",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 36,
+        "trace": "897af3cb6fb0a14344446b939fb136887d9ebba003d17cf213c27421ee4fb33e",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS05",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 36,
+        "trace": "897af3cb6fb0a14344446b939fb136887d9ebba003d17cf213c27421ee4fb33e",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "game": "SS06",
+      "before": {
+        "code": "SS06",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 42,
+        "trace": "6e575939c2cebeef5da78ec0f3d9c8328fd3e085609e9c302cf2b54a100f9cb5",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS06",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 42,
+        "trace": "6e575939c2cebeef5da78ec0f3d9c8328fd3e085609e9c302cf2b54a100f9cb5",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "game": "SS07",
+      "before": {
+        "code": "SS07",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 55,
+        "trace": "9ab1f68d262abc856e3162df7ce70fb65ed705ab58bdb170714ede9a2756dd77",
+        "reason": "target_levels_completed"
+      },
+      "after": {
+        "code": "SS07",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": true,
+        "operations": 55,
+        "trace": "9ab1f68d262abc856e3162df7ce70fb65ed705ab58bdb170714ede9a2756dd77",
+        "reason": "target_levels_completed"
+      },
+      "sameTrace": true
+    },
+    {
+      "game": "SS08",
+      "before": {
+        "code": "SS08",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": false,
+        "operations": 55,
+        "trace": "54724cb5fe7c84cf67d2ad147cd1d14be54a782a0a28e8a7a956f54c7cbccebf",
+        "reason": "level_active_time_budget"
+      },
+      "after": {
+        "code": "SS08",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": false,
+        "operations": 55,
+        "trace": "54724cb5fe7c84cf67d2ad147cd1d14be54a782a0a28e8a7a956f54c7cbccebf",
+        "reason": "level_active_time_budget"
+      },
+      "sameTrace": true
+    },
+    {
+      "game": "SS09",
+      "before": {
+        "code": "SS09",
+        "reference": "9a03a071dde138398760889739a5cb9b9fa10022",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": false,
+        "operations": 80,
+        "trace": "5829d717cc9caf084e6fadcfbe1a05df56349ff7e0634e8e3d2a57f962db1281",
+        "reason": "session_action_budget"
+      },
+      "after": {
+        "code": "SS09",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "level": 1,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "won": false,
+        "operations": 80,
+        "trace": "5829d717cc9caf084e6fadcfbe1a05df56349ff7e0634e8e3d2a57f962db1281",
+        "reason": "session_action_budget"
+      },
+      "sameTrace": true
+    }
+  ]
+}

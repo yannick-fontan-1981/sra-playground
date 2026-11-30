@@ -1,0 +1,115 @@
+{
+  "scope": "synthetic_physics_no_official_target_execution",
+  "comparisons": [
+    {
+      "before": {
+        "fixture": "stationary-holder",
+        "reference": "97c886b17762549ff350932652124d3ead74c60e",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+        "seal": "aae45e0f57473a791cb789b0e2193040ccedc918502bb82124b581916e09ce2a",
+        "won": false,
+        "operations": 80,
+        "trace": "36d303e52aa9712eb42510970d70934afb6fc2b4125c6d19b5ec8d5e63327127",
+        "reason": "session_action_budget",
+        "physical": {
+          "loadTransported": true,
+          "stationaryWizardRequired": true,
+          "blockedWhenReleasedEarly": true,
+          "complete": true
+        }
+      },
+      "after": {
+        "fixture": "stationary-holder",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+        "seal": "aae45e0f57473a791cb789b0e2193040ccedc918502bb82124b581916e09ce2a",
+        "won": true,
+        "operations": 8,
+        "trace": "fe176d65675999d3d1c837cf6c397c2c2cba88d91698f7cdd7ef5b55a10d8840",
+        "reason": "target_levels_completed",
+        "physical": {
+          "loadTransported": true,
+          "stationaryWizardRequired": true,
+          "blockedWhenReleasedEarly": true,
+          "complete": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "before": {
+        "fixture": "two-passengers",
+        "reference": "97c886b17762549ff350932652124d3ead74c60e",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+        "seal": "f37bfcf76e44752e942ec4940b7479eae54711bed07bf0fed7e7fb772082086e",
+        "won": true,
+        "operations": 49,
+        "trace": "299413ee7acd440de3954431f1d1fb0427331df5958d783772ef667153b6ca36",
+        "reason": "target_levels_completed",
+        "physical": {
+          "loadTransported": true,
+          "stationaryWizardRequired": false,
+          "blockedWhenReleasedEarly": true,
+          "complete": true
+        }
+      },
+      "after": {
+        "fixture": "two-passengers",
+        "reference": "8e471fbcb06a6fd23e026986754d6cd1385390a4",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "roles": [
+          "bard",
+          "warrior",
+          "wizard"
+        ],
+        "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+        "seal": "f37bfcf76e44752e942ec4940b7479eae54711bed07bf0fed7e7fb772082086e",
+        "won": true,
+        "operations": 49,
+        "trace": "299413ee7acd440de3954431f1d1fb0427331df5958d783772ef667153b6ca36",
+        "reason": "target_levels_completed",
+        "physical": {
+          "loadTransported": true,
+          "stationaryWizardRequired": false,
+          "blockedWhenReleasedEarly": true,
+          "complete": true
+        }
+      },
+      "sameTrace": true
+    }
+  ]
+}
