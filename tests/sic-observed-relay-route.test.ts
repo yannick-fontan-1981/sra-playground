@@ -107,3 +107,36 @@ test('visible wire pixels bind controllers even when the frame covers part of ea
   rows[10]![4] = scene.background;
   assert.deepEqual(inferRelayBindings(scene, source, rows), {});
 });
+
+
+test('a held gate can support a peer displacement through an intermediate site', async () => {
+  const weight = 131;
+  const origin = { actors: [66, 67], reflectors: [], loads: [weight], supports: [] };
+  const model: RelayModel = {
+    floor: new Set([66, 67, 68, 69, 70, weight]), water: new Set(),
+    gates: [{ cell: 68, control: weight, closedWhenPressed: false }],
+    plate: null, goals: [69, 70], arms: [], controls: [[{ action: 'east', axis: 1 }], []],
+    capacity: [1, 0], trigger: '', heldLoadControls: [weight],
+  };
+  const options = { maxNodes: 32, yieldControl: async () => {} };
+  assert.equal(await findRelayPlan(model, origin, options), undefined);
+  const composed = { ...model, allowIntermediatePeerPush: true };
+  assert.equal(await findRelayPlan(composed, { ...origin, loads: [] }, options), undefined);
+  const route = await findRelayPlan(composed, origin, options);
+  assert.deepEqual(route?.map(step => step.after.actors), [[67, 68], [68, 69], [69, 70]]);
+  assert.deepEqual(route?.map(step => step.after.loads), [[weight], [weight], [weight]]);
+});
+
+test('a coupled move that consumes a required control load as footing is inadmissible', () => {
+  const weight = 130;
+  const origin = { actors: [66], reflectors: [], loads: [weight], supports: [] };
+  const model: RelayModel = {
+    floor: new Set([66, 67, weight]), water: new Set([131]), gates: [], plate: null, goals: [67],
+    arms: [], controls: [[{ action: 'east', axis: 1 }]], capacity: [0], trigger: '',
+    parallel: [1], trialSupport: true,
+  };
+  const [unheld] = relaySingleSteps(model, origin);
+  assert.deepEqual(unheld?.after.supports, [131]);
+  assert.deepEqual(unheld?.after.loads, []);
+  assert.deepEqual(relaySingleSteps({ ...model, heldLoadControls: [weight] }, origin), []);
+});

@@ -141,3 +141,35 @@ Le rejeu complet de N8 produit 64 observations publiques, 72 répétitions exact
 Depuis la même initialisation, le contrôle expérimental de chacune des cinq commandes physiques distingue trois marches, un contact avec déplacement de charge et changement de porte, et un retour stationnaire. Le cas de contact porte sur l'unique objet contrasté adjacent à l'acteur. Il apporte une autre preuve exploitable que l'occupation temporaire du contrôle par un acteur. Le prochain contrat doit comparer ces deux rôles de détenteur, puis vérifier la persistance de l'ouverture quand l'acteur s'éloigne. Le moteur ne reçoit ni la commande discriminante de ce diagnostic ni une trajectoire tirée du simulateur.
 
 SS10 à SS25 demeurent sous scellés.
+
+
+## Remplacer une pression temporaire par un maintien autonome
+
+Le N8 reçoit un contour de contrôle appris au N7 dans un vrai retour de relâchement. L'empreinte conserve le fond et la structure relative des pigments. Elle désigne au N8, avec une autre teinte, la surface située au-delà d'une charge visible et d'une direction déjà mesurée. Le moteur propose le contact comme une question. Le retour ordonné atteste le déplacement de la charge avec son empreinte intérieure inchangée sous la superposition. Un changement distant compatible avec l'ouverture suit le mouvement local. Un second geste éloigne l'acteur et confirme que la charge et l'ouverture demeurent.
+
+La première composition de l'accès conserve l'ouverture pendant onze gestes. Le douzième déplace la charge hors du contrôle. Le modèle de mouvement conjoint avait exclu l'entrée de la charge dans le milieu, alors que le vrai retour l'y entraîne. Inclure cette conséquence dans le modèle invalide l'arête quand la charge doit être maintenue. Une seconde hypothèse permet le déplacement d'un partenaire jusqu'à un site intermédiaire, sous les mêmes contrôles d'appui et de pose. La version complète compare le déplacement projeté au vrai retour avant de poursuivre.
+
+Le diagnostic physique trouve, après les deux gestes de préparation, une suite de 19 gestes qui neutralise les deux sujets gênants et une autre de 42 gestes jusqu'à la victoire. La charge reste en place. Ces suites restent dans le diagnostic. Le moteur autonome reçoit les observations et les commandes publiques.
+
+Huit bras du rejeu ciblé partent de la même observation et des mêmes acquis mesurés, sous 160 gestes autorisés. Les facteurs retirés sont la reconnaissance du contour, le risque que le mouvement conjoint entraîne une charge dans le milieu, et la possibilité du déplacement intermédiaire du partenaire.
+
+| Retrait | Gestes pendant lesquels la charge tient effectivement le contrôle | Score |
+|---|---:|---:|
+| Aucun | 79 | Victoire en 79 gestes |
+| Contour seul | 0 | Échec à 160 |
+| Entraînement de la charge seul | 11 | Échec à 160 |
+| Déplacement intermédiaire du partenaire seul | 15 | Échec à 160 |
+| Entraînement et déplacement intermédiaire | 11 | Échec à 160 |
+| Contour et au moins un autre facteur | 0 dans les trois bras | Échec à 160 |
+
+La version TypeScript b9cf16db reproduit exactement les 79 commandes du bras complet. Deux tests de régression vérifient l'indépendance du maintien par charge et du déplacement du partenaire, puis refusent une translation conjointe qui consommerait la charge nécessaire. Le prototype chronologique depuis N1 termine **SS09 à 8/8** en **724 gestes autorisés**, dont 123 au N8. Les sept premières empreintes sont égales à celles de 90d0d868. Le N8 retrouve l'ouverture après une reprise. Ces résultats couvrent la preuve et la victoire sur SS09. Le même dispositif doit encore produire des gains indépendants à budget égal.
+
+
+Le rejeu du commit b9cf16db depuis N1, sans crochets de diagnostic, confirme **8/8 sur SS09**. Il reproduit les **724 effets** du prototype, les **huit empreintes** et les mêmes deux resets, sans undo. Les gestes par niveau sont 130, 35, 49, 117, 22, 120, 128 et 123. Le moteur de référence 90d0d868 termine à 7/8, avec un N8 arrêté à 160 gestes. Les deux bras conservent le budget de 160 gestes et 180 secondes actives par niveau. La nouvelle victoire est obtenue après 123 gestes au N8, sans lecture des solutions du diagnostic.
+
+La campagne de continuité 46326565667 sur 90d0d868 a réussi. Le run 46328790009 concerne le nouveau moteur b9cf16db. L'évaluation de SS08 depuis N1 est un contrôle séparé et porte sur le même budget chronologique. SS10 à SS25 demeurent fermés.
+
+
+### Comparaison hors SS09
+
+Sur SS08 depuis N1, 90d0d868 et b9cf16db terminent tous les deux à **8/8 en 393 gestes**. Les 393 effets, les huit empreintes et le reset unique concordent. C'est un contrôle de continuité à pleine profondeur. Il ne change pas le nombre de victoires transférées, qui reste à zéro sur ce témoin. SC25 et COMB constituent le lot suivant, avec toutes leurs profondeurs et les mêmes plafonds par niveau. Les cas qui échouent dans le bras de référence serviront à vérifier des articulations différentes dans un autre contexte.
