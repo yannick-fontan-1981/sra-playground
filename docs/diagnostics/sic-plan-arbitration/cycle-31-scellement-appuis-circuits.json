@@ -1,0 +1,816 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "sourceDigest": "3498fb9e6e39a8a9bdfe01cb6c8832c4d36a05057f391b17cd45f472c29f9924",
+  "cases": [
+    {
+      "spec": {
+        "id": "temporary-M",
+        "title": "Soutien temporaire",
+        "rows": [
+          "#############",
+          "#TM.#########",
+          "#....o#######",
+          "####1~.g~.g##",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 7,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 8,
+              "y": 3
+            },
+            "circuit": "relay",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-temporary-support/M",
+      "witness": 21,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 464,
+          "cutAtBudget": false
+        },
+        "use_conditional_platform": {
+          "status": "bounded_exhausted",
+          "expanded": 1438,
+          "cutAtBudget": false
+        },
+        "platform_appears": {
+          "status": "bounded_exhausted",
+          "expanded": 874,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "bounded_exhausted",
+          "expanded": 1196,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "bounded_exhausted",
+          "expanded": 1196,
+          "cutAtBudget": false
+        },
+        "press:merchant": {
+          "status": "bounded_exhausted",
+          "expanded": 1180,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 829,
+          "cutAtBudget": false
+        },
+        "press:warrior": {
+          "status": "solved",
+          "expanded": 829,
+          "cutAtBudget": false
+        },
+        "press:thief": {
+          "status": "bounded_exhausted",
+          "expanded": 1396,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-M",
+        "title": "Réflexion puis cascade",
+        "rows": [
+          "#############",
+          "#TM.#########",
+          "#....o#######",
+          "####1~.o~.gg#",
+          "######..#####",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "direction": "E",
+            "circuit": "relay",
+            "closedWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-piston-cascade/M",
+      "witness": 24,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 464,
+          "cutAtBudget": false
+        },
+        "piston:stone": {
+          "status": "bounded_exhausted",
+          "expanded": 496,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "solved",
+          "expanded": 1645,
+          "cutAtBudget": false
+        },
+        "gate_closes": {
+          "status": "bounded_exhausted",
+          "expanded": 496,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "bounded_exhausted",
+          "expanded": 550,
+          "cutAtBudget": false
+        },
+        "press:merchant": {
+          "status": "bounded_exhausted",
+          "expanded": 1084,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 1562,
+          "cutAtBudget": false
+        },
+        "press:warrior": {
+          "status": "solved",
+          "expanded": 1562,
+          "cutAtBudget": false
+        },
+        "press:thief": {
+          "status": "bounded_exhausted",
+          "expanded": 784,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "temporary-Z",
+        "title": "Soutien temporaire",
+        "rows": [
+          "#############",
+          "#TZ.#########",
+          "#....o#######",
+          "####1~.g~.g##",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 7,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 8,
+              "y": 3
+            },
+            "circuit": "relay",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-temporary-support/Z",
+      "witness": 23,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 784,
+          "cutAtBudget": false
+        },
+        "use_conditional_platform": {
+          "status": "bounded_exhausted",
+          "expanded": 1132,
+          "cutAtBudget": false
+        },
+        "platform_appears": {
+          "status": "bounded_exhausted",
+          "expanded": 1032,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "solved",
+          "expanded": 1165,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "solved",
+          "expanded": 1165,
+          "cutAtBudget": false
+        },
+        "press:merchant": {
+          "status": "solved",
+          "expanded": 1233,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 1166,
+          "cutAtBudget": false
+        },
+        "press:warrior": {
+          "status": "solved",
+          "expanded": 1233,
+          "cutAtBudget": false
+        },
+        "press:thief": {
+          "status": "bounded_exhausted",
+          "expanded": 1070,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-Z",
+        "title": "Réflexion puis cascade",
+        "rows": [
+          "#############",
+          "#TZ.#########",
+          "#....o#######",
+          "####1~.o~.gg#",
+          "######..#####",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "direction": "E",
+            "circuit": "relay",
+            "closedWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-piston-cascade/Z",
+      "witness": 25,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 5296,
+          "cutAtBudget": false
+        },
+        "piston:stone": {
+          "status": "bounded_exhausted",
+          "expanded": 9964,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "solved",
+          "expanded": 7241,
+          "cutAtBudget": false
+        },
+        "gate_closes": {
+          "status": "bounded_exhausted",
+          "expanded": 3372,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "bounded_exhausted",
+          "expanded": 5804,
+          "cutAtBudget": false
+        },
+        "press:merchant": {
+          "status": "solved",
+          "expanded": 6830,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 5707,
+          "cutAtBudget": false
+        },
+        "press:warrior": {
+          "status": "solved",
+          "expanded": 6830,
+          "cutAtBudget": false
+        },
+        "press:thief": {
+          "status": "bounded_exhausted",
+          "expanded": 6520,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "temporary-W",
+        "title": "Soutien temporaire",
+        "rows": [
+          "#############",
+          "#TW.#########",
+          "#....o#######",
+          "####1~.g~.g##",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 7,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "platforms": [
+          {
+            "at": {
+              "x": 8,
+              "y": 3
+            },
+            "circuit": "relay",
+            "activeWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-temporary-support/W",
+      "witness": 20,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 464,
+          "cutAtBudget": false
+        },
+        "use_conditional_platform": {
+          "status": "bounded_exhausted",
+          "expanded": 1460,
+          "cutAtBudget": false
+        },
+        "platform_appears": {
+          "status": "bounded_exhausted",
+          "expanded": 874,
+          "cutAtBudget": false
+        },
+        "platform_withdraws": {
+          "status": "solved",
+          "expanded": 702,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "solved",
+          "expanded": 702,
+          "cutAtBudget": false
+        },
+        "press:merchant": {
+          "status": "solved",
+          "expanded": 745,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 745,
+          "cutAtBudget": false
+        },
+        "press:warrior": {
+          "status": "bounded_exhausted",
+          "expanded": 1202,
+          "cutAtBudget": false
+        },
+        "press:thief": {
+          "status": "bounded_exhausted",
+          "expanded": 1396,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "piston-W",
+        "title": "Réflexion puis cascade",
+        "rows": [
+          "#############",
+          "#TW.#########",
+          "#....o#######",
+          "####1~.o~.gg#",
+          "######..#####",
+          "#############"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 7,
+              "y": 3
+            },
+            "direction": "E",
+            "circuit": "relay",
+            "closedWhen": "pressed"
+          }
+        ]
+      },
+      "stratum": "ray-and-piston-cascade/W",
+      "witness": 25,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 464,
+          "cutAtBudget": false
+        },
+        "piston:stone": {
+          "status": "bounded_exhausted",
+          "expanded": 496,
+          "cutAtBudget": false
+        },
+        "piston_hero": {
+          "status": "solved",
+          "expanded": 1648,
+          "cutAtBudget": false
+        },
+        "gate_closes": {
+          "status": "bounded_exhausted",
+          "expanded": 496,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "bounded_exhausted",
+          "expanded": 550,
+          "cutAtBudget": false
+        },
+        "press:merchant": {
+          "status": "solved",
+          "expanded": 1564,
+          "cutAtBudget": false
+        },
+        "press:wizard": {
+          "status": "solved",
+          "expanded": 1564,
+          "cutAtBudget": false
+        },
+        "press:warrior": {
+          "status": "bounded_exhausted",
+          "expanded": 1084,
+          "cutAtBudget": false
+        },
+        "press:thief": {
+          "status": "bounded_exhausted",
+          "expanded": 784,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "mobile-W",
+        "title": "Déplacer puis immobiliser",
+        "rows": [
+          "##########",
+          "#.W..~.gg#",
+          "#...Bs####",
+          "#o...#####",
+          "#....#####",
+          "##########"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 6,
+              "y": 1
+            },
+            "direction": "W",
+            "circuit": "relay",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "mobile-support-and-retained-load/W",
+      "witness": 10,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 15360,
+          "cutAtBudget": false
+        },
+        "song:stone": {
+          "status": "bounded_exhausted",
+          "expanded": 4156,
+          "cutAtBudget": false
+        },
+        "song:support": {
+          "status": "bounded_exhausted",
+          "expanded": 8912,
+          "cutAtBudget": false
+        },
+        "song_hero": {
+          "status": "solved",
+          "expanded": 11287,
+          "cutAtBudget": false
+        },
+        "song_near_stationary_peer": {
+          "status": "solved",
+          "expanded": 4548,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "solved",
+          "expanded": 2294,
+          "cutAtBudget": false
+        },
+        "press:bard": {
+          "status": "solved",
+          "expanded": 3053,
+          "cutAtBudget": false
+        },
+        "gate_closes": {
+          "status": "solved",
+          "expanded": 2294,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "mobile-T",
+        "title": "Déplacer puis immobiliser",
+        "rows": [
+          "##########",
+          "#.T..~.gg#",
+          "#...Bs####",
+          "#o...#####",
+          "#....#####",
+          "##########"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 6,
+              "y": 1
+            },
+            "direction": "W",
+            "circuit": "relay",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "mobile-support-and-retained-load/T",
+      "witness": 13,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 13204,
+          "cutAtBudget": false
+        },
+        "song:stone": {
+          "status": "solved",
+          "expanded": 4114,
+          "cutAtBudget": false
+        },
+        "song:support": {
+          "status": "bounded_exhausted",
+          "expanded": 8048,
+          "cutAtBudget": false
+        },
+        "song_hero": {
+          "status": "solved",
+          "expanded": 7556,
+          "cutAtBudget": false
+        },
+        "song_near_stationary_peer": {
+          "status": "solved",
+          "expanded": 7617,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "solved",
+          "expanded": 4442,
+          "cutAtBudget": false
+        },
+        "press:bard": {
+          "status": "solved",
+          "expanded": 5234,
+          "cutAtBudget": false
+        },
+        "gate_closes": {
+          "status": "solved",
+          "expanded": 4442,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "mobile-M",
+        "title": "Déplacer puis immobiliser",
+        "rows": [
+          "##########",
+          "#.M..~.gg#",
+          "#...Bs####",
+          "#o...#####",
+          "#....#####",
+          "##########"
+        ],
+        "circuits": [
+          {
+            "id": "relay",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 6,
+              "y": 1
+            },
+            "direction": "W",
+            "circuit": "relay",
+            "closedWhen": "released"
+          }
+        ]
+      },
+      "stratum": "mobile-support-and-retained-load/M",
+      "witness": 9,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 15360,
+          "cutAtBudget": false
+        },
+        "song:stone": {
+          "status": "bounded_exhausted",
+          "expanded": 4156,
+          "cutAtBudget": false
+        },
+        "song:support": {
+          "status": "bounded_exhausted",
+          "expanded": 8912,
+          "cutAtBudget": false
+        },
+        "song_hero": {
+          "status": "solved",
+          "expanded": 7930,
+          "cutAtBudget": false
+        },
+        "song_near_stationary_peer": {
+          "status": "solved",
+          "expanded": 5414,
+          "cutAtBudget": false
+        },
+        "control_released": {
+          "status": "solved",
+          "expanded": 1369,
+          "cutAtBudget": false
+        },
+        "press:bard": {
+          "status": "solved",
+          "expanded": 2657,
+          "cutAtBudget": false
+        },
+        "gate_closes": {
+          "status": "solved",
+          "expanded": 1369,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "carry-peer-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "###########",
+          "#WTo~..gg##",
+          "###########"
+        ],
+        "facing": "E"
+      },
+      "stratum": "carry-east",
+      "witness": 6,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 8,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "carry-peer-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#W###",
+          "#T###",
+          "#o###",
+          "#~###",
+          "#.###",
+          "#g###",
+          "#g###",
+          "#####"
+        ],
+        "facing": "E"
+      },
+      "stratum": "carry-south",
+      "witness": 5,
+      "contrasts": {
+        "use_support": {
+          "status": "bounded_exhausted",
+          "expanded": 8,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ]
+}

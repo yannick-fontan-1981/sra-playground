@@ -7,9 +7,10 @@ import { searchArena } from './sic-shared-arena-search.mjs';
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
-assert.ok(['qualify', 'replay'].includes(mode) && output);
+assert.ok(['qualify', 'qualify-support', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
+const supportBudget = { ...budget, activeTimeMs: 90000 };
 const bounds = { budget: budget.actions, stateCap: 120000 };
 const read = async file => JSON.parse(await readFile(file, 'utf8'));
 const previous = await read(new URL('../docs/diagnostics/sic-plan-arbitration/cycle-30-scellement-traversee-poids.json', import.meta.url));
@@ -42,8 +43,18 @@ const fixtures = [
 ];
 
 const same = (a, b) => a.x === b.x && a.y === b.y;
+const hasPoint = (items, point) => items.some(item => same(item, point));
+function holder(state, site) {
+  const hero = state.heroes.find(item => !item.dead && same(item.at, site));
+  if (hero) return hero.kind;
+  if (hasPoint(state.stones, site)) return 'stones';
+  if (hasPoint(state.monsters, site)) return 'monsters';
+  if (state.mirrors.some(item => same(item.at, site))) return 'mirrors';
+  return null;
+}
+
 // These predicates are the corresponding ones of audit-sic-custom4-problems.
-function markersIn(before, detail) {
+function markersIn(model, before, detail) {
   const found = new Set();
   for (const phase of detail.phases) {
     found.add('phase:' + phase.kind);
@@ -57,6 +68,37 @@ function markersIn(before, detail) {
       if (heroes.length > 1) found.add('push_hero');
     }
     if (phase.kind === 'pull') found.add('pull:' + (payload[0]?.actor ?? 'hero'));
+    if (phase.kind === 'piston') {
+      if (heroes.length) found.add('piston_hero');
+      for (const move of payload) found.add('piston:' + move.actor);
+    }
+    if (phase.kind === 'song') {
+      if (heroes.length > 1) found.add('song_hero');
+      for (const move of payload) found.add('song:' + move.actor);
+      if (phase.before.heroes.some(hero => hero !== active
+        && Math.max(Math.abs(hero.at.x - active.at.x), Math.abs(hero.at.y - active.at.y)) <= 2
+        && !heroes.some(move => same(move.from, hero.at)))) found.add('song_near_stationary_peer');
+    }
+    for (const move of heroes) {
+      if (hasPoint(phase.before.supports, move.to) || hasPoint(phase.after.supports, move.to)) found.add('use_support');
+      if (model.platforms.some((platform, i) => same(platform.at, move.to)
+        && (phase.before.platformActive?.[i] || phase.after.platformActive?.[i]))) found.add('use_conditional_platform');
+    }
+  }
+  for (const [i, closed] of (detail.state.gateClosed ?? []).entries()) {
+    if (closed !== before.gateClosed?.[i]) found.add(closed ? 'gate_closes' : 'gate_opens');
+  }
+  if (model.doors.length && core.doorsOpen(model, before) !== core.doorsOpen(model, detail.state))
+    found.add(core.doorsOpen(model, detail.state) ? 'gate_opens' : 'gate_closes');
+  for (const [i, active] of (detail.state.platformActive ?? []).entries()) {
+    if (active !== before.platformActive?.[i]) found.add(active ? 'platform_appears' : 'platform_withdraws');
+  }
+  for (const site of model.buttons) {
+    const old = holder(before, site), next = holder(detail.state, site);
+    if (old === next) continue;
+    found.add(next ? 'press:' + next : 'control_released');
+    if (old && next && detail.phases.every(phase => holder(phase.before, site) && holder(phase.after, site)))
+      found.add('holder_changes_continuously');
   }
   if (detail.state.active !== before.active) found.add('select');
   return found;
@@ -65,14 +107,14 @@ function markersIn(before, detail) {
 function forbid(marker) {
   return { ...core, stepDetailed(model, before, action, data) {
     const detail = core.stepDetailed(model, before, action, data);
-    return markersIn(before, detail).has(marker)
+    return markersIn(model, before, detail).has(marker)
       ? { ...detail, state: { ...detail.state, failed: true } }
       : detail;
   } };
 }
 
-async function qualify() {
-  const cases = fixtures.map(({ spec, stratum, markers }) => {
+async function qualify(suite = fixtures, runBudget = budget, metadata = {}) {
+  const cases = suite.map(({ spec, stratum, markers }) => {
     const model = core.compileLevel(spec);
     const nominal = searchArena(core, model, bounds);
     const contrasts = Object.fromEntries(markers.map(marker => {
@@ -81,19 +123,49 @@ async function qualify() {
     }));
     return { spec, stratum, witness: nominal.actions?.length ?? null, contrasts };
   });
-  await save({ engine, budget, bounds, cases });
+  await save({ engine, budget: runBudget, bounds, ...metadata, cases });
   console.log(JSON.stringify(cases.map(({ spec, witness, contrasts }) => ({ id: spec.id, witness,
     necessary: Object.entries(contrasts).filter(([, item]) => item.status === 'bounded_exhausted').map(([marker]) => marker) }))));
+}
+
+async function qualifySupport() {
+  const archive = await read(new URL('../docs/diagnostics/sic-plan-arbitration/cycle-26-recu-appuis.json', import.meta.url));
+  const raw = await readFile(input);
+  const sourceDigest = createHash('sha256').update(raw).digest('hex');
+  assert.equal(sourceDigest, archive.manifestSha256);
+  const source = JSON.parse(raw);
+  assert.equal(source.rows.length, 9);
+  const suite = source.rows.map(({ spec, family, status }) => {
+    assert.equal(status, 'certified');
+    const markers = {
+      'ray-and-temporary-support': ['use_support', 'use_conditional_platform', 'platform_appears',
+        'platform_withdraws', 'control_released', 'press:merchant', 'press:wizard', 'press:warrior', 'press:thief'],
+      'ray-and-piston-cascade': ['use_support', 'piston:stone', 'piston_hero', 'gate_closes', 'control_released',
+        'press:merchant', 'press:wizard', 'press:warrior', 'press:thief'],
+      'mobile-support-and-retained-load': ['use_support', 'song:stone', 'song:support', 'song_hero',
+        'song_near_stationary_peer', 'control_released', 'press:bard', 'gate_closes'],
+    }[family];
+    assert.ok(markers);
+    return { spec, stratum: family + '/' + spec.id.split('-').at(-1), markers };
+  });
+  for (const { spec, stratum } of fixtures.filter(fixture => fixture.stratum.startsWith('carry-')))
+    suite.push({ spec, stratum, markers: ['use_support'] });
+  await qualify(suite, supportBudget, { sourceDigest });
 }
 
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
   assert.equal(sealed.engine, engine);
-  assert.deepEqual(sealed.budget, budget);
+  if (sealed.sourceDigest !== undefined) {
+    const archive = await read(new URL('../docs/diagnostics/sic-plan-arbitration/cycle-26-recu-appuis.json', import.meta.url));
+    assert.equal(sealed.sourceDigest, archive.manifestSha256);
+  }
+  const runBudget = sealed.sourceDigest === undefined ? budget : supportBudget;
+  assert.deepEqual(sealed.budget, runBudget);
   const entry = sealed.cases.find(row => row.spec.id === id);
   assert.ok(entry?.witness);
-  assert.deepEqual(entry.spec, fixtures.find(row => row.spec.id === id).spec);
+  if (sealed.sourceDigest === undefined) assert.deepEqual(entry.spec, fixtures.find(row => row.spec.id === id).spec);
   const { spec } = entry;
   const model = core.compileLevel(spec);
   const play = playRosterWorld(core, spec);
@@ -112,7 +184,7 @@ async function replay() {
       const result = core.stepDetailed(model, state, action, data);
       if (JSON.stringify(result.state) !== JSON.stringify(state) && !result.blockedMirrorIndices?.length)
         history.push({ state, events: events.length });
-      for (const marker of markersIn(state, result)) events.push({ marker, operation: operations });
+      for (const marker of markersIn(model, state, result)) events.push({ marker, operation: operations });
       state = result.state;
       return agree(play.step(action, data));
     },
@@ -133,10 +205,10 @@ async function replay() {
       return agree(play.reset());
     },
   };
-  const result = await executePublicWorld(world, await loadNative(engine), budget, { recovery: true });
+  const result = await executePublicWorld(world, await loadNative(engine), runBudget, { recovery: true });
   assert.equal(operations, result.operations);
   const first = Object.fromEntries(events.reverse().map(({ marker, operation }) => [marker, operation]));
-  const resultRow = { id, engine, budget, seal: createHash('sha256').update(bytes).digest('hex'),
+  const resultRow = { id, engine, budget: runBudget, seal: createHash('sha256').update(bytes).digest('hex'),
     won: result.won, operations, undo: result.recoveries.filter(item => item.method === 'undo').length,
     reset: result.recoveries.filter(item => item.method === 'reset').length, first,
     comparedFrames: operations + 1, trace: result.trace, reason: result.reason };
@@ -145,4 +217,5 @@ async function replay() {
 }
 
 if (mode === 'qualify') await qualify();
+else if (mode === 'qualify-support') await qualifySupport();
 else await replay();
