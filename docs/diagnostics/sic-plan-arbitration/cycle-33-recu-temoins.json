@@ -1,0 +1,9 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {"actions":96,"activeTimeMs":90000,"source":"matched_comparison"},
+  "seal": "973384e4e8dbe94284766316f9ccc86d035d82a0b00623f9fa821e375c375d0e",
+  "rows": [
+    {"id":"bard-crossing-east","engine":"443108f7a19c8454a361ca610c36b6ff7d838dab","budget":{"actions":96,"activeTimeMs":90000,"source":"matched_comparison"},"seal":"973384e4e8dbe94284766316f9ccc86d035d82a0b00623f9fa821e375c375d0e","won":true,"operations":49,"undo":0,"reset":0,"first":{"phase:gate":4,"piston:stone":45,"phase:piston":45,"song:stone":4,"phase:song":4,"holder_changes_continuously":44,"press:stones":44,"press:bard":4,"gate_opens":4,"control_released":17,"gate_closes":17},"comparedFrames":50,"trace":"4264177f6e2971452e680d86072861322f7c5812164d572c6ca03694d727289c","reason":"target_levels_completed"},
+    {"id":"crush-hazard-south","engine":"443108f7a19c8454a361ca610c36b6ff7d838dab","budget":{"actions":96,"activeTimeMs":90000,"source":"matched_comparison"},"seal":"973384e4e8dbe94284766316f9ccc86d035d82a0b00623f9fa821e375c375d0e","won":true,"operations":91,"undo":0,"reset":0,"first":{"phase:walk":3,"control_released":12,"gate_opens":12,"phase:gate":12,"press:merchant":3,"gate_closes":3,"phase:crush":3},"comparedFrames":92,"trace":"600a46eb5301653a96628603aa9de58c6550e1c68bf9faf61eb74f7b147211aa","reason":"target_levels_completed"}
+  ]
+}

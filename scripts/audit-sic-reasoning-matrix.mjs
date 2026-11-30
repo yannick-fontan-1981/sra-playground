@@ -75,6 +75,7 @@ if (gatedTransfer) {
 const effectSeals = [
   [31, 'effets-locaux'], [31, 'appuis-circuits'], [31, 'transports'],
   [32, 'releves'], [32, 'rayons-menaces'], [32, 'commandes-locales'], [32, 'dangers'],
+  [33, 'frontiere'], [33, 'temoins'], [33, 'contreparties'], [33, 'arrivees'], [33, 'partenaires'], [33, 'cascades'],
 ];
 assert.ok(effectTransfers.length <= effectSeals.length);
 const exactEffects = new Map();
