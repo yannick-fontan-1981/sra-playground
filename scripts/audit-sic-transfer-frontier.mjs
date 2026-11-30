@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { adjacentWitness, completeWitness, indexHistory } from './sic-ordered-checkpoints.mjs';
 
-const [output, profiles45, profiles46, profiles47, collectiveProfiles, newReceipts, newProfiles] = process.argv.slice(2);
+const [output, profiles45, profiles46, profiles47, collectiveProfiles, ...extensions] = process.argv.slice(2);
 assert.ok(output && profiles45 && profiles46);
 const archive = new URL('../docs/diagnostics/sic-plan-arbitration/', import.meta.url);
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -59,8 +59,9 @@ if (collectiveProfiles) {
   }
 }
 
-if (newReceipts || newProfiles) {
-  assert.ok(newReceipts && newProfiles);
+assert.equal(extensions.length % 2, 0, 'Expected pairs of receipt file and profile directory');
+for (let index = 0; index < extensions.length; index += 2) {
+  const [newReceipts, newProfiles] = extensions.slice(index, index + 2);
   const { comparisons } = await read(newReceipts);
   for (const { after } of comparisons) {
     if (!after.won) continue;
