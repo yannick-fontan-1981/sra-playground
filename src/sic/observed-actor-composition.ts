@@ -1921,7 +1921,7 @@ function recordWeightedArrival(h:History,before:Scene,after:Scene,b:NativeObserv
   const axis=cardinal.find(axis=>next(peer.cell,axis)===passenger.cell);
   if(!axis)return;
   const exit=next(passenger.cell,axis);
-  if(!weightedExitAvailable(after,exit))return;
+  if(!weightedExitTrialAvailable(after,passenger.cell,exit))return;
   const sites=after.plates.filter(cell=>h.switches[cell]===landingBefore.accent);
   if(!sites.length||!sites.some(cell=>arrivals.includes(cell))||!sites.every(cell=>pressureHeld(after,cell)))return;
   const controls=sites.map(cell=>{
@@ -1936,6 +1936,16 @@ function weightedExitAvailable(scene:Scene,cell:Cell){
   const tile=scene.tiles.get(cell);
   return !!tile&&(tile.passable||scene.goals.includes(cell))&&!tile.gate&&!portable(tile)
     && !scene.actors.some(actor=>actor.cell===cell);
+}
+
+function weightedExitTrialAvailable(scene:Scene,landing:Cell,exit:Cell){
+  if(weightedExitAvailable(scene,exit))return true;
+  const obstacle=scene.tiles.get(exit);
+  if(!obstacle?.object||obstacle.gate||scene.actors.some(actor=>actor.cell===exit))return false;
+  const direction=cardinal.find(axis=>next(landing,axis)===exit);
+  // An apparent load with room behind it makes a trial possible. It does
+  // not establish that this actor can move the load, or that the exit is safe.
+  return !!direction&&weightedExitAvailable(scene,next(exit,direction));
 }
 
 function weightedArrivalStillHeld(scene:Scene,arrival:WeightedArrival){
@@ -1955,7 +1965,7 @@ function consumeWeightedArrival(scene:Scene,h:History,o:NativeObservation):Offer
     delete h.weightedArrival;
     return;
   }
-  if(!weightedExitAvailable(scene,witness.exit))return;
+  if(!weightedExitTrialAvailable(scene,witness.landing,witness.exit))return;
   const roster=scene.actors.filter(actor=>actor.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
   const directions=observedDirections(h,peer.ink);
   const known=directions.find(dir=>next(peer.cell,dir.axis)===witness.exit);
@@ -1964,7 +1974,7 @@ function consumeWeightedArrival(scene:Scene,h:History,o:NativeObservation):Offer
   const reference=candidates.find(ref=>o.available_action_refs.includes(ref)&&!witness.trials.includes(ref));
   if(!reference)return;
   const step:Step=reference==='ACTION6'?actorSwitch(scene,h,peer):
-    {action:command(reference),from:peer.cell,actor:peer.ink,...(known?{to:witness.exit}:{})};
+    {action:command(reference),from:peer.cell,actor:peer.ink,...(known&&weightedExitAvailable(scene,witness.exit)?{to:witness.exit}:{})};
   return {kind:'consume_arrival_held_by_observed_load',ink:peer.ink,score:1110,target:witness.exit,
     test:reference,steps:[{...step,roster,weightedArrival:witness}],evidence:[...witness.evidence,o.observation_ref]};
 }
@@ -5402,6 +5412,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
       if(step.weightedArrival&&(!scene||!weightedArrivalStillHeld(scene,step.weightedArrival)
+        ||!weightedExitTrialAvailable(scene,step.weightedArrival.landing,step.weightedArrival.exit)
         ||!scene.actors.some(actor=>actor.ink===step.weightedArrival!.passenger&&actor.cell===step.weightedArrival!.landing)))
         return {admitted:false,reason:'load_holding_arrival_changed'};
       if(step.weightedCrossing&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing,
