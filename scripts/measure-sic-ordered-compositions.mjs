@@ -111,24 +111,42 @@ async function native() {
   const raw = await readFile(input);
   const sealed = JSON.parse(raw);
   const id = args[0];
+  const testedEngine = args[1] ?? engine;
   assert.equal(sealed.engine, engine);
   assert.deepEqual(sealed.budget, budget);
   assert.ok(sealed.nativePreselection.includes(id));
   const row = sealed.admitted.find(row => row.id === id);
   const world = playRosterWorld(core, row.spec);
-  const result = await executePublicWorld(world, await loadNative(engine), budget, { recovery: true });
+  const result = await executePublicWorld(world, await loadNative(testedEngine), budget, { recovery: true });
   const model = core.compileLevel(row.spec);
-  const winning = result.won ? checkpoints(core, model, result.issued, result.recoveries) : null;
+  const first = {};
+  const analysis = args[1] !== undefined;
+  const onReturn = analysis ? (before, detail, command, turn) => {
+    const after = detail.state;
+    const witness = key => { first[key] ??= { turn, strategy: command.strategy }; };
+    if (core.circuitPressed(model, before, row.producer) !== core.circuitPressed(model, after, row.producer))
+      witness('producer_changed');
+    if (!core.circuitPressed(model, before, row.relay) && core.circuitPressed(model, after, row.relay))
+      witness('relay_raised');
+    const effects = transitionEffects(core, model, before, detail);
+    for (const effect of row.profile.effects) if (effects.has(effect)) witness(effect);
+  } : undefined;
+  const measured = result.won || analysis ? checkpoints(core, model, result.issued, result.recoveries,
+    { requireWin: result.won, onReturn }) : null;
+  const winning = result.won ? measured : null;
   const relayRaised = winning?.states.some(state => state.pressure.includes(row.relay)) ?? false;
-  await save({ id, engine, budget, seal: digest(raw), won: result.won, operations: result.operations,
-    reason: result.reason, recoveries: result.recoveries.length, trace: result.trace, relayRaised, winning });
+  await save({ id, engine: testedEngine, budget, seal: digest(raw), won: result.won, operations: result.operations,
+    reason: result.reason, recoveries: result.recoveries.length, trace: result.trace, relayRaised, winning,
+    ...(analysis ? { first, initialDecisions: result.issued.slice(0,8).map(({id,family,strategy})=>({id,family,strategy})) } : {}) });
   console.log(JSON.stringify({ id, won: result.won, operations: result.operations, relayRaised }));
 }
 
 async function audit() {
   const raw = await readFile(input);
   const sealed = JSON.parse(raw);
-  const receipts = await Promise.all(args.map(async path => {
+  const argEngine = args.find(arg => arg.startsWith('--engine='));
+  const testedEngine = argEngine?.split('=')[1] ?? engine;
+  const receipts = await Promise.all(args.filter(arg => arg !== argEngine).map(async path => {
     const bytes = await readFile(path);
     return { ...JSON.parse(bytes), resultSha256: digest(bytes) };
   }));
@@ -136,7 +154,7 @@ async function audit() {
   assert.equal(receipts.length, sealed.nativePreselection.length);
   for (const row of receipts) {
     assert.deepEqual(row.budget, budget);
-    assert.ok(row.engine === engine && row.seal === digest(raw) && row.operations <= budget.actions);
+    assert.ok(row.engine === testedEngine && row.seal === digest(raw) && row.operations <= budget.actions);
   }
   const wins = receipts.filter(receipt => receipt.won && receipt.relayRaised);
   const nativeHistories = wins.map(row => ({
@@ -168,7 +186,7 @@ async function audit() {
     completeProjectedSequences: ledger.filter(row => row.complete).length,
     completeRefinedSequences: ledger.filter(row => row.completeRefined).length,
     replays: receipts.length, wins: wins.length };
-  await save({ engine, budget, seal: digest(raw), source, sourceSha256: digest(matrixRaw), summary,
+  await save({ engine:testedEngine, budget, seal: digest(raw), source, sourceSha256: digest(matrixRaw), summary,
     receipts: receipts.map(({ winning, ...row }) => ({ ...row, retainedProjectedStates: winning?.states.length ?? 0 })),
     levels: ledger });
   console.log(JSON.stringify(summary));

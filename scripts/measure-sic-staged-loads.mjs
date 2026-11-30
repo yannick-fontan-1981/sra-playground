@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { checkpoints } from './sic-ordered-checkpoints.mjs';
+import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-rule-kernels.mjs';
+import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
+
+const [mode, output, input, caseId, engine] = process.argv.slice(2);
+assert.ok(output && ['seal', 'native'].includes(mode));
+const budget={actions:80,activeTimeMs:70000,source:'matched_comparison'};
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const save=value=>writeFile(output,JSON.stringify(value,null,2)+'\n');
+const cases=[
+  {id:'gate-near',game:10,variant:'gate',gap:1,mirror:false,offset:0},
+  {id:'gate-wide-reflected',game:12,variant:'gate',gap:2,mirror:true,offset:5},
+  {id:'piston-near',game:10,variant:'piston',gap:1,mirror:false,offset:3},
+  {id:'piston-wide-reflected',game:12,variant:'piston',gap:2,mirror:true,offset:11},
+  {id:'platform-near',game:10,variant:'platform',gap:1,mirror:true,offset:0},
+  {id:'platform-wide',game:12,variant:'platform',gap:2,mirror:false,offset:7},
+];
+
+function fixture(row,roles){
+  const layout=Array.from({length:20},()=>Array(20).fill('#'));
+  const effective=x=>row.mirror?19-x:x;
+  const at=(x,y)=>({x:effective(x),y});
+  const mark=(x,y,glyph='.')=>{layout[y][effective(x)]=glyph;};
+  const [recipient]=roles.filter(role=>role!=='warrior');
+  assert.ok(roles.includes('warrior')&&roles.length===2);
+  const first=3,second=4+row.gap;
+  for(let x=1;x<=second;x++)mark(x,2);
+  mark(1,2,'W');
+  mark(2,2,'o');
+  mark(second-1,2,'g');
+  for(let x=4;x<=9;x++)mark(x,8);
+  mark(4,8,roleGlyph[recipient]);
+  mark(9,8,'g');
+  mark(13,4,'o');
+  const circuits=[{id:'first',color:10,buttons:[at(first,2)]},{id:'second',color:12,buttons:[at(second,2)]}];
+  const inward=row.mirror?'E':'W',outward=row.mirror?'W':'E';
+  const gates=[{circuit:'second',at:at(7,8),direction:inward,closedWhen:'released'}];
+  if(row.variant!=='platform')gates.push({circuit:'first',at:at(5,8),direction:inward,closedWhen:'released'});
+  if(row.variant==='piston')gates.push({circuit:'first',at:at(4,8),direction:outward,closedWhen:'pressed'});
+  const platforms=[];
+  if(row.variant==='platform'){
+    mark(5,8,'~');
+    platforms.push({circuit:'first',at:at(5,8),activeWhen:'pressed'});
+  }
+  const spec={id:row.id,title:'Deux fonctions successives pour le même poids',
+    rows:layout.map(cells=>cells.join('')),circuits,gates,platforms};
+  return {spec,recipient,load:[at(2,2),at(first,2),at(second,2)],inactiveLoad:at(13,4),
+    middle:at(6,8),end:at(9,8),second,forward:row.mirror?3:4};
+}
+
+const same=(p,q)=>p.x===q.x&&p.y===q.y;
+function physicalProof(core,fixture,variant){
+  const model=core.compileLevel(fixture.spec);
+  const reset=()=>core.initialState(model);
+  const find=(state,kind)=>state.heroes.find(actor=>actor.kind===kind);
+  const select=(state,kind)=>{
+    const pixel=core.cellToPixel(find(state,kind).at);
+    return core.stepDetailed(model,state,6,{x:pixel.x+1,y:pixel.y+1}).state;
+  };
+  const advance=state=>core.stepDetailed(model,state,fixture.forward).state;
+  const first=advance(select(reset(),'warrior'));
+  assert.ok(first.stones.some(point=>same(point,fixture.load[1]))&&core.circuitPressed(model,first,'first'));
+  let early=first;
+  for(let position=3;position<fixture.second;position++)early=advance(early);
+  assert.ok(early.stones.some(point=>same(point,fixture.load[2]))&&core.circuitPressed(model,early,'second'));
+  const premature=advance(select(early,fixture.recipient));
+  assert.ok(!same(find(premature,fixture.recipient).at,fixture.middle)&&!premature.complete);
+  let staged=select(first,fixture.recipient);
+  if(variant!=='piston')staged=advance(staged);
+  staged=advance(staged);
+  assert.ok(same(find(staged,fixture.recipient).at,fixture.middle));
+  staged=select(staged,'warrior');
+  for(let position=3;position<fixture.second;position++) staged=advance(staged);
+  assert.ok(staged.stones.some(point=>same(point,fixture.load[2]))&&staged.stones.some(point=>same(point,fixture.inactiveLoad)));
+  assert.ok(!core.circuitPressed(model,staged,'first')&&core.circuitPressed(model,staged,'second'));
+  staged=select(staged,fixture.recipient);
+  for(let i=0;i<3;i++)staged=advance(staged);
+  assert.ok(staged.complete&&same(find(staged,fixture.recipient).at,fixture.end));
+  return {firstPlacement:true,consumedBeforeMovingSameLoad:true,secondPlacement:true,earlyMovementBlocked:true};
+}
+
+if(mode==='seal'){
+  const rows=[];
+  for(const item of cases){
+    const {core,roles,digest:kernel}=await originalRuleKernel(item.game);
+    rows.push({...item,kernel,proof:physicalProof(core,fixture(item,roles),item.variant)});
+  }
+  await save({budget,rows});
+  console.log(JSON.stringify({sealed:rows.length,variants:[...new Set(rows.map(row=>row.variant))]}));
+}else{
+  assert.ok(engine);
+  const raw=await readFile(input);
+  const row=JSON.parse(raw).rows.find(item=>item.id===caseId);
+  assert.ok(row);
+  const {core,roles,Session,digest:kernel}=await originalRuleKernel(row.game);
+  assert.equal(row.kernel,kernel);
+  const test=fixture(row,roles);
+  const open=openSyntheticWorld(Session,test.spec);
+  const recolor=frame=>frame.map(line=>line.map(ink=>(ink+row.offset)%16));
+  const observe=board=>({...board,frame:recolor(board.frame),frames:board.frames.map(recolor),
+    palette:board.palette?.map((_,i)=>board.palette[(i-row.offset+16)%16])});
+  const world={observe:()=>observe(open.observe()),step:(id,data)=>observe(open.step(id,data)),
+    undo:()=>observe(open.undo()),reset:()=>observe(open.reset())};
+  const result=await executePublicWorld(world,await loadNative(engine),budget,{recovery:true});
+  const model=core.compileLevel(test.spec);
+  const observerCore={ ...core, renderWorld:(world,state)=>recolor(core.renderWorld(world,state)) };
+  const first={};
+  const analysis=checkpoints(observerCore,model,result.issued,result.recoveries,{requireWin:result.won,onReturn(before,detail,command,turn){
+    const after=detail.state,actor=after.heroes.find(actor=>actor.kind===test.recipient);
+    if(core.circuitPressed(model,after,'first'))first.firstPressed??=turn;
+    if(same(actor.at,test.middle))first.firstConsumed??=turn;
+    if(core.circuitPressed(model,after,'second'))first.secondPressed??=turn;
+    if(same(actor.at,test.end))first.secondConsumed??=turn;
+    if(core.circuitPressed(model,before,'first')&&!core.circuitPressed(model,after,'first')&&!same(actor.at,test.middle))
+      first.earlyRelease??=turn;
+  }});
+  const inspect=analysis.states.map(state=>({held:state.pressure,recipient:state.heroes[test.recipient]}));
+  const middle=20*test.middle.y+test.middle.x;
+  const end=20*test.end.y+test.end.x;
+  const passage=inspect.findIndex(state=>state.held.includes('first')&&state.recipient===middle);
+  const final=inspect.findIndex((state,i)=>i>passage&&state.held.includes('second')&&state.recipient===end);
+  const receipt={id:row.id,engine,budget,seal:digest(raw),won:result.won,operations:result.operations,
+    recoveries:result.recoveries.length,reason:result.reason,trace:result.trace,first,certifiedOrder:passage>=0&&final>passage};
+  await save(receipt);
+  console.log(JSON.stringify(receipt));
+}

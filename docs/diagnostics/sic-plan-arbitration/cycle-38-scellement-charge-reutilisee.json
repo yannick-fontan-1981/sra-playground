@@ -1,0 +1,99 @@
+{
+  "budget": {
+    "actions": 80,
+    "activeTimeMs": 70000,
+    "source": "matched_comparison"
+  },
+  "rows": [
+    {
+      "id": "gate-near",
+      "game": 10,
+      "variant": "gate",
+      "gap": 1,
+      "mirror": false,
+      "offset": 0,
+      "kernel": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "proof": {
+        "firstPlacement": true,
+        "consumedBeforeMovingSameLoad": true,
+        "secondPlacement": true,
+        "earlyMovementBlocked": true
+      }
+    },
+    {
+      "id": "gate-wide-reflected",
+      "game": 12,
+      "variant": "gate",
+      "gap": 2,
+      "mirror": true,
+      "offset": 5,
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "firstPlacement": true,
+        "consumedBeforeMovingSameLoad": true,
+        "secondPlacement": true,
+        "earlyMovementBlocked": true
+      }
+    },
+    {
+      "id": "piston-near",
+      "game": 10,
+      "variant": "piston",
+      "gap": 1,
+      "mirror": false,
+      "offset": 3,
+      "kernel": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "proof": {
+        "firstPlacement": true,
+        "consumedBeforeMovingSameLoad": true,
+        "secondPlacement": true,
+        "earlyMovementBlocked": true
+      }
+    },
+    {
+      "id": "piston-wide-reflected",
+      "game": 12,
+      "variant": "piston",
+      "gap": 2,
+      "mirror": true,
+      "offset": 11,
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "firstPlacement": true,
+        "consumedBeforeMovingSameLoad": true,
+        "secondPlacement": true,
+        "earlyMovementBlocked": true
+      }
+    },
+    {
+      "id": "platform-near",
+      "game": 10,
+      "variant": "platform",
+      "gap": 1,
+      "mirror": true,
+      "offset": 0,
+      "kernel": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "proof": {
+        "firstPlacement": true,
+        "consumedBeforeMovingSameLoad": true,
+        "secondPlacement": true,
+        "earlyMovementBlocked": true
+      }
+    },
+    {
+      "id": "platform-wide",
+      "game": 12,
+      "variant": "platform",
+      "gap": 2,
+      "mirror": false,
+      "offset": 7,
+      "kernel": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "proof": {
+        "firstPlacement": true,
+        "consumedBeforeMovingSameLoad": true,
+        "secondPlacement": true,
+        "earlyMovementBlocked": true
+      }
+    }
+  ]
+}

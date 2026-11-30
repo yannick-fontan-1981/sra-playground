@@ -14,13 +14,13 @@ function project(core, model, state) {
   };
 }
 
-export function checkpoints(core, model, commands, recoveries = []) {
+export function checkpoints(core, model, commands, recoveries = [], { requireWin = true, onReturn } = {}) {
   let state = core.initialState(model);
   let history = [state];
   let cursor = 0;
   const phases = [];
   const undoStack = [];
-  for (const [index, command] of commands.entries()) {
+  function applyRecoveries(index) {
     while (recoveries[cursor]?.at === index) {
       const recovery = recoveries[cursor++];
       assert.equal(digest(core.renderWorld(model, state)), recovery.before);
@@ -40,8 +40,12 @@ export function checkpoints(core, model, commands, recoveries = []) {
       }
       assert.equal(digest(core.renderWorld(model, state)), recovery.after);
     }
+  }
+  for (const [index, command] of commands.entries()) {
+    applyRecoveries(index);
     if (command.before) assert.equal(digest(core.renderWorld(model, state)), command.before);
     const detail = core.stepDetailed(model, state, command.id, command.data ?? undefined);
+    onReturn?.(state, detail, command, index + 1);
     const changed = JSON.stringify(detail.state) !== JSON.stringify(state);
     if (changed && !detail.blockedMirrorIndices?.length) {
       undoStack.push({ state, history: history.length, phases: phases.length });
@@ -51,8 +55,9 @@ export function checkpoints(core, model, commands, recoveries = []) {
     for (const phase of detail.phases) phases.push({ kind: phase.kind, gateIndex: phase.gateIndex ?? null, at: index + 1 });
     if (changed) history.push(state);
   }
-  assert.equal(cursor, recoveries.length, 'A terminal recovery remains outside the winning history');
-  assert.ok(state.complete);
+  applyRecoveries(commands.length);
+  assert.equal(cursor, recoveries.length);
+  assert.equal(state.complete, requireWin);
   return { states: history.map(state => project(core, model, state)), phases };
 }
 
