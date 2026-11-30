@@ -53,6 +53,13 @@ export function* roleSets() {
 }
 
 export function placementWorld(roles,family) {
+  if(family==='aura-relay'){
+    assert.deepEqual(roles,['W','B']);
+    return {id:'laboratory',title:'Laboratory',facing:'E',
+      rows:['############','############','#..B.....g.#','####Wg######','############'],
+      circuits:[{id:'access',color:10,buttons:[{x:5,y:3}]}],
+      gates:[{at:{x:9,y:2},circuit:'access',closedWhen:'released',direction:'W'}]};
+  }
   if(family==='relay'){
     assert.ok(roles[0]==='W'&&roles.length>=3);
     const width=15,height=3*roles.length+2;

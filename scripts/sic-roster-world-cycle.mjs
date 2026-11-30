@@ -7,7 +7,8 @@ import { loadRosterPhysics, mechanicalWorlds, passageCapacity, passageVariant, p
 const budget={actions:64,activeTimeMs:180000,source:'matched_comparison'};
 const sha=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const [mode,profile,output,reference]=process.argv.slice(2);
-assert.ok(['certify','native','mechanics','scale'].includes(mode) && ['pilot','all','solo','relay','aura'].includes(profile) && output);
+assert.ok(['certify','native','mechanics','scale'].includes(mode)
+  && ['pilot','all','solo','relay','aura','aura-relay'].includes(profile) && output);
 const core=await loadRosterPhysics();
 const native=mode==='native'?await loadNative(reference):null;
 
@@ -46,6 +47,14 @@ function placementCertificate(spec,family,turnRoute=[[4,4],[2,3],[4,2]]) {
     for(let i=0;i<8;i++)early=core.stepDetailed(model,early,4).state;
     assert.equal(early.failed,true);
     assert.equal(early.heroes[1].at.x,model.gates[0].at.x-1);
+  } else if(family==='aura-relay'){
+    const p=core.cellToPixel(first.heroes[1].at);
+    observation=world.step(6,{x:p.x+1,y:p.y+1});
+    count++;
+    for(let i=0;i<6;i++){
+      observation=world.step(4);
+      count++;
+    }
   } else if(family==='turn') {
     for(const [action,amount] of turnRoute) for(let i=0;i<amount;i++) {
       observation=world.step(action);
@@ -115,9 +124,10 @@ async function measureMechanics() {
 
 async function measurePlacement(){
   const selected=profile==='pilot'?['W','WT','WTZ','WTZB','WTZBM','M']
-    :profile==='relay'?['WTZ','WTZB','WTZBM']:null;
+    :profile==='relay'?['WTZ','WTZB','WTZBM']:profile==='aura-relay'?['WB']:null;
   const rows=[];
-  for(const family of profile==='solo'?['turn']:profile==='relay'?['relay']:['lanes','crossed']) {
+  const families=profile==='solo'?['turn']:profile==='relay'||profile==='aura-relay'?[profile]:['lanes','crossed'];
+  for(const family of families) {
     for(const roles of roleSets()) {
       if(selected&&!selected.includes(roles.join(''))||profile==='solo'&&roles.length!==1)continue;
       const spec=placementWorld(roles,family);
