@@ -243,7 +243,9 @@ SS10 à SS25 restent sous scellés.
 
 ### Rejeu du gain et contraste sous observation partielle
 
-Sur le commit intégré `25cc49fa`, DC22 part de N1 avec 176 gestes et 240 secondes par niveau. Le rejeu reproduit exactement les 535 effets et les six empreintes du prototype. Les cinq premiers niveaux sont gagnés, dont le N5 en 172 gestes. Le N6 atteint le plafond de gestes. La [campagne des 100 jeux sur cet arbre moteur](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46333818711) contrôle séparément les budgets historiques.
+Sur le commit intégré `25cc49fa`, DC22 part de N1 avec 176 gestes et 240 secondes par niveau. Le rejeu reproduit exactement les 535 effets et les six empreintes du prototype. Les cinq premiers niveaux sont gagnés, dont le N5 en 172 gestes. Le N6 atteint le plafond de gestes. La [campagne des 100 jeux sur cet arbre moteur](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/46333818711) réussit à son tour. Les 636 budgets et les 636 niveaux concordent. La campagne dépense **15 282 gestes contre 15 295**, avec aucun jeu qui demande plus de gestes ou de récupérations. Les effets physiques des 99 autres jeux restent identiques. DC22 conserve ses six niveaux et passe de 630 à 617 gestes. Le N5 explique les 13 gestes gagnés, de 185 à 172.
+
+Sur le même arbre moteur, un rejeu indépendant de SS09 depuis N1 avec 160 gestes, 180 secondes par niveau et un worker confirme **8/8 et 724 gestes**. Les 724 effets, les huit empreintes et les deux resets sans undo sont identiques à ceux de b9cf16db. SS10 à SS25 demeurent sous scellés.
 
 Sur SIGN, laisser le rendez-vous fixe prouvé devant le cycle mobile encore provisoire évite la perte du N4. Au budget commun de 76 gestes et 180 secondes, la référence et le mode `marker-preserve-proven-choice` produisent tous les deux 266 effets identiques et gagnent cinq niveaux. Une variante qui anticipe uniquement les cycles de la famille du champ mobile gagne également cinq niveaux. Elle dépense 20 gestes supplémentaires au N5 et ses reçus divergent dès ce niveau. La période estimée peut servir à générer un essai futur. Elle ne justifie pas à elle seule de remplacer une action appuyée par des observations.
 
@@ -251,4 +253,18 @@ Le [banc des trois phases encore possibles](../../../scripts/sic-rival-phase-res
 
 Parmi les 268 320 affectations comportant les trois mécanismes indispensables, 112 440 ne mènent pas au but depuis toutes les phases même avec leur identité connue. Les 155 880 autres donnent 45 600 solutions garanties avec les deux sources d'observation et 110 280 cas qui demeurent sans trajectoire garantie à ce budget. Avec chaque source seule, les totaux sont respectivement 28 920 et 23 160. **Dans 1 440 cas, les deux sources sont nécessaires**. Chaque politique gagnante est rejouée en vérifiant les branches et les effets autorisés dans tous les états qui partagent le retour. Le composeur de production contrôle aussi un échantillon indépendant de 872 affectations avec la phase connue. Ce banc vérifie la composition des preuves dans un modèle fini et le rejeu natif vérifie séparément le transfert.
 
+Dans le cas 43 383 à horloge contrôlée et appui stable, l'une des observations distingue la phase intermédiaire, tandis que l'autre distingue la phase initiale. Chacune laisse un autre couple de phases à départager avant de choisir le détenteur. Les observations réunies permettent de choisir ce détenteur puis de lier sa sélection à l'appui et à la préparation. Quand la sélection libère l'appui, le même ordre doit placer la sélection avant l'installation de l'appui.
+
 SS10 à SS25 restent sous scellés.
+
+
+### Répartir les déplacements entre plusieurs pièces
+
+ELAS fournit un blocage différent. Une pièce déjà sélectionnée était prioritaire même si son trajet coûtait davantage que la sélection puis le trajet d'une autre pièce. Le mode `stack-action-cost` compare la somme des gestes déjà modélisés. La pièce sélectionnée garde la priorité à coût égal. Le moteur doit toujours obtenir le vrai retour de sélection, puis vérifier le déplacement et la pile révélée à chaque pas.
+
+| Plafond par niveau | Référence | Coût de sélection et de trajet | Premier niveau différent |
+|---|---:|---:|---|
+| 102 gestes, 180 secondes | 5/6, 263 gestes | 5/6, 258 gestes | N4 de 46 à 40 gestes |
+| 40 gestes, 180 secondes | 3/6, 73 gestes | 4/6, 113 gestes | N4 gagné au geste 40 du niveau |
+
+Les trois premiers niveaux ont les mêmes effets. Au geste global 40, le témoin continue à déplacer la pièce excédentaire déjà sélectionnée. Le candidat sélectionne un autre objet avec un trajet total moins coûteux. Le test à 40 a été choisi après le premier contraste pour vérifier que les gestes gagnés donnent un vrai gain de score à budget identique. Au plafond de 102, le N5 coûte un geste supplémentaire et les deux branches restent arrêtées au N6. Une variation distincte évalue maintenant l'affectation conjointe de plusieurs pièces de même couleur à leurs objectifs, avec revalidation physique inchangée.
