@@ -2017,9 +2017,10 @@ function consumeWeightedCrossing(scene:Scene,h:History,o:NativeObservation,remai
     proof.controls.length&&proof.controls.every(cell=>scene.tiles.get(cell)?.object)
       ?[{...proof,witness:{gate,controls:proof.controls.map(cell=>({cell,imprint:tileKey(scene.tiles.get(cell))}))}}]:[]);
   passages.push(...Object.values(h.weightedPlatforms??{}));
-  for(const proof of passages){
+  const held=passages.filter(({witness})=>weightedCrossingStillHeld(scene,witness));
+  const prerequisites=new Set(held.map(({witness})=>witness.gate));
+  for(const proof of held){
     const witness=proof.witness, gate=witness.gate;
-    if(!weightedCrossingStillHeld(scene,witness))continue;
     // Analyze which regions are separated by this gate even with other
     // visible gates open. The dispatched route still uses measured terrain.
     const relaxed=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==gate&&!portable(tile)
@@ -2038,7 +2039,10 @@ function consumeWeightedCrossing(scene:Scene,h:History,o:NativeObservation,remai
       });
       const route=exits.flatMap(cell=>{
         const path=walks(scene,h,peer).get(cell)?.route;
-        return path?.some(step=>step.to===gate)?[{cell,path}]:[];
+        // Bind the route to the first observed conditional site it enters.
+        // A distant opening may leave the view while this first crossing holds.
+        const first=path?.find(step=>step.to!==undefined&&prerequisites.has(step.to));
+        return path&&first?.to===gate?[{cell,path}]:[];
       }).sort((a,b)=>a.path.length-b.path.length)[0];
       if(!route)continue;
       const selected=peer.ink===scene.active.ink;
