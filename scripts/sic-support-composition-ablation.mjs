@@ -13,6 +13,9 @@ const transforms = {
   'revisable-distinct-loop': source => revisableRoute(source, 'distinct'),
   'revisable-confirmed-alias': source => revisableRoute(source, 'confirm-alias'),
   'marker-confirmed-alias': markerCycle,
+  'marker-preserve-proven-choice': rendezvousPriority,
+  'marker-field-confirmation': markerFieldCycle,
+  'stack-action-cost': stackActionCost,
 };
 if (!Object.hasOwn(transforms, arm)) throw Error('Unknown support composition arm');
 
@@ -115,6 +118,66 @@ function markerCycle(source) {
   }`);
 }
 
+
+const tentativeMarkerCycle = `function tentativeMarkerCycle(history: NativePoint[]) {
+  const observations = history.map(key);
+  for (let window = 2; window < observations.length && window <= 12; window++) {
+    const distinct = new Set(observations.slice(0, window)).size;
+    if (distinct < 2 || distinct < window && observations.length <= window + 1) continue;
+    if (!observations.slice(window).every((reading, i) => reading === observations[i % window])) continue;
+    return { positions: history.slice(-window), phase: window - 1, tentative: true as const };
+  }
+  return null;
+}
+`;
+
+function rendezvousPriority(source) {
+  let candidate = replaceOnce(source, 'type Cycle = { positions: NativePoint[]; phase: number };',
+    'type Cycle = { positions: NativePoint[]; phase: number; tentative?: true };');
+  const marker = 'export function retainRendezvous(';
+  candidate = replaceOnce(candidate, marker, tentativeMarkerCycle + '\n' + marker);
+  candidate = replaceOnce(candidate, `  const cycle = old && observed.moving && same(observed.moving, old.positions[next]!)
+    ? { ...old, phase: next } : findMarkerCycle(history);`,
+  `  const confirmed = old && !old.tentative && observed.moving && same(observed.moving, old.positions[next]!)
+    ? { ...old, phase: next } : findMarkerCycle(history);
+  const cycle = confirmed ?? tentativeMarkerCycle(history);`);
+  candidate = replaceOnce(candidate, '  const mobile = mobileRoute && (!staticRoute || mobileRoute.depth < staticRoute.depth);',
+    '  const mobile = mobileRoute && (!staticRoute || !cycle?.tentative && mobileRoute.depth < staticRoute.depth);');
+  return replaceOnce(candidate, '  return !cycle && current.moving && remaining > 1 ?',
+    '  return (!cycle || cycle.tentative) && current.moving && remaining > 1 ?');
+}
+
+function markerFieldCycle(source) {
+  let candidate = replaceOnce(source, 'type MarkerCycle = { positions: NativePoint[]; phase: number };',
+    'type MarkerCycle = { positions: NativePoint[]; phase: number; tentative?: true };');
+  const marker = 'function retainMobileMarker(';
+  candidate = replaceOnce(candidate, marker, tentativeMarkerCycle + '\n' + marker);
+  candidate = replaceOnce(candidate, `  const sameTag = previous?.tag === observed.tag;
+  if (previous && cycle && next && sameTag && same(next, observed.at)) {
+    return { ...previous, cycle: { ...cycle, phase: nextPhase } };
+  }
+  const history = [...(sameTag && !cycle ? previous!.history.slice(-23) : []), observed.at];
+  return { tag: observed.tag, history, cycle: findMarkerCycle(history) };`,
+  `  const sameTag = previous?.tag === observed.tag;
+  if (previous && cycle && !cycle.tentative && next && sameTag && same(next, observed.at)) {
+    return { ...previous, cycle: { ...cycle, phase: nextPhase } };
+  }
+  const keepHistory = sameTag && (!cycle || cycle.tentative);
+  const history = [...(keepHistory ? previous!.history.slice(-23) : []), observed.at];
+  return { tag: observed.tag, history, cycle: findMarkerCycle(history) ?? tentativeMarkerCycle(history) };`);
+  return replaceOnce(candidate, '        if (!state.mobile.cycle && state.mobile.history.length < 24) {',
+    '        if ((!state.mobile.cycle || state.mobile.cycle.tentative) && state.mobile.history.length < 24) {');
+}
+
+
+function stackActionCost(source) {
+  const marker = `  const pick = (steps: PatternStep[]) => steps.sort((a, b) => Number(b.piece.selected) - Number(a.piece.selected)
+    || a.move.length - b.move.length)[0] ?? null;`;
+  return replaceOnce(source, marker, `  const totalCost = (step: PatternStep) => step.move.length + Number(!step.piece.selected);
+  const pick = (steps: PatternStep[]) => steps.sort((a, b) => totalCost(a) - totalCost(b)
+    || Number(b.piece.selected) - Number(a.piece.selected))[0] ?? null;`);
+}
+
 function auditCalibration(source) {
   const marker = '  if (areas.some((area, i) => areas.slice(0, i).some(peer => [...area].some(at => peer.has(at))))) return null;';
   return replaceOnce(source, marker, `  console.log(JSON.stringify({
@@ -131,7 +194,9 @@ ${marker}`);
 registerHooks({
   load(url, context, next) {
     const loaded = next(url, context);
-    const module = arm === 'marker-confirmed-alias' ? 'observed-marker-field' : 'carried-support-route';
+    const module = arm === 'stack-action-cost' ? 'pattern-stacks'
+      : arm === 'marker-preserve-proven-choice' ? 'marker-rendezvous'
+      : arm.startsWith('marker-') ? 'observed-marker-field' : 'carried-support-route';
     if (!url.endsWith('/src/sic/' + module + '.ts')) return loaded;
     const source = String(loaded.source ?? readFileSync(fileURLToPath(url), 'utf8'));
     return { ...loaded, source: transforms[arm](source) };
