@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import ts from 'typescript';
 
-const [output] = process.argv.slice(2);
+const [output, markerLedger] = process.argv.slice(2);
 assert.ok(output);
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
@@ -144,7 +144,8 @@ function checkpoint(previous, next, aliases) {
 }
 
 const reportDir = 'docs/diagnostics/sic-plan-arbitration/';
-const old = await decode(reportDir + 'cycle-29-registre-couverture-ss10-ss25.json');
+const old = markerLedger ? JSON.parse(await readFile(markerLedger, 'utf8'))
+  : await decode(reportDir + 'cycle-29-registre-couverture-ss10-ss25.json');
 const oldLevels = new Map(old.levels.map(row => [row.game + '/' + row.level, row]));
 const levels = [];
 const reviewKinds = new Map();

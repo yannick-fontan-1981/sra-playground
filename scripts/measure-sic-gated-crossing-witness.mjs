@@ -57,8 +57,10 @@ if (mode === 'qualify') {
   const gate = model.gates[0];
   const { x, y } = core.cellToPixel(gate.at);
   assert.equal(model.circuits.length, 1);
-  assert.equal(model.circuits[0].buttons.length, 1);
-  const plate = core.cellToPixel(model.circuits[0].buttons[0]);
+  const circuit = model.circuits[0];
+  assert.equal(circuit.buttons.length, 1);
+  const plate = core.cellToPixel(circuit.buttons[0]);
+  const loadedPattern = [[circuit.color, 13, 7], [13, 5, 13], [7, 13, 7]];
   const [dx, dy] = { E: [1, 0], W: [-1, 0], N: [0, -1], S: [0, 1] }[gate.direction];
   const press = core.initialState(model);
   assert.equal(core.gateClosed(model, press, 0), true);
@@ -99,8 +101,8 @@ if (mode === 'qualify') {
   const crossings = [];
   const inspect = observed => {
     const after = poses(observed.frame);
-    const heldByStone = [0, 1, 2].every(dy => [0, 1, 2].every(dx =>
-      observed.frame[plate.y + dy][plate.x + dx] === (dx === 1 && dy === 1 ? 5 : 13)));
+    const heldByStone = loadedPattern.every((row, dy) => row.every((color, dx) =>
+      observed.frame[plate.y + dy][plate.x + dx] === color));
     const center = observed.frame[y + 1][x + 1];
     const entry = observed.frame[y + 1 - dy][x + 1 - dx];
     // The side opposite the accent is floor on the open press and 7 on the closed press.

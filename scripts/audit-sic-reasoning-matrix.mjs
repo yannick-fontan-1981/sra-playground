@@ -1,8 +1,9 @@
 /** Documentary crosswalk of already published receipts. It never loads a game. */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const [output] = process.argv.slice(2);
+const [output, gatedTransfer] = process.argv.slice(2);
 assert.ok(output);
 const directory = new URL('../docs/diagnostics/sic-plan-arbitration/', import.meta.url);
 const read = name => readFile(new URL(name, directory), 'utf8');
@@ -35,6 +36,41 @@ function credit(cases, won, cycle) {
 }
 credit(cycle22.physical.qualification, new Set(cycle26.native.filter(row => row.won).map(row => row.id)), 26);
 credit(reserve27.reserve, new Set(cycle27.arenas.filter(row => row.candidate.won).map(row => row.id)), 27);
+
+if (gatedTransfer) {
+  const [transfer, sealBytes] = await Promise.all([
+    readFile(gatedTransfer, 'utf8').then(JSON.parse), read('cycle-30-scellement-traversee-poids.json'),
+  ]);
+  const sealed = JSON.parse(sealBytes);
+  assert.equal(transfer.seal, createHash('sha256').update(sealBytes).digest('hex'));
+  assert.equal(transfer.engine, cycle26.engine);
+  assert.equal(sealed.engine, transfer.engine);
+  assert.equal(transfer.rows.length, sealed.results.length);
+  assert.equal(new Set(transfer.rows.map(row => row.id)).size, transfer.rows.length);
+  assert.deepEqual(transfer.budget, sealed.budget);
+  const crossings = [];
+  const pressure = [];
+  for (const row of transfer.rows) {
+    const spec = sealed.cases.find(candidate => candidate.id === row.id);
+    const bounds = sealed.results.find(candidate => candidate.id === row.id);
+    assert.ok(spec && bounds && row.seal === transfer.seal && row.engine === transfer.engine);
+    assert.deepEqual(row.budget, transfer.budget);
+    assert.ok(row.operations <= transfer.budget.actions);
+    const cross = row.crossings.filter(c => c.opening > 0 && c.opening < c.entered && c.entered < c.exited
+      && c.exited <= row.operations);
+    if (!row.won || !bounds.admitted || !cross.length || bounds.withoutOpen !== 'bounded_exhausted') continue;
+    const entry = { id: row.id, direction: spec.gates[0].direction };
+    crossings.push(entry);
+    if (bounds.withoutLoad === 'bounded_exhausted' && cross.some(c => c.openedByStone && c.heldByStone))
+      pressure.push(entry);
+  }
+  const add = (items, marker, effect) => {
+    if (new Set(items.map(item => item.direction)).size < 2) return;
+    evidence.set(marker, { effect, cycle: 30, witness: items.map(item => item.id).join(', ') });
+  };
+  add(crossings, 'gate_used_after_opening', 'cross_after_visible_gate_opening');
+  add(pressure, 'press:stones', 'stone_holds_pressure_during_crossing');
+}
 
 const totals = new Map();
 const games = {};

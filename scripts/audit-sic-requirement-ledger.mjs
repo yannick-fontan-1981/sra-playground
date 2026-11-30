@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const [output] = process.argv.slice(2);
+const [output, markerMatrix] = process.argv.slice(2);
 assert.ok(output);
-const atlas = JSON.parse(await readFile(new URL(
+const atlas = JSON.parse(await readFile(markerMatrix ?? new URL(
   '../docs/diagnostics/sic-plan-arbitration/cycle-28-matrice-indicateurs-ss10-ss25.json', import.meta.url), 'utf8'));
 
 const contracts = [

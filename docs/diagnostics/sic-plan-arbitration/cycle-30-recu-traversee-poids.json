@@ -1,0 +1,10 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {"actions":96,"activeTimeMs":45000,"source":"matched_comparison"},
+  "seal": "44269400cdd4316d402daa56ab9c2300ab7288ea01bdc00a91855518a08bf16b",
+  "rows": [
+    {"id":"single-load","engine":"443108f7a19c8454a361ca610c36b6ff7d838dab","budget":{"actions":96,"activeTimeMs":45000,"source":"matched_comparison"},"seal":"44269400cdd4316d402daa56ab9c2300ab7288ea01bdc00a91855518a08bf16b","won":false,"operations":66,"firstOpening":17,"crossings":[],"trace":"26ba233f6513db01a4828a19b1c4b59764a0091d4b4c465af4ebbc1a2d7b5e9d","reason":"level_active_time_budget","undo":0,"reset":0},
+    {"id":"relay-two-travellers","engine":"443108f7a19c8454a361ca610c36b6ff7d838dab","budget":{"actions":96,"activeTimeMs":45000,"source":"matched_comparison"},"seal":"44269400cdd4316d402daa56ab9c2300ab7288ea01bdc00a91855518a08bf16b","won":true,"operations":21,"firstOpening":4,"crossings":[{"color":8,"opening":4,"entered":9,"openedByStone":true,"heldByStone":true,"exited":10},{"color":12,"opening":4,"entered":19,"openedByStone":true,"heldByStone":true,"exited":20}],"trace":"dae356fa275bda4c1fb5857a5980060ce2957bff8a20b69e6cb7f767d9093779","reason":"target_levels_completed","undo":0,"reset":0},
+    {"id":"vertical-holder","engine":"443108f7a19c8454a361ca610c36b6ff7d838dab","budget":{"actions":96,"activeTimeMs":45000,"source":"matched_comparison"},"seal":"44269400cdd4316d402daa56ab9c2300ab7288ea01bdc00a91855518a08bf16b","won":true,"operations":15,"firstOpening":4,"crossings":[{"color":8,"opening":4,"entered":13,"openedByStone":true,"heldByStone":true,"exited":14}],"trace":"14c2249a3a93820d20ff00f425ce3a90452b9b46d30eb9b4e90ef7a36487cd40","reason":"target_levels_completed","undo":0,"reset":0}
+  ]
+}
