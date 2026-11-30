@@ -1,0 +1,1471 @@
+{
+  "officialSS10ThroughSS25Played": 0,
+  "exactCandidate": "b056699d44978fd3b1b6d9e26f3082c453519907",
+  "paired": {
+    "routed": {
+      "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+      "rows": [
+        {
+          "id": "turn-shared-door-same",
+          "before": {
+            "id": "turn-shared-door-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "3864f53eefa25cd43591a3f835158a5c976dcc0b0340da358f297004dff1a5ee",
+            "first": {
+              "firstPressed": 28,
+              "firstConsumed": 31,
+              "secondPressed": 48,
+              "secondConsumed": 54,
+              "sharedRoomOpened": 54
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "turn-shared-door-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 72,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "7503ebc5c564539438da8e7d40b9442f8e3d59eff6c45f85d45cb230a67d9dba",
+            "first": {
+              "firstPressed": 28,
+              "firstConsumed": 31,
+              "secondPressed": 38,
+              "secondConsumed": 44,
+              "sharedRoomOpened": 44
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "turn-shared-door-distinct",
+          "before": {
+            "id": "turn-shared-door-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 60,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "acbb4c18535396ca9e49bd6f97388d862c71cffecdb9740ef6e43e463d79e85f",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 28,
+              "firstConsumed": 31,
+              "secondConsumed": 36,
+              "sharedRoomOpened": 36,
+              "earlyRelease": 38
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "turn-shared-door-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 60,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "acbb4c18535396ca9e49bd6f97388d862c71cffecdb9740ef6e43e463d79e85f",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 28,
+              "firstConsumed": 31,
+              "secondConsumed": 36,
+              "sharedRoomOpened": 36,
+              "earlyRelease": 38
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "turn-shared-piston-same",
+          "before": {
+            "id": "turn-shared-piston-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "6fc415655bd35a5f83a5862e0990d8a5236d3d2bf654cd87010df63c4600ca74",
+            "first": {
+              "firstPressed": 28,
+              "firstConsumed": 30,
+              "secondPressed": 47,
+              "secondConsumed": 53,
+              "sharedRoomOpened": 53
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "turn-shared-piston-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 71,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "73a86ca9b016ab686e3db14f5d045aa974d1e795c2354c178c2c2fa218698d8e",
+            "first": {
+              "firstPressed": 28,
+              "firstConsumed": 30,
+              "secondPressed": 37,
+              "secondConsumed": 43,
+              "sharedRoomOpened": 43
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "turn-shared-piston-distinct",
+          "before": {
+            "id": "turn-shared-piston-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 61,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "fe325c6f308c53735c209a8c60865ee5bc78eb60c228cb68d50cb9941b888477",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 28,
+              "firstConsumed": 30,
+              "secondConsumed": 35,
+              "sharedRoomOpened": 35,
+              "earlyRelease": 39
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "turn-shared-piston-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 61,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "fe325c6f308c53735c209a8c60865ee5bc78eb60c228cb68d50cb9941b888477",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 28,
+              "firstConsumed": 30,
+              "secondConsumed": 35,
+              "sharedRoomOpened": 35,
+              "earlyRelease": 39
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "turn-shared-platform-same",
+          "before": {
+            "id": "turn-shared-platform-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "2f58b574623eba47f1a34e61074bc546ab437d4ab1c1634dc5f1802b6e49e49f",
+            "first": {
+              "firstPressed": 36,
+              "firstConsumed": 39,
+              "secondPressed": 61,
+              "secondConsumed": 67,
+              "sharedRoomOpened": 67
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "turn-shared-platform-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 74,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "d6099a591d2f70515c5aba4211423c2619d95321efe79165b7490845d494542b",
+            "first": {
+              "firstPressed": 36,
+              "firstConsumed": 39,
+              "secondPressed": 44,
+              "secondConsumed": 50,
+              "sharedRoomOpened": 50
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "turn-shared-platform-distinct",
+          "before": {
+            "id": "turn-shared-platform-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 66,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "8045a979eec51f3fdd2ae77ecef4fe0a87218762ebe7750a338a74069c5458e6",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 36,
+              "firstConsumed": 39,
+              "secondConsumed": 44,
+              "sharedRoomOpened": 44,
+              "earlyRelease": 46
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "turn-shared-platform-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 66,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "8045a979eec51f3fdd2ae77ecef4fe0a87218762ebe7750a338a74069c5458e6",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 36,
+              "firstConsumed": 39,
+              "secondConsumed": 44,
+              "sharedRoomOpened": 44,
+              "earlyRelease": 46
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "detour-shared-door-same",
+          "before": {
+            "id": "detour-shared-door-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "0180d214f5738776b65e2fff087a93f2a649d3bd21e29de2d566b392c996d274",
+            "first": {
+              "firstPressed": 26,
+              "firstConsumed": 29,
+              "secondPressed": 44,
+              "secondConsumed": 52,
+              "sharedRoomOpened": 52
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "detour-shared-door-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 70,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "3788d8ae3f1ad8114331baa64c8f56fc31b7768fffbf0de094b06bd5a410abfc",
+            "first": {
+              "firstPressed": 26,
+              "firstConsumed": 29,
+              "secondPressed": 34,
+              "secondConsumed": 42,
+              "sharedRoomOpened": 42
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "detour-shared-door-distinct",
+          "before": {
+            "id": "detour-shared-door-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 60,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "4a051fa9bd554edf2460c54b99c64618d4304cf01acd7cc1a3cda9e4ea37e552",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 26,
+              "firstConsumed": 29,
+              "secondConsumed": 36,
+              "sharedRoomOpened": 36,
+              "earlyRelease": 38
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "detour-shared-door-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 60,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "4a051fa9bd554edf2460c54b99c64618d4304cf01acd7cc1a3cda9e4ea37e552",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 26,
+              "firstConsumed": 29,
+              "secondConsumed": 36,
+              "sharedRoomOpened": 36,
+              "earlyRelease": 38
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "detour-shared-piston-same",
+          "before": {
+            "id": "detour-shared-piston-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 79,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "f2f55286432e8c7d6b7dee150882b9730649855c029d919ef53b05cf2ae645d7",
+            "first": {
+              "firstPressed": 26,
+              "firstConsumed": 28,
+              "secondPressed": 43,
+              "secondConsumed": 51,
+              "sharedRoomOpened": 51
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "detour-shared-piston-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 69,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "d0846611c31a22bfb2c9321ad424700fca81305bb8183a5e4bc7df58297f3241",
+            "first": {
+              "firstPressed": 26,
+              "firstConsumed": 28,
+              "secondPressed": 33,
+              "secondConsumed": 41,
+              "sharedRoomOpened": 41
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "detour-shared-piston-distinct",
+          "before": {
+            "id": "detour-shared-piston-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 61,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "4fdcd9a2c430279f588e7adba74d4987582c838062ca8fdff4819036024964d6",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 26,
+              "firstConsumed": 28,
+              "secondConsumed": 35,
+              "sharedRoomOpened": 35,
+              "earlyRelease": 39
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "detour-shared-piston-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 61,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "4fdcd9a2c430279f588e7adba74d4987582c838062ca8fdff4819036024964d6",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 26,
+              "firstConsumed": 28,
+              "secondConsumed": 35,
+              "sharedRoomOpened": 35,
+              "earlyRelease": 39
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "detour-shared-platform-same",
+          "before": {
+            "id": "detour-shared-platform-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "bb2b03e496121d2b46c5b1fb88a6e1962c7491031547149d6bec68d18c8940d4",
+            "first": {
+              "firstPressed": 34,
+              "firstConsumed": 37,
+              "secondPressed": 53,
+              "secondConsumed": 61,
+              "sharedRoomOpened": 61
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "detour-shared-platform-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 72,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "06934fdb96ad00e6d0e4a54e998ac000d7c85c46a43bc6a584e9565d52c0dfbc",
+            "first": {
+              "firstPressed": 34,
+              "firstConsumed": 37,
+              "secondPressed": 40,
+              "secondConsumed": 48,
+              "sharedRoomOpened": 48
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "detour-shared-platform-distinct",
+          "before": {
+            "id": "detour-shared-platform-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 68,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "043f0ecfb0d1ece4e7293d007c6b0c0a6ebd8fff8c225a1689b381197b12af51",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 34,
+              "firstConsumed": 39,
+              "secondConsumed": 46,
+              "sharedRoomOpened": 46,
+              "earlyRelease": 48
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "detour-shared-platform-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "499f06ea57c9192611b948e390e8bace50295a1d62906b14563f73868b7c1645",
+            "won": true,
+            "operations": 68,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "043f0ecfb0d1ece4e7293d007c6b0c0a6ebd8fff8c225a1689b381197b12af51",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 34,
+              "firstConsumed": 39,
+              "secondConsumed": 46,
+              "sharedRoomOpened": 46,
+              "earlyRelease": 48
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        }
+      ],
+      "before": 8,
+      "after": 12
+    },
+    "combined": {
+      "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+      "rows": [
+        {
+          "id": "combined-shared-door-same",
+          "before": {
+            "id": "combined-shared-door-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "8ec11d07f760ffc388e9944a85069b5aac3c0dbc436c455dbdef3092b8031cbe",
+            "first": {
+              "firstPressed": 28,
+              "firstConsumed": 31,
+              "secondPressed": 48,
+              "secondConsumed": 56,
+              "sharedRoomOpened": 56
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "combined-shared-door-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": true,
+            "operations": 74,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "494e72e636241a2998bd5486e5c55773b09e82f6da3a82287a5141263d6938d7",
+            "first": {
+              "firstPressed": 28,
+              "firstConsumed": 31,
+              "secondPressed": 38,
+              "secondConsumed": 46,
+              "sharedRoomOpened": 46
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "combined-shared-door-distinct",
+          "before": {
+            "id": "combined-shared-door-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": true,
+            "operations": 62,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "6697a101e427a6964d179334fc430d6570d8c750aca545235d65cbbbd18d3a41",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 28,
+              "firstConsumed": 31,
+              "secondConsumed": 38,
+              "sharedRoomOpened": 38,
+              "earlyRelease": 40
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "combined-shared-door-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": true,
+            "operations": 62,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "6697a101e427a6964d179334fc430d6570d8c750aca545235d65cbbbd18d3a41",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 28,
+              "firstConsumed": 31,
+              "secondConsumed": 38,
+              "sharedRoomOpened": 38,
+              "earlyRelease": 40
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "combined-shared-piston-same",
+          "before": {
+            "id": "combined-shared-piston-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "4a774feea84368d6b296aba233ed920aa09cf9d70b655d64549c08c33ca0d2d7",
+            "first": {
+              "firstPressed": 28,
+              "firstConsumed": 30,
+              "secondPressed": 47,
+              "secondConsumed": 55,
+              "sharedRoomOpened": 55
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "combined-shared-piston-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": true,
+            "operations": 73,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "df1418146dcfaa707c9b458c1987589d455ce42fc88dca7a35f45e7c68b43d0b",
+            "first": {
+              "firstPressed": 28,
+              "firstConsumed": 30,
+              "secondPressed": 37,
+              "secondConsumed": 45,
+              "sharedRoomOpened": 45
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "combined-shared-piston-distinct",
+          "before": {
+            "id": "combined-shared-piston-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": true,
+            "operations": 63,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "9be06caf509aed6998749340fc24e4d801f4e6bddf09635778d5a34613ed8f54",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 28,
+              "firstConsumed": 30,
+              "secondConsumed": 37,
+              "sharedRoomOpened": 37,
+              "earlyRelease": 41
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "combined-shared-piston-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": true,
+            "operations": 63,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "9be06caf509aed6998749340fc24e4d801f4e6bddf09635778d5a34613ed8f54",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 28,
+              "firstConsumed": 30,
+              "secondConsumed": 37,
+              "sharedRoomOpened": 37,
+              "earlyRelease": 41
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "combined-shared-platform-same",
+          "before": {
+            "id": "combined-shared-platform-same",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "85fb68d9c9c80534d43528c0ddf365a820ad190eb0d4f4b5aad8404be465d5e6",
+            "first": {
+              "firstPressed": 34,
+              "firstConsumed": 37,
+              "secondPressed": 71,
+              "secondConsumed": 79,
+              "sharedRoomOpened": 79
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "combined-shared-platform-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": true,
+            "operations": 74,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "e3161e8da03f9bf179a4d4f3d1fb08053ef06d63f0f04da861a4a1c93320204a",
+            "first": {
+              "firstPressed": 34,
+              "firstConsumed": 37,
+              "secondPressed": 42,
+              "secondConsumed": 50,
+              "sharedRoomOpened": 50
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "combined-shared-platform-distinct",
+          "before": {
+            "id": "combined-shared-platform-distinct",
+            "engine": "2a0b9988ebe01ec8269afbf7330b4b83b54de926",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "9bc748ea08621345c1e6f4ebaaba5f48207357967098b367b7313851d060eb25",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 34,
+              "firstConsumed": 78
+            },
+            "certifiedOrder": false,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": false,
+              "otherLoadAtSecond": false
+            }
+          },
+          "after": {
+            "id": "combined-shared-platform-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "eeb074b19d15472bc0be4557c301acd3fd94b1e7aef2024d52e3a418ceae695f",
+            "won": false,
+            "operations": 80,
+            "recoveries": 0,
+            "reason": "session_action_budget",
+            "trace": "9bc748ea08621345c1e6f4ebaaba5f48207357967098b367b7313851d060eb25",
+            "first": {
+              "secondPressed": 15,
+              "firstPressed": 34,
+              "firstConsumed": 78
+            },
+            "certifiedOrder": false,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": false,
+              "otherLoadAtSecond": false
+            }
+          },
+          "sameTrace": true
+        }
+      ],
+      "before": 2,
+      "after": 5
+    },
+    "original": {
+      "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+      "rows": [
+        {
+          "id": "shared-door-same",
+          "before": {
+            "id": "shared-door-same",
+            "engine": "f3f46e4ffad04fc3b44b8cb38bd3859c2e1b7326",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 78,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "98265ddc3a69a0aa5767c7b4dae84a00d1c0df11ee364baff8e12db1ef182fab",
+            "first": {
+              "firstPressed": 26,
+              "firstConsumed": 29,
+              "secondPressed": 44,
+              "secondConsumed": 50,
+              "sharedRoomOpened": 50
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "shared-door-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 68,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "42e0a07eb5c0eb817313143b9cbeb4b17944b6c2d0032764aed6aa75981361da",
+            "first": {
+              "firstPressed": 26,
+              "firstConsumed": 29,
+              "secondPressed": 34,
+              "secondConsumed": 40,
+              "sharedRoomOpened": 40
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "shared-door-distinct",
+          "before": {
+            "id": "shared-door-distinct",
+            "engine": "f3f46e4ffad04fc3b44b8cb38bd3859c2e1b7326",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 58,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "8ee8d07bb4e0e974ac318d3529a2a7b51ac6c4c8c0a0771000d0402a07562246",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 26,
+              "firstConsumed": 29,
+              "secondConsumed": 34,
+              "sharedRoomOpened": 34,
+              "earlyRelease": 36
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "shared-door-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 58,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "8ee8d07bb4e0e974ac318d3529a2a7b51ac6c4c8c0a0771000d0402a07562246",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 26,
+              "firstConsumed": 29,
+              "secondConsumed": 34,
+              "sharedRoomOpened": 34,
+              "earlyRelease": 36
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "shared-piston-same",
+          "before": {
+            "id": "shared-piston-same",
+            "engine": "f3f46e4ffad04fc3b44b8cb38bd3859c2e1b7326",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 77,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "d4d7e46c2ae8af5756bea93eeaf53048d8a1830e9f9e7c6f6997d573f6971e3a",
+            "first": {
+              "firstPressed": 26,
+              "firstConsumed": 28,
+              "secondPressed": 43,
+              "secondConsumed": 49,
+              "sharedRoomOpened": 49
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "shared-piston-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 67,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "1951b944ce5883312fb20d5c89fbe00aa494a6a9a21cf29017b649a96c6678eb",
+            "first": {
+              "firstPressed": 26,
+              "firstConsumed": 28,
+              "secondPressed": 33,
+              "secondConsumed": 39,
+              "sharedRoomOpened": 39
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "shared-piston-distinct",
+          "before": {
+            "id": "shared-piston-distinct",
+            "engine": "f3f46e4ffad04fc3b44b8cb38bd3859c2e1b7326",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 59,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "7917cfd0b88222f88431d6b615f1a4011bd2fc657007a0038389bc109cdaffe7",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 26,
+              "firstConsumed": 28,
+              "secondConsumed": 33,
+              "sharedRoomOpened": 33,
+              "earlyRelease": 37
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "shared-piston-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 59,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "7917cfd0b88222f88431d6b615f1a4011bd2fc657007a0038389bc109cdaffe7",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 26,
+              "firstConsumed": 28,
+              "secondConsumed": 33,
+              "sharedRoomOpened": 33,
+              "earlyRelease": 37
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        },
+        {
+          "id": "shared-platform-same",
+          "before": {
+            "id": "shared-platform-same",
+            "engine": "f3f46e4ffad04fc3b44b8cb38bd3859c2e1b7326",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 68,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "3727d8791253bee5ef3c7670b05e47d90f5db84c817d968dd9c76d79e80d3f66",
+            "first": {
+              "firstPressed": 32,
+              "firstConsumed": 35,
+              "secondPressed": 38,
+              "secondConsumed": 44,
+              "sharedRoomOpened": 44
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "after": {
+            "id": "shared-platform-same",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 68,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "b001c00f48c3d9a4f82f46d04ee4040d5c5f80e426f5596aedfaa410ef345b06",
+            "first": {
+              "firstPressed": 32,
+              "firstConsumed": 35,
+              "secondPressed": 38,
+              "secondConsumed": 44,
+              "sharedRoomOpened": 44
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "inactiveBranchStayed": false,
+              "firstSiteOccupied": true,
+              "reusedAtSecond": true
+            }
+          },
+          "sameTrace": false
+        },
+        {
+          "id": "shared-platform-distinct",
+          "before": {
+            "id": "shared-platform-distinct",
+            "engine": "f3f46e4ffad04fc3b44b8cb38bd3859c2e1b7326",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 62,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "4735cbaec0598d97ca732492ccabdd373a7012811a8d65724b7665835826c71a",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 32,
+              "firstConsumed": 35,
+              "secondConsumed": 40,
+              "sharedRoomOpened": 40,
+              "earlyRelease": 42
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "after": {
+            "id": "shared-platform-distinct",
+            "engine": "b056699d44978fd3b1b6d9e26f3082c453519907",
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 70000,
+              "source": "matched_comparison"
+            },
+            "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+            "won": true,
+            "operations": 62,
+            "recoveries": 0,
+            "reason": "target_levels_completed",
+            "trace": "4735cbaec0598d97ca732492ccabdd373a7012811a8d65724b7665835826c71a",
+            "first": {
+              "secondPressed": 14,
+              "firstPressed": 32,
+              "firstConsumed": 35,
+              "secondConsumed": 40,
+              "sharedRoomOpened": 40,
+              "earlyRelease": 42
+            },
+            "certifiedOrder": true,
+            "materialBinding": {
+              "firstKeptWhenSecondUsed": true,
+              "otherLoadAtSecond": true
+            }
+          },
+          "sameTrace": true
+        }
+      ],
+      "before": 6,
+      "after": 6
+    }
+  },
+  "residual": {
+    "id": "combined-shared-platform-distinct",
+    "instrumentedReplayIdentical": true,
+    "platformReceiptPresentAt": 35,
+    "plannedFromDistalGateAt": 35,
+    "distalGateOccludedAfterEntryAt": 36,
+    "firstPassageConsumedAt": 78
+  },
+  "typecheckErrors": 0,
+  "targetedTestsPassed": 7
+}

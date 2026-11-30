@@ -6,7 +6,8 @@ import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 
 const [mode, output, input, caseId, engine] = process.argv.slice(2);
-assert.ok(output && ['seal', 'seal-independent', 'seal-shared-twins', 'native', 'audit-necessity'].includes(mode));
+assert.ok(output && ['seal', 'seal-independent', 'seal-shared-twins', 'seal-routed-twins',
+  'seal-combined-twins', 'native', 'audit-necessity'].includes(mode));
 const budget={actions:80,activeTimeMs:70000,source:'matched_comparison'};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const save=value=>writeFile(output,JSON.stringify(value,null,2)+'\n');
@@ -29,26 +30,46 @@ const sharedTwinCases=[
   {id:'shared-platform',game:12,interface:'platform',mirror:false,offset:9},
 ].flatMap(row=>['same','distinct'].map(branch=>({...row,id:row.id+'-'+branch,branch})));
 
+const routedTwinCases=['turn','detour'].flatMap((routing,index)=>sharedTwinCases.map(row=>({
+  ...row,id:routing+'-'+row.id,routing,mirror:!row.mirror,offset:(row.offset+3+2*index)%16,
+})));
+const combinedTwinCases=sharedTwinCases.map(row=>({
+  ...row,id:'combined-'+row.id,routing:'turn-detour',offset:(row.offset+7)%16,
+}));
+
 function sharedTwin(row,roles){
   const layout=Array.from({length:20},()=>Array(20).fill('#'));
   const at=(x,y)=>({x:row.mirror?19-x:x,y});
   const mark=(x,y,glyph='.')=>{layout[y][at(x,y).x]=glyph;};
   const recipient=roles.find(role=>role!=='warrior');
   assert.ok(roles.length===2&&recipient);
-  for(let x=1;x<=5;x++)mark(x,2);
-  for(let x=1;x<=3;x++)mark(x,4);
+  const turning=row.routing==='turn'||row.routing==='turn-detour';
+  const detour=row.routing==='detour'||row.routing==='turn-detour';
+  const sideRow=turning?5:4;
+  for(let x=1;x<=(turning?4:5);x++)mark(x,2);
+  for(let x=1;x<=3;x++)mark(x,sideRow);
+  if(turning){
+    mark(4,1);
+    mark(3,3);
+    mark(4,3);
+  }
   for(let y=3;y<=10;y++)mark(1,y);
   for(let x=1;x<=10;x++)mark(x,10);
   for(let y=8;y<=10;y++)mark(10,y);
   for(let x=4;x<=11;x++)mark(x,8);
+  if(detour){
+    mark(7,8,'#');
+    mark(8,8,'#');
+    for(let x=6;x<=9;x++)mark(x,7);
+  }
   mark(1,2,'W');
   mark(2,2,'o');
-  mark(2,4,'o');
+  mark(2,sideRow,'o');
   mark(4,8,roleGlyph[recipient]);
   mark(9,8,'g');
   mark(11,8,'g');
 
-  const second=row.branch==='same'?at(5,2):at(3,4);
+  const second=row.branch==='same'?(turning?at(4,1):at(5,2)):at(3,sideRow);
   const circuits=[
     {id:'first',color:10,buttons:[at(2,2),at(3,2)]},
     {id:'second',color:12,buttons:[second]},
@@ -56,7 +77,7 @@ function sharedTwin(row,roles){
   ];
   const inward=row.mirror?'E':'W',outward=row.mirror?'W':'E';
   const gates=[
-    {circuit:'second',at:at(7,8),direction:inward,closedWhen:'released'},
+    {circuit:'second',at:at(7,detour?7:8),direction:inward,closedWhen:'released'},
     {circuit:'join',at:at(9,10),direction:inward,closedWhen:'released'},
   ];
   const platforms=[];
@@ -67,8 +88,10 @@ function sharedTwin(row,roles){
   if(row.interface==='piston')gates.push({circuit:'first',at:at(4,8),direction:outward,closedWhen:'pressed'});
   const spec={id:row.id,title:'Relais de charge et chambre commune',
     rows:layout.map(cells=>cells.join('')),circuits,gates,platforms};
-  return {spec,recipient,load:[at(2,2),at(3,2),second],alternateStone:at(2,4),
-    middle:at(6,8),end:at(9,8)};
+  return {spec,recipient,load:[at(2,2),at(3,2),second],alternateStone:at(2,sideRow),
+    middle:at(6,8),end:at(9,8),
+    ...(turning?{turnFrom:at(4,2),turnTo:at(4,1)}:{}),
+    ...(detour?{waypoint:at(6,7)}:{})};
 }
 
 function fixture(row,roles){
@@ -191,6 +214,13 @@ function shortestPhysicalWin(core,test,restriction,ignoreUnusableFacing=false){
       const supportActive=core.circuitPressed(model,next,'first');
       const heldByLoad=core.circuitPressed(model,state,'first')
         &&[state,next].every(scene=>scene.stones.some(stone=>same(stone,test.load[1])));
+      const movedAroundTurn=restriction==='omit-load-turn'&&state.stones.some(stone=>same(stone,test.turnFrom))
+        &&!state.stones.some(stone=>same(stone,test.turnTo))&&next.stones.some(stone=>same(stone,test.turnTo));
+      const enteredDetour=restriction==='omit-public-detour'&&!same(before,test.waypoint)&&same(after,test.waypoint);
+      if(movedAroundTurn||enteredDetour){
+        excluded++;
+        continue;
+      }
       if(restriction==='keep-first-load'&&!next.stones.some(stone=>same(stone,test.load[0])||
         same(stone,test.load[1]))){
         excluded++;
@@ -217,12 +247,15 @@ function auditNecessity(core,test,shared){
   const run=restriction=>shortestPhysicalWin(core,test,restriction,shared);
   return {normal:run(null),noRetainedLoad:run('no-retained-load'),
     noActiveSupport:run('no-active-support'),secondBeforeMiddle:run('require-early-second'),
+    ...(test.turnFrom?{omitLoadTurn:run('omit-load-turn')}:{}),
+    ...(test.waypoint?{omitPublicDetour:run('omit-public-detour')}:{}),
     ...(shared?{keepFirstLoad:run('keep-first-load')}:{})};
 }
 
-if(mode==='seal-shared-twins'){
+if(['seal-shared-twins','seal-routed-twins','seal-combined-twins'].includes(mode)){
   const rows=[];
-  for(const row of sharedTwinCases){
+  const arenaCases=mode==='seal-routed-twins'?routedTwinCases:mode==='seal-combined-twins'?combinedTwinCases:sharedTwinCases;
+  for(const row of arenaCases){
     const {core,roles,digest:kernel}=await originalRuleKernel(row.game);
     const arena=sharedTwin(row,roles);
     const proof=auditNecessity(core,arena,true);
@@ -236,6 +269,8 @@ if(mode==='seal-shared-twins'){
       assert.equal(proof.keepFirstLoad.steps,proof.normal.steps);
       assert.ok(Number.isInteger(proof.secondBeforeMiddle.steps)&&proof.secondBeforeMiddle.steps<=budget.actions);
     }
+    if(proof.omitLoadTurn)assert.equal(proof.omitLoadTurn.steps,row.branch==='same'?null:proof.normal.steps);
+    if(proof.omitPublicDetour)assert.equal(proof.omitPublicDetour.steps,null);
     rows.push({...row,kernel,proof});
   }
   await save({budget,rows});
