@@ -61,6 +61,65 @@ function movement(before, after, position = item => item) {
 }
 
 const samePoint = (a, b) => a.x === b.x && a.y === b.y;
+
+// Relax actor, stone and enemy collisions. Keep initial support locations fixed
+// and grant every platform and gate access. Connectivity can then disprove
+// walking alone even in this more permissive world.
+function relaxedMovementCuts(spec) {
+  const { rows, platforms = [], gates = [] } = spec;
+  const width = rows[0].length;
+  assert.ok(rows.every(row => row.length === width));
+  const id = ({ x, y }) => y * width + x;
+  const availablePlatforms = new Set(platforms.map(platform => id(platform.at)));
+  const floor = [...rows.join('')].map((glyph, at) =>
+    glyph !== '#' && (glyph !== '~' || availablePlatforms.has(at)));
+  const actors = [...rows.join('')].flatMap((glyph, at) => 'WTZBM'.includes(glyph) ? [at] : []);
+  const goals = [...rows.join('')].flatMap((glyph, at) => glyph === 'g' ? [at] : []);
+  assert.ok(actors.length > 0 && actors.length === goals.length);
+
+  function deficit(excluded) {
+    const component = Array(floor.length).fill(-1);
+    let serial = 0;
+    for (const [start, allowed] of floor.entries()) {
+      if (!allowed || start === excluded || component[start] !== -1) continue;
+      const queue = [start];
+      component[start] = serial;
+      for (const at of queue) {
+        const x = at % width, y = Math.floor(at / width);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy, next = ny * width + nx;
+          if (nx < 0 || nx >= width || ny < 0 || ny >= rows.length || next === excluded
+            || !floor[next] || component[next] !== -1) continue;
+          component[next] = serial;
+          queue.push(next);
+        }
+      }
+      serial++;
+    }
+    const demands = Array(serial).fill(0);
+    let excludedGoals = 0;
+    for (const goal of goals) {
+      if (component[goal] < 0) excludedGoals++;
+      else demands[component[goal]]++;
+    }
+    for (const actor of actors) if (component[actor] >= 0) demands[component[actor]]--;
+    return excludedGoals + demands.reduce((sum, balance) => sum + Math.max(0, balance), 0);
+  }
+
+  const minimumArrivalsOutsideInitialComponent = deficit(-1);
+  const conditionalCutSites = [...gates.map((gate, i) => ['gate', i + 1, gate]),
+    ...platforms.map((platform, i) => ['platform', i + 1, platform])]
+    .flatMap(([kind, slot, device]) => {
+      const site = id(device.at);
+      if (actors.includes(site)) return [];
+      const extra = deficit(site) - minimumArrivalsOutsideInitialComponent;
+      assert.ok(extra >= 0);
+      return extra ? [{ kind, slot, role: goals.includes(site) ? 'goal_site' : 'transit_site',
+        additionalArrivalsRequiredWithoutSite: extra }] : [];
+    });
+  return { minimumArrivalsOutsideInitialComponent, conditionalCutSites };
+}
+
 function checkpoint(previous, next, aliases) {
   const actors = next.heroes.map(hero => hero.kind);
   assert.equal(new Set(actors).size, actors.length);
@@ -170,7 +229,7 @@ for (let number = 10; number <= 25; number++) {
       archivedWin: archiveBound ? 'hash_bound' : 'without_published_hash_bound_report',
       completionUndo: archiveBound && archived.completionUndo === true,
       stageCountMatchesArchive, independentlyCheckedStageCount,
-      sourceDesignMatch: true, topology, checkpoints, reviews,
+      sourceDesignMatch: true, topology, relaxedMovement: relaxedMovementCuts(spec), checkpoints, reviews,
       indicators: { published: indexed.marked, locallyCertified: indexed.locallyCertified },
       exhaustiveLevelRequirements: 'open', matchedSicLevelCertificate: 'absent',
     });
@@ -186,6 +245,12 @@ const coverage = {
   checkpointsOnHashBoundArchivesWithMatchingCount: levels.reduce((sum, row) =>
     sum + (row.stageCountMatchesArchive ? row.checkpoints.length : 0), 0),
   checkpointsInBoundIndependentStageReview: levels.reduce((sum, row) => sum + row.independentlyCheckedStageCount, 0),
+  walkingAloneRuledOutWithAllDevicesAvailable: levels.filter(row =>
+    row.relaxedMovement.minimumArrivalsOutsideInitialComponent > 0).length,
+  levelsWithConditionalSiteCut: levels.filter(row => row.relaxedMovement.conditionalCutSites.length > 0).length,
+  conditionalSiteCuts: levels.reduce((sum, row) => sum + row.relaxedMovement.conditionalCutSites.length, 0),
+  conditionalTransitSiteCuts: levels.reduce((sum, row) => sum + row.relaxedMovement.conditionalCutSites.filter(x =>
+    x.role === 'transit_site').length, 0),
   reviews: Object.fromEntries(reviewKinds),
   boundRuleAblationsExhausted: levels.reduce((sum, row) => sum + row.reviews.filter(x =>
     x.kind === 'global_rule_restriction' && x.exactCurrentMap && x.outcome === 'queue_exhausted').length, 0),

@@ -32,10 +32,13 @@ if (mode === 'qualify') {
     const model = core.compileLevel(spec);
     const nominal = searchArena(core, model, bounds);
     const withoutOpen = searchArena(core, model, { ...bounds, without: 'gate_open' });
+    assert.equal(spec.rows.join('').split('o').length, 2);
+    const withoutLoad = searchArena(core, core.compileLevel({ ...spec,
+      rows: spec.rows.map(row => row.replace('o', '.')) }), bounds);
     const opening = nominal.status === 'solved' ? arenaCertificate(core, model, nominal.actions).effectSteps.gate_open : [];
     if (nominal.status === 'solved') assert.ok(opening.length > 0);
     return { id: spec.id, nominal: nominal.status, witness: nominal.actions?.length ?? null,
-      opening, withoutOpen: withoutOpen.status,
+      opening, withoutOpen: withoutOpen.status, withoutLoad: withoutLoad.status,
       admitted: nominal.status === 'solved' && withoutOpen.status === 'bounded_exhausted' };
   });
   await save({ engine, budget, bounds, cases, results });
@@ -53,6 +56,9 @@ if (mode === 'qualify') {
   assert.equal(model.gates.length, 1);
   const gate = model.gates[0];
   const { x, y } = core.cellToPixel(gate.at);
+  assert.equal(model.circuits.length, 1);
+  assert.equal(model.circuits[0].buttons.length, 1);
+  const plate = core.cellToPixel(model.circuits[0].buttons[0]);
   const [dx, dy] = { E: [1, 0], W: [-1, 0], N: [0, -1], S: [0, 1] }[gate.direction];
   const press = core.initialState(model);
   assert.equal(core.gateClosed(model, press, 0), true);
@@ -87,18 +93,23 @@ if (mode === 'qualify') {
     return found;
   }
   let actions = 0, currentOpening = null, firstOpening = null;
+  let openedByStone = false;
   let previous = poses(world.observe().frame);
   let pending = null;
   const crossings = [];
   const inspect = observed => {
     const after = poses(observed.frame);
+    const heldByStone = [0, 1, 2].every(dy => [0, 1, 2].every(dx =>
+      observed.frame[plate.y + dy][plate.x + dx] === (dx === 1 && dy === 1 ? 5 : 13)));
     const center = observed.frame[y + 1][x + 1];
     const entry = observed.frame[y + 1 - dy][x + 1 - dx];
     // The side opposite the accent is floor on the open press and 7 on the closed press.
     if (center === 3 && entry === 3) {
+      if (currentOpening === null) openedByStone = heldByStone;
       currentOpening ??= actions;
       firstOpening ??= actions;
     } else if (center === 5 && entry === 7) currentOpening = null;
+    if (pending) pending.heldByStone &&= heldByStone;
     if (pending && after.get(pending.color) !== site) {
       const destination = after.get(pending.color);
       if (destination !== undefined && !near.has(destination))
@@ -107,7 +118,7 @@ if (mode === 'qualify') {
     }
     for (const [color, at] of after) {
       if (at === site && near.has(previous.get(color)) && currentOpening !== null && actions > currentOpening)
-        pending = { color, opening: currentOpening, entered: actions };
+        pending = { color, opening: currentOpening, entered: actions, openedByStone, heldByStone };
     }
     previous = after;
     return observed;
