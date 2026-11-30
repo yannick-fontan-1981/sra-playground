@@ -1921,8 +1921,7 @@ function recordWeightedArrival(h:History,before:Scene,after:Scene,b:NativeObserv
   const axis=cardinal.find(axis=>next(peer.cell,axis)===passenger.cell);
   if(!axis)return;
   const exit=next(passenger.cell,axis);
-  const ground=after.tiles.get(exit);
-  if(!ground?.passable||ground.gate||portable(ground)||after.actors.some(actor=>actor.cell===exit))return;
+  if(!weightedExitAvailable(after,exit))return;
   const sites=after.plates.filter(cell=>h.switches[cell]===landingBefore.accent);
   if(!sites.length||!sites.some(cell=>arrivals.includes(cell))||!sites.every(cell=>pressureHeld(after,cell)))return;
   const controls=sites.map(cell=>{
@@ -1931,6 +1930,12 @@ function recordWeightedArrival(h:History,before:Scene,after:Scene,b:NativeObserv
   });
   h.weightedArrival={passenger:peer.ink,carrier:before.active.ink,origin:peer.cell,landing:passenger.cell,exit,accent:landingBefore.accent,
     controls,evidence:[b.observation_ref,a.observation_ref],trials:[]};
+}
+
+function weightedExitAvailable(scene:Scene,cell:Cell){
+  const tile=scene.tiles.get(cell);
+  return !!tile&&(tile.passable||scene.goals.includes(cell))&&!tile.gate&&!portable(tile)
+    && !scene.actors.some(actor=>actor.cell===cell);
 }
 
 function weightedArrivalStillHeld(scene:Scene,arrival:WeightedArrival){
@@ -1950,8 +1955,7 @@ function consumeWeightedArrival(scene:Scene,h:History,o:NativeObservation):Offer
     delete h.weightedArrival;
     return;
   }
-  const exit=scene.tiles.get(witness.exit);
-  if(!exit?.passable||exit.gate||portable(exit)||scene.actors.some(actor=>actor.cell===witness.exit))return;
+  if(!weightedExitAvailable(scene,witness.exit))return;
   const roster=scene.actors.filter(actor=>actor.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
   const directions=observedDirections(h,peer.ink);
   const known=directions.find(dir=>next(peer.cell,dir.axis)===witness.exit);
@@ -5151,6 +5155,18 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
         : spotSelectableRoster(o,rows,true)??spotSelectableRoster(o,rows,false));
       if(!h.shape&&shape)shape=rebindGateFramedRoster(o,rows,shape,h.transfer)??shape;
+      if(!h.shape&&!h.transfer){
+        const framed=spotGateFramedRoster(o,rows);
+        if(!shape)shape=framed;
+        else if(framed&&framed.pitch===shape.pitch&&framed.floor===shape.floor
+          &&framed.phase.join(',')===shape.phase.join(',')&&framed.mask.join(',')===shape.mask.join(',')
+          &&framed.inks.some(ink=>shape!.inks.includes(ink))){
+          // Each detector can see a different kind of occupied substrate.
+          // Both proposals are bound to the same selected body and lattice.
+          const inks=[...new Set([...shape.inks,...framed.inks])].sort((a,b)=>a-b);
+          if(inks.length<=4)shape={...shape,inks};
+        }
+      }
       shape??=spotGateFramedRoster(o,rows);
       if(!shape&&!h.transfer){
         const solo=spotSoloDestination(o,rows);
