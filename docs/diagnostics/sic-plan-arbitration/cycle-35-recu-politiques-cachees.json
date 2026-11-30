@@ -1,0 +1,1745 @@
+{
+  "bounds": {
+    "budget": 12,
+    "pairCap": 128,
+    "suffixCap": 3600
+  },
+  "summary": {
+    "pairs": 64,
+    "synthesized": 64,
+    "blindPlaysWon": 128,
+    "branchCuts": 64,
+    "foreignBindingsRejected": 64,
+    "officialLevelsExecuted": 0
+  },
+  "rows": [
+    {
+      "game": "SS10",
+      "engineSourceSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "051ef82b23f8319fb418282007c299afc732e946b132d67b67f48ea52b496a65"
+    },
+    {
+      "game": "SS10",
+      "engineSourceSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "710a18ebf87d98ae56c3067587cdc913e0c557ceb7afbce7462f102657b69a60"
+    },
+    {
+      "game": "SS10",
+      "engineSourceSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "6dbb6bd590fa4253dd9df664cda972b46687de5346ead4e4a45e8f0f47270a54"
+    },
+    {
+      "game": "SS10",
+      "engineSourceSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "9adba320a80b366aeaa0525c1235bb9ca5975d5f8c8ae96e80ee5d8b2f20ec13"
+    },
+    {
+      "game": "SS11",
+      "engineSourceSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "6ff129e720a77d45715def223c1089ecfa419a43fd4d358562dbbe2d73f4f657"
+    },
+    {
+      "game": "SS11",
+      "engineSourceSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "d6e6325977e213402682e781ffb1ac43ea3fa771e9ebb8d92dda0307f8a1d310"
+    },
+    {
+      "game": "SS11",
+      "engineSourceSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "a9f24ff4cc0aebe31223b6d230633395579f50a397a6d29ba06484e8837dd281"
+    },
+    {
+      "game": "SS11",
+      "engineSourceSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "cc364a4cdd2313f1b12d6b781ed35b19b5e8c990738c4fbe72b6735796bb23d6"
+    },
+    {
+      "game": "SS12",
+      "engineSourceSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "eb806441ffa201cfef22c7be424d7f3912f145ba6f038cc46f4cc4eb9f8603d9"
+    },
+    {
+      "game": "SS12",
+      "engineSourceSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "b0512909d8ebc872c8cdc90bd6a24d07f9a62fbe07cb2841efe1e7e1987310b0"
+    },
+    {
+      "game": "SS12",
+      "engineSourceSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "126b02a038e9f35f215f59932bff0cb5d8601dd96c298e46a8ea985214ddf4f0"
+    },
+    {
+      "game": "SS12",
+      "engineSourceSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "301777aa4a5c638a9a08d5085fcae28f7c1856399e8a5226d29b49a789cc71ab"
+    },
+    {
+      "game": "SS13",
+      "engineSourceSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "c87aff1fbaaaade7bed19b0c12020c0aafdf12ef99378f3966b6ae014637bad4"
+    },
+    {
+      "game": "SS13",
+      "engineSourceSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "8e4092169d4ad79a90378c1d61bdeb396a8781f3c3a85784df5fa0716dac72af"
+    },
+    {
+      "game": "SS13",
+      "engineSourceSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "89fa7eb8ce060afb98629d5c86e298065d4bbd62e7ac9d94b6617a76f6c03eb2"
+    },
+    {
+      "game": "SS13",
+      "engineSourceSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "1413aff956ae5ede7e48c16ce8dd4987afb14a7db193ff244a567bf9cda5923b"
+    },
+    {
+      "game": "SS14",
+      "engineSourceSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "04977659aa907f70b247243bf177fa805765a4e82d3beebf5dd5c21f842bd9f6"
+    },
+    {
+      "game": "SS14",
+      "engineSourceSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "3484998c3e0d9fd52e932d2713392f372211eb22b869e8538d49154f949bc01b"
+    },
+    {
+      "game": "SS14",
+      "engineSourceSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "455ce500c759f2fc2c56ed8b37305f47c392f68c35a26fc6b5f953c5dff00126"
+    },
+    {
+      "game": "SS14",
+      "engineSourceSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "514538260e973e4382e63c34b8bc7f3344c2de9e105d91145c3034dba12c01d1"
+    },
+    {
+      "game": "SS15",
+      "engineSourceSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "26c17664cfd870fa0e02c2dbdc64db90a68dfef9d30f2ea240cb2a6bc4f34bc4"
+    },
+    {
+      "game": "SS15",
+      "engineSourceSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "068fadc330014edcfc294e011b5534db24c6220f6d70d6ad7527adb34deeed2b"
+    },
+    {
+      "game": "SS15",
+      "engineSourceSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "7c3f799cba0ae2d9f84248bdbcfbca72b95fed7ec8e13d5477527ad04dd6b060"
+    },
+    {
+      "game": "SS15",
+      "engineSourceSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "cc589aef001e565ab317f96012b44b8a3e6172a4f1467c684a5236baccfd9a68"
+    },
+    {
+      "game": "SS16",
+      "engineSourceSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "d68493d37ea67a7788ee853f16eebc591e5e14ddfd0faedbe4d81efb36f8f3b6"
+    },
+    {
+      "game": "SS16",
+      "engineSourceSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "7532074f8a8e368794cd1c05cbbbf4b35f26ee9bc9918c12785023c85dc4fdfd"
+    },
+    {
+      "game": "SS16",
+      "engineSourceSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "715012b781fe9dc1ead3d842a7c7d0c2e70d5eacb262db74375fc0a87e4d2346"
+    },
+    {
+      "game": "SS16",
+      "engineSourceSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "f0041412afcacb73a1c26e75473afde22007deb493faa7817b8ccf9b11f4b4c4"
+    },
+    {
+      "game": "SS17",
+      "engineSourceSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "3a71dad19cdeb014d923acbf4a7a27f1e54fa3f68c5f8a878cfcb40ac8ec2d7b"
+    },
+    {
+      "game": "SS17",
+      "engineSourceSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "743435e32a455687ed7c167dca5456a844fa6a0d94ff034d8a044f79b98843ae"
+    },
+    {
+      "game": "SS17",
+      "engineSourceSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "9e144b6329e8fbfef4c77d49985a4e13891a066159aaef58f61a304f9aab2793"
+    },
+    {
+      "game": "SS17",
+      "engineSourceSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "ac629232b7b3d04d55145dc2cbb6a3b9b506e0907c763e9fe3c730a4632c60d5"
+    },
+    {
+      "game": "SS18",
+      "engineSourceSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "de60168e1f3437bd2d8088345b7640b741a2ec306a5f760660470a97e70d2ac7"
+    },
+    {
+      "game": "SS18",
+      "engineSourceSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "351741ac6194e4a87388a0efde647a420725e3f8a2d709e872dade127790ecaf"
+    },
+    {
+      "game": "SS18",
+      "engineSourceSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "633760bf91c2889397cd56150f9200e7d9ae58ebc01b1528f4fdde45771f1866"
+    },
+    {
+      "game": "SS18",
+      "engineSourceSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "e833aab9359f7d904ff03d41667edb4d5edbba428977d015695b147d562dadb3"
+    },
+    {
+      "game": "SS19",
+      "engineSourceSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "1e9e41510ce92268b07aacb06e8de572eefb2bb6aae5afed9c99c01e23256cc4"
+    },
+    {
+      "game": "SS19",
+      "engineSourceSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "e50285d7db7bcef379be7672acd4c5a7cd415c982ca255d8e2c974002a1b010a"
+    },
+    {
+      "game": "SS19",
+      "engineSourceSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "6fb00bf84dd60afd559792a6b2363853e887a33a1ca08a3854743f03266aeced"
+    },
+    {
+      "game": "SS19",
+      "engineSourceSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "38fea73d11735148e8d4681cb8d4aadef175905086a32f53bcea39039a423433"
+    },
+    {
+      "game": "SS20",
+      "engineSourceSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "adbd8511e6c9c938e77ab610d70e9ee1ff40bf65f9134afe781b5b319d5660b7"
+    },
+    {
+      "game": "SS20",
+      "engineSourceSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "3993e4781d0267c74f55ab77ba0d474fdd323ad3709e4606799c6d0fca70a362"
+    },
+    {
+      "game": "SS20",
+      "engineSourceSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "20d855f4c5a11e1bc8eba13dd4f7667fd0449ed47220b004b97fd987770cc2ff"
+    },
+    {
+      "game": "SS20",
+      "engineSourceSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "0e7a6ad8d12f8a8cd62fbe0983bf04ac811be6ff5f1156f725d27622ff384032"
+    },
+    {
+      "game": "SS21",
+      "engineSourceSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "589f11677edf32faefaa010a87e9ff6100737b54ccae8c01af0e2925a3812b27"
+    },
+    {
+      "game": "SS21",
+      "engineSourceSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "ae1f9ed9bff4701966aecfb254d8e935b958e0c14ccd0d97ac7986814c31b5c2"
+    },
+    {
+      "game": "SS21",
+      "engineSourceSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "ca9db6aa648c2adbe6e729f77ec1bc74d54141fb8a36f0633331405f41bdd688"
+    },
+    {
+      "game": "SS21",
+      "engineSourceSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "df528055f44ee899eee7c234282f5f4df1c40abc35011bd1c02731247d169aad"
+    },
+    {
+      "game": "SS22",
+      "engineSourceSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "6a7fbc9059091a106e34cef14afc88b159495c714164e17196b339eee2e268e2"
+    },
+    {
+      "game": "SS22",
+      "engineSourceSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "abfad1266958206f102a9ba2ec96aea34ebfbc42149cdfe751b57b73dd34a4b0"
+    },
+    {
+      "game": "SS22",
+      "engineSourceSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "edd78d5eaaac692304c72e3026f270e13d1e7e773e270b1e49caa58652e7d16d"
+    },
+    {
+      "game": "SS22",
+      "engineSourceSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "5b60dd47e989e172ff8f56d9c1e0f1a7a86558000e46c2c7f9de78f7ac65f7d2"
+    },
+    {
+      "game": "SS23",
+      "engineSourceSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "d4ac61c6cee63999677041a819415cbcb88582b1a4f5a0c39e15c302a3b7b404"
+    },
+    {
+      "game": "SS23",
+      "engineSourceSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "473f7716c68c98d9b504446f426663b73280f2b0cde37e6bf0a3216d266d9443"
+    },
+    {
+      "game": "SS23",
+      "engineSourceSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "6035fb69f6347ef75d6140952883db5cda28eaffd4fc7c203e8bcfede05d9f60"
+    },
+    {
+      "game": "SS23",
+      "engineSourceSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "a27fff15b013c87f7d29fd7ccd03e620bcc69613de7b520c276aee1e2d31b45a"
+    },
+    {
+      "game": "SS24",
+      "engineSourceSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "41d8ef8c2723f61c781590894eb9f7b8c9f662a7ed7a2cd60dc55cb40f1022d6"
+    },
+    {
+      "game": "SS24",
+      "engineSourceSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "5fb3eb260c13a2fde66a5441f1ac325fdd9f29f2d42e97f0caa1f363826c0cbe"
+    },
+    {
+      "game": "SS24",
+      "engineSourceSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "f3896318da4db88ed57a9d76d0a0d6e2de52425acd9a57026c058fc5b76615a3"
+    },
+    {
+      "game": "SS24",
+      "engineSourceSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "95e15dca7079323787a184ff40827c9b14aac2088b16e7a863ea01d36291f84f"
+    },
+    {
+      "game": "SS25",
+      "engineSourceSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "ordinal": 71452,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "e5d33230de0341b5007e7ca88d07209893f13a4ccf38fec4e36bfb28b743cf9e"
+    },
+    {
+      "game": "SS25",
+      "engineSourceSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "ordinal": 71452,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "8c2878d46713d4182eb9fe45686de38e64ff37000de7d09c10344233311a7fa9"
+    },
+    {
+      "game": "SS25",
+      "engineSourceSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "ordinal": 571469,
+      "mirror": false,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 6
+        },
+        {
+          "won": true,
+          "operations": 8
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "4ae1fae7af208c8cee7c969e2d57396f067135e73f3ae2e9fcbdf61d20618006"
+    },
+    {
+      "game": "SS25",
+      "engineSourceSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "ordinal": 571469,
+      "mirror": true,
+      "status": "solved",
+      "ok": true,
+      "observations": [
+        {
+          "won": true,
+          "operations": 8
+        },
+        {
+          "won": true,
+          "operations": 6
+        }
+      ],
+      "foreignFirstDivergence": {
+        "phase": "separating_return",
+        "operations": 2
+      },
+      "expanded": 3,
+      "distinguishers": 1,
+      "separation": 2,
+      "branches": 2,
+      "policySha256": "92308aef832c8a045683332569102439da8f36e502a87465ac52d2335ac6e78c"
+    }
+  ]
+}

@@ -1,0 +1,2445 @@
+{
+  "summary": {
+    "levelBindingsReverified": 128,
+    "exactRuleKernelsWithSyntheticProofs": 16,
+    "orderedSourceTransitionsBetweenLevels": 112,
+    "synthesizedSyntheticPairs": 64,
+    "hypothesisFamiliesKnownCompleteOnPublishedStarts": 0,
+    "provenPolicyTransferTransitionsOnPublishedLevels": 0,
+    "certifiedOfficialResolutions": 0
+  },
+  "rows": [
+    {
+      "game": "SS10",
+      "level": 1,
+      "sourceSpecSha256": "4926fbe1748854bb23aa0cbd6dec0bb0df9399d49c0d74e2bda266b3b77d6f39",
+      "ruleKernelSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS10",
+      "level": 2,
+      "sourceSpecSha256": "3c87399537812669a0a54de23aef5fc2ee7803f5a48ca51b54699db5712a4a36",
+      "ruleKernelSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS10",
+      "level": 3,
+      "sourceSpecSha256": "3089fc86e2ee5ef7f60d5a0de6e385f2a81539902410b6664d09d1cf36e433c7",
+      "ruleKernelSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS10",
+      "level": 4,
+      "sourceSpecSha256": "d37081d9f3bb64d8171cb4ee865f7f044dad3513661349aa3f1dd0e0fb1883aa",
+      "ruleKernelSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS10",
+      "level": 5,
+      "sourceSpecSha256": "78ebd7c4649aedf36c846a6d94828ba63d6a298bb3d390146895779eaed5a059",
+      "ruleKernelSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 2,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS10",
+      "level": 6,
+      "sourceSpecSha256": "e4af043e203d8d6f45f5f14564267b8ce5932db14dd62de1788fb31b3f7b8b17",
+      "ruleKernelSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS10",
+      "level": 7,
+      "sourceSpecSha256": "ad714a67a28663315047a4695fd86d34c43a900eedc99f49165d9edb1d0f5154",
+      "ruleKernelSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS10",
+      "level": 8,
+      "sourceSpecSha256": "7aadbf1ae32997cafea77ec2b7c8caf53f5eb5dec8c4fd99cdee8e27d96a0283",
+      "ruleKernelSha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS11",
+      "level": 1,
+      "sourceSpecSha256": "66b9df26f87912de2d379f0f30e54ee94db992e989329f928a47fd0ce4faad32",
+      "ruleKernelSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 2,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS11",
+      "level": 2,
+      "sourceSpecSha256": "5404dbf68c3baf4cc3086eb187eabcf5bde3740509ee028f0632359fa2d35967",
+      "ruleKernelSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS11",
+      "level": 3,
+      "sourceSpecSha256": "c90bc7f419627e9853d8afca5991ee45aeef0879c2581f9257b6ef4802d986f6",
+      "ruleKernelSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS11",
+      "level": 4,
+      "sourceSpecSha256": "454faa1df2e8115f2556987d384ee863402e4240dfb5da005726dfbdd1a27327",
+      "ruleKernelSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS11",
+      "level": 5,
+      "sourceSpecSha256": "8672989bc7fc40179c5e8fc6f6beaf9f872bf26e5d51f40d3a1276180b83db4f",
+      "ruleKernelSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS11",
+      "level": 6,
+      "sourceSpecSha256": "a74c60e695b9e6495af511c5c9d12b3ad3a695749a0ad7c3075d9ca712674764",
+      "ruleKernelSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS11",
+      "level": 7,
+      "sourceSpecSha256": "7759682a53d868fdf9ad5fae9a326bd7a78c0d347377fa60d3d8d5c96c48905d",
+      "ruleKernelSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS11",
+      "level": 8,
+      "sourceSpecSha256": "c1aed015df3fe2368e177553a4b0dc184f3ee90131b8195fbef1e92b1c9bf958",
+      "ruleKernelSha256": "9410c0ea3b7a224930314610dbf6e5fc7aceedc0bf6d94346505ee47bcbf5b5d",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS12",
+      "level": 1,
+      "sourceSpecSha256": "29e2adad8503081fab6671ae022847acdf2916e964eb96e58a1e3b7ec9dbe11c",
+      "ruleKernelSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 1,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS12",
+      "level": 2,
+      "sourceSpecSha256": "bb02906f95e8b93de5a535ecac554df8424f86b030e543972028d682ec105678",
+      "ruleKernelSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 1,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS12",
+      "level": 3,
+      "sourceSpecSha256": "0d7d8caf80dbac75205b62ce5bcd71dad2267bd553e6b25984fa3b0f4ec35d84",
+      "ruleKernelSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 2,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS12",
+      "level": 4,
+      "sourceSpecSha256": "0a011a74dbd9c8106443a15dc35db613b988cccfd8cefd4291938969ba580e55",
+      "ruleKernelSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS12",
+      "level": 5,
+      "sourceSpecSha256": "74d557d4aee671e23527934f51359dc4612e709f760905455f2b57eb3d2d224c",
+      "ruleKernelSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 2,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS12",
+      "level": 6,
+      "sourceSpecSha256": "17fed7a0ddb892c802cad287101809536bbd5a2d83e6da8995c3b3c779e71160",
+      "ruleKernelSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 1,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS12",
+      "level": 7,
+      "sourceSpecSha256": "f309ba83521e5a75e68b59142e913e32b02c5d9c8a65df12f562c27dbdef2bc3",
+      "ruleKernelSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS12",
+      "level": 8,
+      "sourceSpecSha256": "907d3bfa27915e31f1955c5d600e438d57077d29c0dec7cb937163a9fa40827e",
+      "ruleKernelSha256": "1f6863c6ca505eb86920662bdfc5f4c24fae352984efd58bb28fbe527804e176",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS13",
+      "level": 1,
+      "sourceSpecSha256": "1364e8e5917bba9ed5e9439a596b3b6745527bb8037af8d8704dc622a1da072b",
+      "ruleKernelSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS13",
+      "level": 2,
+      "sourceSpecSha256": "04d4438e77d5a1326932e9f896a48684474fc84357f97741a15a13af204f2454",
+      "ruleKernelSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS13",
+      "level": 3,
+      "sourceSpecSha256": "c062fa7d91c423be111658eb866892c5bfb581643e71aa665f1da5c67303aa22",
+      "ruleKernelSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS13",
+      "level": 4,
+      "sourceSpecSha256": "6351e0bd7b023df4400bdce14c1e45409fc3541e2373d949b9e228278dc1579a",
+      "ruleKernelSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS13",
+      "level": 5,
+      "sourceSpecSha256": "ba8f4c5f9600236b8913c34e90cf9654581da2f20e2f1d896bf74243ba4fe513",
+      "ruleKernelSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 1,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS13",
+      "level": 6,
+      "sourceSpecSha256": "b709be0d6147697ccfebd61364965c9809d7e87d89afb58582f4a1ed07e8a905",
+      "ruleKernelSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS13",
+      "level": 7,
+      "sourceSpecSha256": "6815b1dc813186c0018a51fed1bd04759d9f258002ee535a5f3a66462a9472e0",
+      "ruleKernelSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 15,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS13",
+      "level": 8,
+      "sourceSpecSha256": "a61fbe8ec7e3362f78bd5661f53c1f9ca38c2577795af2e5edadcebcd609c747",
+      "ruleKernelSha256": "d1b36fde38529c048da03a12102dda12af645ccc3749aec7f168e4a9838886ea",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 22,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS14",
+      "level": 1,
+      "sourceSpecSha256": "91612521e74758558b4d8074a6166cf21d351fadd4d66c969abfe0ac053dea38",
+      "ruleKernelSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 8,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS14",
+      "level": 2,
+      "sourceSpecSha256": "6ffa55e4a59098833b9e01be582ede994dbbf0f1e235503eb9b396029411f042",
+      "ruleKernelSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS14",
+      "level": 3,
+      "sourceSpecSha256": "ddf76f7de9eba0acf9f379213a7476ddefe1ebbb57721d09ea89e91ccfdb2861",
+      "ruleKernelSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS14",
+      "level": 4,
+      "sourceSpecSha256": "359872d5c3375733dea19a09428ad783c070c25e981a2d9a3f698ae1501c76a6",
+      "ruleKernelSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS14",
+      "level": 5,
+      "sourceSpecSha256": "d2b87651ab85002a42f07dc7d3a846e389cadf5a56fd628cb3f6e83c3e72b069",
+      "ruleKernelSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 8,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS14",
+      "level": 6,
+      "sourceSpecSha256": "0fd6978169c16db0b7a534ce0a43563b774784fda83122608bad893814a8a4c8",
+      "ruleKernelSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 12,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS14",
+      "level": 7,
+      "sourceSpecSha256": "c75c57ba9eccd06a38588617a2dd8c3c663d30cc354174fb2e338c36c248aeff",
+      "ruleKernelSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 12,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS14",
+      "level": 8,
+      "sourceSpecSha256": "1514b6733cf3a1fca23194c4fba9123a07fa59b14d3f058304013344da359504",
+      "ruleKernelSha256": "97966e9f6819d2a666bf30bb5be1444c2e81aa5016f7606ccfd4f3c26568b4fb",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 16,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS15",
+      "level": 1,
+      "sourceSpecSha256": "e3166160f8f2d5002c07dee22349d3726f158482cac581ac94eb8497c54884cc",
+      "ruleKernelSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS15",
+      "level": 2,
+      "sourceSpecSha256": "727df4c12dfff76b8148950d9c17a73ff2d8f24050218fb2f7212acc81929eb1",
+      "ruleKernelSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 2,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS15",
+      "level": 3,
+      "sourceSpecSha256": "354a117f41ef5985ac04bc58f7aca39133ec334fda3930ec8dcc699af2533831",
+      "ruleKernelSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS15",
+      "level": 4,
+      "sourceSpecSha256": "6a62d8818276e5d5a4b598163a7abe51cb2938876a1daa7d0cce0ae971485161",
+      "ruleKernelSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 9,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS15",
+      "level": 5,
+      "sourceSpecSha256": "2cf947d4a1057e539de08650b7caad00d4486c943fb64197e0032d845bb7ef0d",
+      "ruleKernelSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS15",
+      "level": 6,
+      "sourceSpecSha256": "1c9bccef26d82d01157ff8571bad8a3a0860e7c2839108da6c395640ee1a2be8",
+      "ruleKernelSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 8,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS15",
+      "level": 7,
+      "sourceSpecSha256": "e4eb46b5e867dc37eebd790885a732b19ace889aafea233738e7ac7f96e305f6",
+      "ruleKernelSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS15",
+      "level": 8,
+      "sourceSpecSha256": "1a5a7bcdd8437d817421054fdcf9b8b481d0d2f9141f0711776f064a878c7a84",
+      "ruleKernelSha256": "0583a6562ea4e0794cfc0ecdc2e1d9836c49c32cbb493d2ecb7835b5149b39ce",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 9,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS16",
+      "level": 1,
+      "sourceSpecSha256": "2c49c4c12091c0d1554dfd2648ceca47ec9db8bff9056cac68034937761ae03e",
+      "ruleKernelSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 15,
+        "matchedAdjacent": 1,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS16",
+      "level": 2,
+      "sourceSpecSha256": "b1f06a0b9b6f44d54919f3905ea0ee755a08954ea116e4f74ab6c79343384407",
+      "ruleKernelSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 10,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS16",
+      "level": 3,
+      "sourceSpecSha256": "4cf35d4e1f66d292c15e09106faefee4b4c650f9fb5665f5bf984374bb3edb94",
+      "ruleKernelSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 11,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS16",
+      "level": 4,
+      "sourceSpecSha256": "473bfea0d7404347647624165ba7a0eb3e2c1b1d1725a17f3e19e11cc91e1018",
+      "ruleKernelSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS16",
+      "level": 5,
+      "sourceSpecSha256": "9b22d1407e991589ebd55eb0fcd3ba49adb8236cc501f1de2dc0ccd7a0c0a9d6",
+      "ruleKernelSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 11,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS16",
+      "level": 6,
+      "sourceSpecSha256": "50429b2008c6cf5e6b5e843ded686500f3527d56a8a1cf3e9878d232093f728d",
+      "ruleKernelSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS16",
+      "level": 7,
+      "sourceSpecSha256": "21d5b236a9dcebb240f727015e3fdb4b236eed858c7a9d824869dbb86586cee3",
+      "ruleKernelSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS16",
+      "level": 8,
+      "sourceSpecSha256": "b708fc07d2469a49491e9265adaa47b5f7971332a8892bf6490f211ce72e8986",
+      "ruleKernelSha256": "5b6979de59e594cc84c20175439c214156dd396ddb169bad30d9ae83119aa7d9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 10,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS17",
+      "level": 1,
+      "sourceSpecSha256": "c88a29d1296c979b5924fcc2deb26887f207a31fff2bda12f5720d298ff914f8",
+      "ruleKernelSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 16,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS17",
+      "level": 2,
+      "sourceSpecSha256": "3a0e06acb54a1c0b28d4f9877391a8ec45db83d9f58a93f09faa9f5999175393",
+      "ruleKernelSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS17",
+      "level": 3,
+      "sourceSpecSha256": "c45566e10102133208490fcd981242643a6dad3e29fc492c24a898f483ce1856",
+      "ruleKernelSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS17",
+      "level": 4,
+      "sourceSpecSha256": "1e528a4f44a1f42be73fd8941d8ccb1fe7d3525dd1d2026b9436117c5ff2ae50",
+      "ruleKernelSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS17",
+      "level": 5,
+      "sourceSpecSha256": "aeccc16d19d9b88495a7e08f5e897c5d02663bb7fd7d8f3a0ca2f4eee6272e67",
+      "ruleKernelSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 8,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS17",
+      "level": 6,
+      "sourceSpecSha256": "362859dd57fc9611f28499c10d33799fe3f0a9f31c04eeab8531867a284e892e",
+      "ruleKernelSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS17",
+      "level": 7,
+      "sourceSpecSha256": "34f1daeae0dda21d080ebfaacc9959aecc51c9870c94810fb9535c88132ceb7f",
+      "ruleKernelSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 11,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS17",
+      "level": 8,
+      "sourceSpecSha256": "e8b8bb52cef73dd53f5005900c2471553919fe4ce8ed8f4067079db5d9fec20b",
+      "ruleKernelSha256": "ddacf70cd9f347b33e5f6cada2422ca59bf3ea314b8c4540fe0762f957dc0de2",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 13,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS18",
+      "level": 1,
+      "sourceSpecSha256": "c03116d0ad9c617d0ae9cb6d9717b7769a0b1082b661ab1dedd91c2d2baf21de",
+      "ruleKernelSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS18",
+      "level": 2,
+      "sourceSpecSha256": "a4a1e4c16fc6ffd5830ab97c91f59391f7cb8b5b3eebd645cb84bbbed56af109",
+      "ruleKernelSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS18",
+      "level": 3,
+      "sourceSpecSha256": "113a7a6c27a8c19a1ada24465ac1c40a2e5007b754e14db242ea9ada32c7b68a",
+      "ruleKernelSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 11,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS18",
+      "level": 4,
+      "sourceSpecSha256": "963e56f1d3cc6d40498a902feda857685768192b5a16b174b80a4516269c90c5",
+      "ruleKernelSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS18",
+      "level": 5,
+      "sourceSpecSha256": "71a420fc7456bd555d733f7075846095b1f18888eae9a7e7c39efc84cdc0aea1",
+      "ruleKernelSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS18",
+      "level": 6,
+      "sourceSpecSha256": "16663a8ad7388ffb652e5c2a2e9256e4718fe4f0c80ba5c51c7bb91393d3229e",
+      "ruleKernelSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS18",
+      "level": 7,
+      "sourceSpecSha256": "f863d0c35c7c39979fc4b43533429c54aaa4cc04bbe86819bfa9799b2ecff969",
+      "ruleKernelSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS18",
+      "level": 8,
+      "sourceSpecSha256": "93f1a4585865f1a40ad1b4e62f16bbcf0587676ce53ec7031a5bf4f2b8b23a17",
+      "ruleKernelSha256": "7ca1e260aa35c4c343828288fd1bcf73361bada22bbb16a6f7f3326cc8c6aeb9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 9,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS19",
+      "level": 1,
+      "sourceSpecSha256": "712706ae914a41a4a3a3f9807d0ed8a237ebf64a9d544e74ee50b5de2bdf28ff",
+      "ruleKernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS19",
+      "level": 2,
+      "sourceSpecSha256": "436ceddeecf06fac79cc0c31ffdf4707812e8e05aeb10c306afd5e9a6d36dcf4",
+      "ruleKernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 17,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS19",
+      "level": 3,
+      "sourceSpecSha256": "9a95661e8522fb514ac031a9546bbf7a4e10e12723190f1a11384b864c188d19",
+      "ruleKernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 8,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS19",
+      "level": 4,
+      "sourceSpecSha256": "00232d97835d46b6b4b67eb81dc398850c2f49fb76fe9c6e75c64d0ea5e51fed",
+      "ruleKernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS19",
+      "level": 5,
+      "sourceSpecSha256": "c7c7c4a26452b921e80d3bb744d6b46427c9a383c65b16766a23360b543d83f0",
+      "ruleKernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 8,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS19",
+      "level": 6,
+      "sourceSpecSha256": "65272bfc132727ab80f25b90916543217253bdb63473756af2ca14898a15cd54",
+      "ruleKernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS19",
+      "level": 7,
+      "sourceSpecSha256": "7120f0770569fd8401320c74f4550b99b260983a031b6aef75511505a443f533",
+      "ruleKernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS19",
+      "level": 8,
+      "sourceSpecSha256": "f46b6402f2edbef164bec5b19bb8861a0d30fd673be05d7e9d3b9cd646b511cf",
+      "ruleKernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS20",
+      "level": 1,
+      "sourceSpecSha256": "23ef81169d51d2f978230cf76cafa89e88e2f4949cd5a50e77f8db83d63daf2f",
+      "ruleKernelSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 16,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS20",
+      "level": 2,
+      "sourceSpecSha256": "05a16948a47361946d17ac5b728fe16947f5df301c85826f07932ce01359212f",
+      "ruleKernelSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS20",
+      "level": 3,
+      "sourceSpecSha256": "50f4a0d1d97a6b0b30585b51a80881555bda9bd31638769fb54ab2c132b66842",
+      "ruleKernelSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS20",
+      "level": 4,
+      "sourceSpecSha256": "a3a0a61e2fe1e49f2ae88c7e1a6d6380bdc2c990942e8fa4bd922f5459f18cf4",
+      "ruleKernelSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS20",
+      "level": 5,
+      "sourceSpecSha256": "193246789d4fb75e5443ba49eef3cfbfab60425945974145b2c8fdda33471142",
+      "ruleKernelSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS20",
+      "level": 6,
+      "sourceSpecSha256": "29e36a3549c21004d8379eaa47f9b1fad0504a81bf5c95a7bfcee4d0afc17b90",
+      "ruleKernelSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 2,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS20",
+      "level": 7,
+      "sourceSpecSha256": "35f844c23b539f87346f4d6d8c2041d91d2306e9f808e0a2ec6342e596582a2a",
+      "ruleKernelSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS20",
+      "level": 8,
+      "sourceSpecSha256": "8354ceeb2ebc43aa975e819ebb08c11c007480e2c727e6108e770250f3f63e6e",
+      "ruleKernelSha256": "24adcb0206b65874b6eaa0e9bba7a08de1de1477ca8e710af3ba9af16302c8b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 9,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS21",
+      "level": 1,
+      "sourceSpecSha256": "90b2fea385ec1053273c889a19a54392d7cfd9d59a56b5d44d05a6c27e713c19",
+      "ruleKernelSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 12,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS21",
+      "level": 2,
+      "sourceSpecSha256": "0652931f769f84eb135e7ae80aa6111d097bc669b184034a5c1400f8056fcfa3",
+      "ruleKernelSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS21",
+      "level": 3,
+      "sourceSpecSha256": "3d6a30b6424e31c33870589e6dbef4964b8640e70b183a508b1b3ed3d47f9306",
+      "ruleKernelSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS21",
+      "level": 4,
+      "sourceSpecSha256": "e7e6e2dc5e7c760340b466b8227f7ce04839a8c1d29246cf81f52704535b8b62",
+      "ruleKernelSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS21",
+      "level": 5,
+      "sourceSpecSha256": "28e381a51b79daa2fbc2a0db276a1e6391663f014c6e381b656aa58f16d0ba43",
+      "ruleKernelSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 8,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS21",
+      "level": 6,
+      "sourceSpecSha256": "751d53a31bb0f088ad247ad27caf360cbdfab62ec732b23a15333281ba9c6e27",
+      "ruleKernelSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS21",
+      "level": 7,
+      "sourceSpecSha256": "70129ab7e3c34a3ae8496fde96a83675ab7f37183f0d9ee0316a96f8624d1de9",
+      "ruleKernelSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS21",
+      "level": 8,
+      "sourceSpecSha256": "fe556d62a7df373b1356467128c5999bf502276c2de2e08dcbf28df47031b7d6",
+      "ruleKernelSha256": "cf05d86ac6bf872526be789f3a79752ff703d26ea6d98478fea40e4e24692c02",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS22",
+      "level": 1,
+      "sourceSpecSha256": "e26f7f8a0edaee45addf09e8ca91bdf82410d23566491abf9f86f5bbde8c3d31",
+      "ruleKernelSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 19,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS22",
+      "level": 2,
+      "sourceSpecSha256": "996bdf85439d38dac2d1fc6859e3ad8639b151307b0721c2e40446faad99348a",
+      "ruleKernelSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 2,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS22",
+      "level": 3,
+      "sourceSpecSha256": "9b8649113ab3bfb4bc3be77633294a69abf62d39597c65e76d40a79832377533",
+      "ruleKernelSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS22",
+      "level": 4,
+      "sourceSpecSha256": "4e54807dfad3adb0d23ba2030d5a11b0d8ee460dee95be7a62f1d21bffb96484",
+      "ruleKernelSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS22",
+      "level": 5,
+      "sourceSpecSha256": "fe5cc4abbc3abe6ea8de5f35540de536ed1ea4a9fa8c8c0a4fd3907f85705667",
+      "ruleKernelSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS22",
+      "level": 6,
+      "sourceSpecSha256": "3ea227841e853e8a1d5a3a2acab65cd29a646a76418f8429f07e6994492b2bc1",
+      "ruleKernelSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS22",
+      "level": 7,
+      "sourceSpecSha256": "6a6cedc0b6801f6f2062fd8e91ec06b8107e101c0d8fe634e775804bfeee8105",
+      "ruleKernelSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS22",
+      "level": 8,
+      "sourceSpecSha256": "535a237ea26dc6edd51992b2221ff11c3b7031a5d31a4db39a540cda7fd94b14",
+      "ruleKernelSha256": "5d150ba23a18b15e68eacbabf9331587f3d39ae4302523f93671a5250b18f9b9",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS23",
+      "level": 1,
+      "sourceSpecSha256": "56836c54f294caaa8283a9e0074e2acd950090fe45adfba89bdae65e0f4eb768",
+      "ruleKernelSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 15,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS23",
+      "level": 2,
+      "sourceSpecSha256": "1068bc796ff813c72f8195c028ff9ce5e5ed3b1a7089431adfccb847965560eb",
+      "ruleKernelSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS23",
+      "level": 3,
+      "sourceSpecSha256": "63ea786e52e66d751dde8f3e43e50b4002e51ee9b6ffdd99568376fad3096005",
+      "ruleKernelSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS23",
+      "level": 4,
+      "sourceSpecSha256": "739687591ca9af4bab358a5e40d624f18cc83339cee7870197d5c12838299af3",
+      "ruleKernelSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS23",
+      "level": 5,
+      "sourceSpecSha256": "41e84beb5e652f741c1e4f84ea79f4b2bc5f048214db996c46b4430003d66002",
+      "ruleKernelSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS23",
+      "level": 6,
+      "sourceSpecSha256": "dd027caaaf63311f0beeba6ffb1ee07b936191b08946b61db53cee1971b3ef83",
+      "ruleKernelSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS23",
+      "level": 7,
+      "sourceSpecSha256": "a5474a2167eb6beae1741dc6d4fa86d1a5676a20d2c2bd966e5af74448e674b5",
+      "ruleKernelSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS23",
+      "level": 8,
+      "sourceSpecSha256": "035f4fc781953d28aca5ddcb139c3b70adf78aea8c51049f09bdbd6ec93cde02",
+      "ruleKernelSha256": "82c5fc03887aafd309deeaf93354b3364fdc321a71af6970e62c468d67668ee4",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS24",
+      "level": 1,
+      "sourceSpecSha256": "cd7a18657032980d88b16448e389ae294f75d5ff90b0c9ae0ed9e84a46ba6fb4",
+      "ruleKernelSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 17,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS24",
+      "level": 2,
+      "sourceSpecSha256": "9eaae1cc5abcac5fbc54c3286938fcf14717895806d31cda93c44a3dbeab2f28",
+      "ruleKernelSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 7,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS24",
+      "level": 3,
+      "sourceSpecSha256": "a9714c3d527095cc709ba8186aae232d3353bffaee054e5627f14e887528f895",
+      "ruleKernelSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 8,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS24",
+      "level": 4,
+      "sourceSpecSha256": "471283ce7af40706f23850a2d4403fa80d27ed9f49112816c137409ab072fe33",
+      "ruleKernelSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 6,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS24",
+      "level": 5,
+      "sourceSpecSha256": "8e1fb266facffcbfb105a91d4af42df56776d41ab95bed79b69fdd41d754539c",
+      "ruleKernelSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS24",
+      "level": 6,
+      "sourceSpecSha256": "a4c14a5706b1d3fb31ad9a38d79be3cf19a8a04e261f2d685e4cbcde065d380e",
+      "ruleKernelSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS24",
+      "level": 7,
+      "sourceSpecSha256": "f7616adb1c884d29ee387ec26e5d1e18ba2c915fb42dcc45361ada2fe8872cfd",
+      "ruleKernelSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS24",
+      "level": 8,
+      "sourceSpecSha256": "c81a963c96ec2849881cd5816da702c40ddb20024adf916f8a7fc7cec26adbd2",
+      "ruleKernelSha256": "dc1b7bf2851a96222559572e60dea16f1bbf3db8125302998bc34fba6b63e8f5",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS25",
+      "level": 1,
+      "sourceSpecSha256": "69072d28fb550fe3e465936d080089bdfab351c24266e06e5db935b6508e9a4b",
+      "ruleKernelSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 18,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": "not_applicable",
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS25",
+      "level": 2,
+      "sourceSpecSha256": "27bce94b6f8d6c53258de721307703ecf5d3ecc7b29735edb819a943e7017f88",
+      "ruleKernelSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS25",
+      "level": 3,
+      "sourceSpecSha256": "1e1d8b77b5148ab6c9a6f2212848848fd5c465e15d5c7059bd0f9245f9cab915",
+      "ruleKernelSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS25",
+      "level": 4,
+      "sourceSpecSha256": "dc858c9a2027ab447c1984acb19f58b401ce45e5193a59c80c955bf91f97e79e",
+      "ruleKernelSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS25",
+      "level": 5,
+      "sourceSpecSha256": "284927608177a3534dadfda757d07bec0b126b30ab48463941bfb21c694cfcf2",
+      "ruleKernelSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS25",
+      "level": 6,
+      "sourceSpecSha256": "d7b5329ca8db475ab2b93014e9bae85667cf0b90be79d9f586d41ab25cc29731",
+      "ruleKernelSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 5,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS25",
+      "level": 7,
+      "sourceSpecSha256": "bd741031cd601e1e09ff6e4b447c91736fc068d5b4cf478d40b0b46b7a3fb1fd",
+      "ruleKernelSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 4,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    },
+    {
+      "game": "SS25",
+      "level": 8,
+      "sourceSpecSha256": "4912d6978106c36193419014199b6c60a84bc3646dd2f934f890e2187f7c7c0b",
+      "ruleKernelSha256": "3dd00d8e7b26ab32a3f0c0e4ab662b82aa14b51d4912ed43826548c082d439cd",
+      "sourceDesignBindingVerified": true,
+      "syntheticCascadeCasesOnExactKernel": 12,
+      "synthesizedPairsOnExactKernel": 4,
+      "foreignBindingRejectsOnExactKernel": 4,
+      "trace": {
+        "adjacentPairs": 3,
+        "matchedAdjacent": 0,
+        "syntheticProjection": false
+      },
+      "publishedInitialPublicHypothesesComplete": false,
+      "syntheticToPublishedPolicyTransitionsProved": false,
+      "chronologicalCarryProved": false,
+      "officialResolutionCertified": false
+    }
+  ]
+}

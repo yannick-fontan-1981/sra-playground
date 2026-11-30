@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 import { loadRosterPhysics, playRosterWorld } from './sic-roster-worlds.mjs';
 import { causalEvaluation, linkedSpec, programAt, programs } from './sic-linked-cascade-worlds.mjs';
+import { playLinkedPublicPolicy } from './sic-linked-public-policy.mjs';
 
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 90000, source: 'matched_comparison' };
@@ -12,41 +13,6 @@ assert.ok(output && ['seal', 'native', 'verify', 'diagnose'].includes(mode));
 const core = await loadRosterPhysics();
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const write = value => writeFile(output, JSON.stringify(value, null, 2) + '\n');
-
-function positionRef(x, y) {
-  const p = core.cellToPixel({ x, y });
-  return { x: p.x + 1, y: p.y + 1 };
-}
-
-// Public briefing: the central actor can try the two plates. Crossing the
-// narrow corridor on the right requires the other actor to be transferred.
-// There is no wiring, active side, private state or scripted trace in the input.
-function playBlind(world, recovery) {
-  let observation = world.observe();
-  let operations = 0;
-  const step = (id, data) => {
-    operations++;
-    observation = world.step(id, data);
-  };
-  const start = positionRef(7, 2);
-  const sprite = () => observation.frame[start.y][start.x];
-  const initialSprite = sprite();
-  step(2);
-  step(3);
-  const wrongFirst = sprite() === initialSprite;
-  if (wrongFirst) {
-    operations++;
-    observation = world[recovery]();
-    if (recovery === 'reset') step(2);
-    step(4);
-  }
-  if (sprite() === initialSprite) return { won: false, operations, wrongFirst };
-  step(6, positionRef(8, 2));
-  step(4);
-  step(6, positionRef(wrongFirst ? 4 : 2, 2));
-  step(wrongFirst ? 3 : 4);
-  return { won: observation.levelsCompleted === 1, operations, wrongFirst };
-}
 
 function withoutRelay(spec, relay) {
   const rows = [...spec.rows];
@@ -84,7 +50,7 @@ async function seal() {
     const observations = variants.map(spec => playRosterWorld(core, spec).observe().frame);
     assert.deepEqual(observations[0], observations[1], 'The hidden binding leaks at the start');
     const outcomes = variants.map((spec, side) => ['undo', 'reset'].map(recovery => {
-      const result = playBlind(playRosterWorld(core, spec), recovery);
+      const result = playLinkedPublicPolicy(core, playRosterWorld(core, spec), recovery);
       assert.ok(result.won && result.wrongFirst === Boolean(side) && result.operations <= budget.actions,
         JSON.stringify({ index: program.index, side, recovery, result }));
       minCost = Math.min(minCost, result.operations);
@@ -94,7 +60,7 @@ async function seal() {
     }));
     // Cover every relay address over the physically sampled programs.
     const fault = samples.length % 12;
-    const broken = playBlind(playRosterWorld(core, withoutRelay(variants[0], fault)), 'undo');
+    const broken = playLinkedPublicPolicy(core, playRosterWorld(core, withoutRelay(variants[0], fault)), 'undo');
     assert.equal(broken.won, false);
     samples.push({ index: program.index, topology, loads, outcomes, removedRelay: fault,
       initialPixelsSha256: digest(JSON.stringify(observations[0])) });
