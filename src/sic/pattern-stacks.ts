@@ -99,8 +99,9 @@ export function chooseStackStep(grid: PatternGrid, pieces: PatternPiece[], goals
     const covered = canCover ? bySite.get(patternKey(move.step)) : undefined;
     return [{ piece, move, goal, intent, ...(covered ? { covered } : {}) }];
   };
-  const pick = (steps: PatternStep[]) => steps.sort((a, b) => Number(b.piece.selected) - Number(a.piece.selected)
-    || a.move.length - b.move.length)[0] ?? null;
+  const totalCost = (step: PatternStep) => step.move.length + Number(!step.piece.selected);
+  const pick = (steps: PatternStep[]) => steps.sort((a, b) => totalCost(a) - totalCost(b)
+    || Number(b.piece.selected) - Number(a.piece.selected))[0] ?? null;
   if (missing.length) {
     const buried = pieces.filter(piece => piles[patternKey(piece.cell)]?.colors.slice(1)
       .some(color => missing.some(goal => goal.color === color)));

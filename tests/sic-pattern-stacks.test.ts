@@ -42,6 +42,26 @@ test('the planner exposes a needed lower piece and keeps a matching top with a d
   assert.equal(park.intent, 'park');
 });
 
+test('the stack planner charges for selection and preserves it when complete routes tie', () => {
+  const selected: PatternPiece = { color: 8, cell: [0, 0], selected: true };
+  const nearer: PatternPiece = { color: 9, cell: [0, 1], selected: false };
+  const pieces = [selected, nearer];
+  const piles: PatternPiles = {
+    '0,0': { colors: [8], unknownBelow: false },
+    '0,1': { colors: [9], unknownBelow: false },
+  };
+  const nearerGoal = { color: 9, cell: [1, 1] as const, box: [0, 0, 0, 0] as const };
+  const offered = (cell: NativePoint) => {
+    const selectedGoal = { color: 8, cell, box: [0, 0, 0, 0] as const };
+    return chooseStackStep(grid, pieces, [selectedGoal, nearerGoal], piles, (piece, goal) => {
+      const length = Math.abs(piece.cell[0] - goal[0]) + Math.abs(piece.cell[1] - goal[1]);
+      return length > 0 ? { command: 'ACTION4', step: [piece.cell[0] + 1, piece.cell[1]], length } : null;
+    });
+  };
+  assert.equal(offered([2, 1])?.piece, nearer);
+  assert.equal(offered([2, 0])?.piece, selected);
+});
+
 test('tile edges recover the checker grid when one axis has no complete floor scan', async () => {
   const xs = [4, 9, 15, 21, 26, 34, 40, 46], ys = [3, 8, 15, 22, 29, 36];
   const rows = Array.from({ length: 48 }, () => Array<number>(48).fill(0));
