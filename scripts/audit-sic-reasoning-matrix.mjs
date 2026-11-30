@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const [output, gatedTransfer] = process.argv.slice(2);
+const [output, gatedTransfer, localEffectsTransfer, supportEffectsTransfer, transportEffectsTransfer] = process.argv.slice(2);
 assert.ok(output);
 const directory = new URL('../docs/diagnostics/sic-plan-arbitration/', import.meta.url);
 const read = name => readFile(new URL(name, directory), 'utf8');
@@ -70,6 +70,43 @@ if (gatedTransfer) {
   };
   add(crossings, 'gate_used_after_opening', 'cross_after_visible_gate_opening');
   add(pressure, 'press:stones', 'stone_holds_pressure_during_crossing');
+}
+
+for (const [transferFile, sealFile] of [
+  [localEffectsTransfer, 'cycle-31-scellement-effets-locaux.json'],
+  [supportEffectsTransfer, 'cycle-31-scellement-appuis-circuits.json'],
+  [transportEffectsTransfer, 'cycle-31-scellement-transports.json'],
+]) {
+  if (!transferFile) continue;
+  const [transfer, sealBytes] = await Promise.all([
+    readFile(transferFile, 'utf8').then(JSON.parse), read(sealFile),
+  ]);
+  const sealed = JSON.parse(sealBytes);
+  assert.equal(transfer.seal, createHash('sha256').update(sealBytes).digest('hex'));
+  assert.equal(transfer.engine, cycle26.engine);
+  assert.equal(sealed.engine, transfer.engine);
+  assert.deepEqual(transfer.budget, sealed.budget);
+  assert.equal(sealed.bounds.budget, transfer.budget.actions);
+  assert.equal(transfer.rows.length, sealed.cases.length);
+  assert.equal(new Set(transfer.rows.map(row => row.id)).size, transfer.rows.length);
+  const matches = new Map();
+  for (const row of transfer.rows) {
+    const fixture = sealed.cases.find(candidate => candidate.spec.id === row.id);
+    assert.ok(fixture && row.seal === transfer.seal && row.engine === transfer.engine);
+    assert.deepEqual(row.budget, transfer.budget);
+    assert.ok(row.operations <= transfer.budget.actions && row.comparedFrames === row.operations + 1);
+    if (!row.won || !fixture.witness) continue;
+    for (const [marker, contrast] of Object.entries(fixture.contrasts)) {
+      if (contrast.status !== 'bounded_exhausted' || !Number.isInteger(row.first[marker])
+        || row.first[marker] < 1 || row.first[marker] > row.operations) continue;
+      if (!matches.has(marker)) matches.set(marker, new Map());
+      matches.get(marker).set(fixture.stratum, row.id);
+    }
+  }
+  for (const [marker, strata] of matches) {
+    if (strata.size >= 2 && !evidence.has(marker))
+      evidence.set(marker, { effect: marker, cycle: 31, witness: [...strata.values()].join(', ') });
+  }
 }
 
 const totals = new Map();
