@@ -43,7 +43,8 @@ export async function loadRosterPhysics() {
 
 export function playRosterWorld(core,spec) {
   const session=new core.QuartetPuzzleSession([spec],'LAB0');
-  return {observe:()=>session.observe(),step:(id,data)=>session.action(id,data)};
+  return {observe:()=>session.observe(),step:(id,data)=>session.action(id,data),
+    undo:()=>session.undo(),reset:()=>session.reset()};
 }
 
 export function* roleSets() {

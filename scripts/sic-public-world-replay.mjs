@@ -22,7 +22,7 @@ async function substituteReference(reference) {
   const {registerHooks}=await import('node:module');
   const entryPoints=['src/sic/observed-actor-composition.ts','src/sic/guarded-ferry.ts'];
   const allowed=[...entryPoints,'src/sic/anchored-aura.ts','src/sic/anchored-aura.drm.json',
-    'src/sic/condition-composition.ts','src/sic/observed-relay-plan.ts'];
+    'src/sic/condition-composition.ts','src/sic/observed-relay-plan.ts','src/sic/causal-frontier.ts','src/sic/contingent-plan.ts'];
   const changed=execFileSync('git',['diff','--name-only',reference,'--','src'],{encoding:'utf8'}).trim().split(/\r?\n/);
   // Override the changed consumers as well as any shared contract present in
   // both revisions. A pre-contract entry point never imports the new files.
@@ -40,18 +40,34 @@ async function substituteReference(reference) {
   }});
 }
 
-export async function executePublicWorld(world,native,budget) {
+export async function executePublicWorld(world,native,budget,{recovery=false}={}) {
   const {createNativeV6Runtime,BrowserV6Agent,V6AgentService,defaultRecoveryPack,common,strategy}=native;
   let board=world.observe();
   const issued=[];
+  const recovered=[];
   const familiesUsed={};
   const pack={...defaultRecoveryPack,solver:'sic'};
   const service=new V6AgentService(async recovery=>createNativeV6Runtime({common,strategy},{recovery}));
+  const used=()=>issued.length+recovered.length;
+  const canRecover=()=>used()+1<budget.actions;
+  const recover=method=>{
+    assert.ok(canRecover());
+    const before=sha(board.frame);
+    board=world[method]();
+    recovered.push({method,at:issued.length,before,after:sha(board.frame)});
+    return board;
+  };
   const agent=new BrowserV6Agent({
     transport:{request:operation=>service.handle(operation),reset:()=>{},dispose:()=>{}},
     targetLevels:1,levelBudgets:[budget],parallelWorkers:1,
     getObservation:()=>board, canDispatch:()=>true, onState:()=>{},
     recoveryConfiguration:()=>pack,
+    ...(recovery? {
+      canUndoAction:()=>board.canUndo&&canRecover(),
+      undoAction:async()=>recover('undo'),
+      canResetLevel:canRecover,
+      resetLevel:async()=>recover('reset'),
+    }:{}),
     dispatch:async action=>{
       const plan=agent.snapshot.trace.findLast(event=>event.kind==='sic_native_plan');
       assert.ok(plan,'A gesture lacks native SIC authority');
@@ -62,15 +78,17 @@ export async function executePublicWorld(world,native,budget) {
       const {family,strategy}=plan;
       familiesUsed[family]=(familiesUsed[family]??0)+1;
       issued.push({id:action.id,data:action.data??null,before,after:sha(board.frame),phase:sha(board.frames),family,strategy});
+      if(recovery&&used()===budget.actions)agent.pause();
       return {observation:board,executionMs};
     },
   });
   try {
     await agent.run(budget.actions);
-    assert.ok(issued.length<=budget.actions);
+    assert.ok(used()<=budget.actions);
     if (agent.snapshot.status==='error') throw Error(agent.snapshot.message);
     return {won:board.levelsCompleted===1,actions:issued.length,reason:agent.snapshot.reason,
-      families:familiesUsed,trace:sha(issued),issued};
+      families:familiesUsed,trace:sha(recovery?[issued,recovered]:issued),issued,
+      ...(recovery?{operations:used(),recoveries:recovered}: {})};
   } finally {
     agent.dispose();
   }

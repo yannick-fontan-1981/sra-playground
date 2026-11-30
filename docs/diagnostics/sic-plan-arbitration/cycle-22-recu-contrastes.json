@@ -1,0 +1,2002 @@
+{
+  "atlas": {
+    "totals": {
+      "worlds": 2982,
+      "nominalCommands": 649272,
+      "contrasts": 15190,
+      "routeInvalidated": 15081,
+      "routeSurvived": 109,
+      "nextStepContradicted": 1988
+    },
+    "effects": {
+      "song": {
+        "attempts": 2976,
+        "brokenWitnesses": 2941,
+        "firstFollowingEffectChanged": 0,
+        "commands": 531452
+      },
+      "piston": {
+        "attempts": 1236,
+        "brokenWitnesses": 1176,
+        "firstFollowingEffectChanged": 0,
+        "commands": 181634
+      },
+      "create_support": {
+        "attempts": 2400,
+        "brokenWitnesses": 2400,
+        "firstFollowingEffectChanged": 0,
+        "commands": 517830
+      },
+      "gate_open": {
+        "attempts": 2556,
+        "brokenWitnesses": 2556,
+        "firstFollowingEffectChanged": 0,
+        "commands": 359094
+      },
+      "platform_change": {
+        "attempts": 2046,
+        "brokenWitnesses": 2032,
+        "firstFollowingEffectChanged": 0,
+        "commands": 302286
+      },
+      "push": {
+        "attempts": 1988,
+        "brokenWitnesses": 1988,
+        "firstFollowingEffectChanged": 994,
+        "commands": 461718
+      },
+      "move_mirror": {
+        "attempts": 994,
+        "brokenWitnesses": 994,
+        "firstFollowingEffectChanged": 994,
+        "commands": 226930
+      },
+      "reflect": {
+        "attempts": 994,
+        "brokenWitnesses": 994,
+        "firstFollowingEffectChanged": 0,
+        "commands": 225936
+      }
+    },
+    "rows": [
+      {
+        "actors": 2,
+        "approach": "open",
+        "gallery": false,
+        "worlds": 113,
+        "nominalCommands": 13642,
+        "contrasts": 306,
+        "routeInvalidated": 295,
+        "routeSurvived": 11,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 2,
+        "approach": "open",
+        "gallery": true,
+        "worlds": 113,
+        "nominalCommands": 13642,
+        "contrasts": 306,
+        "routeInvalidated": 295,
+        "routeSurvived": 11,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 2,
+        "approach": "bridge",
+        "gallery": false,
+        "worlds": 113,
+        "nominalCommands": 19176,
+        "contrasts": 500,
+        "routeInvalidated": 484,
+        "routeSurvived": 16,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 2,
+        "approach": "bridge",
+        "gallery": true,
+        "worlds": 113,
+        "nominalCommands": 19176,
+        "contrasts": 500,
+        "routeInvalidated": 484,
+        "routeSurvived": 16,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 2,
+        "approach": "ray",
+        "gallery": false,
+        "worlds": 113,
+        "nominalCommands": 18428,
+        "contrasts": 726,
+        "routeInvalidated": 717,
+        "routeSurvived": 9,
+        "nextStepContradicted": 226
+      },
+      {
+        "actors": 2,
+        "approach": "ray",
+        "gallery": true,
+        "worlds": 113,
+        "nominalCommands": 18428,
+        "contrasts": 726,
+        "routeInvalidated": 717,
+        "routeSurvived": 9,
+        "nextStepContradicted": 226
+      },
+      {
+        "actors": 3,
+        "approach": "open",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 21040,
+        "contrasts": 411,
+        "routeInvalidated": 410,
+        "routeSurvived": 1,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 3,
+        "approach": "open",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 21040,
+        "contrasts": 411,
+        "routeInvalidated": 410,
+        "routeSurvived": 1,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 3,
+        "approach": "bridge",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 27208,
+        "contrasts": 619,
+        "routeInvalidated": 614,
+        "routeSurvived": 5,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 3,
+        "approach": "bridge",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 27208,
+        "contrasts": 619,
+        "routeInvalidated": 615,
+        "routeSurvived": 4,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 3,
+        "approach": "ray",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 26308,
+        "contrasts": 875,
+        "routeInvalidated": 874,
+        "routeSurvived": 1,
+        "nextStepContradicted": 256
+      },
+      {
+        "actors": 3,
+        "approach": "ray",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 26308,
+        "contrasts": 875,
+        "routeInvalidated": 874,
+        "routeSurvived": 1,
+        "nextStepContradicted": 256
+      },
+      {
+        "actors": 4,
+        "approach": "open",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 26192,
+        "contrasts": 455,
+        "routeInvalidated": 452,
+        "routeSurvived": 3,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 4,
+        "approach": "open",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 26192,
+        "contrasts": 455,
+        "routeInvalidated": 452,
+        "routeSurvived": 3,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 4,
+        "approach": "bridge",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 32388,
+        "contrasts": 656,
+        "routeInvalidated": 653,
+        "routeSurvived": 3,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 4,
+        "approach": "bridge",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 32388,
+        "contrasts": 656,
+        "routeInvalidated": 653,
+        "routeSurvived": 3,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 4,
+        "approach": "ray",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 31484,
+        "contrasts": 912,
+        "routeInvalidated": 909,
+        "routeSurvived": 3,
+        "nextStepContradicted": 256
+      },
+      {
+        "actors": 4,
+        "approach": "ray",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 31484,
+        "contrasts": 912,
+        "routeInvalidated": 909,
+        "routeSurvived": 3,
+        "nextStepContradicted": 256
+      },
+      {
+        "actors": 5,
+        "approach": "open",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 32406,
+        "contrasts": 503,
+        "routeInvalidated": 502,
+        "routeSurvived": 1,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 5,
+        "approach": "open",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 32406,
+        "contrasts": 503,
+        "routeInvalidated": 502,
+        "routeSurvived": 1,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 5,
+        "approach": "bridge",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 38622,
+        "contrasts": 688,
+        "routeInvalidated": 687,
+        "routeSurvived": 1,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 5,
+        "approach": "bridge",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 38622,
+        "contrasts": 688,
+        "routeInvalidated": 687,
+        "routeSurvived": 1,
+        "nextStepContradicted": 0
+      },
+      {
+        "actors": 5,
+        "approach": "ray",
+        "gallery": false,
+        "worlds": 128,
+        "nominalCommands": 37742,
+        "contrasts": 944,
+        "routeInvalidated": 943,
+        "routeSurvived": 1,
+        "nextStepContradicted": 256
+      },
+      {
+        "actors": 5,
+        "approach": "ray",
+        "gallery": true,
+        "worlds": 128,
+        "nominalCommands": 37742,
+        "contrasts": 944,
+        "routeInvalidated": 943,
+        "routeSurvived": 1,
+        "nextStepContradicted": 256
+      }
+    ],
+    "signatures": 12994
+  },
+  "abstract": {
+    "strict": {
+      "scope": "extended",
+      "policyMode": "strict",
+      "budget": {
+        "commands": 12,
+        "states": 8000
+      },
+      "results": {
+        "alignment": {
+          "partition": "development",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2392,
+          "greedyWins": 7888,
+          "candidateWins": 10240,
+          "referenceLosses": 7848,
+          "greedyLosses": 0,
+          "candidateLosses": 0,
+          "pairedContrasts": 15094,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 11310,
+          "delayedContrasts": 2560,
+          "referenceActions": 45198,
+          "candidateActions": 109670,
+          "capped": 0,
+          "sample": {
+            "program": "alignment-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 4756,
+          "sampleMechanism": {
+            "program": "alignment-0-0.1.1.1",
+            "turn": 2,
+            "decisions": [
+              {
+                "task": 0,
+                "kind": "commit-a"
+              },
+              {
+                "kind": "wait"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 2352,
+          "lostWinsAgainstGreedy": 0,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 0,
+          "candidateRecovered": 5080,
+          "greedyRecovered": 392,
+          "referenceRecovered": 1734
+        },
+        "fusion": {
+          "partition": "development",
+          "programs": 190,
+          "worlds": 6080,
+          "referenceWins": 2796,
+          "greedyWins": 6080,
+          "candidateWins": 6080,
+          "referenceLosses": 3284,
+          "greedyLosses": 0,
+          "candidateLosses": 0,
+          "pairedContrasts": 6924,
+          "contrastPairsAttempted": 12160,
+          "requiredAtBudget": 6700,
+          "delayedContrasts": 0,
+          "referenceActions": 29088,
+          "candidateActions": 65544,
+          "capped": 0,
+          "sample": {
+            "program": "fusion-0-0.1.3.7",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 0,
+          "lostWinsAgainstGreedy": 0,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 0,
+          "candidateRecovered": 4880,
+          "greedyRecovered": 0,
+          "referenceRecovered": 2416
+        },
+        "delay": {
+          "partition": "held_out_family",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2368,
+          "greedyWins": 4972,
+          "candidateWins": 5600,
+          "referenceLosses": 7872,
+          "greedyLosses": 5268,
+          "candidateLosses": 0,
+          "pairedContrasts": 8584,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 4728,
+          "delayedContrasts": 2800,
+          "referenceActions": 47583,
+          "candidateActions": 64544,
+          "capped": 6,
+          "sample": {
+            "program": "delay-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 2704,
+          "sampleMechanism": {
+            "program": "delay-0-0.1.1.1",
+            "turn": 8,
+            "decisions": [
+              {
+                "task": 2,
+                "kind": "commit-a"
+              },
+              {
+                "task": 3,
+                "kind": "commit-a"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 2948,
+          "lostWinsAgainstGreedy": 2320,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 0,
+          "candidateRecovered": 2568,
+          "greedyRecovered": 336,
+          "referenceRecovered": 1508
+        },
+        "custody": {
+          "partition": "held_out_family",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2248,
+          "greedyWins": 6128,
+          "candidateWins": 9312,
+          "referenceLosses": 7992,
+          "greedyLosses": 4112,
+          "candidateLosses": 0,
+          "pairedContrasts": 14488,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 10136,
+          "delayedContrasts": 3504,
+          "referenceActions": 45380,
+          "candidateActions": 108416,
+          "capped": 0,
+          "sample": {
+            "program": "custody-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 3648,
+          "lostWinsAgainstGreedy": 464,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 0,
+          "candidateRecovered": 4088,
+          "greedyRecovered": 112,
+          "referenceRecovered": 1494
+        },
+        "detour": {
+          "partition": "held_out_family",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2748,
+          "greedyWins": 6192,
+          "candidateWins": 8992,
+          "referenceLosses": 7464,
+          "greedyLosses": 4048,
+          "candidateLosses": 0,
+          "pairedContrasts": 13536,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 9240,
+          "delayedContrasts": 3408,
+          "referenceActions": 43622,
+          "candidateActions": 104496,
+          "capped": 3,
+          "sample": {
+            "program": "detour-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 3424,
+          "lostWinsAgainstGreedy": 624,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 0,
+          "candidateRecovered": 4368,
+          "greedyRecovered": 352,
+          "referenceRecovered": 1958
+        },
+        "repair": {
+          "partition": "held_out_family",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2848,
+          "greedyWins": 6328,
+          "candidateWins": 9376,
+          "referenceLosses": 7392,
+          "greedyLosses": 3912,
+          "candidateLosses": 0,
+          "pairedContrasts": 13856,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 9308,
+          "delayedContrasts": 3424,
+          "referenceActions": 44414,
+          "candidateActions": 108294,
+          "capped": 0,
+          "sample": {
+            "program": "repair-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 1050,
+          "sampleMechanism": {
+            "program": "repair-0-0.1.1.1",
+            "turn": 10,
+            "decisions": [
+              {
+                "task": 3,
+                "kind": "commit-a"
+              },
+              {
+                "task": 3,
+                "kind": "measure"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 3480,
+          "lostWinsAgainstGreedy": 432,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 0,
+          "candidateRecovered": 4752,
+          "greedyRecovered": 280,
+          "referenceRecovered": 2072
+        }
+      },
+      "sha256": "eeaf45e59edf92193f5bb57d715a03645276eb67e5b65b1efaa527343c84740a"
+    },
+    "partialDiagnostic": {
+      "scope": "extended",
+      "policyMode": "partial",
+      "budget": {
+        "commands": 12,
+        "states": 8000
+      },
+      "results": {
+        "alignment": {
+          "partition": "development",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2392,
+          "greedyWins": 7888,
+          "candidateWins": 10240,
+          "referenceLosses": 7848,
+          "greedyLosses": 0,
+          "candidateLosses": 0,
+          "pairedContrasts": 15094,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 11310,
+          "delayedContrasts": 2560,
+          "referenceActions": 45198,
+          "candidateActions": 109670,
+          "capped": 0,
+          "sample": {
+            "program": "alignment-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 4756,
+          "sampleMechanism": {
+            "program": "alignment-0-0.1.1.1",
+            "turn": 2,
+            "decisions": [
+              {
+                "task": 0,
+                "kind": "commit-a"
+              },
+              {
+                "kind": "wait"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 2352,
+          "lostWinsAgainstGreedy": 0,
+          "partialPolicies": 0
+        },
+        "fusion": {
+          "partition": "development",
+          "programs": 190,
+          "worlds": 6080,
+          "referenceWins": 2796,
+          "greedyWins": 6080,
+          "candidateWins": 6080,
+          "referenceLosses": 3284,
+          "greedyLosses": 0,
+          "candidateLosses": 0,
+          "pairedContrasts": 6924,
+          "contrastPairsAttempted": 12160,
+          "requiredAtBudget": 6700,
+          "delayedContrasts": 0,
+          "referenceActions": 29088,
+          "candidateActions": 65544,
+          "capped": 0,
+          "sample": {
+            "program": "fusion-0-0.1.3.7",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 0,
+          "lostWinsAgainstGreedy": 0,
+          "partialPolicies": 0
+        },
+        "delay": {
+          "partition": "held_out_family",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2368,
+          "greedyWins": 4972,
+          "candidateWins": 6845,
+          "referenceLosses": 7872,
+          "greedyLosses": 5268,
+          "candidateLosses": 0,
+          "pairedContrasts": 10533,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 5776,
+          "delayedContrasts": 3421,
+          "referenceActions": 47583,
+          "candidateActions": 90087,
+          "capped": 0,
+          "sample": {
+            "program": "delay-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 2816,
+          "sampleMechanism": {
+            "program": "delay-0-0.1.1.1",
+            "turn": 8,
+            "decisions": [
+              {
+                "task": 2,
+                "kind": "commit-a"
+              },
+              {
+                "task": 3,
+                "kind": "commit-a"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 3569,
+          "lostWinsAgainstGreedy": 1696,
+          "partialPolicies": 108
+        },
+        "custody": {
+          "partition": "held_out_family",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2248,
+          "greedyWins": 6128,
+          "candidateWins": 9496,
+          "referenceLosses": 7992,
+          "greedyLosses": 4112,
+          "candidateLosses": 0,
+          "pairedContrasts": 14680,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 10236,
+          "delayedContrasts": 3596,
+          "referenceActions": 45380,
+          "candidateActions": 115824,
+          "capped": 0,
+          "sample": {
+            "program": "custody-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 3740,
+          "lostWinsAgainstGreedy": 372,
+          "partialPolicies": 22
+        },
+        "detour": {
+          "partition": "held_out_family",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2748,
+          "greedyWins": 6192,
+          "candidateWins": 9256,
+          "referenceLosses": 7464,
+          "greedyLosses": 4048,
+          "candidateLosses": 0,
+          "pairedContrasts": 13816,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 9388,
+          "delayedContrasts": 3540,
+          "referenceActions": 43622,
+          "candidateActions": 112288,
+          "capped": 0,
+          "sample": {
+            "program": "detour-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 3556,
+          "lostWinsAgainstGreedy": 492,
+          "partialPolicies": 23
+        },
+        "repair": {
+          "partition": "held_out_family",
+          "programs": 320,
+          "worlds": 10240,
+          "referenceWins": 2848,
+          "greedyWins": 6328,
+          "candidateWins": 9536,
+          "referenceLosses": 7392,
+          "greedyLosses": 3912,
+          "candidateLosses": 0,
+          "pairedContrasts": 14016,
+          "contrastPairsAttempted": 20480,
+          "requiredAtBudget": 9388,
+          "delayedContrasts": 3504,
+          "referenceActions": 44414,
+          "candidateActions": 115174,
+          "capped": 0,
+          "sample": {
+            "program": "repair-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": true,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 1050,
+          "sampleMechanism": {
+            "program": "repair-0-0.1.1.1",
+            "turn": 10,
+            "decisions": [
+              {
+                "task": 3,
+                "kind": "commit-a"
+              },
+              {
+                "task": 3,
+                "kind": "measure"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 3560,
+          "lostWinsAgainstGreedy": 352,
+          "partialPolicies": 20
+        }
+      },
+      "sha256": "e4158274de1c89ef83118c3063260ca71b271af286c6105985a6a4820a23b72a"
+    },
+    "withRecovery": {
+      "scope": "extended",
+      "policyMode": "reset-undo",
+      "budget": {
+        "commands": 12,
+        "states": 8000
+      },
+      "results": {
+        "alignment": {
+          "partition": "development",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1819,
+          "greedyWins": 1888,
+          "candidateWins": 2048,
+          "referenceLosses": 225,
+          "greedyLosses": 8,
+          "candidateLosses": 0,
+          "pairedContrasts": 2232,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 1246,
+          "delayedContrasts": 244,
+          "referenceActions": 17660,
+          "candidateActions": 23952,
+          "capped": 0,
+          "sample": {
+            "program": "alignment-0-0.1.1.1",
+            "task": 1,
+            "firstDifferentReturn": 7,
+            "firstCommitA": 10,
+            "firstCommitB": 10,
+            "irreversible": false,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 936,
+          "sampleMechanism": {
+            "program": "alignment-0-0.1.1.1",
+            "turn": 2,
+            "decisions": [
+              {
+                "task": 0,
+                "kind": "commit-a"
+              },
+              {
+                "kind": "wait"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 160,
+          "lostWinsAgainstGreedy": 0,
+          "partialPolicies": 0,
+          "candidateUndos": 1678,
+          "candidateResets": 204,
+          "candidateRecovered": 1532,
+          "greedyRecovered": 120,
+          "referenceRecovered": 1682
+        },
+        "fusion": {
+          "partition": "development",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 2048,
+          "greedyWins": 2048,
+          "candidateWins": 2048,
+          "referenceLosses": 0,
+          "greedyLosses": 0,
+          "candidateLosses": 0,
+          "pairedContrasts": 2080,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 1392,
+          "delayedContrasts": 0,
+          "referenceActions": 16384,
+          "candidateActions": 23640,
+          "capped": 0,
+          "sample": {
+            "program": "fusion-0-0.1.1.1",
+            "task": 1,
+            "firstDifferentReturn": 7,
+            "firstCommitA": 11,
+            "firstCommitB": 11,
+            "irreversible": false,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 0,
+          "lostWinsAgainstGreedy": 0,
+          "partialPolicies": 0,
+          "candidateUndos": 1972,
+          "candidateResets": 0,
+          "candidateRecovered": 1920,
+          "greedyRecovered": 0,
+          "referenceRecovered": 1920
+        },
+        "delay": {
+          "partition": "held_out_family",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1262,
+          "greedyWins": 1240,
+          "candidateWins": 608,
+          "referenceLosses": 723,
+          "greedyLosses": 668,
+          "candidateLosses": 0,
+          "pairedContrasts": 881,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 158,
+          "delayedContrasts": 184,
+          "referenceActions": 17803,
+          "candidateActions": 7150,
+          "capped": 34,
+          "sample": {
+            "program": "delay-1-0.1.1.3",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 288,
+          "sampleMechanism": {
+            "program": "delay-1-0.1.1.3",
+            "turn": 6,
+            "decisions": [
+              {
+                "task": 1,
+                "kind": "commit-a"
+              },
+              {
+                "kind": "wait"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 248,
+          "lostWinsAgainstGreedy": 880,
+          "partialPolicies": 0,
+          "candidateUndos": 197,
+          "candidateResets": 0,
+          "candidateRecovered": 199,
+          "greedyRecovered": 368,
+          "referenceRecovered": 1096
+        },
+        "custody": {
+          "partition": "held_out_family",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1308,
+          "greedyWins": 1200,
+          "candidateWins": 1504,
+          "referenceLosses": 676,
+          "greedyLosses": 736,
+          "candidateLosses": 0,
+          "pairedContrasts": 2032,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 360,
+          "delayedContrasts": 672,
+          "referenceActions": 17572,
+          "candidateActions": 17932,
+          "capped": 13,
+          "sample": {
+            "program": "custody-0-0.1.1.3",
+            "task": 2,
+            "firstDifferentReturn": 8,
+            "firstCommitA": 9,
+            "firstCommitB": 9,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": true
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 640,
+          "lostWinsAgainstGreedy": 336,
+          "partialPolicies": 0,
+          "candidateUndos": 696,
+          "candidateResets": 16,
+          "candidateRecovered": 768,
+          "greedyRecovered": 264,
+          "referenceRecovered": 1140
+        },
+        "detour": {
+          "partition": "held_out_family",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1344,
+          "greedyWins": 1280,
+          "candidateWins": 896,
+          "referenceLosses": 522,
+          "greedyLosses": 640,
+          "candidateLosses": 0,
+          "pairedContrasts": 1014,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 418,
+          "delayedContrasts": 356,
+          "referenceActions": 17700,
+          "candidateActions": 10668,
+          "capped": 33,
+          "sample": {
+            "program": "detour-0-0.1.1.1",
+            "task": 1,
+            "firstDifferentReturn": 8,
+            "firstCommitA": 11,
+            "firstCommitB": 11,
+            "irreversible": false,
+            "requiredAtBudget": true,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 224,
+          "lostWinsAgainstGreedy": 608,
+          "partialPolicies": 0,
+          "candidateUndos": 444,
+          "candidateResets": 32,
+          "candidateRecovered": 536,
+          "greedyRecovered": 440,
+          "referenceRecovered": 1166
+        },
+        "repair": {
+          "partition": "held_out_family",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1356,
+          "greedyWins": 1264,
+          "candidateWins": 1440,
+          "referenceLosses": 544,
+          "greedyLosses": 656,
+          "candidateLosses": 0,
+          "pairedContrasts": 1820,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 416,
+          "delayedContrasts": 668,
+          "referenceActions": 17556,
+          "candidateActions": 17231,
+          "capped": 16,
+          "sample": {
+            "program": "repair-0-0.1.1.3",
+            "task": 2,
+            "firstDifferentReturn": 8,
+            "firstCommitA": 9,
+            "firstCommitB": 9,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": true
+          },
+          "mechanismContrasts": 65,
+          "sampleMechanism": {
+            "program": "repair-0-0.1.1.3",
+            "turn": 10,
+            "decisions": [
+              {
+                "task": 3,
+                "kind": "commit-a"
+              },
+              {
+                "task": 3,
+                "kind": "measure"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 544,
+          "lostWinsAgainstGreedy": 368,
+          "partialPolicies": 0,
+          "candidateUndos": 548,
+          "candidateResets": 0,
+          "candidateRecovered": 776,
+          "greedyRecovered": 368,
+          "referenceRecovered": 1182
+        }
+      },
+      "sha256": "0fb76549cbae8e39af766a0583c023e32e46f5daa140fd31b12d51e12f0d35a1"
+    },
+    "guidedRecoveryDiagnostic": {
+      "scope": "extended",
+      "policyMode": "reset-undo-guided",
+      "budget": {
+        "commands": 12,
+        "states": 8000
+      },
+      "results": {
+        "alignment": {
+          "partition": "development",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1819,
+          "greedyWins": 1888,
+          "candidateWins": 2048,
+          "referenceLosses": 225,
+          "greedyLosses": 8,
+          "candidateLosses": 0,
+          "pairedContrasts": 3720,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 456,
+          "delayedContrasts": 144,
+          "referenceActions": 17660,
+          "candidateActions": 19376,
+          "capped": 0,
+          "sample": {
+            "program": "alignment-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 952,
+          "sampleMechanism": {
+            "program": "alignment-0-0.1.1.1",
+            "turn": 2,
+            "decisions": [
+              {
+                "task": 0,
+                "kind": "commit-a"
+              },
+              {
+                "kind": "wait"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 160,
+          "lostWinsAgainstGreedy": 0,
+          "partialPolicies": 0,
+          "candidateUndos": 168,
+          "candidateResets": 232,
+          "candidateRecovered": 64,
+          "greedyRecovered": 120,
+          "referenceRecovered": 1682
+        },
+        "fusion": {
+          "partition": "development",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 2048,
+          "greedyWins": 2048,
+          "candidateWins": 2048,
+          "referenceLosses": 0,
+          "greedyLosses": 0,
+          "candidateLosses": 0,
+          "pairedContrasts": 3632,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 0,
+          "delayedContrasts": 0,
+          "referenceActions": 16384,
+          "candidateActions": 16384,
+          "capped": 0,
+          "sample": {
+            "program": "fusion-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 0,
+          "lostWinsAgainstGreedy": 0,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 0,
+          "candidateRecovered": 464,
+          "greedyRecovered": 0,
+          "referenceRecovered": 1920
+        },
+        "delay": {
+          "partition": "held_out_family",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1262,
+          "greedyWins": 1240,
+          "candidateWins": 768,
+          "referenceLosses": 723,
+          "greedyLosses": 668,
+          "candidateLosses": 0,
+          "pairedContrasts": 1368,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 72,
+          "delayedContrasts": 216,
+          "referenceActions": 17803,
+          "candidateActions": 8832,
+          "capped": 31,
+          "sample": {
+            "program": "delay-1-0.1.3.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 336,
+          "sampleMechanism": {
+            "program": "delay-1-0.1.3.1",
+            "turn": 6,
+            "decisions": [
+              {
+                "task": 1,
+                "kind": "commit-a"
+              },
+              {
+                "kind": "wait"
+              }
+            ]
+          },
+          "newWinsOverGreedy": 296,
+          "lostWinsAgainstGreedy": 768,
+          "partialPolicies": 0,
+          "candidateUndos": 168,
+          "candidateResets": 0,
+          "candidateRecovered": 0,
+          "greedyRecovered": 368,
+          "referenceRecovered": 1096
+        },
+        "custody": {
+          "partition": "held_out_family",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1308,
+          "greedyWins": 1200,
+          "candidateWins": 1568,
+          "referenceLosses": 676,
+          "greedyLosses": 736,
+          "candidateLosses": 0,
+          "pairedContrasts": 2848,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 288,
+          "delayedContrasts": 752,
+          "referenceActions": 17572,
+          "candidateActions": 18736,
+          "capped": 11,
+          "sample": {
+            "program": "custody-0-0.1.1.3",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 656,
+          "lostWinsAgainstGreedy": 288,
+          "partialPolicies": 0,
+          "candidateUndos": 464,
+          "candidateResets": 16,
+          "candidateRecovered": 256,
+          "greedyRecovered": 264,
+          "referenceRecovered": 1140
+        },
+        "detour": {
+          "partition": "held_out_family",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1344,
+          "greedyWins": 1280,
+          "candidateWins": 1088,
+          "referenceLosses": 522,
+          "greedyLosses": 640,
+          "candidateLosses": 0,
+          "pairedContrasts": 2096,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 328,
+          "delayedContrasts": 480,
+          "referenceActions": 17700,
+          "candidateActions": 12784,
+          "capped": 28,
+          "sample": {
+            "program": "detour-0-0.1.1.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 320,
+          "lostWinsAgainstGreedy": 512,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 64,
+          "candidateRecovered": 72,
+          "greedyRecovered": 440,
+          "referenceRecovered": 1166
+        },
+        "repair": {
+          "partition": "held_out_family",
+          "programs": 64,
+          "worlds": 2048,
+          "referenceWins": 1356,
+          "greedyWins": 1264,
+          "candidateWins": 1664,
+          "referenceLosses": 544,
+          "greedyLosses": 656,
+          "candidateLosses": 0,
+          "pairedContrasts": 3328,
+          "contrastPairsAttempted": 4096,
+          "requiredAtBudget": 320,
+          "delayedContrasts": 832,
+          "referenceActions": 17556,
+          "candidateActions": 19968,
+          "capped": 9,
+          "sample": {
+            "program": "repair-0-0.1.3.1",
+            "task": 0,
+            "firstDifferentReturn": 1,
+            "firstCommitA": 2,
+            "firstCommitB": 2,
+            "irreversible": false,
+            "requiredAtBudget": false,
+            "delayedRisk": false
+          },
+          "mechanismContrasts": 0,
+          "sampleMechanism": null,
+          "newWinsOverGreedy": 624,
+          "lostWinsAgainstGreedy": 224,
+          "partialPolicies": 0,
+          "candidateUndos": 0,
+          "candidateResets": 0,
+          "candidateRecovered": 0,
+          "greedyRecovered": 368,
+          "referenceRecovered": 1182
+        }
+      },
+      "sha256": "3d26f0743f1aae924720ef6c4bd514d93b7335b3d6e6e96f17ec67aa2a4fe1fb"
+    }
+  },
+  "physical": {
+    "bounds": {
+      "budget": 40,
+      "stateCap": 140000
+    },
+    "qualification": [
+      {
+        "id": "temporary-M",
+        "family": "ray-and-temporary-support",
+        "status": "certified",
+        "nominal": 21,
+        "shared": 6,
+        "contrasts": {
+          "reflect": "bounded_exhausted",
+          "create_support": "bounded_exhausted",
+          "platform_change": "bounded_exhausted"
+        },
+        "reversed": "bounded_exhausted"
+      },
+      {
+        "id": "piston-M",
+        "family": "ray-and-piston-cascade",
+        "status": "certified",
+        "nominal": 24,
+        "shared": 10,
+        "contrasts": {
+          "reflect": "bounded_exhausted",
+          "piston": "bounded_exhausted",
+          "create_support": "bounded_exhausted"
+        },
+        "reversed": "bounded_exhausted"
+      },
+      {
+        "id": "temporary-Z",
+        "family": "ray-and-temporary-support",
+        "status": "certified",
+        "nominal": 23,
+        "shared": 5,
+        "contrasts": {
+          "reflect": "bounded_exhausted",
+          "create_support": "bounded_exhausted",
+          "platform_change": "bounded_exhausted"
+        },
+        "reversed": "bounded_exhausted"
+      },
+      {
+        "id": "piston-Z",
+        "family": "ray-and-piston-cascade",
+        "status": "certified",
+        "nominal": 25,
+        "shared": 10,
+        "contrasts": {
+          "reflect": "bounded_exhausted",
+          "piston": "bounded_exhausted",
+          "create_support": "bounded_exhausted"
+        },
+        "reversed": "bounded_exhausted"
+      },
+      {
+        "id": "temporary-W",
+        "family": "ray-and-temporary-support",
+        "status": "certified",
+        "nominal": 20,
+        "shared": 5,
+        "contrasts": {
+          "reflect": "bounded_exhausted",
+          "create_support": "bounded_exhausted",
+          "platform_change": "bounded_exhausted"
+        },
+        "reversed": "bounded_exhausted"
+      },
+      {
+        "id": "piston-W",
+        "family": "ray-and-piston-cascade",
+        "status": "certified",
+        "nominal": 25,
+        "shared": 9,
+        "contrasts": {
+          "reflect": "bounded_exhausted",
+          "piston": "bounded_exhausted",
+          "create_support": "bounded_exhausted"
+        },
+        "reversed": "bounded_exhausted"
+      },
+      {
+        "id": "mobile-W",
+        "family": "mobile-support-and-retained-load",
+        "status": "certified",
+        "nominal": 10,
+        "shared": 5,
+        "contrasts": {
+          "move_support": "bounded_exhausted",
+          "song": "bounded_exhausted",
+          "gate_open": "bounded_exhausted"
+        },
+        "reversed": "solved"
+      },
+      {
+        "id": "mobile-T",
+        "family": "mobile-support-and-retained-load",
+        "status": "certified",
+        "nominal": 13,
+        "shared": 6,
+        "contrasts": {
+          "move_support": "bounded_exhausted",
+          "song": "bounded_exhausted",
+          "gate_open": "bounded_exhausted"
+        },
+        "reversed": "solved"
+      },
+      {
+        "id": "mobile-M",
+        "family": "mobile-support-and-retained-load",
+        "status": "certified",
+        "nominal": 9,
+        "shared": 5,
+        "contrasts": {
+          "move_support": "bounded_exhausted",
+          "song": "bounded_exhausted",
+          "gate_open": "bounded_exhausted"
+        },
+        "reversed": "solved"
+      }
+    ],
+    "reference": "5729e17aaf785e5477938d561f01eefef34b33fb",
+    "withoutRecovery": {
+      "reference": {
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 180000,
+          "source": "matched_comparison"
+        },
+        "rows": [
+          {
+            "id": "temporary-M",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 29,
+            "reason": "sic_observed_game_over",
+            "digest": "a4cbc983cc33f3a737e15a669300cc24bb18e3f25a738d28f906330470a37d02",
+            "novelProbes": 0,
+            "repeats": 1
+          },
+          {
+            "id": "piston-M",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "1860d1f9d39012f75f819cddfb891b20bb172a6d99e1e0cb18ddbb1060944a60",
+            "novelProbes": 0,
+            "repeats": 35
+          },
+          {
+            "id": "temporary-Z",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 44,
+            "reason": "sic_observed_game_over",
+            "digest": "3d5f58cd37fcf9befce662a8b64b70a6cd2c74438b1345592e805f5f7fbeceda",
+            "novelProbes": 0,
+            "repeats": 1
+          },
+          {
+            "id": "piston-Z",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "f3f50724c8356508512d535d9dc8b57636684e6ea4f872f1f22d54c06a349992",
+            "novelProbes": 0,
+            "repeats": 35
+          },
+          {
+            "id": "temporary-W",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 10,
+            "reason": "sic_observed_game_over",
+            "digest": "dbdf88302d57de5a2985219db2e518aa9757dab99bf7bf7b1cbd4f30f3f22867",
+            "novelProbes": 0,
+            "repeats": 0
+          },
+          {
+            "id": "piston-W",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 10,
+            "reason": "sic_observed_game_over",
+            "digest": "56c75a4f1eb83cf2cf55699f76fcae0207773ac46f624af503cc07fa10cec5f5",
+            "novelProbes": 0,
+            "repeats": 0
+          },
+          {
+            "id": "mobile-W",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "8ffc7889e12493aafb0cdccd8d662287916936ef19b3d880aeeca5f0ca4c5bf4",
+            "novelProbes": 0,
+            "repeats": 35
+          },
+          {
+            "id": "mobile-T",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "60ec0a7c8635b56ed7a563db22d8c4f2f8f2ed9d3e1fdee11ca61758fa69bbd2",
+            "novelProbes": 0,
+            "repeats": 10
+          },
+          {
+            "id": "mobile-M",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "a78d0ff036b82f27b6ad7292faad895ad0efa7e5c9599aa9ad985b44c030d107",
+            "novelProbes": 0,
+            "repeats": 17
+          }
+        ]
+      },
+      "candidate": {
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 180000,
+          "source": "matched_comparison"
+        },
+        "rows": [
+          {
+            "id": "temporary-M",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 29,
+            "reason": "sic_observed_game_over",
+            "digest": "a4cbc983cc33f3a737e15a669300cc24bb18e3f25a738d28f906330470a37d02",
+            "novelProbes": 0,
+            "repeats": 1
+          },
+          {
+            "id": "piston-M",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "f756ac74f4bdcd51d68de144253e10820e8f066bc8a6cf48d2da4662ec560869",
+            "novelProbes": 3,
+            "repeats": 51
+          },
+          {
+            "id": "temporary-Z",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 44,
+            "reason": "sic_observed_game_over",
+            "digest": "3d5f58cd37fcf9befce662a8b64b70a6cd2c74438b1345592e805f5f7fbeceda",
+            "novelProbes": 0,
+            "repeats": 1
+          },
+          {
+            "id": "piston-Z",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "9696b4d73d3cf341ee93a1399ebcb42435db2c8956adb209d02f910115b06f3f",
+            "novelProbes": 9,
+            "repeats": 52
+          },
+          {
+            "id": "temporary-W",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 10,
+            "reason": "sic_observed_game_over",
+            "digest": "dbdf88302d57de5a2985219db2e518aa9757dab99bf7bf7b1cbd4f30f3f22867",
+            "novelProbes": 0,
+            "repeats": 0
+          },
+          {
+            "id": "piston-W",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 10,
+            "reason": "sic_observed_game_over",
+            "digest": "56c75a4f1eb83cf2cf55699f76fcae0207773ac46f624af503cc07fa10cec5f5",
+            "novelProbes": 0,
+            "repeats": 0
+          },
+          {
+            "id": "mobile-W",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "8ffc7889e12493aafb0cdccd8d662287916936ef19b3d880aeeca5f0ca4c5bf4",
+            "novelProbes": 0,
+            "repeats": 35
+          },
+          {
+            "id": "mobile-T",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "60ec0a7c8635b56ed7a563db22d8c4f2f8f2ed9d3e1fdee11ca61758fa69bbd2",
+            "novelProbes": 0,
+            "repeats": 10
+          },
+          {
+            "id": "mobile-M",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "a78d0ff036b82f27b6ad7292faad895ad0efa7e5c9599aa9ad985b44c030d107",
+            "novelProbes": 0,
+            "repeats": 17
+          }
+        ]
+      }
+    },
+    "withRecovery": {
+      "reference": {
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 180000,
+          "source": "matched_comparison"
+        },
+        "recovery": true,
+        "rows": [
+          {
+            "id": "temporary-M",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 59,
+            "reason": "no_admissible_prefix",
+            "digest": "989afbed41ab95b4242f1f8961cf85267819851369e6e4c56bc1be1a3c10fae1",
+            "novelProbes": 0,
+            "operations": 60,
+            "resets": 1,
+            "undos": 0,
+            "repeats": 31
+          },
+          {
+            "id": "piston-M",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "acd2e137d9f38325c0df95742fc49a72d58bd4d28ae2edcf9f99077e8ee19b22",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 35
+          },
+          {
+            "id": "temporary-Z",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 87,
+            "reason": "no_admissible_prefix",
+            "digest": "d1a3e0045af84e2b033b7e55d99411c1d3931def1f829a70a8de7b93eada1207",
+            "novelProbes": 0,
+            "operations": 88,
+            "resets": 1,
+            "undos": 0,
+            "repeats": 44
+          },
+          {
+            "id": "piston-Z",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "1a4155fef6218a108cdb2d27d14c4ab0e601759fcae77d8c5ddd78272a01dc3c",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 35
+          },
+          {
+            "id": "temporary-W",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 22,
+            "reason": "no_admissible_prefix",
+            "digest": "630ce34cd466ec7385f69a939a793d458b8e0cda36b8f1621635da6e06edfc8b",
+            "novelProbes": 0,
+            "operations": 23,
+            "resets": 1,
+            "undos": 0,
+            "repeats": 11
+          },
+          {
+            "id": "piston-W",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 22,
+            "reason": "no_admissible_prefix",
+            "digest": "33ef9e512020598b607f511ae4c4c7bc9cdae79e32d443c0a08fec826ae4bc35",
+            "novelProbes": 0,
+            "operations": 23,
+            "resets": 1,
+            "undos": 0,
+            "repeats": 11
+          },
+          {
+            "id": "mobile-W",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "1d781e0df4f5863a24cf51a4d3adcc9633b7ec8d8f9d6ada041a905dd32b8cb2",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 35
+          },
+          {
+            "id": "mobile-T",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "0a9b38a0c63cd6c7ecb700e2e7d2fbdc8318fa94f1cd9d26da49caf81822184a",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 10
+          },
+          {
+            "id": "mobile-M",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "cbe480a5a459c7fbf2914597d464c75ffcd66e7057df085ded2af1d01bf411b7",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 17
+          }
+        ]
+      },
+      "candidate": {
+        "budget": {
+          "actions": 96,
+          "activeTimeMs": 180000,
+          "source": "matched_comparison"
+        },
+        "recovery": true,
+        "rows": [
+          {
+            "id": "temporary-M",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 95,
+            "reason": null,
+            "digest": "e653b539e9f8264cb1fa8c0d1ce34786b925cf15f21c76a0c7c3805be8230724",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 1,
+            "undos": 0,
+            "repeats": 59
+          },
+          {
+            "id": "piston-M",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "7e18bf02d8de26e1842f3cb11bfeca28a1ed468413a33b1d078744af73b6e2e1",
+            "novelProbes": 3,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 51
+          },
+          {
+            "id": "temporary-Z",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 95,
+            "reason": null,
+            "digest": "d534831deea3285feec2dc2fb86bba4b9252cf29fff90a4f8663009720932d38",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 1,
+            "undos": 0,
+            "repeats": 42
+          },
+          {
+            "id": "piston-Z",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "424a78aa1c1e111a95887cf977964426359e1e0b01d61ad979869b924cf264b9",
+            "novelProbes": 9,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 52
+          },
+          {
+            "id": "temporary-W",
+            "family": "ray-and-temporary-support",
+            "won": false,
+            "actions": 84,
+            "reason": "no_admissible_prefix",
+            "digest": "d190c9be956bdfa6eaf079117c477de19e4fba0f7e313f95ad3e92085300c4f3",
+            "novelProbes": 0,
+            "operations": 87,
+            "resets": 3,
+            "undos": 0,
+            "repeats": 49
+          },
+          {
+            "id": "piston-W",
+            "family": "ray-and-piston-cascade",
+            "won": false,
+            "actions": 93,
+            "reason": null,
+            "digest": "64a83af157b1a9373a8af324d61d26922b83f18818df76f9e205b0754a3d58b8",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 3,
+            "undos": 0,
+            "repeats": 58
+          },
+          {
+            "id": "mobile-W",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "1d781e0df4f5863a24cf51a4d3adcc9633b7ec8d8f9d6ada041a905dd32b8cb2",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 35
+          },
+          {
+            "id": "mobile-T",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "0a9b38a0c63cd6c7ecb700e2e7d2fbdc8318fa94f1cd9d26da49caf81822184a",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 10
+          },
+          {
+            "id": "mobile-M",
+            "family": "mobile-support-and-retained-load",
+            "won": false,
+            "actions": 96,
+            "reason": "session_action_budget",
+            "digest": "cbe480a5a459c7fbf2914597d464c75ffcd66e7057df085ded2af1d01bf411b7",
+            "novelProbes": 0,
+            "operations": 96,
+            "resets": 0,
+            "undos": 0,
+            "repeats": 17
+          }
+        ]
+      }
+    },
+    "knownWins": [
+      {
+        "id": "gate-WM",
+        "actions": 27
+      },
+      {
+        "id": "platform-WM",
+        "actions": 40
+      }
+    ]
+  },
+  "staticInventory": {
+    "levels": 128,
+    "counts": {
+      "movingRay": 55,
+      "functionalOverlay": 82,
+      "actorHandoff": 96,
+      "resourceRelease": 89,
+      "temporaryDestination": 61,
+      "automaticCascade": 60,
+      "competingDevices": 81,
+      "multiPhaseReturn": 42
+    },
+    "cooccurrenceSignatures": 70,
+    "atLeastThree": 104,
+    "rayResourceCascade": 26
+  }
+}

@@ -1,4 +1,5 @@
-/** Rival positive pressure conditions, evaluated only over witnessed input domains. */
+/** Rival positive conditions, evaluated only over witnessed input domains. */
+import { planContingent } from './contingent-plan.ts';
 export type ConditionMode = 'all' | 'any';
 export type ObservedCondition = { inputs: number; output: boolean; reference: string };
 export type ConditionLaw = { mode: ConditionMode; mask: number; polarity: boolean };
@@ -30,4 +31,24 @@ export function discriminatingConditionProbe(laws: readonly ConditionLaw[], reac
     if (separatesAtLeast && (!best || separatesAtLeast > best.separatesAtLeast)) best = { inputs, separatesAtLeast };
   }
   return best;
+}
+
+/** The caller commits only the first comparison and rebuilds reachability after the return. */
+export function plannedConditionProbe(laws:readonly ConditionLaw[], reachable:readonly number[], maxTests:number) {
+  const inputs=[...new Set(reachable)];
+  if(laws.length<2||!inputs.length||maxTests<2)return;
+  const result=planContingent({
+    rivals:laws.map((_,index)=>({id:String(index),state:{seen:'',tested:[] as number[]}})),
+    observe:state=>state.seen,
+    key:state=>JSON.stringify([state.tested,state.seen]),
+    commands:state=>inputs.filter(input=>!state.tested.includes(input)),
+    advance:({id,state},input)=>({seen:String(conditionOutput(laws[Number(id)]!,input)),
+      tested:[...state.tested,input].sort((a,b)=>a-b)}),
+    resolved:rivals=>rivals.length===1,
+    won:()=>false,
+    lost:()=>false,
+    budget:{commands:Math.min(maxTests,4),states:192},
+  });
+  if(!result.policy)return;
+  return discriminatingConditionProbe(laws,[result.policy.action]);
 }

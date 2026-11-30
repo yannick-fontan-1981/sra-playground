@@ -22,7 +22,8 @@ import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { measureDottedAura, projectAuraSubstrate } from './anchored-aura.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
-import { compatibleConditions, discriminatingConditionProbe, type ObservedCondition } from './condition-composition.ts';
+import { compatibleConditions, discriminatingConditionProbe, plannedConditionProbe, type ObservedCondition } from './condition-composition.ts';
+import { frontierPlan, rememberFrontier, type FrontierMap } from './causal-frontier.ts';
 import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
   type BatteryDecision, type BatteryMemory, type TestInput } from './element-test-battery.ts';
 
@@ -112,6 +113,8 @@ type History = {
   obstruction?: { ink: number; stance: Cell; object: Cell };
   handoffTrial?:string;
   repeatedTransitions?: TransitionMemory;
+  frontierObservations?:FrontierMap;
+  frontierContinuation?:string;
   conditionalGates?:Record<Cell,{ controls:Cell[]; samples:ObservedCondition[] }>;
   transportUsefulness?: EffectUsefulnessMemory;
   cooperativeCoverage?: Coverage;
@@ -160,7 +163,7 @@ type History = {
     observedPhase?:{reference:string;witnesses?:Record<number,PhaseWitness>}};
   relayPurpose?:string;
   materialLoss?:{evidence:string;choice:string;test?:string;route?:string};
-  terminalMovement?:{evidence:string;route:string};
+  terminalMovement?:{evidence:string;route?:string;choice?:string};
   rejectedLossChoices?:string[];
   rejectedLossRoutes?:Record<string,string>;
   objectTrialClasses?:Record<string,string>;
@@ -193,7 +196,8 @@ type Step = { loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; de
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; cargoDestinations?:Cell[];
-  evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean; repeatedEffect?: string[] };
+  evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean; repeatedEffect?: string[];
+  frontierArrival?:string };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
@@ -1900,6 +1904,24 @@ function batteryOffer(scene: Scene, h: History, o: NativeObservation, remaining:
     ? 'restore_reference_for_element_tests' : 'compare_element_responses', evidence:plan.evidence, battery:plan };
 }
 
+function inputFrontier(scene:Scene,h:History,o:NativeObservation,remaining:number,why?:readonly string[]):Offer|undefined {
+  const state=batteryState(o);
+  const inputs=batteryInputs(scene,h,o).map(input=>({...input,informative:input.risk==='manipulation'||input.risk==='unmeasured'}));
+  const states=h.frontierObservations??={};
+  rememberFrontier(states,state,{reference:o.observation_ref,inputs:inputs.map(({command,informative})=>({command,informative}))});
+  if(!why)return;
+  const learned=observedBattery(h);
+  const plan=frontierPlan(states,learned.edges,state,inputs,remaining);
+  if(!plan)return;
+  const next=plan.approach[0];
+  const command=next?.command??plan.trial.command;
+  const step=inputs.find(input=>inputKey(input.command)===inputKey(command))?.step;
+  if(!step)return;
+  return {ink:scene.active.ink,steps:[step],score:0,
+    kind:next?'revisit_to_test_unresolved_effect':'test_unresolved_effect_after_revisit',
+    evidence:[...why,...plan.evidence],...(next?{frontierArrival:next.to}:{})};
+}
+
 function recordBatteryOutcome(h: History, before: Scene, after: Scene, b: NativeObservation, a: NativeObservation,
   action: NativeCommand, decision?: BatteryDecision) {
   if (!h.battery && !decision) return;
@@ -3394,7 +3416,8 @@ function measureCompoundControls(scene:Scene,h:History,o:NativeObservation,remai
         options.push({inputs:current|bit,actor,route});
       }
     }
-    const probe=discriminatingConditionProbe(laws,options.map(option=>option.inputs));
+    const reachable=options.map(option=>option.inputs);
+    const probe=plannedConditionProbe(laws,reachable,remaining)??discriminatingConditionProbe(laws,reachable);
     if(!probe)continue;
     const option=options.filter(option=>option.inputs===probe.inputs)
       .sort((a,b)=>a.route.length-b.route.length)[0]!;
@@ -4289,7 +4312,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       // observed return route preserves the opportunity to make that contact.
       const preflight=!!survey && plannedContact && !surveyDue && survey.battery.returnCommands!==undefined;
       if(preflight)survey.battery.resumeInput=inputKey(usual!.steps[0]!.action);
-      const offer=survey && (surveyDue || preflight) ? survey : usual;
+      const frontierReason=!acquiredPlan&&!pendingSurvey
+        ? (repeated??(h.frontierContinuation===o.observation_ref?[o.observation_ref]:undefined)):undefined;
+      const broader=handoff?inputFrontier(scene,h,o,remaining,frontierReason):undefined;
+      const offer=broader??(survey && (surveyDue || preflight) ? survey : usual);
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const conditionEvidence=offer.steps[0]?.relay?h.relayField?.gates.flatMap(gate=>gate.condition?.evidence??[])??[]:[];
@@ -4435,7 +4461,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         recordBatteryOutcome(h,before,after,b,a,action,p.offer.battery);
       if(a.state==='GAME_OVER' && b.state!=='GAME_OVER'){
         const failedRoute = movementLossRoute(before,step,action);
-        if(failedRoute)h.terminalMovement={evidence:a.observation_ref,route:failedRoute};
+        if(failedRoute||handoff)h.terminalMovement={evidence:a.observation_ref,
+          ...(failedRoute?{route:failedRoute}:{}),...(handoff?{choice:materialChoice(b,action)}:{})};
         return {events:[]};
       }
       if(!after) return {events:[]};
@@ -4596,6 +4623,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(handoff){
         recordRepeatedTransition(h,b,a,action);
         recordCompoundGates(h,before,after,b,a);
+        if(p.offer.frontierArrival===batteryState(a))h.frontierContinuation=a.observation_ref;
+        else delete h.frontierContinuation;
       }
       if(p.offer.kind==='test_observed_object_interaction'&&!p.offer.testsAccessTo?.length&&step.to!==undefined
         &&!step.relay&&h.transfer?.verifiedRoster&&before.actors.length<h.transfer.verifiedRoster.colors.length){
@@ -4899,7 +4928,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(cause===sicObservedGameOver&&h.terminalMovement){
         return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
           ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
-          rejectedLossRoutes:{...h.rejectedLossRoutes,[h.terminalMovement.route]:h.terminalMovement.evidence}};
+          rejectedLossRoutes:{...h.rejectedLossRoutes,...(h.terminalMovement.route?{[h.terminalMovement.route]:h.terminalMovement.evidence}:{})},
+          rejectedLossChoices:[...new Set([...(h.rejectedLossChoices??[]),...(h.terminalMovement.choice?[h.terminalMovement.choice]:[])])]};
       }
       if(cause===sicObservedUnplannedMaterialLoss&&h.materialLoss){
         return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
