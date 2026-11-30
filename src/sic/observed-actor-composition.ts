@@ -747,6 +747,18 @@ function spotGateFramedRoster(o: NativeObservation, rows: NativeRows): Shape | u
   return proposals.length===1?proposals[0]:undefined;
 }
 
+function rebindGateFramedRoster(o:NativeObservation,rows:NativeRows,partial:Shape,
+  transfer:RoleTransfer|undefined):Shape|undefined {
+  const colors=transfer?.verifiedRoster?.colors;
+  if(!transfer||!colors||colors.length<=partial.inks.length||!compatibleRoles(o,transfer))return;
+  const visible=spotGateFramedRoster(o,rows);
+  if(!visible||visible.inks.length!==colors.length||visible.pitch!==partial.pitch
+    ||visible.mask.join(',')!==partial.mask.join(',')||visible.phase.join(',')!==partial.phase.join(',')
+    ||!partial.inks.every(ink=>visible.inks.includes(ink)))return;
+  if(!visible.inks.every(ink=>colors.includes(color(o,ink))))return;
+  return visible;
+}
+
 function spotSoloDestination(o: NativeObservation, rows: NativeRows): {shape:Shape;goalInk:number}|undefined {
   if(!o.available_action_refs.includes('ACTION6')||o.available_action_refs.length<5)return;
   const pitch=3, mask=[1,3,4,5,7], backing=backingColor(rows);
@@ -4831,6 +4843,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       let shape=h.shape??(h.transfer
         ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
         : spotSelectableRoster(o,rows,true)??spotSelectableRoster(o,rows,false));
+      if(!h.shape&&shape)shape=rebindGateFramedRoster(o,rows,shape,h.transfer)??shape;
       shape??=spotGateFramedRoster(o,rows);
       if(!shape&&!h.transfer){
         const solo=spotSoloDestination(o,rows);
