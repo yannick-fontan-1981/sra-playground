@@ -1,0 +1,22 @@
+{
+  "reference": "91909edf",
+  "engine": "369f4dafd971cf0ebdf1dd2bbf2d7ece60f3ddb1",
+  "budget": {"actions": 96, "activeTimeMs": 180000, "source": "matched_comparison"},
+  "native": [
+    {"id": "temporary-M", "family": "ray-and-temporary-support", "won": true, "actions": 29, "reason": "target_levels_completed", "supportEvidence": {"pixel_mechanism_confirmed": 1, "pixel_support_revalidated": 2}, "digest": "c48692373977203276db1e1036c85285edbb3514dd817dcfe17828fe605ea357", "novelProbes": 0, "operations": 29, "resets": 0, "undos": 0, "repeats": 0},
+    {"id": "piston-M", "family": "ray-and-piston-cascade", "won": false, "actions": 96, "reason": "session_action_budget", "supportEvidence": {"pixel_mechanism_confirmed": 1, "conditional_crossing_verified": 5, "conditional_crossing_refuted": 2}, "digest": "8ed7e55ca2de2455edbc9a011de02cafb90e718f8226645a081b9a6436ed30cd", "novelProbes": 10, "operations": 96, "resets": 0, "undos": 0, "repeats": 49},
+    {"id": "temporary-Z", "family": "ray-and-temporary-support", "won": true, "actions": 31, "reason": "target_levels_completed", "supportEvidence": {"pixel_mechanism_confirmed": 1, "pixel_support_revalidated": 3}, "digest": "5225ba5700d9c94e461d6cb70de486aa06a465eebceb4d9d67d9b9daf9b03c05", "novelProbes": 0, "operations": 31, "resets": 0, "undos": 0, "repeats": 0},
+    {"id": "piston-Z", "family": "ray-and-piston-cascade", "won": false, "actions": 96, "reason": "session_action_budget", "supportEvidence": {"pixel_mechanism_confirmed": 1, "conditional_crossing_verified": 2, "conditional_crossing_refuted": 1}, "digest": "e65639fe02c26d3e0107f66878db22f344f3416a942ccd35dd04f34bdbcdb881", "novelProbes": 9, "operations": 96, "resets": 0, "undos": 0, "repeats": 55},
+    {"id": "temporary-W", "family": "ray-and-temporary-support", "won": false, "actions": 94, "reason": null, "supportEvidence": {"conditional_crossing_verified": 9, "conditional_crossing_refuted": 2, "pixel_mechanism_confirmed": 1, "pixel_support_revalidated": 1}, "digest": "b0cad058319491e03b87cf1317ae15da94802f7b640aaac5b8aa583f4c079010", "novelProbes": 0, "operations": 96, "resets": 2, "undos": 0, "repeats": 28},
+    {"id": "piston-W", "family": "ray-and-piston-cascade", "won": false, "actions": 93, "reason": null, "supportEvidence": {}, "digest": "64a83af157b1a9373a8af324d61d26922b83f18818df76f9e205b0754a3d58b8", "novelProbes": 0, "operations": 96, "resets": 3, "undos": 0, "repeats": 58},
+    {"id": "mobile-W", "family": "mobile-support-and-retained-load", "won": true, "actions": 31, "reason": "target_levels_completed", "supportEvidence": {"pixel_mechanism_confirmed": 1, "conditional_crossing_verified": 10}, "digest": "085b57e35bd1003ff0b28e18c85ceb377e5449dd7316bcdcb4fd1e181e245779", "novelProbes": 0, "operations": 31, "resets": 0, "undos": 0, "repeats": 0},
+    {"id": "mobile-T", "family": "mobile-support-and-retained-load", "won": false, "actions": 96, "reason": "session_action_budget", "supportEvidence": {"pixel_mechanism_confirmed": 4, "conditional_crossing_verified": 33, "conditional_crossing_refuted": 15}, "digest": "b94ba08b978f82fcc9a7d74239496bd5b5a8a005b2bfc454f1edec26eb561a4b", "novelProbes": 0, "operations": 96, "resets": 0, "undos": 0, "repeats": 5},
+    {"id": "mobile-M", "family": "mobile-support-and-retained-load", "won": true, "actions": 29, "reason": "target_levels_completed", "supportEvidence": {"pixel_mechanism_confirmed": 1, "conditional_crossing_verified": 10}, "digest": "ccd00f6f0afaa4988611bede20ddb4e8d807ade8586faeee702757ffed6d7ef6", "novelProbes": 0, "operations": 29, "resets": 0, "undos": 0, "repeats": 0}
+  ],
+  "simpleContinuity": [
+    {"id": "pivot-M", "won": true, "gestures": 35, "trace": "208bcc01916628ff92de1e9d4a227e9a4625fa08f4b7b8dd68992e5044822947"},
+    {"id": "binding-M", "won": true, "gestures": 35, "trace": "ca9f3120cf81abdbe0578b33f39a0e225b64b25a055c00a4847411d0d917f5da"},
+    {"id": "support-W", "won": true, "gestures": 12, "trace": "8fd764a9280bbbb54b79cd2bbee56b75e52367b0260ab6a707cf81201f414846"},
+    {"id": "support-T", "won": true, "gestures": 12, "trace": "863cc1f9c1ea990cee8cb8508dc2c32e7cc80780633621a3ad467956f05a260b"}
+  ]
+}
