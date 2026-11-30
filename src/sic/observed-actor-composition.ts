@@ -38,7 +38,12 @@ type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floo
 type HeldPassenger = { ink: number; landing: Cell; exit: Cell };
 type WeightedArrival = { passenger:number; origin:Cell; landing:Cell; exit:Cell; accent:number;
   controls:({cell:Cell; imprint:string}|{cell:Cell; holder:number})[]; evidence:string[]; trials:string[] };
-type WeightedCrossing = { gate:Cell; controls:{cell:Cell;imprint:string}[] };
+type PressurePlatformMark = {medium:number;accent:number;frame:number;active:boolean};
+type SurfaceProgress = { passenger:number; safe:Cell; cargo:Cell; imprint:string; actor:number; actorCell:Cell;
+  before:string; after:string };
+type PlatformPassage = {actor:number; witness:WeightedCrossing; before:string; after:string};
+type WeightedCrossing = { gate:Cell; controls:{cell:Cell;imprint:string}[];
+  platform?:PressurePlatformMark; holders?:{cell:Cell;ink:number}[] };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string;
@@ -124,6 +129,9 @@ type History = {
   pixelTrials?: string[];
   layeredPressure?: LayeredPressure;
   weightedArrival?:WeightedArrival;
+  surfaceProgress?:SurfaceProgress;
+  pressurePlatforms?:Record<Cell,PressurePlatformMark>;
+  weightedPlatforms?:Record<Cell,PlatformPassage>;
   weightedPassages?: Record<Cell,{ actor:number; controls:Cell[]; capacity:number; before:string; after:string }>;
   loadHeldGate?: LoadHeldGate;
   detachedStroke?: DetachedStroke;
@@ -205,6 +213,7 @@ type History = {
 type ReflectorOnControl = { accent: number; arms: Point[] };
 type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boolean; plate: boolean;
   mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null;
+  pressurePlatform?:PressurePlatformMark;
   reflectorOnControl?: ReflectorOnControl; supportUnderReflector?:string };
 type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[];
   destinationGroups:Cell[][]; destinationsByInk?:Record<number,Cell>; provisionalGoals?:true; layeredPressure?: LayeredPressure };
@@ -224,7 +233,7 @@ type CrossingPrediction = {
   gates:{cell:Cell;open:boolean}[];
   platforms:{cell:Cell;medium:number;accent:number;frame:number;active:boolean}[];
 };
-type Step = { pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advanceSurfaceLoad?:{from:Cell;to:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
@@ -655,6 +664,21 @@ function gatePigments(rows: NativeRows, pitch: number, phase: Point, floor: numb
   return gates;
 }
 
+function inactivePressurePlatforms(rows:NativeRows,shape:Shape,h:History){
+  const {pitch,phase,floor,backing}=shape;
+  const sites:Record<Cell,PressurePlatformMark>={};
+  const knownAccents=new Set(Object.values(h.switches));
+  if(!knownAccents.size)return sites;
+  for(let y=phase[1];y+pitch<=rows.length;y+=pitch)for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
+    const pixels=readTile(rows,x,y,pitch),medium=pixels[1]!,accent=pixels[Math.floor(pixels.length/2)]!;
+    if(pixels[0]===floor||pixels[0]===backing||medium===floor||medium===backing
+      ||!knownAccents.has(accent)||accent===pixels[0]||accent===medium)continue;
+    const glyph=platformGlyph({pixels,preview:false},pitch,medium,accent);
+    if(glyph&&!glyph.active)sites[key([(x-phase[0])/pitch,(y-phase[1])/pitch])]={medium,...glyph};
+  }
+  return sites;
+}
+
 function occupiedControl(pixels: number[], mask: number[], pitch: number, floor: number,
   gates: readonly { frame: number; accent: number }[]) {
   const corners = [0, pitch - 1, pixels.length - pitch, pixels.length - 1];
@@ -941,6 +965,8 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   const mid = Math.floor(pitch*pitch/2);
   const pressureCorners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
   let pigments: ReturnType<typeof gatePigments> | undefined;
+  const platforms={...history.pressurePlatforms,...inactivePressurePlatforms(rows,shape,history)};
+  const platformPigments=Object.values(platforms);
   const aura=shape.dottedAura?selectedAura(rows,shape):undefined;
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), raw=readTile(rows,x,y,pitch);
@@ -957,7 +983,7 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     const candidate = !ordinaryBody ? motif(pixels, mask, floor) : null;
     const layer=history.layeredPressure;
     const control = candidate && inks.includes(candidate.ink)
-      ? occupiedControl(pixels, mask, pitch, floor, layer?.control===cell?[layer]:(pigments ??= gatePigments(rows, pitch, phase, floor))) : undefined;
+      ? occupiedControl(pixels, mask, pitch, floor, layer?.control===cell?[layer]:(pigments ??= [...gatePigments(rows, pitch, phase, floor),...platformPigments])) : undefined;
     // Selection can repaint the rim of a peer without changing its body.
     // Bind that rim to the uniquely selected actor before accepting the peer.
     const rimOwner=overlayOwners&&candidate&&candidate.marker===null&&inks.includes(candidate.ink)
@@ -997,13 +1023,17 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
       && pixels.filter((_,i)=>!mask.includes(i)).every(value=>value===floor);
     const gateProjection=!!history.gates[cell]&&history.projectionInk!==undefined&&mask.every(index=>pixels[index]===history.projectionInk);
     const preview=overlay||gateProjection||!!(body && !inks.includes(body.ink) && body.marker===null && (body.floor===floor||history.goals.includes(cell)));
+    const cue=platforms[cell], platform=cue&&(!body||!inks.includes(body.ink))?platformGlyph({pixels,preview},pitch,cue.medium,cue.accent,cue.frame):undefined;
+    const pressurePlatform=cue&&platform?{...cue,...platform}:undefined;
     const gateGlyph=history.gateGlyphs?.[cell], glyph=gateGlyph&&pixels.join(',');
-    const gate=gateMark(pixels,pitch,floor)??(gateGlyph&&(glyph===gateGlyph.closed||glyph===gateGlyph.open)
+    const gate=pressurePlatform?null:gateMark(pixels,pitch,floor)??(gateGlyph&&(glyph===gateGlyph.closed||glyph===gateGlyph.open)
       ?{accent:gateGlyph.accent,open:glyph===gateGlyph.open}:null);
     const retainedCarrier=history.loadHeldGate?.control===cell&&history.loadHeldGate?.weight===pixels.join(',');
     tiles.set(cell,{pixels,uniform,
-      passable:gate?gate.open:onBoard>=Math.ceil(pixels.length/2)||preview||plate||!!control,object:!!retainedCarrier||object&&!gateGlyph&&!mirror,plate,mirror,preview,gate,
-      plateAccent:reflectorOnControl?.accent??control?.accent??(plate?pixels[mid]!:null),
+      passable:pressurePlatform?pressurePlatform.active:gate?gate.open:onBoard>=Math.ceil(pixels.length/2)||preview||plate||!!control,
+      object:!pressurePlatform&&(!!retainedCarrier||object&&!gateGlyph&&!mirror),plate,mirror,preview,gate,
+      plateAccent:pressurePlatform?null:reflectorOnControl?.accent??control?.accent??(plate?pixels[mid]!:null),
+      ...(pressurePlatform?{pressurePlatform}:{}),
       ...(reflectorOnControl?{reflectorOnControl}:{}),...(supportReflector&&support?{supportUnderReflector:support}:{})});
     const outline = edge.every(value => value===edge[0]) && edge[0]!==floor && pixels[mid]===floor;
     if ((uniform||outline) && pixels[0]!==floor && pixels[0]!==shape.backing) {
@@ -1044,11 +1074,11 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     :!previousTypedBindingLost&&history.goals.length?history.goals:candidateGoals.length===1?candidateGoals[0]!
     :visibleGroups.length===1?visibleGroups[0]!:[];
   const destinationGroups=destinationsByInk?[goals]:!previousTypedBindingLost&&history.destinationGroups?history.destinationGroups:visibleGroups;
-  const gateMarks=[...tiles.values()].filter(tile=>tile.gate&&!tile.gate.open)
-    .map(tile=>({frame:tile.pixels[0]!,accent:tile.gate!.accent}));
+  const gateMarks=[...[...tiles.values()].filter(tile=>tile.gate&&!tile.gate.open)
+    .map(tile=>({frame:tile.pixels[0]!,accent:tile.gate!.accent})),...platformPigments];
   const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
   for(const [cell,tile] of tiles){
-    if(tile.uniform||tile.plate||tile.gate||tile.preview||tile.mirror||actors.some(actor=>actor.cell===cell))continue;
+    if(tile.uniform||tile.plate||tile.gate||tile.pressurePlatform||tile.preview||tile.mirror||actors.some(actor=>actor.cell===cell))continue;
     const pigments=corners.map(i=>tile.pixels[i]!);
     const match=gateMarks.find(({frame,accent})=>accent!==frame&&pigments.filter(ink=>ink===frame).length===3&&pigments.includes(accent));
     if(match)tile.plateAccent=match.accent;
@@ -1813,7 +1843,13 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
   const accents=new Set(controls.filter(site=>!pressureHeld(before,site)).map(site=>h.switches[site]));
   const gates=[...before.tiles].filter(([site,tile])=>tile.gate?.open===false
     &&accents.has(tile.gate.accent)&&after.tiles.get(site)?.gate?.open);
-  if(!controls.length||(!gates.length&&!displaced.length)||!h.shape)return;
+  const platforms=[...after.tiles].flatMap(([cell,tile])=>{
+    const platform=tile.pressurePlatform, prior=before.tiles.get(cell)?.pressurePlatform;
+    return platform?.active&&prior?.active===false&&accents.has(platform.accent)
+      &&platform.accent===prior.accent&&platform.frame===prior.frame&&platform.medium===prior.medium
+      ?[{cell,platform}]:[];
+  });
+  if(!controls.length||(!gates.length&&!displaced.length&&!platforms.length)||!h.shape)return;
   let cargo=after.active.cell;
   const arrivals=new Set<Cell>();
   while(before.tiles.get(cargo)?.object){
@@ -1826,6 +1862,16 @@ function recordWeightedOpening(h:History,before:Scene,after:Scene,b:NativeObserv
   if(displaced.length){
     if(displaced.length===1)recordWeightedArrival(h,before,after,b,a,displaced[0]!,controls,accents);
     return;
+  }
+  for(const {cell,platform} of platforms){
+    const sites=after.plates.filter(site=>h.switches[site]===platform.accent);
+    const eachHeld=sites.every(site=>pressureHeld(after,site));
+    if(!eachHeld||!sites.some(site=>arrivals.has(site)))continue;
+    const holders=after.actors.filter(holder=>sites.includes(holder.cell)).map(({cell,ink})=>({cell,ink}));
+    const heldLoads=sites.filter(site=>!holders.some(holder=>holder.cell===site))
+      .map(site=>({cell:site,imprint:tileKey(after.tiles.get(site))}));
+    (h.weightedPlatforms??={})[cell]={actor:actor.ink,before:b.observation_ref,after:a.observation_ref,
+      witness:{gate:cell,controls:heldLoads,platform,holders}};
   }
   for(const [gate,tile] of gates){
     const marks=controls.filter(site=>h.switches[site]===tile.gate!.accent);
@@ -1892,18 +1938,63 @@ function consumeWeightedArrival(scene:Scene,h:History,o:NativeObservation):Offer
 }
 
 function weightedCrossingStillHeld(scene:Scene,witness:WeightedCrossing,coveredBy?:number) {
-  const gate=scene.tiles.get(witness.gate)?.gate;
+  const tile=scene.tiles.get(witness.gate), gate=tile?.gate;
   const covered=gate===null&&coveredBy!==undefined
     &&scene.actors.some(actor=>actor.ink===coveredBy&&actor.cell===witness.gate);
-  return (gate?.open===true||covered)
-    &&witness.controls.every(control=>tileKey(scene.tiles.get(control.cell))===control.imprint);
+  const cue=tile?.pressurePlatform, known=witness.platform;
+  const open=known?(cue?cue.active&&cue.accent===known.accent&&cue.frame===known.frame&&cue.medium===known.medium:covered)
+    :gate?.open===true||covered;
+  return open&&witness.controls.every(control=>tileKey(scene.tiles.get(control.cell))===control.imprint)
+    &&(!witness.holders||witness.holders.every(holder=>scene.actors.some(actor=>actor.ink===holder.ink&&actor.cell===holder.cell)));
+}
+
+function advanceLoadAfterSurface(scene:Scene,h:History,o:NativeObservation):Offer|undefined{
+  const progress=h.surfaceProgress;
+  if(!progress)return;
+  const peer=scene.actors.find(actor=>actor.ink===progress.passenger);
+  const actor=scene.actors.find(actor=>actor.ink===progress.actor);
+  if(peer?.cell!==progress.safe||actor?.cell!==progress.actorCell||!portable(scene.tiles.get(progress.cargo))
+    ||tileKey(scene.tiles.get(progress.cargo))!==progress.imprint){
+    delete h.surfaceProgress;
+    return;
+  }
+  const [blocked,...other]=cardinal.flatMap(axis=>{
+    const cell=next(peer.cell,axis), gate=scene.tiles.get(cell)?.gate;
+    return gate?.open===false?[gate]:[];
+  });
+  if(!blocked||other.length)return;
+  const direction=observedDirections(h,actor.ink).find(candidate=>next(actor.cell,candidate.axis)===progress.cargo);
+  if(!direction)return;
+  const targets=scene.plates.filter(site=>h.switches[site]===blocked.accent&&!pressureHeld(scene,site));
+  const empty=(cell:Cell)=>{
+    const tile=scene.tiles.get(cell);
+    return tile?.passable===true&&!tile.gate&&!tile.pressurePlatform&&!tile.object&&!tile.mirror
+      &&!scene.actors.some(other=>other.cell===cell);
+  };
+  const options=targets.filter(target=>{
+    const span=distance(progress.cargo,target);
+    return span>0&&Array.from({length:span},(_,i)=>next(progress.cargo,[direction.axis[0]*(i+1),direction.axis[1]*(i+1)]))
+      .every((cell,index)=>empty(cell)&&(index!==span-1||cell===target));
+  });
+  if(options.length!==1)return;
+  const roster=scene.actors.filter(other=>other.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
+  const from=progress.cargo,to=next(from,direction.axis),loads=loadCells(scene);
+  const step:Step=scene.active.ink===actor.ink?
+    {action:command(direction.action),actor:actor.ink,from:actor.cell,to:from,tile:tileKey(scene.tiles.get(from)),
+      loads:{from:loads,to:loads.map(cell=>cell===from?to:cell).sort()},advanceSurfaceLoad:{from,to}}:actorSwitch(scene,h,actor);
+  if(!o.available_action_refs.includes(step.action.action_ref))return;
+  return {kind:'reuse_load_after_confirmed_surface',ink:actor.ink,target:options[0]!,score:1050,
+    steps:[{...step,roster}],evidence:[progress.before,progress.after,o.observation_ref]};
 }
 
 function consumeWeightedCrossing(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
-  if(!h.weightedPassages||scene.provisionalGoals||scene.goals.length<2)return;
-  for(const [gate,proof] of Object.entries(h.weightedPassages)){
-    if(!proof.controls.length||!proof.controls.every(cell=>scene.tiles.get(cell)?.object))continue;
-    const witness={gate,controls:proof.controls.map(cell=>({cell,imprint:tileKey(scene.tiles.get(cell))}))};
+  if((!h.weightedPassages&&!h.weightedPlatforms)||scene.provisionalGoals||scene.goals.length<2)return;
+  const passages:PlatformPassage[]=Object.entries(h.weightedPassages??{}).flatMap(([gate,proof])=>
+    proof.controls.length&&proof.controls.every(cell=>scene.tiles.get(cell)?.object)
+      ?[{...proof,witness:{gate,controls:proof.controls.map(cell=>({cell,imprint:tileKey(scene.tiles.get(cell))}))}}]:[]);
+  passages.push(...Object.values(h.weightedPlatforms??{}));
+  for(const proof of passages){
+    const witness=proof.witness, gate=witness.gate;
     if(!weightedCrossingStillHeld(scene,witness))continue;
     // Analyze which regions are separated by this gate even with other
     // visible gates open. The dispatched route still uses measured terrain.
@@ -1930,7 +2021,8 @@ function consumeWeightedCrossing(scene:Scene,h:History,o:NativeObservation,remai
       if(!selected&&!o.available_action_refs.includes('ACTION6')||route.path.length+Number(!selected)>remaining)continue;
       const roster=scene.actors.filter(actor=>actor.ink!==scene.active.ink).map(({ink,cell})=>({ink,cell}));
       const steps=selected?route.path:[actorSwitch(scene,h,peer)];
-      return {kind:'consume_opening_held_by_observed_load',ink:peer.ink,score:1040,target:route.cell,
+      return {kind:witness.platform?'consume_surface_held_by_observed_load':'consume_opening_held_by_observed_load',
+        ink:peer.ink,score:1040,target:route.cell,
         steps:steps.map(step=>({...step,roster,weightedCrossing:witness})),
         evidence:[proof.before,proof.after,o.observation_ref]};
     }
@@ -5010,6 +5102,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const shades=new Set(scene.goals.map(cell=>scene.tiles.get(cell)!.pixels[0]!));
         if(shades.size===1)h.transfer.goalColor=color(o,[...shades][0]!);
       }
+      for(const [cell,tile] of scene.tiles)if(tile.pressurePlatform&&!tile.pressurePlatform.active)
+        (h.pressurePlatforms??={})[cell]=tile.pressurePlatform;
       h.plates=scene.plates;
       const holdProof=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
       if(holdProof&&remaining>0)return proposed(o,holdProof,holdProof.steps,[o.observation_ref,...holdProof.evidence??[]]);
@@ -5020,6 +5114,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(tile.plateAccent!==null)h.switches[cell]=tile.plateAccent;
       }
       traceSimilarPressureMarks(scene,h,o);
+      for(const [cell,tile] of scene.tiles)if(tile.pressurePlatform&&!tile.pressurePlatform.active)
+        (h.pressurePlatforms??={})[cell]=tile.pressurePlatform;
       h.plates=scene.plates;
       if(!h.hydraulic&&!h.maskedPressureCandidates?.length&&scene.actors.length>1&&h.trigger&&h.transfer?.support&&h.transfer.gateReaction){
         const observed=observedPlatforms(scene,h,o);
@@ -5100,6 +5196,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const heldArrival=continueHeldArrival(scene,h,o);
       const sharedPress=!heldArrival?sharedPressOffer(scene,h,o):undefined;
       const weightedArrival=consumeWeightedArrival(scene,h,o);
+      const surfaceProgress=advanceLoadAfterSurface(scene,h,o);
       const weightedCrossing=!heldArrival&&!sharedPress?consumeWeightedCrossing(scene,h,o,remaining):undefined;
       const accessTrial=testPassageActor(scene,h);
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
@@ -5134,7 +5231,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
       const continuing=h.detachedControlOutput?.continuation?.at===o.observation_ref||!!h.detachedControlOutput?.finished?.confirmed;
       const question=!gateTrial&&!phaseTrial&&(!planned||continuing)?(await finishDetachedAccess(scene,h,o,remaining,execution)??await prepareDetachedPayload(scene,h,o,remaining,execution)??await proposeDetachedControlQuestion(scene,h,o,remaining,execution)):undefined;
-      const choices=[weightedArrival,heldArrival,sharedPress,weightedCrossing,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const choices=[weightedArrival,heldArrival,sharedPress,surfaceProgress,weightedCrossing,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
@@ -5148,7 +5245,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(surfaceProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -5338,6 +5435,25 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[]};
+      const crossed=step.weightedCrossing, passage=crossed?.platform&&h.weightedPlatforms?.[crossed.gate];
+      if(passage&&after&&step.from===crossed!.gate&&step.to&&step.to!==crossed!.gate
+        &&after.actors.some(actor=>actor.ink===step.actor&&actor.cell===step.to)
+        &&weightedCrossingStillHeld(after,crossed!)&&crossed!.controls.length===1){
+        const carrier=after.actors.find(actor=>actor.ink===passage.actor);
+        if(carrier)h.surfaceProgress={passenger:step.actor,safe:step.to,actor:carrier.ink,actorCell:carrier.cell,
+          cargo:crossed!.controls[0]!.cell,imprint:crossed!.controls[0]!.imprint,before:passage.after,after:a.observation_ref};
+      }
+      if(step.advanceSurfaceLoad&&h.surfaceProgress){
+        const progress=h.surfaceProgress;
+        const {from,to}=step.advanceSurfaceLoad;
+        if(after&&after.active.ink===progress.actor&&after.active.cell===from
+          &&portable(after.tiles.get(to))&&after.actors.some(actor=>actor.ink===progress.passenger&&actor.cell===progress.safe)){
+          progress.actorCell=from;
+          progress.cargo=to;
+          progress.imprint=tileKey(after.tiles.get(to));
+          progress.after=a.observation_ref;
+        }else delete h.surfaceProgress;
+      }
       if(h.weightedArrival&&p.offer.kind==='consume_arrival_held_by_observed_load'&&p.offer.test)
         h.weightedArrival.trials.push(p.offer.test);
       if(h.heldArrival&&p.offer.test&&(p.offer.kind==='consume_observed_held_arrival'||p.offer.kind==='finish_after_consumed_held_arrival'))
