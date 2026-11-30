@@ -1,0 +1,187 @@
+{
+  "engine": "97c886b17762549ff350932652124d3ead74c60e",
+  "targetExecutions": 0,
+  "rosters": {
+    "trio19-bard": [
+      "bard",
+      "warrior",
+      "wizard"
+    ],
+    "quartet23-left-reflected": [
+      "bard",
+      "merchant",
+      "warrior",
+      "wizard"
+    ],
+    "quartet25-aura": [
+      "bard",
+      "thief",
+      "warrior",
+      "wizard"
+    ],
+    "stationary-holder": [
+      "bard",
+      "warrior",
+      "wizard"
+    ],
+    "two-passengers": [
+      "bard",
+      "warrior",
+      "wizard"
+    ]
+  },
+  "receipts": [
+    {
+      "fixture": "trio19-bard",
+      "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+      "reference": "97c886b17762549ff350932652124d3ead74c60e",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 70000,
+        "source": "matched_comparison"
+      },
+      "won": true,
+      "operations": 15,
+      "recoveries": 0,
+      "trace": "81882b702376ae06d96f798c0c52b47a92f9c1bd21f220cda77fd93fd9b9f054",
+      "reason": "target_levels_completed"
+    },
+    {
+      "fixture": "quartet23-left-reflected",
+      "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+      "reference": "97c886b17762549ff350932652124d3ead74c60e",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 70000,
+        "source": "matched_comparison"
+      },
+      "won": true,
+      "operations": 21,
+      "recoveries": 0,
+      "trace": "d910eee51ecfd8af2ee2044ff9160679696eadef17295bd4eace5fc7deac0755",
+      "reason": "target_levels_completed"
+    },
+    {
+      "fixture": "quartet25-aura",
+      "seal": "5f1136079633957814083b79b12f895bf6c209a4850559cc9216eb49badce419",
+      "reference": "97c886b17762549ff350932652124d3ead74c60e",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 70000,
+        "source": "matched_comparison"
+      },
+      "won": true,
+      "operations": 18,
+      "recoveries": 0,
+      "trace": "5f917ae8ef73ae88531364bc4a748845c50ee11320f48cbea6d6e3355b2952e0",
+      "reason": "target_levels_completed"
+    },
+    {
+      "fixture": "stationary-holder",
+      "reference": "97c886b17762549ff350932652124d3ead74c60e",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 70000,
+        "source": "matched_comparison"
+      },
+      "roles": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "seal": "aae45e0f57473a791cb789b0e2193040ccedc918502bb82124b581916e09ce2a",
+      "won": false,
+      "operations": 80,
+      "trace": "36d303e52aa9712eb42510970d70934afb6fc2b4125c6d19b5ec8d5e63327127",
+      "reason": "session_action_budget",
+      "physical": {
+        "loadTransported": true,
+        "stationaryWizardRequired": true,
+        "blockedWhenReleasedEarly": true,
+        "complete": true
+      }
+    },
+    {
+      "fixture": "two-passengers",
+      "reference": "97c886b17762549ff350932652124d3ead74c60e",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 70000,
+        "source": "matched_comparison"
+      },
+      "roles": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "seal": "f37bfcf76e44752e942ec4940b7479eae54711bed07bf0fed7e7fb772082086e",
+      "won": true,
+      "operations": 49,
+      "trace": "299413ee7acd440de3954431f1d1fb0427331df5958d783772ef667153b6ca36",
+      "reason": "target_levels_completed",
+      "physical": {
+        "loadTransported": true,
+        "stationaryWizardRequired": false,
+        "blockedWhenReleasedEarly": true,
+        "complete": true
+      }
+    }
+  ],
+  "reference": "bad0d9b43ebc7a3e94c5c74617b402be68ed4218",
+  "comparison": [
+    {
+      "fixture": "stationary-holder",
+      "reference": "bad0d9b43ebc7a3e94c5c74617b402be68ed4218",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 70000,
+        "source": "matched_comparison"
+      },
+      "roles": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "seal": "aae45e0f57473a791cb789b0e2193040ccedc918502bb82124b581916e09ce2a",
+      "won": false,
+      "operations": 80,
+      "trace": "36d303e52aa9712eb42510970d70934afb6fc2b4125c6d19b5ec8d5e63327127",
+      "reason": "session_action_budget",
+      "physical": {
+        "loadTransported": true,
+        "stationaryWizardRequired": true,
+        "blockedWhenReleasedEarly": true,
+        "complete": true
+      }
+    },
+    {
+      "fixture": "two-passengers",
+      "reference": "bad0d9b43ebc7a3e94c5c74617b402be68ed4218",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 70000,
+        "source": "matched_comparison"
+      },
+      "roles": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "engineRules": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "seal": "f37bfcf76e44752e942ec4940b7479eae54711bed07bf0fed7e7fb772082086e",
+      "won": true,
+      "operations": 49,
+      "trace": "299413ee7acd440de3954431f1d1fb0427331df5958d783772ef667153b6ca36",
+      "reason": "target_levels_completed",
+      "physical": {
+        "loadTransported": true,
+        "stationaryWizardRequired": false,
+        "blockedWhenReleasedEarly": true,
+        "complete": true
+      }
+    }
+  ]
+}

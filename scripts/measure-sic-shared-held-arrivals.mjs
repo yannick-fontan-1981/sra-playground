@@ -4,8 +4,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { linkedSpec, mirrorLinkedSpec, programAt } from './sic-linked-cascade-worlds.mjs';
 import { executePublicWorld, loadNative } from './sic-public-world-replay.mjs';
 import { openSyntheticWorld, originalRuleKernel, roleGlyph } from './sic-source-rule-kernels.mjs';
+import { checkpoints } from './sic-ordered-checkpoints.mjs';
 
-const [mode, output, sealFile, caseId, reference] = process.argv.slice(2);
+const [mode, output, sealFile, caseId, reference, profilePath] = process.argv.slice(2);
 assert.ok(output && ['seal', 'native', 'course', 'cold'].includes(mode));
 const budget = { actions: 80, activeTimeMs: 70000, source: 'matched_comparison' };
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -193,6 +194,11 @@ if (mode === 'seal') {
     operations: result.operations, recoveries: result.recoveries.length, trace: result.trace, reason: result.reason, trail,
     ...(mode==='cold'?{cold:{seed:activeEntry.seed,side:activeEntry.side,mirror:activeEntry.mirror}}:{}) };
   await save(receipt);
+  if(profilePath&&result.won){
+    const observerCore={...core,renderWorld:(world,state)=>recolor(core.renderWorld(world,state))};
+    const {states}=checkpoints(observerCore,model,result.issued,result.recoveries);
+    await writeFile(profilePath,JSON.stringify({receipt,states})+'\n');
+  }
   console.log(JSON.stringify({ fixture: caseId, won: result.won, operations: result.operations, reason: result.reason,
     maximumArrivals: Math.max(0,...trail.map(step => step.arrivals)), maximumConsumed: Math.max(0,...trail.map(step => step.consumed)) }));
 }

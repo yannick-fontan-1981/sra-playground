@@ -1,0 +1,1052 @@
+{
+  "scope": "typescript_definition_ast_only",
+  "officialExecutions": 0,
+  "summary": {
+    "levels": 72,
+    "byActorCount": {
+      "1": 41,
+      "2": 31
+    },
+    "features": {
+      "circuits": 37,
+      "gates": 35,
+      "platforms": 8,
+      "mirrors": 33,
+      "legacyDoor": 25,
+      "water": 56,
+      "cargo": 65
+    }
+  },
+  "sets": [
+    {
+      "game": "SS01",
+      "source": "src/games/sinking-star/levels.ts",
+      "sourceSha256": "cde2320bab171fb5570c3b3badb2caa74519d0407a2ec4d1887a2996b9ebda84",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "merchant"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": false
+        },
+        {
+          "level": 2,
+          "roles": [
+            "merchant"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": false
+        },
+        {
+          "level": 3,
+          "roles": [
+            "merchant"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": false
+        },
+        {
+          "level": 4,
+          "roles": [
+            "merchant"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": false
+        },
+        {
+          "level": 5,
+          "roles": [
+            "merchant"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "merchant"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "merchant"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "merchant"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        }
+      ]
+    },
+    {
+      "game": "SS02",
+      "source": "experiments/sinking-star-ss02/src/levels.ts",
+      "sourceSha256": "e4aad01d6397e646ee1d06b9318e2e01b305dbf743f906aa93adbe5cd50c6776",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 2,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 3,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 4,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 5,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        }
+      ]
+    },
+    {
+      "game": "SS03",
+      "source": "experiments/sinking-star-ss03/src/levels.ts",
+      "sourceSha256": "c09866228e44d2e5e6326fc0322b284336ba8e487f0104fd2b5073ae53a47024",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "thief"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 2,
+          "roles": [
+            "thief"
+          ],
+          "circuits": 2,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 3,
+          "roles": [
+            "thief"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 4,
+          "roles": [
+            "thief"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 5,
+          "roles": [
+            "thief"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "thief"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "thief"
+          ],
+          "circuits": 3,
+          "gates": 3,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "thief"
+          ],
+          "circuits": 2,
+          "gates": 3,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": false,
+          "cargo": true
+        }
+      ]
+    },
+    {
+      "game": "SS04",
+      "source": "experiments/sinking-star-ss04/src/levels.ts",
+      "sourceSha256": "782853785abdf4b4e735d452d7ee8d37337431fe7e0e3d5f4dbfcf3c547d3974",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "wizard"
+          ],
+          "circuits": 2,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 2,
+          "roles": [
+            "wizard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 3,
+          "roles": [
+            "wizard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 4,
+          "roles": [
+            "wizard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 5,
+          "roles": [
+            "wizard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "wizard"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "wizard"
+          ],
+          "circuits": 3,
+          "gates": 3,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "wizard"
+          ],
+          "circuits": 4,
+          "gates": 4,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        }
+      ]
+    },
+    {
+      "game": "SS05",
+      "source": "experiments/sinking-star-ss05/src/levels.ts",
+      "sourceSha256": "945d96128d5310656ec906a4d57be43719c08412fc6dfcbc069a2687fc912c88",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "bard"
+          ],
+          "circuits": 2,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 2,
+          "roles": [
+            "bard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 3,
+          "roles": [
+            "bard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": false,
+          "cargo": false
+        },
+        {
+          "level": 4,
+          "roles": [
+            "bard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": false,
+          "cargo": false
+        },
+        {
+          "level": 5,
+          "roles": [
+            "bard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "bard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "bard"
+          ],
+          "circuits": 2,
+          "gates": 4,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "bard"
+          ],
+          "circuits": 4,
+          "gates": 7,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        }
+      ]
+    },
+    {
+      "game": "SS06",
+      "source": "experiments/sinking-star-ss06/src/levels.ts",
+      "sourceSha256": "0b58ff9620d724913dc46b52b24789612434b26dbd6fa5440c04757155503f61",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "merchant",
+            "warrior"
+          ],
+          "circuits": 1,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 2,
+          "roles": [
+            "merchant",
+            "warrior"
+          ],
+          "circuits": 2,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 3,
+          "roles": [
+            "merchant",
+            "warrior"
+          ],
+          "circuits": 1,
+          "gates": 14,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 4,
+          "roles": [
+            "merchant",
+            "warrior"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 5,
+          "roles": [
+            "merchant",
+            "warrior"
+          ],
+          "circuits": 3,
+          "gates": 4,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "merchant",
+            "warrior"
+          ],
+          "circuits": 2,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "merchant",
+            "warrior"
+          ],
+          "circuits": 2,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "warrior"
+          ],
+          "circuits": 2,
+          "gates": 0,
+          "platforms": 7,
+          "mirrors": 3,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        }
+      ]
+    },
+    {
+      "game": "SS07",
+      "source": "experiments/sinking-star-ss07/src/levels.ts",
+      "sourceSha256": "388f06c4405aad6f412f3c81785ed10e3041de99a96d77e1a00bf4f1a252de39",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "merchant",
+            "thief"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 2,
+          "roles": [
+            "merchant",
+            "thief"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 3,
+          "roles": [
+            "merchant",
+            "thief"
+          ],
+          "circuits": 2,
+          "gates": 3,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": false
+        },
+        {
+          "level": 4,
+          "roles": [
+            "merchant",
+            "thief"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 5,
+          "roles": [
+            "merchant",
+            "thief"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "merchant",
+            "thief"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "merchant",
+            "thief"
+          ],
+          "circuits": 2,
+          "gates": 5,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "merchant",
+            "thief"
+          ],
+          "circuits": 2,
+          "gates": 1,
+          "platforms": 3,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        }
+      ]
+    },
+    {
+      "game": "SS08",
+      "source": "experiments/sinking-star-ss08/src/levels.ts",
+      "sourceSha256": "2f6acb9309503aebb3ba1ef402c1f74f20c2a6898231bf943521096fa17dd2d4",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "merchant",
+            "wizard"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 2,
+          "roles": [
+            "merchant",
+            "wizard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 3,
+          "roles": [
+            "merchant",
+            "wizard"
+          ],
+          "circuits": 0,
+          "gates": 0,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 4,
+          "roles": [
+            "merchant",
+            "wizard"
+          ],
+          "circuits": 2,
+          "gates": 1,
+          "platforms": 2,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 5,
+          "roles": [
+            "merchant",
+            "wizard"
+          ],
+          "circuits": 2,
+          "gates": 1,
+          "platforms": 1,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "merchant",
+            "wizard"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 2,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "merchant",
+            "wizard"
+          ],
+          "circuits": 1,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "merchant",
+            "wizard"
+          ],
+          "circuits": 2,
+          "gates": 1,
+          "platforms": 2,
+          "mirrors": 4,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        }
+      ]
+    },
+    {
+      "game": "SS09",
+      "source": "experiments/sinking-star-ss09/src/levels.ts",
+      "sourceSha256": "4e9990fe992fa0a26a775ce357aada535792df713457a59e99cf142b96bbed2d",
+      "levels": [
+        {
+          "level": 1,
+          "roles": [
+            "bard",
+            "merchant"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 2,
+          "roles": [
+            "bard",
+            "merchant"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": false,
+          "cargo": true
+        },
+        {
+          "level": 3,
+          "roles": [
+            "bard",
+            "merchant"
+          ],
+          "circuits": 3,
+          "gates": 3,
+          "platforms": 0,
+          "mirrors": 1,
+          "legacyDoor": true,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 4,
+          "roles": [
+            "bard",
+            "merchant"
+          ],
+          "circuits": 2,
+          "gates": 2,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 5,
+          "roles": [
+            "bard",
+            "merchant"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 6,
+          "roles": [
+            "bard",
+            "merchant"
+          ],
+          "circuits": 1,
+          "gates": 0,
+          "platforms": 1,
+          "mirrors": 0,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 7,
+          "roles": [
+            "bard",
+            "merchant"
+          ],
+          "circuits": 2,
+          "gates": 3,
+          "platforms": 1,
+          "mirrors": 1,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        },
+        {
+          "level": 8,
+          "roles": [
+            "bard",
+            "merchant"
+          ],
+          "circuits": 1,
+          "gates": 1,
+          "platforms": 0,
+          "mirrors": 2,
+          "legacyDoor": false,
+          "water": true,
+          "cargo": true
+        }
+      ]
+    }
+  ]
+}
