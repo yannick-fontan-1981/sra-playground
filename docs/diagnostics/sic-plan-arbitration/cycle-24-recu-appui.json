@@ -1,0 +1,22 @@
+{
+  "reference": "69c17885",
+  "engine": "91909edf0c24ad79a19dee526d3bbf21380d4202",
+  "budget": {"actions": 96, "activeTimeMs": 180000, "source": "matched_comparison"},
+  "rows": [
+    {"id": "temporary-M", "family": "ray-and-temporary-support", "won": false, "actions": 96, "reason": "session_action_budget", "supportEvidence": {}, "digest": "4568c2595fbf862d53cbf2eeb84fa2655fd7c7f468e17e955f0598422577d139", "novelProbes": 0, "operations": 96, "resets": 0, "undos": 0, "repeats": 58},
+    {"id": "piston-M", "family": "ray-and-piston-cascade", "won": false, "actions": 96, "reason": "session_action_budget", "supportEvidence": {}, "digest": "7e18bf02d8de26e1842f3cb11bfeca28a1ed468413a33b1d078744af73b6e2e1", "novelProbes": 3, "operations": 96, "resets": 0, "undos": 0, "repeats": 51},
+    {"id": "temporary-Z", "family": "ray-and-temporary-support", "won": false, "actions": 95, "reason": null, "supportEvidence": {}, "digest": "d4bb22cb501b7027fa64134289c4a86c64f480cb47576482b5dcf6f0cda812a5", "novelProbes": 0, "operations": 96, "resets": 1, "undos": 0, "repeats": 41},
+    {"id": "piston-Z", "family": "ray-and-piston-cascade", "won": false, "actions": 96, "reason": "session_action_budget", "supportEvidence": {}, "digest": "424a78aa1c1e111a95887cf977964426359e1e0b01d61ad979869b924cf264b9", "novelProbes": 9, "operations": 96, "resets": 0, "undos": 0, "repeats": 52},
+    {"id": "temporary-W", "family": "ray-and-temporary-support", "won": false, "actions": 84, "reason": "no_admissible_prefix", "supportEvidence": {}, "digest": "d190c9be956bdfa6eaf079117c477de19e4fba0f7e313f95ad3e92085300c4f3", "novelProbes": 0, "operations": 87, "resets": 3, "undos": 0, "repeats": 49},
+    {"id": "piston-W", "family": "ray-and-piston-cascade", "won": false, "actions": 93, "reason": null, "supportEvidence": {}, "digest": "64a83af157b1a9373a8af324d61d26922b83f18818df76f9e205b0754a3d58b8", "novelProbes": 0, "operations": 96, "resets": 3, "undos": 0, "repeats": 58},
+    {"id": "mobile-W", "family": "mobile-support-and-retained-load", "won": true, "actions": 44, "reason": "target_levels_completed", "supportEvidence": {"pixel_mechanism_confirmed": 4, "pixel_support_revalidated": 4}, "digest": "462033e5b81605cb90c1504b493906d7863e11f347a159f490b092459b483453", "novelProbes": 0, "operations": 44, "resets": 0, "undos": 0, "repeats": 8},
+    {"id": "mobile-T", "family": "mobile-support-and-retained-load", "won": false, "actions": 96, "reason": "session_action_budget", "supportEvidence": {"pixel_mechanism_confirmed": 7, "pixel_support_revalidated": 8}, "digest": "3fee5c676a8ef68fba720168672f7e2f526aca168306a052d9605d1d681b5e2f", "novelProbes": 0, "operations": 96, "resets": 0, "undos": 0, "repeats": 31},
+    {"id": "mobile-M", "family": "mobile-support-and-retained-load", "won": true, "actions": 42, "reason": "target_levels_completed", "supportEvidence": {"pixel_mechanism_confirmed": 4, "pixel_support_revalidated": 4}, "digest": "f8e01de277297569f9ec5f1ec2d9363bc495d512a4aeaf0b29d8fc855a95114a", "novelProbes": 0, "operations": 42, "resets": 0, "undos": 0, "repeats": 8}
+  ],
+  "localContinuity": [
+    {"id": "pivot-M", "won": true, "gestures": 35, "trace": "208bcc01916628ff92de1e9d4a227e9a4625fa08f4b7b8dd68992e5044822947"},
+    {"id": "binding-M", "won": true, "gestures": 35, "trace": "ca9f3120cf81abdbe0578b33f39a0e225b64b25a055c00a4847411d0d917f5da"},
+    {"id": "support-W", "won": true, "gestures": 12, "trace": "8fd764a9280bbbb54b79cd2bbee56b75e52367b0260ab6a707cf81201f414846"},
+    {"id": "support-T", "won": true, "gestures": 12, "trace": "863cc1f9c1ea990cee8cb8508dc2c32e7cc80780633621a3ad467956f05a260b"}
+  ]
+}
