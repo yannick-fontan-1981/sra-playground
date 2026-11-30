@@ -1,0 +1,109 @@
+{
+  "engine": "443108f7a19c8454a361ca610c36b6ff7d838dab",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 90000,
+    "source": "matched_comparison"
+  },
+  "bounds": {
+    "budget": 96,
+    "stateCap": 120000
+  },
+  "scope": "anchors",
+  "cases": [
+    {
+      "spec": {
+        "id": "bard-crossing-east",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "##########",
+          "#oB...g###",
+          "##########"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 4,
+              "y": 1
+            },
+            "circuit": "hold",
+            "closedWhen": "released",
+            "direction": "W"
+          }
+        ]
+      },
+      "stratum": "bard-load-following-east",
+      "witness": 4,
+      "contrasts": {
+        "press:bard": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    },
+    {
+      "spec": {
+        "id": "crush-hazard-south",
+        "title": "Effets et conditions de consommation",
+        "rows": [
+          "#####",
+          "#M###",
+          "#.###",
+          "#.###",
+          "#m###",
+          "#.###",
+          "#g###",
+          "#####"
+        ],
+        "facing": "E",
+        "circuits": [
+          {
+            "id": "hold",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 1,
+              "y": 4
+            },
+            "circuit": "hold",
+            "closedWhen": "pressed",
+            "direction": "E"
+          }
+        ]
+      },
+      "stratum": "monster-crush-south",
+      "witness": 5,
+      "contrasts": {
+        "phase:crush": {
+          "status": "bounded_exhausted",
+          "expanded": 1,
+          "cutAtBudget": false
+        }
+      }
+    }
+  ],
+  "rejected": []
+}

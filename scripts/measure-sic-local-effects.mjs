@@ -9,7 +9,7 @@ import { exchangePrograms } from './sic-composite-arena-corpus.mjs';
 
 const [mode, output, input, id] = process.argv.slice(2);
 assert.ok(['qualify', 'qualify-support', 'qualify-transport', 'qualify-handoff', 'qualify-optics',
-  'qualify-local-control', 'qualify-hazards', 'qualify-frontier', 'replay'].includes(mode) && output);
+  'qualify-local-control', 'qualify-hazards', 'qualify-frontier', 'qualify-anchors', 'replay'].includes(mode) && output);
 const engine = '443108f7a19c8454a361ca610c36b6ff7d838dab';
 const budget = { actions: 96, activeTimeMs: 45000, source: 'matched_comparison' };
 const supportBudget = { ...budget, activeTimeMs: 90000 };
@@ -432,6 +432,19 @@ async function qualifyFrontier() {
   await qualify(suite, supportBudget, { scope: 'frontier' }, true);
 }
 
+async function qualifyAnchors() {
+  const sources = [
+    ['commandes-locales', 'bard-crossing-east', 'press:bard'],
+    ['dangers', 'crush-hazard-south', 'phase:crush'],
+  ];
+  const suite = await Promise.all(sources.map(async ([scope, id, marker]) => {
+    const archive = await read(new URL(`../docs/diagnostics/sic-plan-arbitration/cycle-32-scellement-${scope}.json`, import.meta.url));
+    const { spec, stratum } = archive.cases.find(row => row.spec.id === id);
+    return { spec, stratum, markers: [marker] };
+  }));
+  await qualify(suite, supportBudget, { scope: 'anchors' }, true);
+}
+
 async function replay() {
   const bytes = await readFile(input);
   const sealed = JSON.parse(bytes);
@@ -508,4 +521,5 @@ else if (mode === 'qualify-optics') await qualifyOptics();
 else if (mode === 'qualify-local-control') await qualifyLocalControl();
 else if (mode === 'qualify-hazards') await qualifyHazards();
 else if (mode === 'qualify-frontier') await qualifyFrontier();
+else if (mode === 'qualify-anchors') await qualifyAnchors();
 else await replay();
