@@ -1,0 +1,470 @@
+{
+  "officialSS10ThroughSS25Played": 0,
+  "sharedBench": {
+    "before": 3,
+    "after": 4,
+    "total": 6
+  },
+  "comparison": [
+    {
+      "id": "shared-door-same",
+      "before": {
+        "id": "shared-door-same",
+        "engine": "6e9fd83259b56b1a74445ac700ff31bb72338588",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 78,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "98265ddc3a69a0aa5767c7b4dae84a00d1c0df11ee364baff8e12db1ef182fab",
+        "first": {
+          "firstPressed": 26,
+          "firstConsumed": 29,
+          "secondPressed": 44,
+          "secondConsumed": 50,
+          "sharedRoomOpened": 50
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "inactiveBranchStayed": false,
+          "firstSiteOccupied": true,
+          "reusedAtSecond": true
+        }
+      },
+      "after": {
+        "id": "shared-door-same",
+        "engine": "a58d5fe965c02913d112a3ff0d007e913fc83c22",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 78,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "98265ddc3a69a0aa5767c7b4dae84a00d1c0df11ee364baff8e12db1ef182fab",
+        "first": {
+          "firstPressed": 26,
+          "firstConsumed": 29,
+          "secondPressed": 44,
+          "secondConsumed": 50,
+          "sharedRoomOpened": 50
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "inactiveBranchStayed": false,
+          "firstSiteOccupied": true,
+          "reusedAtSecond": true
+        }
+      },
+      "sameTrace": true
+    },
+    {
+      "id": "shared-door-distinct",
+      "before": {
+        "id": "shared-door-distinct",
+        "engine": "6e9fd83259b56b1a74445ac700ff31bb72338588",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 58,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "8ee8d07bb4e0e974ac318d3529a2a7b51ac6c4c8c0a0771000d0402a07562246",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 26,
+          "firstConsumed": 29,
+          "secondConsumed": 34,
+          "sharedRoomOpened": 34,
+          "earlyRelease": 36
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstKeptWhenSecondUsed": true,
+          "otherLoadAtSecond": true
+        }
+      },
+      "after": {
+        "id": "shared-door-distinct",
+        "engine": "a58d5fe965c02913d112a3ff0d007e913fc83c22",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 58,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "8ee8d07bb4e0e974ac318d3529a2a7b51ac6c4c8c0a0771000d0402a07562246",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 26,
+          "firstConsumed": 29,
+          "secondConsumed": 34,
+          "sharedRoomOpened": 34,
+          "earlyRelease": 36
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstKeptWhenSecondUsed": true,
+          "otherLoadAtSecond": true
+        }
+      },
+      "sameTrace": true
+    },
+    {
+      "id": "shared-piston-same",
+      "before": {
+        "id": "shared-piston-same",
+        "engine": "6e9fd83259b56b1a74445ac700ff31bb72338588",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "d3a5e5b656fc6f63d4554608df7512b63316136569a7dbe47f9e55152349fb4e",
+        "first": {
+          "firstPressed": 26,
+          "earlyRelease": 31,
+          "secondPressed": 34
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "inactiveBranchStayed": false,
+          "firstSiteOccupied": false,
+          "reusedAtSecond": false
+        }
+      },
+      "after": {
+        "id": "shared-piston-same",
+        "engine": "a58d5fe965c02913d112a3ff0d007e913fc83c22",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 77,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "d4d7e46c2ae8af5756bea93eeaf53048d8a1830e9f9e7c6f6997d573f6971e3a",
+        "first": {
+          "firstPressed": 26,
+          "firstConsumed": 28,
+          "secondPressed": 43,
+          "secondConsumed": 49,
+          "sharedRoomOpened": 49
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "inactiveBranchStayed": false,
+          "firstSiteOccupied": true,
+          "reusedAtSecond": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "shared-piston-distinct",
+      "before": {
+        "id": "shared-piston-distinct",
+        "engine": "6e9fd83259b56b1a74445ac700ff31bb72338588",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 59,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "b9a61e9ea2eeb71a0e6f3bd54e4904bb220d490f9aefb45d5faceaacb80d7025",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 26,
+          "firstConsumed": 28,
+          "secondConsumed": 33,
+          "sharedRoomOpened": 33,
+          "earlyRelease": 37
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstKeptWhenSecondUsed": true,
+          "otherLoadAtSecond": true
+        }
+      },
+      "after": {
+        "id": "shared-piston-distinct",
+        "engine": "a58d5fe965c02913d112a3ff0d007e913fc83c22",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": true,
+        "operations": 59,
+        "recoveries": 0,
+        "reason": "target_levels_completed",
+        "trace": "7917cfd0b88222f88431d6b615f1a4011bd2fc657007a0038389bc109cdaffe7",
+        "first": {
+          "secondPressed": 14,
+          "firstPressed": 26,
+          "firstConsumed": 28,
+          "secondConsumed": 33,
+          "sharedRoomOpened": 33,
+          "earlyRelease": 37
+        },
+        "certifiedOrder": true,
+        "materialBinding": {
+          "firstKeptWhenSecondUsed": true,
+          "otherLoadAtSecond": true
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "shared-platform-same",
+      "before": {
+        "id": "shared-platform-same",
+        "engine": "6e9fd83259b56b1a74445ac700ff31bb72338588",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "3816e925862d405139b685f00f458ef23b7ef9a1d348c430401bb655fe9df01e",
+        "first": {
+          "firstPressed": 9,
+          "earlyRelease": 10
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "inactiveBranchStayed": true,
+          "firstSiteOccupied": false,
+          "reusedAtSecond": false
+        }
+      },
+      "after": {
+        "id": "shared-platform-same",
+        "engine": "a58d5fe965c02913d112a3ff0d007e913fc83c22",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "3816e925862d405139b685f00f458ef23b7ef9a1d348c430401bb655fe9df01e",
+        "first": {
+          "firstPressed": 9,
+          "earlyRelease": 10
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "inactiveBranchStayed": true,
+          "firstSiteOccupied": false,
+          "reusedAtSecond": false
+        }
+      },
+      "sameTrace": true
+    },
+    {
+      "id": "shared-platform-distinct",
+      "before": {
+        "id": "shared-platform-distinct",
+        "engine": "6e9fd83259b56b1a74445ac700ff31bb72338588",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "3bddac9af43868c9fdf52cc1d302b409eb7452e144838c8cc2ae45be5681f7bf",
+        "first": {
+          "firstPressed": 9,
+          "earlyRelease": 10
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstKeptWhenSecondUsed": false,
+          "otherLoadAtSecond": false
+        }
+      },
+      "after": {
+        "id": "shared-platform-distinct",
+        "engine": "a58d5fe965c02913d112a3ff0d007e913fc83c22",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "b83ea07c4944d9dc44ee647386d0341f73b3c7129294de739c7b200508a318b8",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "3bddac9af43868c9fdf52cc1d302b409eb7452e144838c8cc2ae45be5681f7bf",
+        "first": {
+          "firstPressed": 9,
+          "earlyRelease": 10
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "firstKeptWhenSecondUsed": false,
+          "otherLoadAtSecond": false
+        }
+      },
+      "sameTrace": true
+    },
+    {
+      "id": "piston-near",
+      "before": {
+        "id": "piston-near",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 2,
+        "reason": null,
+        "trace": "a89dd40fcad7f4c7532c1fb98426e4f9c0b5a69f77cbd7ad80dd4c254c88ecdb",
+        "first": {
+          "firstPressed": 6,
+          "firstConsumed": 67
+        },
+        "certifiedOrder": false
+      },
+      "after": {
+        "id": "piston-near",
+        "engine": "a58d5fe965c02913d112a3ff0d007e913fc83c22",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 2,
+        "reason": null,
+        "trace": "8463e5df4a962639257cb9596e289b9964d7112959ba97529c2196baf45cdc41",
+        "first": {
+          "firstPressed": 6,
+          "firstConsumed": 8
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "spectatorStayed": true,
+          "firstSiteOccupied": false,
+          "secondSiteOccupied": false
+        }
+      },
+      "sameTrace": false
+    },
+    {
+      "id": "piston-wide-reflected",
+      "before": {
+        "id": "piston-wide-reflected",
+        "engine": "a3d0aba204dfa24712b1ef636fb15913c16ac6bb",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "95263012797417494d7ca69de9fdc2de41bb7c390c715d019b9a2578dd58fd06",
+        "first": {
+          "firstPressed": 5,
+          "earlyRelease": 16,
+          "secondPressed": 24
+        },
+        "certifiedOrder": false
+      },
+      "after": {
+        "id": "piston-wide-reflected",
+        "engine": "a58d5fe965c02913d112a3ff0d007e913fc83c22",
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 70000,
+          "source": "matched_comparison"
+        },
+        "seal": "5426395c74f94123febf6026b02dcca7402fa5bd9e0964ea16072c81027f7756",
+        "won": false,
+        "operations": 80,
+        "recoveries": 0,
+        "reason": "session_action_budget",
+        "trace": "b1458b54e5802117f55af579c93c69cfff3f40e282386c52f0638a8543920750",
+        "first": {
+          "firstPressed": 5,
+          "firstConsumed": 7,
+          "earlyRelease": 18,
+          "secondPressed": 26
+        },
+        "certifiedOrder": false,
+        "materialBinding": {
+          "spectatorStayed": true,
+          "firstSiteOccupied": true,
+          "secondSiteOccupied": false
+        }
+      },
+      "sameTrace": false
+    }
+  ],
+  "guardOnCapturedScene": {
+    "controls": 2,
+    "valid": true,
+    "withoutHolder": false,
+    "withoutCargo": false,
+    "openedOrigin": false,
+    "source": [
+      "sra-v6-4c488837-9679-4225-90aa-8f30ca0b1587:epoch:1:revision:26:frame:bf6e5febbbdbd616",
+      "sra-v6-4c488837-9679-4225-90aa-8f30ca0b1587:epoch:1:revision:27:frame:2b0fbd98a41dd313"
+    ],
+    "current": "sra-v6-4c488837-9679-4225-90aa-8f30ca0b1587:epoch:1:revision:27:frame:2b0fbd98a41dd313"
+  },
+  "instrumentedReplayIdentical": true,
+  "typecheckErrors": 0,
+  "targetedTestsPassed": 6
+}
