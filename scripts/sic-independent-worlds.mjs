@@ -51,36 +51,43 @@ export function worldSpec(family, index, seed) {
     ...(buttons.length ? { circuits:[{ id:'q',buttons,color:6 }], gates } : {}), family, index, seed };
 }
 
-// Expand a product of physical choices even when no existing pilot names the
-// result. The columns of the resulting truth table are two physical gates.
-export function* physicalGrammar(seed) {
+export function* physicalLaws() {
   for(const substrate of ['floor','water']) {
     for(const topology of ['free','single-shared','double-shared','separate']) {
       const polarities=topology==='free'?[[]]:topology==='separate'
         ?[['pressed','pressed'],['pressed','released'],['released','pressed'],['released','released']]
         :[['pressed','pressed'],['released','released']];
-      for(const closedWhen of polarities) {
-        for(let index=0;index<3;index++) {
-          const base=worldSpec(substrate==='water'?'sinking-cargo':'free-floor',index,seed);
-          const count=topology==='free'?0:topology==='single-shared'?1:2;
-          const rows=base.rows.map(row=>[...row]);
-          const buttons=[point(3,3),point(3,5)].slice(0,count);
-          const wiring=topology==='separate'?[[0],[1]]:[buttons.map((_,i)=>i)];
-          const circuits=count?wiring.map((input,i)=>({id:'c'+i,color:[6,10][i],buttons:input.map(j=>buttons[j])})):[];
-          for(const [i,button] of buttons.entries()) {
-            const gate=topology==='separate'?i:0;
-            rows[button.y][closedWhen[gate]==='pressed'?button.x:button.x-1]='o';
-          }
-          const gates=count?[3,5].map((y,i)=>({at:point(rows[y].length-2,y),direction:'W',closedWhen:closedWhen[i],
-            circuit:circuits[topology==='separate'?i:0].id})):[];
-          const truth=Array.from({length:2**count},(_,mask)=>gates.map((gate,i)=>{
-            const inputs=wiring[topology==='separate'?i:0];
-            const pressed=inputs.every(j=>(mask&(1<<j))!==0);
-            return pressed!==(gate.closedWhen==='pressed');
-          }));
-          yield {substrate,topology,closedWhen,truth,index,spec:{...base,rows:rows.map(row=>row.join('')),circuits,gates}};
-        }
-      }
+      for(const closedWhen of polarities) yield {substrate,topology,closedWhen};
+    }
+  }
+}
+
+// The columns of the truth table are the two physical goals' gates.
+export function wireGoals(base,{topology,closedWhen}) {
+  const count=topology==='free'?0:topology==='single-shared'?1:2;
+  const rows=base.rows.map(row=>[...row]);
+  const buttons=[point(3,3),point(3,5)].slice(0,count);
+  const wiring=topology==='separate'?[[0],[1]]:[buttons.map((_,i)=>i)];
+  const circuits=count?wiring.map((input,i)=>({id:'c'+i,color:[6,10][i],buttons:input.map(j=>buttons[j])})):[];
+  for(const [i,button] of buttons.entries()) {
+    const gate=topology==='separate'?i:0;
+    rows[button.y][closedWhen[gate]==='pressed'?button.x:button.x-1]='o';
+  }
+  const gates=count?[3,5].map((y,i)=>({at:point(rows[y].indexOf('g'),y),direction:'W',closedWhen:closedWhen[i],
+    circuit:circuits[topology==='separate'?i:0].id})):[];
+  const truth=Array.from({length:2**count},(_,mask)=>gates.map((gate,i)=>{
+    const inputs=wiring[topology==='separate'?i:0];
+    const pressed=inputs.every(j=>(mask&(1<<j))!==0);
+    return pressed!==(gate.closedWhen==='pressed');
+  }));
+  return {truth,spec:{...base,rows:rows.map(row=>row.join('')),circuits,gates}};
+}
+
+export function* physicalGrammar(seed) {
+  for(const law of physicalLaws()) {
+    for(let index=0;index<3;index++) {
+      const base=worldSpec(law.substrate==='water'?'sinking-cargo':'free-floor',index,seed);
+      yield {...law,index,...wireGoals(base,law)};
     }
   }
 }
@@ -96,6 +103,18 @@ function key(state) {
     sort(state.stones),sort(state.monsters),sort(state.supports),state.mirrors,state.gateClosed,state.platformActive,state.complete]);
 }
 
+function commands(state) {
+  const switchTo = state.heroes.find((_,id)=>id!==state.active);
+  const pixel = cellToPixel(switchTo.at);
+  return [{id:1},{id:2},{id:3},{id:4},{id:5},{id:6,data:{x:pixel.x+1,y:pixel.y+1}}];
+}
+
+function solution(agenda,index,expanded,status='solved') {
+  const actions=[];
+  for(let j=index;agenda[j].parent>=0;j=agenda[j].parent) actions.push(agenda[j].action);
+  return {status,actions:actions.reverse(),expanded};
+}
+
 /** Offline BFS uses real transition rules. The returned certificate never enters playWorld. */
 export function certify(spec, budget, stateCap, options = {}) {
   const world = compileLevel(spec);
@@ -107,19 +126,10 @@ export function certify(spec, budget, stateCap, options = {}) {
   let expanded=0;
   for (let i=0;i<agenda.length;i++) {
     const current=agenda[i];
-    if (current.state.complete) {
-      const actions=[];
-      for(let j=i;agenda[j].parent>=0;j=agenda[j].parent) actions.push(agenda[j].action);
-      actions.reverse();
-      return {status:'solved',actions,expanded};
-    }
+    if (current.state.complete) return solution(agenda,i,expanded);
     if (current.depth>=budget) continue;
     if (++expanded>stateCap) return {status:'state_cap',expanded};
-    const switchTo = current.state.heroes.find((_,id)=>id!==current.state.active);
-    const pixel = cellToPixel(switchTo.at);
-    const actions = [1,2,3,4,5].map(id=>({id}));
-    actions.push({id:6,data:{x:pixel.x+1,y:pixel.y+1}});
-    for(const action of actions){
+    for(const action of commands(current.state)) {
       const state=stepWorld(world,current.state,action.id,action.data);
       if (state.failed||state.dead) continue;
       if (options.noSinking && state.supports.length>start.supports.length) continue;
@@ -135,8 +145,77 @@ export function certify(spec, budget, stateCap, options = {}) {
   return {status:'unreachable_in_budget',expanded};
 }
 
+// A bounded best-first search produces a positive witness. Its guide may
+// underestimate or overestimate the distance, so there is no minimum claim.
+export function findWitness(spec, budget, stateCap) {
+  const world=compileLevel(spec), start=initialState(world);
+  if (world.mirrors.length) throw Error('The witness state key requires reflector-free worlds');
+  const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+  const hasWater=world.terrain.includes('~');
+  const agenda=[], heap=[];
+  const bestDepth=new Map();
+  const score=({state,depth})=>{
+    const [a,b]=state.heroes.map(hero=>hero.at), [left,right]=world.goals;
+    const approach=Math.min(distance(a,left)+distance(b,right),distance(a,right)+distance(b,left));
+    const closed=state.gateClosed?.filter(Boolean).length??0;
+    const weight=new Set([...state.stones,...state.heroes.map(hero=>hero.at)].map(p=>`${p.x},${p.y}`));
+    const positive=world.circuits.reduce((count,circuit)=>{
+      if(!world.gates.some(gate=>gate.circuit===circuit.id&&gate.closedWhen==='released'))return count;
+      return count+circuit.buttons.filter(button=>!weight.has(`${button.x},${button.y}`)).length;
+    },0);
+    // Progress cues describe the physics of the world, not a result supplied to SIC.
+    return depth + 3*approach + 14*closed + 7*positive + (hasWater&&!state.supports.length?26:0);
+  };
+  const put=(entry,signature)=>{
+    const item={index:agenda.length,priority:score(entry),signature};
+    agenda.push(entry);
+    let pos=heap.length;
+    while(pos>0) {
+      const parent=(pos-1)>>1;
+      if(heap[parent].priority<=item.priority)break;
+      heap[pos]=heap[parent];
+      pos=parent;
+    }
+    heap[pos]=item;
+    bestDepth.set(signature,entry.depth);
+  };
+  const take=()=>{
+    const root=heap[0], tail=heap.pop();
+    if(!heap.length)return root;
+    let pos=0;
+    while(2*pos+1<heap.length) {
+      const left=2*pos+1, right=left+1;
+      const child=right<heap.length&&heap[right].priority<heap[left].priority?right:left;
+      if(heap[child].priority>=tail.priority)break;
+      heap[pos]=heap[child];
+      pos=child;
+    }
+    heap[pos]=tail;
+    return root;
+  };
+  put({state:start,parent:-1,action:null,depth:0},key(start));
+  let expanded=0;
+  while(heap.length) {
+    const {index,signature}=take();
+    const current=agenda[index];
+    if(bestDepth.get(signature)!==current.depth)continue;
+    if(current.state.complete)return solution(agenda,index,expanded,'witness');
+    const depth=current.depth+1;
+    if(depth>budget)continue;
+    if(++expanded>stateCap)return {status:'state_cap',expanded};
+    for(const action of commands(current.state)) {
+      const state=stepWorld(world,current.state,action.id,action.data);
+      if(state.failed||state.dead)continue;
+      const next=key(state);
+      if((bestDepth.get(next)??Infinity)<=depth)continue;
+      put({state,parent:index,action,depth},next);
+    }
+  }
+  return {status:'no_witness',expanded};
+}
+
 export function verified(spec, certificate) {
-  if(certificate.status!=='solved')return false;
+  if(!['solved','witness'].includes(certificate.status))return false;
   const play = playWorld(spec);
   return certificate.actions.reduce((_,{id,data})=>play.step(id,data),play.observe()).levelsCompleted===1;
 }
