@@ -102,6 +102,7 @@ type LoadHeldGate = {
 };
 type History = {
   pixelPlatforms?:Record<Cell,{medium:number; accent:number; frame:number}>;
+  platformControls?:Record<Cell,{site:Cell; imprint:string}>;
   crossingRadii?:Record<number,{radius:number; evidence:string}>;
   crossingDenied?:Record<number,{push?:string; pull?:string; exchangeCargo?:string}>;
   crossingRefutations?:Record<string,string[]>;
@@ -2253,17 +2254,19 @@ function refreshPixelSupports(scene:Scene,h:History,observation:NativeObservatio
   if(!h.pixelRelays)return;
   const phase=supportPhase(scene,h);
   for(const [cell,proof] of Object.entries(h.pixelRelays)){
-    const current=pixelSupportAt(scene,cell,proof,phase,observation);
+    const current=pixelSupportAt(scene,h,cell,proof,phase,observation);
     h.pixelRelays[cell]=current;
     if(usableSupport(current))h.supports[cell]=current.glyph;
     else if(h.supports[cell]===current.glyph)delete h.supports[cell];
   }
 }
 
-function pixelSupportAt(scene:Scene,cell:Cell,proof:SupportProof,phase:string,observation:NativeObservation){
+function pixelSupportAt(scene:Scene,h:History,cell:Cell,proof:SupportProof,phase:string,observation:NativeObservation){
   const tile=scene.tiles.get(cell);
   if(tile?.supportUnderReflector===proof.glyph)
     return revalidateSupport(proof,proof.glyph,false,phase,observation.observation_ref);
+  if(tile?.uniform&&tile.pixels[0]===h.pixelTerrain?.[cell]&&tile.pixels[0]!==h.projectionInk)
+    return revalidateSupport(proof,tileKey(tile),false,phase,observation.observation_ref);
   const covered=!tile||scene.actors.some(actor=>actor.cell===cell)||tile.preview||tile.object||!!tile.mirror;
   return revalidateSupport(proof,tileKey(tile),covered,phase,observation.observation_ref);
 }
@@ -2420,6 +2423,7 @@ async function planConditionalPixelCrossing(scene:Scene,h:History,o:NativeObserv
   const platformSite=platform&&encode(platform.cell);
   const controls=platform?[...new Set([
     ...scene.plates.filter(cell=>h.switches[cell]===platform.accent),
+    ...(h.platformControls?.[platform.cell]?[h.platformControls[platform.cell]!.site]:[]),
     ...[...goals].filter(cell=>distance(cell,platform.cell)===1),
   ])]:[undefined];
   const supportSites=[...new Set([...surfaces,...Object.entries(h.pixelRelays??{}).filter(([,proof])=>usableSupport(proof)).map(([cell])=>cell)])];
@@ -2460,7 +2464,7 @@ async function planConditionalPixelCrossing(scene:Scene,h:History,o:NativeObserv
       refuted:new Set([...(h.crossingRefutations?.[modelId]??[]),...(h.crossingTried?.[modelId]??[]),...failedAtOrigin]),
       ...(unknownControl?{plate:encode(unknownControl),finishAtPlate:true}:{}),
       ...(platform&&contact?{platforms:[{cell:encode(platform.cell),control:encode(contact),
-        activeWhenPressed:platform.active===pressureHeld(scene,contact)}]}:{})};
+        activeWhenPressed:platform.active===relayControlOccupied(pose,encode(contact))}]}:{})};
     const plan=await findRelayPlan(model,pose,{maxNodes:1500,singleStep:true,
       yieldControl:()=>execution?.yieldControl()??Promise.resolve(),signal:execution?.signal});
     const first=plan?.[0];
@@ -2524,7 +2528,12 @@ async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,row
   const compoundGoals=new Set<Cell>();
   if(platforms.length===1&&goals.size>0){
     const [platform]=platforms, center=Math.floor(shape.pitch**2/2);
-    const goalInk=[...goals].map(cell=>scene.tiles.get(cell)).find(tile=>tile?.uniform)?.pixels[0];
+    const goalInks=[...new Set([...goals].flatMap(cell=>{
+      const tile=scene.tiles.get(cell), ink=tile?.pixels[0];
+      return ink!==undefined&&ink!==shape.floor&&ink!==shape.backing
+        &&tile?.pixels.every((pigment,index)=>index===center||pigment===ink)?[ink]:[];
+    }))];
+    const goalInk=goalInks.length===1?goalInks[0]:undefined;
     const adjacent=cardinal.map(axis=>next(platform!.cell,axis)).filter(cell=>{
       const tile=scene.tiles.get(cell);
       return goalInk!==undefined&&goalInk!==platform!.accent&&tile?.pixels[center]===platform!.accent
@@ -2532,13 +2541,15 @@ async function pixelTransportOffer(scene:Scene,h:History,o:NativeObservation,row
     });
     if(adjacent.length===1){
       const goal=adjacent[0]!;
-      compoundGoals.add(goal);
+      (h.platformControls??={})[platform!.cell]={site:goal,imprint:tileKey(scene.tiles.get(goal))};
       if(goals.size===actorCount-1){
         goals.add(goal);
         h.goals=[...goals];
         h.destinationGroups=[[...goals]];
       }
     }
+    const control=h.platformControls?.[platform!.cell];
+    if(control&&tileKey(scene.tiles.get(control.site))===control.imprint)compoundGoals.add(control.site);
   }
   const conditional=controlled.size>0||platforms.length>0;
   if(conditional&&optics.length){
@@ -4900,7 +4911,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {admitted:false,reason:'conditional_crossing_phase_changed'};
       if(scene&&step.pixelSupport){
         const previous=h.pixelRelays?.[step.pixelSupport.site];
-        const proof=previous&&pixelSupportAt(scene,step.pixelSupport.site,previous,supportPhase(scene,h),o);
+        const proof=previous&&pixelSupportAt(scene,h,step.pixelSupport.site,previous,supportPhase(scene,h),o);
         if(!proof||!usableSupport(proof)||proof.glyph!==step.pixelSupport.glyph)
           return {admitted:false,reason:'pixel_support_phase_changed'};
       }
