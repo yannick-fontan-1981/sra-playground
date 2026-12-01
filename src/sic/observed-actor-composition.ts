@@ -6234,6 +6234,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         bindMeasuredGroundRelay(scene,h);
         if(h.relayField?.measuredGround)groundRelay=await relayOffer(scene,h,o,remaining,execution,handoff);
       }
+      if(h.groundMaterialRestart?.at===o.observation_ref)return null;
       let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??groundRelay??await useOpposedPassages(scene,h,o,remaining,execution)??testOpposedPassageCue(scene,h,o)??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
@@ -6269,6 +6270,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const experiment=pressure&&pressure.score>(generic?.testsAccessTo?generic.score:0)?pressure:generic?.testsAccessTo?generic:undefined;
       if(searchAccess&&!experiment)bindMeasuredGroundRelay(scene,h);
       const composed=searchAccess&&!experiment&&h.relayField?.measuredGround?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
+      if(h.groundMaterialRestart?.at===o.observation_ref)return null;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
       const gateTrial=revision?revisionGateTrial(scene,h):undefined;
       const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
