@@ -209,10 +209,11 @@ export const sicObservedGameOver = 'sic_observed_game_over';
 export const sicObservedMotionCycle = 'sic_observed_motion_cycle';
 export const sicObservedUnplannedMaterialLoss = 'sic_observed_unplanned_material_loss';
 export const sicObservedRecoverableSupportRoute = 'sic_observed_recoverable_support_route';
+export const sicObservedRecoverableMaterialRoute = 'sic_observed_recoverable_material_route';
 export const isSicLevelRecovery = (reason: string | null) =>
   reason === sicObservedCoverageDeadlock || reason === sicObservedWeightShortage || reason === sicObservedTransportDeadlock
   || reason === sicObservedGameOver || reason === sicObservedMotionCycle || reason === sicObservedUnplannedMaterialLoss
-  || reason === sicObservedRecoverableSupportRoute;
+  || reason === sicObservedRecoverableSupportRoute || reason === sicObservedRecoverableMaterialRoute;
 
 export interface NativeFamily<P extends NativeProposal = NativeProposal> {
   readonly id: string;
