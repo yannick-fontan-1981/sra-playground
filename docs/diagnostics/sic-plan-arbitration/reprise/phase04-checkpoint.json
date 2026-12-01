@@ -1,6 +1,6 @@
 {
   "schema": "sic-phase04-checkpoint-v1",
-  "updated_at": "2026-12-01T04:53:05.358500+00:00",
+  "updated_at": "2026-12-01T05:05:14.479533+00:00",
   "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
   "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
   "status": "course_native_win_qualified_mandatory_resource_regression",
@@ -83,7 +83,16 @@
     "historical_ss06_control_added": true,
     "officialSS10ToSS25Read": false,
     "reserveRead": false,
-    "newIndependentCredit": 0
+    "newIndependentCredit": 0,
+    "historical_ss06_wins_to_preserve": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "public_mandatory_wins_next_union": 21,
+    "newly_required_course": "f4-three-circuit-hydraulic-handoff-v2"
   },
   "next_actions": [
     "Do not rerun completed session71619; verify five receipts under manifest84720136.",
@@ -140,5 +149,21 @@
       "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
     ]
   },
-  "next_action": "Repair resource regression at first changed command12 while preserving courseWIN94; SS06 and F2 continuation patches remain isolated."
+  "next_action": "Qualify resource-arbitration repair, F2 continuation from initial observation, and first SS06N6 repetition; freeze a single union before the next native campaign.",
+  "phase04_ss06_native": {
+    "session": 24924,
+    "engine": "f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8",
+    "output": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence",
+    "budget": "historical125commands_per_level",
+    "status": "completed_qualified",
+    "summary": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence/compared-with657.json",
+      "sha256": "6cd9a2577f6db1203c612769472a9cba2055aea1687159c4db518303668dbab4",
+      "bytes": 20731
+    },
+    "wonLevels": 5,
+    "firstFailureLevel": 6,
+    "firstFailureCap": 125,
+    "historicalGatePassed": false
+  }
 }

@@ -1,0 +1,631 @@
+{
+  "schema": "sic-ss06-attested-historical-comparison-v1",
+  "comparedAt": "2026-12-01T05:02:58.759Z",
+  "status": "qualified_historical_SS06_partial_result",
+  "referenceEngine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+  "candidateEngine": "f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8",
+  "budget": {
+    "start": 1,
+    "finish": 8,
+    "actionsPerLevel": 125,
+    "parallelWorkers": 1,
+    "solver": "sic",
+    "convention": "Original historical per-level issued-command cap; resets separately reported, with unchanged native clock defaults. No96/85 reinterpretation."
+  },
+  "provenance": {
+    "reference": {
+      "nativeReceipt": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic/run-01/reference.jsonl",
+        "sha256": "f339fc86a6a7e92211707c8d040df2aa696add90fcaa3b7d3399810339b3556c"
+      },
+      "loadedAttestation": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic/run-01/reference-loaded.json",
+        "sha256": "e3678632ef7b53c855a9efdf6a106ca2e7ca72aedc8c8e12ab20d0b1264bbade"
+      },
+      "expectedInventory": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic/run-01/reference-expected.json",
+        "sha256": "b947df9ab7a7dd67665294acd17ff54a5ae1da1e75ca82d8b0a531e733121158"
+      },
+      "loadedFileCount": 801,
+      "gitBindings": [
+        {
+          "root": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "verifiedLoadedFiles": 6
+        },
+        {
+          "root": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-reference",
+          "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+          "verifiedLoadedFiles": 795
+        }
+      ],
+      "loadedBytesVerifiedAgainstCommit": true,
+      "sourceOverrides": false,
+      "collector": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-reference/scripts/compare-source100.mjs",
+        "gitBlob": "33d5e200a00f4d503902e5387e11d6a152c01598",
+        "sha256": "2c4a5223ed69d7f522a8fd60847290ab90b082bb136ae3b395f2ba40aec32de3",
+        "unchangedSincePublishedReference": true
+      }
+    },
+    "candidate": {
+      "nativeReceipt": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence/candidate.jsonl",
+        "sha256": "5e22df6d40f712788c6a9cfb5479be7dc590d893237d04221e958dd4f856e3d8"
+      },
+      "loadedAttestation": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence/candidate-loaded.json",
+        "sha256": "1fe9dc33a5a29991f3efd92c1e4e85a6ac919f1bb4532fe091afc32b65b42048"
+      },
+      "expectedInventory": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence/candidate-expected.json",
+        "sha256": "5d31ef7fadf3c3d6aeb24930361a5b3e1e256594ec4c866a3284f2198afe6220"
+      },
+      "loadedFileCount": 802,
+      "gitBindings": [
+        {
+          "root": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "verifiedLoadedFiles": 6
+        },
+        {
+          "root": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native",
+          "engine": "f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8",
+          "verifiedLoadedFiles": 796
+        }
+      ],
+      "loadedBytesVerifiedAgainstCommit": true,
+      "sourceOverrides": false,
+      "collector": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native/scripts/compare-source100.mjs",
+        "gitBlob": "33d5e200a00f4d503902e5387e11d6a152c01598",
+        "sha256": "2c4a5223ed69d7f522a8fd60847290ab90b082bb136ae3b395f2ba40aec32de3",
+        "unchangedSincePublishedReference": true
+      }
+    }
+  },
+  "sharedBackendIdentity": [
+    {
+      "path": "src/runtime/native-game-dispatcher.ts",
+      "gitBlob": "759d010b853660a8bcf917068f75d1a7485eb753",
+      "sha256": "5fc014ebabb395f7c78e40b17a476301d56a188991a57134dec19740643750dd",
+      "unchangedSincePublishedReference": true
+    },
+    {
+      "path": "src/games/sinking-star-ss06.ts",
+      "gitBlob": "f1b7d5b5f567dbe73969e47fb12e99a008b3f200",
+      "sha256": "de7191cf93392165e4ede419d9a4124fc21143919d3110154c31f07779966ecc",
+      "unchangedSincePublishedReference": true
+    },
+    {
+      "path": "experiments/sinking-star-ss06/src/core.ts",
+      "gitBlob": "040d21536be42a842ed1dc0f38a833180140bf00",
+      "sha256": "35a9f802e810acc3a81851c990ad078ae9723ad757753d09d764726cc3d296a6",
+      "unchangedSincePublishedReference": true
+    },
+    {
+      "path": "experiments/sinking-star-ss06/src/levels.ts",
+      "gitBlob": "118e67338d7281be9d4e8a4bc8d6a2c972c5aa6f",
+      "sha256": "0b58ff9620d724913dc46b52b24789612434b26dbd6fa5440c04757155503f61",
+      "unchangedSincePublishedReference": true
+    }
+  ],
+  "originalUGate": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/receipts/actor-composition.jsonl",
+    "sha256": "27603c38ac9abcf213f5d9bc287b7403d0cdad20c994f0c2a9dced7d85c1213d",
+    "unchanged": true,
+    "reproducedByAttestedCandidate": false,
+    "originalProvenance": "Original gate launch verified HEAD and a clean source/scripts diff; the original receipt contained no import attestation. This new execution supplies its own loaded-byte evidence."
+  },
+  "process": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence/process.json",
+    "sha256": "1049ecbb2b14d6b42e1945c55e29c1307c7db0aa3549c05be5af807b76fa65c2",
+    "status": "completed",
+    "allChildrenExitedZero": true
+  },
+  "levels": [
+    {
+      "level": 1,
+      "reference": {
+        "level": 1,
+        "won": true,
+        "actions": 42,
+        "reason": null,
+        "state": "NOT_FINISHED",
+        "compositionTrials": 0,
+        "changedTrials": 0,
+        "newScenes": 0,
+        "relational": 0,
+        "uniqueImages": 43,
+        "returns": 0,
+        "replayed": 0,
+        "controls": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs": 17,
+        "translated": 19,
+        "returnedPositions": 1
+      },
+      "candidate": {
+        "level": 1,
+        "won": true,
+        "actions": 42,
+        "reason": null,
+        "state": "NOT_FINISHED",
+        "compositionTrials": 0,
+        "changedTrials": 0,
+        "newScenes": 0,
+        "relational": 0,
+        "uniqueImages": 43,
+        "returns": 0,
+        "replayed": 0,
+        "controls": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs": 17,
+        "translated": 19,
+        "returnedPositions": 1
+      },
+      "compared": true,
+      "victoryLost": false,
+      "victoryGained": false,
+      "status": "retained_win"
+    },
+    {
+      "level": 2,
+      "reference": {
+        "level": 2,
+        "won": false,
+        "actions": 125,
+        "reason": "level_action_budget",
+        "state": "NOT_FINISHED",
+        "compositionTrials": 0,
+        "changedTrials": 0,
+        "newScenes": 0,
+        "relational": 0,
+        "uniqueImages": 36,
+        "returns": 90,
+        "replayed": 90,
+        "controls": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "pairs": 14,
+        "translated": 53,
+        "returnedPositions": 38
+      },
+      "candidate": {
+        "level": 2,
+        "won": true,
+        "actions": 35,
+        "reason": null,
+        "state": "NOT_FINISHED",
+        "compositionTrials": 0,
+        "changedTrials": 0,
+        "newScenes": 0,
+        "relational": 0,
+        "uniqueImages": 36,
+        "returns": 0,
+        "replayed": 0,
+        "controls": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs": 14,
+        "translated": 13,
+        "returnedPositions": 0
+      },
+      "compared": true,
+      "victoryLost": false,
+      "victoryGained": true,
+      "status": "changed_win_status"
+    },
+    {
+      "level": 3,
+      "reference": null,
+      "candidate": {
+        "level": 3,
+        "won": true,
+        "actions": 84,
+        "reason": null,
+        "state": "NOT_FINISHED",
+        "compositionTrials": 0,
+        "changedTrials": 0,
+        "newScenes": 0,
+        "relational": 0,
+        "uniqueImages": 78,
+        "returns": 5,
+        "replayed": 1,
+        "controls": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs": 29,
+        "translated": 52,
+        "returnedPositions": 4
+      },
+      "compared": false,
+      "victoryLost": false,
+      "victoryGained": false,
+      "status": "not_executed_in_one_arm_no_gain_or_loss_claim"
+    },
+    {
+      "level": 4,
+      "reference": null,
+      "candidate": {
+        "level": 4,
+        "won": true,
+        "actions": 34,
+        "reason": null,
+        "state": "NOT_FINISHED",
+        "compositionTrials": 0,
+        "changedTrials": 0,
+        "newScenes": 0,
+        "relational": 0,
+        "uniqueImages": 35,
+        "returns": 0,
+        "replayed": 0,
+        "controls": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs": 19,
+        "translated": 18,
+        "returnedPositions": 4
+      },
+      "compared": false,
+      "victoryLost": false,
+      "victoryGained": false,
+      "status": "not_executed_in_one_arm_no_gain_or_loss_claim"
+    },
+    {
+      "level": 5,
+      "reference": null,
+      "candidate": {
+        "level": 5,
+        "won": true,
+        "actions": 45,
+        "reason": null,
+        "state": "NOT_FINISHED",
+        "compositionTrials": 0,
+        "changedTrials": 0,
+        "newScenes": 0,
+        "relational": 0,
+        "uniqueImages": 46,
+        "returns": 0,
+        "replayed": 0,
+        "controls": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs": 16,
+        "translated": 24,
+        "returnedPositions": 0
+      },
+      "compared": false,
+      "victoryLost": false,
+      "victoryGained": false,
+      "status": "not_executed_in_one_arm_no_gain_or_loss_claim"
+    },
+    {
+      "level": 6,
+      "reference": null,
+      "candidate": {
+        "level": 6,
+        "won": false,
+        "actions": 125,
+        "reason": "level_action_budget",
+        "state": "NOT_FINISHED",
+        "compositionTrials": 0,
+        "changedTrials": 0,
+        "newScenes": 0,
+        "relational": 0,
+        "uniqueImages": 29,
+        "returns": 97,
+        "replayed": 96,
+        "controls": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs": 15,
+        "translated": 72,
+        "returnedPositions": 62
+      },
+      "compared": false,
+      "victoryLost": false,
+      "victoryGained": false,
+      "status": "not_executed_in_one_arm_no_gain_or_loss_claim"
+    },
+    {
+      "level": 7,
+      "reference": null,
+      "candidate": null,
+      "compared": false,
+      "victoryLost": false,
+      "victoryGained": false,
+      "status": "not_executed_in_one_arm_no_gain_or_loss_claim"
+    },
+    {
+      "level": 8,
+      "reference": null,
+      "candidate": null,
+      "compared": false,
+      "victoryLost": false,
+      "victoryGained": false,
+      "status": "not_executed_in_one_arm_no_gain_or_loss_claim"
+    }
+  ],
+  "firstDivergences": {
+    "command": {
+      "globalCommandOrdinal": 77,
+      "reference": {
+        "id": 4,
+        "data": null
+      },
+      "candidate": {
+        "id": 5,
+        "data": null
+      }
+    },
+    "publicReturn": {
+      "globalCommandOrdinal": 76,
+      "reference": {
+        "before": "33c4f8773cc36f45",
+        "after": "3ce31e750783939a"
+      },
+      "candidate": {
+        "before": "781c08964efc9a82",
+        "after": "201ae2d47e3e8a9e"
+      }
+    },
+    "nativePlan": {
+      "globalCommandOrdinal": 76,
+      "reference": {
+        "level": 2,
+        "decisionRevision": 77,
+        "actionIndex": 0,
+        "family": "sic_observed_actor_composition",
+        "actorPlan": {
+          "strategy": "prepare_transfer_by_moving_reflector",
+          "subjects": [
+            "12"
+          ],
+          "evidence": [
+            "<native-session>:epoch:2:revision:77:frame:33c4f8773cc36f45",
+            "<native-session>:epoch:1:revision:2:frame:a3370169b68c073e",
+            "<native-session>:epoch:1:revision:3:frame:c6913a0085e227d7",
+            "<native-session>:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+            "<native-session>:epoch:1:revision:5:frame:981c6a277ad3abd3",
+            "<native-session>:epoch:1:revision:9:frame:ff81b56ff3957903",
+            "<native-session>:epoch:2:revision:51:frame:45597b68eebc8bf2",
+            "<native-session>:epoch:1:revision:24:frame:4111b09d10eba505",
+            "<native-session>:epoch:1:revision:18:frame:e73914842e769a55"
+          ]
+        }
+      },
+      "candidate": {
+        "level": 2,
+        "decisionRevision": 76,
+        "actionIndex": 0,
+        "family": "sic_observed_actor_composition",
+        "actorPlan": {
+          "strategy": "conditional_crossing_verify_transition",
+          "subjects": [
+            "12"
+          ],
+          "evidence": [
+            "<native-session>:epoch:2:revision:76:frame:781c08964efc9a82",
+            "<native-session>:epoch:1:revision:24:frame:4111b09d10eba505",
+            "<native-session>:epoch:1:revision:2:frame:a3370169b68c073e",
+            "<native-session>:epoch:1:revision:3:frame:c6913a0085e227d7",
+            "<native-session>:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+            "<native-session>:epoch:1:revision:5:frame:981c6a277ad3abd3",
+            "<native-session>:epoch:2:revision:58:frame:867a09b2c91a1a99",
+            "<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+            "<native-session>:epoch:1:revision:9:frame:ff81b56ff3957903",
+            "<native-session>:epoch:2:revision:51:frame:45597b68eebc8bf2",
+            "<native-session>:epoch:1:revision:18:frame:e73914842e769a55"
+          ]
+        }
+      }
+    },
+    "nativeReturn": {
+      "globalCommandOrdinal": 75,
+      "reference": {
+        "level": 2,
+        "resets": 0,
+        "outcomeCount": 1,
+        "outcome": {
+          "sic_plan": "sic-plan:<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+          "family": "sic_observed_actor_composition",
+          "index": 0,
+          "matched": false,
+          "seal_prefix": true,
+          "observation_ref": "<native-session>:epoch:2:revision:76:frame:781c08964efc9a82",
+          "reason": "sic_observed_unplanned_material_loss"
+        },
+        "sealCount": 1,
+        "sealed": 1
+      },
+      "candidate": {
+        "level": 2,
+        "resets": 0,
+        "outcomeCount": 1,
+        "outcome": {
+          "sic_plan": "sic-plan:<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+          "family": "sic_observed_actor_composition",
+          "index": 0,
+          "matched": true,
+          "seal_prefix": true,
+          "observation_ref": "<native-session>:epoch:2:revision:76:frame:781c08964efc9a82",
+          "reason": "linked_obstruction_conversion_verified"
+        },
+        "sealCount": 1,
+        "sealed": 1
+      }
+    },
+    "fullRecordedCommandAndForecast": {
+      "globalCommandOrdinal": 76,
+      "reference": {
+        "id": 1,
+        "family": "sic_observed_actor_composition",
+        "from": "33c4f8773cc36f45",
+        "to": "3ce31e750783939a"
+      },
+      "candidate": {
+        "id": 1,
+        "family": "sic_observed_actor_composition",
+        "from": "781c08964efc9a82",
+        "to": "201ae2d47e3e8a9e"
+      }
+    },
+    "fullAcknowledgedTicketAfterSessionIdNormalization": {
+      "globalCommandOrdinal": 75,
+      "reference": {
+        "level": 2,
+        "decisionRevision": 75,
+        "actionIndex": 0,
+        "action": "ACTION2",
+        "resets": 0,
+        "planId": "sic-plan:<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+        "outcomeCount": 1,
+        "outcome": {
+          "sic_plan": "sic-plan:<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+          "family": "sic_observed_actor_composition",
+          "index": 0,
+          "matched": false,
+          "seal_prefix": true,
+          "observation_ref": "<native-session>:epoch:2:revision:76:frame:781c08964efc9a82",
+          "reason": "sic_observed_unplanned_material_loss"
+        },
+        "sealCount": 1,
+        "sealed": 1,
+        "actorPlan": {
+          "strategy": "verify_gate_release_on_blocking_object",
+          "subjects": [
+            "12"
+          ],
+          "evidence": [
+            "<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+            "<native-session>:epoch:1:revision:2:frame:a3370169b68c073e",
+            "<native-session>:epoch:1:revision:3:frame:c6913a0085e227d7",
+            "<native-session>:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+            "<native-session>:epoch:1:revision:5:frame:981c6a277ad3abd3",
+            "<native-session>:epoch:2:revision:58:frame:867a09b2c91a1a99",
+            "<native-session>:epoch:1:revision:9:frame:ff81b56ff3957903",
+            "<native-session>:epoch:2:revision:51:frame:45597b68eebc8bf2",
+            "<native-session>:epoch:1:revision:24:frame:4111b09d10eba505",
+            "<native-session>:epoch:1:revision:18:frame:e73914842e769a55"
+          ]
+        }
+      },
+      "candidate": {
+        "level": 2,
+        "decisionRevision": 75,
+        "actionIndex": 0,
+        "action": "ACTION2",
+        "resets": 0,
+        "planId": "sic-plan:<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+        "outcomeCount": 1,
+        "outcome": {
+          "sic_plan": "sic-plan:<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+          "family": "sic_observed_actor_composition",
+          "index": 0,
+          "matched": true,
+          "seal_prefix": true,
+          "observation_ref": "<native-session>:epoch:2:revision:76:frame:781c08964efc9a82",
+          "reason": "linked_obstruction_conversion_verified"
+        },
+        "sealCount": 1,
+        "sealed": 1,
+        "actorPlan": {
+          "strategy": "verify_gate_release_on_blocking_object",
+          "subjects": [
+            "12"
+          ],
+          "evidence": [
+            "<native-session>:epoch:2:revision:75:frame:39dcf6c0e9f8536f",
+            "<native-session>:epoch:1:revision:2:frame:a3370169b68c073e",
+            "<native-session>:epoch:1:revision:3:frame:c6913a0085e227d7",
+            "<native-session>:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+            "<native-session>:epoch:1:revision:5:frame:981c6a277ad3abd3",
+            "<native-session>:epoch:2:revision:58:frame:867a09b2c91a1a99",
+            "<native-session>:epoch:1:revision:9:frame:ff81b56ff3957903",
+            "<native-session>:epoch:2:revision:51:frame:45597b68eebc8bf2",
+            "<native-session>:epoch:1:revision:24:frame:4111b09d10eba505",
+            "<native-session>:epoch:1:revision:18:frame:e73914842e769a55"
+          ]
+        }
+      }
+    }
+  },
+  "totals": {
+    "reference": {
+      "issued": 167,
+      "resets": 3,
+      "wonLevels": 1
+    },
+    "candidate": {
+      "issued": 365,
+      "resets": 7,
+      "wonLevels": 5
+    },
+    "newlyExecutedHistoricalCampaigns": 1,
+    "reusedReferenceCampaigns": 1,
+    "newlyExecutedLevelEpisodes": 6,
+    "comparedLevels": 2,
+    "levelVictoriesLost": 0,
+    "levelVictoriesGained": 1
+  },
+  "identicalTrajectory": false,
+  "trajectorySha256": {
+    "reference": "31817498f144d253fd1941674075584219f5065c0a59ea9a604758e2f8c0477d",
+    "candidate": "ac7b7794d577d2f485ce999ef6efdf53df22a08bc16fd1acae46785a7877e417"
+  },
+  "sharedFirstRepeatedPublicEdge": null,
+  "conclusion": "A new exact-source historical campaign is compared with the preserved657 receipt. Only levels reached by both arms yield paired gains or losses. This does not replace the full continuity gate or the public96/85000 panel.",
+  "laterLevelQualification": "ReferenceL3-L8 were not executed after its L2stop. Candidate levels reached later are reported as new unpaired historical observations, without invented reference outcomes.",
+  "nativeExecutionsDuringComparison": 0,
+  "officialSS10To25Read": false,
+  "privateReserveRead": false,
+  "public96x85000PanelModified": false,
+  "centralRegistryModified": false,
+  "candidatePromoted": false,
+  "comparator": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/compare-ss06-candidate.mjs",
+    "sha256": "b6925b23694c0cc1ba8947932a9d354685c723b26ca90680fca2d93ede99d925"
+  }
+}

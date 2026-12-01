@@ -1,8 +1,8 @@
 {
   "schema": "sic-reprise-root-checkpoint-v3",
-  "updated_at": "2026-12-01T04:53:05.358500+00:00",
+  "updated_at": "2026-12-01T05:05:14.479533+00:00",
   "canonical_registry": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
-  "registry_sha256": "7b5a913776c2745e6bed20daad09625f21e884a1e3a3488c9983a9500f4a4434",
+  "registry_sha256": "5cf5732ee924e34d445b58a5b7d595e0ca9a4edf09923da426e3f6ae0dabfed2",
   "phase02_status": "complete",
   "phase02_manifest": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
@@ -16,13 +16,13 @@
   },
   "phase03_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/CHECKPOINT.json",
   "native_processes_running": false,
-  "next_action": "Repair resource regression at first changed command12 while preserving courseWIN94; SS06 and F2 continuation patches remain isolated.",
+  "next_action": "Qualify resource-arbitration repair, F2 continuation from initial observation, and first SS06N6 repetition; freeze a single union before the next native campaign.",
   "publication": {
     "authorized_checkpoint_branch": "coordination/sic-reprise-20261130",
-    "push_status": "condition_checkpoint_verified",
+    "push_status": "course_and_regression_checkpoint_verified",
     "main_merge": false,
     "site_deployment": false,
-    "last_confirmed_remote_commit": "dccc07cdca69eb4cfa32b9e37f1400cbb1c6408a"
+    "last_confirmed_remote_commit": "df9c1e516de8a5bdc57c7c9824622bb740550fbb"
   },
   "official_levels_read": 0,
   "private_reserve_read": false,
@@ -158,5 +158,17 @@
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-source-paired-summary.json",
     "sha256": "fe7e68feb2c45592ff31a7b324836944eb49e8d5b1c0d29aeb4e5ee01482ea77",
     "bytes": 261597
+  },
+  "phase04_ss06_native": {
+    "session": 24924,
+    "engine": "f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8",
+    "output": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence",
+    "budget": "historical125commands_per_level",
+    "status": "completed_qualified"
+  },
+  "phase04_ss06_summary": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence/compared-with657.json",
+    "sha256": "6cd9a2577f6db1203c612769472a9cba2055aea1687159c4db518303668dbab4",
+    "bytes": 20731
   }
 }

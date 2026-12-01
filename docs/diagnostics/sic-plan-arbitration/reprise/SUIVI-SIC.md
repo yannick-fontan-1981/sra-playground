@@ -2,7 +2,7 @@
 
 Branche de sauvegarde : `coordination/sic-reprise-20261130`.
 
-**Dernier jalon : le parcours synthétique F4 à trois circuits est gagné par SIC en94opérations et23,47secondes actives sur `37795cf9…`. Le même SHA perd toutefois le témoin ressource obligatoire : WIN69 devient non-gagné96. Sa promotion est bloquée.** Le meilleur candidat intégralement mesuré sur les41cartes reste U`0698339c…` avec20victoires, sans perte dans ce corpus. La chaîne complète de signatures et le transfert indépendant restent non attestés.
+**Dernier jalon : SS06 niveau 2 est gagné en 35 commandes sur `f07bca2d…`, avec provenance des octets exécutés. Le parcours chronologique gagne les niveaux 1 à 5, puis atteint le plafond au niveau 6.** Le cours synthétique F4 reste attesté WIN94 sur `37795cf9…`, qui perd toutefois le témoin ressource obligatoire. Ces résultats sont conservés séparément ; aucune promotion n'est accordée et la couverture complète reste ouverte.
 
 Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
 
@@ -18,6 +18,28 @@ Ce document est mis à jour à chaque jalon, avec le registre et les preuves pub
 - Les 128 niveaux officiels SS10–SS25 restent scellés. Seuls leurs noyaux de règles autonomes et le registre statique autorisé sont utilisés, sur des cartes synthétiques. Aucun de ces 128 niveaux n'a été lu ou exécuté. Le contrôle historique SS01–SS08, hors de ce périmètre scellé, conserve ses plafonds d'origine.
 - SIC reçoit les pixels et observations publics, les commandes disponibles et l'objectif. Les cartes, scénarios d'auteur, signatures et verdicts attendus restent dans l'évaluateur.
 - La réserve F5 reste privée. Son verdict indépendant est **non exécuté**. Les preuves publiques ne sont pas renommées en preuves aveugles.
+
+## Correction SS06 mesurée depuis le niveau 1
+
+Le SHA `f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8` corrige la qualification d'une conversion matérielle utile. La réserve et les niveaux SS10–SS25 n'interviennent pas. Les 802 fichiers chargés sont attestés contre les objets Git, sans remplacement de source. Les mêmes niveaux 1 à 8 sont demandés avec le plafond historique de 125 commandes par niveau ; les resets restent comptés séparément selon le contrat d'origine. Aucun budget synthétique n'est substitué à ce contrat.
+
+| Niveau SS06 | Référence 657 conservée | Candidat f07 |
+|---|---:|---:|
+| 1 | WIN42 | WIN42 |
+| 2 | Non-gagné125 | **WIN35** |
+| 3 | Non exécuté après l'arrêt N2 | WIN84 |
+| 4 | Non exécuté après l'arrêt N2 | WIN34 |
+| 5 | Non exécuté après l'arrêt N2 | WIN45 |
+| 6 | Non exécuté après l'arrêt N2 | Non-gagné125 |
+| 7–8 | Non exécutés | Non exécutés après l'arrêt N6 |
+
+La seule victoire gagnée dans les niveaux réellement appariés est N2 ; aucune victoire n'y est perdue. N3–N5 sont des observations supplémentaires du candidat, sans résultat de référence inventé. La campagne totalise 365 commandes et 7 resets. Son arrêt N6 est un plafond, pas une preuve d'impossibilité.
+
+La première qualification divergente est celle du retour global 75, après les mêmes commandes et pixels : `sic_observed_unplanned_material_loss` devient `linked_obstruction_conversion_verified`. Le corps contacté auparavant et le support appris au niveau 1 sont conservés dans la preuve ; le contour projeté est distingué du corps matériel. Le candidat évite le reset et son planneur choisit la suite gagnante. Les contrôles de perte d'un autre corps, de miroir perdu, d'ambiguïté et de support distant restent protecteurs.
+
+La prochaine rupture est la répétition au niveau 6. Les cinq victoires historiques deviennent des contrôles à préserver. Le gate complet demeure incomplet. La prochaine union devra aussi conserver les 20 victoires publiques de U et la victoire du cours à trois circuits, soit **21 contrôles synthétiques obligatoires**.
+
+[Comparaison SS06 qualifiée](phase04-ss06-comparison.json) — [bundle de correction](sic-productive-release-complete.bundle) — [archive publique de reprise](SIC-reprise-ss06-progress-public.tar.xz). La session24924 est terminée. Cette campagne n'ajoute aucune paire au registre SS10–SS25 ni aucun transfert indépendant.
 
 ## Nouveau parcours synthétique gagné, régression obligatoire à corriger
 
@@ -186,7 +208,7 @@ L'archive contient les reçus complets, les manifestes figés, les scripts publi
 2. Récupérer cette branche avec un checkout sparse. Conserver la liste d'accès public fournie dans l'archive. Ne pas matérialiser les fichiers de niveaux SS10–SS25 ; les cinq fichiers `core.ts` autorisés sont suffisants pour les arènes publiques.
 3. Extraire l'archive dans un répertoire de travail. Importer le bundle Git après avoir récupéré son prérequis publié : il contient le moteur exact e6308bba et le harnais. Les dépendances suivent `package-lock.json`.
 4. La campagne phase02 est **terminée** : ses processus indiquent `completed` ou `receipt_saved`. Vérifier les reçus existants avant toute relance. Un journal interrompu ne vaut pas reçu de victoire ; aucun reçu terminé ne doit être écrasé.
-5. Les trois épisodes37795 sont terminés : conserver WIN94 et la perte du témoin ressource ; corriger cette régression avant promotion. Les cinq épisodes condition9047 sont terminés, comme les campagnes ci-dessous ; vérifier les processus et les reçus, puis travailler les composants phase04 avant de figer une nouvelle union. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. La mesure isolée Undo est terminée ; la campagne union0698339c est terminée et vérifiée. Contrôler le processus de continuité avant toute relance. Tout nouveau contrôle gagnant est à préserver.
+5. La campagne SS06 f07 est terminée : conserver ses six épisodes, dont cinq gagnés, et diagnostiquer N6. Les trois épisodes37795 sont terminés : conserver WIN94 et la perte du témoin ressource ; corriger cette régression avant promotion. Les cinq épisodes condition9047 sont terminés, comme les campagnes ci-dessous ; vérifier les processus et les reçus, puis travailler les composants phase04 avant de figer une nouvelle union. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. La mesure isolée Undo est terminée ; la campagne union0698339c est terminée et vérifiée. Contrôler le processus de continuité avant toute relance. Tout nouveau contrôle gagnant est à préserver.
 6. Recalculer les panneaux à partir des reçus du SHA effectivement exécuté. Un témoin d'auteur, une victoire autonome, une paire locale, une chaîne complète et un transfert indépendant restent cinq mesures séparées.
 7. Mettre à jour ce document, le registre et l'archive après chaque jalon, committer et pousser sur cette branche de sauvegarde.
 

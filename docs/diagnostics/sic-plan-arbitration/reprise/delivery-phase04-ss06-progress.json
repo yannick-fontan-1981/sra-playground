@@ -1,0 +1,14 @@
+{
+  "archive": "SIC-reprise-ss06-progress-public.tar.xz",
+  "bytes": 794160,
+  "sha256": "2568c68e4d3eba43787d5618fa857a68132aa1efaca3ed854e2ea9cb08cd0eea",
+  "files": 39,
+  "nativeEngine": "f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8",
+  "nativeHistoricalWins": 5,
+  "firstFailedLevel": 6,
+  "pairedGains": 1,
+  "pairedLosses": 0,
+  "codePrototypeF2": "654cad97e4c751b8699b1cf4ded79676c3d5eba9",
+  "reserveIncluded": false,
+  "sealedSS10To25LevelsIncluded": false
+}
