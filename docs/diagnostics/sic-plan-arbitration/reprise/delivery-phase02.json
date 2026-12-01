@@ -1,0 +1,25 @@
+{
+  "schema": "sic-public-milestone02-delivery-v1",
+  "archive": "SIC-reprise-jalon-02-public.zip",
+  "sha256": "838003745932d1d8a1c3860abd39f18d3b25ece38f028a81f7a545ee196e18f2",
+  "bytes": 27760294,
+  "files": 474,
+  "private_reserve_included": false,
+  "official_levels_included": false,
+  "completed_phase02_native_receipts": 82,
+  "native_episodes_rerun_by_packaging": 0,
+  "alternative_archives": [
+    {
+      "file": "SIC-reprise-jalon-02-public.tar.xz",
+      "bytes": 3959684,
+      "sha256": "834910b84b35650058982286cd67c208b532df2306c156cf9f09f880ef551722"
+    },
+    {
+      "file": "sic-tested-engine-e6308bba.bundle",
+      "bytes": 96117,
+      "sha256": "5ef6789ff3f6a4a1e0955cda3a1bd40ade9d979cd41fcff8ca73db9ec70e7595"
+    }
+  ],
+  "github_primary_archive": "SIC-reprise-jalon-02-public.tar.xz",
+  "github_archive_files": 475
+}

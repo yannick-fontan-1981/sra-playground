@@ -79,7 +79,8 @@ Les prérequis autorisés du gate `test:sic-continuity` ont été récupérés e
 - [Checkpoint courant](CHECKPOINT.json).
 - [Résumé vérifié des 82 épisodes](phase02-summary.json).
 - [Projection dédupliquée par SHA](phase02-registry-projection.json).
-- [Archive publique du jalon 02](SIC-reprise-jalon-02-public.zip) et [inventaire des empreintes](delivery-phase02.json).
+- [Archive publique du jalon 02](SIC-reprise-jalon-02-public.tar.xz) et [inventaire des empreintes](delivery-phase02.json).
+- [Objets Git exacts du moteur testé et du laboratoire F4](sic-tested-engine-e6308bba.bundle). Ce bundle a pour prérequis le commit publié `92a2d4d5da77080148a98574a4f33dca875b32a0` et restaure les SHA locaux sans les remplacer par des commits reconstruits.
 
 L'archive contient les reçus complets, les manifestes figés, les scripts publics, les résultats de composants, les points de reprise et les correctifs publics. La réserve privée en est exclue. Les anciens reçus y conservent leurs identités et leurs budgets.
 
@@ -87,7 +88,7 @@ L'archive contient les reçus complets, les manifestes figés, les scripts publi
 
 1. Lire ce document, puis `CHECKPOINT.json` et `registre.json`. Ne pas exécuter l'ancien `update-registry.py`, qui décrit le jalon 01.
 2. Récupérer cette branche avec un checkout sparse. Conserver la liste d'accès public fournie dans l'archive. Ne pas matérialiser les fichiers de niveaux SS10–SS25 ; les cinq fichiers `core.ts` autorisés sont suffisants pour les arènes publiques.
-3. Extraire l'archive dans un répertoire de travail. Le code moteur e6308bba et le harnais sont dans l'historique de cette branche. Les dépendances suivent `package-lock.json`.
+3. Extraire l'archive dans un répertoire de travail. Importer le bundle Git après avoir récupéré son prérequis publié : il contient le moteur exact e6308bba et le harnais. Les dépendances suivent `package-lock.json`.
 4. La campagne phase02 est **terminée** : ses processus indiquent `completed` ou `receipt_saved`. Vérifier les reçus existants avant toute relance. Un journal interrompu ne vaut pas reçu de victoire ; aucun reçu terminé ne doit être écrasé.
 5. Appliquer et figer la correction JSON sur la base commune, puis rejouer `cargo-on-exit` et les dix victoires affectées au même budget. Mesurer ensuite la continuation admissible et Undo sur leurs propres SHA, puis sur une union unique. Tout nouveau contrôle gagnant est à préserver.
 6. Recalculer les panneaux à partir des reçus du SHA effectivement exécuté. Un témoin d'auteur, une victoire autonome, une paire locale, une chaîne complète et un transfert indépendant restent cinq mesures séparées.

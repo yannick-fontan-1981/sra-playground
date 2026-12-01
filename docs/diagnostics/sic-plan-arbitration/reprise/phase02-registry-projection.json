@@ -1,0 +1,3912 @@
+{
+  "schema": "sic-public-ledger-reconciliation-v1",
+  "generatedAt": "2026-12-01T02:56:36.251Z",
+  "registrySnapshot": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
+    "sha256": "368ed477c1cf228edaab7a09b2079085d8b0f6d0a204921a8005371b733a2d6a",
+    "changedDuringAudit": false
+  },
+  "staticRegistry": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/docs/diagnostics/sic-plan-arbitration/cycle-30-matrice-sources-ss10-ss25.json",
+    "sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+    "levels": 128,
+    "pairDenominator": 831
+  },
+  "historicalCredit": {
+    "strictPairs": 22,
+    "keys": [
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/3",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/3",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS12/1/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS12/1/6",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS12/8/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/4/6",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/8/1"
+    ],
+    "immutableSource": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+      "sha256": "c9b46eb45ddc5465d098a9b8190b1e90eae63527d1b737069a3d8c017024236a"
+    }
+  },
+  "archivedActivePanel": {
+    "engine": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+    "strictPairs": 10,
+    "keys": [
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1"
+    ],
+    "currentReplayCredit": false,
+    "budgetStrata": [
+      {
+        "operations_max": 96,
+        "active_time_ms_max": 85000,
+        "synthetic_profiles": 5
+      },
+      {
+        "operations_max": 80,
+        "active_time_ms_max": 70000,
+        "synthetic_profiles": 2
+      }
+    ]
+  },
+  "designatedActiveEngine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+  "currentRecordedActiveSnapshot": {
+    "synthetic_episodes_replayed": 3,
+    "synthetic_wins": 0,
+    "strict_pairs": 0,
+    "pair_denominator": 831,
+    "signature_complete_witness_count": 0,
+    "level_denominator": 128,
+    "whole_course_transfer_receipt_count": 0,
+    "complete_replay_cohort": false,
+    "scope": "F4 frozen three-map cohort only; two soluble maps and one incompatible terminal control",
+    "historical_10_pair_control_replay_status": "not_replayed_on_657_in_this_reprise",
+    "unobserved_historical_pairs_counted_as_regressions": false
+  },
+  "independentF5PublicReceiptCount": 0,
+  "creditPolicy": {
+    "newCreditRequiresIndependentF5": true,
+    "newCoordinationCreditGranted": 0,
+    "candidatePromoted": false,
+    "authorWitnessesCountedAsNative": false,
+    "completeSignaturesCountedAsIndependentTransfer": false,
+    "activeAndCandidatePanelsNeverUnioned": true,
+    "registeredLocalCandidatesDoNotIncreaseHistoricalCredit": true
+  },
+  "campaignEvidence": [
+    {
+      "manifest": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
+      "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+      "summary": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-summary.json",
+      "summarySha256": "35a18a2d636c94d7b63b6d8ca764cc102584e09d90cf02742f38cccf03b35b9a",
+      "status": "public_receipt_hashes_and_units_checked",
+      "gains": [
+        "f4-local-pairs-compatible",
+        "f4-resource-first-public-refusal"
+      ],
+      "losses": [],
+      "failedMandatoryControls": [],
+      "unverifiedMandatoryControls": [
+        "cargo-on-exit"
+      ]
+    }
+  ],
+  "enginePanels": [
+    {
+      "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "role": "designated_active_engine",
+      "campaigns": [
+        "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6"
+      ],
+      "declaredCasesAcrossManifests": 41,
+      "distinctFrozenPhysicalMaps": 41,
+      "declaredDesignIds": 17,
+      "declaredCompositionFamilies": 13,
+      "autonomousEpisodes": 41,
+      "qualifiedEpisodes": 41,
+      "autonomousVictories": 18,
+      "localReplayedStrictPairs": 11,
+      "localCompleteSignatureChains": 0,
+      "coordinationNewF5CreditsGranted": 0,
+      "independentWholeCourseTransfers": 0,
+      "historicalKeysReattestedLocally": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1"
+      ],
+      "locallyNovelPairCandidatesPendingF5": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2"
+      ],
+      "archivedTenKeysReattestedLocally": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1"
+      ],
+      "archivedTenKeysNotSeenInTheseReplays": [],
+      "absenceMeaning": "No functional regression follows from absence of an old signature, missing receipt or partial cohort",
+      "pairs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-23",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23.baseline.json",
+              "receiptSha256": "d76016bcf3a5d80fe750cadd03ce37d79ea1f8d9c1507f182ce5993a88abec12",
+              "witness": {
+                "id": "quartet-handoff-23/baseline",
+                "states": [
+                  0,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23-elbow.baseline.json",
+              "receiptSha256": "fe8128a4e008d951b30c60e899625cdde6e9167f20b34171b839c75fb0ef168c",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/baseline",
+                "states": [
+                  0,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-23",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23.baseline.json",
+              "receiptSha256": "d76016bcf3a5d80fe750cadd03ce37d79ea1f8d9c1507f182ce5993a88abec12",
+              "witness": {
+                "id": "quartet-handoff-23/baseline",
+                "states": [
+                  0,
+                  7,
+                  10
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23-elbow.baseline.json",
+              "receiptSha256": "fe8128a4e008d951b30c60e899625cdde6e9167f20b34171b839c75fb0ef168c",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/baseline",
+                "states": [
+                  0,
+                  7,
+                  11
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-23",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23.baseline.json",
+              "receiptSha256": "d76016bcf3a5d80fe750cadd03ce37d79ea1f8d9c1507f182ce5993a88abec12",
+              "witness": {
+                "id": "quartet-handoff-23/baseline",
+                "states": [
+                  0,
+                  7,
+                  16
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23-elbow.baseline.json",
+              "receiptSha256": "fe8128a4e008d951b30c60e899625cdde6e9167f20b34171b839c75fb0ef168c",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/baseline",
+                "states": [
+                  0,
+                  7,
+                  19
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-24",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-24.baseline.json",
+              "receiptSha256": "96785e101ca72843f65fc59d412c20c27f335cd154d59759c6498332caf1cbff",
+              "witness": {
+                "id": "quartet-handoff-24/baseline",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-24-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-24-elbow.baseline.json",
+              "receiptSha256": "9ec7fc737ee14a03d93de3a66c645c8baf6a14ad5eb28f03749fa19a4bb3ae67",
+              "witness": {
+                "id": "quartet-handoff-24-elbow/baseline",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-24",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-24.baseline.json",
+              "receiptSha256": "96785e101ca72843f65fc59d412c20c27f335cd154d59759c6498332caf1cbff",
+              "witness": {
+                "id": "quartet-handoff-24/baseline",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-24-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-24-elbow.baseline.json",
+              "receiptSha256": "9ec7fc737ee14a03d93de3a66c645c8baf6a14ad5eb28f03749fa19a4bb3ae67",
+              "witness": {
+                "id": "quartet-handoff-24-elbow/baseline",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-25",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-25.baseline.json",
+              "receiptSha256": "3eeac915164011eff90f6cef6d6b91e8106f656b8c18fa75d93ac911638c3bf5",
+              "witness": {
+                "id": "quartet-handoff-25/baseline",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-25",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-25.baseline.json",
+              "receiptSha256": "3eeac915164011eff90f6cef6d6b91e8106f656b8c18fa75d93ac911638c3bf5",
+              "witness": {
+                "id": "quartet-handoff-25/baseline",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-25",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-25.baseline.json",
+              "receiptSha256": "3eeac915164011eff90f6cef6d6b91e8106f656b8c18fa75d93ac911638c3bf5",
+              "witness": {
+                "id": "quartet-handoff-25/baseline",
+                "states": [
+                  4,
+                  10,
+                  11
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+          "proofs": [
+            {
+              "fixture": "dual-circuit-visible-gate",
+              "receipt": "local-evidence/phase02-receipts/dual-circuit-visible-gate.baseline.json",
+              "receiptSha256": "508a1783813c33df1b3c075c0dbb4b7389a8ee4de7cdb4f66af48bc112e3309b",
+              "witness": {
+                "id": "dual-circuit-visible-gate/baseline",
+                "states": [
+                  6,
+                  8,
+                  10
+                ]
+              }
+            },
+            {
+              "fixture": "F2-05-T0-B",
+              "receipt": "local-evidence/phase02-receipts/F2-05-T0-B.baseline.json",
+              "receiptSha256": "5594d887e5418029140af07f9dd3d569e47afbc8a6e32a11d560c1f426f133fb",
+              "witness": {
+                "id": "F2-05-T0-B/baseline",
+                "states": [
+                  4,
+                  8,
+                  10
+                ]
+              }
+            },
+            {
+              "fixture": "F2-05-T1-B",
+              "receipt": "local-evidence/phase02-receipts/F2-05-T1-B.baseline.json",
+              "receiptSha256": "3f186c773eda4d1d215222d2ef6fc0494b70871b47786e122e34fd29a2ae5058",
+              "witness": {
+                "id": "F2-05-T1-B/baseline",
+                "states": [
+                  4,
+                  8,
+                  10
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+          "proofs": [
+            {
+              "fixture": "dual-circuit-visible-gate",
+              "receipt": "local-evidence/phase02-receipts/dual-circuit-visible-gate.baseline.json",
+              "receiptSha256": "508a1783813c33df1b3c075c0dbb4b7389a8ee4de7cdb4f66af48bc112e3309b",
+              "witness": {
+                "id": "dual-circuit-visible-gate/baseline",
+                "states": [
+                  0,
+                  4,
+                  8
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2",
+          "proofs": [
+            {
+              "fixture": "f3-actor-chain-1-s0-identity",
+              "receipt": "local-evidence/phase02-receipts/f3-actor-chain-1-s0-identity.baseline.json",
+              "receiptSha256": "f388353e92966eb1744b4641104564f30703d36018fe8874e6016e4194b7817b",
+              "witness": {
+                "id": "f3-actor-chain-1-s0-identity/baseline",
+                "states": [
+                  0,
+                  8,
+                  14
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "completeSignatureChains": [],
+      "episodes": [
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-local-pairs-compatible.baseline.json",
+          "receiptSha256": "ea6f2dd19f947eb3f8e9a42f4905a038ae822a9701258c62a799f23141d96486",
+          "episodeId": "5072592e-32a1-4a04-b2b5-530a6c5c0d51",
+          "fixture": "f4-local-pairs-compatible",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 21817.939089,
+          "worldHash": "d02ba42a6cf2cd4323bb19e07f30418f4560c99785e9e7108e230e7088ef8cb7",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-resource-first-public-refusal.baseline.json",
+          "receiptSha256": "09db13bccd2b8cad0f2149c42c3fac7cd84c5ab5e81ae86adab212832ceaec82",
+          "episodeId": "eca8a036-5c2b-4b81-9e36-a19c794841cb",
+          "fixture": "f4-resource-first-public-refusal",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 23816.972065,
+          "worldHash": "39171bbf44081a6144da198196bf25959f6ebcb0274c137a2f71dfb02a6015d4",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-three-circuit-hydraulic-handoff-v2.baseline.json",
+          "receiptSha256": "12a5773a4fe046c29cdab5205b75422cc73ddbc78d9c4c0d7871fe77e8d58b39",
+          "episodeId": "8f941252-04af-44ec-82c5-76ea0b67973c",
+          "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 21553.007844000007,
+          "worldHash": "b3915627d73ab25857f84a6525f9e621e1a1da16d2f92d80164daacc001f6948",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-local-pairs-incompatible.baseline.json",
+          "receiptSha256": "e31b04a9cde2329c90220782f5466065b6bf551158b13b79c7599c8b7e8ef329",
+          "episodeId": "af59d12d-f7a1-4541-8061-c6bde8fd6744",
+          "fixture": "f4-local-pairs-incompatible",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 20439.941855000012,
+          "worldHash": "c2c3476ca6abb75d6a08af21a9bae23a6d81bca571cd5ebc982bb111af01e8a5",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-23.baseline.json",
+          "receiptSha256": "d76016bcf3a5d80fe750cadd03ce37d79ea1f8d9c1507f182ce5993a88abec12",
+          "episodeId": "f9eb0d9e-d307-47c8-b8a8-b24818ed31d8",
+          "fixture": "quartet-handoff-23",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 16,
+          "activeMs": 4303.188052,
+          "worldHash": "dcd3fa64444d42d03352b161cccaed45113ca96da00a8e73455ca3100d49803b",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-24.baseline.json",
+          "receiptSha256": "96785e101ca72843f65fc59d412c20c27f335cd154d59759c6498332caf1cbff",
+          "episodeId": "c81778cc-b968-4a49-bf55-3d47e73e6e88",
+          "fixture": "quartet-handoff-24",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 15,
+          "activeMs": 3614.955595000003,
+          "worldHash": "b5fe612f8248b5e54eddf52577cc734f865e39c35383f3b9df656450a21dbe19",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-25.baseline.json",
+          "receiptSha256": "3eeac915164011eff90f6cef6d6b91e8106f656b8c18fa75d93ac911638c3bf5",
+          "episodeId": "cdd7cf81-5364-4ffb-9bfb-df95ec37ed26",
+          "fixture": "quartet-handoff-25",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 15,
+          "activeMs": 3658.9143029999977,
+          "worldHash": "109eb9c900db916d48e31137dc3fe1d11492789991a79a63004547ec9dc1021a",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-23-elbow.baseline.json",
+          "receiptSha256": "fe8128a4e008d951b30c60e899625cdde6e9167f20b34171b839c75fb0ef168c",
+          "episodeId": "52673115-1d9d-4686-88da-91f07df77238",
+          "fixture": "quartet-handoff-23-elbow",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 19,
+          "activeMs": 4523.252603000001,
+          "worldHash": "fc14965c340b6f5b0c497859a132883b8240717932d489b544a7ef8b2741275c",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-24-elbow.baseline.json",
+          "receiptSha256": "9ec7fc737ee14a03d93de3a66c645c8baf6a14ad5eb28f03749fa19a4bb3ae67",
+          "episodeId": "c4839b8d-8d25-4b2e-99b5-5892186d50bb",
+          "fixture": "quartet-handoff-24-elbow",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 18,
+          "activeMs": 4353.524120999995,
+          "worldHash": "f2a5a24d18d7126d45645e551e2fb063bb2e22ca7619825a0b42d2e5d7853c12",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/cargo-on-exit.baseline.json",
+          "receiptSha256": "cd59c08996327793d61c2d25b7d5dda75494faa9077aaefa0f3ec11414050fb3",
+          "episodeId": "7eb3be62-4929-4b30-9350-700e7ddd767a",
+          "fixture": "cargo-on-exit",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 9,
+          "activeMs": 2428.6109880000004,
+          "worldHash": "6ef8466fe280278c4e66353d82bf04368c1cd2c2e8c2777c5d8c4b00a7e05f4e",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/dual-circuit-visible-gate.baseline.json",
+          "receiptSha256": "508a1783813c33df1b3c075c0dbb4b7389a8ee4de7cdb4f66af48bc112e3309b",
+          "episodeId": "694145bb-f9e8-42f1-a221-212dddde3e2c",
+          "fixture": "dual-circuit-visible-gate",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 11,
+          "activeMs": 2812.9433909999934,
+          "worldHash": "68c747a14d29f61acb2a0fb5101b3db3d8c6487788b0ee3ebeda2d9034369d37",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T0-B.baseline.json",
+          "receiptSha256": "f0ae6fde996edc685c81a857c28020b1256cfc84359f826c87312ce71cb998f5",
+          "episodeId": "2ba9ee7d-6aa9-42d6-b811-6942b58228c7",
+          "fixture": "F2-02-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 21885.571104000002,
+          "worldHash": "5b689e4739d2900bbeefb9526ff03508b0aa74ba616e4dea38afe88a55ff7c54",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T0-A.baseline.json",
+          "receiptSha256": "f44af82cce74259aa3f1181f172771a1bb07f32ec39b0c3070725ea8db2bad3c",
+          "episodeId": "96aded59-5ce4-4529-8bdc-4c263f4e13ba",
+          "fixture": "F2-02-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 22875.553149999992,
+          "worldHash": "aec502d26071cb2864569884fd4650035c45926346e2108e9b33414bd2957bba",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-03-T0-B.baseline.json",
+          "receiptSha256": "4f3ef5ed8e12ec2551231abf01ad0f90fa4c6dc9433028c435fd9c5997282a42",
+          "episodeId": "adbe664c-033a-46c5-809d-c27512060a53",
+          "fixture": "F2-03-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 25790.24442199999,
+          "worldHash": "541c160fecc462ceb314b33d75babaf466653fbb4cc664bf6cb185a1ad065141",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/epistemic-same-glyph-receiver:0:identity:0.baseline.json",
+          "receiptSha256": "bcb43a651c551aed5b71ec98dc89829bc373960c3470e5ce1f62c327f8b87051",
+          "episodeId": "5443cb97-f221-44cf-b22e-0a72ee4c98d0",
+          "fixture": "epistemic-same-glyph-receiver:0:identity:0",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 22,
+          "activeMs": 4385.447975999996,
+          "worldHash": "356015372542ef8656ab2eab47d191d0a76f1659565bc6bb4d6cf9d2c912d731",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/epistemic-same-glyph-receiver:0:identity:1.baseline.json",
+          "receiptSha256": "a30c10974cc76f4b1f97c1f47a060e1ddcefce5776382c7e41afc8e40d1df0dc",
+          "episodeId": "2d89be7d-26f9-41be-84fb-f9a7e134827a",
+          "fixture": "epistemic-same-glyph-receiver:0:identity:1",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 29071.813572999992,
+          "worldHash": "6a31d979b84fde40a881f9a469be3f2caf371a36d3c269678c60f1a0b9506697",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-goal-control-0-s0-identity.baseline.json",
+          "receiptSha256": "586903212c5f7cd57ac98cd7e462dab81fb9a6a5cf33b7f58600455388899b24",
+          "episodeId": "b340e200-59f4-4670-ac87-a932d064f818",
+          "fixture": "f3-goal-control-0-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 13,
+          "activeMs": 3103.3750809999765,
+          "worldHash": "0293c98367814d2859a14a1106b69d729627445fc6bc352cd367e07092db1283",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-goal-control-1-s0-identity.baseline.json",
+          "receiptSha256": "a2a0581a72d85dfca232631b07ace7fcfee5acbb5a27728d3dfa25bd3fb324bc",
+          "episodeId": "20ed9f8a-ba1b-488a-b805-7e74a594b6d6",
+          "fixture": "f3-goal-control-1-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 65,
+          "activeMs": 16014.38618000003,
+          "worldHash": "20f0114d9b66c8e307a7b52461c3a8839a56c1481da173abb817bcb5930d04c7",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-01-T0-A.baseline.json",
+          "receiptSha256": "0844b969f9a65f66430556e10f2dec29efcdec47eee830d0d59a404a46e7e0c3",
+          "episodeId": "7097604c-44d5-42d9-abe3-8bb493a1443b",
+          "fixture": "F2-01-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 24201.944490000024,
+          "worldHash": "ce7fdfb348150d5c1b3193e1227d34dc6ee9b7c7c4d901f8710df647eccf986b",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-01-T0-B.baseline.json",
+          "receiptSha256": "a74b2e0e3461f8af4d814d2001a896ccf69688ecc11854e3a9784b8da2bb35a8",
+          "episodeId": "45d6bca1-9514-4312-91fb-11fe24d9b610",
+          "fixture": "F2-01-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 29372.993549000006,
+          "worldHash": "066cb2974683b329b649a66139cab6abb373bc9cadc87ef2942e4ff3ff34e6ff",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-03-T0-A.baseline.json",
+          "receiptSha256": "f191370cb5d4336b95b26e75bc45c47cbfa97d0f425682e214bf575c6db63a89",
+          "episodeId": "4d496601-e5c0-4fe2-bf3e-2c6e347bf106",
+          "fixture": "F2-03-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 25845.06775800005,
+          "worldHash": "5bcf1e819a52187b5f70abb64354c72056966321d504b7d891b09b0131f54249",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-04-T0-A.baseline.json",
+          "receiptSha256": "e2a7031fc6247bbc567b52fbbb1fc3a4cd6c7405ee0690abb187e4daf9b549a8",
+          "episodeId": "a481ed10-8cf8-42f4-84e2-793fd2cb490f",
+          "fixture": "F2-04-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 35310.499932000006,
+          "worldHash": "35f0475a930a41de9f30ce4b4a3646751fdc154009f716e935114472c2f871de",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-04-T0-B.baseline.json",
+          "receiptSha256": "1b46b041f2064e23f599c365fb82c9906ab26bd60b5c6678cf4de037d9925239",
+          "episodeId": "0e0f820c-b47c-4d6b-a694-c62f01628305",
+          "fixture": "F2-04-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 32,
+          "activeMs": 10258.047559999977,
+          "worldHash": "a1657df91f176eb9ac6a22038a0046285a6c4e7103a7239c480f426014b9ce4f",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-05-T0-A.baseline.json",
+          "receiptSha256": "785bebf09a7e05cf6a80aa48e5ae700cbf0c1d42a0ab17326123f1f61b48b6d7",
+          "episodeId": "d969dc70-6df4-42fd-90de-9074fe243dcf",
+          "fixture": "F2-05-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 25299.94758799998,
+          "worldHash": "9f7a9362f8f63bf945ec4838c50e67fab454aaa962b63740e518e9c9b8892aa9",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-05-T0-B.baseline.json",
+          "receiptSha256": "5594d887e5418029140af07f9dd3d569e47afbc8a6e32a11d560c1f426f133fb",
+          "episodeId": "4b18256b-22f0-484d-8638-752c302ada2b",
+          "fixture": "F2-05-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 11,
+          "activeMs": 2652.8473999999696,
+          "worldHash": "eb96d0cef140b1825fb0e72e52c46289a136474a16c1d2bfd2e228445078f659",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-01-T1-A.baseline.json",
+          "receiptSha256": "514e7cb0c63e29471fb078bee2455972a2f688d173136654fc5a9206728ee0d6",
+          "episodeId": "235c23e5-171e-4ab6-8599-22772f214582",
+          "fixture": "F2-01-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 23818.312376999995,
+          "worldHash": "b396cdbc1cce156005dad643f4811d94ad41aa09035efdc916c34572437fdc27",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-01-T1-B.baseline.json",
+          "receiptSha256": "64530597a93a18483ffa685eda01e9cb91561b53091b3acb88bc67dd7e7e5e0e",
+          "episodeId": "92ef902a-7db3-4dd4-9e2f-d25fe454b005",
+          "fixture": "F2-01-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 29087.96843499993,
+          "worldHash": "efbfcb6e1f810c83cf3c016d4ab38661242758dd2dca4cbf3766f2372d393793",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T1-A.baseline.json",
+          "receiptSha256": "2aee633b416a7eecdb32c62b6c8e65d24ffbe5694280d72c6ac2d392d389f05c",
+          "episodeId": "c13fcbff-8803-4325-a418-e0f05cbdb039",
+          "fixture": "F2-02-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 23547.50433700008,
+          "worldHash": "b2995143bc6a0d3b4943c18ccc7505fc067e1518f8d1fbdc327aa35b2c3ddf9f",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T1-B.baseline.json",
+          "receiptSha256": "e140722103f7082a75a3dd82847aab1b118e28af347f7d34bfd6c31bf70da075",
+          "episodeId": "2b29f313-f8cd-42fd-9fac-f6e168b1e1e8",
+          "fixture": "F2-02-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 21567.240895999945,
+          "worldHash": "a0b635b8e09ed11bb9ec83d678d8e013504df17d0336a33f8af3d0b68bf61647",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-03-T1-A.baseline.json",
+          "receiptSha256": "1c1ec85363fad4622e6bc99bf2b42ed087970fbd992037f54d86e74381afd9a3",
+          "episodeId": "64ab33f4-415b-455f-85c5-bb79a0cf5d0d",
+          "fixture": "F2-03-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 26383.222109999973,
+          "worldHash": "abd47558428c52ee55c51c94f47f76382e51e5379fa708e94196811c394a1e91",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-03-T1-B.baseline.json",
+          "receiptSha256": "e0b26a9c96c5a2724645975656d0865fb4e00624ddb30eda6b269abc00949e59",
+          "episodeId": "1b308e71-a2a1-4c6b-b687-c593a327e76b",
+          "fixture": "F2-03-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 27312.96200399997,
+          "worldHash": "b9a7b39422c30ce592a076175eaf9f2c8e4b8404509b6e66f30dc952600eda4f",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-04-T1-A.baseline.json",
+          "receiptSha256": "60f971ba3ed50b0b139de4e8d1f5fd7df59425e6c1a8b4fa5a7821c0bbb6c3f1",
+          "episodeId": "63b05e1f-b3af-4a01-9b90-d42068bc6ecc",
+          "fixture": "F2-04-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 35620.14756199997,
+          "worldHash": "f88cccbfe99e600c6fe0a87cdb604c5c63506137ec4b3d1b52f872ae689ad562",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-04-T1-B.baseline.json",
+          "receiptSha256": "1513e6394a88e174ab759b409b3f67ba9d7a4b6d15715170c36bfc3bfa36dd30",
+          "episodeId": "b7e0ae5b-51a9-4ce8-b514-97b52357f103",
+          "fixture": "F2-04-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 32,
+          "activeMs": 9925.20813299995,
+          "worldHash": "b37d7e78f7e757556b54d8007649ce46ee45972145a6b7da8fe23387cdc7d3ab",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-05-T1-A.baseline.json",
+          "receiptSha256": "18d1bce20a196d552d6340c42d9d8de14a1c05755588dd2b520b5cd05b047f2d",
+          "episodeId": "768837d0-55ff-43f2-917e-39fffc65f9bd",
+          "fixture": "F2-05-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 25450.641676999978,
+          "worldHash": "1fa00bed39297a693f03c0d3bc5a8c527adc91068d4d56aee854476abe8c0e19",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-05-T1-B.baseline.json",
+          "receiptSha256": "3f186c773eda4d1d215222d2ef6fc0494b70871b47786e122e34fd29a2ae5058",
+          "episodeId": "05de187c-7d4a-4fa4-9916-92c801879d8d",
+          "fixture": "F2-05-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 11,
+          "activeMs": 2611.1063530000392,
+          "worldHash": "d623dffb3aa9feed3dd827b7a4cf66ee3b5fcb51b079c67677758c05a1a2b5ab",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-cargo-ray-0-s0-identity.baseline.json",
+          "receiptSha256": "6b715b0cff16b168521fd8ec7ec16a4d83ef0d15cafe0056c2119172f7d776e4",
+          "episodeId": "eed53fa9-ab85-4727-b7ca-1946ef96d0a2",
+          "fixture": "f3-cargo-ray-0-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 26491.25972900004,
+          "worldHash": "9a74ac3350833a73f0bdfe673e05d139cf82746b793db15a2855edbf24048b87",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-cargo-ray-1-s0-identity.baseline.json",
+          "receiptSha256": "0c9dd2cb20f192b5ad565a01bf5cdb5e6fd0d998672ebca890ada2d4bac56947",
+          "episodeId": "5fc8ead0-fce4-420f-ab36-1d10dbb92cd5",
+          "fixture": "f3-cargo-ray-1-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 24741.034405000042,
+          "worldHash": "505ed939d348d3806f30ce11d0633172ac69ca1c169f0b3763b1afdee4bfceca",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-actor-chain-0-s0-identity.baseline.json",
+          "receiptSha256": "c7961f092a50e9516f64b01d94d3b7982e5ba0d573348a7487e877bae3f9e4a9",
+          "episodeId": "a7516ddb-9687-42f7-99e1-1589731ce532",
+          "fixture": "f3-actor-chain-0-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 24,
+          "activeMs": 5389.8609529999085,
+          "worldHash": "2812409e91d8ed3e48fb50c356d9b282e8eed616cdf4921e88e1af7e5090f77f",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-actor-chain-1-s0-identity.baseline.json",
+          "receiptSha256": "f388353e92966eb1744b4641104564f30703d36018fe8874e6016e4194b7817b",
+          "episodeId": "c228d48b-203b-414f-ba65-b16955320721",
+          "fixture": "f3-actor-chain-1-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 28,
+          "activeMs": 6147.293179000029,
+          "worldHash": "b51934c099a6d8ccd22b2a7958b8952dcead56410f9c3822b08a86341f8baee2",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/epistemic-reaction-refutes-generalization:0:identity:0.baseline.json",
+          "receiptSha256": "f750d6a70887f79a3036d62cdac808736b90f7594e548f5b192384fc7f4c95a5",
+          "episodeId": "b71d2da2-c762-4493-847e-ba29176eeecc",
+          "fixture": "epistemic-reaction-refutes-generalization:0:identity:0",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 39,
+          "activeMs": 7229.479161999887,
+          "worldHash": "e2643266b67eea97036722337ef65731a641ee3f0ce8d47c911f01f16284a5f3",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/epistemic-reaction-refutes-generalization:0:identity:1.baseline.json",
+          "receiptSha256": "ea720cb9cdefaa3981484bac815ecf32600ceea9897ec6a1af99217c319d7cab",
+          "episodeId": "fa1cd88e-8518-472d-a2bd-6a5a783be7f0",
+          "fixture": "epistemic-reaction-refutes-generalization:0:identity:1",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 39,
+          "activeMs": 7517.464149999898,
+          "worldHash": "cdcbd69b54b5430e25ad3a5e73b1450ebde7b56e3cd192b4e27483efaf3df8d7",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        }
+      ],
+      "gains": [],
+      "losses": [],
+      "failedMandatoryControls": [],
+      "unverifiedMandatoryControls": [],
+      "firstUnprovedTransferLink": "Autonomous winning trajectory with a complete surviving target signature chain"
+    },
+    {
+      "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+      "role": "candidate_not_promoted",
+      "campaigns": [
+        "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6"
+      ],
+      "declaredCasesAcrossManifests": 41,
+      "distinctFrozenPhysicalMaps": 41,
+      "declaredDesignIds": 17,
+      "declaredCompositionFamilies": 13,
+      "autonomousEpisodes": 41,
+      "qualifiedEpisodes": 23,
+      "autonomousVictories": 10,
+      "localReplayedStrictPairs": 14,
+      "localCompleteSignatureChains": 0,
+      "coordinationNewF5CreditsGranted": 0,
+      "independentWholeCourseTransfers": 0,
+      "historicalKeysReattestedLocally": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1"
+      ],
+      "locallyNovelPairCandidatesPendingF5": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2"
+      ],
+      "archivedTenKeysReattestedLocally": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1"
+      ],
+      "archivedTenKeysNotSeenInTheseReplays": [],
+      "absenceMeaning": "No functional regression follows from absence of an old signature, missing receipt or partial cohort",
+      "pairs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "local-evidence/phase02-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptSha256": "3323fbcf6b09c9462d2e07bf8b7ce1f136d04a8d8918862725f9a8151ae27081",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  1,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "local-evidence/phase02-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptSha256": "3323fbcf6b09c9462d2e07bf8b7ce1f136d04a8d8918862725f9a8151ae27081",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  1,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "fixture": "f4-resource-first-public-refusal",
+              "receipt": "local-evidence/phase02-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptSha256": "c07b6147aaabf10ad5b1b3207bb4a3022976434110c3f13b6d1b199283b244ec",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  9,
+                  40,
+                  53
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "local-evidence/phase02-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptSha256": "3323fbcf6b09c9462d2e07bf8b7ce1f136d04a8d8918862725f9a8151ae27081",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  4,
+                  6
+                ]
+              }
+            },
+            {
+              "fixture": "f4-resource-first-public-refusal",
+              "receipt": "local-evidence/phase02-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptSha256": "c07b6147aaabf10ad5b1b3207bb4a3022976434110c3f13b6d1b199283b244ec",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  56,
+                  61,
+                  65
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-23",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23.candidate.json",
+              "receiptSha256": "c042fa55c5c647d89fc68bd225549c0c1b439d2f4dd47718b2c5135bfd16c53c",
+              "witness": {
+                "id": "quartet-handoff-23/candidate",
+                "states": [
+                  0,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23-elbow.candidate.json",
+              "receiptSha256": "355486a481feeec3560245b052c7eb60e89538949ebdf0cb5b55665bba0548d6",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/candidate",
+                "states": [
+                  0,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-23",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23.candidate.json",
+              "receiptSha256": "c042fa55c5c647d89fc68bd225549c0c1b439d2f4dd47718b2c5135bfd16c53c",
+              "witness": {
+                "id": "quartet-handoff-23/candidate",
+                "states": [
+                  0,
+                  7,
+                  10
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23-elbow.candidate.json",
+              "receiptSha256": "355486a481feeec3560245b052c7eb60e89538949ebdf0cb5b55665bba0548d6",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/candidate",
+                "states": [
+                  0,
+                  7,
+                  11
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-23",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23.candidate.json",
+              "receiptSha256": "c042fa55c5c647d89fc68bd225549c0c1b439d2f4dd47718b2c5135bfd16c53c",
+              "witness": {
+                "id": "quartet-handoff-23/candidate",
+                "states": [
+                  0,
+                  7,
+                  16
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-23-elbow.candidate.json",
+              "receiptSha256": "355486a481feeec3560245b052c7eb60e89538949ebdf0cb5b55665bba0548d6",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/candidate",
+                "states": [
+                  0,
+                  7,
+                  19
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-24",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-24.candidate.json",
+              "receiptSha256": "6dd82fc3f1d2a3e1bf54fe2b282bf721b521b75404a761a05326cdd7c36e716c",
+              "witness": {
+                "id": "quartet-handoff-24/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-24-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-24-elbow.candidate.json",
+              "receiptSha256": "f335e18eb5320f231db1fb0dc7ddc386c4ec5f6e42c881869b4cc03dec4c823d",
+              "witness": {
+                "id": "quartet-handoff-24-elbow/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-24",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-24.candidate.json",
+              "receiptSha256": "6dd82fc3f1d2a3e1bf54fe2b282bf721b521b75404a761a05326cdd7c36e716c",
+              "witness": {
+                "id": "quartet-handoff-24/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "fixture": "quartet-handoff-24-elbow",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-24-elbow.candidate.json",
+              "receiptSha256": "f335e18eb5320f231db1fb0dc7ddc386c4ec5f6e42c881869b4cc03dec4c823d",
+              "witness": {
+                "id": "quartet-handoff-24-elbow/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-25",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-25.candidate.json",
+              "receiptSha256": "da5819f4ae66d157aede2b212d1403ae820ee58112c959b385c023d79e3236da",
+              "witness": {
+                "id": "quartet-handoff-25/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-25",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-25.candidate.json",
+              "receiptSha256": "da5819f4ae66d157aede2b212d1403ae820ee58112c959b385c023d79e3236da",
+              "witness": {
+                "id": "quartet-handoff-25/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1",
+          "proofs": [
+            {
+              "fixture": "quartet-handoff-25",
+              "receipt": "local-evidence/phase02-receipts/quartet-handoff-25.candidate.json",
+              "receiptSha256": "da5819f4ae66d157aede2b212d1403ae820ee58112c959b385c023d79e3236da",
+              "witness": {
+                "id": "quartet-handoff-25/candidate",
+                "states": [
+                  4,
+                  10,
+                  11
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+          "proofs": [
+            {
+              "fixture": "dual-circuit-visible-gate",
+              "receipt": "local-evidence/phase02-receipts/dual-circuit-visible-gate.candidate.json",
+              "receiptSha256": "537c4feb0da399aee86a0dfce3bf3f8250bf2555ed06ac41719e80ddec815e6c",
+              "witness": {
+                "id": "dual-circuit-visible-gate/candidate",
+                "states": [
+                  6,
+                  8,
+                  10
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+          "proofs": [
+            {
+              "fixture": "dual-circuit-visible-gate",
+              "receipt": "local-evidence/phase02-receipts/dual-circuit-visible-gate.candidate.json",
+              "receiptSha256": "537c4feb0da399aee86a0dfce3bf3f8250bf2555ed06ac41719e80ddec815e6c",
+              "witness": {
+                "id": "dual-circuit-visible-gate/candidate",
+                "states": [
+                  0,
+                  4,
+                  8
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2",
+          "proofs": [
+            {
+              "fixture": "f3-actor-chain-1-s0-identity",
+              "receipt": "local-evidence/phase02-receipts/f3-actor-chain-1-s0-identity.candidate.json",
+              "receiptSha256": "5467c0c3569ccef64f13e7efd63fee2fef1724c1fcd95e37d5f65fa4b57fe22f",
+              "witness": {
+                "id": "f3-actor-chain-1-s0-identity/candidate",
+                "states": [
+                  0,
+                  8,
+                  14
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "completeSignatureChains": [],
+      "episodes": [
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-local-pairs-compatible.candidate.json",
+          "receiptSha256": "3323fbcf6b09c9462d2e07bf8b7ce1f136d04a8d8918862725f9a8151ae27081",
+          "episodeId": "8e72cc03-7751-46bf-9143-202fc35ee14e",
+          "fixture": "f4-local-pairs-compatible",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 18,
+          "activeMs": 4299.9734339999995,
+          "worldHash": "d02ba42a6cf2cd4323bb19e07f30418f4560c99785e9e7108e230e7088ef8cb7",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-resource-first-public-refusal.candidate.json",
+          "receiptSha256": "c07b6147aaabf10ad5b1b3207bb4a3022976434110c3f13b6d1b199283b244ec",
+          "episodeId": "b112686f-1e22-494c-a113-3e0ba23be42d",
+          "fixture": "f4-resource-first-public-refusal",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 69,
+          "activeMs": 14670.829608,
+          "worldHash": "39171bbf44081a6144da198196bf25959f6ebcb0274c137a2f71dfb02a6015d4",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+          "receiptSha256": "02ce4cf9378a50d29a1f694bcf98da8549c795821c68f3e99429dca3f8cb219b",
+          "episodeId": "d2226b93-0a55-4e8f-9130-a8414278d03f",
+          "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 23448.539850999994,
+          "worldHash": "b3915627d73ab25857f84a6525f9e621e1a1da16d2f92d80164daacc001f6948",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-local-pairs-incompatible.candidate.json",
+          "receiptSha256": "949bf9514cbf17c4243b7cf91c151fff90b56637a9a9b0b5c3a96f3b53f1b059",
+          "episodeId": "67913dda-3aee-46a6-b434-113269582c1a",
+          "fixture": "f4-local-pairs-incompatible",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 22842.759486999974,
+          "worldHash": "c2c3476ca6abb75d6a08af21a9bae23a6d81bca571cd5ebc982bb111af01e8a5",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-23.candidate.json",
+          "receiptSha256": "c042fa55c5c647d89fc68bd225549c0c1b439d2f4dd47718b2c5135bfd16c53c",
+          "episodeId": "13090e0a-f6d2-438d-9f56-b8d00e35d14e",
+          "fixture": "quartet-handoff-23",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 16,
+          "activeMs": 3881.4764019999984,
+          "worldHash": "dcd3fa64444d42d03352b161cccaed45113ca96da00a8e73455ca3100d49803b",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-24.candidate.json",
+          "receiptSha256": "6dd82fc3f1d2a3e1bf54fe2b282bf721b521b75404a761a05326cdd7c36e716c",
+          "episodeId": "7ac97d27-bee1-49b2-9794-d1cf66d2256f",
+          "fixture": "quartet-handoff-24",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 15,
+          "activeMs": 3669.1390820000015,
+          "worldHash": "b5fe612f8248b5e54eddf52577cc734f865e39c35383f3b9df656450a21dbe19",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-25.candidate.json",
+          "receiptSha256": "da5819f4ae66d157aede2b212d1403ae820ee58112c959b385c023d79e3236da",
+          "episodeId": "a0a672f3-141c-48ed-816f-ccfd69770e6e",
+          "fixture": "quartet-handoff-25",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 15,
+          "activeMs": 3736.140717999995,
+          "worldHash": "109eb9c900db916d48e31137dc3fe1d11492789991a79a63004547ec9dc1021a",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-23-elbow.candidate.json",
+          "receiptSha256": "355486a481feeec3560245b052c7eb60e89538949ebdf0cb5b55665bba0548d6",
+          "episodeId": "69b71cc0-82a7-4faf-86a8-e82746d756e1",
+          "fixture": "quartet-handoff-23-elbow",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 19,
+          "activeMs": 4416.013205000003,
+          "worldHash": "fc14965c340b6f5b0c497859a132883b8240717932d489b544a7ef8b2741275c",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/quartet-handoff-24-elbow.candidate.json",
+          "receiptSha256": "f335e18eb5320f231db1fb0dc7ddc386c4ec5f6e42c881869b4cc03dec4c823d",
+          "episodeId": "e98ba51d-f783-44ae-9a0c-1e4e4975f3fb",
+          "fixture": "quartet-handoff-24-elbow",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 18,
+          "activeMs": 4364.898458999996,
+          "worldHash": "f2a5a24d18d7126d45645e551e2fb063bb2e22ca7619825a0b42d2e5d7853c12",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/cargo-on-exit.candidate.json",
+          "receiptSha256": "83cbf534284ae7ded77d9803ee38c5be03d4a9a48260699f4b4e4fb9d119cc47",
+          "episodeId": "1b789eda-a60d-4589-bc38-212ae6337611",
+          "fixture": "cargo-on-exit",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 8,
+          "activeMs": 2161.3745269999927,
+          "worldHash": "6ef8466fe280278c4e66353d82bf04368c1cd2c2e8c2777c5d8c4b00a7e05f4e",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/dual-circuit-visible-gate.candidate.json",
+          "receiptSha256": "537c4feb0da399aee86a0dfce3bf3f8250bf2555ed06ac41719e80ddec815e6c",
+          "episodeId": "fda259c4-4156-4358-ab10-f1d96498e902",
+          "fixture": "dual-circuit-visible-gate",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 11,
+          "activeMs": 3059.4543559999875,
+          "worldHash": "68c747a14d29f61acb2a0fb5101b3db3d8c6487788b0ee3ebeda2d9034369d37",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T0-B.candidate.json",
+          "receiptSha256": "d3d42d56c7bc54a4b7e4ced99ea3083472a448198c0293562ea342076f30cfdd",
+          "episodeId": "dd8c7d85-f863-4c09-a188-0573e9cf414a",
+          "fixture": "F2-02-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "documented_native_abstention",
+            "nativeStopReason": "no_admissible_prefix",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 40,
+          "activeMs": 9763.986353,
+          "worldHash": "5b689e4739d2900bbeefb9526ff03508b0aa74ba616e4dea38afe88a55ff7c54",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T0-A.candidate.json",
+          "receiptSha256": "7628ba965e5ad6fe6e16cb545dcb8f21ec05605ac1b5b6b32ca0166af579ffb1",
+          "episodeId": "26042fb8-3acb-40d6-9e72-8d552f4faf48",
+          "fixture": "F2-02-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 28404.252024000016,
+          "worldHash": "aec502d26071cb2864569884fd4650035c45926346e2108e9b33414bd2957bba",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-03-T0-B.candidate.json",
+          "receiptSha256": "d20098373a977cbdc5f285a4beff5555c1b8364631a060afa08cb496bee70a3d",
+          "episodeId": "59d4bd0e-43c8-473e-9257-ffbff6561991",
+          "fixture": "F2-03-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 12,
+          "activeMs": 3172.1410809999797,
+          "worldHash": "541c160fecc462ceb314b33d75babaf466653fbb4cc664bf6cb185a1ad065141",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/epistemic-same-glyph-receiver:0:identity:0.candidate.json",
+          "receiptSha256": "b480c5eed828e9ddc10dd0622dfa84f8197ade7784aaa8070e7f0706402d8723",
+          "episodeId": "1aa4b58e-4395-4744-9c92-2ab2de1e71a0",
+          "fixture": "epistemic-same-glyph-receiver:0:identity:0",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 12,
+          "activeMs": 2650.8011100000003,
+          "worldHash": "356015372542ef8656ab2eab47d191d0a76f1659565bc6bb4d6cf9d2c912d731",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/epistemic-same-glyph-receiver:0:identity:1.candidate.json",
+          "receiptSha256": "ace073b9740ba79d5d177830cf9c57b58551214bbb132fdcafc5d1cf38a7330e",
+          "episodeId": "b80089a7-40f4-4163-b61c-36e0f37ecc7b",
+          "fixture": "epistemic-same-glyph-receiver:0:identity:1",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 29076.27511799996,
+          "worldHash": "6a31d979b84fde40a881f9a469be3f2caf371a36d3c269678c60f1a0b9506697",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-goal-control-0-s0-identity.candidate.json",
+          "receiptSha256": "e639459be6a1936c1a1233167a3c3726af25a577f1fce513e35947ff51f3c2e8",
+          "episodeId": "987d31ed-5f3d-48de-b9d1-8c0173d71836",
+          "fixture": "f3-goal-control-0-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 10,
+          "activeMs": 2561.564132999978,
+          "worldHash": "0293c98367814d2859a14a1106b69d729627445fc6bc352cd367e07092db1283",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-goal-control-1-s0-identity.candidate.json",
+          "receiptSha256": "bc39b975d4e63b126c3a6a34db7273eaae077f207230d808f636e5acb6dc4b88",
+          "episodeId": "ca7ec648-3aeb-42ba-ad0b-4de574cd1eb5",
+          "fixture": "f3-goal-control-1-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 24,
+          "activeMs": 5639.694097,
+          "worldHash": "20f0114d9b66c8e307a7b52461c3a8839a56c1481da173abb817bcb5930d04c7",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-01-T0-A.candidate.json",
+          "receiptSha256": "dde9379a39e78ffd706694e8b08952d0464686278bb680d32869b4827f613ae0",
+          "episodeId": "8e8ed71c-d819-45bf-b188-70a482f34282",
+          "fixture": "F2-01-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 23735.059550999955,
+          "worldHash": "ce7fdfb348150d5c1b3193e1227d34dc6ee9b7c7c4d901f8710df647eccf986b",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-01-T0-B.candidate.json",
+          "receiptSha256": "d82f203e73bed5985797f61f1ee68869f50059ec7222d8012029ed5c88aea9f4",
+          "episodeId": "509efe87-3241-4060-aef8-9677c637f3c4",
+          "fixture": "F2-01-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 30290.29828799999,
+          "worldHash": "066cb2974683b329b649a66139cab6abb373bc9cadc87ef2942e4ff3ff34e6ff",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-03-T0-A.candidate.json",
+          "receiptSha256": "93a13950d6f3027541ab2254c6c55ba7778d639e4cf8c4dc599c55270cc1820a",
+          "episodeId": "84d053a7-aca9-4727-b6cc-e6b895c0518c",
+          "fixture": "F2-03-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 12,
+          "activeMs": 3030.753614999994,
+          "worldHash": "5bcf1e819a52187b5f70abb64354c72056966321d504b7d891b09b0131f54249",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-04-T0-A.candidate.json",
+          "receiptSha256": "d5ddd195607336d73d641bba822249625801f0d7a56231b10a01cc6c482372e6",
+          "episodeId": "34355579-ea48-44f8-9b48-d2516e58de2e",
+          "fixture": "F2-04-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 54,
+          "activeMs": 21565.712993000052,
+          "worldHash": "35f0475a930a41de9f30ce4b4a3646751fdc154009f716e935114472c2f871de",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-04-T0-B.candidate.json",
+          "receiptSha256": "51d1c0df67f7e2c72899234e1920aa9ff731901b1bedfc7e9ecd311451be680a",
+          "episodeId": "0bb08047-22fd-4c93-bdf7-9443bfbdd04c",
+          "fixture": "F2-04-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 25,
+          "activeMs": 9137.21909899998,
+          "worldHash": "a1657df91f176eb9ac6a22038a0046285a6c4e7103a7239c480f426014b9ce4f",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-05-T0-A.candidate.json",
+          "receiptSha256": "b8c3691d8a2653319787e757033922c85134162eb1a42c3867814c2ff0888b57",
+          "episodeId": "75e48d11-b7b8-46bd-9b41-b0e00ba968a7",
+          "fixture": "F2-05-T0-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 8,
+          "activeMs": 2260.350310000009,
+          "worldHash": "9f7a9362f8f63bf945ec4838c50e67fab454aaa962b63740e518e9c9b8892aa9",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-05-T0-B.candidate.json",
+          "receiptSha256": "eb016ebaf693f40e6caa2bbb4689d271a4e11baa5a2f5023d91cce6180bdab7a",
+          "episodeId": "ed3fc3a1-5c2f-48a2-b9f7-bcf8a4165158",
+          "fixture": "F2-05-T0-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 10,
+          "activeMs": 2628.0138279999373,
+          "worldHash": "eb96d0cef140b1825fb0e72e52c46289a136474a16c1d2bfd2e228445078f659",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-01-T1-A.candidate.json",
+          "receiptSha256": "679cfa13b41939e9e5ebb91fbf9f5523ef6ec2da2a87b1d550ae0eaa52c18dbe",
+          "episodeId": "dcba22c8-a974-4f14-be68-447493905c6b",
+          "fixture": "F2-01-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 23747.88434499991,
+          "worldHash": "b396cdbc1cce156005dad643f4811d94ad41aa09035efdc916c34572437fdc27",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-01-T1-B.candidate.json",
+          "receiptSha256": "a3eedf1d265bdb94e5954407b9130200089a5f0882478e15cc75effa8a16d08c",
+          "episodeId": "c2ba9aec-21ad-4f10-ac92-1eaeb1e19b10",
+          "fixture": "F2-01-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 29518.420513999998,
+          "worldHash": "efbfcb6e1f810c83cf3c016d4ab38661242758dd2dca4cbf3766f2372d393793",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T1-A.candidate.json",
+          "receiptSha256": "c0bbfc2cb504568d4688fd7ce8fad38b89bd3709906e70bc1a56262f3914ba7f",
+          "episodeId": "6b8f6e2d-5f28-46e8-96a0-c489c62890fc",
+          "fixture": "F2-02-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 28571.02389499999,
+          "worldHash": "b2995143bc6a0d3b4943c18ccc7505fc067e1518f8d1fbdc327aa35b2c3ddf9f",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T1-B.candidate.json",
+          "receiptSha256": "ba38bfb2d6f4e852ae7c09d840d6442d705ef478b544b362d46e96382432dab0",
+          "episodeId": "4a808bda-e45a-4fa3-98e9-ce64b34538f5",
+          "fixture": "F2-02-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "documented_native_abstention",
+            "nativeStopReason": "no_admissible_prefix",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 40,
+          "activeMs": 9370.291439000051,
+          "worldHash": "a0b635b8e09ed11bb9ec83d678d8e013504df17d0336a33f8af3d0b68bf61647",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-03-T1-A.candidate.json",
+          "receiptSha256": "f9ecf5649ee7bf8c326785972e0175637607af5c3989099dd7840f2595cf1f03",
+          "episodeId": "45571f4c-35b1-44b3-9281-44a2e5ed0cbc",
+          "fixture": "F2-03-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 12,
+          "activeMs": 3251.5337689999724,
+          "worldHash": "abd47558428c52ee55c51c94f47f76382e51e5379fa708e94196811c394a1e91",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-03-T1-B.candidate.json",
+          "receiptSha256": "b905625efc92dfdcc564d2476eea9ef7daff484eabb7e09a91a0120ec83e9e9e",
+          "episodeId": "b7128065-7535-4d04-b4ba-2d76300c7d54",
+          "fixture": "F2-03-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 12,
+          "activeMs": 3242.850712000043,
+          "worldHash": "b9a7b39422c30ce592a076175eaf9f2c8e4b8404509b6e66f30dc952600eda4f",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-04-T1-A.candidate.json",
+          "receiptSha256": "8d8c16b3217aada01c74d448ac85fde87fae0db1fa7a1f3ca9b2b5e61bc5cf6c",
+          "episodeId": "9cf6259b-2026-4bdd-a98e-46e09288bcc0",
+          "fixture": "F2-04-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 54,
+          "activeMs": 21481.430165000027,
+          "worldHash": "f88cccbfe99e600c6fe0a87cdb604c5c63506137ec4b3d1b52f872ae689ad562",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-04-T1-B.candidate.json",
+          "receiptSha256": "c1911946367852802fb8c1d0f117c436b7c5df49c91fb1017f9d34f9858b3ea9",
+          "episodeId": "3040a23a-eb1b-4a0c-a1a9-1ba96b7bb020",
+          "fixture": "F2-04-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 25,
+          "activeMs": 9271.320492999977,
+          "worldHash": "b37d7e78f7e757556b54d8007649ce46ee45972145a6b7da8fe23387cdc7d3ab",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-05-T1-A.candidate.json",
+          "receiptSha256": "6ccf77e538ca87a5bb87c9732ecb27e271bd117b039bfd404babd39d6a7106fe",
+          "episodeId": "e9de3b56-f323-4488-a526-3f596c2723ef",
+          "fixture": "F2-05-T1-A",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 8,
+          "activeMs": 2318.824848999968,
+          "worldHash": "1fa00bed39297a693f03c0d3bc5a8c527adc91068d4d56aee854476abe8c0e19",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-05-T1-B.candidate.json",
+          "receiptSha256": "296b94002b0cbafbbf849b02f4d78f8ef74d3b87a1fc12d265bcce3ba6cda433",
+          "episodeId": "4c3b0865-374a-483a-a4f0-494f2ca281de",
+          "fixture": "F2-05-T1-B",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 10,
+          "activeMs": 2554.852809000062,
+          "worldHash": "d623dffb3aa9feed3dd827b7a4cf66ee3b5fcb51b079c67677758c05a1a2b5ab",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-cargo-ray-0-s0-identity.candidate.json",
+          "receiptSha256": "de0bb36a8cd17e0754b2d87a27df9af34ce8caf0f87fe1f58dc5129da8e6ea7b",
+          "episodeId": "76e70105-3bda-448b-88b1-d86a5d5a1678",
+          "fixture": "f3-cargo-ray-0-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 26297.793224999914,
+          "worldHash": "9a74ac3350833a73f0bdfe673e05d139cf82746b793db15a2855edbf24048b87",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-cargo-ray-1-s0-identity.candidate.json",
+          "receiptSha256": "8d7eae1fe5418d990b6859d8c9fafd70ee01490490ecdc32e310fb552f317098",
+          "episodeId": "b98f60f5-52b4-4e2c-9470-07696c2a7c78",
+          "fixture": "f3-cargo-ray-1-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": true,
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "operations": 96,
+          "activeMs": 24845.956612999784,
+          "worldHash": "505ed939d348d3806f30ce11d0633172ac69ca1c169f0b3763b1afdee4bfceca",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-actor-chain-0-s0-identity.candidate.json",
+          "receiptSha256": "d4a6af8e393be0e5ade6bf3b9f290134448f361059def05e29e55e2f4de1dace",
+          "episodeId": "c958d788-b2a6-43cb-9b89-bbe48d111b51",
+          "fixture": "f3-actor-chain-0-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 24,
+          "activeMs": 5237.509195999941,
+          "worldHash": "2812409e91d8ed3e48fb50c356d9b282e8eed616cdf4921e88e1af7e5090f77f",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f3-actor-chain-1-s0-identity.candidate.json",
+          "receiptSha256": "5467c0c3569ccef64f13e7efd63fee2fef1724c1fcd95e37d5f65fa4b57fe22f",
+          "episodeId": "0610b178-e7ff-4a3f-a373-e652cc4f0403",
+          "fixture": "f3-actor-chain-1-s0-identity",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": true,
+          "qualified": true,
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 28,
+          "activeMs": 6399.7349000000395,
+          "worldHash": "b51934c099a6d8ccd22b2a7958b8952dcead56410f9c3822b08a86341f8baee2",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/epistemic-reaction-refutes-generalization:0:identity:0.candidate.json",
+          "receiptSha256": "e566568d92135a75aca33e28eb55f52962b3546c2c1e9e0d64b4f740ddc82320",
+          "episodeId": "e268cf2b-1386-41f3-8027-9efd6aeff885",
+          "fixture": "epistemic-reaction-refutes-generalization:0:identity:0",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 38,
+          "activeMs": 7522.566676999908,
+          "worldHash": "e2643266b67eea97036722337ef65731a641ee3f0ce8d47c911f01f16284a5f3",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        },
+        {
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/epistemic-reaction-refutes-generalization:0:identity:1.candidate.json",
+          "receiptSha256": "d7f0f48c9b6cbd6e7083a78ab1e127350243491798227984412ea65d0788ce2b",
+          "episodeId": "7ed9d6c6-f692-4b26-b53d-edccaf24719f",
+          "fixture": "epistemic-reaction-refutes-generalization:0:identity:1",
+          "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+          "nativeWin": false,
+          "qualified": false,
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operations": 38,
+          "activeMs": 8131.348190000048,
+          "worldHash": "cdcbd69b54b5430e25ad3a5e73b1450ebde7b56e3cd192b4e27483efaf3df8d7",
+          "budget": {
+            "actions": 96,
+            "activeTimeMs": 85000,
+            "source": "User consolidated SIC reprise",
+            "counted": [
+              "direction",
+              "reflection",
+              "selection",
+              "refusal",
+              "no_effect",
+              "undo",
+              "reset"
+            ],
+            "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+          },
+          "timeConvention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded",
+          "physicsReplayQualification": "Inherited from the hashed public summary; no new kernel execution by this read-only audit"
+        }
+      ],
+      "gains": [
+        "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6/f4-local-pairs-compatible",
+        "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6/f4-resource-first-public-refusal"
+      ],
+      "losses": [],
+      "failedMandatoryControls": [],
+      "unverifiedMandatoryControls": [
+        "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6/cargo-on-exit"
+      ],
+      "firstUnprovedTransferLink": "Autonomous winning trajectory with a complete surviving target signature chain"
+    }
+  ],
+  "centralLedgerModified": false,
+  "officialLevelsRead": false,
+  "privateReserveRead": false,
+  "kernelExecutedByThisAudit": false,
+  "nativeEpisodesLaunchedByThisAudit": 0
+}
