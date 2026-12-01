@@ -46,6 +46,8 @@ type PressurePlatformMark = {medium:number;accent:number;frame:number;active:boo
 type PassageProgress = { passenger:number; safe:Cell; passage:Cell; cargo:Cell; imprint:string; actor:number; actorCell:Cell;
   before:string; after:string };
 type PlatformPassage = {actor:number; witness:WeightedCrossing; before:string; after:string};
+type StagedSurfaces = {control:Cell; holder:number; pusher:number; opening:Cell; sites:{cell:Cell;mark:PressurePlatformMark}[];
+  cargo:Cell[]; glyphs:string[]; remaining:number; axis:Point; departure:NativeCommand; target:Cell; evidence:string[]};
 type PendingSurface = {cargo:Cell; landing:Cell; stance:Cell; cargoGlyph:string; mediumGlyph:string};
 type WeightedCrossing = { gate:Cell; controls:{cell:Cell;imprint:string}[];
   platform?:PressurePlatformMark; holders?:{cell:Cell;ink:number}[] };
@@ -123,6 +125,8 @@ type SupportConversion = {actor:number; medium:number; material:string; glyph:st
 type MirrorHoldTrial = {control:Cell;source:Cell;landing:Cell;glyph:string;arms:Point[];opening:Cell;attempt:string;
   platform?:PressurePlatformMark};
 type History = {
+  stagedSurfaces?:StagedSurfaces;
+  stagedSurfaceTried?:true;
   openedPassage?: {holder:number; control:Cell; opening:Cell; accent:number; platform?:PressurePlatformMark; evidence:[string,string]; surface?:PendingSurface; cleared?:{contact:Cell;landing:Cell;glyph:string;evidence:string}};
   mirrorHold?:{actor:number;witness:WeightedCrossing;references:[string,string]};
   mirrorHoldRefuted?:string[];
@@ -274,7 +278,7 @@ type PassageExit = {
   roster:{ink:number;cell:Cell}[]; loads:Cell[]; evidence:string[];
   displacedReference?:{anchor:string;observation:string};
 };
-type Step = { surfaceProbe?:{landing:Cell;attempt:string}; mirrorHoldTrial?:MirrorHoldTrial; supportConversion?: {cargo:Cell; landing:Cell; attempt:string}; capacityTrial?: Cell; opposed?: OpposedStep; opposedTrial?: { key:string; control:Cell; gate:Cell; platform:Cell; held:boolean }; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { stagedSurface?:'push'|'release'; surfaceProbe?:{landing:Cell;attempt:string}; mirrorHoldTrial?:MirrorHoldTrial; supportConversion?: {cargo:Cell; landing:Cell; attempt:string}; capacityTrial?: Cell; opposed?: OpposedStep; opposedTrial?: { key:string; control:Cell; gate:Cell; platform:Cell; held:boolean }; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   passageExit?:PassageExit;
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   loadInquiry?:{actorContext:string;loadContext:string;motion:'push'|'pull';loads:Cell[]};
@@ -2769,6 +2773,124 @@ function passageMarks(scene:Scene) {
   return [...scene.tiles].flatMap<{opening:Cell;accent:number;open:boolean;platform?:PressurePlatformMark}>(([opening,tile])=>
     tile.pressurePlatform? [{opening,accent:tile.pressurePlatform.accent,open:tile.pressurePlatform.active,platform:tile.pressurePlatform}]
     :tile.gate?[{opening,accent:tile.gate.accent,open:tile.gate.open}]:[]);
+}
+
+function stagedLane(scene:Scene,control:Cell,sites:Cell[]) {
+  if(sites.length<2)return;
+  const choices:{pusher:number; axis:Point; cargo:Cell[]; remaining:number; cost:number}[]=[];
+  for(const first of sites)for(const axis of cardinal){
+    if(!sites.every((_,i)=>sites.includes(next(first,[i*axis[0],i*axis[1]]))))continue;
+    const back:Point=[-axis[0],-axis[1]];
+    for(let anchor=next(first,back), distance=1;scene.tiles.has(anchor);anchor=next(anchor,back),distance++){
+      const cargo=Array.from({length:sites.length},(_,index)=>{
+        const offset=sites.length-index-1;
+        return next(anchor,[offset*back[0],offset*back[1]]);
+      });
+      if(cargo.some(site=>sites.includes(site)||scene.plates.includes(site)||!portable(scene.tiles.get(site))))continue;
+      const stance=next(cargo[0]!,back);
+      const progress=Array.from({length:distance},(_,i)=>next(anchor,[(i+1)*axis[0],(i+1)*axis[1]]));
+      if(progress.some(site=>!sites.includes(site)&&(!scene.tiles.get(site)?.passable||portable(scene.tiles.get(site)))))continue;
+      for(const actor of scene.actors){
+        if(actor.cell===control)continue;
+        const blocked=new Set([control,...sites,...scene.actors.filter(peer=>peer.ink!==actor.ink).map(peer=>peer.cell)]);
+        const route=handoffRoute(scene,actor.cell,new Set([stance]),blocked);
+        if(route)choices.push({pusher:actor.ink,axis,cargo,remaining:distance+sites.length-1,cost:route.length+distance+sites.length-1});
+      }
+    }
+  }
+  return choices.sort((a,b)=>a.cost-b.cost)[0];
+}
+
+function detectStagedSurfaces(h:History,b:NativeObservation,a:NativeObservation,command:NativeCommand,first:NativeRows,second:NativeRows) {
+  if(h.stagedSurfaceTried||b.level_epoch!==a.level_epoch||a.state!=='NOT_FINISHED'||b.levels_completed!==a.levels_completed
+    ||Object.keys(command.data).length)return;
+  const shape=h.shape??spotSelectableRoster(a,second,true)??spotGateFramedRoster(a,second)??spotOccupiedControlRoster(b,first);
+  if(!shape)return;
+  const scoped:History={...fresh(b.level_epoch),shape};
+  const after=decode(second,shape,scoped);
+  if(!after||after.provisionalGoals||after.goals.length!==after.actors.length)return;
+  for(const [site,tile] of after.tiles)if(tile.plateAccent!==null)scoped.switches[site]=tile.plateAccent;
+  scoped.plates=after.plates;
+  const before=decode(first,shape,scoped);
+  if(!before)return;
+  const control=before.active.cell, holder=before.active.ink, accent=scoped.switches[control];
+  const motion=cardinal.find(axis=>next(control,axis)===after.active.cell);
+  if(!motion||accent===undefined||holder!==after.active.ink||pressureHeld(after,control)||before.actors.some(actor=>actor.ink!==holder
+    &&!after.actors.some(peer=>peer.ink===actor.ink&&peer.cell===actor.cell)))return;
+  const sites=Object.entries(inactivePressurePlatforms(second,shape,scoped)).flatMap(([cell,mark])=>{
+    if(mark.accent!==accent)return [];
+    const old=platformGlyph(before.tiles.get(cell as Cell),shape.pitch,mark.medium,mark.accent,mark.frame);
+    return old?.active&&old.frame===mark.frame?[{cell:cell as Cell,mark}]:[];
+  });
+  const openings=passageMarks(after).filter(now=>now.accent===accent&&now.open
+    &&passageMarks(before).some(old=>old.opening===now.opening&&!old.open));
+  if(sites.length<2||openings.length!==1)return;
+  const lane=stagedLane(before,control,sites.map(site=>site.cell));
+  if(!lane||!lane.cargo.every(cell=>tileKey(before.tiles.get(cell))===tileKey(after.tiles.get(cell))))return;
+  h.stagedSurfaceTried=true;
+  h.stagedSurfaces={control,holder,sites,opening:openings[0]!.opening,pusher:lane.pusher,
+    cargo:lane.cargo,glyphs:lane.cargo.map(cell=>tileKey(before.tiles.get(cell))),remaining:lane.remaining,axis:lane.axis,departure:command,target:after.active.cell,evidence:[b.observation_ref,a.observation_ref]};
+  h.pressurePlatforms={...h.pressurePlatforms,...Object.fromEntries(sites.map(site=>[site.cell,site.mark]))};
+  const role=h.roles[holder]??={moved:true,contact:false,capacity:0,effects:{}};
+  role.controls=[...(role.controls??[]).filter(dir=>dir.action!==command.action_ref&&key(dir.axis)!==key(motion)),
+    {action:command.action_ref,axis:motion,evidence:a.observation_ref}];
+}
+
+function stagingPayloadStillBound(scene:Scene,plan:StagedSurfaces) {
+  return plan.cargo.every((cell,i)=>tileKey(scene.tiles.get(cell))===plan.glyphs[i])
+    &&passageMarks(scene).some(mark=>mark.opening===plan.opening&&!mark.open)
+    &&scene.actors.some(actor=>actor.cell===plan.control&&actor.ink===plan.holder)
+    &&plan.sites.every(site=>plan.cargo.includes(site.cell)||(scene.tiles.get(site.cell)?.pressurePlatform?.active===true
+      &&scene.tiles.get(site.cell)?.pressurePlatform?.accent===site.mark.accent));
+}
+
+function stagedSurfaceOffer(scene:Scene,h:History,o:NativeObservation):Offer|undefined {
+  const plan=h.stagedSurfaces;
+  if(!plan||!plan.cargo.every(cell=>portable(scene.tiles.get(cell))))return;
+  const holder=scene.actors.find(actor=>actor.ink===plan.holder),mover=scene.actors.find(actor=>actor.ink===plan.pusher);
+  if(!holder||!mover)return;
+  const held=holder.cell===plan.control;
+  if(held&&!stagingPayloadStillBound(scene,plan))return;
+  const releasing=held&&plan.remaining===0;
+  const actor=held&&!releasing?mover:holder;
+  const approach=held?next(plan.cargo[0]!,[-plan.axis[0],-plan.axis[1]]):plan.control;
+  let step:Step|undefined, kind:string, test:string|undefined;
+  if(actor.ink!==scene.active.ink){
+    if(!o.available_action_refs.includes('ACTION6')||h.guarded.includes(JSON.stringify([scene.active.ink,scene.active.cell,'ACTION6',actor.ink])))return;
+    step=actorSwitch(scene,h,actor);kind='select_actor_for_staging_measured_surfaces';
+  }else if(releasing){
+    if(!o.available_action_refs.includes(plan.departure.action_ref)||scene.actors.some(peer=>peer.cell===plan.target))return;
+    step={actor:actor.ink,from:plan.control,to:plan.target,action:plan.departure,stagedSurface:'release'};
+    kind='release_control_after_both_surfaces_are_loaded';
+  }else {
+    const route=walks(scene,h,actor).get(approach)?.route;
+    const motor=held&&actor.cell===approach?observedDirections(h,actor.ink).find(dir=>key(dir.axis)===key(plan.axis)):undefined;
+    if(motor){
+      step={actor:actor.ink,from:actor.cell,to:plan.cargo[0],action:command(motor.action),stagedSurface:'push'};
+      kind='advance_the_coupled_loads_while_supported';
+    }else if(route?.length){step=route[0]!;kind=held?'approach_load_pair_without_releasing':'restore_measured_support_phase';}
+    else {
+      const known=observedDirections(h,actor.ink);
+      const input=o.available_action_refs.find(ref=>ref!=='ACTION6'&&ref!==h.trigger&&!known.some(dir=>dir.action===ref)
+        &&!h.guarded.includes(JSON.stringify([actor.ink,actor.cell,ref,'calibration'])));
+      if(!input)return;
+      step={actor:actor.ink,from:actor.cell,action:command(input)};
+      kind='calibrate_actor_action';test=JSON.stringify([actor.ink,actor.cell,input,'calibration']);
+    }
+  }
+  return {ink:actor.ink,kind,steps:[step],score:1030,evidence:plan.evidence,...(test?{test}:{})};
+}
+
+function stagedReturn(plan:StagedSurfaces,step:Step,before:Scene,after:Scene) {
+  const stationary=before.actors.filter(actor=>actor.ink!==step.actor).every(actor=>
+    after.actors.some(other=>other.ink===actor.ink&&other.cell===actor.cell));
+  if(!stationary||!stagingPayloadStillBound(before,plan))return false;
+  if(step.stagedSurface==='push')return after.active.ink===plan.pusher&&after.active.cell===plan.cargo[0]
+    &&plan.cargo.every((cell,i)=>tileKey(after.tiles.get(next(cell,plan.axis)))===plan.glyphs[i]);
+  return step.stagedSurface==='release'&&!plan.remaining&&after.active.ink===plan.holder
+    &&after.active.cell===plan.target&&!pressureHeld(after,plan.control)
+    &&passageMarks(after).some(mark=>mark.opening===plan.opening&&mark.open)
+    &&plan.sites.every(site=>plan.cargo.includes(site.cell)&&!!after.tiles.get(site.cell)&&alternatingBody(after.tiles.get(site.cell)!));
 }
 
 function surfaceDependency(scene:Scene,shape:Shape,control:Cell,opening:Cell) {
@@ -6583,7 +6705,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       for(const [cell,tile] of scene.tiles)if(tile.pressurePlatform&&!tile.pressurePlatform.active)
         (h.pressurePlatforms??={})[cell]=tile.pressurePlatform;
       h.plates=scene.plates;
-      const releaseTrial=testOccupiedRelease(scene,h,o);
+      const releaseTrial=stagedSurfaceOffer(scene,h,o)??testOccupiedRelease(scene,h,o);
       if(releaseTrial&&remaining>0){
         const first=releaseTrial.steps[0]!, evidence=[o.observation_ref];
         if(first.select===undefined)return proposed(o,releaseTrial,[first],evidence);
@@ -6857,6 +6979,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           ||scene.actors.some(a=>a.cell===trial.landing)||portable(scene.tiles.get(trial.landing)))
           return {admitted:false,reason:'mirror_holder_premise_changed'};
       }
+      if(step.stagedSurface){
+        const plan=h.stagedSurfaces;
+        if(!plan||!scene||!stagingPayloadStillBound(scene,plan))return {admitted:false,reason:'staging_premise_changed'};
+      }
       if(step.surfaceProbe){
         const proof=h.openedPassage;
         const need=scene&&h.shape&&proof&&surfaceDependency(scene,h.shape,proof.control,proof.opening);
@@ -6979,6 +7105,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(step.mirrorHoldTrial&&!boundary){
         const matched=!!(prior&&scene&&mirrorHoldingReturn(step.mirrorHoldTrial,prior,scene,step.actor));
         return {matched,seal_prefix:true,reason:matched?'mirror_replaced_passage_holder':'mirror_holder_transfer_refuted'};
+      }
+      if(step.stagedSurface&&!boundary){
+        const matched=!!(prior&&scene&&h.stagedSurfaces&&stagedReturn(h.stagedSurfaces,step,prior,scene));
+        return {matched,seal_prefix:true,reason:matched?'staged_surface_effect_confirmed':'staged_surface_effect_refuted'};
       }
       const prepared=prior&&scene?supportConversionReturn(h,prior,scene,step.action,b,a):undefined;
       if(step.surfaceProbe&&!boundary){
@@ -7342,6 +7472,21 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(witness)h.mirrorHold={actor:step.actor,witness,references:[b.observation_ref,a.observation_ref]};
         else h.mirrorHoldRefuted=[...new Set([...(h.mirrorHoldRefuted??[]).slice(-23),step.mirrorHoldTrial.attempt])];
       }
+      const staging=h.stagedSurfaces;
+      const calibratedPush=staging&&!step.stagedSurface&&p.offer.kind==='calibrate_actor_action'&&before.active.ink===staging.pusher
+        &&stagedReturn(staging,{...step,stagedSurface:'push'},before,after);
+      if(staging&&(step.stagedSurface||calibratedPush)){
+        if(!calibratedPush&&!stagedReturn(staging,step,before,after))delete h.stagedSurfaces;
+        else if(step.stagedSurface==='push'||calibratedPush){
+          staging.remaining--;
+          staging.cargo=staging.cargo.map(cell=>next(cell,staging.axis));
+          staging.evidence.push(a.observation_ref);
+        }else {
+          for(const site of staging.sites)bindPixelSupport(after,h,a,site.cell);
+          delete h.stagedSurfaces;
+          return {events:[]};
+        }
+      }
       const prepared=supportConversionReturn(h,before,after,action,b,a);
       if(step.surfaceProbe&&prepared?.site!==step.surfaceProbe.landing)h.guarded.push(step.surfaceProbe.attempt);
       const opened=h.openedPassage, question=opened?.surface;
@@ -7654,7 +7799,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       return {events:[]};
     },
     observePublicOutcome(b,a,command,first,second) {
-      if(h.epoch!==b.level_epoch||!h.shape||b.level_epoch!==a.level_epoch)return;
+      if(h.epoch!==b.level_epoch||b.level_epoch!==a.level_epoch)return;
+      detectStagedSurfaces(h,b,a,command,first,second);
+      if(!h.shape)return;
       const before=decode(first,h.shape,h),after=decode(second,h.shape,h);
       const trial=h.pendingGate;
       if(trial?.reference===b.observation_ref){
