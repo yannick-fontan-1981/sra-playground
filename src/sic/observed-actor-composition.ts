@@ -121,6 +121,7 @@ type History = {
   opposedPassages?: OpposedPassages;
   opposedRoute?: RelayStep[];
   opposedRejected?: string[];
+  opposedTrials?: string[];
   observedLoadEffects?:LoadEffectWitness[];
   gateLoadTransformations?:{gate:Cell;control:Cell;loadContext:string;kind:'displacement'|'qualified_support'|'unqualified_change';
     from:Cell;to:Cell|null;evidence:string[]}[];
@@ -259,7 +260,7 @@ type PassageExit = {
   roster:{ink:number;cell:Cell}[]; loads:Cell[]; evidence:string[];
   displacedReference?:{anchor:string;observation:string};
 };
-type Step = { opposed?: OpposedStep; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { opposed?: OpposedStep; opposedTrial?: { key:string; control:Cell; gate:Cell; platform:Cell; held:boolean }; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   passageExit?:PassageExit;
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   loadInquiry?:{actorContext:string;loadContext:string;motion:'push'|'pull';loads:Cell[]};
@@ -4201,6 +4202,44 @@ async function platformOffer(scene:Scene,h:History,o:NativeObservation,remaining
   return {ink:scene.active.ink,steps,score:900,kind:loadsControl?'reflect_loads_onto_linked_controls':'compose_reflection_and_conditional_platform_access'};
 }
 
+function opposedPassageCue(scene:Scene,h:History) {
+  if(scene.actors.length<2||scene.plates.length!==1||loadCells(scene).length||relayReflectors(scene).length)return;
+  const control=scene.plates[0]!, accent=h.switches[control];
+  if(accent===undefined)return;
+  const gates=[...scene.tiles].filter(([,tile])=>tile.gate?.accent===accent);
+  const platforms=[...scene.tiles].filter(([,tile])=>tile.pressurePlatform?.accent===accent);
+  if(gates.length!==1||platforms.length!==1)return;
+  const [gate,gateTile]=gates[0]!,[platform,platformTile]=platforms[0]!;
+  if(gateTile.gate!.open===platformTile.pressurePlatform!.active
+    ||scene.actors.some(actor=>actor.cell===platform||actor.cell===gate))return;
+  return {control,gate,platform,held:pressureHeld(scene,control)};
+}
+
+function testOpposedPassageCue(scene:Scene,h:History,o:NativeObservation):Offer|undefined {
+  if(h.opposedPassages?.epoch===o.level_epoch)return;
+  const cue=opposedPassageCue(scene,h);
+  if(!cue)return;
+  const blocked=new Set([cue.gate,cue.platform]);
+  const routes=scene.actors.flatMap(actor=>{
+    const paths=walks(scene,h,actor,blocked);
+    const route=cue.held?(actor.cell===cue.control?[...paths.values()].find(p=>p.route.length===1)?.route:undefined)
+      :paths.get(cue.control)?.route;
+    if(!route?.length)return [];
+    const contact=route.at(-1)!;
+    const attempt=JSON.stringify([cue.control,cue.gate,cue.platform,cue.held,contact.actor,contact.from,contact.action.action_ref]);
+    if(h.opposedTrials?.includes(attempt))return [];
+    return [{actor,route,attempt}];
+  }).sort((a,b)=>a.route.length-b.route.length||Number(b.actor.ink===scene.active.ink)-Number(a.actor.ink===scene.active.ink));
+  const chosen=routes[0];
+  if(!chosen)return;
+  const {actor,route,attempt}=chosen;
+  if(actor.ink!==scene.active.ink&&!o.available_action_refs.includes('ACTION6'))return;
+  const step=actor.ink!==scene.active.ink?actorSwitch(scene,h,actor)
+    :route.length===1?{...route[0]!,opposedTrial:{...cue,key:attempt}}:route[0]!;
+  return {kind:'test_shared_control_of_visible_opposed_passages',ink:actor.ink,score:990,
+    target:cue.control,steps:[step],evidence:[o.observation_ref]};
+}
+
 function learnOpposedPassages(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation) {
   if(before.actors.length<2||before.plates.length!==1||before.actors.length!==after.actors.length
     ||loadCells(before).length||loadCells(after).length)return;
@@ -6112,7 +6151,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
         ?await pixelTransportOffer(scene,h,o,rows,execution,remaining):undefined;
       let optionalLoadInquiry:Offer|undefined;
-      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??await useOpposedPassages(scene,h,o,remaining,execution)??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??await useOpposedPassages(scene,h,o,remaining,execution)??testOpposedPassageCue(scene,h,o)??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
         ??(handoff?measureCompoundControls(scene,h,o,remaining):undefined)??measureIndependentControls(scene,h,o,remaining)
@@ -6266,6 +6305,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       const destination=step.contact??step.to??(step.tile&&observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)
         ?next(step.from,observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)!.axis):undefined);
+      if(step.opposedTrial){
+        const expected=step.opposedTrial, cue=scene&&opposedPassageCue(scene,h);
+        if(!cue||cue.control!==expected.control||cue.gate!==expected.gate||cue.platform!==expected.platform||cue.held!==expected.held)
+          return {admitted:false,reason:'opposed_passage_question_changed'};
+      }
       if(step.opposed&&(!scene||loadCells(scene).length
         ||h.opposedPassages?.evidence[1]!==step.opposed.proof.evidence[1]
         ||step.opposed.proof.epoch!==o.level_epoch
@@ -6736,6 +6780,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       recordPhasedComparison(h,step,before,after,b,a);
       learnControlStroke(h,step,before,after,b,a);
       learnOpposedPassages(h,before,after,b,a);
+      if(step.opposedTrial&&!h.opposedPassages){
+        const attempted=h.opposedTrials??=[];
+        h.opposedTrials=[...new Set([...attempted.slice(-23),step.opposedTrial.key])];
+      }
       if(step.opposed){
         const phase=step.opposed;
         if(!opposedStateMatches(after,phase.proof,phase.inks,phase.selected===undefined?phase.motion.after:phase.motion.before)){
