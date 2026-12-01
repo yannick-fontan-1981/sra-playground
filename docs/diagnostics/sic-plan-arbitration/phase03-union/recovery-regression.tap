@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: native V6 commands require exact coordinate arguments and never alias action zero or Undo
+ok 1 - native V6 commands require exact coordinate arguments and never alias action zero or Undo
+  ---
+  duration_ms: 2.373151
+  type: 'test'
+  ...
+# Subtest: sic_observed_coverage_deadlock resets the same level and continues with the same sequence
+ok 2 - sic_observed_coverage_deadlock resets the same level and continues with the same sequence
+  ---
+  duration_ms: 40.359577
+  type: 'test'
+  ...
+# Subtest: sic_observed_motion_cycle resets the same level and continues with the same sequence
+ok 3 - sic_observed_motion_cycle resets the same level and continues with the same sequence
+  ---
+  duration_ms: 26.706498
+  type: 'test'
+  ...
+# Subtest: sic_observed_weight_shortage resets the same level and continues with the same sequence
+ok 4 - sic_observed_weight_shortage resets the same level and continues with the same sequence
+  ---
+  duration_ms: 16.466543
+  type: 'test'
+  ...
+# Subtest: a recoverable game over resets even when ordinary dispatch is disabled
+ok 5 - a recoverable game over resets even when ordinary dispatch is disabled
+  ---
+  duration_ms: 8.239406
+  type: 'test'
+  ...
+# Subtest: pause during first planning retains the undelivered command and resumes without reinitializing
+ok 6 - pause during first planning retains the undelivered command and resumes without reinitializing
+  ---
+  duration_ms: 3.716645
+  type: 'test'
+  ...
+# Subtest: opt-in AS66 review pauses after acquiring a contradiction and resumes the same ticket
+ok 7 - opt-in AS66 review pauses after acquiring a contradiction and resumes the same ticket
+  ---
+  duration_ms: 9.125601
+  type: 'test'
+  ...
+# Subtest: pause during native execution acquires that outcome, then retains the remaining prefix
+ok 8 - pause during native execution acquires that outcome, then retains the remaining prefix
+  ---
+  duration_ms: 9.059533
+  type: 'test'
+  ...
+# Subtest: stale public frames, animation frames, game, level and action vocabularies never enter the native FIFO
+ok 9 - stale public frames, animation frames, game, level and action vocabularies never enter the native FIFO
+  ---
+  duration_ms: 3.985914
+  type: 'test'
+  ...
+# Subtest: authorization binds source, frame and full coordinate command and cannot be replayed
+ok 10 - authorization binds source, frame and full coordinate command and cannot be replayed
+  ---
+  duration_ms: 7.270157
+  type: 'test'
+  ...
+# Subtest: a pause triggered by an acting-state callback leaves the same unexecuted ticket usable
+ok 11 - a pause triggered by an acting-state callback leaves the same unexecuted ticket usable
+  ---
+  duration_ms: 4.517654
+  type: 'test'
+  ...
+# Subtest: native failure and solver budgets never fabricate an outcome or automatically reset memory
+ok 12 - native failure and solver budgets never fabricate an outcome or automatically reset memory
+  ---
+  duration_ms: 4.578915
+  type: 'test'
+  ...
+# Subtest: native service binds one immutable ticket, preserves it on resume and burns it after the witnessed action
+ok 13 - native service binds one immutable ticket, preserves it on resume and burns it after the witnessed action
+  ---
+  duration_ms: 14.590249
+  type: 'test'
+  ...
+# Subtest: bad outcome identity, timing and animation packets do not consume a native service authorization
+ok 14 - bad outcome identity, timing and animation packets do not consume a native service authorization
+  ---
+  duration_ms: 7.120445
+  type: 'test'
+  ...
+# Subtest: native runtime defers family recording until a sealed prefix and ignores paused wall time
+ok 15 - native runtime defers family recording until a sealed prefix and ignores paused wall time
+  ---
+  duration_ms: 91.157122
+  type: 'test'
+  ...
+# Subtest: an acquired loss can RESET the current level, retain evidence and replan from its entry
+ok 16 - an acquired loss can RESET the current level, retain evidence and replan from its entry
+  ---
+  duration_ms: 47.372572
+  type: 'test'
+  ...
+# Subtest: SIC undoes only the action that consumed capacity and retains the preceding acquired prefix
+ok 17 - SIC undoes only the action that consumed capacity and retains the preceding acquired prefix
+  ---
+  duration_ms: 62.333102
+  type: 'test'
+  ...
+# Subtest: a current transport repair can be rebound by public undo at the same action budget
+ok 18 - a current transport repair can be rebound by public undo at the same action budget
+  ---
+  duration_ms: 80.937047
+  type: 'test'
+  ...
+# Subtest: SIC retains a witnessed fatal command across a same-level reset and authorizes a different command
+ok 19 - SIC retains a witnessed fatal command across a same-level reset and authorizes a different command
+  ---
+  duration_ms: 980.133124
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4148.219604

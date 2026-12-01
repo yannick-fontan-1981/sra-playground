@@ -1,0 +1,20 @@
+{
+  "schema": "sic-terminal-undo-component-test-v1",
+  "label": "existing-controls",
+  "engine": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+  "command": [
+    "node",
+    "--import",
+    "./scripts/sic-public-replay/sealed-level-guard.mjs",
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=undo|Undo|reset|RESET|recover|Recovery|fatal|pause|stale|authorization|native service binds|bad outcome identity",
+    "tests/v6-agent.test.ts",
+    "tests/v6-native-runtime.test.ts"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 4.017477559000326,
+  "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery/local-evidence/terminal-undo-existing-controls.log",
+  "logSha256": "81c88945e07d10639163572fef01c477e3077ef59aea3d5518421f1f11eb7563",
+  "arenaCredit": 0
+}

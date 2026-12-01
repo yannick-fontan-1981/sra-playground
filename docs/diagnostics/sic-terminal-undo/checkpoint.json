@@ -1,0 +1,163 @@
+{
+  "schema": "sic-public-recovery-checkpoint-v1",
+  "savedAt": "2026-12-01T02:58:40.834596+00:00",
+  "branch": "local/sic-phase03-recovery",
+  "testedEngine": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+  "engineBase": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+  "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery",
+  "sourceIdentity": [
+    {
+      "path": "src/logos-engine/v6-native-runtime.ts",
+      "gitBlob": "be4e4d2f746e06908ceaff3a1c3bb2182b8f7a8f",
+      "sha256": "52142135ca0144f699a9bdfc1be30214e574651cc06b22a2a350539a21962513",
+      "bytes": 254765
+    },
+    {
+      "path": "src/runtime/v6-agent.ts",
+      "gitBlob": "88da2ce2a524218de7a017db13a54d4b2e743ec7",
+      "sha256": "4ad86a0e360f40937fad77912471b808e947fe39dc01db62fafd283b1995b717",
+      "bytes": 30862
+    },
+    {
+      "path": "tests/sic-terminal-undo.test.ts",
+      "gitBlob": "5aa959d9c783611e5be5c709d82056e1d4f460cb",
+      "sha256": "15d8d1e8778e23edfd523ced2fd9bd4efce16f9027944f384c9a5535e48dd78b",
+      "bytes": 15289
+    }
+  ],
+  "baselineReceipt": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/F2-02-T0-B.candidate.json",
+    "sha256": "d3d42d56c7bc54a4b7e4ced99ea3083472a448198c0293562ea342076f30cfdd"
+  },
+  "componentResults": {
+    "before": {
+      "passed": 2,
+      "failed": 4
+    },
+    "after": {
+      "passed": 6,
+      "failed": 0
+    },
+    "existingControls": {
+      "passed": 19,
+      "failed": 0
+    }
+  },
+  "testReceipts": {
+    "before": {
+      "schema": "sic-terminal-undo-component-test-v1",
+      "label": "before",
+      "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+      "engineCheckout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery-baseline-contracts",
+      "trackedSourceChanges": [],
+      "testSha256": "15d8d1e8778e23edfd523ced2fd9bd4efce16f9027944f384c9a5535e48dd78b",
+      "command": [
+        "node",
+        "--import",
+        "./scripts/sic-public-replay/sealed-level-guard.mjs",
+        "--test",
+        "--test-concurrency=1",
+        "tests/sic-terminal-undo.test.ts"
+      ],
+      "exitCode": 1,
+      "wallSeconds": 2.3516533129986783,
+      "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery/local-evidence/terminal-undo-before.log",
+      "logSha256": "462c235683f630041605a0495ab57ea7c2e37001d077377ce141a9f94f747d18",
+      "arenaCredit": 0
+    },
+    "after": {
+      "schema": "sic-terminal-undo-component-test-v1",
+      "label": "after",
+      "engine": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+      "engineCheckout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery",
+      "trackedSourceChanges": [],
+      "testSha256": "15d8d1e8778e23edfd523ced2fd9bd4efce16f9027944f384c9a5535e48dd78b",
+      "command": [
+        "node",
+        "--import",
+        "./scripts/sic-public-replay/sealed-level-guard.mjs",
+        "--test",
+        "--test-concurrency=1",
+        "tests/sic-terminal-undo.test.ts"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 2.8341117600011785,
+      "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery/local-evidence/terminal-undo-after.log",
+      "logSha256": "b91813f4ed3139f959f128b3b5c922806066855f662c04768835828493af7e8f",
+      "arenaCredit": 0
+    },
+    "existing-controls": {
+      "schema": "sic-terminal-undo-component-test-v1",
+      "label": "existing-controls",
+      "engine": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+      "command": [
+        "node",
+        "--import",
+        "./scripts/sic-public-replay/sealed-level-guard.mjs",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=undo|Undo|reset|RESET|recover|Recovery|fatal|pause|stale|authorization|native service binds|bad outcome identity",
+        "tests/v6-agent.test.ts",
+        "tests/v6-native-runtime.test.ts"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 4.017477559000326,
+      "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery/local-evidence/terminal-undo-existing-controls.log",
+      "logSha256": "81c88945e07d10639163572fef01c477e3077ef59aea3d5518421f1f11eb7563",
+      "arenaCredit": 0
+    }
+  },
+  "firstExpectedChangedDecision": {
+    "case": "F2-02-T0-B",
+    "operation": 21,
+    "before": "reset",
+    "afterExpected": "undo",
+    "restorePublicFrameSha256": "7f750e76e3b22715ac8d1c5e8db311acb5b9b97334fbae8a73088120afafe4cd",
+    "status": "not_yet_replayed"
+  },
+  "credits": {
+    "nativeArenaRuns": 0,
+    "nativeArenaWins": 0,
+    "newStrictPairs": 0,
+    "fullSignatureChains": 0,
+    "independentTransfers": 0
+  },
+  "sealedLevelsAccessed": false,
+  "privateReserveAccessed": false,
+  "continuityGate": "not_executed_by_this_agent",
+  "promotion": "not_requested_or_claimed",
+  "publishedByThisAgent": false,
+  "runningOwnedProcesses": [],
+  "nextAction": {
+    "owner": "root",
+    "requiresExclusiveTimedSlot": true,
+    "commands": [
+      [
+        "node",
+        "scripts/sic-public-replay/cli.mjs",
+        "seal",
+        "docs/diagnostics/sic-terminal-undo/replay-config.json",
+        "local-evidence/terminal-undo-manifest.json"
+      ],
+      [
+        "node",
+        "scripts/sic-public-replay/cli.mjs",
+        "native",
+        "local-evidence/terminal-undo-manifest.json",
+        "F2-02-T0-B",
+        "baseline",
+        "local-evidence/terminal-undo-receipts/F2-02-T0-B.baseline.json"
+      ],
+      [
+        "node",
+        "scripts/sic-public-replay/cli.mjs",
+        "native",
+        "local-evidence/terminal-undo-manifest.json",
+        "F2-02-T0-B",
+        "candidate",
+        "local-evidence/terminal-undo-receipts/F2-02-T0-B.candidate.json"
+      ]
+    ],
+    "afterwards": "Replay affected mandatory controls and the combined phase03 engine on one frozen SHA; run the protected continuity gate before promotion."
+  }
+}

@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: an arrival arrangement cannot spend its only terminal holder before both arrivals
+ok 1 - an arrival arrangement cannot spend its only terminal holder before both arrivals
+  ---
+  duration_ms: 521.549061
+  type: 'test'
+  ...
+# Subtest: maintains a measured opening, crosses it, then releases the holder; palette 0
+ok 2 - maintains a measured opening, crosses it, then releases the holder; palette 0
+  ---
+  duration_ms: 413.19647
+  type: 'test'
+  ...
+# Subtest: maintains a measured opening, crosses it, then releases the holder; palette 5
+ok 3 - maintains a measured opening, crosses it, then releases the holder; palette 5
+  ---
+  duration_ms: 255.530066
+  type: 'test'
+  ...
+# Subtest: a remote gate contradiction closes an arrival prefix even when local movement succeeds
+ok 4 - a remote gate contradiction closes an arrival prefix even when local movement succeeds
+  ---
+  duration_ms: 206.695694
+  type: 'test'
+  ...
+# Subtest: an ordinary release cannot close the learned gate on the actor still crossing
+ok 5 - an ordinary release cannot close the learned gate on the actor still crossing
+  ---
+  duration_ms: 221.979474
+  type: 'test'
+  ...
+# Subtest: native cursor retains two substrate effects and reuses the first scope (0)
+ok 6 - native cursor retains two substrate effects and reuses the first scope (0)
+  ---
+  duration_ms: 110.28618
+  type: 'test'
+  ...
+# Subtest: a real contradictory response rejects only its observed substrate (0)
+ok 7 - a real contradictory response rejects only its observed substrate (0)
+  ---
+  duration_ms: 14.310099
+  type: 'test'
+  ...
+# Subtest: native cursor retains two substrate effects and reuses the first scope (1)
+ok 8 - native cursor retains two substrate effects and reuses the first scope (1)
+  ---
+  duration_ms: 63.437429
+  type: 'test'
+  ...
+# Subtest: a real contradictory response rejects only its observed substrate (1)
+ok 9 - a real contradictory response rejects only its observed substrate (1)
+  ---
+  duration_ms: 9.05323
+  type: 'test'
+  ...
+# Subtest: native cursor memory retains a translated sprite after palette and input reindexing
+ok 10 - native cursor memory retains a translated sprite after palette and input reindexing
+  ---
+  duration_ms: 100.31398
+  type: 'test'
+  ...
+# Subtest: native cursor memory uses one command to resolve identical sprites
+ok 11 - native cursor memory uses one command to resolve identical sprites
+  ---
+  duration_ms: 67.740343
+  type: 'test'
+  ...
+# Subtest: native cursor memory rechecks only a contradicted effect
+ok 12 - native cursor memory rechecks only a contradicted effect
+  ---
+  duration_ms: 61.991912
+  type: 'test'
+  ...
+# Subtest: native cursor memory relocates the learned click onto the current sprite
+ok 13 - native cursor memory relocates the learned click onto the current sprite
+  ---
+  duration_ms: 55.328454
+  type: 'test'
+  ...
+# Subtest: the cursor-role family is registered by both production SIC engines
+ok 14 - the cursor-role family is registered by both production SIC engines
+  ---
+  duration_ms: 10.957381
+  type: 'test'
+  ...
+# Subtest: a public isolated contrast changes the prediction after actor or load handoff
+ok 15 - a public isolated contrast changes the prediction after actor or load handoff
+  ---
+  duration_ms: 1.553305
+  type: 'test'
+  ...
+# Subtest: release can open a passage; there is no global preserve-pressure rule
+ok 16 - release can open a passage; there is no global preserve-pressure rule
+  ---
+  duration_ms: 0.191314
+  type: 'test'
+  ...
+# Subtest: initial openness is not carried through an unmeasured pressure change
+ok 17 - initial openness is not carried through an unmeasured pressure change
+  ---
+  duration_ms: 0.245824
+  type: 'test'
+  ...
+# Subtest: confounded or ambiguous controls do not establish a single-input law
+ok 18 - confounded or ambiguous controls do not establish a single-input law
+  ---
+  duration_ms: 0.224513
+  type: 'test'
+  ...
+# Subtest: a refutation is scoped to its gate and cannot be overwritten by a fresh contrast
+ok 19 - a refutation is scoped to its gate and cannot be overwritten by a fresh contrast
+  ---
+  duration_ms: 0.351391
+  type: 'test'
+  ...
+# Subtest: a remote contradiction fails even if the moving actor reaches its predicted tile
+ok 20 - a remote contradiction fails even if the moving actor reaches its predicted tile
+  ---
+  duration_ms: 0.120839
+  type: 'test'
+  ...
+# Subtest: occluded gate expectations survive the actual native JSON persistence boundary
+ok 21 - occluded gate expectations survive the actual native JSON persistence boundary
+  ---
+  duration_ms: 3.354077
+  type: 'test'
+  ...
+# Subtest: the exact public checkpoints reject wasted selections and retain the causal gate guard
+ok 22 - the exact public checkpoints reject wasted selections and retain the causal gate guard
+  ---
+  duration_ms: 120.413768
+  type: 'test'
+  ...
+# Subtest: confirmed selection and interrupted approach preserve the causal experiment at pitch 3
+ok 23 - confirmed selection and interrupted approach preserve the causal experiment at pitch 3
+  ---
+  duration_ms: 265.773443
+  type: 'test'
+  ...
+# Subtest: confirmed selection and interrupted approach preserve the causal experiment at pitch 5
+ok 24 - confirmed selection and interrupted approach preserve the causal experiment at pitch 5
+  ---
+  duration_ms: 283.261676
+  type: 'test'
+  ...
+# Subtest: a gate experiment retains its public release action and learns no gate law from selection
+ok 25 - a gate experiment retains its public release action and learns no gate law from selection
+  ---
+  duration_ms: 765.738726
+  type: 'test'
+  ...
+# Subtest: contradictory selection does not retain or credit an experiment
+ok 26 - contradictory selection does not retain or credit an experiment
+  ---
+  duration_ms: 32.697752
+  type: 'test'
+  ...
+# Subtest: ambiguous selection does not retain or credit an experiment
+ok 27 - ambiguous selection does not retain or credit an experiment
+  ---
+  duration_ms: 22.988263
+  type: 'test'
+  ...
+# Subtest: contradicted approach discards its preparation and preserves unrelated acquired effects
+ok 28 - contradicted approach discards its preparation and preserves unrelated acquired effects
+  ---
+  duration_ms: 129.971752
+  type: 'test'
+  ...
+# Subtest: changed opportunity, objective, interface, level or budget cancels only the pending experiment
+ok 29 - changed opportunity, objective, interface, level or budget cancels only the pending experiment
+  ---
+  duration_ms: 714.963438
+  type: 'test'
+  ...
+# Subtest: a new gate contradiction blocks a retained experiment before its causal command
+ok 30 - a new gate contradiction blocks a retained experiment before its causal command
+  ---
+  duration_ms: 29.235694
+  type: 'test'
+  ...
+# Subtest: the native state graph still rejects an explicit undefined field
+ok 31 - the native state graph still rejects an explicit undefined field
+  ---
+  duration_ms: 0.717014
+  type: 'test'
+  ...
+# Subtest: terminal Undo restores the preceding acquired prefix, retains fatal evidence and issues a fresh alternative ticket
+ok 32 - terminal Undo restores the preceding acquired prefix, retains fatal evidence and issues a fresh alternative ticket
+  ---
+  duration_ms: 66.749512
+  type: 'test'
+  ...
+# Subtest: terminal Undo verifies the restored public frame, scope, available commands and cumulative sequence
+ok 33 - terminal Undo verifies the restored public frame, scope, available commands and cumulative sequence
+  ---
+  duration_ms: 33.3164
+  type: 'test'
+  ...
+# Subtest: terminal Undo cannot be acquired from another owner, a level or score transition, a win, or an exhausted budget
+ok 34 - terminal Undo cannot be acquired from another owner, a level or score transition, a win, or an exhausted budget
+  ---
+  duration_ms: 136.072664
+  type: 'test'
+  ...
+# Subtest: BrowserV6Agent chooses public terminal Undo without Reset and can resume a pause before that Undo
+ok 35 - BrowserV6Agent chooses public terminal Undo without Reset and can resume a pause before that Undo
+  ---
+  duration_ms: 176.119812
+  type: 'test'
+  ...
+# Subtest: BrowserV6Agent keeps Reset as fallback when public or native Undo is unavailable
+ok 36 - BrowserV6Agent keeps Reset as fallback when public or native Undo is unavailable
+  ---
+  duration_ms: 245.161868
+  type: 'test'
+  ...
+# Subtest: BrowserV6Agent stops without a recovery control and rejects a changed public board before Undo
+ok 37 - BrowserV6Agent stops without a recovery control and rejects a changed public board before Undo
+  ---
+  duration_ms: 147.766017
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9721.444649

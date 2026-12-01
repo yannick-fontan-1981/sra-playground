@@ -1,0 +1,21 @@
+{
+  "schema": "sic-terminal-undo-component-test-v1",
+  "label": "before",
+  "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+  "engineCheckout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery-baseline-contracts",
+  "trackedSourceChanges": [],
+  "testSha256": "15d8d1e8778e23edfd523ced2fd9bd4efce16f9027944f384c9a5535e48dd78b",
+  "command": [
+    "node",
+    "--import",
+    "./scripts/sic-public-replay/sealed-level-guard.mjs",
+    "--test",
+    "--test-concurrency=1",
+    "tests/sic-terminal-undo.test.ts"
+  ],
+  "exitCode": 1,
+  "wallSeconds": 2.3516533129986783,
+  "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery/local-evidence/terminal-undo-before.log",
+  "logSha256": "462c235683f630041605a0495ab57ea7c2e37001d077377ce141a9f94f747d18",
+  "arenaCredit": 0
+}

@@ -1,0 +1,13 @@
+{
+  "campaign": "SIC-phase03-terminal-undo-isolated",
+  "baseline": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+  "candidate": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+  "checkoutReference": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 85000
+  },
+  "caseIds": [
+    "F2-02-T0-B"
+  ]
+}

@@ -8,7 +8,7 @@ import { measureNativeObservation, publicFrameHash } from '../src/logos-engine/v
 import { originalRuleKernel, openSyntheticWorld } from './sic-source-rule-kernels.mjs';
 
 export async function reconstructPublicPrefix({ manifest, receipt, through, family = createObservedActorComposition(undefined, true),
-  transformRows = rows => rows, transformCommand = command => command }) {
+  transformRows = rows => rows, transformCommand = command => command, onReturn }) {
   const fixture = manifest.cases.find(item => item.id === receipt.fixture);
   assert.ok(fixture, 'Received manifest must name the receipt fixture');
   const { Session } = await originalRuleKernel(10);
@@ -42,6 +42,7 @@ export async function reconstructPublicPrefix({ manifest, receipt, through, fami
       family, world, board, observed, fixture };
     const guard = await family.before(proposal, index, before.packet, before.observation);
     assert.ok(guard.admitted, 'Received operation must be admitted at operation ' + row.index + ': ' + guard.reason);
+    const prior = onReturn && structuredClone(family.state());
     const next = world.step(row.command.id, row.command.data ?? undefined);
     assert.equal(createHash('sha256').update(JSON.stringify(next.frame)).digest('hex'), row.after,
       'The public kernel must reproduce the received frame after operation ' + row.index);
@@ -51,6 +52,8 @@ export async function reconstructPublicPrefix({ manifest, receipt, through, fami
       proposal, index, next.frames?.map(transformRows) ?? []);
     Object.assign(rows.at(-1), { outcome, events: record?.events, selectedAfter: structuredClone(family.state().selectedObjectTrial ?? null),
       guarded: family.state().guarded.length });
+    if (onReturn) await onReturn({ row, proposal, index, before, after, prior,
+      current: structuredClone(family.state()), outcome, frames: next.frames ?? [] });
     board = next;
   }
   const beforeNext = await observed(board, through + 1);

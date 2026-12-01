@@ -153,7 +153,10 @@ export class BrowserV6Agent {
   get snapshot(): V6AgentSnapshot {
     const current = this.host.getObservation();
     const problem = this.entryProblem(current);
-    const canStep = !this.disposed && !this.operation && !this.requiresNewSession && this.host.canDispatch() && !problem;
+    const recovering = !!this.sessionId && !!this.observed && this.pending?.kind === 'stopped'
+      && this.canRecoverLevel(this.pending.reason);
+    const canStep = !this.disposed && !this.operation && !this.requiresNewSession
+      && (recovering || this.host.canDispatch() && !problem);
     const canResetLevel = !this.disposed && !this.operation && !!this.sessionId && !!this.observed
       && !!this.knowledge.canResetLevel && this.hostCanReset() && this.status !== 'error';
     let pendingAction: AgentAction | null = null;
@@ -162,7 +165,7 @@ export class BrowserV6Agent {
     }
     return Object.freeze({
       ...this.knowledge, status: this.status,
-      message: !this.operation && !this.requiresNewSession && problem ? problem : this.message,
+      message: !this.operation && !this.requiresNewSession && !recovering && problem ? problem : this.message,
       actionCount: this.actionCount, sequence: this.sequence, sessionId: this.sessionId,
       phase: this.pending?.phase ?? null, pendingAction, canStep, canRun: canStep,
       canResetLevel,
@@ -176,10 +179,11 @@ export class BrowserV6Agent {
   private state(status: V6AgentStatus, message: string): void { this.status = status; this.message = message; this.emit(); }
   private stillCurrent(epoch: number): boolean { return !this.disposed && epoch === this.epoch; }
 
-  private assertFresh(expected: V6PublicObservation, epoch: number, resetting = false): void {
+  private assertFresh(expected: V6PublicObservation, epoch: number, recovery: 'reset' | 'undo' | null = null): void {
     if (!this.stillCurrent(epoch)) throw new V6AgentError('cancelled', 'The V6 session was replaced.');
     const current = this.host.getObservation();
-    if (!(resetting ? this.hostCanReset() : this.host.canDispatch()) || !this.sessionId || current?.gameCode !== this.gameCode
+    const available = recovery === 'undo' ? this.hostCanUndo() : recovery === 'reset' ? this.hostCanReset() : this.host.canDispatch();
+    if (!available || !this.sessionId || current?.gameCode !== this.gameCode
       || expected.stepIndex !== this.sequence || !sameV6Observation(expected, current)) {
       throw new V6AgentError('stale', 'The public board changed while V6 was reasoning. Start a new session.');
     }
@@ -289,14 +293,16 @@ export class BrowserV6Agent {
 
   private async initialize(epoch: number): Promise<boolean> {
     const current = this.host.getObservation();
+    if (this.sessionId) {
+      if (!this.observed) throw new V6AgentError('invalid', 'The V6 session has no acquired observation.');
+      const recovery = this.pending?.kind === 'stopped' && this.canRecoverLevel(this.pending.reason)
+        ? this.canUndo(this.pending.reason) ? 'undo' : 'reset' : null;
+      this.assertFresh(this.observed, epoch, recovery);
+      return true;
+    }
     if (!current || !this.host.canDispatch()) throw new V6AgentError('stale', 'The game is not ready for V6.');
     const problem = this.entryProblem(current);
     if (problem) { this.state('stopped', problem); return false; }
-    if (this.sessionId) {
-      if (!this.observed) throw new V6AgentError('invalid', 'The V6 session has no acquired observation.');
-      this.assertFresh(this.observed, epoch);
-      return true;
-    }
     const sessionId = `sra-v6-${crypto.randomUUID()}`;
     const observation = toV6PublicObservation(current, 0);
     const budgets = this.budgets(current);
@@ -440,20 +446,23 @@ export class BrowserV6Agent {
   }
 
   private canUndo(reason:string|null){
-    return (reason === sicObservedUnplannedMaterialLoss || reason === sicObservedTransportDeadlock)
-      && !!this.knowledge.canUndoAction && !!this.host.undoAction
-      &&(this.host.canUndoAction?.()??this.host.canDispatch());
+    return (reason === sicObservedUnplannedMaterialLoss || reason === sicObservedTransportDeadlock || reason === sicObservedGameOver)
+      && !!this.knowledge.canUndoAction && this.hostCanUndo();
+  }
+
+  private hostCanUndo(): boolean {
+    return !!this.host.undoAction && (this.host.canUndoAction?.() ?? this.host.getObservation()?.canUndo === true);
   }
 
   private async acquireRecovery(epoch:number):Promise<boolean>{
     if(!this.canUndo(this.pending?.reason??null))return this.acquireLevelReset(epoch,true);
     const before=this.observed,sessionId=this.sessionId;
     if(!before||!sessionId||!this.stillCurrent(epoch)||this.stopRequested)return false;
-    this.assertFresh(before,epoch,true);
+    this.assertFresh(before,epoch,'undo');
     this.phase = 'acting';
     this.state('acting', 'Undoing the last action to restore the witnessed board…');
     if(!this.stillCurrent(epoch)||this.stopRequested)return false;
-    this.assertFresh(before,epoch,true);
+    this.assertFresh(before,epoch,'undo');
     const returned=await this.host.undoAction!();
     if(!this.stillCurrent(epoch))return false;
     const next=toV6PublicObservation(returned,this.sequence);
@@ -472,7 +481,7 @@ export class BrowserV6Agent {
   private async acquireLevelReset(epoch: number, automatic = false): Promise<boolean> {
     const before = this.observed, sessionId = this.sessionId;
     if (!before || !sessionId || !this.host.resetLevel || !this.stillCurrent(epoch)) return false;
-    this.assertFresh(before, epoch, true);
+    this.assertFresh(before, epoch, 'reset');
     this.phase = 'acting';
     const reason = this.pending?.reason;
     this.state('acting', automatic ? reason === sicObservedGameOver ? 'Resetting after the observed game over…'
@@ -482,7 +491,7 @@ export class BrowserV6Agent {
       : reason === sicObservedUnplannedMaterialLoss ? 'Resetting to recover the lost movable material…'
       : 'Resetting after an observed placement deadlock…' : 'Resetting the current level…');
     if (!this.stillCurrent(epoch) || automatic && this.stopRequested) return false;
-    this.assertFresh(before, epoch, true);
+    this.assertFresh(before, epoch, 'reset');
     const returned = await this.host.resetLevel();
     if (!this.stillCurrent(epoch)) return false;
     const next = toV6PublicObservation(returned, this.sequence);

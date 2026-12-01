@@ -1,0 +1,31 @@
+{
+  "schema": "sic-union-component-gate-v1",
+  "base": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+  "components": {
+    "JSON": "714ea005a47231a4262260adb3c734dc4cf2eeb2",
+    "pendingExperiment": "d9eaf2bf0fcd7ad169cc4618cd5482b4c962e17b",
+    "terminalUndo": "4c74f2e2ca104f0daf261c52f9a452266af609d8"
+  },
+  "contracts": {
+    "passed": 37,
+    "failed": 0
+  },
+  "recoveryRegression": {
+    "passed": 19,
+    "failed": 0
+  },
+  "files": [
+    {
+      "path": "contracts.tap",
+      "sha256": "2553e28760cc522bb21b2057062fc72cbfa637b7cedf00c43a6b599a110fbe5c"
+    },
+    {
+      "path": "recovery-regression.tap",
+      "sha256": "4d3000c1f5fa160114a83c3725ac5f7161ca0877c714631ef0c56843490deeb7"
+    }
+  ],
+  "autonomousWinsCredited": 0,
+  "officialLevelsRead": 0,
+  "reserveRead": false,
+  "next": "Freeze candidate, measure41publiccases, compare preserved657receipts under their own frozen manifest; all18reference wins and2F4gains mandatory."
+}

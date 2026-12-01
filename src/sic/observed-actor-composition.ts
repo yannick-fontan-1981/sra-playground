@@ -205,6 +205,7 @@ type History = {
   objectTrialClasses?:Record<string,string>;
   objectSelectionGlyphs?:Record<string,{glyph:string;evidence:string[]}>;
   selectedObjectTrial?: {at:string;actor:number;test:string;target?:Cell};
+  pendingExperiment?:{at:string;frame:string;objective:string;commands:string;origin:string;offer:Offer};
   accessTrials?:Record<Cell,{actor:number; cleared:Cell; reference:string; holder?:GateHolder; phase?:string[]}>;
   pendingGate?:PendingGate;
   cargoDestinationTrials?:Record<string,string>;
@@ -244,7 +245,7 @@ type Step = { cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; rec
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; cargoDestinations?:Cell[];
   evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean; repeatedEffect?: string[];
-  frontierArrival?:string };
+  frontierArrival?:string; continuingExperiment?:string };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
@@ -1649,6 +1650,83 @@ function occupiedGateRisk(scene:Scene,h:History,step:Step):'closing'|'unmeasured
       &&scene.actors.some(actor=>actor.ink!==step.actor&&actor.cell===gate))return 'unmeasured';
   }
   return false;
+}
+
+function selectionPreparationRisk(scene:Scene,h:History,offer:Offer) {
+  const selection=offer.steps[0], following=offer.steps[1];
+  if(selection?.select===undefined||!following||following.actor!==selection.select
+    ||!scene.actors.some(actor=>actor.ink===selection.select&&actor.cell===following.from))return false;
+  // Selection changes control, not the scene used to justify its first action.
+  // A known inadmissible action is no reason to spend a click on its controller.
+  return refutedMovement(scene,h,following)||occupiedGateRisk(scene,h,following)
+    ||movesObservedHolder(scene,h,following);
+}
+
+function simpleExperimentEnd(offer:Offer) {
+  // Object-role trials already rebind their contact after selection, including
+  // a measured change of selection glyph. Keep that existing owner.
+  if(offer.kind==='test_observed_object_interaction')return -1;
+  const end=offer.steps.findIndex(step=>step.contact!==undefined||step.revisionGate!==undefined);
+  if(end<0||!offer.test&&!offer.steps[end]!.revisionGate)return -1;
+  const fields=new Set(['action','from','actor','to','tile','select','contact','revisionGate']);
+  return offer.steps.slice(0,end+1).every(step=>Object.keys(step).every(field=>fields.has(field)))?end:-1;
+}
+
+function experimentObjective(scene:Scene,o:NativeObservation) {
+  return JSON.stringify([o.level_epoch,o.levels_completed,!!scene.provisionalGoals,
+    [...scene.goals].sort().map(cell=>[cell,scene.actors.filter(actor=>actor.cell===cell).map(actor=>actor.ink).sort((a,b)=>a-b)])]);
+}
+
+function unchangedOutside(scene:Scene,after:Scene,touched:readonly Cell[]) {
+  return scene.tiles.size===after.tiles.size&&[...scene.tiles].every(([cell,tile])=>
+    touched.includes(cell)||tileKey(tile)===tileKey(after.tiles.get(cell)));
+}
+
+function retainPendingExperiment(h:History,previous:History['pendingExperiment'],before:Scene,after:Scene,
+    b:NativeObservation,a:NativeObservation,p:Proposal,index:number) {
+  const step=p.steps[index]!, end=simpleExperimentEnd(p.offer);
+  if(end<0||a.state!=='NOT_FINISHED'||experimentObjective(before,b)!==experimentObjective(after,a)
+    ||JSON.stringify([...b.available_action_refs].sort())!==JSON.stringify([...a.available_action_refs].sort()))return;
+  const selected=step.select!==undefined&&step.select!==before.active.ink&&after.active.ink===step.select
+    &&before.actors.length===after.actors.length
+    &&before.actors.every(actor=>after.actors.some(peer=>peer.ink===actor.ink&&peer.cell===actor.cell))
+    &&unchangedOutside(before,after,[before.active.cell,after.active.cell]);
+  const approaching=previous?.origin===p.offer.continuingExperiment&&previous?.at===b.observation_ref
+    &&step.select===undefined&&step.contact===undefined&&!step.revisionGate&&step.to!==undefined
+    &&before.active.ink===step.actor&&before.active.cell===step.from
+    &&after.active.ink===step.actor&&after.active.cell===step.to
+    &&before.actors.length===after.actors.length
+    &&before.actors.every(actor=>after.actors.some(peer=>peer.ink===actor.ink
+      &&peer.cell===(actor.ink===step.actor?step.to:actor.cell)))
+    &&unchangedOutside(before,after,[step.from,step.to]);
+  if(!selected&&!approaching)return;
+  const tail=p.offer.steps.slice(index+1,end+1);
+  if(!tail.length||tail[0]!.actor!==after.active.ink||tail[0]!.from!==after.active.cell)return;
+  const origin=selected?a.observation_ref:previous!.origin;
+  h.pendingExperiment={at:a.observation_ref,frame:a.frame_hash,objective:experimentObjective(after,a),
+    commands:JSON.stringify([...a.available_action_refs].sort()),origin,
+    offer:{...p.offer,steps:tail,continuingExperiment:origin,
+      evidence:[...new Set([...(p.offer.evidence??[]),b.observation_ref,a.observation_ref])]}};
+}
+
+function pendingExperimentOffer(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution) {
+  const pending=h.pendingExperiment;
+  if(!pending)return;
+  const offer=pending.offer,step=offer.steps[0];
+  const target=step?.contact??step?.to;
+  const bound=!!step&&pending.at===o.observation_ref&&pending.frame===o.frame_hash&&o.state==='NOT_FINISHED'
+    &&pending.objective===experimentObjective(scene,o)&&pending.commands===JSON.stringify([...o.available_action_refs].sort())
+    &&offer.steps.length<=Math.min(remaining,execution?.remainingLevelActions??remaining)
+    &&!execution?.signal?.aborted
+    &&(execution?.deadlineMs===undefined||(execution.now??(()=>performance.now()))()<execution.deadlineMs)
+    &&offer.steps.every(part=>o.available_action_refs.includes(part.action.action_ref))
+    &&scene.active.ink===step.actor&&scene.active.cell===step.from
+    &&(step.tile===undefined||target!==undefined&&tileKey(scene.tiles.get(target))===step.tile)
+    &&!(offer.test&&h.guarded.includes(offer.test))&&!refutedMovement(scene,h,step)
+    &&!occupiedGateRisk(scene,h,step)&&!movesObservedHolder(scene,h,step)
+    &&!h.rejectedLossChoices?.includes(materialChoice(o,step.action));
+  if(bound)return offer;
+  delete h.pendingExperiment;
 }
 
 function readPressureAssignment(scene:Scene,controls:readonly Cell[]) {
@@ -4611,9 +4689,8 @@ function revisionGateTrial(scene:Scene,h:History):Offer|undefined{
       if(h.revisionGateTrials?.includes(key))continue;
       const depart=[...walks(scene,h,actor).values()].find(path=>path.route.length===1)?.route[0];
       if(!depart)continue;
-      const steps=actor.ink===scene.active.ink
-        ?[{...depart,revisionGate:{control,gate,key}}]
-        :[actorSwitch(scene,h,actor)];
+      const steps=[...(actor.ink===scene.active.ink?[]:[actorSwitch(scene,h,actor)]),
+        {...depart,revisionGate:{control,gate,key}}];
       return {ink:actor.ink,steps,kind:'test_gate_response_after_repeated_route',score:330};
     }
   }
@@ -5576,10 +5653,12 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const question=!gateTrial&&!phaseTrial&&(!planned||continuing)?(await finishDetachedAccess(scene,h,o,remaining,execution)??await prepareDetachedPayload(scene,h,o,remaining,execution)??await proposeDetachedControlQuestion(scene,h,o,remaining,execution)):undefined;
       const cargoExchangeTrial=!planned&&!experiment?trialCargoExchange(scene,h):undefined;
       const cargoHandoff=consumeCargoHandoff(scene,h);
-      const choices=[weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,jointPressure,cargoHandoff,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,cargoExchangeTrial,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const pendingExperiment=pendingExperimentOffer(scene,h,o,remaining,execution);
+      const choices=[weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,jointPressure,cargoHandoff,pendingExperiment,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,cargoExchangeTrial,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!occupiedGateRisk(scene,h,candidate.steps[0]!)
+        &&!selectionPreparationRisk(scene,h,candidate)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       const decision=reviseSubgoal(admissible,h.repeatedTransitions,candidate=>transitionKey(o,candidate.steps[0]!.action),revision?.evidence);
       const usual=decision.choice&&decision.evidence
@@ -5591,7 +5670,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(jointPressure||passageProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||usual?.kind==='test_reciprocal_cargo_access'||usual?.steps[0]?.cargoHandoff||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(jointPressure||passageProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pendingExperiment&&decision.choice===pendingExperiment||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||usual?.kind==='test_reciprocal_cargo_access'||usual?.steps[0]?.cargoHandoff||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -5602,7 +5681,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ? (repeated??(h.frontierContinuation===o.observation_ref?[o.observation_ref]:undefined)):undefined;
       const broader=handoff?inputFrontier(scene,h,o,remaining,frontierReason):undefined;
       const preferred=broader??(survey && (surveyDue || preflight) ? survey : usual);
-      const offer=preferred&&occupiedGateRisk(scene,h,preferred.steps[0]!)?usual:preferred;
+      const offer=preferred&&(occupiedGateRisk(scene,h,preferred.steps[0]!)||selectionPreparationRisk(scene,h,preferred))?usual:preferred;
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const conditionEvidence=offer.steps[0]?.relay?h.relayField?.gates.flatMap(gate=>gate.condition?.evidence??[])??[]:[];
@@ -5791,6 +5870,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     record(b,a,action,first,second,p,index,frames=[]) {
       const selectedObjectTrial=h.selectedObjectTrial;
       delete h.selectedObjectTrial;
+      const pendingExperiment=h.pendingExperiment;
+      delete h.pendingExperiment;
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
       if(pendingGate)delete h.pendingGate;
       if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
@@ -6073,6 +6154,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           ...(failedRoute?{route:failedRoute}:{})};
         return {events:[]};
       }
+      retainPendingExperiment(h,pendingExperiment,before,after,b,a,p,index);
       if(handoff){
         recordRepeatedTransition(h,b,a,action);
         recordCompoundGates(h,before,after,b,a);

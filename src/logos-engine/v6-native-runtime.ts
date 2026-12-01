@@ -1811,15 +1811,24 @@ export class NativeV6Runtime implements NativeV6Backend {
       const selectedSupport = this.acquisitionFamilies && Boolean(prefix.proposal.support_plan);
       const selectedFamily = selectedSupport ? this.acquisitionFamilies!.supports : prefix.family;
       const materialUndo = !this.caller && transition.outcome.reason === sicObservedUnplannedMaterialLoss;
+      // Acquisition is ordered: this checkpoint includes earlier successful
+      // primitives in the sealed prefix, but excludes the terminal primitive.
+      // Its public fatal-command evidence is acquired below and is not rolled
+      // back when the family planning state is restored by Undo.
+      const terminalUndo = !this.caller && prefix.sicPlan?.authority === 'sicOnly'
+        && transition === prefix.witnessed.at(-1) && transition.before.state === 'NOT_FINISHED'
+        && transition.after.state === 'GAME_OVER'
+        && transition.before.level_epoch === transition.after.level_epoch
+        && transition.before.levels_completed === transition.after.levels_completed;
       const testTransportUndo = this.preferTransportUndo && !this.caller && selectedFamily.id === preparedEffectsId
         && transition === prefix.witnessed.at(-1) && /^ACTION[1-4]$/.test(transition.command.action_ref)
         && transition.before.level_epoch === transition.after.level_epoch && transition.after.state === 'NOT_FINISHED';
-      const undo = materialUndo || testTransportUndo ? {
-        cause: materialUndo ? sicObservedUnplannedMaterialLoss : sicObservedTransportDeadlock,
+      const undo = materialUndo || terminalUndo || testTransportUndo ? {
+        cause: terminalUndo ? sicObservedGameOver : materialUndo ? sicObservedUnplannedMaterialLoss : sicObservedTransportDeadlock,
         frameHash: transition.first.frame_hash, availability: transition.before.available_action_refs,
         families: new Map(this.families.map(family => [family.id, familyCheckpoint(family)])),
       } : null;
-      if (materialUndo) this.undoCheckpoint = undo;
+      if (materialUndo || terminalUndo) this.undoCheckpoint = undo;
       // These bounded selected owners consume the native scheduling argument.
       // Other source adapters retain their exact historical argument lists.
       const record = common ? null : selectedFamily.id === 'branch_routing' && branchAcquisitionBarrier
@@ -1928,7 +1937,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     const incompleteStop = nativeAcquisitionsIncomplete.length ? 'native_acquisition_incomplete' : null;
     const lastWitness = prefix.witnessed.at(-1);
     const loss = !this.caller && prefix.sicPlan?.authority === 'sicOnly' && this.current!.state === 'GAME_OVER'
-      && lastWitness && lastWitness.before.level_epoch === lastWitness.after.level_epoch
+      && lastWitness && lastWitness.before.state === 'NOT_FINISHED' && lastWitness.before.level_epoch === lastWitness.after.level_epoch
       && lastWitness.before.levels_completed === lastWitness.after.levels_completed ? lastWitness : undefined;
     const fatalKey = loss && this.fatalCommandKey(loss.before, loss.command);
     const recoverableLoss = fatalKey && !this.fatalCommands.has(fatalKey) && this.remaining() > 0
@@ -2410,7 +2419,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     const checkpoint=this.undoCheckpoint,before=this.observation,current=this.current,knowledge=this.knowledge;
     if(!this.canUndoCurrentAction()||!checkpoint||!before||!current||!knowledge
       ||packet.frame_hash!==checkpoint.frameHash||packet.level!==current.level||packet.levels_completed!==current.levels_completed
-      || (checkpoint.cause === sicObservedTransportDeadlock
+      || ((checkpoint.cause === sicObservedTransportDeadlock || checkpoint.cause === sicObservedGameOver)
         && v6Canonical([...packet.available_action_refs].sort()) !== v6Canonical([...checkpoint.availability].sort()))
       ||packet.step_index!==current.step_index||packet.state!=='NOT_FINISHED')throw new Error('UNDO must restore the observed board before the lost action');
     const next=freeze(structuredClone(packet));

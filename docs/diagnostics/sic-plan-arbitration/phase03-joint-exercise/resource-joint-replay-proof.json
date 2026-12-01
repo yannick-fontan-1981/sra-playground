@@ -1,0 +1,6677 @@
+{
+  "schema": "sic-public-joint-maintenance-contact-proof-v1",
+  "fixture": "f4-resource-first-public-refusal",
+  "verdict": "joint_native_exercise_and_physical_returns_attested",
+  "method": "verifyPublicReceipt with the existing authorized standalone kernel; replay only the received commands, with every public before/after hash checked. No SIC episode or planning execution.",
+  "versions": [
+    {
+      "label": "phase02",
+      "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+      "manifestPath": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
+      "manifestHash": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+      "receiptPath": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-receipts/f4-resource-first-public-refusal.candidate.json",
+      "receiptSha256": "c07b6147aaabf10ad5b1b3207bb4a3022976434110c3f13b6d1b199283b244ec",
+      "finalNativeReceiptHash": "2396e25898f7f0323190dd829d49242ddb47d96f97ff53a261381c916e378397",
+      "worldHash": "39171bbf44081a6144da198196bf25959f6ebcb0274c137a2f71dfb02a6015d4",
+      "kernelHash": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "operations": 69,
+      "activeMs": 14670.829608,
+      "recoveryCount": 0,
+      "terminalAcknowledged": true,
+      "envelope": {
+        "valid": true,
+        "reasons": [],
+        "withinActiveBudget": true,
+        "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+        "nativeWinInBudget": true
+      },
+      "outcome": {
+        "kind": "win",
+        "qualified": true,
+        "reason": "native_win_within_budget",
+        "nativeStopReason": "target_levels_completed",
+        "scientificCensoring": false,
+        "impossibilityEstablished": false
+      }
+    },
+    {
+      "label": "json",
+      "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+      "manifestPath": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/json-manifest.json",
+      "manifestHash": "4d4bc64bbd424af7ff83c48fe945d359c7b818e532688204d51e77bb608de38a",
+      "receiptPath": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/json-receipts/f4-resource-first-public-refusal.candidate.json",
+      "receiptSha256": "e6df346b4aa7c17cb2c0f3f4ffe21812dd55650b431083b28239e1b5deaf0e5c",
+      "finalNativeReceiptHash": "24add21af73dee216e9d6a12d1c4487d323c37d7723a161aa45e61e7aeae384f",
+      "worldHash": "39171bbf44081a6144da198196bf25959f6ebcb0274c137a2f71dfb02a6015d4",
+      "kernelHash": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "operations": 69,
+      "activeMs": 15297.05114299999,
+      "recoveryCount": 0,
+      "terminalAcknowledged": true,
+      "envelope": {
+        "valid": true,
+        "reasons": [],
+        "withinActiveBudget": true,
+        "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+        "nativeWinInBudget": true
+      },
+      "outcome": {
+        "kind": "win",
+        "qualified": true,
+        "reason": "native_win_within_budget",
+        "nativeStopReason": "target_levels_completed",
+        "scientificCensoring": false,
+        "impossibilityEstablished": false
+      }
+    }
+  ],
+  "commonBudget": {
+    "actions": 96,
+    "activeTimeMs": 85000,
+    "source": "User consolidated SIC reprise",
+    "counted": [
+      "direction",
+      "reflection",
+      "selection",
+      "refusal",
+      "no_effect",
+      "undo",
+      "reset"
+    ],
+    "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+  },
+  "equality": {
+    "commands": 69,
+    "strategies": 69,
+    "publicBeforeHashes": 69,
+    "publicAfterHashes": 69,
+    "physicalEvents": 69,
+    "physicalChainHead": "098656f2950b467754f7908b9ed49ab3299d1d4e041b578e5ee722613cde40ab"
+  },
+  "claims": [
+    {
+      "id": "maintain_then_consume",
+      "operations": [
+        14,
+        15,
+        21,
+        22
+      ],
+      "finding": "The thief remains on the destination control while the warrior is selected, crosses the gate and reaches its far side. The gate check at21 stays unconfirmed because the gate is occluded; physical replay proves the crossing."
+    },
+    {
+      "id": "release_after_consumer",
+      "operations": [
+        38,
+        39,
+        40
+      ],
+      "finding": "The thief is selected then leaves the destination control at40. Its gate closes with the warrior already beyond it, without an occupant remaining inside the gate."
+    },
+    {
+      "id": "selection_to_terminal_contact",
+      "operations": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "finding": "The same object-interaction need survives selection and six preparatory moves through the terminal ACTION5 at46. Actor/material positions, pressure and public pixels stay unchanged; the kernel sets failed=true and the native prediction is refuted. Neither the selection nor the route is counted as a successful material contact."
+    },
+    {
+      "id": "material_contact_and_handoff",
+      "operations": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "finding": "A subsequent eight-action object-interaction prefix reaches its directional contact at56: pull followed by piston moves the same stone from the source control to the destination control. The source gate closes; the destination gate opens."
+    },
+    {
+      "id": "consume_material_maintenance",
+      "operations": [
+        56,
+        59,
+        60,
+        61,
+        65,
+        69
+      ],
+      "finding": "Stone-0 maintains destination pressure throughout56–69; the thief crosses the gate at61 and joins the warrior on the destinations at69, with official WIN acknowledged."
+    }
+  ],
+  "checkpoints": [
+    {
+      "index": 14,
+      "command": {
+        "id": 4,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_reachable_pressure_composition",
+      "need": {
+        "kind": "test_reachable_pressure_composition",
+        "subjects": [
+          "14"
+        ],
+        "satisfactionContract": "observe_the_predicted_actor_or_interaction",
+        "jsonReceiptNeedId": "sic-need:417c0ba467401f3b31d8915afb04b930b192a71be5f3ce489d68f7208f847cee"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:13:frame:1e890a8ab5aaa2bd",
+      "public": {
+        "before": "8deac131233cc4903b422f922eba8db4923a6c6c7e3817195ba0fc0f685b9a36",
+        "after": "c4011ffc9c81b18b73d79bd09b0c422ea05ede91b3f5c2e6c2ba31aa372ae8b6",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "96dc3ee4a0c4f10022cc3dd00c6bc3e1e1d4fdee7805a49aa3e7858adc962243",
+        "json": "e38a5a0c83e1f9825e1f64769cc90bb3ec1c0bc933a53065f1c921052a818e1b"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 1,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:15:frame:c4011ffc9c81b18b",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:13:frame:1e890a8ab5aaa2bd"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 1,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:15:frame:c4011ffc9c81b18b",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:13:frame:1e890a8ab5aaa2bd"
+          }
+        ]
+      },
+      "physical": {
+        "before": "f4692ea8ba13997e41f1805dea6e0c2cb896e101826d8488ce772bbba0a89cd5",
+        "after": "03143157faa9ff66aae5a3ab1cd101ffb47d644368fc167b09e81406876f4aa5",
+        "projection": {
+          "heroes": {
+            "warrior": 188,
+            "thief": 209
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source",
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 8,
+                  "y": 10
+                },
+                "to": {
+                  "x": 9,
+                  "y": 10
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "parentReceiptHash": "82cb18009948ee74c9eb00529e2337e8c8c93614c05b7584cc37773b9d4e961c",
+        "receiptHash": "b2a61f78545e355fd643c19549af4661efa812a52572136b00667c3b8304f6c0"
+      }
+    },
+    {
+      "index": 15,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 27,
+          "y": 30
+        }
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "bring_actor_to_unoccupied_destination",
+      "need": {
+        "kind": "bring_actor_to_unoccupied_destination",
+        "subjects": [
+          "8"
+        ],
+        "satisfactionContract": "observe_the_predicted_actor_or_interaction",
+        "jsonReceiptNeedId": "sic-need:444b96f71f33082b35f7e37b30bb3b1e04bda4f1eadefc0e11d6321ef695faf4"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:15:frame:c4011ffc9c81b18b",
+      "public": {
+        "before": "c4011ffc9c81b18b73d79bd09b0c422ea05ede91b3f5c2e6c2ba31aa372ae8b6",
+        "after": "1f32c7806feb68b43f7885c6dad53598d2b75d7c6cc608b763ac80cd832cf1a6",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "17990244ac70f1bcd18966cf3d3800e3d1fd3209f67449dfc06347f5ed990235",
+        "json": "5ffd2ac517ff633c034d3a8e6ec03571530dc56f38852c7eae93f37d17c81eee"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:16:frame:1f32c7806feb68b4",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:15:frame:c4011ffc9c81b18b"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:16:frame:1f32c7806feb68b4",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:15:frame:c4011ffc9c81b18b"
+          }
+        ]
+      },
+      "physical": {
+        "before": "03143157faa9ff66aae5a3ab1cd101ffb47d644368fc167b09e81406876f4aa5",
+        "after": "8d55c08e8c6c984ced9e4f850f74a240a68792e676815f60fffdb618db107a3e",
+        "projection": {
+          "heroes": {
+            "warrior": 188,
+            "thief": 209
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source",
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [],
+        "parentReceiptHash": "b2a61f78545e355fd643c19549af4661efa812a52572136b00667c3b8304f6c0",
+        "receiptHash": "ba990d8c5175980363477e8a7955fcb5fb9d7c489ae5642add3495900cded1a3"
+      }
+    },
+    {
+      "index": 21,
+      "command": {
+        "id": 4,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "bring_actor_to_unoccupied_destination",
+      "need": {
+        "kind": "bring_actor_to_unoccupied_destination",
+        "subjects": [
+          "8"
+        ],
+        "satisfactionContract": "observe_the_predicted_actor_or_interaction",
+        "jsonReceiptNeedId": "sic-need:444b96f71f33082b35f7e37b30bb3b1e04bda4f1eadefc0e11d6321ef695faf4"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:16:frame:1f32c7806feb68b4",
+      "public": {
+        "before": "7b5aacf0536a81741dd161c76a1e9466806669e3f4d20a8096a6b61d9cb4c391",
+        "after": "78e15622bd9bbad16b2c055a8e1aa9e88ecb3e4037142cecd3d4596de754d04f",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "70429fee4334f91cd63604d10fdb00ecdb36d9bdd721c13c6c6433e6223d2412",
+        "json": "85d3443a3bae3e78ca999f40c2840400bce6774b22635366d0fb7235d95bfd41"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 5,
+            "matched": null,
+            "seal_prefix": true,
+            "reason": "arrival_gate_outcome_unobserved",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:22:frame:78e15622bd9bbad1",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:16:frame:1f32c7806feb68b4"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 5,
+            "matched": null,
+            "seal_prefix": true,
+            "reason": "arrival_gate_outcome_unobserved",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:22:frame:78e15622bd9bbad1",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:16:frame:1f32c7806feb68b4"
+          }
+        ]
+      },
+      "physical": {
+        "before": "9cf024ba13aaf4c4c2e7a965b6f2f7da7fb1e8872c771ac3ea889401b67743a4",
+        "after": "a867691b9b05a8d1710065b1a5a3e5a751856c41dd77cf60b7f1136d344d756a",
+        "projection": {
+          "heroes": {
+            "warrior": 232,
+            "thief": 209
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source",
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 11,
+                  "y": 11
+                },
+                "to": {
+                  "x": 12,
+                  "y": 11
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "d5b2eea46230f2049214284418ef44bedb4e8c327f7f9118a4cf96760d49ac05",
+        "receiptHash": "66522155990dcaafa2ece2bd13ce4405987876c2d299a7dc0f47ce11485dc2b1"
+      }
+    },
+    {
+      "index": 22,
+      "command": {
+        "id": 4,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "bring_actor_to_unoccupied_destination",
+      "need": {
+        "kind": "bring_actor_to_unoccupied_destination",
+        "subjects": [
+          "8"
+        ],
+        "satisfactionContract": "observe_the_predicted_actor_or_interaction",
+        "jsonReceiptNeedId": "sic-need:444b96f71f33082b35f7e37b30bb3b1e04bda4f1eadefc0e11d6321ef695faf4"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:22:frame:78e15622bd9bbad1",
+      "public": {
+        "before": "78e15622bd9bbad16b2c055a8e1aa9e88ecb3e4037142cecd3d4596de754d04f",
+        "after": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "1909ac74fbc5a8ff0f9ab9be16ba3216e1ddd6aa233ccb85320c88682c075ab3",
+        "json": "96d056146e81724b5e30cdb4d34724aeb5c6c6e0684e8df6e9d81b4b1ac0856c"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:23:frame:4b0f91e15ecc166f",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:22:frame:78e15622bd9bbad1"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:23:frame:4b0f91e15ecc166f",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:22:frame:78e15622bd9bbad1"
+          }
+        ]
+      },
+      "physical": {
+        "before": "a867691b9b05a8d1710065b1a5a3e5a751856c41dd77cf60b7f1136d344d756a",
+        "after": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 209
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source",
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 12,
+                  "y": 11
+                },
+                "to": {
+                  "x": 13,
+                  "y": 11
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "66522155990dcaafa2ece2bd13ce4405987876c2d299a7dc0f47ce11485dc2b1",
+        "receiptHash": "6567c530ba9d9abd7aa4c8d7766fce6d63fd898fa664552792b2733bdf5dd4fa"
+      }
+    },
+    {
+      "index": 38,
+      "command": {
+        "id": 4,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "bring_actor_to_unoccupied_destination",
+      "need": {
+        "kind": "bring_actor_to_unoccupied_destination",
+        "subjects": [
+          "8"
+        ],
+        "satisfactionContract": "observe_the_predicted_actor_or_interaction",
+        "jsonReceiptNeedId": "sic-need:444b96f71f33082b35f7e37b30bb3b1e04bda4f1eadefc0e11d6321ef695faf4"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:38:frame:78e15622bd9bbad1",
+      "public": {
+        "before": "78e15622bd9bbad16b2c055a8e1aa9e88ecb3e4037142cecd3d4596de754d04f",
+        "after": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "b1d0c9b96ab0eeab8bba684fa6663f15d0234aba9f64af3c3bc86d4f264b58b3",
+        "json": "43ee3397bb8f4e7993863288548b0c2cf304c7eb0a06e5d2318c5774c5975b10"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:39:frame:4b0f91e15ecc166f",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:38:frame:78e15622bd9bbad1"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:39:frame:4b0f91e15ecc166f",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:38:frame:78e15622bd9bbad1"
+          }
+        ]
+      },
+      "physical": {
+        "before": "a867691b9b05a8d1710065b1a5a3e5a751856c41dd77cf60b7f1136d344d756a",
+        "after": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 209
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source",
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 12,
+                  "y": 11
+                },
+                "to": {
+                  "x": 13,
+                  "y": 11
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "82eeaab9e06df779023e0216f9607cf066b1347fec2c0c5d971f3bb3b234f069",
+        "receiptHash": "ebe320d3024299582799766478c8ddf38f53068da1467554cc9843910c993edc"
+      }
+    },
+    {
+      "index": 39,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 30,
+          "y": 33
+        }
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "need": {
+        "kind": "test_observed_object_interaction",
+        "subjects": [
+          "14",
+          "object@10,8"
+        ],
+        "satisfactionContract": "execute_contact_with_the_observed_instance_and_measure_its_return",
+        "jsonReceiptNeedId": "sic-need:22012ebeaef77be6c2a4e5e163271e23a4315aba1b7d05ccce7190679f92a752"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:39:frame:4b0f91e15ecc166f",
+      "public": {
+        "before": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+        "after": "15b41b6503d5c9c143805868cc5d409d200d931272942b5a5d273775ff466ebf",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "28da8a8011bfa7b1eb2c17145a659b95daefd25d58830f0e45ae78d441685f04",
+        "json": "e22ea093800185f21ee43d1209de23dc3362271a7e4aee4ef616052af29aa514"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:40:frame:15b41b6503d5c9c1",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:39:frame:4b0f91e15ecc166f"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:40:frame:15b41b6503d5c9c1",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:39:frame:4b0f91e15ecc166f"
+          }
+        ]
+      },
+      "physical": {
+        "before": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+        "after": "2142f89cb0d989176e5e331f665b30f8cf751e9ed4258275cd33a200fffcba47",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 209
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source",
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [],
+        "parentReceiptHash": "ebe320d3024299582799766478c8ddf38f53068da1467554cc9843910c993edc",
+        "receiptHash": "9da8a1b99ac126d57e2bf3977144c825c694e46bf606fdcd6d148c7edbb68e7b"
+      }
+    },
+    {
+      "index": 40,
+      "command": {
+        "id": 2,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "need": {
+        "kind": "test_observed_object_interaction",
+        "subjects": [
+          "14",
+          "object@10,8"
+        ],
+        "satisfactionContract": "execute_contact_with_the_observed_instance_and_measure_its_return",
+        "jsonReceiptNeedId": "sic-need:22012ebeaef77be6c2a4e5e163271e23a4315aba1b7d05ccce7190679f92a752"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:40:frame:15b41b6503d5c9c1",
+      "public": {
+        "before": "15b41b6503d5c9c143805868cc5d409d200d931272942b5a5d273775ff466ebf",
+        "after": "2bd605336c8f2c03473871ce84de3bf8c0bcff89a17c357ba78d7b63d38c9501",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "c63aa9f20559ab8d3b3993a778d5f03062e3508ea1582e82358707ac8f70a58c",
+        "json": "6552dd649c66892dc27f9a6818955637300e87f406578866726b32728f32de61"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:41:frame:2bd605336c8f2c03",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:40:frame:15b41b6503d5c9c1"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:41:frame:2bd605336c8f2c03",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:40:frame:15b41b6503d5c9c1"
+          }
+        ]
+      },
+      "physical": {
+        "before": "2142f89cb0d989176e5e331f665b30f8cf751e9ed4258275cd33a200fffcba47",
+        "after": "3bf6439e2e6ad0d435197d4dd1a3dbdbfdadd0674d3d949c147cf9cb37a5d87d",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 229
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": true
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 9,
+                  "y": 10
+                },
+                "to": {
+                  "x": 9,
+                  "y": 11
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "parentReceiptHash": "9da8a1b99ac126d57e2bf3977144c825c694e46bf606fdcd6d148c7edbb68e7b",
+        "receiptHash": "c0cc3e0d252a4efd80b19ee425926f8b49dbe599a1efb831438ac6492f89461a"
+      }
+    },
+    {
+      "index": 45,
+      "command": {
+        "id": 1,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "need": {
+        "kind": "test_observed_object_interaction",
+        "subjects": [
+          "14",
+          "object@10,8"
+        ],
+        "satisfactionContract": "execute_contact_with_the_observed_instance_and_measure_its_return",
+        "jsonReceiptNeedId": "sic-need:22012ebeaef77be6c2a4e5e163271e23a4315aba1b7d05ccce7190679f92a752"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:40:frame:15b41b6503d5c9c1",
+      "public": {
+        "before": "91ea6451552149c020c666031111ea9fd500cc953e24d1387e133603b85ec481",
+        "after": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "803910c89d4de30b4397eada52a9bd75dd22bc9d73b7f5f9ef4f4990057e49c0",
+        "json": "5c0ca85e2e443ed5d3125bb9c4a154a16352c12e6fb929ddbb583dbaf1a4e61b"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 5,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:46:frame:5d3ce2bb9dd554dd",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:40:frame:15b41b6503d5c9c1"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 5,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:46:frame:5d3ce2bb9dd554dd",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:40:frame:15b41b6503d5c9c1"
+          }
+        ]
+      },
+      "physical": {
+        "before": "6ee81c830de80a9de7f05213d10452996e69bea083753cefa6f10d0e7760b79f",
+        "after": "c7cfea11229083404c6c80edc91b27eec2457cb8c81ebbf57beaa70e7c681663",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 171
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": true
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 11,
+                  "y": 9
+                },
+                "to": {
+                  "x": 11,
+                  "y": 8
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "121ff567d81123d276d430f438499fdc8dac78e9301d5d6eadc8b96a69d94002",
+        "receiptHash": "b8a94ba8b5b94b48c0961688130a1182b3e093b192eafd4c4001d1b9dcff83e9"
+      }
+    },
+    {
+      "index": 46,
+      "command": {
+        "id": 5,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "need": {
+        "kind": "test_observed_object_interaction",
+        "subjects": [
+          "14",
+          "object@10,8"
+        ],
+        "satisfactionContract": "execute_contact_with_the_observed_instance_and_measure_its_return",
+        "jsonReceiptNeedId": "sic-need:22012ebeaef77be6c2a4e5e163271e23a4315aba1b7d05ccce7190679f92a752"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:40:frame:15b41b6503d5c9c1",
+      "public": {
+        "before": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+        "after": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": false,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "183a0b8c6fcdc4abbd88238fea30fbb08bb34f4254aea0db133df891d0a3aa6f",
+        "json": "c8d6ad9daca72ad0b3a85f7214cd6972ee8445911715cf29d736240b91940258"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 6,
+            "matched": false,
+            "seal_prefix": true,
+            "reason": "actor_outcome_contradicted",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:47:frame:5d3ce2bb9dd554dd",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:40:frame:15b41b6503d5c9c1"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 6,
+            "matched": false,
+            "seal_prefix": true,
+            "reason": "actor_outcome_contradicted",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:47:frame:5d3ce2bb9dd554dd",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:40:frame:15b41b6503d5c9c1"
+          }
+        ]
+      },
+      "physical": {
+        "before": "c7cfea11229083404c6c80edc91b27eec2457cb8c81ebbf57beaa70e7c681663",
+        "after": "fe314a971faceb58bf4b39c52e511c66e07720407050173e58108165b24f5245",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 171
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": true
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": true,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [],
+        "parentReceiptHash": "b8a94ba8b5b94b48c0961688130a1182b3e093b192eafd4c4001d1b9dcff83e9",
+        "receiptHash": "bcfc0ac5bfdcee90aeb5915ed2bf091a1438d4ee6fdaadd00945276bf5ba6432"
+      }
+    },
+    {
+      "index": 48,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 36,
+          "y": 27
+        }
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_controller_for_cooperative_coverage",
+      "need": {
+        "kind": "verify_controller_for_cooperative_coverage",
+        "subjects": [
+          "8"
+        ],
+        "satisfactionContract": "observe_the_predicted_actor_or_interaction",
+        "jsonReceiptNeedId": "sic-need:6177f2ab1bf2f30df2a2bdccaf2db3dcb89b5fbebe0c6f7a456abfbca41b424a"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:48:frame:bef9ad53cef5f4f6",
+      "public": {
+        "before": "bef9ad53cef5f4f6ee809fb3aa20f6e04d47486a38a90b01a73bd11ce2c34b57",
+        "after": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "85b123877b3749a3feadf299e7061bde4f11dcaefe1057a8a2e2e6806376f391",
+        "json": "18f17e1056244aaa105ba1d8fb9bf71e8b08e3a4356f5e19ab6fd1d946820502"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:49:frame:5d3ce2bb9dd554dd",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:48:frame:bef9ad53cef5f4f6"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:48:frame:bef9ad53cef5f4f6"
+          }
+        ]
+      },
+      "physical": {
+        "before": "d1b22911f6aeb4293fa80ea22348b5999a7a614bb496fd283df915088654816f",
+        "after": "c7cfea11229083404c6c80edc91b27eec2457cb8c81ebbf57beaa70e7c681663",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 171
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": true
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [],
+        "parentReceiptHash": "6857251e1f24af8189d7f86e229a3d934cf13b9517ee45f7615b1e7a6c586579",
+        "receiptHash": "3a8f5dec6af99b0b823ada1e701611c26e23fdefb0b71d1530e60a5e0072ca97"
+      }
+    },
+    {
+      "index": 49,
+      "command": {
+        "id": 2,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "need": {
+        "kind": "test_observed_object_interaction",
+        "subjects": [
+          "14",
+          "object@9,8"
+        ],
+        "satisfactionContract": "execute_contact_with_the_observed_instance_and_measure_its_return",
+        "jsonReceiptNeedId": "sic-need:9fc07c7215c35b24a64fad031c9357834a838fd71a6bd69cdb76a7ff0bc89a5b"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd",
+      "public": {
+        "before": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+        "after": "d0606dc80a96b972d76130a8e9c345bc5ff7087602c3b826628a5c4a7b3362c8",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "dd97b636d9513f232f60cd055fb3ca464251ed7dc27196c7c297fbb5e769fac3",
+        "json": "b2d0b9d69a1af4924ee318fd4c15c6385aeb1ad051617afb336898a417521248"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:50:frame:d0606dc80a96b972",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:49:frame:5d3ce2bb9dd554dd"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:50:frame:d0606dc80a96b972",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd"
+          }
+        ]
+      },
+      "physical": {
+        "before": "c7cfea11229083404c6c80edc91b27eec2457cb8c81ebbf57beaa70e7c681663",
+        "after": "10c7ea710499e0a79831b439d82d7321ea06d7c0353c6a65635b0dc39c1f7575",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 191
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": true
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 11,
+                  "y": 8
+                },
+                "to": {
+                  "x": 11,
+                  "y": 9
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "3a8f5dec6af99b0b823ada1e701611c26e23fdefb0b71d1530e60a5e0072ca97",
+        "receiptHash": "c049ca6a455f40278fe390870a283969d4d4954697467c8d8be0e239b2219117"
+      }
+    },
+    {
+      "index": 54,
+      "command": {
+        "id": 1,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "need": {
+        "kind": "test_observed_object_interaction",
+        "subjects": [
+          "14",
+          "object@9,8"
+        ],
+        "satisfactionContract": "execute_contact_with_the_observed_instance_and_measure_its_return",
+        "jsonReceiptNeedId": "sic-need:9fc07c7215c35b24a64fad031c9357834a838fd71a6bd69cdb76a7ff0bc89a5b"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd",
+      "public": {
+        "before": "d5e7a695f44fa01cdb87befd0aa472ffb726da8d321ec059baa4da546df2d5b5",
+        "after": "f8d581ca5e94ec9366ff1ad9b5a1a1be108d594777a63dc135ad6bccbb9e3a70",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "b2107aac9efa13e5a645dc3ca908221bceddbd0207ea5fe8f7003a5661ca9beb",
+        "json": "e67d59f4915bb991f96ddd383be38504b5b891ef00154994c2d5214eb1e6819c"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 5,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:55:frame:f8d581ca5e94ec93",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:49:frame:5d3ce2bb9dd554dd"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 5,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:55:frame:f8d581ca5e94ec93",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd"
+          }
+        ]
+      },
+      "physical": {
+        "before": "7ad58710ba29f0d6eeda042f2025e9c963fe3a4c265daa91bf64ad6e02864801",
+        "after": "d151fa99cd579ade68c4d5871afc069bf9c5da4ce83fdc78396894e0fd16118b",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 209
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source",
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 9,
+                  "y": 11
+                },
+                "to": {
+                  "x": 9,
+                  "y": 10
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "parentReceiptHash": "3eab7c707477b208d38b7ea26dc8df8eeaeac457f898d4bd720dcdc9fde8e52d",
+        "receiptHash": "8001d263c155de6d0ee72576841636d2553d607404bdfebc3eb6700f52e29546"
+      }
+    },
+    {
+      "index": 55,
+      "command": {
+        "id": 1,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "need": {
+        "kind": "test_observed_object_interaction",
+        "subjects": [
+          "14",
+          "object@9,8"
+        ],
+        "satisfactionContract": "execute_contact_with_the_observed_instance_and_measure_its_return",
+        "jsonReceiptNeedId": "sic-need:9fc07c7215c35b24a64fad031c9357834a838fd71a6bd69cdb76a7ff0bc89a5b"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd",
+      "public": {
+        "before": "f8d581ca5e94ec9366ff1ad9b5a1a1be108d594777a63dc135ad6bccbb9e3a70",
+        "after": "549a6ae8a57d36703b72ab9df9f4afd70f21cd9d994af859f8ad9f52d4147152",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "ea9c0dea2f4cc86b4b732e3adffe7c914d85fc2a2153739e536f9aaecf1ea6bb",
+        "json": "f3a517348e8052467742a783c4fbfe7ebf8f5b1e31748ac8629558a130fd56db"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 6,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:56:frame:549a6ae8a57d3670",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:49:frame:5d3ce2bb9dd554dd"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 6,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:56:frame:549a6ae8a57d3670",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd"
+          }
+        ]
+      },
+      "physical": {
+        "before": "d151fa99cd579ade68c4d5871afc069bf9c5da4ce83fdc78396894e0fd16118b",
+        "after": "236902c6397a8253bb181630d3bf1d2deb25b7f6f33887111698579785fb4565",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 189
+          },
+          "materials": {
+            "stones": [
+              169
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "source"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": false,
+          "destination": true
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 9,
+                  "y": 10
+                },
+                "to": {
+                  "x": 9,
+                  "y": 9
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "parentReceiptHash": "8001d263c155de6d0ee72576841636d2553d607404bdfebc3eb6700f52e29546",
+        "receiptHash": "62dd56043c2f603d462717701dc210034b565d39939678288cca435e74b6ff4a"
+      }
+    },
+    {
+      "index": 56,
+      "command": {
+        "id": 2,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "need": {
+        "kind": "test_observed_object_interaction",
+        "subjects": [
+          "14",
+          "object@9,8"
+        ],
+        "satisfactionContract": "execute_contact_with_the_observed_instance_and_measure_its_return",
+        "jsonReceiptNeedId": "sic-need:9fc07c7215c35b24a64fad031c9357834a838fd71a6bd69cdb76a7ff0bc89a5b"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd",
+      "public": {
+        "before": "549a6ae8a57d36703b72ab9df9f4afd70f21cd9d994af859f8ad9f52d4147152",
+        "after": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "5ce0bdc5ab748492976b17ae1ce9df2f96e1aa847ac32e4b29181d1a420a0702",
+        "json": "5cd2e6524f13a10218334c68e7167372dbc9dbbfaaac1b7aa0586a274fac8000"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 7,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:57:frame:9630c4f1fc5e932b",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:49:frame:5d3ce2bb9dd554dd"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 7,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:57:frame:9630c4f1fc5e932b",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:49:frame:5d3ce2bb9dd554dd"
+          }
+        ]
+      },
+      "physical": {
+        "before": "236902c6397a8253bb181630d3bf1d2deb25b7f6f33887111698579785fb4565",
+        "after": "0a42475e5cf9287d02fdecc1f6a71b9b08fafa1dc0b8bbfb1f2bc1eee8908f96",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 229
+          },
+          "materials": {
+            "stones": [
+              209
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": true,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 10
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "pull",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 9,
+                  "y": 9
+                },
+                "to": {
+                  "x": 9,
+                  "y": 10
+                }
+              },
+              {
+                "actor": "stone",
+                "from": {
+                  "x": 9,
+                  "y": 8
+                },
+                "to": {
+                  "x": 9,
+                  "y": 9
+                }
+              }
+            ]
+          },
+          {
+            "kind": "piston",
+            "moves": [
+              {
+                "actor": "stone",
+                "from": {
+                  "x": 9,
+                  "y": 9
+                },
+                "to": {
+                  "x": 9,
+                  "y": 10
+                }
+              },
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 9,
+                  "y": 10
+                },
+                "to": {
+                  "x": 9,
+                  "y": 11
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "62dd56043c2f603d462717701dc210034b565d39939678288cca435e74b6ff4a",
+        "receiptHash": "a89c6e9698261f68ca7d8e4b36bf2037533190981f18d7f17e2193216480ea9f"
+      }
+    },
+    {
+      "index": 59,
+      "command": {
+        "id": 4,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "need": {
+        "kind": "test_complete_destination_arrangement",
+        "subjects": [
+          "destination@13,11",
+          "destination@14,11"
+        ],
+        "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+        "jsonReceiptNeedId": "sic-need:ef8ee5a674351fee3be9c51b4d6e4eddc777f0daa0105bf500215288fb37ada9"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:59:frame:9630c4f1fc5e932b",
+      "public": {
+        "before": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+        "after": "7d99b03f96276dba3cec1851965d48aa6b80e70bd872c67502296274e4dc7bbb",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "5fdd22b7c8224c0fd9e5c8a254cec8641cca0f41e9eaf78fdbc67d4267ac8ead",
+        "json": "8fd8ede5261add7862f3491cb5352ee0c13d16cc659e6ef6e01177bb50617086"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:60:frame:7d99b03f96276dba",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:59:frame:9630c4f1fc5e932b"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": false,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:60:frame:7d99b03f96276dba",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:59:frame:9630c4f1fc5e932b"
+          }
+        ]
+      },
+      "physical": {
+        "before": "0a42475e5cf9287d02fdecc1f6a71b9b08fafa1dc0b8bbfb1f2bc1eee8908f96",
+        "after": "170919a7b934e11303c66987d2ea540ecfea1a5c08904a6d491d27ee80420f1e",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 230
+          },
+          "materials": {
+            "stones": [
+              209
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": true,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 10
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 9,
+                  "y": 11
+                },
+                "to": {
+                  "x": 10,
+                  "y": 11
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "d586d2b71648a67651126afac73dfef8f3df61c1d6606286836d4c51d93e70b8",
+        "receiptHash": "a0604f4bfc1bd46e424e69f8ea2f82cd7995a0d2240d2208d6a394c309f4d304"
+      }
+    },
+    {
+      "index": 61,
+      "command": {
+        "id": 4,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "need": {
+        "kind": "test_complete_destination_arrangement",
+        "subjects": [
+          "destination@13,11",
+          "destination@14,11"
+        ],
+        "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+        "jsonReceiptNeedId": "sic-need:ef8ee5a674351fee3be9c51b4d6e4eddc777f0daa0105bf500215288fb37ada9"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:59:frame:9630c4f1fc5e932b",
+      "public": {
+        "before": "de8a5f2f0bbde6298eb0f315904c30e188f605bfe9a704006c62b8fe20086f66",
+        "after": "ad27bd9f7bddf2eaeb1941eebce57d5a73941e36e62fa538d04be6131144f690",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "058b9dc8b8fc5c2fcdeed3f1f478cf2dbb8effbcb3eddda844a22780f8fad72d",
+        "json": "39ea20f6c8770450e0c0acda7c359a5c13a508da732a36c3b60cc29833a6655d"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 2,
+            "matched": null,
+            "seal_prefix": true,
+            "reason": "arrival_gate_outcome_unobserved",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:62:frame:ad27bd9f7bddf2ea",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:59:frame:9630c4f1fc5e932b"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 2,
+            "matched": null,
+            "seal_prefix": true,
+            "reason": "arrival_gate_outcome_unobserved",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:62:frame:ad27bd9f7bddf2ea",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:59:frame:9630c4f1fc5e932b"
+          }
+        ]
+      },
+      "physical": {
+        "before": "317f12ff44b065a8b3f0c30bccad201dc5c556646aaa75dfe3dba1b96a2ab9e6",
+        "after": "87cffac40a3a9c5d5890b3580f78b9e4aa0d3f603ed21b8fcf87c12e4d30cbd2",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 232
+          },
+          "materials": {
+            "stones": [
+              209
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": true,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 10
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 11,
+                  "y": 11
+                },
+                "to": {
+                  "x": 12,
+                  "y": 11
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "eadca54b2503455e3ca0d8f86f0fa097a7da0e761c64b3860c19ba697097c1ee",
+        "receiptHash": "6ceddf5e19ad5ea25835893f48483bffd3969bbb69e23a36762aa40ba35ea68f"
+      }
+    },
+    {
+      "index": 64,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 36
+        }
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "need": {
+        "kind": "test_complete_destination_arrangement",
+        "subjects": [
+          "destination@13,11",
+          "destination@14,11"
+        ],
+        "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+        "jsonReceiptNeedId": "sic-need:ef8ee5a674351fee3be9c51b4d6e4eddc777f0daa0105bf500215288fb37ada9"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:64:frame:ad27bd9f7bddf2ea",
+      "public": {
+        "before": "ad27bd9f7bddf2eaeb1941eebce57d5a73941e36e62fa538d04be6131144f690",
+        "after": "267e089223b09d8497205f2043dcaeabe1e6d31f6549abad1430e512a2a1b567",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "89fb08783b65588dc1993e11b03f171a9b37bea82b819c567d098db8c94f2828",
+        "json": "58d6405e3a6d5120e20336f68af822c19e8c3749d0fa1af8961608f2e3d146eb"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:65:frame:267e089223b09d84",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:64:frame:ad27bd9f7bddf2ea"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:65:frame:267e089223b09d84",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:64:frame:ad27bd9f7bddf2ea"
+          }
+        ]
+      },
+      "physical": {
+        "before": "87cffac40a3a9c5d5890b3580f78b9e4aa0d3f603ed21b8fcf87c12e4d30cbd2",
+        "after": "064856e944523ba0d85820f065550debb5c2fa53c75d5316e6c207ac182e76d7",
+        "projection": {
+          "heroes": {
+            "warrior": 233,
+            "thief": 232
+          },
+          "materials": {
+            "stones": [
+              209
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": true,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 10
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [],
+        "parentReceiptHash": "80e4ca92dba9311e37c7417b1e0304a9421aaaded12aba1975232b204aafb7b6",
+        "receiptHash": "54dcf7f1a2c3589f2860bdcb6d138233910cfb171da46690d640ba967c46f679"
+      }
+    },
+    {
+      "index": 65,
+      "command": {
+        "id": 4,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "need": {
+        "kind": "test_complete_destination_arrangement",
+        "subjects": [
+          "destination@13,11",
+          "destination@14,11"
+        ],
+        "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+        "jsonReceiptNeedId": "sic-need:ef8ee5a674351fee3be9c51b4d6e4eddc777f0daa0105bf500215288fb37ada9"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:65:frame:267e089223b09d84",
+      "public": {
+        "before": "267e089223b09d8497205f2043dcaeabe1e6d31f6549abad1430e512a2a1b567",
+        "after": "4108d1020b8ebe08e739df0ca0a4dc36e48a692ff00c2884cc2a79f67787fe5e",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "c599ffb883839518ddd8fc77707557281bc3c73b6ac267d9ed4bdbc2a534f738",
+        "json": "7fada25ea2764f0b73956539ac9b97b78ea92a8bb566ea3e590ddef9d55dae81"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": null,
+            "seal_prefix": true,
+            "reason": "arrival_gate_outcome_unobserved",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:66:frame:4108d1020b8ebe08",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:65:frame:267e089223b09d84"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": null,
+            "seal_prefix": true,
+            "reason": "arrival_gate_outcome_unobserved",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:66:frame:4108d1020b8ebe08",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:65:frame:267e089223b09d84"
+          }
+        ]
+      },
+      "physical": {
+        "before": "064856e944523ba0d85820f065550debb5c2fa53c75d5316e6c207ac182e76d7",
+        "after": "93a82a00052c4840be8c9ddf96b9a7d587820d0cd5bc5dc14bcc4b1bab165bec",
+        "projection": {
+          "heroes": {
+            "warrior": 234,
+            "thief": 232
+          },
+          "materials": {
+            "stones": [
+              209
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": true,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 10
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 13,
+                  "y": 11
+                },
+                "to": {
+                  "x": 14,
+                  "y": 11
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "54dcf7f1a2c3589f2860bdcb6d138233910cfb171da46690d640ba967c46f679",
+        "receiptHash": "c978fdee4adfe50a9edceafe4bbd00a6de066014a1863aaec088cd17baef1b13"
+      }
+    },
+    {
+      "index": 68,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 36
+        }
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "need": {
+        "kind": "test_complete_destination_arrangement",
+        "subjects": [
+          "destination@13,11",
+          "destination@14,11"
+        ],
+        "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+        "jsonReceiptNeedId": "sic-need:ef8ee5a674351fee3be9c51b4d6e4eddc777f0daa0105bf500215288fb37ada9"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:68:frame:4108d1020b8ebe08",
+      "public": {
+        "before": "4108d1020b8ebe08e739df0ca0a4dc36e48a692ff00c2884cc2a79f67787fe5e",
+        "after": "35434ca0fc5cc99873275d59706f1585d08941751dff7bc787e0991148b07b7f",
+        "feedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "ae44c96a2a30e7a0c4cc55567aa20a305c9a340bb701574130941bb967d64851",
+        "json": "edc2ab8945152d6a6f81959339177459203f05d9674e9b738fd819cc91dad155"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:69:frame:35434ca0fc5cc998",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:68:frame:4108d1020b8ebe08"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "actor_outcome_observed",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:69:frame:35434ca0fc5cc998",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:68:frame:4108d1020b8ebe08"
+          }
+        ]
+      },
+      "physical": {
+        "before": "93a82a00052c4840be8c9ddf96b9a7d587820d0cd5bc5dc14bcc4b1bab165bec",
+        "after": "9118a8d451c23773e7fcd1db35a391a0bb6b908dd845c40ff93a3d2ebfb7a9f2",
+        "projection": {
+          "heroes": {
+            "warrior": 234,
+            "thief": 232
+          },
+          "materials": {
+            "stones": [
+              209
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": true,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 10
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": false
+        },
+        "phases": [],
+        "parentReceiptHash": "3c4c6c33768247d8de47d79e3918ce45007fddd70d5157efe21679ef65e29a26",
+        "receiptHash": "9cb9be627761e019f1507b756f785187c02ab3680e32ed74e10c0dce7e534166"
+      }
+    },
+    {
+      "index": 69,
+      "command": {
+        "id": 4,
+        "data": null
+      },
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_complete_destination_arrangement",
+      "need": {
+        "kind": "test_complete_destination_arrangement",
+        "subjects": [
+          "destination@13,11",
+          "destination@14,11"
+        ],
+        "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+        "jsonReceiptNeedId": "sic-need:ef8ee5a674351fee3be9c51b4d6e4eddc777f0daa0105bf500215288fb37ada9"
+      },
+      "jsonReceiptPlanId": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:69:frame:35434ca0fc5cc998",
+      "public": {
+        "before": "35434ca0fc5cc99873275d59706f1585d08941751dff7bc787e0991148b07b7f",
+        "after": "a88e24fdc122e499e6d1874e087faf5e8bb6c2f09566208e502d75cab0c966b4",
+        "feedback": {
+          "state": "WIN",
+          "levelsCompleted": 1,
+          "changed": true,
+          "canUndo": true
+        }
+      },
+      "nativeReceiptHashes": {
+        "phase02": "2396e25898f7f0323190dd829d49242ddb47d96f97ff53a261381c916e378397",
+        "json": "24add21af73dee216e9d6a12d1c4487d323c37d7723a161aa45e61e7aeae384f"
+      },
+      "nativeActualOutcomes": {
+        "phase02": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "official_boundary",
+            "observation_ref": "sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:70:frame:a88e24fdc122e499",
+            "sic_plan": "sic-plan:sra-v6-74bae646-f20f-4a1e-9a4d-c88f45341271:epoch:1:revision:69:frame:35434ca0fc5cc998"
+          }
+        ],
+        "json": [
+          {
+            "kind": "actual_outcome",
+            "family": "sic_observed_actor_composition",
+            "index": 0,
+            "matched": true,
+            "seal_prefix": true,
+            "reason": "official_boundary",
+            "observation_ref": "sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:70:frame:a88e24fdc122e499",
+            "sic_plan": "sic-plan:sra-v6-c4959dcd-b36e-436e-a75a-7eb455615af0:epoch:1:revision:69:frame:35434ca0fc5cc998"
+          }
+        ]
+      },
+      "physical": {
+        "before": "9118a8d451c23773e7fcd1db35a391a0bb6b908dd845c40ff93a3d2ebfb7a9f2",
+        "after": "bc9b823370db5b3df4b23c1551b9e01bc98adcba937d1184d980f1e952c6ae23",
+        "projection": {
+          "heroes": {
+            "warrior": 234,
+            "thief": 233
+          },
+          "materials": {
+            "stones": [
+              209
+            ],
+            "supports": [],
+            "monsters": [],
+            "mirrors": []
+          },
+          "facing": {},
+          "pressure": [
+            "destination"
+          ]
+        },
+        "gateClosedByCircuit": {
+          "source": true,
+          "destination": false
+        },
+        "lineageAfter": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 9,
+              "y": 10
+            },
+            "status": "available"
+          }
+        ],
+        "stateFlags": {
+          "failed": false,
+          "dead": false,
+          "complete": true
+        },
+        "phases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 12,
+                  "y": 11
+                },
+                "to": {
+                  "x": 13,
+                  "y": 11
+                }
+              }
+            ]
+          }
+        ],
+        "parentReceiptHash": "9cb9be627761e019f1507b756f785187c02ab3680e32ed74e10c0dce7e534166",
+        "receiptHash": "098656f2950b467754f7908b9ed49ab3299d1d4e041b578e5ee722613cde40ab"
+      }
+    }
+  ],
+  "physicalEvents": [
+    {
+      "index": 1,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 27,
+          "y": 30
+        }
+      },
+      "before": "6d0078c0c7a86866f7cb77146ae74996e74bf6feac50d286b7a6d4ea51f28152",
+      "after": "b01dff286bd342293312d5050f85943f15fdbc0976f9d02369fa8ac8453be5d9",
+      "physicalBefore": "17774ca6ac2f15a7710cf33a6c7b1829dfa8890e0298e7c23550260f94b17ac4",
+      "physicalAfter": "0d8c1f7b83b1394a47df0ffad907ee2c503cbd60e5a36eeecec6b60a3be68d37",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 167,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            168
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": []
+      },
+      "parentReceiptHash": "479ad13b5a532c01ebf0f8c752e92451af7a671e66dea5859d9596269d0d53dc",
+      "receiptHash": "80ae849d12b0409e454d645d6b828d381360e3be89e0cc1b400130afd6eda836"
+    },
+    {
+      "index": 2,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 24,
+          "y": 27
+        }
+      },
+      "before": "b01dff286bd342293312d5050f85943f15fdbc0976f9d02369fa8ac8453be5d9",
+      "after": "6d0078c0c7a86866f7cb77146ae74996e74bf6feac50d286b7a6d4ea51f28152",
+      "physicalBefore": "0d8c1f7b83b1394a47df0ffad907ee2c503cbd60e5a36eeecec6b60a3be68d37",
+      "physicalAfter": "17774ca6ac2f15a7710cf33a6c7b1829dfa8890e0298e7c23550260f94b17ac4",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 167,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            168
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": []
+      },
+      "parentReceiptHash": "80ae849d12b0409e454d645d6b828d381360e3be89e0cc1b400130afd6eda836",
+      "receiptHash": "cc6be89a4a0bd15e49c39d3e22ff13b6db5788e5e8aaa56846b639195ae34df5"
+    },
+    {
+      "index": 3,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "6d0078c0c7a86866f7cb77146ae74996e74bf6feac50d286b7a6d4ea51f28152",
+      "after": "2ce7ed86d77b5526c436ed65ee22b6fba34e56c3c3d1532546c5b64de1090c11",
+      "physicalBefore": "17774ca6ac2f15a7710cf33a6c7b1829dfa8890e0298e7c23550260f94b17ac4",
+      "physicalAfter": "b29585608b7ded9941ea329cec546ee2082758b5c03205a5b32acb7d8251f056",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 167,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            168
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": []
+      },
+      "parentReceiptHash": "cc6be89a4a0bd15e49c39d3e22ff13b6db5788e5e8aaa56846b639195ae34df5",
+      "receiptHash": "d902923d4f8fe6ee6f5ce59f83e8e00e37d3b094e822309b1e9a5b87bf8f25e1"
+    },
+    {
+      "index": 4,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "2ce7ed86d77b5526c436ed65ee22b6fba34e56c3c3d1532546c5b64de1090c11",
+      "after": "185bcb4057be29cccbde99efb6790fa46936d5cbc40a97175b6c60492e3fce51",
+      "physicalBefore": "b29585608b7ded9941ea329cec546ee2082758b5c03205a5b32acb7d8251f056",
+      "physicalAfter": "6a1c6f2bf2922fbf79f98bcccd974cdcaab9f95106072b5cb95cd3cef8f159e9",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 167,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            168
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": []
+      },
+      "parentReceiptHash": "d902923d4f8fe6ee6f5ce59f83e8e00e37d3b094e822309b1e9a5b87bf8f25e1",
+      "receiptHash": "0ffaddd9bf2f1bbef233f8f1c262122bbdbdafa71b9363f50500e3da07deea7f"
+    },
+    {
+      "index": 5,
+      "epoch": 0,
+      "operation": {
+        "id": 3
+      },
+      "before": "185bcb4057be29cccbde99efb6790fa46936d5cbc40a97175b6c60492e3fce51",
+      "after": "de9deca7d279cf72839541414d2eb0015c486e75c6f6158832a3c1e8e565686f",
+      "physicalBefore": "6a1c6f2bf2922fbf79f98bcccd974cdcaab9f95106072b5cb95cd3cef8f159e9",
+      "physicalAfter": "8845ef7615edfb16729aed419fa5c460a32b7eebb42392da7214b223f7e4ca59",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 166,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            168
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": []
+      },
+      "parentReceiptHash": "0ffaddd9bf2f1bbef233f8f1c262122bbdbdafa71b9363f50500e3da07deea7f",
+      "receiptHash": "ac867de4e1885defac2210ae4505702f0a8ab8e172ae8c2c8aea8571a24c5fec"
+    },
+    {
+      "index": 6,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 27,
+          "y": 30
+        }
+      },
+      "before": "de9deca7d279cf72839541414d2eb0015c486e75c6f6158832a3c1e8e565686f",
+      "after": "0090cce947d0cb51fcbbaa452d0f6208b0dc99634f1151229097f03b7a8386f9",
+      "physicalBefore": "8845ef7615edfb16729aed419fa5c460a32b7eebb42392da7214b223f7e4ca59",
+      "physicalAfter": "5c2e13191565b92651c33fabef63fb0f5c145e39c10c3583a1ee0374dadac038",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 166,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            168
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": []
+      },
+      "parentReceiptHash": "ac867de4e1885defac2210ae4505702f0a8ab8e172ae8c2c8aea8571a24c5fec",
+      "receiptHash": "b1bb8c8a4b5534715a23d4cd6c05689a6c9361424f7f4404478d62c794b2c61a"
+    },
+    {
+      "index": 7,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 21,
+          "y": 27
+        }
+      },
+      "before": "0090cce947d0cb51fcbbaa452d0f6208b0dc99634f1151229097f03b7a8386f9",
+      "after": "de9deca7d279cf72839541414d2eb0015c486e75c6f6158832a3c1e8e565686f",
+      "physicalBefore": "5c2e13191565b92651c33fabef63fb0f5c145e39c10c3583a1ee0374dadac038",
+      "physicalAfter": "8845ef7615edfb16729aed419fa5c460a32b7eebb42392da7214b223f7e4ca59",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 166,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            168
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": []
+      },
+      "parentReceiptHash": "b1bb8c8a4b5534715a23d4cd6c05689a6c9361424f7f4404478d62c794b2c61a",
+      "receiptHash": "c5bfa3c3a7cc5c5572eff067ef7e07e971caed0a9ef217ff13e86c627a90243b"
+    },
+    {
+      "index": 8,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "de9deca7d279cf72839541414d2eb0015c486e75c6f6158832a3c1e8e565686f",
+      "after": "6d0078c0c7a86866f7cb77146ae74996e74bf6feac50d286b7a6d4ea51f28152",
+      "physicalBefore": "8845ef7615edfb16729aed419fa5c460a32b7eebb42392da7214b223f7e4ca59",
+      "physicalAfter": "26fd8831f37dc61fa89336bcbd4669f02a28b35752e6dfbbbdf4cb274b439ee3",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 167,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            168
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": []
+      },
+      "parentReceiptHash": "c5bfa3c3a7cc5c5572eff067ef7e07e971caed0a9ef217ff13e86c627a90243b",
+      "receiptHash": "7931aa0b5b2602d6ddb46e9f14d73da66b8f8a47d6ebaf399b02cc3bfb653496"
+    },
+    {
+      "index": 9,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "6d0078c0c7a86866f7cb77146ae74996e74bf6feac50d286b7a6d4ea51f28152",
+      "after": "300a8197266117091ac4aebc6441da6102cc5a3ece58c96f0c90e04a2663afd8",
+      "physicalBefore": "26fd8831f37dc61fa89336bcbd4669f02a28b35752e6dfbbbdf4cb274b439ee3",
+      "physicalAfter": "818b06da031518f3094db5377d27f66fe64bfa4dd6d61cfc64d8a943d4e0af71",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "push",
+        "gate"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 8,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 168,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "7931aa0b5b2602d6ddb46e9f14d73da66b8f8a47d6ebaf399b02cc3bfb653496",
+      "receiptHash": "bcbcc0ddba00d128560acf898f6eae93981d35f93bb155afcb72aade4602bb72"
+    },
+    {
+      "index": 10,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 27,
+          "y": 30
+        }
+      },
+      "before": "300a8197266117091ac4aebc6441da6102cc5a3ece58c96f0c90e04a2663afd8",
+      "after": "1e890a8ab5aaa2bde231d26185bdc6ad6dabfa47bd8ca452ff8f9bfebddae2c4",
+      "physicalBefore": "818b06da031518f3094db5377d27f66fe64bfa4dd6d61cfc64d8a943d4e0af71",
+      "physicalAfter": "c6475d709462c13918c0b7034aed5c31714d57ade83187f1e7e22e68cb25d972",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 168,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "bcbcc0ddba00d128560acf898f6eae93981d35f93bb155afcb72aade4602bb72",
+      "receiptHash": "7e409615c53132c1348f63b0bcd855f18d2da6c906d34aca10b57ecb58fdf6fb"
+    },
+    {
+      "index": 11,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 27,
+          "y": 27
+        }
+      },
+      "before": "1e890a8ab5aaa2bde231d26185bdc6ad6dabfa47bd8ca452ff8f9bfebddae2c4",
+      "after": "300a8197266117091ac4aebc6441da6102cc5a3ece58c96f0c90e04a2663afd8",
+      "physicalBefore": "c6475d709462c13918c0b7034aed5c31714d57ade83187f1e7e22e68cb25d972",
+      "physicalAfter": "818b06da031518f3094db5377d27f66fe64bfa4dd6d61cfc64d8a943d4e0af71",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 168,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "7e409615c53132c1348f63b0bcd855f18d2da6c906d34aca10b57ecb58fdf6fb",
+      "receiptHash": "2f12150a8ea1eda276502bb864b620f85ab60e7672f90434065d5b2c54cd90d5"
+    },
+    {
+      "index": 12,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 27,
+          "y": 30
+        }
+      },
+      "before": "300a8197266117091ac4aebc6441da6102cc5a3ece58c96f0c90e04a2663afd8",
+      "after": "1e890a8ab5aaa2bde231d26185bdc6ad6dabfa47bd8ca452ff8f9bfebddae2c4",
+      "physicalBefore": "818b06da031518f3094db5377d27f66fe64bfa4dd6d61cfc64d8a943d4e0af71",
+      "physicalAfter": "c6475d709462c13918c0b7034aed5c31714d57ade83187f1e7e22e68cb25d972",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 168,
+          "thief": 188
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "2f12150a8ea1eda276502bb864b620f85ab60e7672f90434065d5b2c54cd90d5",
+      "receiptHash": "ecf2489e0dd148f84ec8e19789e4e93b882f4c3686c46e0cf020aa8a37f93e99"
+    },
+    {
+      "index": 13,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "1e890a8ab5aaa2bde231d26185bdc6ad6dabfa47bd8ca452ff8f9bfebddae2c4",
+      "after": "8deac131233cc4903b422f922eba8db4923a6c6c7e3817195ba0fc0f685b9a36",
+      "physicalBefore": "c6475d709462c13918c0b7034aed5c31714d57ade83187f1e7e22e68cb25d972",
+      "physicalAfter": "f4692ea8ba13997e41f1805dea6e0c2cb896e101826d8488ce772bbba0a89cd5",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "pull"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 188,
+          "thief": 208
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "ecf2489e0dd148f84ec8e19789e4e93b882f4c3686c46e0cf020aa8a37f93e99",
+      "receiptHash": "82cb18009948ee74c9eb00529e2337e8c8c93614c05b7584cc37773b9d4e961c"
+    },
+    {
+      "index": 14,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "8deac131233cc4903b422f922eba8db4923a6c6c7e3817195ba0fc0f685b9a36",
+      "after": "c4011ffc9c81b18b73d79bd09b0c422ea05ede91b3f5c2e6c2ba31aa372ae8b6",
+      "physicalBefore": "f4692ea8ba13997e41f1805dea6e0c2cb896e101826d8488ce772bbba0a89cd5",
+      "physicalAfter": "03143157faa9ff66aae5a3ab1cd101ffb47d644368fc167b09e81406876f4aa5",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk",
+        "gate"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 188,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "82cb18009948ee74c9eb00529e2337e8c8c93614c05b7584cc37773b9d4e961c",
+      "receiptHash": "b2a61f78545e355fd643c19549af4661efa812a52572136b00667c3b8304f6c0"
+    },
+    {
+      "index": 15,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 27,
+          "y": 30
+        }
+      },
+      "before": "c4011ffc9c81b18b73d79bd09b0c422ea05ede91b3f5c2e6c2ba31aa372ae8b6",
+      "after": "1f32c7806feb68b43f7885c6dad53598d2b75d7c6cc608b763ac80cd832cf1a6",
+      "physicalBefore": "03143157faa9ff66aae5a3ab1cd101ffb47d644368fc167b09e81406876f4aa5",
+      "physicalAfter": "8d55c08e8c6c984ced9e4f850f74a240a68792e676815f60fffdb618db107a3e",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 188,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "b2a61f78545e355fd643c19549af4661efa812a52572136b00667c3b8304f6c0",
+      "receiptHash": "ba990d8c5175980363477e8a7955fcb5fb9d7c489ae5642add3495900cded1a3"
+    },
+    {
+      "index": 16,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "1f32c7806feb68b43f7885c6dad53598d2b75d7c6cc608b763ac80cd832cf1a6",
+      "after": "04da86ad7e480d07556b70def8bd15ca4ea07fd9a8c068056d990a1c33d1c8e8",
+      "physicalBefore": "8d55c08e8c6c984ced9e4f850f74a240a68792e676815f60fffdb618db107a3e",
+      "physicalAfter": "07641e8460203c7cee7be28174fa5d4cc8b78aa8cd05f91a54e6bf262c9c4fab",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 208,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "ba990d8c5175980363477e8a7955fcb5fb9d7c489ae5642add3495900cded1a3",
+      "receiptHash": "7b8081ccf4a477aaf3cf5b237919325165d97c0e46385543993f11cf60ee48b9"
+    },
+    {
+      "index": 17,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "04da86ad7e480d07556b70def8bd15ca4ea07fd9a8c068056d990a1c33d1c8e8",
+      "after": "dd0e2b09d2f22f5d0e57344879fd91f55e5989ae793d592e203018bd317f7ea1",
+      "physicalBefore": "07641e8460203c7cee7be28174fa5d4cc8b78aa8cd05f91a54e6bf262c9c4fab",
+      "physicalAfter": "73d010430380a7444d90663bd9ea0388ef3caf668f5b37db013845d7e444942b",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 228,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "7b8081ccf4a477aaf3cf5b237919325165d97c0e46385543993f11cf60ee48b9",
+      "receiptHash": "c39eb4ddce0cc74fd51488142140c73a3fda306adb36e5117c481bd4ec5074c4"
+    },
+    {
+      "index": 18,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "dd0e2b09d2f22f5d0e57344879fd91f55e5989ae793d592e203018bd317f7ea1",
+      "after": "dbadbbdd005d10e0c17db8b5835349ecabf17e03699b30153539d856464ac2a1",
+      "physicalBefore": "73d010430380a7444d90663bd9ea0388ef3caf668f5b37db013845d7e444942b",
+      "physicalAfter": "0fbaac945041810cf8bfb8ef33d15bbe75fd71d76eeef9e1db0a114e8f7e4b83",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 229,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "c39eb4ddce0cc74fd51488142140c73a3fda306adb36e5117c481bd4ec5074c4",
+      "receiptHash": "0d16fde7954262e5484d187da1f2df6b49fc47bbd2e47beacf7887772b06e1f2"
+    },
+    {
+      "index": 19,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "dbadbbdd005d10e0c17db8b5835349ecabf17e03699b30153539d856464ac2a1",
+      "after": "65a20aa6d1bce0adef251caf21a8cd388ec5e602a52b56191820bc55597f920a",
+      "physicalBefore": "0fbaac945041810cf8bfb8ef33d15bbe75fd71d76eeef9e1db0a114e8f7e4b83",
+      "physicalAfter": "da65ce8f010d57f7fb2910ecdf09cab10db856af8a1f19007456ef69bc52e22a",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 230,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "0d16fde7954262e5484d187da1f2df6b49fc47bbd2e47beacf7887772b06e1f2",
+      "receiptHash": "885d2c4da697c383d7dbdfa987e3d844bb4ddec8610472f2dd1ae0e245a73c21"
+    },
+    {
+      "index": 20,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "65a20aa6d1bce0adef251caf21a8cd388ec5e602a52b56191820bc55597f920a",
+      "after": "7b5aacf0536a81741dd161c76a1e9466806669e3f4d20a8096a6b61d9cb4c391",
+      "physicalBefore": "da65ce8f010d57f7fb2910ecdf09cab10db856af8a1f19007456ef69bc52e22a",
+      "physicalAfter": "9cf024ba13aaf4c4c2e7a965b6f2f7da7fb1e8872c771ac3ea889401b67743a4",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 231,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "885d2c4da697c383d7dbdfa987e3d844bb4ddec8610472f2dd1ae0e245a73c21",
+      "receiptHash": "d5b2eea46230f2049214284418ef44bedb4e8c327f7f9118a4cf96760d49ac05"
+    },
+    {
+      "index": 21,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "7b5aacf0536a81741dd161c76a1e9466806669e3f4d20a8096a6b61d9cb4c391",
+      "after": "78e15622bd9bbad16b2c055a8e1aa9e88ecb3e4037142cecd3d4596de754d04f",
+      "physicalBefore": "9cf024ba13aaf4c4c2e7a965b6f2f7da7fb1e8872c771ac3ea889401b67743a4",
+      "physicalAfter": "a867691b9b05a8d1710065b1a5a3e5a751856c41dd77cf60b7f1136d344d756a",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 232,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "d5b2eea46230f2049214284418ef44bedb4e8c327f7f9118a4cf96760d49ac05",
+      "receiptHash": "66522155990dcaafa2ece2bd13ce4405987876c2d299a7dc0f47ce11485dc2b1"
+    },
+    {
+      "index": 22,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "78e15622bd9bbad16b2c055a8e1aa9e88ecb3e4037142cecd3d4596de754d04f",
+      "after": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "physicalBefore": "a867691b9b05a8d1710065b1a5a3e5a751856c41dd77cf60b7f1136d344d756a",
+      "physicalAfter": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "66522155990dcaafa2ece2bd13ce4405987876c2d299a7dc0f47ce11485dc2b1",
+      "receiptHash": "6567c530ba9d9abd7aa4c8d7766fce6d63fd898fa664552792b2733bdf5dd4fa"
+    },
+    {
+      "index": 23,
+      "epoch": 0,
+      "operation": {
+        "id": 3
+      },
+      "before": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "after": "53e3254308f609c016009105d19eaeb2a8dc1d5773cd0cdcd03981b57686e88e",
+      "physicalBefore": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+      "physicalAfter": "4b311c2b4863db72a3a241b6d7a07b7026d6f57bc5eab7d88ac5ee9c00d8d760",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 232,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "6567c530ba9d9abd7aa4c8d7766fce6d63fd898fa664552792b2733bdf5dd4fa",
+      "receiptHash": "27fb3ba9e016eeb4f88592e54ab0c79e879881780ddcf9087588460dad1515ad"
+    },
+    {
+      "index": 24,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "53e3254308f609c016009105d19eaeb2a8dc1d5773cd0cdcd03981b57686e88e",
+      "after": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "physicalBefore": "4b311c2b4863db72a3a241b6d7a07b7026d6f57bc5eab7d88ac5ee9c00d8d760",
+      "physicalAfter": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "27fb3ba9e016eeb4f88592e54ab0c79e879881780ddcf9087588460dad1515ad",
+      "receiptHash": "919f339a563af5dc5792f218d81b1d5b1c399552d2bf7103179ab3b6ca10c477"
+    },
+    {
+      "index": 25,
+      "epoch": 0,
+      "operation": {
+        "id": 3
+      },
+      "before": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "after": "53e3254308f609c016009105d19eaeb2a8dc1d5773cd0cdcd03981b57686e88e",
+      "physicalBefore": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+      "physicalAfter": "4b311c2b4863db72a3a241b6d7a07b7026d6f57bc5eab7d88ac5ee9c00d8d760",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 232,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "919f339a563af5dc5792f218d81b1d5b1c399552d2bf7103179ab3b6ca10c477",
+      "receiptHash": "08d9046a1f14cf44f240934a826390bea7819cb631ee076a02b1a5ff63d293ec"
+    },
+    {
+      "index": 26,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "53e3254308f609c016009105d19eaeb2a8dc1d5773cd0cdcd03981b57686e88e",
+      "after": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "physicalBefore": "4b311c2b4863db72a3a241b6d7a07b7026d6f57bc5eab7d88ac5ee9c00d8d760",
+      "physicalAfter": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "08d9046a1f14cf44f240934a826390bea7819cb631ee076a02b1a5ff63d293ec",
+      "receiptHash": "8d35358d2a1ef2c35b4e4764de74cf8c556bc0c72f5e4ded14b8f9b7d4197b1a"
+    },
+    {
+      "index": 27,
+      "epoch": 0,
+      "operation": {
+        "id": 5
+      },
+      "before": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "after": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "physicalBefore": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+      "physicalAfter": "e67dccf7eff8d8597b1141121f38d5965badddaf4b343af2f39ae87d9e84ff29",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": false,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "8d35358d2a1ef2c35b4e4764de74cf8c556bc0c72f5e4ded14b8f9b7d4197b1a",
+      "receiptHash": "082d8d8b68573cb8b3b81500279981b6211eab92f14b5872a00da1f21b38c5e7"
+    },
+    {
+      "index": 28,
+      "epoch": 0,
+      "operation": {
+        "id": 3
+      },
+      "before": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "after": "53e3254308f609c016009105d19eaeb2a8dc1d5773cd0cdcd03981b57686e88e",
+      "physicalBefore": "e67dccf7eff8d8597b1141121f38d5965badddaf4b343af2f39ae87d9e84ff29",
+      "physicalAfter": "4b311c2b4863db72a3a241b6d7a07b7026d6f57bc5eab7d88ac5ee9c00d8d760",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 232,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "082d8d8b68573cb8b3b81500279981b6211eab92f14b5872a00da1f21b38c5e7",
+      "receiptHash": "0d454cbdd855390f1df4465eb5c76f96dd574d17c9c5ccd6f244e763ff7377dd"
+    },
+    {
+      "index": 29,
+      "epoch": 0,
+      "operation": {
+        "id": 3
+      },
+      "before": "53e3254308f609c016009105d19eaeb2a8dc1d5773cd0cdcd03981b57686e88e",
+      "after": "97af917a2a2935a7ac41dcc22986cfd7da5b70e884a9d8e18cc4cc22a0606272",
+      "physicalBefore": "4b311c2b4863db72a3a241b6d7a07b7026d6f57bc5eab7d88ac5ee9c00d8d760",
+      "physicalAfter": "588ddb1120520e7194a9cfad9c05652d15cc5607c39c80d3eded83621bab9f5b",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 231,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "0d454cbdd855390f1df4465eb5c76f96dd574d17c9c5ccd6f244e763ff7377dd",
+      "receiptHash": "3c87054ccbc8c1d7a877813ec606367a795a45a0d874c765fb30a6921811ed14"
+    },
+    {
+      "index": 30,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "97af917a2a2935a7ac41dcc22986cfd7da5b70e884a9d8e18cc4cc22a0606272",
+      "after": "aa5d555e0ee1f06f6b5b811d625c39538a054f3af383a6d6d8e727659f670d92",
+      "physicalBefore": "588ddb1120520e7194a9cfad9c05652d15cc5607c39c80d3eded83621bab9f5b",
+      "physicalAfter": "dce9e088590a58c9369010ade637f0ad033e4d047ec8618fa45129bcab2c7b23",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 211,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "3c87054ccbc8c1d7a877813ec606367a795a45a0d874c765fb30a6921811ed14",
+      "receiptHash": "35f185d86e6a2c9ea7077a484ce53390b82875b0d66cb45ee801a4c133c2fc53"
+    },
+    {
+      "index": 31,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "aa5d555e0ee1f06f6b5b811d625c39538a054f3af383a6d6d8e727659f670d92",
+      "after": "fef607aab718c230454aea301d81d2ec7c28bd5c92a3d389d42aacdf42ee678a",
+      "physicalBefore": "dce9e088590a58c9369010ade637f0ad033e4d047ec8618fa45129bcab2c7b23",
+      "physicalAfter": "8da8cda5fc55b421c15bb496996fbc558e96409917692f61a037b377d9866d68",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 191,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "35f185d86e6a2c9ea7077a484ce53390b82875b0d66cb45ee801a4c133c2fc53",
+      "receiptHash": "10a75a8754ad4951e00e10d0b97900e1d349437ea26029fd283af61867dc4354"
+    },
+    {
+      "index": 32,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "fef607aab718c230454aea301d81d2ec7c28bd5c92a3d389d42aacdf42ee678a",
+      "after": "307f05601680b0f6bb9320b8741de53495395f1bed680b50b9b75b5314593293",
+      "physicalBefore": "8da8cda5fc55b421c15bb496996fbc558e96409917692f61a037b377d9866d68",
+      "physicalAfter": "e72c913e84fa43ea375798bc45ac251a095000227b25d5c8218bcafcae3562e7",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 171,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "10a75a8754ad4951e00e10d0b97900e1d349437ea26029fd283af61867dc4354",
+      "receiptHash": "8c2398bcf3216f62cb5341ab8ae232877b2797d61865c404561c6daa89e9b84b"
+    },
+    {
+      "index": 33,
+      "epoch": 0,
+      "operation": {
+        "id": 5
+      },
+      "before": "307f05601680b0f6bb9320b8741de53495395f1bed680b50b9b75b5314593293",
+      "after": "307f05601680b0f6bb9320b8741de53495395f1bed680b50b9b75b5314593293",
+      "physicalBefore": "e72c913e84fa43ea375798bc45ac251a095000227b25d5c8218bcafcae3562e7",
+      "physicalAfter": "43ce5c081232b6846b41c1fc20b3447da4e8f30c4cac92896d02208a1538d7f5",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": false,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 171,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "8c2398bcf3216f62cb5341ab8ae232877b2797d61865c404561c6daa89e9b84b",
+      "receiptHash": "854fe9295aad64abb050b120195cb3d867f4fd0a2b22f48292e73f6b65ca2b95"
+    },
+    {
+      "index": 34,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "307f05601680b0f6bb9320b8741de53495395f1bed680b50b9b75b5314593293",
+      "after": "c526348ca19148089eab606de79bb3da169c587dc1d091e25357703c88a65cdc",
+      "physicalBefore": "43ce5c081232b6846b41c1fc20b3447da4e8f30c4cac92896d02208a1538d7f5",
+      "physicalAfter": "c00b150295e1031e72e160b872065136579012ea8e4c0780e7e636e606146607",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 191,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "854fe9295aad64abb050b120195cb3d867f4fd0a2b22f48292e73f6b65ca2b95",
+      "receiptHash": "86ee1dba8ff3c110bf839429ff224986c273f620680971635895e2f7eb78a5cc"
+    },
+    {
+      "index": 35,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "c526348ca19148089eab606de79bb3da169c587dc1d091e25357703c88a65cdc",
+      "after": "c562d2c4f6a809afa4789e5fbb78caa9ec94be79fc7b2c99c35769c8e4a98bb1",
+      "physicalBefore": "c00b150295e1031e72e160b872065136579012ea8e4c0780e7e636e606146607",
+      "physicalAfter": "1cd95d386319e8308cb455f397a2a0985c63c0848a4ad54392fffe0d7d1e72b4",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 211,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "86ee1dba8ff3c110bf839429ff224986c273f620680971635895e2f7eb78a5cc",
+      "receiptHash": "99dd0d6f4bb83c7f792f7f5ab2bc1260b233912971e9ec96d69ddf4d33b2681a"
+    },
+    {
+      "index": 36,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "c562d2c4f6a809afa4789e5fbb78caa9ec94be79fc7b2c99c35769c8e4a98bb1",
+      "after": "d31190fe35bc1cc31bdd8fae37ec010116e8e08d9cc8bfe47636ef4ca86e88ce",
+      "physicalBefore": "1cd95d386319e8308cb455f397a2a0985c63c0848a4ad54392fffe0d7d1e72b4",
+      "physicalAfter": "59018b8bf75fc0b7ff2e764e12810762806a29495af262d7ed7657e8957a3a09",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 231,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "99dd0d6f4bb83c7f792f7f5ab2bc1260b233912971e9ec96d69ddf4d33b2681a",
+      "receiptHash": "976176a9706fb3f1ac9affc58dc6e1aa462ca7ab9f0e99a5a743c19de0a1c45c"
+    },
+    {
+      "index": 37,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "d31190fe35bc1cc31bdd8fae37ec010116e8e08d9cc8bfe47636ef4ca86e88ce",
+      "after": "78e15622bd9bbad16b2c055a8e1aa9e88ecb3e4037142cecd3d4596de754d04f",
+      "physicalBefore": "59018b8bf75fc0b7ff2e764e12810762806a29495af262d7ed7657e8957a3a09",
+      "physicalAfter": "a867691b9b05a8d1710065b1a5a3e5a751856c41dd77cf60b7f1136d344d756a",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 232,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "976176a9706fb3f1ac9affc58dc6e1aa462ca7ab9f0e99a5a743c19de0a1c45c",
+      "receiptHash": "82eeaab9e06df779023e0216f9607cf066b1347fec2c0c5d971f3bb3b234f069"
+    },
+    {
+      "index": 38,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "78e15622bd9bbad16b2c055a8e1aa9e88ecb3e4037142cecd3d4596de754d04f",
+      "after": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "physicalBefore": "a867691b9b05a8d1710065b1a5a3e5a751856c41dd77cf60b7f1136d344d756a",
+      "physicalAfter": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "82eeaab9e06df779023e0216f9607cf066b1347fec2c0c5d971f3bb3b234f069",
+      "receiptHash": "ebe320d3024299582799766478c8ddf38f53068da1467554cc9843910c993edc"
+    },
+    {
+      "index": 39,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 30,
+          "y": 33
+        }
+      },
+      "before": "4b0f91e15ecc166ffb6076e9ab8aca0f52791eee9fbe9eee19beacc631f4ca45",
+      "after": "15b41b6503d5c9c143805868cc5d409d200d931272942b5a5d273775ff466ebf",
+      "physicalBefore": "f1b28cec7825e9f041164b96f5867e447e6df5fa9fd58434ce4bfe639cbd1e2d",
+      "physicalAfter": "2142f89cb0d989176e5e331f665b30f8cf751e9ed4258275cd33a200fffcba47",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "ebe320d3024299582799766478c8ddf38f53068da1467554cc9843910c993edc",
+      "receiptHash": "9da8a1b99ac126d57e2bf3977144c825c694e46bf606fdcd6d148c7edbb68e7b"
+    },
+    {
+      "index": 40,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "15b41b6503d5c9c143805868cc5d409d200d931272942b5a5d273775ff466ebf",
+      "after": "2bd605336c8f2c03473871ce84de3bf8c0bcff89a17c357ba78d7b63d38c9501",
+      "physicalBefore": "2142f89cb0d989176e5e331f665b30f8cf751e9ed4258275cd33a200fffcba47",
+      "physicalAfter": "3bf6439e2e6ad0d435197d4dd1a3dbdbfdadd0674d3d949c147cf9cb37a5d87d",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk",
+        "gate"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 229
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "9da8a1b99ac126d57e2bf3977144c825c694e46bf606fdcd6d148c7edbb68e7b",
+      "receiptHash": "c0cc3e0d252a4efd80b19ee425926f8b49dbe599a1efb831438ac6492f89461a"
+    },
+    {
+      "index": 41,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "2bd605336c8f2c03473871ce84de3bf8c0bcff89a17c357ba78d7b63d38c9501",
+      "after": "7c035f07c94561185b2fdbf9b52ba4ce7fb0d20e346db57cd96316e2d2b25433",
+      "physicalBefore": "3bf6439e2e6ad0d435197d4dd1a3dbdbfdadd0674d3d949c147cf9cb37a5d87d",
+      "physicalAfter": "aa790d59463b85f34adcafe0a89bf3cb288674fd5e7ca71b795d5c712ea75bb1",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 230
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "c0cc3e0d252a4efd80b19ee425926f8b49dbe599a1efb831438ac6492f89461a",
+      "receiptHash": "28a4f5b0b2a3be5b1b776c3b050f0a3f422bddba7a8c3a11f16fcae5e7cad56a"
+    },
+    {
+      "index": 42,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "7c035f07c94561185b2fdbf9b52ba4ce7fb0d20e346db57cd96316e2d2b25433",
+      "after": "c8a96b175ee7dab094ddca4decadf886427b3560bad4bf21128f4bd98043c4ea",
+      "physicalBefore": "aa790d59463b85f34adcafe0a89bf3cb288674fd5e7ca71b795d5c712ea75bb1",
+      "physicalAfter": "9729ae73fc5738cb6c1057a45cfdae8480b81041c9a2b7941569ce29e4394eee",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 231
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "28a4f5b0b2a3be5b1b776c3b050f0a3f422bddba7a8c3a11f16fcae5e7cad56a",
+      "receiptHash": "3080c07a5c8a742f62b177629fad052fb5c4f60b670088e3400c930865a90e94"
+    },
+    {
+      "index": 43,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "c8a96b175ee7dab094ddca4decadf886427b3560bad4bf21128f4bd98043c4ea",
+      "after": "17d6b1314bb09dfbb1dcd1ec955721b767ef21f27a2dd1cb2ddd1c5ac8de4f09",
+      "physicalBefore": "9729ae73fc5738cb6c1057a45cfdae8480b81041c9a2b7941569ce29e4394eee",
+      "physicalAfter": "ad5f0f95ad683800979a8512776bc881b48dcdc06cd18067a213e4335f2e95c4",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 211
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "3080c07a5c8a742f62b177629fad052fb5c4f60b670088e3400c930865a90e94",
+      "receiptHash": "1835a3ec4258019b676a4d28270683c01b252a1a5cef650566a7048f86da2209"
+    },
+    {
+      "index": 44,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "17d6b1314bb09dfbb1dcd1ec955721b767ef21f27a2dd1cb2ddd1c5ac8de4f09",
+      "after": "91ea6451552149c020c666031111ea9fd500cc953e24d1387e133603b85ec481",
+      "physicalBefore": "ad5f0f95ad683800979a8512776bc881b48dcdc06cd18067a213e4335f2e95c4",
+      "physicalAfter": "6ee81c830de80a9de7f05213d10452996e69bea083753cefa6f10d0e7760b79f",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 191
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "1835a3ec4258019b676a4d28270683c01b252a1a5cef650566a7048f86da2209",
+      "receiptHash": "121ff567d81123d276d430f438499fdc8dac78e9301d5d6eadc8b96a69d94002"
+    },
+    {
+      "index": 45,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "91ea6451552149c020c666031111ea9fd500cc953e24d1387e133603b85ec481",
+      "after": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+      "physicalBefore": "6ee81c830de80a9de7f05213d10452996e69bea083753cefa6f10d0e7760b79f",
+      "physicalAfter": "c7cfea11229083404c6c80edc91b27eec2457cb8c81ebbf57beaa70e7c681663",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 171
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "121ff567d81123d276d430f438499fdc8dac78e9301d5d6eadc8b96a69d94002",
+      "receiptHash": "b8a94ba8b5b94b48c0961688130a1182b3e093b192eafd4c4001d1b9dcff83e9"
+    },
+    {
+      "index": 46,
+      "epoch": 0,
+      "operation": {
+        "id": 5
+      },
+      "before": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+      "after": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+      "physicalBefore": "c7cfea11229083404c6c80edc91b27eec2457cb8c81ebbf57beaa70e7c681663",
+      "physicalAfter": "fe314a971faceb58bf4b39c52e511c66e07720407050173e58108165b24f5245",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": false,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 171
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "b8a94ba8b5b94b48c0961688130a1182b3e093b192eafd4c4001d1b9dcff83e9",
+      "receiptHash": "bcfc0ac5bfdcee90aeb5915ed2bf091a1438d4ee6fdaadd00945276bf5ba6432"
+    },
+    {
+      "index": 47,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 36
+        }
+      },
+      "before": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+      "after": "bef9ad53cef5f4f6ee809fb3aa20f6e04d47486a38a90b01a73bd11ce2c34b57",
+      "physicalBefore": "fe314a971faceb58bf4b39c52e511c66e07720407050173e58108165b24f5245",
+      "physicalAfter": "d1b22911f6aeb4293fa80ea22348b5999a7a614bb496fd283df915088654816f",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 171
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "bcfc0ac5bfdcee90aeb5915ed2bf091a1438d4ee6fdaadd00945276bf5ba6432",
+      "receiptHash": "6857251e1f24af8189d7f86e229a3d934cf13b9517ee45f7615b1e7a6c586579"
+    },
+    {
+      "index": 48,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 36,
+          "y": 27
+        }
+      },
+      "before": "bef9ad53cef5f4f6ee809fb3aa20f6e04d47486a38a90b01a73bd11ce2c34b57",
+      "after": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+      "physicalBefore": "d1b22911f6aeb4293fa80ea22348b5999a7a614bb496fd283df915088654816f",
+      "physicalAfter": "c7cfea11229083404c6c80edc91b27eec2457cb8c81ebbf57beaa70e7c681663",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 171
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "6857251e1f24af8189d7f86e229a3d934cf13b9517ee45f7615b1e7a6c586579",
+      "receiptHash": "3a8f5dec6af99b0b823ada1e701611c26e23fdefb0b71d1530e60a5e0072ca97"
+    },
+    {
+      "index": 49,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "5d3ce2bb9dd554dd37bdd1ab56bf48d925347bf03fe61267dfa95363e550acf3",
+      "after": "d0606dc80a96b972d76130a8e9c345bc5ff7087602c3b826628a5c4a7b3362c8",
+      "physicalBefore": "c7cfea11229083404c6c80edc91b27eec2457cb8c81ebbf57beaa70e7c681663",
+      "physicalAfter": "10c7ea710499e0a79831b439d82d7321ea06d7c0353c6a65635b0dc39c1f7575",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 191
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "3a8f5dec6af99b0b823ada1e701611c26e23fdefb0b71d1530e60a5e0072ca97",
+      "receiptHash": "c049ca6a455f40278fe390870a283969d4d4954697467c8d8be0e239b2219117"
+    },
+    {
+      "index": 50,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "d0606dc80a96b972d76130a8e9c345bc5ff7087602c3b826628a5c4a7b3362c8",
+      "after": "3c0d7f61bc11a631302a1131214af96baa2aea6e3705a54e1ebcc217fa4dd314",
+      "physicalBefore": "10c7ea710499e0a79831b439d82d7321ea06d7c0353c6a65635b0dc39c1f7575",
+      "physicalAfter": "602e589848c5f62833cf0c72aacf9d25bc629e57314f9f5fb8b2466c9153f998",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 211
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "c049ca6a455f40278fe390870a283969d4d4954697467c8d8be0e239b2219117",
+      "receiptHash": "ff582cc6f3befbd250fc1d33ad13746496e4b5cf8b8500b593c41abce7696227"
+    },
+    {
+      "index": 51,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "3c0d7f61bc11a631302a1131214af96baa2aea6e3705a54e1ebcc217fa4dd314",
+      "after": "c3aba679fdff33ef8c9d93bb3257000847e957f1d05b0f8948ec9ce7e2fdfc02",
+      "physicalBefore": "602e589848c5f62833cf0c72aacf9d25bc629e57314f9f5fb8b2466c9153f998",
+      "physicalAfter": "b82c21c0bf390baa6cf6b173ccfa58ab564ee2afc3cdc6a5e3f6b83f9990df70",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 231
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "ff582cc6f3befbd250fc1d33ad13746496e4b5cf8b8500b593c41abce7696227",
+      "receiptHash": "9187bc17f6b5500c8c455d8a35450eb5c2d0d15d70b08c045212ecc6efb89e64"
+    },
+    {
+      "index": 52,
+      "epoch": 0,
+      "operation": {
+        "id": 3
+      },
+      "before": "c3aba679fdff33ef8c9d93bb3257000847e957f1d05b0f8948ec9ce7e2fdfc02",
+      "after": "9493a6f00b574a6742828a21a139558518f509fc67190bfd10b2903fce8d5e9f",
+      "physicalBefore": "b82c21c0bf390baa6cf6b173ccfa58ab564ee2afc3cdc6a5e3f6b83f9990df70",
+      "physicalAfter": "1029421047ba8a3149ea08bbe28ef43987133debfbb6c866b3e1c10a3cd72037",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 230
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "9187bc17f6b5500c8c455d8a35450eb5c2d0d15d70b08c045212ecc6efb89e64",
+      "receiptHash": "12046289882dcd3f3cea0eab15e25c981857a8db03369bc9f336d8649923a774"
+    },
+    {
+      "index": 53,
+      "epoch": 0,
+      "operation": {
+        "id": 3
+      },
+      "before": "9493a6f00b574a6742828a21a139558518f509fc67190bfd10b2903fce8d5e9f",
+      "after": "d5e7a695f44fa01cdb87befd0aa472ffb726da8d321ec059baa4da546df2d5b5",
+      "physicalBefore": "1029421047ba8a3149ea08bbe28ef43987133debfbb6c866b3e1c10a3cd72037",
+      "physicalAfter": "7ad58710ba29f0d6eeda042f2025e9c963fe3a4c265daa91bf64ad6e02864801",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 229
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "12046289882dcd3f3cea0eab15e25c981857a8db03369bc9f336d8649923a774",
+      "receiptHash": "3eab7c707477b208d38b7ea26dc8df8eeaeac457f898d4bd720dcdc9fde8e52d"
+    },
+    {
+      "index": 54,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "d5e7a695f44fa01cdb87befd0aa472ffb726da8d321ec059baa4da546df2d5b5",
+      "after": "f8d581ca5e94ec9366ff1ad9b5a1a1be108d594777a63dc135ad6bccbb9e3a70",
+      "physicalBefore": "7ad58710ba29f0d6eeda042f2025e9c963fe3a4c265daa91bf64ad6e02864801",
+      "physicalAfter": "d151fa99cd579ade68c4d5871afc069bf9c5da4ce83fdc78396894e0fd16118b",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk",
+        "gate"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 209
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source",
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "3eab7c707477b208d38b7ea26dc8df8eeaeac457f898d4bd720dcdc9fde8e52d",
+      "receiptHash": "8001d263c155de6d0ee72576841636d2553d607404bdfebc3eb6700f52e29546"
+    },
+    {
+      "index": 55,
+      "epoch": 0,
+      "operation": {
+        "id": 1
+      },
+      "before": "f8d581ca5e94ec9366ff1ad9b5a1a1be108d594777a63dc135ad6bccbb9e3a70",
+      "after": "549a6ae8a57d36703b72ab9df9f4afd70f21cd9d994af859f8ad9f52d4147152",
+      "physicalBefore": "d151fa99cd579ade68c4d5871afc069bf9c5da4ce83fdc78396894e0fd16118b",
+      "physicalAfter": "236902c6397a8253bb181630d3bf1d2deb25b7f6f33887111698579785fb4565",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk",
+        "gate"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 189
+        },
+        "materials": {
+          "stones": [
+            169
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "source"
+        ]
+      },
+      "parentReceiptHash": "8001d263c155de6d0ee72576841636d2553d607404bdfebc3eb6700f52e29546",
+      "receiptHash": "62dd56043c2f603d462717701dc210034b565d39939678288cca435e74b6ff4a"
+    },
+    {
+      "index": 56,
+      "epoch": 0,
+      "operation": {
+        "id": 2
+      },
+      "before": "549a6ae8a57d36703b72ab9df9f4afd70f21cd9d994af859f8ad9f52d4147152",
+      "after": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+      "physicalBefore": "236902c6397a8253bb181630d3bf1d2deb25b7f6f33887111698579785fb4565",
+      "physicalAfter": "0a42475e5cf9287d02fdecc1f6a71b9b08fafa1dc0b8bbfb1f2bc1eee8908f96",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "pull",
+        "piston"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 8
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 229
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "62dd56043c2f603d462717701dc210034b565d39939678288cca435e74b6ff4a",
+      "receiptHash": "a89c6e9698261f68ca7d8e4b36bf2037533190981f18d7f17e2193216480ea9f"
+    },
+    {
+      "index": 57,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 36
+        }
+      },
+      "before": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+      "after": "945f61a9c2a82572d18787d2048aa6d4eea8bab67fc9e9824bf9bc37d27fd9e2",
+      "physicalBefore": "0a42475e5cf9287d02fdecc1f6a71b9b08fafa1dc0b8bbfb1f2bc1eee8908f96",
+      "physicalAfter": "a3393dc2b635ecf91fbf2be4d69bfa7647c179c87bc3ea24cec8fb21a19837b0",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 229
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "a89c6e9698261f68ca7d8e4b36bf2037533190981f18d7f17e2193216480ea9f",
+      "receiptHash": "d72d1fe4c6d28672739c1f730f3a10cc28645e67958628c28adbd864dcfad755"
+    },
+    {
+      "index": 58,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 30,
+          "y": 36
+        }
+      },
+      "before": "945f61a9c2a82572d18787d2048aa6d4eea8bab67fc9e9824bf9bc37d27fd9e2",
+      "after": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+      "physicalBefore": "a3393dc2b635ecf91fbf2be4d69bfa7647c179c87bc3ea24cec8fb21a19837b0",
+      "physicalAfter": "0a42475e5cf9287d02fdecc1f6a71b9b08fafa1dc0b8bbfb1f2bc1eee8908f96",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 229
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "d72d1fe4c6d28672739c1f730f3a10cc28645e67958628c28adbd864dcfad755",
+      "receiptHash": "d586d2b71648a67651126afac73dfef8f3df61c1d6606286836d4c51d93e70b8"
+    },
+    {
+      "index": 59,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+      "after": "7d99b03f96276dba3cec1851965d48aa6b80e70bd872c67502296274e4dc7bbb",
+      "physicalBefore": "0a42475e5cf9287d02fdecc1f6a71b9b08fafa1dc0b8bbfb1f2bc1eee8908f96",
+      "physicalAfter": "170919a7b934e11303c66987d2ea540ecfea1a5c08904a6d491d27ee80420f1e",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 230
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "d586d2b71648a67651126afac73dfef8f3df61c1d6606286836d4c51d93e70b8",
+      "receiptHash": "a0604f4bfc1bd46e424e69f8ea2f82cd7995a0d2240d2208d6a394c309f4d304"
+    },
+    {
+      "index": 60,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "7d99b03f96276dba3cec1851965d48aa6b80e70bd872c67502296274e4dc7bbb",
+      "after": "de8a5f2f0bbde6298eb0f315904c30e188f605bfe9a704006c62b8fe20086f66",
+      "physicalBefore": "170919a7b934e11303c66987d2ea540ecfea1a5c08904a6d491d27ee80420f1e",
+      "physicalAfter": "317f12ff44b065a8b3f0c30bccad201dc5c556646aaa75dfe3dba1b96a2ab9e6",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 231
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "a0604f4bfc1bd46e424e69f8ea2f82cd7995a0d2240d2208d6a394c309f4d304",
+      "receiptHash": "eadca54b2503455e3ca0d8f86f0fa097a7da0e761c64b3860c19ba697097c1ee"
+    },
+    {
+      "index": 61,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "de8a5f2f0bbde6298eb0f315904c30e188f605bfe9a704006c62b8fe20086f66",
+      "after": "ad27bd9f7bddf2eaeb1941eebce57d5a73941e36e62fa538d04be6131144f690",
+      "physicalBefore": "317f12ff44b065a8b3f0c30bccad201dc5c556646aaa75dfe3dba1b96a2ab9e6",
+      "physicalAfter": "87cffac40a3a9c5d5890b3580f78b9e4aa0d3f603ed21b8fcf87c12e4d30cbd2",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 232
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "eadca54b2503455e3ca0d8f86f0fa097a7da0e761c64b3860c19ba697097c1ee",
+      "receiptHash": "6ceddf5e19ad5ea25835893f48483bffd3969bbb69e23a36762aa40ba35ea68f"
+    },
+    {
+      "index": 62,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 36
+        }
+      },
+      "before": "ad27bd9f7bddf2eaeb1941eebce57d5a73941e36e62fa538d04be6131144f690",
+      "after": "267e089223b09d8497205f2043dcaeabe1e6d31f6549abad1430e512a2a1b567",
+      "physicalBefore": "87cffac40a3a9c5d5890b3580f78b9e4aa0d3f603ed21b8fcf87c12e4d30cbd2",
+      "physicalAfter": "064856e944523ba0d85820f065550debb5c2fa53c75d5316e6c207ac182e76d7",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 232
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "6ceddf5e19ad5ea25835893f48483bffd3969bbb69e23a36762aa40ba35ea68f",
+      "receiptHash": "b7c2ad51791ede08a44e479b2fb2c8cda3870cf7ed1c43233916606fdc1ce85b"
+    },
+    {
+      "index": 63,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 36
+        }
+      },
+      "before": "267e089223b09d8497205f2043dcaeabe1e6d31f6549abad1430e512a2a1b567",
+      "after": "ad27bd9f7bddf2eaeb1941eebce57d5a73941e36e62fa538d04be6131144f690",
+      "physicalBefore": "064856e944523ba0d85820f065550debb5c2fa53c75d5316e6c207ac182e76d7",
+      "physicalAfter": "87cffac40a3a9c5d5890b3580f78b9e4aa0d3f603ed21b8fcf87c12e4d30cbd2",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 232
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "b7c2ad51791ede08a44e479b2fb2c8cda3870cf7ed1c43233916606fdc1ce85b",
+      "receiptHash": "80e4ca92dba9311e37c7417b1e0304a9421aaaded12aba1975232b204aafb7b6"
+    },
+    {
+      "index": 64,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 36
+        }
+      },
+      "before": "ad27bd9f7bddf2eaeb1941eebce57d5a73941e36e62fa538d04be6131144f690",
+      "after": "267e089223b09d8497205f2043dcaeabe1e6d31f6549abad1430e512a2a1b567",
+      "physicalBefore": "87cffac40a3a9c5d5890b3580f78b9e4aa0d3f603ed21b8fcf87c12e4d30cbd2",
+      "physicalAfter": "064856e944523ba0d85820f065550debb5c2fa53c75d5316e6c207ac182e76d7",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 233,
+          "thief": 232
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "80e4ca92dba9311e37c7417b1e0304a9421aaaded12aba1975232b204aafb7b6",
+      "receiptHash": "54dcf7f1a2c3589f2860bdcb6d138233910cfb171da46690d640ba967c46f679"
+    },
+    {
+      "index": 65,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "267e089223b09d8497205f2043dcaeabe1e6d31f6549abad1430e512a2a1b567",
+      "after": "4108d1020b8ebe08e739df0ca0a4dc36e48a692ff00c2884cc2a79f67787fe5e",
+      "physicalBefore": "064856e944523ba0d85820f065550debb5c2fa53c75d5316e6c207ac182e76d7",
+      "physicalAfter": "93a82a00052c4840be8c9ddf96b9a7d587820d0cd5bc5dc14bcc4b1bab165bec",
+      "nativeState": "NOT_FINISHED",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 234,
+          "thief": 232
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "54dcf7f1a2c3589f2860bdcb6d138233910cfb171da46690d640ba967c46f679",
+      "receiptHash": "c978fdee4adfe50a9edceafe4bbd00a6de066014a1863aaec088cd17baef1b13"
+    },
+    {
+      "index": 66,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 36
+        }
+      },
+      "before": "4108d1020b8ebe08e739df0ca0a4dc36e48a692ff00c2884cc2a79f67787fe5e",
+      "after": "35434ca0fc5cc99873275d59706f1585d08941751dff7bc787e0991148b07b7f",
+      "physicalBefore": "93a82a00052c4840be8c9ddf96b9a7d587820d0cd5bc5dc14bcc4b1bab165bec",
+      "physicalAfter": "9118a8d451c23773e7fcd1db35a391a0bb6b908dd845c40ff93a3d2ebfb7a9f2",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 234,
+          "thief": 232
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "c978fdee4adfe50a9edceafe4bbd00a6de066014a1863aaec088cd17baef1b13",
+      "receiptHash": "042057b5d8936aac77cf9b6a9541953bc70f97702f78bbd83c33fd4dcdee3ffc"
+    },
+    {
+      "index": 67,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 45,
+          "y": 36
+        }
+      },
+      "before": "35434ca0fc5cc99873275d59706f1585d08941751dff7bc787e0991148b07b7f",
+      "after": "4108d1020b8ebe08e739df0ca0a4dc36e48a692ff00c2884cc2a79f67787fe5e",
+      "physicalBefore": "9118a8d451c23773e7fcd1db35a391a0bb6b908dd845c40ff93a3d2ebfb7a9f2",
+      "physicalAfter": "93a82a00052c4840be8c9ddf96b9a7d587820d0cd5bc5dc14bcc4b1bab165bec",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 234,
+          "thief": 232
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "042057b5d8936aac77cf9b6a9541953bc70f97702f78bbd83c33fd4dcdee3ffc",
+      "receiptHash": "3c4c6c33768247d8de47d79e3918ce45007fddd70d5157efe21679ef65e29a26"
+    },
+    {
+      "index": 68,
+      "epoch": 0,
+      "operation": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 36
+        }
+      },
+      "before": "4108d1020b8ebe08e739df0ca0a4dc36e48a692ff00c2884cc2a79f67787fe5e",
+      "after": "35434ca0fc5cc99873275d59706f1585d08941751dff7bc787e0991148b07b7f",
+      "physicalBefore": "93a82a00052c4840be8c9ddf96b9a7d587820d0cd5bc5dc14bcc4b1bab165bec",
+      "physicalAfter": "9118a8d451c23773e7fcd1db35a391a0bb6b908dd845c40ff93a3d2ebfb7a9f2",
+      "nativeState": "NOT_FINISHED",
+      "phases": [],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 234,
+          "thief": 232
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "3c4c6c33768247d8de47d79e3918ce45007fddd70d5157efe21679ef65e29a26",
+      "receiptHash": "9cb9be627761e019f1507b756f785187c02ab3680e32ed74e10c0dce7e534166"
+    },
+    {
+      "index": 69,
+      "epoch": 0,
+      "operation": {
+        "id": 4
+      },
+      "before": "35434ca0fc5cc99873275d59706f1585d08941751dff7bc787e0991148b07b7f",
+      "after": "a88e24fdc122e499e6d1874e087faf5e8bb6c2f09566208e502d75cab0c966b4",
+      "physicalBefore": "9118a8d451c23773e7fcd1db35a391a0bb6b908dd845c40ff93a3d2ebfb7a9f2",
+      "physicalAfter": "bc9b823370db5b3df4b23c1551b9e01bc98adcba937d1184d980f1e952c6ae23",
+      "nativeState": "WIN",
+      "phases": [
+        "walk"
+      ],
+      "publicChanged": true,
+      "invalidatedOperations": [],
+      "lineageBefore": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "lineageAfter": [
+        {
+          "id": "stone-0",
+          "kind": "stone",
+          "at": {
+            "x": 9,
+            "y": 10
+          },
+          "status": "available"
+        }
+      ],
+      "projection": {
+        "heroes": {
+          "warrior": 234,
+          "thief": 233
+        },
+        "materials": {
+          "stones": [
+            209
+          ],
+          "supports": [],
+          "monsters": [],
+          "mirrors": []
+        },
+        "facing": {},
+        "pressure": [
+          "destination"
+        ]
+      },
+      "parentReceiptHash": "9cb9be627761e019f1507b756f785187c02ab3680e32ed74e10c0dce7e534166",
+      "receiptHash": "098656f2950b467754f7908b9ed49ab3299d1d4e041b578e5ee722613cde40ab"
+    }
+  ],
+  "limits": {
+    "isolatedPatchCausality": "Not established: no maintenance-only and contact-only native arms compared here.",
+    "independentBlindVerdict": "Not established; this is public evaluator verification of trusted worker receipts.",
+    "officialCourseTransfer": "Not attested; no sealed official level was read or executed.",
+    "newSyntheticMaps": 0,
+    "newCompositions": 0,
+    "newNativeEpisodes": 0,
+    "strictPairCreditAdded": 0,
+    "fullTransferCreditAdded": 0
+  },
+  "execution": {
+    "sicEpisodes": 0,
+    "commandOnlyKernelReplays": 2,
+    "sealedOfficialLevels": 0,
+    "privateReserveAccessed": false
+  }
+}
