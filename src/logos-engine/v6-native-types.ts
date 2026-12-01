@@ -95,6 +95,15 @@ export interface NativeBeforeResult {
   readonly native_binding_receipt?: NativeRecord;
 }
 
+/** A read-only condition owned by another family. This witness constrains one
+ * current public command; it neither selects a plan nor authorizes an action. */
+export interface NativePublicCommandCondition extends NativeBeforeResult {
+  readonly observation_ref:string;
+  readonly command:NativeCommand;
+  readonly evidence_refs:readonly string[];
+  readonly condition:NativeRecord;
+}
+
 export interface NativeAfterResult {
   readonly phaseCycleClosure?: import('../sic/phase-cycle-child.ts').PhaseCycleClosure;
   readonly matched: boolean | null;
@@ -222,6 +231,8 @@ export interface NativeFamily<P extends NativeProposal = NativeProposal> {
    * A recognized interface may stop its remaining group without stopping later groups. */
   sourceGroupStop?(group: string, entry: string | null, observation: NativeObservation): NativeRecord | null;
   preservationObligations?(observation: NativeObservation, rows: NativeRows): NativeMaybePromise<readonly NativeRecord[]>;
+  publicCommandCondition?(command:NativeCommand, observation:NativeObservation,
+    rows:NativeRows):NativeMaybePromise<NativePublicCommandCondition|null>;
   /** Public regions with a measured click role coupled to another part of the board. */
   controlledClickRegions?(observation: NativeObservation, rows: NativeRows): readonly NativeBox[];
   bind?(proposal: P, domain: ObservedInputDomain): NativeMaybePromise<void>;

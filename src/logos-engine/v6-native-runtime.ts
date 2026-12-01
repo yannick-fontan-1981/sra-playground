@@ -225,7 +225,7 @@ import { v6LevelActiveTimeMs } from './v6-time-budget.ts';
 import { NativeCompositionAuthority } from './v6-native-authority.ts';
 import { projectNativeClickReturn, type NativeClickReturn } from './v6-native-click-return.ts';
 import type {
-  NativeAfterResult, NativeBox, NativeBudgets, NativeCommand, NativeExecution, NativeFamily, NativeInitialize, NativeObservation, NativeRows, NativeOutcome, NativeRecordResult,
+  NativeAfterResult, NativeBeforeResult, NativeBox, NativeBudgets, NativeCommand, NativeExecution, NativeFamily, NativeInitialize, NativeObservation, NativeRows, NativeOutcome, NativeRecordResult,
   NativeAuthorizationIdentity, NativeGraphEdit, NativeProposal, NativePublicObservation, NativeRecord, NativeRuntimeSnapshot, NativeRuntimeYield, NativeSelectionGroup, NativeV6Backend, SicActionCoverage,
 } from './v6-native-types.ts';
 
@@ -805,6 +805,10 @@ export class NativeV6Runtime implements NativeV6Backend {
    * different coordination helper. A refused offer is never dispatched. */
   private async selectAdmittedFamily(execution: NativeExecution, inputs: readonly NativeCommand[]): Promise<{ family: NativeFamily; proposal: NativeProposal } | null> {
     const selected = await this.selectFamily(execution, inputs);
+    if(selected?.proposal.status==='proposed'&&this.current&&this.observation) {
+      const condition=await this.publicCommandConditions(selected.family,selected.proposal,0,this.observation,this.current.frame_rows);
+      if(condition&&!condition.admitted)return null;
+    }
     if (!selected || selected.proposal.requires_current_service_witness !== true) return selected;
     const admitted = await this.admitCurrentRequiredService(selected.family, selected.proposal, execution);
     if (admitted) return { family: selected.family, proposal: admitted.proposal };
@@ -812,6 +816,36 @@ export class NativeV6Runtime implements NativeV6Backend {
       rule: 'current_required_service_witness_on_every_selection_path', observation_ref: this.observation!.observation_ref,
       status: 'unknown', release_authority: false, reason: 'final_current_service_trial_or_guard_not_admitted' });
     return null;
+  }
+
+  /** Consult the existing fact owners across family boundaries. The selected
+   * owner's own before guard handles its full transition model; another plan
+   * cannot bypass that owner's live conditions merely by changing families. */
+  private async publicCommandConditions(family:NativeFamily,proposal:NativeProposal,index:number,
+    observation:NativeObservation,rows:NativeRows):Promise<NativeBeforeResult|null> {
+    const command=proposal.actions[index];
+    if(!command)return null;
+    for(const owner of this.families) {
+      if(owner.id===family.id||!owner.publicCommandCondition
+        ||objectValue(this.knowledge?.value(`family_activation:${owner.id}`)).enabled!==true)continue;
+      const witness=await owner.publicCommandCondition(command,observation,rows);
+      if(!witness)continue;
+      const bound=witness.observation_ref===observation.observation_ref
+        &&v6Canonical(witness.command)===v6Canonical(command)&&witness.evidence_refs.length>0;
+      if(bound&&witness.admitted)continue;
+      this.note({kind:'native_public_condition_refusal',family:family.id,owner:owner.id,index,
+        observation_ref:observation.observation_ref,command,condition:witness,
+        reason:bound?witness.reason:'public_condition_witness_unbound',release_authority:false});
+      return {admitted:false,reason:bound?witness.reason:'public_condition_witness_unbound'};
+    }
+    return null;
+  }
+
+  private async beforeWithPublicConditions(family:NativeFamily,proposal:NativeProposal,index:number,
+    packet:NativePublicObservation,observation:NativeObservation,execution?:NativeExecution):Promise<NativeBeforeResult> {
+    const own=await family.before(proposal,index,packet,observation,execution);
+    if(!own.admitted)return own;
+    return await this.publicCommandConditions(family,proposal,index,observation,packet.frame_rows)??own;
   }
 
   /** Each invocation gets its current cancellation signal and remaining active
@@ -1207,7 +1241,7 @@ export class NativeV6Runtime implements NativeV6Backend {
           trial_state_ref: 'caller:frontier', trial_state_revision: trial.source_state_revision,
           observation_ref: this.observation.observation_ref, release_authority: false } }
       : candidate;
-    const guard = await family.before(proposal, 0, this.current, this.observation,
+    const guard = await this.beforeWithPublicConditions(family, proposal, 0, this.current, this.observation,
       execution ? this.currentExecution(execution) : this.planning?.execution);
     return guard.admitted ? { proposal, witness, trial, guard } : null;
   }
@@ -1321,7 +1355,7 @@ export class NativeV6Runtime implements NativeV6Backend {
         || (candidate.material_access_subquestion ?? candidate.program_subquestion ?? candidate.field_subquestion ?? entry ?? null) !== contribution.entry) continue;
       const witness = await family.acquiredContinuationWitness(candidate, this.observation) as R | null;
       if (!currentWitness(witness) || witness.success_ref !== retained.success_ref) continue;
-      const guard = await family.before(candidate, 0, this.current, this.observation, this.planning.execution);
+      const guard = await this.beforeWithPublicConditions(family, candidate, 0, this.current, this.observation, this.planning.execution);
       if (!guard.admitted) continue;
       const stateRef = `family_state:${family.id}`, deferredStateRef = `family_state:${deferredFamily.id}`;
       const receipt = { rule: 'current_acquired_continuation_before_unacquired_exploration',
@@ -1382,7 +1416,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       if (!witness || witness.status !== 'conditional_acquired_preparation'
         || witness.observation_ref !== this.observation.observation_ref
         || !witness.model_ids.length || !witness.evidence_refs.length) return false;
-      const guard = await family.before(candidate, 0, this.current, this.observation, this.planning.execution);
+      const guard = await this.beforeWithPublicConditions(family, candidate, 0, this.current, this.observation, this.planning.execution);
       if (!guard.admitted) return false;
       const stateRef = `family_state:${family.id}`;
       const evidence = { rule: 'retained_learned_preparation_before_unlearned_invitation', observation_ref: this.observation.observation_ref,
@@ -1451,7 +1485,7 @@ export class NativeV6Runtime implements NativeV6Backend {
         if (!witness || witness.status !== 'acquired_context_for_unknown_effect'
           || witness.observation_ref !== this.observation.observation_ref
           || !witness.context_model_ids.length || !witness.evidence_refs.length) return false;
-        const guard = await family.before(candidate, 0, this.current, this.observation, this.planning.execution);
+        const guard = await this.beforeWithPublicConditions(family, candidate, 0, this.current, this.observation, this.planning.execution);
         if (!guard.admitted) return false;
         const stateRef = `family_state:${family.id}`;
         const receipt = { rule: 'stationary_unlearned_contact_refusal_is_local', observation_ref: this.observation.observation_ref,
@@ -1530,7 +1564,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       const acquired = witness.status === 'acquired_context_for_unknown_effect';
       if (cold ? witness.acquisition_event_refs.length !== 0 || !independentReturnedProbeSupport(scope, witness, this.current.frame_rows)
         : !acquired || !witness.acquisition_event_refs.length || !Array.isArray(witness.context_model_ids) || !witness.context_model_ids.length) return false;
-      const guard = await family.before(candidate, 0, this.current, this.observation, this.planning.execution);
+      const guard = await this.beforeWithPublicConditions(family, candidate, 0, this.current, this.observation, this.planning.execution);
       if (!guard.admitted) return false;
       const stateRef = `family_state:${family.id}`;
       const receipt = { rule: 'returned_unlearned_contact_refusal_is_local', observation_ref: this.observation.observation_ref,
@@ -1560,7 +1594,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     const reasoning = this.familyAgendaReceipt?.reasoning;
     const mode = reasoning?.observationRef === this.observation.observation_ref ? reasoning.mode : undefined;
     const phaseReceipt = phaseRequested ? nativePlanReceipt(family.id, proposal, this.observation, index, mode) : undefined;
-    let before = await family.before(proposal, index, this.current, this.observation, this.currentExecution(execution));
+    let before = await this.beforeWithPublicConditions(family, proposal, index, this.current, this.observation, this.currentExecution(execution));
     if (before.admitted && phaseReceipt && !this.phaseCycleReady(phaseReceipt)) {
       before = { admitted: false, reason: 'phase_cycle_prerequisite_unattested' };
     }
@@ -2790,6 +2824,7 @@ function subquestionFamily(family: NativeFamily<any>, field: string, subquestion
     ...(family.groundedInquiryWitness ? { groundedInquiryWitness: (...args: Parameters<NonNullable<NativeFamily['groundedInquiryWitness']>>) => family.groundedInquiryWitness!(...args) } : {}),
     ...(family.currentRequiredServiceWitness ? { currentRequiredServiceWitness: (...args: Parameters<NonNullable<NativeFamily['currentRequiredServiceWitness']>>) => family.currentRequiredServiceWitness!(...args) } : {}),
     ...(family.preservationObligations ? { preservationObligations: (...args: Parameters<NonNullable<NativeFamily['preservationObligations']>>) => family.preservationObligations!(...args) } : {}),
+    ...(family.publicCommandCondition ? { publicCommandCondition: (...args: Parameters<NonNullable<NativeFamily['publicCommandCondition']>>) => family.publicCommandCondition!(...args) } : {}),
     ...(family.controlledClickRegions ? { controlledClickRegions: (...args: Parameters<NonNullable<NativeFamily['controlledClickRegions']>>) => family.controlledClickRegions!(...args) } : {}),
     ...(family.retainedSuccessWitness ? { retainedSuccessWitness: (...args: Parameters<NonNullable<NativeFamily['retainedSuccessWitness']>>) => family.retainedSuccessWitness!(...args) } : {}),
     ...(family.acquiredContinuationWitness ? { acquiredContinuationWitness: (...args: Parameters<NonNullable<NativeFamily['acquiredContinuationWitness']>>) => family.acquiredContinuationWitness!(...args) } : {}),

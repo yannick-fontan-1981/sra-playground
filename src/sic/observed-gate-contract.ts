@@ -15,6 +15,31 @@ export type GateExpectation = {
   // explicit JSON nulls; undefined is permitted only in transient projections.
   gate:string; accent:number; before:boolean|null; after:boolean|null;
 };
+export type OccupiedGateCondition = {
+  gate:string; control:string; accent:number; held:boolean;
+  status:'measured'|'unmeasured'; evidence:string[];
+};
+
+/** A live consumer scopes preservation to an occupied output. A unique matching
+ * input is only a precautionary association until an isolated contrast exists.
+ * An empty output carries no standing keep-open obligation. */
+export function occupiedGateConditions(view:GateObservation, memory:GateLawMemory|undefined,
+  occupied:ReadonlySet<string>):OccupiedGateCondition[] {
+  const conditions:OccupiedGateCondition[]=[], controls=Object.entries(view.controls), gates=Object.entries(view.gates);
+  for(const [gate,output] of gates) {
+    if(!occupied.has(gate)||output.open===false)continue;
+    const law=memory?.laws[gate], input=law&&view.controls[law.control];
+    if(law&&input&&input.held!==undefined&&input.accent===output.accent&&law.accent===output.accent
+      &&(output.open===undefined||output.open===(input.held!==law.closedWhenPressed))) {
+      conditions.push({gate,control:law.control,accent:law.accent,held:input.held,status:'measured',evidence:[...law.evidence]});
+    } else if(!law&&!memory?.refuted[gate]&&controls.length===1&&gates.length===1) {
+      const [control,mark]=controls[0]!;
+      if(mark.held===true&&mark.accent===output.accent)
+        conditions.push({gate,control,accent:output.accent,held:true,status:'unmeasured',evidence:[]});
+    }
+  }
+  return conditions;
+}
 
 export function emptyGateLaws():GateLawMemory {
   return {laws:{}, refuted:{}};

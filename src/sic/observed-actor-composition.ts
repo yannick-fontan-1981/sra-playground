@@ -22,8 +22,8 @@ import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { measureDottedAura, projectAuraSubstrate } from './anchored-aura.ts';
 import { revalidateSupport, usableSupport, type SupportProof } from './observed-support-ledger.ts';
 import { alternatingSurface, matchesLayeredSupport, uniqueCargoRay } from './observed-pixel-transport.ts';
-import { emptyGateLaws, observeGateLaws, projectGateStates, gateExpectations, verifyGateExpectations,
-  type GateObservation, type GateLawMemory, type GateExpectation } from './observed-gate-contract.ts';
+import { emptyGateLaws, observeGateLaws, projectGateStates, gateExpectations, verifyGateExpectations, occupiedGateConditions,
+  type GateObservation, type GateLawMemory, type GateExpectation, type OccupiedGateCondition } from './observed-gate-contract.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import { compatibleConditions, discriminatingConditionProbe, plannedConditionProbe, type ObservedCondition } from './condition-composition.ts';
@@ -206,6 +206,7 @@ type History = {
   objectSelectionGlyphs?:Record<string,{glyph:string;evidence:string[]}>;
   selectedObjectTrial?: {at:string;actor:number;test:string;target?:Cell};
   pendingExperiment?:{at:string;frame:string;objective:string;commands:string;origin:string;offer:Offer};
+  pendingPassageExit?:{at:string;frame:string;exit:PassageExit};
   accessTrials?:Record<Cell,{actor:number; cleared:Cell; reference:string; holder?:GateHolder; phase?:string[]}>;
   pendingGate?:PendingGate;
   cargoDestinationTrials?:Record<string,string>;
@@ -239,7 +240,12 @@ type CrossingPrediction = {
   gates:{cell:Cell;open:boolean}[];
   platforms:{cell:Cell;medium:number;accent:number;frame:number;active:boolean}[];
 };
+type PassageExit = {
+  condition:OccupiedGateCondition; actor:number; from:Cell; to:Cell; tile:string;
+  roster:{ink:number;cell:Cell}[]; loads:Cell[]; evidence:string[];
+};
 type Step = { cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+  passageExit?:PassageExit;
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; arrivalGates?:GateExpectation[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
@@ -1643,13 +1649,71 @@ function occupiedGateRisk(scene:Scene,h:History,step:Step):'closing'|'unmeasured
   // visible passage. The input may be probed after that peer exits. Multiple
   // gates/controls need a composed transition model: a closing piston can be
   // the producer of the next passage, so no global keep-open rule applies.
-  const controls=Object.entries(view.controls), gates=Object.entries(view.gates);
-  if(controls.length===1&&gates.length===1){
-    const [control,input]=controls[0]!, [gate,output]=gates[0]!;
-    if(input.accent===output.accent&&input.held===true&&!held.has(control)&&prediction[gate]===undefined
-      &&scene.actors.some(actor=>actor.ink!==step.actor&&actor.cell===gate))return 'unmeasured';
-  }
+  const conditions=occupiedGateConditions(view,h.arrivalGateLaws,new Set(scene.actors.map(actor=>actor.cell)));
+  if(conditions.some(condition=>condition.status==='unmeasured'&&!held.has(condition.control)
+    &&prediction[condition.gate]===undefined
+    &&scene.actors.some(actor=>actor.ink!==step.actor&&actor.cell===condition.gate)))return 'unmeasured';
   return false;
+}
+
+function passageExitBound(scene:Scene,h:History,exit:PassageExit,arrived=false) {
+  const {condition}=exit, view=gateObservation(scene,h), input=view.controls[condition.control],output=view.gates[condition.gate];
+  return !!input&&input.accent===condition.accent&&input.held===condition.held
+    &&!!output&&output.accent===condition.accent
+    &&(arrived||occupiedGateConditions(view,h.arrivalGateLaws,new Set(scene.actors.map(actor=>actor.cell)))
+      .some(current=>current.gate===condition.gate&&current.control===condition.control&&current.status===condition.status))
+    &&scene.actors.some(actor=>actor.ink===exit.actor&&actor.cell===(arrived?exit.to:exit.from))
+    &&exit.roster.every(actor=>scene.actors.some(peer=>peer.ink===actor.ink&&peer.cell===actor.cell))
+    &&JSON.stringify(loadCells(scene))===JSON.stringify(exit.loads)
+    &&(arrived||tileKey(scene.tiles.get(exit.to))===exit.tile&&!scene.actors.some(actor=>actor.cell===exit.to));
+}
+
+/** Finish only the next observed walk out of an occupied passage. This service
+ * does not infer a destination or a gate polarity from matching paint. */
+function occupiedPassageExit(scene:Scene,h:History,o:NativeObservation,remaining:number,pendingOnly=false):Offer|undefined {
+  const pending=h.pendingPassageExit;
+  let exits:PassageExit[]=[];
+  if(pending) {
+    if(pending.at===o.observation_ref&&pending.frame===o.frame_hash&&passageExitBound(scene,h,pending.exit))exits=[pending.exit];
+    else delete h.pendingPassageExit;
+  }
+  if(!exits.length&&!pendingOnly) {
+    const view=gateObservation(scene,h);
+    for(const condition of occupiedGateConditions(view,h.arrivalGateLaws,new Set(scene.actors.map(actor=>actor.cell)))) {
+      const actor=scene.actors.find(peer=>peer.cell===condition.gate)!;
+      // A terminal placement must not be undone merely to simplify a survey.
+      if(scene.goals.includes(actor.cell)||!h.roles[actor.ink]?.moved
+        ||actor.ink!==scene.active.ink&&(!h.selections[actor.ink]||!h.available?.includes('ACTION6')))continue;
+      const roster=scene.actors.filter(peer=>peer.ink!==actor.ink).map(({ink,cell})=>({ink,cell}));
+      // Coupled actor motion needs its complete transition model. This narrow
+      // service never assumes a remote holder stays fixed under an aura.
+      if(h.roles[actor.ink]?.parallel||h.crossingRadii?.[actor.ink]||h.roles[actor.ink]?.exchange)continue;
+      for(const path of walks(scene,h,actor).values()) {
+        if(path.route.length!==1)continue;
+        const step=path.route[0]!, tile=scene.tiles.get(path.cell)!;
+        if(view.gates[path.cell]||view.controls[path.cell]||!tile.passable||tile.object||tile.mirror
+          ||occupiedGateRisk(scene,h,step)||refutedMovement(scene,h,step))continue;
+        const held=projectedPressure(scene,h,scene.actors.map(peer=>({cell:peer.ink===actor.ink?path.cell:peer.cell})));
+        if(Object.entries(view.controls).some(([cell,control])=>control.held===undefined||control.held!==held.has(cell)))continue;
+        exits.push({condition,actor:actor.ink,from:actor.cell,to:path.cell,tile:tileKey(tile),roster,
+          loads:loadCells(scene),evidence:[o.observation_ref,...condition.evidence,
+            ...observedDirections(h,actor.ink).filter(dir=>dir.action===step.action.action_ref).map(dir=>dir.evidence),
+            ...(h.selections[actor.ink]?[h.selections[actor.ink]!]:[])]});
+      }
+    }
+  }
+  for(const exit of exits) {
+    if(!passageExitBound(scene,h,exit))continue;
+    const actor=scene.actors.find(peer=>peer.ink===exit.actor)!;
+    const step=walks(scene,h,actor).get(exit.to)?.route;
+    if(step?.length!==1)continue;
+    const walk={...step[0]!,passageExit:exit,roster:exit.roster};
+    if(occupiedGateRisk(scene,h,walk)||refutedMovement(scene,h,walk))continue;
+    const steps=scene.active.ink===actor.ink?[walk]:[{...actorSwitch(scene,h,actor),passageExit:exit},walk];
+    if(steps.length>remaining)continue;
+    return {ink:actor.ink,steps,kind:'exit_occupied_passage_preserving_condition',score:900,
+      evidence:exit.evidence,target:exit.to};
+  }
 }
 
 function selectionPreparationRisk(scene:Scene,h:History,offer:Offer) {
@@ -5654,7 +5718,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const cargoExchangeTrial=!planned&&!experiment?trialCargoExchange(scene,h):undefined;
       const cargoHandoff=consumeCargoHandoff(scene,h);
       const pendingExperiment=pendingExperimentOffer(scene,h,o,remaining,execution);
-      const choices=[weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,jointPressure,cargoHandoff,pendingExperiment,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,cargoExchangeTrial,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const passageExit=occupiedPassageExit(scene,h,o,remaining,true);
+      const choices=[passageExit,weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,jointPressure,cargoHandoff,pendingExperiment,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,cargoExchangeTrial,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!occupiedGateRisk(scene,h,candidate.steps[0]!)
@@ -5670,7 +5735,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(jointPressure||passageProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pendingExperiment&&decision.choice===pendingExperiment||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||usual?.kind==='test_reciprocal_cargo_access'||usual?.steps[0]?.cargoHandoff||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(passageExit&&decision.choice===passageExit||jointPressure||passageProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pendingExperiment&&decision.choice===pendingExperiment||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||usual?.kind==='test_reciprocal_cargo_access'||usual?.steps[0]?.cargoHandoff||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -5681,7 +5746,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ? (repeated??(h.frontierContinuation===o.observation_ref?[o.observation_ref]:undefined)):undefined;
       const broader=handoff?inputFrontier(scene,h,o,remaining,frontierReason):undefined;
       const preferred=broader??(survey && (surveyDue || preflight) ? survey : usual);
-      const offer=preferred&&(occupiedGateRisk(scene,h,preferred.steps[0]!)||selectionPreparationRisk(scene,h,preferred))?usual:preferred;
+      const guardedOffer=preferred&&(occupiedGateRisk(scene,h,preferred.steps[0]!)||selectionPreparationRisk(scene,h,preferred))?usual:preferred;
+      // Existing admissible plans and experiments keep their order. Only a
+      // retained service, or an otherwise empty frontier, asks this actor to
+      // leave a still-occupied passage before the holder is explored again.
+      const offer=guardedOffer??occupiedPassageExit(scene,h,o,remaining);
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const conditionEvidence=offer.steps[0]?.relay?h.relayField?.gates.flatMap(gate=>gate.condition?.evidence??[])??[]:[];
@@ -5706,8 +5775,27 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       return proposed(o,offer,steps,evidence);
     },
+    publicCommandCondition(action,o,rows) {
+      if(h.epoch!==o.level_epoch||!h.shape||o.state!=='NOT_FINISHED'||Object.keys(action.data).length)return null;
+      const scene=decode(rows,h.shape,h);
+      if(!scene)return null;
+      const motor=observedDirections(h,scene.active.ink).find(dir=>dir.action===action.action_ref);
+      if(!motor)return null;
+      const step:Step={action,actor:scene.active.ink,from:scene.active.cell,to:next(scene.active.cell,motor.axis)};
+      const risk=occupiedGateRisk(scene,h,step);
+      if(!risk)return null;
+      const conditions=occupiedGateConditions(gateObservation(scene,h),h.arrivalGateLaws,
+        new Set(scene.actors.map(actor=>actor.cell)));
+      return {admitted:false,reason:risk==='closing'?'observed_gate_would_close_on_occupant':'unmeasured_gate_control_with_occupant',
+        observation_ref:o.observation_ref,command:action,
+        evidence_refs:[o.observation_ref,motor.evidence,...conditions.flatMap(condition=>condition.evidence)],
+        condition:{kind:'occupied_passage_condition',status:risk==='closing'?'measured':'unmeasured',
+          conditions,controlled_actor:scene.active.ink,controlled_cell:scene.active.cell,predicted_cell:step.to!}};
+    },
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if(step.passageExit&&(!scene||!passageExitBound(scene,h,step.passageExit)))
+        return {admitted:false,reason:'occupied_passage_exit_premise_changed'};
       if(step.cargoExchangeTrial){
         const trial=step.cargoExchangeTrial;
         if(!scene||scene.active.ink!==step.actor||scene.active.cell!==step.from
@@ -5799,6 +5887,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
+      if(step.passageExit&&!boundary) {
+        const exit=step.passageExit,arrived=step.select===undefined;
+        const matched=a.state==='NOT_FINISHED'&&!!scene&&passageExitBound(scene,h,exit,arrived)
+          &&scene.active.ink===exit.actor;
+        return {matched,seal_prefix:true,reason:matched?(arrived?'occupied_passage_exit_verified':'passage_exit_controller_verified')
+          :'occupied_passage_exit_refuted'};
+      }
       if(step.weightedArrival&&!boundary&&(!scene||!weightedArrivalStillHeld(scene,step.weightedArrival)))
         return {matched:false,seal_prefix:true,reason:'load_no_longer_holds_arrival'};
       if(step.weightedCrossing&&!boundary&&(!scene||!weightedCrossingStillHeld(scene,step.weightedCrossing,
@@ -5872,6 +5967,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       delete h.selectedObjectTrial;
       const pendingExperiment=h.pendingExperiment;
       delete h.pendingExperiment;
+      delete h.pendingPassageExit;
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
       if(pendingGate)delete h.pendingGate;
       if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
@@ -5882,6 +5978,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[]};
+      if(step.passageExit&&step.select!==undefined&&after&&a.state==='NOT_FINISHED'
+        &&after.active.ink===step.passageExit.actor&&passageExitBound(after,h,step.passageExit))
+        h.pendingPassageExit={at:a.observation_ref,frame:a.frame_hash,exit:step.passageExit};
       const crossed=step.weightedCrossing, arrival=step.weightedArrival;
       if(after&&crossed&&step.from===crossed.gate&&step.to&&step.to!==crossed.gate
         &&after.actors.some(actor=>actor.ink===step.actor&&actor.cell===step.to)
@@ -6419,6 +6518,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         }
       }
       if(before&&after){
+        if(a.state==='NOT_FINISHED'&&b.levels_completed===a.levels_completed)
+          observeGateLaws(h.arrivalGateLaws??=emptyGateLaws(),gateObservation(before,h),gateObservation(after,h),
+            b.observation_ref,a.observation_ref);
         refreshPixelSupports(after,h,a);
         if(h.battery && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed)
           recordBatteryEdge(h.battery,batteryState(b),command,batteryState(a),a.observation_ref);
