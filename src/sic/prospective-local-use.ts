@@ -105,10 +105,10 @@ function read(m: LocalMemory, key: string): Picture | null {
   }
   return { frame };
 }
-function direct(m: LocalMemory, from: string, op: string) {
+function direct(m: LocalMemory, from: string, op: string, minimumReturns = 1) {
   const samples = m.steps.filter((s) => s.from === from && s.op === op);
   const last = samples.at(-1);
-  return last && samples.every((s) => s.to === last.to) ? last : undefined;
+  return last && samples.length >= minimumReturns && samples.every((s) => s.to === last.to) ? last : undefined;
 }
 function learn(m: LocalMemory) {
   const [sa, sb, sc] = m.steps.slice(-3);
@@ -322,13 +322,27 @@ export function proposeLocal(
     board = { frame: rows };
   if (m.pending && m.expect === here) return m.pending;
   if (!allowNew || !m.laws.length) return null;
+  const verifiedReturns = new Map<string, Picture | null>();
+  function contradictsPreparation(plan: LocalForecast): boolean {
+    if (plan.stage !== 'prepare') return false;
+    if (!verifiedReturns.has(plan.a)) {
+      // Two concordant returns on the exact public scene can rule out this forecast.
+      const measured = direct(m, here, plan.a, 2);
+      verifiedReturns.set(plan.a, measured ? read(m, measured.to) : null);
+    }
+    const observed = verifiedReturns.get(plan.a);
+    if (!observed) return false;
+    const first = localPatch(observed, plan.site);
+    const target = localPatch(observed, plan.siteB);
+    return (first !== null && first !== plan.firstAfter) || (target !== null && target !== plan.beforeB);
+  }
   if (m.suspended?.origin === here) {
     const old = m.suspended,
       ctrl = direct(m, here, old.b),
       result = ctrl && read(m, ctrl.to);
     if (ctrl && result && localPatch(result, old.siteB) !== old.afterB) {
       const plan: LocalForecast = { ...old, stage: 'prepare', controlRef: ctrl.ref };
-      if (!admit || admit(plan)) return plan;
+      if (!contradictsPreparation(plan) && (!admit || admit(plan))) return plan;
     }
   }
   const kept = m.retained?.state === here ? m.retained.plan : null;
@@ -391,7 +405,7 @@ export function proposeLocal(
         const similar = m.appliedEffects.find(f => f.pattern === effectPattern(plan));
         if (similar) plan.analogousUseRef = similar.ref;
       }
-      if (!m.tried.includes(attemptKey(plan)) && (!admit || admit(plan)))
+      if (!m.tried.includes(attemptKey(plan)) && !contradictsPreparation(plan) && (!admit || admit(plan)))
         candidates.push({
           p: plan,
           score:
