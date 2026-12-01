@@ -122,7 +122,7 @@ type SupportConversion = {actor:number; medium:number; material:string; glyph:st
 type MirrorHoldTrial = {control:Cell;source:Cell;landing:Cell;glyph:string;arms:Point[];opening:Cell;attempt:string;
   platform?:PressurePlatformMark};
 type History = {
-  openedPassage?: {holder:number; control:Cell; opening:Cell; accent:number; platform?:PressurePlatformMark; evidence:[string,string]};
+  openedPassage?: {holder:number; control:Cell; opening:Cell; accent:number; platform?:PressurePlatformMark; evidence:[string,string]; cleared?:{contact:Cell;landing:Cell;glyph:string;evidence:string}};
   mirrorHold?:{actor:number;witness:WeightedCrossing;references:[string,string]};
   mirrorHoldRefuted?:string[];
   supportConversion?: SupportConversion;
@@ -2860,6 +2860,41 @@ function prepareReleasedObstruction(scene:Scene,h:History,o:NativeObservation,re
   }
 }
 
+function rendezvousBeyondClearedSite(scene:Scene,h:History,o:NativeObservation,remaining:number,
+  proof:NonNullable<History['openedPassage']>, crossing:WeightedCrossing):Offer|undefined {
+  const cleared=proof.cleared;
+  if(!cleared||tileKey(scene.tiles.get(cleared.landing))!==cleared.glyph||portable(scene.tiles.get(cleared.contact)))return;
+  const floor=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==cleared.contact&&cell!==proof.control
+    &&(tile.passable||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell))&&!portable(tile)?[encode(cell)]:[]));
+  const far=floorComponent(floor,encode(scene.goals[0]!));
+  if(!scene.goals.every(goal=>far.has(encode(goal))))return;
+  const pending=scene.actors.filter(actor=>!far.has(encode(actor.cell)));
+  if(!pending.length||!pending.some(actor=>actor.cell===cleared.contact)
+    &&!scene.actors.some(actor=>far.has(encode(actor.cell))))return;
+  const staging=new Set([...far].map(decodeCell).filter(cell=>!scene.goals.includes(cell)&&cell!==proof.opening));
+  const choices:{actor:Actor; route:Step[]; site:Cell}[]=[];
+  for(const actor of pending){
+    if(actor.ink!==scene.active.ink&&!o.available_action_refs.includes('ACTION6'))continue;
+    const paths=walks(scene,h,actor,new Set([proof.control,...scene.goals]));
+    for(const site of staging){
+      const route=paths.get(site)?.route;
+      if(!route?.length||route.length>=remaining)continue;
+      const peers=pending.filter(peer=>peer.ink!==actor.ink);
+      const free=new Set([...staging].filter(place=>place!==site));
+      if(peers.some(peer=>{const bodies=new Set([site,proof.control,...scene.goals,...scene.actors
+        .filter(part=>part.ink!==peer.ink&&part.ink!==actor.ink).map(part=>part.cell)]);
+        return !handoffRoute(scene,peer.cell,free,bodies,proof.opening);} ))continue;
+      choices.push({actor,route,site});
+    }
+  }
+  choices.sort((a,b)=>a.route.length-b.route.length);
+  const chosen=choices[0];
+  if(!chosen)return;
+  const step=chosen.actor.ink===scene.active.ink?chosen.route[0]!:actorSwitch(scene,h,chosen.actor);
+  return {ink:chosen.actor.ink,kind:'coordinate_arrival_beyond_observed_clearance',steps:[{...step,weightedCrossing:crossing}],
+    score:1020,target:chosen.site,evidence:[...proof.evidence,cleared.evidence,o.observation_ref]};
+}
+
 function composeAfterRelease(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
   const proof=h.openedPassage;
   if(!proof||scene.provisionalGoals||scene.goals.length!==scene.actors.length||pressureHeld(scene,proof.control))return;
@@ -2872,6 +2907,8 @@ function composeAfterRelease(scene:Scene,h:History,o:NativeObservation,remaining
   // Only consume the release for a passage separating a live actor and the destinations.
   if(!scene.actors.some(actor=>actor.cell===proof.opening||scene.goals.every(goal=>
     !floorComponent(floor,encode(actor.cell)).has(encode(goal)))))return;
+  const rendezvous=rendezvousBeyondClearedSite(scene,h,o,remaining,proof,crossing);
+  if(rendezvous)return rendezvous;
   const preparation=prepareReleasedObstruction(scene,h,o,remaining,proof,crossing);
   if(preparation)return preparation;
   const forbidden=new Set([proof.control]);
@@ -7034,6 +7071,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(!after) return {events:[]};
       rememberOpenedPassage(h,before,after,b,a);
+      if(h.openedPassage&&p.offer.kind==='test_obstruction_after_observed_release'&&step.contact&&step.probeLanding){
+        const source=before.tiles.get(step.contact), moved=after.tiles.get(step.probeLanding.cell);
+        if(after.active.ink===step.actor&&after.active.cell===step.contact&&!portable(after.tiles.get(step.contact))
+          &&portable(source)&&portable(moved)&&tileKey(source)===tileKey(moved)){
+          h.openedPassage.cleared={contact:step.contact,landing:step.probeLanding.cell,glyph:tileKey(moved),evidence:a.observation_ref};
+        }
+      }
       learnObservedLoadEffects(h,before,after,action,b,a);
       if(step.gateLoadInquiry){
         recordGateLoadTransformation(h,before,after,step,b,a);
