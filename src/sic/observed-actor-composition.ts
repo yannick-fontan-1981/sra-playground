@@ -6439,7 +6439,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           if(inks.length<=4)shape={...shape,inks};
         }
       }
-      shape??=spotGateFramedRoster(o,rows)??spotPlatformFramedRoster(o,rows);
+      shape??=spotGateFramedRoster(o,rows);
+      if(!shape){
+        const framed=spotPlatformFramedRoster(o,rows);
+        const scene=framed&&decode(rows,framed,h);
+        // A cold platform reading takes ownership only for a supported local experiment.
+        if(framed&&scene&&testOccupiedRelease(scene,{...h,shape:framed},o))shape=framed;
+      }
       if(!shape&&!h.transfer){
         const solo=spotSoloDestination(o,rows);
         if(solo){shape=solo.shape;h.goalInk=solo.goalInk;}
