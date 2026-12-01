@@ -1,0 +1,71 @@
+{
+  "schema": "sic-f4-review-counterexample-v1",
+  "fixture": "f4-resource-first-public-refusal",
+  "status": "independent_native_physical_probe_reported; not autonomous SIC",
+  "operationCount": 16,
+  "operations": [
+    {
+      "id": 6,
+      "data": {
+        "x": 27,
+        "y": 30
+      }
+    },
+    {
+      "id": 2
+    },
+    {
+      "id": 4
+    },
+    {
+      "id": 2
+    },
+    {
+      "id": 6,
+      "data": {
+        "x": 24,
+        "y": 27
+      }
+    },
+    {
+      "id": 4
+    },
+    {
+      "id": 2
+    },
+    {
+      "id": 3
+    },
+    {
+      "id": 2
+    },
+    {
+      "id": 4
+    },
+    {
+      "id": 2
+    },
+    {
+      "id": 4
+    },
+    {
+      "id": 4
+    },
+    {
+      "id": 4
+    },
+    {
+      "id": 4
+    },
+    {
+      "id": 4
+    }
+  ],
+  "reportedNativeWin": true,
+  "missingRequiredObligations": [
+    "access_prepared",
+    "access_consumed"
+  ],
+  "effect": "Local alternative route can carry the cargo to the final pressure plate and push both actors into their goals.",
+  "limit": "Recorded on the generator geometry reviewed before the user stop; recheck after any geometry change. No hash-bound campaign receipt was collected for this probe."
+}

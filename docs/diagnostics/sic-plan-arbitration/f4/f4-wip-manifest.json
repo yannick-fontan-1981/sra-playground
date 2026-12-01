@@ -1,0 +1,99 @@
+{
+  "schema": "sic-f4-interrupted-handoff-v1",
+  "status": "interrompu_a_la_demande_utilisateur",
+  "frozenForAutonomousReplay": false,
+  "reference": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+  "branch": "experiment/sic-f4-full-course-20261130",
+  "budget": {
+    "operations": 96,
+    "activeTimeMs": 85000,
+    "provenance": "user initial contract and cycle-51-passage-transmis.md",
+    "newF1SheetConfirmed": false
+  },
+  "officialLevelsExecuted": 0,
+  "autonomousSicReplays": "non exécuté",
+  "autonomousFirstDivergence": "non exécuté",
+  "baselineUnchanged": {
+    "strictPairs": 22,
+    "totalPairs": 831,
+    "completeCourses": 0,
+    "targetCourses": 128
+  },
+  "candidate": {
+    "game": "SS10",
+    "level": 7,
+    "roster": [
+      "thief",
+      "warrior"
+    ],
+    "archivedObligations": 5,
+    "strictHistoricalPairs": 2,
+    "totalPairs": 4,
+    "activeReattestation": false
+  },
+  "validatedChecks": {
+    "evidenceTestsPassed": 7,
+    "nativeWorkerStartupAndPermissions": true,
+    "nativeWorkerActionsDuringStartupProbe": 0
+  },
+  "blockingFindings": [
+    "A 16-operation native winning shortcut bypasses access_prepared and access_consumed in f4-resource-first-public-refusal.",
+    "The required-dependency verifier was being tightened when the user stopped work; the final in-progress revision was not requalified.",
+    "Several scenario variants share the same initial public world and differ only by author probes; do not count all six as six distinct autonomous arenas.",
+    "The local-pair compatibility control is a separate native control, not the full SS10 L7 archived sequence.",
+    "No frozen campaign manifest or autonomous receipts have been produced."
+  ],
+  "physicalExplorationReportedBeforeStop": {
+    "scope": "Author/evaluator exploration; not frozen or autonomous results",
+    "winningDependencyPlans": 6,
+    "authorOperationCounts": [
+      21,
+      27,
+      29,
+      38,
+      27,
+      30
+    ],
+    "compatibilityPositiveAuthorOperations": 9,
+    "incompatibleControlExhaustedStates": 472,
+    "consumedUniqueCargoForwardOnlyExhaustedStates": 764,
+    "qualification": "Must regenerate receipts on the corrected and frozen generator; these figures do not qualify the current WIP."
+  },
+  "files": [
+    {
+      "path": "scripts/sic-f4/cli.mjs",
+      "sha256": "f3042a24d7fd7e54b0f213be3f2304ae73eb9caff540074c90ad0758f534a017",
+      "bytes": 13037
+    },
+    {
+      "path": "scripts/sic-f4/evidence.mjs",
+      "sha256": "46864be78ce8e5a87cb50b36ebd1e638a8185b4f2a35b65d5853a7a7c5b37174",
+      "bytes": 14340
+    },
+    {
+      "path": "scripts/sic-f4/generator.mjs",
+      "sha256": "4a1c0ca1861a51d101027c53e05a978ec43dad30f69128103d5a7544c556a9cf",
+      "bytes": 9520
+    },
+    {
+      "path": "scripts/sic-f4/physical.mjs",
+      "sha256": "a7e904161abb464abf74fc1d6d90d4ae41c8879f9cf87217c9e369807d593818",
+      "bytes": 17042
+    },
+    {
+      "path": "scripts/sic-f4/runner.mjs",
+      "sha256": "9a433aed103c7f8d78b8de977f8147f9ec4561d0bf23d3f29f70b15803a76115",
+      "bytes": 15701
+    },
+    {
+      "path": "scripts/sic-f4/worker.mjs",
+      "sha256": "68b655e4edd20cef7778e11499df25c8122a816e5a861b6b568afe9ac2485045",
+      "bytes": 10474
+    },
+    {
+      "path": "tests/sic-f4-evidence.test.mjs",
+      "sha256": "110601900e801996f02f6043d85c851ae3b81eea2f3257a10be17d80702f1861",
+      "bytes": 6236
+    }
+  ]
+}
