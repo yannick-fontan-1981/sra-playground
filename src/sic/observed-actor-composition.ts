@@ -6027,6 +6027,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const accessTrial=testPassageActor(scene,h);
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
         ?await pixelTransportOffer(scene,h,o,rows,execution,remaining):undefined;
+      let optionalLoadInquiry:Offer|undefined;
       let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
@@ -6034,7 +6035,17 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
         ??arrangeActors(scene,h)??cooperativeCoverageOffer(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution,handoff))
-        ??continueMeasuredGateAccess(scene,h,remaining)??composeActorLoads(scene,h,o,remaining);
+        ??continueMeasuredGateAccess(scene,h,remaining);
+      if(!planned){
+        const loadPlan=composeActorLoads(scene,h,o,remaining);
+        // A cargo question does not outrank an already reachable public trial.
+        // Retain priority when its measured prefix actually prepares a control,
+        // or when the cargo is ready for a bounded gate-release experiment.
+        const preparesCondition=loadPlan?.steps.some(step=>!!step.gateLoadInquiry
+          ||step.loads?.to.some(cell=>scene.plates.includes(cell)&&!step.loads!.from.includes(cell)));
+        if(loadPlan?.loadExperiment&&!preparesCondition)optionalLoadInquiry=loadPlan;
+        else planned=loadPlan;
+      }
       if(h.pixelRelays&&planned?.steps[0]?.gateHold){
         observeCrossingRadius(rows,scene,h,o);
         if(movesObservedHolder(scene,h,planned.steps[0])){
@@ -6061,7 +6072,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const cargoHandoff=consumeCargoHandoff(scene,h);
       const pendingExperiment=pendingExperimentOffer(scene,h,o,remaining,execution);
       const passageExit=occupiedPassageExit(scene,h,o,remaining,true);
-      const choices=[passageExit,weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,jointPressure,cargoHandoff,pendingExperiment,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,cargoExchangeTrial,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const choices=[passageExit,weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,jointPressure,cargoHandoff,pendingExperiment,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,cargoExchangeTrial,directed,interaction,...frontier,optionalLoadInquiry,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
         &&!occupiedGateRisk(scene,h,candidate.steps[0]!)
