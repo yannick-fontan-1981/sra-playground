@@ -38,7 +38,7 @@ export const observedActorCompositionId = 'sic_observed_actor_composition';
 type Point = readonly [number, number];
 type Cell = string;
 type Actor = { ink: number; cell: Cell; marker: number | null };
-type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; witnessedPeerRim?: true; dottedAura?: true };
+type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; witnessedPeerRim?: true; dottedAura?: true; platformSites?:Record<Cell,PressurePlatformMark> };
 type HeldPassenger = { ink: number; landing: Cell; exit: Cell };
 type WeightedArrival = { passenger:number; carrier:number; origin:Cell; landing:Cell; exit:Cell; accent:number;
   controls:({cell:Cell; imprint:string}|{cell:Cell; holder:number})[]; evidence:string[]; trials:string[] };
@@ -707,15 +707,15 @@ function gatePigments(rows: NativeRows, pitch: number, phase: Point, floor: numb
   return gates;
 }
 
-function inactivePressurePlatforms(rows:NativeRows,shape:Shape,h:History){
+function inactivePressurePlatforms(rows:NativeRows,shape:Shape,h?:History){
   const {pitch,phase,floor,backing}=shape;
   const sites:Record<Cell,PressurePlatformMark>={};
-  const knownAccents=new Set(Object.values(h.switches));
-  if(!knownAccents.size)return sites;
+  const knownAccents=h&&new Set(Object.values(h.switches));
+  if(knownAccents&&!knownAccents.size)return sites;
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch)for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const pixels=readTile(rows,x,y,pitch),medium=pixels[1]!,accent=pixels[Math.floor(pixels.length/2)]!;
     if(pixels[0]===floor||pixels[0]===backing||medium===floor||medium===backing
-      ||!knownAccents.has(accent)||accent===pixels[0]||accent===medium)continue;
+      ||knownAccents&&!knownAccents.has(accent)||accent===pixels[0]||accent===medium)continue;
     const glyph=platformGlyph({pixels,preview:false},pitch,medium,accent);
     if(glyph&&!glyph.active)sites[key([(x-phase[0])/pitch,(y-phase[1])/pitch])]={medium,...glyph};
   }
@@ -814,6 +814,36 @@ function spotGateFramedRoster(o: NativeObservation, rows: NativeRows): Shape | u
     const inks=[actor!.ink,...peers.map(peer=>peer.ink)].sort((a,b)=>a-b);
     if(inks.length>4||inks.length!==new Set(inks).size)continue;
     proposals.push({pitch,phase,mask,inks,floor:actor!.floor,backing});
+  }
+  return proposals.length===1?proposals[0]:undefined;
+}
+
+function spotPlatformFramedRoster(o:NativeObservation,rows:NativeRows):Shape|undefined {
+  if(!o.available_action_refs.includes('ACTION6')||o.available_action_refs.length<5)return;
+  const pitch=3, mask=[1,3,4,5,7], backing=backingColor(rows);
+  const proposals:Shape[]=[];
+  for(let py=0;py<pitch;py++)for(let px=0;px<pitch;px++){
+    const phase:Point=[px,py], tiles:number[][]=[];
+    for(let y=py;y+pitch<=rows.length;y+=pitch)for(let x=px;x+pitch<=rows[0]!.length;x+=pitch)
+      tiles.push(readTile(rows,x,y,pitch));
+    const ordinary=tiles.flatMap(pixels=>{const body=motif(pixels,mask);return body&&body.floor!==backing?[body]:[];});
+    for(const floor of new Set(ordinary.map(body=>body.floor))){
+      const shape:Shape={pitch,phase,mask,inks:[],floor,backing};
+      const candidates=inactivePressurePlatforms(rows,shape);
+      const sites=Object.entries(candidates).filter(([,mark])=>tiles.some(tile=>
+        motif(tile,mask,floor)&&occupiedControl(tile,mask,pitch,floor,[mark])));
+      if(sites.length!==1)continue;
+      const marked=tiles.flatMap(tile=>{
+        const body=motif(tile,mask,floor);
+        return body&&occupiedControl(tile,mask,pitch,floor,[sites[0]![1]])?[body]:[];
+      });
+      if(marked.length!==1)continue;
+      const bodies=[...ordinary.filter(body=>body.floor===floor),...marked];
+      const inks=bodies.map(body=>body.ink).sort((a,b)=>a-b);
+      if(inks.length<2||inks.length>4||new Set(inks).size!==inks.length
+        ||bodies.filter(body=>body.marker!==null&&body.marker!==4).length!==1)continue;
+      proposals.push({...shape,inks,platformSites:Object.fromEntries(sites)});
+    }
   }
   return proposals.length===1?proposals[0]:undefined;
 }
@@ -1008,7 +1038,7 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   const mid = Math.floor(pitch*pitch/2);
   const pressureCorners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
   let pigments: ReturnType<typeof gatePigments> | undefined;
-  const platforms={...history.pressurePlatforms,...inactivePressurePlatforms(rows,shape,history)};
+  const platforms={...shape.platformSites,...history.pressurePlatforms,...inactivePressurePlatforms(rows,shape,history)};
   const platformPigments=Object.values(platforms);
   const aura=shape.dottedAura?selectedAura(rows,shape):undefined;
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
@@ -2736,6 +2766,40 @@ function passageMarks(scene:Scene) {
   return [...scene.tiles].flatMap<{opening:Cell;accent:number;open:boolean;platform?:PressurePlatformMark}>(([opening,tile])=>
     tile.pressurePlatform? [{opening,accent:tile.pressurePlatform.accent,open:tile.pressurePlatform.active,platform:tile.pressurePlatform}]
     :tile.gate?[{opening,accent:tile.gate.accent,open:tile.gate.open}]:[]);
+}
+
+function testOccupiedRelease(scene:Scene,h:History,o:NativeObservation):Offer|undefined {
+  if(scene.provisionalGoals||scene.goals.length!==scene.actors.length||scene.plates.length!==1)return;
+  const control=scene.plates[0]!, holder=scene.actors.find(actor=>actor.cell===control);
+  const accent=scene.tiles.get(control)?.plateAccent??h.switches[control];
+  if(!holder||accent===undefined)return;
+  const marks=passageMarks(scene).filter(mark=>mark.accent===accent);
+  if(marks.length!==1||marks[0]!.open)return;
+  const opening=marks[0]!.opening;
+  const floor=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==opening
+    &&(tile.passable||portable(tile)||scene.goals.includes(cell)||cell===control)?[encode(cell)]:[]));
+  const component=floorComponent(floor,encode(control));
+  if(!scene.goals.every(goal=>!component.has(encode(goal)))||!cardinal.some(axis=>
+    floorComponent(floor,encode(next(opening,axis))).size>0
+    &&scene.goals.some(goal=>floorComponent(floor,encode(next(opening,axis))).has(encode(goal)))))return;
+  const near=cardinal.map(axis=>next(control,axis));
+  if(near.some(site=>portable(scene.tiles.get(site))||scene.actors.some(actor=>actor.cell===site))
+      ||!near.some(site=>floor.has(encode(site))))return;
+  const words=observedDirections(h,holder.ink);
+  const departure=words.find(motor=>floor.has(encode(next(control,motor.axis)))&&!h.guarded.includes(
+    JSON.stringify([holder.ink,control,motor.action,tileKey(scene.tiles.get(next(control,motor.axis)))])));
+  const unknown=o.available_action_refs.find(ref=>ref!=='ACTION6'&&ref!==h.trigger&&!words.some(word=>word.action===ref)
+    &&!h.guarded.includes(JSON.stringify([holder.ink,control,ref,'calibration'])));
+  if(!departure&&!unknown)return;
+  if(holder.ink!==scene.active.ink){
+    if(!o.available_action_refs.includes('ACTION6')||h.guarded.includes(JSON.stringify([scene.active.ink,scene.active.cell,'ACTION6',holder.ink])))return;
+    return {ink:holder.ink,kind:'select_holder_of_closed_passage',steps:[actorSwitch(scene,h,holder)],score:995,evidence:[o.observation_ref]};
+  }
+  const ref=departure?.action??unknown!;
+  const to=departure&&next(control,departure.axis);
+  return {ink:holder.ink,kind:'calibrate_actor_action',steps:[{actor:holder.ink,from:control,action:command(ref),
+    ...(to?{to,tile:tileKey(scene.tiles.get(to))}:{})}],score:995,target:opening,
+    test:JSON.stringify([holder.ink,control,ref,'calibration']),evidence:[o.observation_ref]};
 }
 
 function rememberOpenedPassage(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation) {
@@ -6291,7 +6355,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           if(inks.length<=4)shape={...shape,inks};
         }
       }
-      shape??=spotGateFramedRoster(o,rows);
+      shape??=spotGateFramedRoster(o,rows)??spotPlatformFramedRoster(o,rows);
       if(!shape&&!h.transfer){
         const solo=spotSoloDestination(o,rows);
         if(solo){shape=solo.shape;h.goalInk=solo.goalInk;}
@@ -6360,6 +6424,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       for(const [cell,tile] of scene.tiles)if(tile.pressurePlatform&&!tile.pressurePlatform.active)
         (h.pressurePlatforms??={})[cell]=tile.pressurePlatform;
       h.plates=scene.plates;
+      const releaseTrial=testOccupiedRelease(scene,h,o);
+      if(releaseTrial&&remaining>0)return proposed(o,releaseTrial,releaseTrial.steps,[o.observation_ref]);
       if(!h.hydraulic&&!h.maskedPressureCandidates?.length&&scene.actors.length>1&&h.trigger&&h.transfer?.support&&h.transfer.gateReaction){
         const observed=observedPlatforms(scene,h,o);
         if(observed)h.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
