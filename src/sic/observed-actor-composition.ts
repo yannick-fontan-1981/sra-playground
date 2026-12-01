@@ -2800,6 +2800,12 @@ function testOccupiedRelease(scene:Scene,h:History,o:NativeObservation):Offer|un
   if(!holder||accent===undefined)return;
   const marks=passageMarks(scene).filter(mark=>mark.accent===accent);
   if(marks.length!==1||marks[0]!.open)return;
+  const hasUnmeasuredOutput=[...scene.tiles.values()].some(tile=>{
+    const center=Math.floor(tile.pixels.length/2);
+    return tile.object&&tile.pixels[center]===accent
+      &&tile.pixels.every((ink,index)=>index===center||ink===tile.pixels[0]);
+  });
+  if(hasUnmeasuredOutput)return;
   const opening=marks[0]!.opening;
   const floor=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==opening
     &&(tile.passable||portable(tile)||scene.goals.includes(cell)||cell===control)?[encode(cell)]:[]));
@@ -2896,22 +2902,37 @@ function prepareReleasedObstruction(scene:Scene,h:History,o:NativeObservation,re
   }
 }
 
+function surfaceOccupant(scene:Scene,h:History,site:Cell,glyph:string):Actor|undefined {
+  if(h.supports[site]!==glyph||!h.shape)return;
+  const actor=scene.actors.find(part=>part.cell===site);
+  const tile=scene.tiles.get(site);
+  if(!actor||!tile)return;
+  const imprint=glyph.split(',').map(Number), opaque=new Set(h.shape.mask);
+  if(imprint.length!==tile.pixels.length||opaque.size>=imprint.length)return;
+  // The actor may leave a measured surface whose exposed portion still agrees.
+  // Nobody may enter that surface while the actor covers it.
+  if(tile.pixels.every((ink,index)=>opaque.has(index)||ink===imprint[index]))return actor;
+}
+
 function rendezvousBeyondClearedSite(scene:Scene,h:History,o:NativeObservation,remaining:number,
   proof:NonNullable<History['openedPassage']>, crossing:WeightedCrossing):Offer|undefined {
   const cleared=proof.cleared;
-  if(!cleared||tileKey(scene.tiles.get(cleared.landing))!==cleared.glyph||portable(scene.tiles.get(cleared.contact)))return;
-  const support=supported(scene,h,cleared.landing)?cleared.landing:undefined;
-  const floor=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==cleared.contact&&cell!==proof.control
+  if(!cleared||portable(scene.tiles.get(cleared.contact)))return;
+  const occupant=surfaceOccupant(scene,h,cleared.landing,cleared.glyph);
+  if(!occupant&&tileKey(scene.tiles.get(cleared.landing))!==cleared.glyph)return;
+  const support=(occupant||supported(scene,h,cleared.landing))?cleared.landing:undefined;
+  const cut=support??cleared.contact;
+  const floor=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==cut&&cell!==proof.control
     &&(tile.passable||cell===support||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell))&&!portable(tile)?[encode(cell)]:[]));
   const far=floorComponent(floor,encode(scene.goals[0]!));
   if(!scene.goals.every(goal=>far.has(encode(goal))))return;
   const pending=scene.actors.filter(actor=>!far.has(encode(actor.cell)));
-  if(!pending.length||!pending.some(actor=>actor.cell===cleared.contact)
+  if(!pending.length||!pending.some(actor=>actor.cell===cleared.contact||actor.cell===support)
     &&!scene.actors.some(actor=>far.has(encode(actor.cell))))return;
   const staging=new Set([...far].map(decodeCell).filter(cell=>!scene.goals.includes(cell)&&cell!==proof.opening));
   const choices:{actor:Actor; route:Step[]; site:Cell}[]=[];
   for(const actor of pending){
-    if(actor.ink!==scene.active.ink&&!o.available_action_refs.includes('ACTION6'))continue;
+    if(occupant&&actor.ink!==occupant.ink||actor.ink!==scene.active.ink&&!o.available_action_refs.includes('ACTION6'))continue;
     const paths=walks(scene,h,actor,new Set([proof.control,...scene.goals]));
     for(const site of staging){
       const route=paths.get(site)?.route;
