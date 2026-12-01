@@ -4276,7 +4276,7 @@ async function useOpposedPassages(scene:Scene,h:History,o:NativeObservation,rema
   const step=select===undefined?{action:command(motion.action),actor:ink,from:actor.cell,to:decodeCell(motion.after.actors[motion.actor]!)}
     :actorSwitch(scene,h,actor);
   return {kind:'compose_opposed_passages_from_linked_return',ink,score:980,
-    steps:[{...step,opposed:{proof,motion,inks,selected:select}}], evidence:[...proof.evidence,o.observation_ref]};
+    steps:[{...step,opposed:{proof,motion,inks,...(select===undefined?{}:{selected:select})}}], evidence:[...proof.evidence,o.observation_ref]};
 }
 
 function actorSwitch(scene:Scene,h:History,actor:Actor):Step {
