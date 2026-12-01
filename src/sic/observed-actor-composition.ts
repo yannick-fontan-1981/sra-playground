@@ -6425,7 +6425,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         (h.pressurePlatforms??={})[cell]=tile.pressurePlatform;
       h.plates=scene.plates;
       const releaseTrial=testOccupiedRelease(scene,h,o);
-      if(releaseTrial&&remaining>0)return proposed(o,releaseTrial,releaseTrial.steps,[o.observation_ref]);
+      if(releaseTrial&&remaining>0){
+        const first=releaseTrial.steps[0]!, evidence=[o.observation_ref];
+        if(first.select===undefined)return proposed(o,releaseTrial,[first],evidence);
+        const locus:Point=[first.action.data.x!,first.action.data.y!];
+        const point_binding=await ObservedInputDomain.makeLocusWitness(o,rows,locus,
+          {reason:'Test which visible actor the click selects',evidence});
+        return proposed(o,releaseTrial,[{...first,point_binding}],evidence);
+      }
       if(!h.hydraulic&&!h.maskedPressureCandidates?.length&&scene.actors.length>1&&h.trigger&&h.transfer?.support&&h.transfer.gateReaction){
         const observed=observedPlatforms(scene,h,o);
         if(observed)h.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
