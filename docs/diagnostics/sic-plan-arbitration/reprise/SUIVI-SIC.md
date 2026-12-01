@@ -2,7 +2,7 @@
 
 Branche de sauvegarde : `coordination/sic-reprise-20261130`.
 
-**Dernier jalon : union `0698339c…` vérifiée sur les 41 cartes : 20 victoires contre 18, deux gains, aucune perte et aucun incident.** Les 20 contrôles obligatoires sont conservés. Le contrôle historique a ensuite échoué sur SS06 niveau2 ; la promotion est bloquée et la couverture complète n’est pas atteinte.
+**Dernier jalon : service de condition `9047d1f3…` mesuré sur cinq cartes à budget égal : une victoire conservée, quatre plafonds, aucun gain ni perte.** Le service dégage physiquement le passage, mais le moteur interrompt ensuite ce progrès reconnu comme un cycle. Le meilleur candidat mesuré sur les 41 cartes reste l’union `0698339c…` : 20 victoires contre 18, deux gains, aucune perte et aucun incident. La couverture complète n’est pas atteinte.
 
 Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
 
@@ -15,9 +15,35 @@ Ce document est mis à jour à chaque jalon, avec le registre et les preuves pub
 - Premier candidat commun mesuré : `e6308bba902a7e92f17cad33d83f6de86627a3df`.
 - Empreinte du registre statique : `ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263`.
 - Budget commun : **96 opérations et 85 000 ms actives continues**, par carte et par version. Sélections, refus, gestes sans effet, undo et reset comptent. Les anciens reçus conservent leur budget et leur convention d'horloge.
-- Les 128 niveaux officiels SS10–SS25 restent scellés. Seuls leurs noyaux de règles autonomes et le registre statique autorisé sont utilisés, sur des cartes synthétiques. Aucun niveau officiel n'a été lu ou exécuté.
+- Les 128 niveaux officiels SS10–SS25 restent scellés. Seuls leurs noyaux de règles autonomes et le registre statique autorisé sont utilisés, sur des cartes synthétiques. Aucun de ces 128 niveaux n'a été lu ou exécuté. Le contrôle historique SS01–SS08, hors de ce périmètre scellé, conserve ses plafonds d'origine.
 - SIC reçoit les pixels et observations publics, les commandes disponibles et l'objectif. Les cartes, scénarios d'auteur, signatures et verdicts attendus restent dans l'évaluateur.
 - La réserve F5 reste privée. Son verdict indépendant est **non exécuté**. Les preuves publiques ne sont pas renommées en preuves aveugles.
+
+## Jalon phase04 : cinq reçus natifs, service acquis et continuation manquante
+
+Le candidat isolé `9047d1f3f9267660bee2f0f99c7ca236d3e75685` ajoute un service public de maintien entre familles. Le manifeste figé `84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de` sélectionne cinq cartes déjà présentes dans U : F2-02-T0-B, F2-02-T1-B, F2-02-T0-A, F2-03-T0-B et le contrôle F4 ressource. Les cinq nouveaux reçus sont qualifiés, confrontés aux reçus U sous leur sceau d'origine, avec les mêmes 96 opérations / 85 secondes actives. Ce lot n'ajoute aucune carte ni composition physique au corpus.
+
+| Mesure sur ces mêmes cinq cartes | U 0698339c | Service 9047d1f3 |
+|---|---:|---:|
+| Victoires autonomes | 1 | 1 |
+| Victoires gagnées / perdues | — | 0 / 0 |
+| Incidents de qualification | 0 | 0 |
+| Paires locales sur les trajectoires gagnantes | 2 | 2 |
+| Chaînes complètes / transferts indépendants | 0 / 0 | 0 / 0 |
+
+Le contrôle F4 ressource reste **WIN69**. Les deux paires `SS10/1/7` et `SS10/5/2` ont leurs propres reçus sur 9047 ; ce sont des réattestations, aucune clé nouvelle. Les dix-neuf autres contrôles gagnants de U ne sont pas sélectionnés sur ce SHA : cette mesure partielle ne permet aucune promotion ni conclusion globale d'absence de régression.
+
+Sur les deux présentations de F2-02-B, la première commande divergente est **18**. U fait quitter le détenteur et écrase l'occupant du passage avant Undo19. Le candidat sélectionne l'occupant18 et le déplace sur un sol sûr19 en conservant la condition. Le propriétaire reconnaît `occupied_passage_exit_verified`, mais l'arrêt natif `sic_observed_motion_cycle` provoque Reset20. Un service ultérieur réussi37 est annulé par la batterie d'expériences38, qui remet l'acteur dans le passage. Après le troisième dégagement41, la libération43 est sûre ; la fin stagne et le troisième acteur n'est jamais sélectionné. Le témoin d'auteur WIN15 ne déplace aucune pierre : il ne faut pas attribuer ce manque F2 à une relève par charge obligatoire.
+
+Le prochain correctif F2 porte donc sur la prise en compte du progrès vérifié et sa continuation entre familles. Les vrais cycles et les continuations devenues invalides doivent rester rejetés. Le code de condition, ses contrats et ses reçus sont conservés séparément du prototype de charge F4 et du correctif de perception SS06.
+
+Le diagnostic SS06 retrouve au niveau2 la transformation utile à la commande33 (commande globale75 après le niveau1). Le garde de perte matérielle la rejette puis Reset efface cet état. Un témoin physique gagne en deux commandes depuis cet état ; il ne constitue pas une victoire SIC. La reconstruction de la mémoire depuis le niveau1 révèle une seconde « charge » perçue, qui est un contour de projection : son effacement fait échouer le comptage conservateur. La correction doit qualifier ce rôle depuis les retours publics et conserver les protections contre les pertes réelles.
+
+Le prototype F4 `c5b2c74f…`, puis le composant porte→charge, restent **des composants sans crédit natif**. Le second provoque un déplacement utile de la charge après la libération77, avec les acteurs hors du passage. La fin du parcours et l'union avec les autres corrections restent à mesurer.
+
+[Comparaison des cinq cartes](phase04-condition-summary.json) — [diagnostic F2](f2-condition-continuation-diagnostic.json) — [bundle exact de condition](sic-condition-service-complete.bundle) — [archive publique de reprise](SIC-reprise-condition-five-case-public.tar.xz).
+
+Les processus natifs de ce jalon sont **terminés** (session71619). Ne pas relancer les cinq épisodes après un crash sans vérifier leurs reçus. Le registre historique reste22/831 ; le panneau local du meilleur candidat complet reste14paires/41cartes ; aucune chaîne autonome complète et aucun transfert indépendant ne sont acquis.
 
 ## Union vérifiée et récupération mesurée
 
@@ -61,7 +87,7 @@ Le diagnostic physique du trois-circuits distingue également deux manques. Le p
 
 Un premier prototype de charge, `91a993c0…`, est sauvegardé séparément. Ses dix contrats de primitive passent et il reproduit le préfixe U sur 95/95 commandes. Dans un essai de composant depuis le départ, il crée des déplacements matériels aux opérations 74 et 91 mais ne gagne pas en 96 opérations. Il ne remplace pas le candidat U mesuré et ne reçoit aucun crédit autonome natif. [Bundle de ce prototype](sic-load-prototype-91a993c0.bundle).
 
-## Dernière mesure : correction JSON isolée
+## Jalon antérieur : correction JSON isolée
 
 Le moteur `bac9ee9a68ba0f753b0948b81c59af0e5c065a1f` a été comparé à `e6308bba902a7e92f17cad33d83f6de86627a3df` sur les dix victoires interrompues par la sérialisation et les deux gains F4. Le manifeste porte l’empreinte `4d4bc64bbd424af7ff83c48fe945d359c7b818e532688204d51e77bb608de38a`.
 
@@ -113,7 +139,7 @@ Les deux générateurs ont été récupérés ; les deux cartes invalides par ef
 
 Le correctif `cursor-role-memory.ts` a été reproduit sur les neuf mêmes contrats : 5 réussites / 4 échecs avant, 9 / 0 après. Il conserve des effets distincts selon le substrat et réfute seulement le contexte contredit. Ces tests de composant ne créditent aucune victoire d'arène.
 
-Les réceptions aux pixels identiques, destinations également commandes et réfutations préservant les autres acquis ont maintenant des reçus autonomes. Les incidents du candidat doivent être corrigés avant de conclure à ses effets sur ces cas.
+Les réceptions aux pixels identiques, destinations également commandes et réfutations préservant les autres acquis ont maintenant des reçus autonomes. Les incidents e630 ont ensuite été corrigés et les contrôles gagnants ont été conservés dans le rejeu complet U.
 
 ## Régression de sérialisation corrigée et contrôles restants
 
@@ -142,7 +168,7 @@ L'archive contient les reçus complets, les manifestes figés, les scripts publi
 2. Récupérer cette branche avec un checkout sparse. Conserver la liste d'accès public fournie dans l'archive. Ne pas matérialiser les fichiers de niveaux SS10–SS25 ; les cinq fichiers `core.ts` autorisés sont suffisants pour les arènes publiques.
 3. Extraire l'archive dans un répertoire de travail. Importer le bundle Git après avoir récupéré son prérequis publié : il contient le moteur exact e6308bba et le harnais. Les dépendances suivent `package-lock.json`.
 4. La campagne phase02 est **terminée** : ses processus indiquent `completed` ou `receipt_saved`. Vérifier les reçus existants avant toute relance. Un journal interrompu ne vaut pas reçu de victoire ; aucun reçu terminé ne doit être écrasé.
-5. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. La mesure isolée Undo est terminée ; la campagne union0698339c est terminée et vérifiée. Contrôler le processus de continuité avant toute relance. Tout nouveau contrôle gagnant est à préserver.
+5. Les cinq épisodes condition9047 sont terminés, comme les campagnes ci-dessous ; vérifier les processus et les reçus, puis travailler les composants phase04 avant de figer une nouvelle union. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. La mesure isolée Undo est terminée ; la campagne union0698339c est terminée et vérifiée. Contrôler le processus de continuité avant toute relance. Tout nouveau contrôle gagnant est à préserver.
 6. Recalculer les panneaux à partir des reçus du SHA effectivement exécuté. Un témoin d'auteur, une victoire autonome, une paire locale, une chaîne complète et un transfert indépendant restent cinq mesures séparées.
 7. Mettre à jour ce document, le registre et l'archive après chaque jalon, committer et pousser sur cette branche de sauvegarde.
 

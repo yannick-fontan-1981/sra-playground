@@ -1,13 +1,46 @@
 {
   "schema": "sic-phase04-checkpoint-v1",
-  "updated_at": "2026-12-01T04:18:19.783586+00:00",
+  "updated_at": "2026-12-01T04:42:16.983699+00:00",
   "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
   "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
-  "status": "public_components_under_development_no_new_native96_85_campaign",
+  "status": "condition_five_case_complete_components_under_development",
   "condition_service": {
     "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
     "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
-    "first_missing_service": "Move the observed gate occupant to known safe ground while retaining the holder; do not invent a pressure polarity."
+    "first_missing_service": "Preserve the already-verified passage exit as progress in native cycle handling and subsequent cross-family arbitration.",
+    "native_manifest": {
+      "path": "phase04/integration/local-evidence/condition-manifest.json",
+      "sha256": "84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de",
+      "candidate": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+      "cases": 5,
+      "status": "completed",
+      "session": 71619
+    },
+    "code_commit": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+    "evidence_commit": "112e455cefcc83a464c65a34b271d4dc72d2e80b",
+    "summary": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/condition-source-paired-summary.json",
+      "sha256": "d93af88fb53d46d9fadb2bc82f4bc91d9e95e77f118b270abb9f34628be7cee7",
+      "bytes": 260679
+    },
+    "counts": {
+      "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+      "uniqueReceiptCount": 5,
+      "verifiedReceipts": 5,
+      "qualified": 5,
+      "unqualified": 0,
+      "autonomousVictories": 1,
+      "boundedNonWins": 4,
+      "ceilings": 4,
+      "strictPairs": 2,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    },
+    "diagnostic": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/f2-condition-continuation-diagnostic.json",
+      "sha256": "09f1e19a0c8a9a5cc796800e827251a692f75a7c1633428cd26aec46deab1984",
+      "bytes": 234662
+    }
   },
   "load_composition": {
     "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/load-composition",
@@ -16,16 +49,16 @@
       "nativeCredit": 0,
       "first60commandsUnchanged": true,
       "newPhysicalEffectsAt": [
-        74,
-        91
+        72,
+        77
       ],
       "componentWin": false,
       "componentOperations": 96,
-      "next": "Retain preparation before returning acquired pusher to its terminal goal"
+      "next": "Qualify a controlled gate-to-load transformation from public returns with all actors outside the closing passage; then preserve that acquisition."
     },
-    "prototype_commit": "91a993c01eef3c33a1fb9ea782d7019cf246f5ba",
+    "prototype_commit": "c5b2c74f7e8c434ee746a5820aff7299b7449d29",
     "bundle": "/workspace/scratch/6056ad76b8ab/sic-reprise/sic-load-prototype-91a993c0.bundle",
-    "status": "unpromoted_component_prototype_continuation_working"
+    "status": "component_only_no_native_credit"
   },
   "historical_failure": {
     "game": "SS06",
@@ -53,9 +86,10 @@
     "newIndependentCredit": 0
   },
   "next_actions": [
-    "Establish exact657vsU historicalSS06 provenance and first divergence",
-    "Finish isolated condition/load components, then common union test",
-    "Preserve all20public wins and restore mandatory historical control",
-    "Freeze a newSHA before another96/85comparison"
-  ]
+    "Do not rerun completed session71619; verify five receipts under manifest84720136.",
+    "Qualify F2 service progress and continuation; qualify SS06 material/support identity; qualify F4 gate-to-load effect in isolated components.",
+    "Freeze a single integrated engine SHA and replay all41 public cases with the same96operations/85000ms.",
+    "Run the historical continuity gate with its original per-level ceilings; preserve all20 public mandatory wins."
+  ],
+  "native_processes_running": false
 }

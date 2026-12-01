@@ -2188,6 +2188,72 @@
       "historical_gate_passed": false,
       "new_pair_credit": 0,
       "new_transfer_credit": 0
+    },
+    {
+      "id": "phase04-condition-service-five-case",
+      "type": "sourcepairedcomparisonv1",
+      "candidate": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+      "reference": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/condition-source-paired-summary.json",
+        "sha256": "d93af88fb53d46d9fadb2bc82f4bc91d9e95e77f118b270abb9f34628be7cee7",
+        "bytes": 260679
+      },
+      "manifestSha256": "84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 85000
+      },
+      "qualified_comparisons": 5,
+      "new_candidate_episodes": 5,
+      "reference_receipts_reused_on_shared_subset": 5,
+      "reference_full_panel_is_not_the_five_case_denominator": true,
+      "shared_subset": {
+        "cases": 5,
+        "reference_wins": 1,
+        "candidate_wins": 1
+      },
+      "candidate_counts": {
+        "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+        "uniqueReceiptCount": 5,
+        "verifiedReceipts": 5,
+        "qualified": 5,
+        "unqualified": 0,
+        "autonomousVictories": 1,
+        "boundedNonWins": 4,
+        "ceilings": 4,
+        "strictPairs": 2,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      },
+      "gains": [],
+      "losses": [],
+      "incidents": [],
+      "mandatory_controls_preserved_here": [
+        "f4-resource-first-public-refusal"
+      ],
+      "other_mandatory_controls_not_selected": 19,
+      "promotion": "not_promoted_partial_panel",
+      "composition_change": "Public condition service across family boundaries: move a live passage occupant to recognized safe ground while retaining the holder.",
+      "new_maps": 0,
+      "first_changed_decision": {
+        "cases": [
+          "F2-02-T0-B",
+          "F2-02-T1-B"
+        ],
+        "operation": 18,
+        "reference": "Holder leaves, passage closes, occupant dies, then Undo19.",
+        "candidate": "Select occupant18, move onto safe ground19 with condition retained; owner verifies success.",
+        "remaining_failure": "The native motion-cycle stop discards verified service progress, followed by Reset20; a later experimental battery puts the actor back into the passage38."
+      },
+      "diagnostic": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/f2-condition-continuation-diagnostic.json",
+        "sha256": "09f1e19a0c8a9a5cc796800e827251a692f75a7c1633428cd26aec46deab1984",
+        "bytes": 234662
+      },
+      "new_historical_pair_credit": 0,
+      "new_complete_signature_chains": 0,
+      "new_independent_whole_course_transfer_credit": 0
     }
   ],
   "course_signature_evidence": [],
@@ -2368,7 +2434,7 @@
     "new_autonomous_wins": 0,
     "new_pair_credit": 0,
     "new_course_credit": 0,
-    "next_action": "Correct serialized unknown gate state; replay mandatory and newly won controls; qualify generic experiment continuation and public terminal Undo; freeze new union and guarded full continuity.",
+    "next_action": "Qualify F2 service progress and continuation; qualify SS06 material/support identity; qualify F4 gate-to-load effect in isolated components.",
     "F4_corrected_physical_qualification": {
       "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/f4/local-evidence/reprise-01/f4-corrected-qualification.json",
       "author_win_operations": 21,
@@ -2480,10 +2546,11 @@
       "previous_commit": "e6b98bc8dab058ab925bc3098854da0597ee5398",
       "latest_milestone": "JSON native correction 12/12 verified wins",
       "latest_archive": "SIC-reprise-jalon-03-json-public.tar.xz",
-      "latest_archive_sha256": "1efee249f3aac536372586fe03afdb1484aada25b0e158b7d504172403a6c953"
+      "latest_archive_sha256": "1efee249f3aac536372586fe03afdb1484aada25b0e158b7d504172403a6c953",
+      "last_confirmed_remote_commit": "8caa2bf63f17250e2b8c9320d954e984749e7017"
     }
   },
-  "updated_at": "2026-12-01T04:18:19.783586+00:00",
+  "updated_at": "2026-12-01T04:42:16.983699+00:00",
   "source_registry_location": {
     "commit": "ee8eb680949bb024711566c86ade40de8ecd4e34",
     "branch": "coordination/sic-f2-f5-20261130",
@@ -8920,6 +8987,88 @@
         "undo": 2,
         "reset": 4
       }
+    },
+    {
+      "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+      "role": "isolated_partial_candidate_not_promoted",
+      "campaigns": [
+        {
+          "manifestSha256": "84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de",
+          "comparison": {
+            "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/condition-source-paired-summary.json",
+            "sha256": "d93af88fb53d46d9fadb2bc82f4bc91d9e95e77f118b270abb9f34628be7cee7",
+            "bytes": 260679
+          }
+        }
+      ],
+      "distinctFrozenPhysicalMaps": 5,
+      "declaredDesignIds": 3,
+      "declaredCompositionFamilies": 2,
+      "autonomousEpisodes": 5,
+      "qualifiedEpisodes": 5,
+      "autonomousVictories": 1,
+      "localReplayedStrictPairs": 2,
+      "localCompleteSignatureChains": 0,
+      "coordinationNewF5CreditsGranted": 0,
+      "independentWholeCourseTransfers": 0,
+      "pairs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "proofs": [
+            {
+              "fixture": "f4-resource-first-public-refusal",
+              "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/condition-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "b721d3602dcc0099ba17e6f8a5ab58668031a2376b0cb249be7456336e856bc2",
+              "originalManifestSha256": "84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  9,
+                  40,
+                  53
+                ]
+              },
+              "physicalRevalidationChainHead": "098656f2950b467754f7908b9ed49ab3299d1d4e041b578e5ee722613cde40ab"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-resource-first-public-refusal",
+              "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/condition-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "b721d3602dcc0099ba17e6f8a5ab58668031a2376b0cb249be7456336e856bc2",
+              "originalManifestSha256": "84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  56,
+                  61,
+                  65
+                ]
+              },
+              "physicalRevalidationChainHead": "098656f2950b467754f7908b9ed49ab3299d1d4e041b578e5ee722613cde40ab"
+            }
+          ]
+        }
+      ],
+      "completeChains": [],
+      "newPairKeysComparedWithU": [],
+      "mandatoryWinsStillUnverifiedOnThisSHA": 19,
+      "scope": "Five selected public maps; not a replacement for the complete 41-map U panel."
     }
   ],
   "local_pair_candidates_pending_F5": [
@@ -9079,14 +9228,47 @@
   ],
   "ongoing_phase04": {
     "schema": "sic-phase04-checkpoint-v1",
-    "updated_at": "2026-12-01T04:18:19.783586+00:00",
+    "updated_at": "2026-12-01T04:42:16.983699+00:00",
     "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
     "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
-    "status": "public_components_under_development_no_new_native96_85_campaign",
+    "status": "condition_five_case_complete_components_under_development",
     "condition_service": {
       "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
       "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
-      "first_missing_service": "Move the observed gate occupant to known safe ground while retaining the holder; do not invent a pressure polarity."
+      "first_missing_service": "Preserve the already-verified passage exit as progress in native cycle handling and subsequent cross-family arbitration.",
+      "native_manifest": {
+        "path": "phase04/integration/local-evidence/condition-manifest.json",
+        "sha256": "84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de",
+        "candidate": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+        "cases": 5,
+        "status": "completed",
+        "session": 71619
+      },
+      "code_commit": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+      "evidence_commit": "112e455cefcc83a464c65a34b271d4dc72d2e80b",
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/condition-source-paired-summary.json",
+        "sha256": "d93af88fb53d46d9fadb2bc82f4bc91d9e95e77f118b270abb9f34628be7cee7",
+        "bytes": 260679
+      },
+      "counts": {
+        "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+        "uniqueReceiptCount": 5,
+        "verifiedReceipts": 5,
+        "qualified": 5,
+        "unqualified": 0,
+        "autonomousVictories": 1,
+        "boundedNonWins": 4,
+        "ceilings": 4,
+        "strictPairs": 2,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      },
+      "diagnostic": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/f2-condition-continuation-diagnostic.json",
+        "sha256": "09f1e19a0c8a9a5cc796800e827251a692f75a7c1633428cd26aec46deab1984",
+        "bytes": 234662
+      }
     },
     "load_composition": {
       "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/load-composition",
@@ -9095,16 +9277,16 @@
         "nativeCredit": 0,
         "first60commandsUnchanged": true,
         "newPhysicalEffectsAt": [
-          74,
-          91
+          72,
+          77
         ],
         "componentWin": false,
         "componentOperations": 96,
-        "next": "Retain preparation before returning acquired pusher to its terminal goal"
+        "next": "Qualify a controlled gate-to-load transformation from public returns with all actors outside the closing passage; then preserve that acquisition."
       },
-      "prototype_commit": "91a993c01eef3c33a1fb9ea782d7019cf246f5ba",
+      "prototype_commit": "c5b2c74f7e8c434ee746a5820aff7299b7449d29",
       "bundle": "/workspace/scratch/6056ad76b8ab/sic-reprise/sic-load-prototype-91a993c0.bundle",
-      "status": "unpromoted_component_prototype_continuation_working"
+      "status": "component_only_no_native_credit"
     },
     "historical_failure": {
       "game": "SS06",
@@ -9132,10 +9314,11 @@
       "newIndependentCredit": 0
     },
     "next_actions": [
-      "Establish exact657vsU historicalSS06 provenance and first divergence",
-      "Finish isolated condition/load components, then common union test",
-      "Preserve all20public wins and restore mandatory historical control",
-      "Freeze a newSHA before another96/85comparison"
-    ]
+      "Do not rerun completed session71619; verify five receipts under manifest84720136.",
+      "Qualify F2 service progress and continuation; qualify SS06 material/support identity; qualify F4 gate-to-load effect in isolated components.",
+      "Freeze a single integrated engine SHA and replay all41 public cases with the same96operations/85000ms.",
+      "Run the historical continuity gate with its original per-level ceilings; preserve all20 public mandatory wins."
+    ],
+    "native_processes_running": false
   }
 }

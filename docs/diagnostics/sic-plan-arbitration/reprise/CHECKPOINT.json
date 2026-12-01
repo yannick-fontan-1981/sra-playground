@@ -1,8 +1,8 @@
 {
   "schema": "sic-reprise-root-checkpoint-v3",
-  "updated_at": "2026-12-01T04:18:19.783586+00:00",
+  "updated_at": "2026-12-01T04:42:16.983699+00:00",
   "canonical_registry": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
-  "registry_sha256": "9b5d7ae5f03389d5c2899c078d306f9bed72dc1c8a08e7e2fc4693de8d969238",
+  "registry_sha256": "4a31ccce2699ef39da12c459910a6d58b5ee5bfe3c05558c8b420d28ac8d899c",
   "phase02_status": "complete",
   "phase02_manifest": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
@@ -16,13 +16,13 @@
   },
   "phase03_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/CHECKPOINT.json",
   "native_processes_running": false,
-  "next_action": "Read phase04component checkpoints and integrate qualified patches on isolatedcommoncheckout; alloldnativeprocesses completed. Diagnose sharedSS06 failure without newlossattribution.",
+  "next_action": "Qualify F2 service progress and continuation; qualify SS06 material/support identity; qualify F4 gate-to-load effect in isolated components.",
   "publication": {
     "authorized_checkpoint_branch": "coordination/sic-reprise-20261130",
-    "push_status": "previous_checkpoint_verified",
+    "push_status": "previous_checkpoint_verified_next_condition_checkpoint_prepared",
     "main_merge": false,
     "site_deployment": false,
-    "last_confirmed_remote_commit": "968fd608a17ca5efce184b8be80a7d150d0eeb73"
+    "last_confirmed_remote_commit": "8caa2bf63f17250e2b8c9320d954e984749e7017"
   },
   "official_levels_read": 0,
   "private_reserve_read": false,
@@ -133,5 +133,24 @@
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic/ss06-attested-comparison.json",
     "sha256": "d2c08b1fbcff3f75eda22aeba3a8075af8bdb6d668e2c6d172af0a76a4b4ae24",
     "bytes": 10701
+  },
+  "condition_native_session": 71619,
+  "phase04_condition_summary": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/condition-source-paired-summary.json",
+    "sha256": "d93af88fb53d46d9fadb2bc82f4bc91d9e95e77f118b270abb9f34628be7cee7",
+    "bytes": 260679
+  },
+  "phase04_condition_counts": {
+    "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+    "uniqueReceiptCount": 5,
+    "verifiedReceipts": 5,
+    "qualified": 5,
+    "unqualified": 0,
+    "autonomousVictories": 1,
+    "boundedNonWins": 4,
+    "ceilings": 4,
+    "strictPairs": 2,
+    "completeSignatureChains": 0,
+    "independentWholeCourseTransfers": 0
   }
 }

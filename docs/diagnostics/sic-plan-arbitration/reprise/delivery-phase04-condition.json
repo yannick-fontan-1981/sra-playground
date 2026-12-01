@@ -1,0 +1,10 @@
+{
+  "archive": "SIC-reprise-condition-five-case-public.tar.xz",
+  "bytes": 774712,
+  "sha256": "e732876a71379b4aa0b3f84768096a77a9903530587194e525de7dbaed972c8e",
+  "files": 54,
+  "reserveIncluded": false,
+  "sealedLevelsIncluded": false,
+  "engine": "9047d1f3f9267660bee2f0f99c7ca236d3e75685",
+  "bundlePrerequisite": "0698339ca2dcdfc4f56393d96ed48c52a04379ca"
+}
