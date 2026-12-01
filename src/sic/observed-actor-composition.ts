@@ -4261,6 +4261,9 @@ async function useOpposedPassages(scene:Scene,h:History,o:NativeObservation,rema
       gates:[{cell:encode(proof.gate),control,closedWhenPressed:proof.platformWhenHeld}],
       platforms:[{cell:platform,control,activeWhenPressed:proof.platformWhenHeld}],
       arms:[],trigger:'',controls,capacity:inks.map(()=>0),activeActor:inks.indexOf(scene.active.ink),
+      linkedControls:true,
+      observedTargets:[...new Set([proof.gate,proof.platform].flatMap(cell=>
+        cardinal.map(axis=>encode(next(cell,axis))).filter(site=>floor.has(site))))],
       refuted:new Set(h.opposedRejected??[])};
     h.opposedRoute=await findRelayPlan(model,start,{maxNodes:12000,
       yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal});

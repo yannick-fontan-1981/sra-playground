@@ -315,7 +315,7 @@ function distanceMap(model: RelayModel, start:number) {
 
 
 function relayStances(model:RelayModel){
-  if(model.plate===null)return [];
+  if(model.plate===null||!model.arms.length)return [];
   const templates:{mirror:number;load:number}[]=[];
   const [a,b]=model.arms[0]!;
   for(const [from,to] of [[a!,b!],[b!,a!]] as const) {
