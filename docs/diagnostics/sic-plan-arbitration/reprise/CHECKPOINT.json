@@ -1,8 +1,8 @@
 {
   "schema": "sic-reprise-root-checkpoint-v3",
-  "updated_at": "2026-12-01T02:57:53.873709+00:00",
+  "updated_at": "2026-12-01T03:16:49.357264+00:00",
   "canonical_registry": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
-  "registry_sha256": "ddbbdb6c7ec1359b970199776b63accb8b94a36818fc6b401b826fea6bfadca7",
+  "registry_sha256": "4409d9399cdafbfc779a7fdb925909e1171f5cc5bc0b87a5922e5750a008d57e",
   "phase02_status": "complete",
   "phase02_manifest": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
@@ -16,13 +16,20 @@
   },
   "phase03_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/CHECKPOINT.json",
   "native_processes_running": false,
-  "next_action": "Correct serialized unknown gate state; replay mandatory and newly won controls; qualify generic experiment continuation and public terminal Undo; freeze new union and guarded full continuity.",
+  "next_action": "Measure terminalUndo independently onF2-02-T0-B",
   "publication": {
     "authorized_checkpoint_branch": "coordination/sic-reprise-20261130",
-    "push_status": "preparing",
+    "push_status": "previous_checkpoint_verified",
     "main_merge": false,
-    "site_deployment": false
+    "site_deployment": false,
+    "last_confirmed_remote_commit": "e6b98bc8dab058ab925bc3098854da0597ee5398"
   },
   "official_levels_read": 0,
-  "private_reserve_read": false
+  "private_reserve_read": false,
+  "phase03_status": "isolated_JSON_native_comparison_complete",
+  "phase03_json_summary": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/json-summary.json",
+    "sha256": "e3ae9930326d1c524b8bef7c9fa471bed4dde92559b4535a7acaa48d039c5fc1",
+    "bytes": 107950
+  }
 }

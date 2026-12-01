@@ -1,0 +1,26 @@
+{
+  "schema": "sic-public-json-correction-delivery-v1",
+  "archive": "SIC-reprise-jalon-03-json-public.tar.xz",
+  "bytes": 520808,
+  "sha256": "1efee249f3aac536372586fe03afdb1484aada25b0e158b7d504172403a6c953",
+  "files": 88,
+  "new_native_receipts": 24,
+  "candidate": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+  "candidate_wins": 12,
+  "candidate_qualified": 12,
+  "candidate_incidents": 0,
+  "repaired_baseline_winning_cases": 10,
+  "retained_F4_wins": 2,
+  "budget": {
+    "operations": 96,
+    "active_ms": 85000
+  },
+  "source_bundle": {
+    "file": "sic-json-correction-bac9ee9a.bundle",
+    "sha256": "f929eb6732aedcf8ef40932b5453cc4d79588c150266783b9fd0632a4e9cfcef",
+    "requires": "e6308bba902a7e92f17cad33d83f6de86627a3df"
+  },
+  "official_levels_read": 0,
+  "private_reserve_included": false,
+  "independent_transfer_credit": 0
+}

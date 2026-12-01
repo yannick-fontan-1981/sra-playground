@@ -1,0 +1,2744 @@
+{
+  "schema": "sic-public-summary-v1",
+  "manifestHash": "4d4bc64bbd424af7ff83c48fe945d359c7b818e532688204d51e77bb608de38a",
+  "engines": {
+    "baseline": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+    "candidate": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f"
+  },
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 85000,
+    "source": "User consolidated SIC reprise",
+    "counted": [
+      "direction",
+      "reflection",
+      "selection",
+      "refusal",
+      "no_effect",
+      "undo",
+      "reset"
+    ],
+    "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+  },
+  "inventory": {
+    "generatedAuthorScenarios": 46,
+    "generatedPhysicalMaps": 43,
+    "selectedCases": 12,
+    "selectedPhysicalMaps": 12,
+    "selectedDeclaredCompositionIds": 8,
+    "selectedCompositionFamilies": 7,
+    "compositionCountUnit": "Declared design identifiers and declared families only; F2 templates are one maintain-relay-release family",
+    "newlyAttestedAutonomousCompositions": 0,
+    "selectedAuthorTraces": 12
+  },
+  "counts": {
+    "baseline": {
+      "executed": 12,
+      "qualified": 2,
+      "unqualified": 10,
+      "autonomousVictories": 2,
+      "strictPairs": 3,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    },
+    "candidate": {
+      "executed": 12,
+      "qualified": 12,
+      "unqualified": 0,
+      "autonomousVictories": 12,
+      "strictPairs": 3,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    }
+  },
+  "qualifiedComparisons": 2,
+  "gains": [],
+  "losses": [],
+  "failedMandatoryControls": [],
+  "unverifiedMandatoryControls": [],
+  "promotion": "Not decided by this harness; any mandatory-control lost victory blocks promotion",
+  "pairs": {
+    "baseline": [
+      {
+        "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+        "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+        "game": "SS10",
+        "level": 1,
+        "pair": 6,
+        "proofs": [
+          {
+            "fixture": "f4-local-pairs-compatible",
+            "receipt": "local-evidence/json-receipts/f4-local-pairs-compatible.baseline.json",
+            "receiptSha256": "07102c8f8d141c339dfeacf80ee2b843a759bb069c8d5d8b9ca1c4c2abcd49c3",
+            "witness": {
+              "id": "f4-local-pairs-compatible/baseline",
+              "states": [
+                0,
+                1,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+        "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+        "game": "SS10",
+        "level": 1,
+        "pair": 7,
+        "proofs": [
+          {
+            "fixture": "f4-local-pairs-compatible",
+            "receipt": "local-evidence/json-receipts/f4-local-pairs-compatible.baseline.json",
+            "receiptSha256": "07102c8f8d141c339dfeacf80ee2b843a759bb069c8d5d8b9ca1c4c2abcd49c3",
+            "witness": {
+              "id": "f4-local-pairs-compatible/baseline",
+              "states": [
+                1,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "fixture": "f4-resource-first-public-refusal",
+            "receipt": "local-evidence/json-receipts/f4-resource-first-public-refusal.baseline.json",
+            "receiptSha256": "ba857009db45246809572accd74190a821ba66aa8ee95458e8de03717bb978d2",
+            "witness": {
+              "id": "f4-resource-first-public-refusal/baseline",
+              "states": [
+                9,
+                40,
+                53
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+        "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+        "game": "SS10",
+        "level": 5,
+        "pair": 2,
+        "proofs": [
+          {
+            "fixture": "f4-local-pairs-compatible",
+            "receipt": "local-evidence/json-receipts/f4-local-pairs-compatible.baseline.json",
+            "receiptSha256": "07102c8f8d141c339dfeacf80ee2b843a759bb069c8d5d8b9ca1c4c2abcd49c3",
+            "witness": {
+              "id": "f4-local-pairs-compatible/baseline",
+              "states": [
+                0,
+                4,
+                6
+              ]
+            }
+          },
+          {
+            "fixture": "f4-resource-first-public-refusal",
+            "receipt": "local-evidence/json-receipts/f4-resource-first-public-refusal.baseline.json",
+            "receiptSha256": "ba857009db45246809572accd74190a821ba66aa8ee95458e8de03717bb978d2",
+            "witness": {
+              "id": "f4-resource-first-public-refusal/baseline",
+              "states": [
+                56,
+                61,
+                65
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "candidate": [
+      {
+        "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+        "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+        "game": "SS10",
+        "level": 1,
+        "pair": 6,
+        "proofs": [
+          {
+            "fixture": "f4-local-pairs-compatible",
+            "receipt": "local-evidence/json-receipts/f4-local-pairs-compatible.candidate.json",
+            "receiptSha256": "ab216b856e7800ee37c1871b863080f28779c4cf0de26e6e725a31968832c8c5",
+            "witness": {
+              "id": "f4-local-pairs-compatible/candidate",
+              "states": [
+                0,
+                1,
+                4
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+        "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+        "game": "SS10",
+        "level": 1,
+        "pair": 7,
+        "proofs": [
+          {
+            "fixture": "f4-local-pairs-compatible",
+            "receipt": "local-evidence/json-receipts/f4-local-pairs-compatible.candidate.json",
+            "receiptSha256": "ab216b856e7800ee37c1871b863080f28779c4cf0de26e6e725a31968832c8c5",
+            "witness": {
+              "id": "f4-local-pairs-compatible/candidate",
+              "states": [
+                1,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "fixture": "f4-resource-first-public-refusal",
+            "receipt": "local-evidence/json-receipts/f4-resource-first-public-refusal.candidate.json",
+            "receiptSha256": "e6df346b4aa7c17cb2c0f3f4ffe21812dd55650b431083b28239e1b5deaf0e5c",
+            "witness": {
+              "id": "f4-resource-first-public-refusal/candidate",
+              "states": [
+                9,
+                40,
+                53
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+        "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+        "game": "SS10",
+        "level": 5,
+        "pair": 2,
+        "proofs": [
+          {
+            "fixture": "f4-local-pairs-compatible",
+            "receipt": "local-evidence/json-receipts/f4-local-pairs-compatible.candidate.json",
+            "receiptSha256": "ab216b856e7800ee37c1871b863080f28779c4cf0de26e6e725a31968832c8c5",
+            "witness": {
+              "id": "f4-local-pairs-compatible/candidate",
+              "states": [
+                0,
+                4,
+                6
+              ]
+            }
+          },
+          {
+            "fixture": "f4-resource-first-public-refusal",
+            "receipt": "local-evidence/json-receipts/f4-resource-first-public-refusal.candidate.json",
+            "receiptSha256": "e6df346b4aa7c17cb2c0f3f4ffe21812dd55650b431083b28239e1b5deaf0e5c",
+            "witness": {
+              "id": "f4-resource-first-public-refusal/candidate",
+              "states": [
+                56,
+                61,
+                65
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "completeSignatureChains": {
+    "baseline": [],
+    "candidate": []
+  },
+  "cases": [
+    {
+      "id": "cargo-on-exit",
+      "workstream": "controls",
+      "compositionId": "historical-maintained-control-and-cargo-on-destination",
+      "compositionFamilyId": "historical-maintained-control-and-cargo-on-destination",
+      "templateId": null,
+      "mandatoryControl": true,
+      "physicalMapSha256": "94d89c9ec5cee194bac6df3842f4a7938d8f3c77267fd4b3bb0164976c9558ad",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/cargo-on-exit.baseline.json",
+          "receiptSha256": "b9c603cd444af92efbf6880f7aec7e0dee58a55d3e990b9f5b225c5eba15f53d",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 8,
+          "activeMs": 2605.608843,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "50e27e213a7d6bedd7fb7f79b5af29a40eea4bf4fadfd009f000780ad18ed17b",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 6,
+                  "y": 9
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "d74bc51fa4d7d3828a38631f145e50bedd9d0c16cfa1fca95464a0c0f8b6fb7f",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/cargo-on-exit.candidate.json",
+          "receiptSha256": "5142a7482d1272573a028306d093257b9467946dfb387a71d4a67a5b1ade585e",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 9,
+          "activeMs": 2371.1144159999994,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "421b9363ad41037241b2cb7909ee37b0937298b8c150304983cd54612ab7d7a8",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 6,
+                  "y": 9
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "d74bc51fa4d7d3828a38631f145e50bedd9d0c16cfa1fca95464a0c0f8b6fb7f",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 9,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 2
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "d7cace65f94f48504ec6bcee920bb6b8be5a8ce195fd871ca474fe56a4eda5bf",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 7,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 2388.4241690000013,
+            "externalActiveMs": 2513.3913059999995
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 9,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 2217.3049579999965,
+            "externalActiveMs": 2369.7349989999993
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1:revision:9:frame:d7cace65f94f4850",
+          "family": "sic_observed_actor_composition",
+          "strategy": "test_complete_destination_arrangement",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:e4b277940d3c5cfb80be43a1700d86b0923920530926c82a6d38f771eb56cc87",
+          "strategyObjective": {
+            "strategy": "test_complete_destination_arrangement",
+            "parent": "G_official_completion",
+            "aim": "test complete destination arrangement",
+            "observationRef": "sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1:revision:9:frame:d7cace65f94f4850"
+          },
+          "need": {
+            "kind": "test_complete_destination_arrangement",
+            "scope": "sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1",
+            "subjects": [
+              "destination@2,3",
+              "destination@7,6",
+              "destination@5,8"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+            "id": "sic-need:e4b277940d3c5cfb80be43a1700d86b0923920530926c82a6d38f771eb56cc87",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1:revision:9:frame:d7cace65f94f4850",
+              "sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1:revision:3:frame:a1224ce1a0c9ec22",
+              "sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1:revision:4:frame:b9890271f5c5d76e",
+              "sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1:revision:5:frame:fdd90c0be84a8481",
+              "sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1:revision:6:frame:4b9a8f2fe5e7a540"
+            ]
+          },
+          "observationRef": "sra-v6-ec00275e-a235-4272-8158-a0e396b22c00:epoch:1:revision:9:frame:d7cace65f94f4850",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION2",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION2",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "WIN",
+          "levelsCompleted": 1,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "epistemic-same-glyph-receiver:0:identity:0",
+      "workstream": "F3",
+      "compositionId": "epistemic-same-glyph-receiver",
+      "compositionFamilyId": "epistemic-same-glyph-receiver",
+      "templateId": null,
+      "mandatoryControl": true,
+      "physicalMapSha256": "d08419df5fe48cc7f91756c8bcc0e221ffc8a29f517df96b2ebef7e31f3b56cd",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/epistemic-same-glyph-receiver:0:identity:0.baseline.json",
+          "receiptSha256": "dbe08e328eda8a7ee64476c5bc544ebbf6f79f9c6dbb136001cc3b55d23c9475",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 12,
+          "activeMs": 2739.5376570000008,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "5200496cd84dba0d849341b0f2fa286f995fd4c7f4a91c043c53a3477b2007df",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 15
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "6a45cfc614a6052ef922d657104e2e16a23329647bb3555814c7c8728742a0fc",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/epistemic-same-glyph-receiver:0:identity:0.candidate.json",
+          "receiptSha256": "97aa4101db91f5f1d0436f23c5745381f27b4652467720415be966a301b1ea32",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 22,
+          "activeMs": 4974.222238000002,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "27bb408f84842e1b74c21faa23f37aa29c4de66b9e0fe61c4f2dc82a22bb3219",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 15
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "6a45cfc614a6052ef922d657104e2e16a23329647bb3555814c7c8728742a0fc",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 13,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 4
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "f406d67c50cc22c211d90127dca1995c3e6f87d3a10744b40f1c3b91437cdeb2",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 11,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 2396.5276610000014,
+            "externalActiveMs": 2547.2097510000003
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 22,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 4656.68380600001,
+            "externalActiveMs": 4972.233787000001
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1:revision:13:frame:f406d67c50cc22c2",
+          "family": "sic_observed_actor_composition",
+          "strategy": "test_complete_destination_arrangement",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:b584f0e3afe1a5e8cb667c88a80ac8b1c7fa7428e36d9a5415de1d300b9928de",
+          "strategyObjective": {
+            "strategy": "test_complete_destination_arrangement",
+            "parent": "G_official_completion",
+            "aim": "test complete destination arrangement",
+            "observationRef": "sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1:revision:13:frame:f406d67c50cc22c2"
+          },
+          "need": {
+            "kind": "test_complete_destination_arrangement",
+            "scope": "sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1",
+            "subjects": [
+              "destination@10,4",
+              "destination@4,10",
+              "destination@4,13",
+              "destination@4,16"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+            "id": "sic-need:b584f0e3afe1a5e8cb667c88a80ac8b1c7fa7428e36d9a5415de1d300b9928de",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1:revision:13:frame:f406d67c50cc22c2",
+              "sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1:revision:2:frame:fbec1d9f03a0f3de",
+              "sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1:revision:3:frame:b6a5498e7599bd49",
+              "sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1:revision:4:frame:b5c6dc187c33cf24",
+              "sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1:revision:5:frame:1bda531b18208225"
+            ]
+          },
+          "observationRef": "sra-v6-791e6663-1f2b-40f0-a351-a936b0472ce2:epoch:1:revision:13:frame:f406d67c50cc22c2",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION4",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION4",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "f3-goal-control-0-s0-identity",
+      "workstream": "F3",
+      "compositionId": "goal-and-control-polarity",
+      "compositionFamilyId": "goal-and-control-polarity",
+      "templateId": null,
+      "mandatoryControl": true,
+      "physicalMapSha256": "a92a0d019b1c2315c7aaabcd111a388e859c31e8b407fa65ea0d9f5832fb5792",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/f3-goal-control-0-s0-identity.baseline.json",
+          "receiptSha256": "d2760cbd319fe2ae09c3da5a7c9bc36177687acf9716702c3873a7f3a523111a",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 10,
+          "activeMs": 2689.8982570000007,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "d66970147e95e2c1d3d41bc0554560e4e273f5cd921e2d8ca4ca0405fc338939",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 9
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "6e954cfd143c58f633cc3e45cedbe0ab54f8b5d7756b52a77efc77bfd5a1e8d8",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/f3-goal-control-0-s0-identity.candidate.json",
+          "receiptSha256": "aab1be84f628d09ee3d913f647c6ead80b3b9ccf0cb1f5e0340f67a5303f99ff",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 13,
+          "activeMs": 3482.111292999998,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "2d3a0916fe60777f2129611608603c45859639069da3e360b2092dd4637dc69f",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 9
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "6e954cfd143c58f633cc3e45cedbe0ab54f8b5d7756b52a77efc77bfd5a1e8d8",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 11,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 4
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "25b3c592ca43d910cf9a4a8af49474af98a6ff485040ec56e8956e8342354803",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 9,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 2342.092787,
+            "externalActiveMs": 2478.426367
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 13,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 3289.671178000003,
+            "externalActiveMs": 3480.4277250000014
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:11:frame:25b3c592ca43d910",
+          "family": "sic_observed_actor_composition",
+          "strategy": "test_complete_destination_arrangement",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:2c38d5513837c4df5c2c56ee43e7943ad048f33d76ec9472e8148cec765eb396",
+          "strategyObjective": {
+            "strategy": "test_complete_destination_arrangement",
+            "parent": "G_official_completion",
+            "aim": "test complete destination arrangement",
+            "observationRef": "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:11:frame:25b3c592ca43d910"
+          },
+          "need": {
+            "kind": "test_complete_destination_arrangement",
+            "scope": "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1",
+            "subjects": [
+              "destination@6,5",
+              "destination@3,8",
+              "destination@3,11"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+            "id": "sic-need:2c38d5513837c4df5c2c56ee43e7943ad048f33d76ec9472e8148cec765eb396",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:11:frame:25b3c592ca43d910",
+              "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:2:frame:551c7093f9f92f23",
+              "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:3:frame:5a7b93380c35bab0",
+              "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:4:frame:1078f8036e5302bf",
+              "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:5:frame:a0009fcab2373ee4",
+              "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:8:frame:993270841ffa83ad",
+              "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:6:frame:d4d5920c82c05caf"
+            ]
+          },
+          "observationRef": "sra-v6-95a84c73-249d-4dd0-922d-e9a979613a16:epoch:1:revision:11:frame:25b3c592ca43d910",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION4",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION4",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "f3-goal-control-1-s0-identity",
+      "workstream": "F3",
+      "compositionId": "goal-and-control-polarity",
+      "compositionFamilyId": "goal-and-control-polarity",
+      "templateId": null,
+      "mandatoryControl": true,
+      "physicalMapSha256": "8da3d7950a6c56f03e2a3ffea6278cd391b827e1ecd83e5cd1aaceee999b1d51",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/f3-goal-control-1-s0-identity.baseline.json",
+          "receiptSha256": "06adb781130a9c70d69465db63de6b0de643922ce874250d1abbba06a8a1504d",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 24,
+          "activeMs": 5754.051274000005,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "d7307d301706bb120645413791055b114583d83c2eb36f8e40dbb0f27ccc75e1",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 18
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "ba52d9869d0d4dcbceab13470654bf69ff93563755bd640ada2e48b1d0218746",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/f3-goal-control-1-s0-identity.candidate.json",
+          "receiptSha256": "40d0cd42c06fb90664ef9cf306ec0ca95c32db78acd00eebaca95d3e3e2d96cb",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 65,
+          "activeMs": 16523.663174,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "933fcb5fb01625b97b2cde1ba866fc5d91117c0e592fbc62359e17d997f8e123",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 18
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "ba52d9869d0d4dcbceab13470654bf69ff93563755bd640ada2e48b1d0218746",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 25,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 4
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "50ac5b6d0f43f7af5958a07cbf7b6556f070e9dfee8dfc5e54a7feeaa98c1429",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 23,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 5155.799376999983,
+            "externalActiveMs": 5514.9712320000035
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 65,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 15396.18925000003,
+            "externalActiveMs": 16517.615699999995
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:25:frame:50ac5b6d0f43f7af",
+          "family": "sic_observed_actor_composition",
+          "strategy": "test_complete_destination_arrangement",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:f1e56eaef67bfaff515cd9c07f583cb55b5998d4501eccc075a143f1532f9fca",
+          "strategyObjective": {
+            "strategy": "test_complete_destination_arrangement",
+            "parent": "G_official_completion",
+            "aim": "test complete destination arrangement",
+            "observationRef": "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:25:frame:50ac5b6d0f43f7af"
+          },
+          "need": {
+            "kind": "test_complete_destination_arrangement",
+            "scope": "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1",
+            "subjects": [
+              "destination@6,5",
+              "destination@3,8",
+              "destination@3,11"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+            "id": "sic-need:f1e56eaef67bfaff515cd9c07f583cb55b5998d4501eccc075a143f1532f9fca",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:25:frame:50ac5b6d0f43f7af",
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:2:frame:efb57238bf28be65",
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:3:frame:1f834ce0ebbcdbe2",
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:4:frame:3ec606014d6d3ca4",
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:5:frame:1f8f9394eff76a91",
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:8:frame:2eca0659f17dbc60",
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:20:frame:7a9725602e4871fb",
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:22:frame:564b44ffa89ee9b2",
+              "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:17:frame:d96601c23f9cd592"
+            ]
+          },
+          "observationRef": "sra-v6-291401b2-1c9b-4690-ac24-bae5c5cffb41:epoch:1:revision:25:frame:50ac5b6d0f43f7af",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION4",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION4",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "F2-04-T0-B",
+      "workstream": "F2",
+      "compositionId": "F2-04",
+      "compositionFamilyId": "F2-maintenance-relay-release",
+      "templateId": "F2-04",
+      "mandatoryControl": true,
+      "physicalMapSha256": "1e73b78f67a9bb848c2354149286afe7e04755647d057693539a529b9784e46c",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/F2-04-T0-B.baseline.json",
+          "receiptSha256": "5b018b0c6e91f9204bb218d134cc40d378bcf8b6922e8a096b63aeb39d5dfb4e",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 25,
+          "activeMs": 9145.263989,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "45b09a0064511e049a8a916def5279aeb12fa4af964ac9060d8a0294cd73ebdb",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 2,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 30,
+                  "y": 12
+                }
+              },
+              "reference": {
+                "id": 3
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "008497349d71578a2d0535e1a6bddc3ca0241bc007083160213c60edc5f894dd",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/F2-04-T0-B.candidate.json",
+          "receiptSha256": "fc9568c14a0cb78bf5177c1d3f69a2671e73bf92d1d48744263b721d364fd6eb",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 32,
+          "activeMs": 10332.946394999992,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "65cfb28c692f0e0da3513288feec458f1f474702eb35082d199a190ec4cb0e4b",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 2,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 30,
+                  "y": 12
+                }
+              },
+              "reference": {
+                "id": 3
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "008497349d71578a2d0535e1a6bddc3ca0241bc007083160213c60edc5f894dd",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 26,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 4
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "6b3541b00b9685dbee8c04165f3989814d248921355f73b101fa1e633b421479",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 24,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 8595.140195999968,
+            "externalActiveMs": 9019.698992999998
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 32,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 9850.410745000067,
+            "externalActiveMs": 10330.352176
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-ae71e116-ddce-4446-8603-2e5a932550bf:epoch:1:revision:26:frame:6b3541b00b9685db",
+          "family": "sic_observed_actor_composition",
+          "strategy": "bring_actor_to_unoccupied_destination",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:3ce5fc47f3dc1733ab4f0a6e3264e42de874d0d4f6c6a98dfed172c45fd6e25b",
+          "strategyObjective": {
+            "strategy": "bring_actor_to_unoccupied_destination",
+            "parent": "G_official_completion",
+            "aim": "bring actor to unoccupied destination",
+            "observationRef": "sra-v6-ae71e116-ddce-4446-8603-2e5a932550bf:epoch:1:revision:26:frame:6b3541b00b9685db"
+          },
+          "need": {
+            "kind": "bring_actor_to_unoccupied_destination",
+            "scope": "sra-v6-ae71e116-ddce-4446-8603-2e5a932550bf:epoch:1",
+            "subjects": [
+              "6"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_the_predicted_actor_or_interaction",
+            "id": "sic-need:3ce5fc47f3dc1733ab4f0a6e3264e42de874d0d4f6c6a98dfed172c45fd6e25b",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-ae71e116-ddce-4446-8603-2e5a932550bf:epoch:1:revision:26:frame:6b3541b00b9685db",
+              "sra-v6-ae71e116-ddce-4446-8603-2e5a932550bf:epoch:1:revision:23:frame:c665cc09977a9246",
+              "sra-v6-ae71e116-ddce-4446-8603-2e5a932550bf:epoch:1:revision:24:frame:6a7be464361556cc",
+              "sra-v6-ae71e116-ddce-4446-8603-2e5a932550bf:epoch:1:revision:25:frame:3c7f1dc809888e29"
+            ]
+          },
+          "observationRef": "sra-v6-ae71e116-ddce-4446-8603-2e5a932550bf:epoch:1:revision:26:frame:6b3541b00b9685db",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION4",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION4",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "F2-05-T0-B",
+      "workstream": "F2",
+      "compositionId": "F2-05",
+      "compositionFamilyId": "F2-maintenance-relay-release",
+      "templateId": "F2-05",
+      "mandatoryControl": true,
+      "physicalMapSha256": "76796bbf09c5cc783ca5af9a6aab3cde94643c5e073ac39a8e187b8649e9a53b",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/F2-05-T0-B.baseline.json",
+          "receiptSha256": "b0b197b615e200094370a9558f3eedc1aa3abd45f7c964a9e8b4c29316e90a81",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 10,
+          "activeMs": 2521.4109120000066,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "316b84279a88a126c40581a0ef93245a5530a239cbe73b9c8453cc745223df06",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 4
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "e8da12d6e00ab61fcc8ed5087bb03d77d4180c8e61f51569fa45271e1d663219",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/F2-05-T0-B.candidate.json",
+          "receiptSha256": "225dff290592eaac3565a44f31500b9b4c94dbd1f9f7adee348ae2a0d1811d2e",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 12,
+          "activeMs": 3024.5211819999968,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "697f7e40c8990766dda864183cc7e5d292eec8a301ed912da63d80192ca71c89",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 4
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "e8da12d6e00ab61fcc8ed5087bb03d77d4180c8e61f51569fa45271e1d663219",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 11,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 6,
+          "data": {
+            "x": 12,
+            "y": 9
+          }
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "fd5615f3ff8bbb07c8b45a8ef64a87c4b7d27500d4f6e436b4db2bec667163d5",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 9,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 2254.0388380000004,
+            "externalActiveMs": 2390.6601650000084
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 12,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 2843.1825480000125,
+            "externalActiveMs": 3022.838776000004
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:11:frame:fd5615f3ff8bbb07",
+          "family": "sic_observed_actor_composition",
+          "strategy": "test_complete_destination_arrangement",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:e6bc53e53ef1b55a6f5ff5da126383c5a7e865671abea55de51f0d45b3a48585",
+          "strategyObjective": {
+            "strategy": "test_complete_destination_arrangement",
+            "parent": "G_official_completion",
+            "aim": "test complete destination arrangement",
+            "observationRef": "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:11:frame:fd5615f3ff8bbb07"
+          },
+          "need": {
+            "kind": "test_complete_destination_arrangement",
+            "scope": "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1",
+            "subjects": [
+              "destination@4,2",
+              "destination@11,8",
+              "destination@15,16"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+            "id": "sic-need:e6bc53e53ef1b55a6f5ff5da126383c5a7e865671abea55de51f0d45b3a48585",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:11:frame:fd5615f3ff8bbb07",
+              "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:3:frame:0241a49fff0b9db0",
+              "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:7:frame:5542e1f7fc2bde92",
+              "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:8:frame:b0c31f829ddfc107",
+              "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:4:frame:b1f996335b8ad182",
+              "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:6:frame:4e8fc8e185c9d9c7",
+              "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:9:frame:4ae1d5a7c8468e7e"
+            ]
+          },
+          "observationRef": "sra-v6-5bc83ffc-a711-4b73-b9df-348367dc4009:epoch:1:revision:11:frame:fd5615f3ff8bbb07",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 12,
+              "y": 9
+            }
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION6",
+              "data": {
+                "x": 12,
+                "y": 9
+              }
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "F2-04-T1-B",
+      "workstream": "F2",
+      "compositionId": "F2-04",
+      "compositionFamilyId": "F2-maintenance-relay-release",
+      "templateId": "F2-04",
+      "mandatoryControl": true,
+      "physicalMapSha256": "9e32b4c0bdb757567a063e3bdd2a8bda309937bacb8c9332c817602e6c838741",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/F2-04-T1-B.baseline.json",
+          "receiptSha256": "6df0c45f7b92c32bdb09b098e7f56939b38b39f1be6e906f923c6bca39ac1b78",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 25,
+          "activeMs": 9067.177640999987,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "356fe4a9ea36df0326930deccb6be3307171e41535455bee1fa2ad8a1d0269bb",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 2,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 33,
+                  "y": 15
+                }
+              },
+              "reference": {
+                "id": 3
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "7aaa7732ccec92baaed7ea9e50a4632d9546cd09924eb55f640c10651daf631c",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/F2-04-T1-B.candidate.json",
+          "receiptSha256": "210ebcddd5f3a7b9e15b7eb929c835add3b6ca136c982c9bdc045368cf70cc6c",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 32,
+          "activeMs": 10211.567515000002,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "5ff0eafcc9c2f056dc053a884eedb76b38a48ac07414cdea9957770ec3d2bbc6",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 2,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 33,
+                  "y": 15
+                }
+              },
+              "reference": {
+                "id": 3
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "7aaa7732ccec92baaed7ea9e50a4632d9546cd09924eb55f640c10651daf631c",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 26,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 4
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "050cf60de40d640cf6b6ae45c6208e52494cf8863805dbba4932d094e8b14365",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 24,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 8591.813756000001,
+            "externalActiveMs": 8949.383248999991
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 32,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 9736.470664999957,
+            "externalActiveMs": 10208.911804999996
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-14c2f53c-9cfa-4794-a3c9-b4928fd58af9:epoch:1:revision:26:frame:050cf60de40d640c",
+          "family": "sic_observed_actor_composition",
+          "strategy": "bring_actor_to_unoccupied_destination",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:bf4a1b5c14ae71ae3aed000b7fb3bd4b86bde506da3aab13cbfc5667c5a43434",
+          "strategyObjective": {
+            "strategy": "bring_actor_to_unoccupied_destination",
+            "parent": "G_official_completion",
+            "aim": "bring actor to unoccupied destination",
+            "observationRef": "sra-v6-14c2f53c-9cfa-4794-a3c9-b4928fd58af9:epoch:1:revision:26:frame:050cf60de40d640c"
+          },
+          "need": {
+            "kind": "bring_actor_to_unoccupied_destination",
+            "scope": "sra-v6-14c2f53c-9cfa-4794-a3c9-b4928fd58af9:epoch:1",
+            "subjects": [
+              "6"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_the_predicted_actor_or_interaction",
+            "id": "sic-need:bf4a1b5c14ae71ae3aed000b7fb3bd4b86bde506da3aab13cbfc5667c5a43434",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-14c2f53c-9cfa-4794-a3c9-b4928fd58af9:epoch:1:revision:26:frame:050cf60de40d640c",
+              "sra-v6-14c2f53c-9cfa-4794-a3c9-b4928fd58af9:epoch:1:revision:23:frame:3081e3f415583e1f",
+              "sra-v6-14c2f53c-9cfa-4794-a3c9-b4928fd58af9:epoch:1:revision:24:frame:09011d82d6618ffc",
+              "sra-v6-14c2f53c-9cfa-4794-a3c9-b4928fd58af9:epoch:1:revision:25:frame:3b35d35070a490e9"
+            ]
+          },
+          "observationRef": "sra-v6-14c2f53c-9cfa-4794-a3c9-b4928fd58af9:epoch:1:revision:26:frame:050cf60de40d640c",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION4",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION4",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "F2-05-T1-B",
+      "workstream": "F2",
+      "compositionId": "F2-05",
+      "compositionFamilyId": "F2-maintenance-relay-release",
+      "templateId": "F2-05",
+      "mandatoryControl": true,
+      "physicalMapSha256": "fd9d3e1812497f06971d999ac599639eb06829f9ece19a34f709aa49b9f9f016",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/F2-05-T1-B.baseline.json",
+          "receiptSha256": "c87ec305f05e9fde09deaeeef781e81d92a94a351f2b2aba9f424f20a62cfee2",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 10,
+          "activeMs": 2603.8285900000046,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "fc3a540e7689ba81177d2ae6dcf48d0571027a59af15f6abbb56a356ccb2e424",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 4
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "0c1e75816536bbdd0992001d38888426d02aac230c0f446218b254422e7612a0",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/F2-05-T1-B.candidate.json",
+          "receiptSha256": "c14d9f31d202a627a7ef6b25f95d8f264d8e43ad480169587607cc3f2180be84",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 12,
+          "activeMs": 3102.466701000012,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "752b7bd2ba57ab092da04652987f2bc2f830fcf21ab06cc85de3c19e4491f3f5",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 4
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "0c1e75816536bbdd0992001d38888426d02aac230c0f446218b254422e7612a0",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 11,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 6,
+          "data": {
+            "x": 15,
+            "y": 12
+          }
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "912b712a32db6e62d51bd3efce734fe8cfa28b3080c09d43b1cdbb27176bbd13",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 9,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 2296.6374340000057,
+            "externalActiveMs": 2453.1176070000074
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 12,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 2896.8559849999992,
+            "externalActiveMs": 3100.687861000013
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:11:frame:912b712a32db6e62",
+          "family": "sic_observed_actor_composition",
+          "strategy": "test_complete_destination_arrangement",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:035e1dc9f4377081f10fff85679b99d31e5ed47a2f26a2d6c1aedf02d09518e6",
+          "strategyObjective": {
+            "strategy": "test_complete_destination_arrangement",
+            "parent": "G_official_completion",
+            "aim": "test complete destination arrangement",
+            "observationRef": "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:11:frame:912b712a32db6e62"
+          },
+          "need": {
+            "kind": "test_complete_destination_arrangement",
+            "scope": "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1",
+            "subjects": [
+              "destination@5,3",
+              "destination@12,9",
+              "destination@16,17"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+            "id": "sic-need:035e1dc9f4377081f10fff85679b99d31e5ed47a2f26a2d6c1aedf02d09518e6",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:11:frame:912b712a32db6e62",
+              "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:3:frame:227a1789fac55244",
+              "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:7:frame:822bced5eaf5dbaf",
+              "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:8:frame:cba4e52b7bae145f",
+              "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:4:frame:9ea9e93f27f26ce5",
+              "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:6:frame:8a1d03efdcb1d9c7",
+              "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:9:frame:7466427adad9a46b"
+            ]
+          },
+          "observationRef": "sra-v6-76de8d6a-dd1e-4a99-843c-6a9e6188775c:epoch:1:revision:11:frame:912b712a32db6e62",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 15,
+              "y": 12
+            }
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION6",
+              "data": {
+                "x": 15,
+                "y": 12
+              }
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "epistemic-reaction-refutes-generalization:0:identity:0",
+      "workstream": "F3",
+      "compositionId": "epistemic-reaction-refutes-generalization",
+      "compositionFamilyId": "epistemic-reaction-refutes-generalization",
+      "templateId": null,
+      "mandatoryControl": true,
+      "physicalMapSha256": "e0641a9aa3c3c8de15aa13a9e2f5f6cea8c72699a9cc10bc000ec9f7c7cf7010",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/epistemic-reaction-refutes-generalization:0:identity:0.baseline.json",
+          "receiptSha256": "36caa0827431fbd43fec45381f4eaba6be93399d7835aa9d27ab5079186b6388",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 38,
+          "activeMs": 7903.49066000001,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "a4c2311f6b0e8a1802c248eca5222fb084895cfc701c542c4bf9a028b3713d5b",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 12
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "cbad7b4736c22bb9101eaa9f71c4b981166a389f1322f7218f38146f1835a8d0",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/epistemic-reaction-refutes-generalization:0:identity:0.candidate.json",
+          "receiptSha256": "faa98563a727340cb0b51fb4d2e24791f92a24817290d597268c641893c027c5",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 39,
+          "activeMs": 8185.788880000007,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "e7543c88815ab8fd093b48ec78642bfc9baa38039cbd8b44b295c3f9ed5ee8fb",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 12
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "cbad7b4736c22bb9101eaa9f71c4b981166a389f1322f7218f38146f1835a8d0",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 39,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 3
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "6a51034069cd8fafe338b65d6345ece578752a0a4c85ebe5a8ce84d2f13a940a",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 37,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 7093.316696000004,
+            "externalActiveMs": 7682.245641999994
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 39,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 7540.09807199992,
+            "externalActiveMs": 8183.504310000018
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:39:frame:6a51034069cd8faf",
+          "family": "sic_observed_actor_composition",
+          "strategy": "test_complete_destination_arrangement",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:c636422c1a527729b8df78804dd2930ae4d8302640118f416355c806723237a5",
+          "strategyObjective": {
+            "strategy": "test_complete_destination_arrangement",
+            "parent": "G_official_completion",
+            "aim": "test complete destination arrangement",
+            "observationRef": "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:39:frame:6a51034069cd8faf"
+          },
+          "need": {
+            "kind": "test_complete_destination_arrangement",
+            "scope": "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1",
+            "subjects": [
+              "destination@1,8",
+              "destination@4,11",
+              "destination@4,14",
+              "destination@4,17"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+            "id": "sic-need:c636422c1a527729b8df78804dd2930ae4d8302640118f416355c806723237a5",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:39:frame:6a51034069cd8faf",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:2:frame:b31e0032ee6fde6a",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:3:frame:5434923bd88bc1aa",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:4:frame:321d58f01fa2c5d6",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:5:frame:e920fe860d4aeeac",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:12:frame:b75131e50245cb6e",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:15:frame:d2f284a304943966",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:6:frame:364f49d0fa12147a",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:9:frame:7584d4f920d8aa9c",
+              "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:31:frame:4e31027b4a0e992a"
+            ]
+          },
+          "observationRef": "sra-v6-a2f14364-298f-4b15-b9fc-c9d1720f4c45:epoch:1:revision:39:frame:6a51034069cd8faf",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION3",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION3",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "WIN",
+          "levelsCompleted": 1,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "epistemic-reaction-refutes-generalization:0:identity:1",
+      "workstream": "F3",
+      "compositionId": "epistemic-reaction-refutes-generalization",
+      "compositionFamilyId": "epistemic-reaction-refutes-generalization",
+      "templateId": null,
+      "mandatoryControl": true,
+      "physicalMapSha256": "abc8da513af1b4c348d0a6a8c69f7432ef99ce63eab2119645c846589f0335ff",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/epistemic-reaction-refutes-generalization:0:identity:1.baseline.json",
+          "receiptSha256": "2c8207fce4077dc532516cbd26430b47b0623d9475023f87683baa2eb229b644",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "unqualified",
+            "qualified": false,
+            "reason": "unknown_stop_or_execution_incident",
+            "nativeStopReason": "native_error",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 38,
+          "activeMs": 8097.150984000007,
+          "stopReason": "native_error",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "a98f18ae8f41cd47dbeef679c38b638d1c27a6ae1e287ee57976e7a64704e182",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 12
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "5c7ff3773ab89c98de3527b1432f2319a2616500dca6fddc97e5f109f5a8ab5b",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/epistemic-reaction-refutes-generalization:0:identity:1.candidate.json",
+          "receiptSha256": "1df9e31d1dde4077e33667bc8c69711ea40571b1735b8ede385a6516cc1bd59f",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 39,
+          "activeMs": 8307.220409000001,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "243b8bf095a1c310801f16d594f5a245be02ca0ccc4fe5d65aad705f78468479",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 9,
+                  "y": 12
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "5c7ff3773ab89c98de3527b1432f2319a2616500dca6fddc97e5f109f5a8ab5b",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 39,
+        "baselineCommand": null,
+        "candidateCommand": {
+          "id": 3
+        },
+        "baselinePublicBefore": null,
+        "candidatePublicBefore": "028fb66abfb3d251346673cca830c9febeae060e685527f4944c7a469ff8d214",
+        "samePublicPredecessor": false,
+        "baselineStopReason": "native_error",
+        "candidateStopReason": "target_levels_completed",
+        "baselineNativeStop": {
+          "hostReason": "native_error",
+          "nativeStatus": "error",
+          "nativeMessage": "Native state requires explicit JSON values Start a new reasoning session to continue.",
+          "nativeReason": null,
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 37,
+            "kind": "action",
+            "reason": null,
+            "nativeActiveMs": 7408.880468999937,
+            "externalActiveMs": 7911.442512999987
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeReturn": {
+            "type": "advance",
+            "sequence": 39,
+            "kind": "stopped",
+            "reason": "target_levels_completed",
+            "nativeActiveMs": 7760.888512999812,
+            "externalActiveMs": 8305.005182000023
+          }
+        },
+        "baselinePlan": null,
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:39:frame:028fb66abfb3d251",
+          "family": "sic_observed_actor_composition",
+          "strategy": "test_complete_destination_arrangement",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "actor-composition:sic-need:2f0f42b397bf3694c21ae8fff748fc4b9aa66b3d15cc29316a90e532cc0efdab",
+          "strategyObjective": {
+            "strategy": "test_complete_destination_arrangement",
+            "parent": "G_official_completion",
+            "aim": "test complete destination arrangement",
+            "observationRef": "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:39:frame:028fb66abfb3d251"
+          },
+          "need": {
+            "kind": "test_complete_destination_arrangement",
+            "scope": "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1",
+            "subjects": [
+              "destination@1,8",
+              "destination@4,11",
+              "destination@4,14",
+              "destination@4,17"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "observe_all_matching_destinations_occupied_together_and_check_official_outcome",
+            "id": "sic-need:2f0f42b397bf3694c21ae8fff748fc4b9aa66b3d15cc29316a90e532cc0efdab",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:39:frame:028fb66abfb3d251",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:2:frame:9277d994a7b6f7b5",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:3:frame:651f69dce1aa2859",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:4:frame:e4cc4650006b67a8",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:5:frame:314e030c77126de8",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:12:frame:dbd90d63c23cbd9b",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:15:frame:b4b49f8d69f81b8f",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:6:frame:342c81a39ca19082",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:9:frame:5b3432aa8b65ac07",
+              "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:33:frame:fe458860c29c620a"
+            ]
+          },
+          "observationRef": "sra-v6-19fdc6ae-8c98-47f7-8b6b-1e9c36d2a63e:epoch:1:revision:39:frame:028fb66abfb3d251",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION3",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION3",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": null,
+        "candidateReturn": {
+          "state": "WIN",
+          "levelsCompleted": 1,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    },
+    {
+      "id": "f4-local-pairs-compatible",
+      "workstream": "F4",
+      "compositionId": "held_access_and_terminal_compatibility",
+      "compositionFamilyId": "held_access_and_terminal_compatibility",
+      "templateId": null,
+      "mandatoryControl": true,
+      "physicalMapSha256": "0179dfb2e6bc5e6efe53af72a756bdb3874d20d51fe28173a9a80a6b7cbcb1e4",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/f4-local-pairs-compatible.baseline.json",
+          "receiptSha256": "07102c8f8d141c339dfeacf80ee2b843a759bb069c8d5d8b9ca1c4c2abcd49c3",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 18,
+          "activeMs": 4063.9120059999987,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae",
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-local-pairs-compatible/baseline",
+                  "states": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "id": "f4-local-pairs-compatible/baseline",
+                  "states": [
+                    1,
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-local-pairs-compatible/baseline",
+                  "states": [
+                    0,
+                    4,
+                    6
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 21,
+                  "y": 30
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "e9d4aea066d95ac13aede943c3d9fa921dcc2a597d3280a1c8f0ae5800888a12",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/f4-local-pairs-compatible.candidate.json",
+          "receiptSha256": "ab216b856e7800ee37c1871b863080f28779c4cf0de26e6e725a31968832c8c5",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 18,
+          "activeMs": 3972.2878330000094,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae",
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    1,
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    0,
+                    4,
+                    6
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 21,
+                  "y": 30
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "e9d4aea066d95ac13aede943c3d9fa921dcc2a597d3280a1c8f0ae5800888a12",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": null
+    },
+    {
+      "id": "f4-resource-first-public-refusal",
+      "workstream": "F4",
+      "compositionId": "prepared_access_cargo_and_terminal_access",
+      "compositionFamilyId": "prepared_access_cargo_and_terminal_access",
+      "templateId": null,
+      "mandatoryControl": true,
+      "physicalMapSha256": "d521021fd1f20550c899be98a842c963b48eccc54bddf73c686c71ac858e26ef",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/f4-resource-first-public-refusal.baseline.json",
+          "receiptSha256": "ba857009db45246809572accd74190a821ba66aa8ee95458e8de03717bb978d2",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 69,
+          "activeMs": 14800.899482000008,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "098656f2950b467754f7908b9ed49ab3299d1d4e041b578e5ee722613cde40ab",
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-resource-first-public-refusal/baseline",
+                  "states": [
+                    9,
+                    40,
+                    53
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-resource-first-public-refusal/baseline",
+                  "states": [
+                    56,
+                    61,
+                    65
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 2,
+              "previous": {
+                "id": 4
+              },
+              "reference": {
+                "id": 6,
+                "data": {
+                  "x": 24,
+                  "y": 27
+                }
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "b01dff286bd342293312d5050f85943f15fdbc0976f9d02369fa8ac8453be5d9",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/json-receipts/f4-resource-first-public-refusal.candidate.json",
+          "receiptSha256": "e6df346b4aa7c17cb2c0f3f4ffe21812dd55650b431083b28239e1b5deaf0e5c",
+          "engine": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 69,
+          "activeMs": 15297.05114299999,
+          "stopReason": "target_levels_completed",
+          "undo": 0,
+          "reset": 0,
+          "independentlyReplayedChainHead": "098656f2950b467754f7908b9ed49ab3299d1d4e041b578e5ee722613cde40ab",
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-resource-first-public-refusal/candidate",
+                  "states": [
+                    9,
+                    40,
+                    53
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-resource-first-public-refusal/candidate",
+                  "states": [
+                    56,
+                    61,
+                    65
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 2,
+              "previous": {
+                "id": 4
+              },
+              "reference": {
+                "id": 6,
+                "data": {
+                  "x": 24,
+                  "y": 27
+                }
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "b01dff286bd342293312d5050f85943f15fdbc0976f9d02369fa8ac8453be5d9",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": null
+    }
+  ],
+  "officialLevelsExecuted": 0,
+  "independentVerdict": "not_executed",
+  "reserveUsed": false,
+  "historicalBaseline": {
+    "strictPairs": 22,
+    "targetPairs": 831,
+    "completeIndependentTransfers": 0,
+    "targetCourses": 128
+  }
+}

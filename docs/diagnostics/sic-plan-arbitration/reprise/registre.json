@@ -1983,6 +1983,70 @@
         "bytes": 375144
       },
       "independent_F5_credit": false
+    },
+    {
+      "id": "SIC-PHASE03-JSON-12",
+      "baseline": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+      "candidate": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 85000,
+        "source": "User consolidated SIC reprise",
+        "counted": [
+          "direction",
+          "reflection",
+          "selection",
+          "refusal",
+          "no_effect",
+          "undo",
+          "reset"
+        ],
+        "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+      },
+      "counts": {
+        "baseline": {
+          "executed": 12,
+          "qualified": 2,
+          "unqualified": 10,
+          "autonomousVictories": 2,
+          "strictPairs": 3,
+          "completeSignatureChains": 0,
+          "independentWholeCourseTransfers": 0
+        },
+        "candidate": {
+          "executed": 12,
+          "qualified": 12,
+          "unqualified": 0,
+          "autonomousVictories": 12,
+          "strictPairs": 3,
+          "completeSignatureChains": 0,
+          "independentWholeCourseTransfers": 0
+        }
+      },
+      "restored_execution_and_wins": [
+        "cargo-on-exit",
+        "epistemic-same-glyph-receiver:0:identity:0",
+        "f3-goal-control-0-s0-identity",
+        "f3-goal-control-1-s0-identity",
+        "F2-04-T0-B",
+        "F2-05-T0-B",
+        "F2-04-T1-B",
+        "F2-05-T1-B",
+        "epistemic-reaction-refutes-generalization:0:identity:0",
+        "epistemic-reaction-refutes-generalization:0:identity:1"
+      ],
+      "retained_F4_wins": [
+        "f4-local-pairs-compatible",
+        "f4-resource-first-public-refusal"
+      ],
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/json-summary.json",
+        "sha256": "e3ae9930326d1c524b8bef7c9fa471bed4dde92559b4535a7acaa48d039c5fc1",
+        "bytes": 107950
+      },
+      "scope": "12 mandatory public controls; not a complete41-map panel",
+      "promoted": false,
+      "independent_F5_credit": false
     }
   ],
   "course_signature_evidence": [],
@@ -2244,9 +2308,14 @@
     "external_write_scope": "Regular commits and GitHub checkpoint branch/document explicitly requested; no main merge or Site deployment",
     "checkpoint_branch": "coordination/sic-reprise-20261130",
     "checkpoint_document": "docs/diagnostics/sic-plan-arbitration/reprise/SUIVI-SIC.md",
-    "authorization_user_text": "commit régulierement et tient à jours un document de suivi poussé sur github pour pouvoir continuer en cas de crash ou d arret"
+    "authorization_user_text": "commit régulierement et tient à jours un document de suivi poussé sur github pour pouvoir continuer en cas de crash ou d arret",
+    "github_checkpoint": {
+      "last_confirmed_commit": "e6b98bc8dab058ab925bc3098854da0597ee5398",
+      "branch": "coordination/sic-reprise-20261130",
+      "verified": true
+    }
   },
-  "updated_at": "2026-12-01T02:57:53.873709+00:00",
+  "updated_at": "2026-12-01T03:16:49.357264+00:00",
   "source_registry_location": {
     "commit": "ee8eb680949bb024711566c86ade40de8ecd4e34",
     "branch": "coordination/sic-f2-f5-20261130",
@@ -2403,7 +2472,7 @@
     "schema": "sic-phase03-checkpoint-v1",
     "updated_at": "2026-12-01T02:46:02.728478+00:00",
     "base": "e6308bba902a7e92f17cad33d83f6de86627a3df",
-    "status": "component_validation_in_progress_after_completed_campaign",
+    "status": "isolated_JSON_native_comparison_complete",
     "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration",
     "prepared_gate_json_fix": {
       "isolated_commit": "714ea005a47231a4262260adb3c734dc4cf2eeb2",
@@ -2423,12 +2492,39 @@
     "must_preserve": "all baseline victories from frozen41case phase02 corpus, including newly observed F2 and F3 wins",
     "native_campaign_running": null,
     "next_actions": [
-      "Finish existing frozen campaign; never overwrite receipts",
-      "Release exclusive CPU slot for component diagnostics and actual native serialization contract test",
-      "Freeze JSON correction and reproduce mandatory-control recovery",
-      "Measure subsequent continuation/recovery fixes and their union on a single new SHA",
-      "Run guarded full sic-continuity with recovered permitted legacy prerequisites"
-    ]
+      "Measure terminalUndo independently onF2-02-T0-B",
+      "Integrate admissible experiment continuation and Undo with serialized gate correction",
+      "Freeze union and compare all41publicmaps against verified657receipts",
+      "Run guarded full sic-continuity",
+      "Commit and update GitHub checkpoint branch"
+    ],
+    "json_candidate": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
+    "json_summary": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/json-summary.json",
+      "sha256": "e3ae9930326d1c524b8bef7c9fa471bed4dde92559b4535a7acaa48d039c5fc1",
+      "bytes": 107950
+    },
+    "json_native_counts": {
+      "baseline": {
+        "executed": 12,
+        "qualified": 2,
+        "unqualified": 10,
+        "autonomousVictories": 2,
+        "strictPairs": 3,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      },
+      "candidate": {
+        "executed": 12,
+        "qualified": 12,
+        "unqualified": 0,
+        "autonomousVictories": 12,
+        "strictPairs": 3,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      }
+    },
+    "json_process_state": "completed"
   },
   "public_engine_panels": [
     {

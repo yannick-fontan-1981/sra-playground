@@ -2,7 +2,7 @@
 
 Branche de sauvegarde : `coordination/sic-reprise-20261130`.
 
-**État du jalon : campagne publique de 82 épisodes terminée ; candidat non promu.** Les corrections de sérialisation, de continuation d'expérience et de récupération sont en cours de qualification. L'objectif de couverture complète n'est pas atteint.
+**Dernier jalon : correction JSON gagnante sur les 12 contrôles retenus, après 24 nouveaux épisodes.** La continuation d'expérience et la récupération restent en cours de mesure ; aucun candidat n'est promu. L'objectif de couverture complète n'est pas atteint.
 
 Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
 
@@ -18,6 +18,16 @@ Ce document est mis à jour à chaque jalon, avec le registre et les preuves pub
 - Les 128 niveaux officiels SS10–SS25 restent scellés. Seuls leurs noyaux de règles autonomes et le registre statique autorisé sont utilisés, sur des cartes synthétiques. Aucun niveau officiel n'a été lu ou exécuté.
 - SIC reçoit les pixels et observations publics, les commandes disponibles et l'objectif. Les cartes, scénarios d'auteur, signatures et verdicts attendus restent dans l'évaluateur.
 - La réserve F5 reste privée. Son verdict indépendant est **non exécuté**. Les preuves publiques ne sont pas renommées en preuves aveugles.
+
+## Dernière mesure : correction JSON isolée
+
+Le moteur `bac9ee9a68ba0f753b0948b81c59af0e5c065a1f` a été comparé à `e6308bba902a7e92f17cad33d83f6de86627a3df` sur les dix victoires interrompues par la sérialisation et les deux gains F4. Le manifeste porte l’empreinte `4d4bc64bbd424af7ff83c48fe945d359c7b818e532688204d51e77bb608de38a`.
+
+**Résultat : 12/12 victoires, 12/12 reçus qualifiés, zéro incident.** Les dix incidents antérieurs ont été reproduits puis leurs dix victoires rétablies. Les deux gains F4 restent WIN18 et WIN69. Le budget est identique dans les deux bras. Ce lot mesure la correction de persistance ; il n’additionne pas les preuves de SHA différents. Le panneau local de ce sous-ensemble contient trois paires et zéro chaîne complète.
+
+[Résumé des 24 épisodes](phase03-json-summary.json) — [archive de reprise de ce jalon](SIC-reprise-jalon-03-json-public.tar.xz) — [empreintes et objet Git exact](delivery-phase03-json.json). Le SHA e6308bba du bundle précédent est le prérequis du nouveau bundle.
+
+Prochaines mesures : Undo sur F2-02-T0-B, puis union avec la continuation admissible des expériences sur un SHA unique et contrôle de continuité complet protégé.
 
 ## Résultat vérifié du corpus figé
 
@@ -67,7 +77,7 @@ Les réceptions aux pixels identiques, destinations également commandes et réf
 
 Le candidat échoue sur une valeur `undefined` persistée dans une attente de porte occultée : le sérialiseur natif exige des valeurs JSON explicites. **Dix cartes gagnées par la référence** rencontrent cet incident, dont le témoin obligatoire `cargo-on-exit`. L'absence de pertes dans le seul sous-ensemble des comparaisons qualifiées ne constitue donc pas une absence de régression.
 
-Le correctif isolé `714ea005a47231a4262260adb3c734dc4cf2eeb2` normalise cet inconnu en `null`, sans le transformer en confirmation. Douze contrats passent avec le véritable sérialiseur. La reconstruction du préfixe cargo retrouve l'erreur ancienne après huit commandes puis obtient WIN9 dans le composant corrigé. **Le rejeu natif à budget égal reste requis.**
+Le correctif isolé `714ea005a47231a4262260adb3c734dc4cf2eeb2` normalise cet inconnu en `null`, sans le transformer en confirmation. Douze contrats passent avec le véritable sérialiseur. La reconstruction du préfixe cargo retrouve l'erreur ancienne après huit commandes puis obtient WIN9 dans le composant corrigé. **Le rejeu natif à budget égal a rétabli les dix victoires affectées et conservé les deux gains F4, comme détaillé dans la dernière mesure.**
 
 Le correctif de récupération `4c74f2e2ca104f0daf261c52f9a452266af609d8` ouvre Undo après un GAME_OVER public réversible, vérifie le retour à l'état précédent et conserve la preuve du geste fatal. Six contrats passent, contre deux auparavant. Aucun effet sur une victoire d'arène n'est encore crédité.
 
@@ -90,7 +100,7 @@ L'archive contient les reçus complets, les manifestes figés, les scripts publi
 2. Récupérer cette branche avec un checkout sparse. Conserver la liste d'accès public fournie dans l'archive. Ne pas matérialiser les fichiers de niveaux SS10–SS25 ; les cinq fichiers `core.ts` autorisés sont suffisants pour les arènes publiques.
 3. Extraire l'archive dans un répertoire de travail. Importer le bundle Git après avoir récupéré son prérequis publié : il contient le moteur exact e6308bba et le harnais. Les dépendances suivent `package-lock.json`.
 4. La campagne phase02 est **terminée** : ses processus indiquent `completed` ou `receipt_saved`. Vérifier les reçus existants avant toute relance. Un journal interrompu ne vaut pas reçu de victoire ; aucun reçu terminé ne doit être écrasé.
-5. Appliquer et figer la correction JSON sur la base commune, puis rejouer `cargo-on-exit` et les dix victoires affectées au même budget. Mesurer ensuite la continuation admissible et Undo sur leurs propres SHA, puis sur une union unique. Tout nouveau contrôle gagnant est à préserver.
+5. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. Mesurer maintenant la continuation admissible et Undo sur leurs propres SHA, puis sur une union unique. Tout nouveau contrôle gagnant est à préserver.
 6. Recalculer les panneaux à partir des reçus du SHA effectivement exécuté. Un témoin d'auteur, une victoire autonome, une paire locale, une chaîne complète et un transfert indépendant restent cinq mesures séparées.
 7. Mettre à jour ce document, le registre et l'archive après chaque jalon, committer et pousser sur cette branche de sauvegarde.
 
