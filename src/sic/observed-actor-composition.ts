@@ -122,7 +122,7 @@ type SupportConversion = {actor:number; medium:number; material:string; glyph:st
 type MirrorHoldTrial = {control:Cell;source:Cell;landing:Cell;glyph:string;arms:Point[];opening:Cell;attempt:string;
   platform?:PressurePlatformMark};
 type History = {
-  openedPassage?: {control:Cell; opening:Cell; accent:number; platform?:PressurePlatformMark; evidence:[string,string]};
+  openedPassage?: {holder:number; control:Cell; opening:Cell; accent:number; platform?:PressurePlatformMark; evidence:[string,string]};
   mirrorHold?:{actor:number;witness:WeightedCrossing;references:[string,string]};
   mirrorHoldRefuted?:string[];
   supportConversion?: SupportConversion;
@@ -2812,7 +2812,52 @@ function rememberOpenedPassage(h:History,before:Scene,after:Scene,b:NativeObserv
   const {opening,platform}=options[0]!;
   if(!passageMarks(before).some(mark=>mark.opening===opening&&mark.accent===accent&&!mark.open
       &&mark.platform?.frame===platform?.frame&&mark.platform?.medium===platform?.medium))return;
-  h.openedPassage={control,opening,accent,evidence:[b.observation_ref,a.observation_ref],...(platform?{platform}:{})};
+  h.openedPassage={holder:before.active.ink,control,opening,accent,evidence:[b.observation_ref,a.observation_ref],...(platform?{platform}:{})};
+}
+
+function prepareReleasedObstruction(scene:Scene,h:History,o:NativeObservation,remaining:number,
+  proof:NonNullable<History['openedPassage']>, crossing:WeightedCrossing):Offer|undefined {
+  const goals=new Set(scene.goals);
+  const candidates:{actor:Actor; route:Cell[]; contact:Cell; landing:Cell; test:string; score:number}[]=[];
+  for(const actor of scene.actors){
+    if(actor.ink===proof.holder||goals.has(actor.cell)||actor.ink!==scene.active.ink&&!o.available_action_refs.includes('ACTION6'))continue;
+    const busy=new Set([proof.control,...scene.actors.filter(part=>part.ink!==actor.ink).map(part=>part.cell)]);
+    if(handoffRoute(scene,actor.cell,goals,busy,proof.opening))continue;
+    for(const [contact,material] of scene.tiles){
+      if(!portable(material)||scene.plates.includes(contact)||busy.has(contact))continue;
+      for(const axis of cardinal){
+        const stance=next(contact,[-axis[0],-axis[1]]), landing=next(contact,axis), ground=scene.tiles.get(landing);
+        if(!ground?.passable||portable(ground)||ground.plateAccent!==null||ground.gate||ground.pressurePlatform
+          ||busy.has(landing)||goals.has(landing)||busy.has(stance))continue;
+        const route=handoffRoute(scene,actor.cell,new Set([stance]),busy,proof.opening);
+        if(!route)continue;
+        const suffix=handoffRoute(scene,contact,goals,new Set([...busy,landing]),proof.opening);
+        if(!suffix||route.length+1+suffix.length>remaining)continue;
+        const test=JSON.stringify(['released_passage_obstruction',actor.ink,stance,tileKey(material),tileKey(ground)]);
+        if(!h.guarded.includes(test))candidates.push({actor,route,contact,landing,test,score:route.length+suffix.length});
+      }
+    }
+  }
+  candidates.sort((a,b)=>a.score-b.score);
+  for(const {actor,route,contact,landing,test} of candidates){
+    const dest=route[0]??contact, motor=observedDirections(h,actor.ink).find(dir=>next(actor.cell,dir.axis)===dest);
+    const known=observedDirections(h,actor.ink);
+    const unknown=o.available_action_refs.find(ref=>ref!=='ACTION6'&&ref!==h.trigger&&!known.some(dir=>dir.action===ref)
+      &&!h.guarded.includes(JSON.stringify([actor.ink,actor.cell,ref,'calibration'])));
+    if(!motor&&!unknown)continue;
+    const material=scene.tiles.get(contact)!;
+    const physical=!!motor&&!route.length;
+    const kind=actor.ink!==scene.active.ink?'select_peer_to_clear_released_access':!motor?'calibrate_actor_action'
+      :physical?'test_obstruction_after_observed_release':'approach_obstruction_after_observed_release';
+    const step:Step=actor.ink!==scene.active.ink?actorSwitch(scene,h,actor):{
+      actor:actor.ink,from:actor.cell,action:command(motor?.action??unknown!),
+      ...(motor?{to:dest,tile:tileKey(scene.tiles.get(dest))}:{}),
+      ...(physical?{contact,probeLanding:{cell:landing,glyph:tileKey(scene.tiles.get(landing))},
+        ...(material.mirror?{reflectorMove:{from:contact,to:landing}}:{})}:{})};
+    return {ink:actor.ink,kind,steps:[{...step,weightedCrossing:crossing}],score:1000,target:contact,
+      evidence:[...proof.evidence,o.observation_ref],...(!motor?{test:JSON.stringify([actor.ink,actor.cell,unknown,'calibration'])}
+        :physical?{test}:{})};
+  }
 }
 
 function composeAfterRelease(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
@@ -2827,6 +2872,8 @@ function composeAfterRelease(scene:Scene,h:History,o:NativeObservation,remaining
   // Only consume the release for a passage separating a live actor and the destinations.
   if(!scene.actors.some(actor=>actor.cell===proof.opening||scene.goals.every(goal=>
     !floorComponent(floor,encode(actor.cell)).has(encode(goal)))))return;
+  const preparation=prepareReleasedObstruction(scene,h,o,remaining,proof,crossing);
+  if(preparation)return preparation;
   const forbidden=new Set([proof.control]);
   const offers:Offer[]=[];
   for(const actor of scene.actors){
@@ -4822,13 +4869,13 @@ function trialCargoExchange(scene:Scene,h:History):Offer|undefined {
   }
 }
 
-function handoffRoute(scene:Scene,start:Cell,goals:Set<Cell>,busy:Set<Cell>):Cell[]|undefined {
+function handoffRoute(scene:Scene,start:Cell,goals:Set<Cell>,busy:Set<Cell>,observedOpening?:Cell):Cell[]|undefined {
   const paths=new Map<Cell,Cell[]>([[start,[]]]);
   for(const [cell,route] of paths){
     if(goals.has(cell))return route;
     for(const axis of cardinal){
       const to=next(cell,axis), tile=scene.tiles.get(to);
-      if(paths.has(to)||busy.has(to)||!tile||portable(tile)||tile.gate
+      if(paths.has(to)||busy.has(to)||!tile||portable(tile)||tile.gate&&to!==observedOpening
         ||!tile.passable&&!scene.goals.includes(to))continue;
       paths.set(to,[...route,to]);
     }
