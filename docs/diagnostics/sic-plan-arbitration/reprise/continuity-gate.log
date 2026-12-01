@@ -1,0 +1,91 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sra-playground@0.1.0 test:sic-continuity
+> node scripts/verify-sic-continuity.mjs
+
+Browser Python 3.14.2: self-hosted assets ready.
+WA30 [
+  [ true, 26 ],
+  [ true, 59 ],
+  [ true, 76 ],
+  [ true, 48 ],
+  [ true, 113 ],
+  [ true, 48 ],
+  [ true, 42 ],
+  [ true, 135 ],
+  [ true, 66 ]
+]
+SS01 [
+  [ true, 36 ],
+  [ true, 32 ],
+  [ true, 42 ],
+  [ true, 79 ],
+  [ true, 61 ],
+  [ true, 116 ],
+  [ true, 37 ],
+  [ true, 41 ]
+]
+SS02 [
+  [ true, 40 ],
+  [ true, 27 ],
+  [ true, 39 ],
+  [ true, 80 ],
+  [ true, 126 ],
+  [ true, 96 ],
+  [ true, 54 ],
+  [ true, 84 ]
+]
+SS03 [
+  [ true, 47 ],
+  [ true, 27 ],
+  [ true, 63 ],
+  [ true, 40 ],
+  [ true, 38 ],
+  [ true, 56 ],
+  [ true, 60 ],
+  [ true, 160 ]
+]
+SS04 [
+  [ true, 51 ],
+  [ true, 54 ],
+  [ true, 14 ],
+  [ true, 47 ],
+  [ true, 79 ],
+  [ true, 35 ],
+  [ true, 82 ],
+  [ true, 81 ]
+]
+SS05 [
+  [ true, 36 ],
+  [ true, 65 ],
+  [ true, 51 ],
+  [ true, 87 ],
+  [ true, 31 ],
+  [ true, 26 ],
+  [ true, 59 ],
+  [ true, 38 ]
+]
+SS06 [ [ true, 42 ], [ false, 125 ] ]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: SS06 incomplete campaign
+
+2 !== 8
+
+    at checkRun (file:///workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/scripts/verify-sic-continuity.mjs:1106:10)
+    at main (file:///workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/scripts/verify-sic-continuity.mjs:1470:78)
+    at file:///workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/scripts/verify-sic-continuity.mjs:1482:81
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 8,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

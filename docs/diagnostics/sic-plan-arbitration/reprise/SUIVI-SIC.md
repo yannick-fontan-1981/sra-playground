@@ -2,7 +2,7 @@
 
 Branche de sauvegarde : `coordination/sic-reprise-20261130`.
 
-**Dernier jalon : union `0698339c…` vérifiée sur les 41 cartes : 20 victoires contre 18, deux gains, aucune perte et aucun incident.** Les 20 contrôles obligatoires sont conservés. Le contrôle historique de continuité est en cours ; aucun candidat n’est encore promu et la couverture complète n’est pas atteinte.
+**Dernier jalon : union `0698339c…` vérifiée sur les 41 cartes : 20 victoires contre 18, deux gains, aucune perte et aucun incident.** Les 20 contrôles obligatoires sont conservés. Le contrôle historique a ensuite échoué sur SS06 niveau2 ; la promotion est bloquée et la couverture complète n’est pas atteinte.
 
 Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
 
@@ -35,13 +35,27 @@ Le manifeste `66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf` 
 
 Les deux gains restent les arènes F4 compatible et ressource, en 18 et 69 opérations. Le parcours à trois circuits ne gagne pas dans les 96 opérations : la première commande différente de l’union à 84 avance un contact de cinq opérations, sans atteindre un état public nouveau. Le premier manque reste une composition de relève de charge, passage et libération.
 
-Le budget commun reste 96 opérations / 85 secondes actives. Le contrôle historique complet démarre ensuite avec ses plafonds propres, une garde bloquant les niveaux SS10–SS25 et aucun accès à la réserve F5.
+Le budget commun reste 96 opérations / 85 secondes actives. Le contrôle historique complet utilise ensuite ses plafonds propres ; son échec sur SS06 niveau2 est détaillé ci-dessous. La garde bloquant les niveaux SS10–SS25 et l’exclusion de la réserve F5 restent actives.
 
 [Comparaison vérifiée des 41 cartes](phase03-union-summary.json) — [projection du registre](phase03-union-registry-projection.json) — [archive publique du jalon](SIC-reprise-jalon-03-union-public.tar.xz) — [objets Git exacts de l’union](sic-union-0698339c.bundle). Les bundles doivent être importés dans l’ordre e630 → bac9 → 0698.
 
 Dans la comparaison isolée Undo, `e6308bba…` termine après40opérations avec Reset21 ; `4c74f2e2…` choisit Undo21 et restaure exactement l’observation précédant le geste fatal. Il s’arrête ensuite avec `no_admissible_prefix`. **Une récupération effective est attestée, zéro victoire nouvelle.** Le contrat natif prouve la conservation de la réfutation ; le reçu compact prouve la restauration et l’absence de répétition fatale, sans exposer le motif interne précis du dernier refus.
 
 Le rejeu physique commun de l’arène F4 ressource confirme le maintien14–39, la libération40 après traversée, le contact pull+piston56, puis la relève par la même pierre jusqu’à WIN69. C’est un exercice conjoint sur une carte, sans nouveau comptage de victoire.
+
+## Contrôle historique : échec conservé, promotion bloquée
+
+Le gate complet a été lancé sur U avec les dépendances autorisées et la garde des niveaux scellés. **WA30 et SS01–SS05 passent : 49 niveaux validés dans ces six cohortes.** SS06 gagne son niveau1 en42commandes puis ne gagne pas son niveau2 dans le plafond historique de125commandes. Le gate s’arrête avec `SS06 incomplete campaign` ; les cohortes suivantes ne sont pas exécutées. Les sept fichiers de reçus et le journal sont conservés.
+
+Le lanceur a vérifié le SHA et les sources avant le gate, mais ce collecteur ancien ne joint pas de reçu des octets chargés. Le comparatif ciblé657/U sera donc refait avec une attestation externe des chargements, en conservant le premier reçu.
+
+Ce résultat bloque la promotion. Le comparatif exact sur657, chronologique depuis le niveau1 et au même plafond historique, est en préparation pour attribuer l’échec et isoler la première divergence. Un plafond ne prouve pas l’impossibilité du niveau.
+
+La reconstruction F2 de U confirme19/19 retours publics, une mémoire de polarité encore vide et aucune offre après Undo19. Le service à éprouver doit déplacer l’occupant du passage vers un sol reconnu tout en gardant le détenteur ; il ne peut pas supposer une destination ou une loi depuis la carte de l’évaluateur.
+
+Le diagnostic physique du trois-circuits distingue également deux manques. Le préfixe strict SS10/N7 ne franchit pas sa première signature : pierre déplacée avec les deux acteurs revenus à leurs départs. Cela ne signifie pas absence de préparation : le pont est activé à13, l’arrivée à34, puis le chargement à77. L’arrivée est abandonnée à62 sans relève, la deuxième pierre reste immobile. Le prochain travail fonctionnel porte sur cette relève et son effet matériel, sans imposer un retour d’auteur uniquement pour augmenter le compteur de signatures.
+
+[Journal du contrôle](continuity-gate.log) — [état du processus terminé](continuity-process.json) — [diagnostic du parcours](union-three-circuit-prefix-diagnostic.json). La phase04 travaille dans des copies isolées ; aucune proposition de composant ne reçoit de crédit d’arène.
 
 ## Dernière mesure : correction JSON isolée
 
@@ -51,7 +65,7 @@ Le moteur `bac9ee9a68ba0f753b0948b81c59af0e5c065a1f` a été comparé à `e6308b
 
 [Résumé des 24 épisodes](phase03-json-summary.json) — [archive de reprise de ce jalon](SIC-reprise-jalon-03-json-public.tar.xz) — [empreintes et objet Git exact](delivery-phase03-json.json). Le SHA e6308bba du bundle précédent est le prérequis du nouveau bundle.
 
-La mesure isolée Undo est terminée. L’union figée est mesurée ; le contrôle de continuité complet protégé est en cours.
+La mesure isolée Undo est terminée. L’union figée est mesurée ; le contrôle de continuité protégé a échoué sur SS06 niveau2 et la référence exacte est en cours de préparation.
 
 ## Résultat vérifié du corpus figé
 

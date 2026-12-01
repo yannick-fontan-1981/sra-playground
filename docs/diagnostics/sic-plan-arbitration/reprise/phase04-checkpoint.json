@@ -1,0 +1,37 @@
+{
+  "schema": "sic-phase04-checkpoint-v1",
+  "updated_at": "2026-12-01T04:02:55.993143+00:00",
+  "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+  "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
+  "status": "public_components_under_development_no_new_native96_85_campaign",
+  "condition_service": {
+    "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
+    "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
+    "first_missing_service": "Move the observed gate occupant to known safe ground while retaining the holder; do not invent a pressure polarity."
+  },
+  "load_composition": {
+    "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/load-composition",
+    "first_missing_service": "Compose only actor/context-acquired load transitions; no current canUndo to future-terminal-guarantee inference."
+  },
+  "historical_failure": {
+    "game": "SS06",
+    "level": 2,
+    "candidate_operations": 125,
+    "candidate_won": false,
+    "baseline_reproduction": "assigned; not yet executed",
+    "diagnostic_dir": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic"
+  },
+  "constraints": {
+    "public_mandatory_wins": 20,
+    "historical_ss06_control_added": true,
+    "officialSS10ToSS25Read": false,
+    "reserveRead": false,
+    "newIndependentCredit": 0
+  },
+  "next_actions": [
+    "Establish exact657vsU historicalSS06 provenance and first divergence",
+    "Finish isolated condition/load components, then common union test",
+    "Preserve all20public wins and restore mandatory historical control",
+    "Freeze a newSHA before another96/85comparison"
+  ]
+}

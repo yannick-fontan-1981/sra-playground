@@ -2217,6 +2217,16 @@
       "outcome": "shared checkpoint before op13; author suffix yields physicalWIN28; arrival prefix loses gate condition15 but remains matched until refusal18; no autonomous win or proven arbitration displacement",
       "new_pair_credit": 0,
       "new_course_credit": 0
+    },
+    {
+      "id": "U-historical-SS06-control-failed",
+      "at": "2026-12-01T04:02:55.993143+00:00",
+      "candidate": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "decision": "promotion_blocked",
+      "public41case_comparison_remains_qualified": true,
+      "historical_gate": "stopped afterSS06level2ceiling125",
+      "baseline_attribution": "pending; do not yet label a new regression",
+      "next": "Replay exact657 chronologically under historical125ceiling and find first divergence"
     }
   ],
   "provenance": [
@@ -2382,13 +2392,12 @@
     "auto_review_blocks": [],
     "missing_submission_artifacts": [],
     "integration_gate": {
-      "status": "not_executed_no_union_claim",
-      "shared_future_module": "src/sic/observed-actor-composition.ts",
-      "workstreams": [
-        "F2",
-        "F4"
-      ],
-      "required": "single integrated SHA, same96/85000 budget, combined arena, no lost mandatory control"
+      "status": "blocked_by_historical_control",
+      "evidence": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/process.json",
+      "game": "SS06",
+      "level": 2,
+      "cap": 125,
+      "regression_attribution": "pending_exact657comparison"
     }
   },
   "coordination_mode": {
@@ -2429,7 +2438,7 @@
       "latest_archive_sha256": "1efee249f3aac536372586fe03afdb1484aada25b0e158b7d504172403a6c953"
     }
   },
-  "updated_at": "2026-12-01T03:49:15.073620+00:00",
+  "updated_at": "2026-12-01T04:02:55.993143+00:00",
   "source_registry_location": {
     "commit": "ee8eb680949bb024711566c86ade40de8ecd4e34",
     "branch": "coordination/sic-f2-f5-20261130",
@@ -2584,9 +2593,9 @@
   },
   "ongoing_phase03": {
     "schema": "sic-phase03-checkpoint-v1",
-    "updated_at": "2026-12-01T03:45:37.909214+00:00",
+    "updated_at": "2026-12-01T04:02:55.993143+00:00",
     "base": "e6308bba902a7e92f17cad33d83f6de86627a3df",
-    "status": "union_native_complete_continuity_running",
+    "status": "union_public_qualified_historical_gate_failed",
     "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration",
     "prepared_gate_json_fix": {
       "isolated_commit": "714ea005a47231a4262260adb3c734dc4cf2eeb2",
@@ -2713,10 +2722,23 @@
       "unverifiedMandatory": []
     },
     "continuity": {
-      "status": "running",
+      "status": "failed",
       "session": 97841,
       "process_file": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/process.json",
-      "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/gate.log"
+      "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/gate.log",
+      "passed_complete_cohorts": [
+        "WA30",
+        "SS01",
+        "SS02",
+        "SS03",
+        "SS04",
+        "SS05"
+      ],
+      "passed_levels_before_failure": 49,
+      "failure": "SS06 level2 non_win at125historicalcommands afterlevel1WIN42",
+      "later_cohorts": "not_executed_by_this_stopped_gate",
+      "baseline_comparison": "pending_exact657replay",
+      "promotion": "blocked"
     }
   },
   "public_engine_panels": [
@@ -9003,5 +9025,42 @@
         }
       ]
     }
-  ]
+  ],
+  "ongoing_phase04": {
+    "schema": "sic-phase04-checkpoint-v1",
+    "updated_at": "2026-12-01T04:02:55.993143+00:00",
+    "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+    "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
+    "status": "public_components_under_development_no_new_native96_85_campaign",
+    "condition_service": {
+      "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
+      "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
+      "first_missing_service": "Move the observed gate occupant to known safe ground while retaining the holder; do not invent a pressure polarity."
+    },
+    "load_composition": {
+      "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/load-composition",
+      "first_missing_service": "Compose only actor/context-acquired load transitions; no current canUndo to future-terminal-guarantee inference."
+    },
+    "historical_failure": {
+      "game": "SS06",
+      "level": 2,
+      "candidate_operations": 125,
+      "candidate_won": false,
+      "baseline_reproduction": "assigned; not yet executed",
+      "diagnostic_dir": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic"
+    },
+    "constraints": {
+      "public_mandatory_wins": 20,
+      "historical_ss06_control_added": true,
+      "officialSS10ToSS25Read": false,
+      "reserveRead": false,
+      "newIndependentCredit": 0
+    },
+    "next_actions": [
+      "Establish exact657vsU historicalSS06 provenance and first divergence",
+      "Finish isolated condition/load components, then common union test",
+      "Preserve all20public wins and restore mandatory historical control",
+      "Freeze a newSHA before another96/85comparison"
+    ]
+  }
 }

@@ -1,0 +1,56 @@
+{
+  "schema": "sic-guarded-continuity-process-v1",
+  "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+  "command": [
+    "npm",
+    "run",
+    "test:sic-continuity"
+  ],
+  "cwd": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration",
+  "sealedLevelGuard": "--import=/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/scripts/sic-public-replay/sealed-level-guard.mjs",
+  "status": "failed",
+  "budgets": "Unchanged historical per-game/per-level gate ceilings; not the public96/85000 cohort",
+  "officialSS10ToSS25Reads": 0,
+  "privateReserveRead": false,
+  "startedAt": "2026-12-01T03:43:21.759078+00:00",
+  "pid": 27,
+  "exitCode": 1,
+  "finishedAt": "2026-12-01T03:56:15.182723+00:00",
+  "receiptFiles": [
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/receipts/actor-composition.jsonl",
+      "bytes": 228169,
+      "sha256": "27603c38ac9abcf213f5d9bc287b7403d0cdad20c994f0c2a9dced7d85c1213d"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/receipts/l-axe-violet.jsonl",
+      "bytes": 284435,
+      "sha256": "b1c24440a2e1298d09146587559aee28b83687a66802124124a9f9fb96496a6c"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/receipts/la-force-rouge.jsonl",
+      "bytes": 329245,
+      "sha256": "d0f915dc0d66cb1eeb9914a5b14199cb7c1927a357350e0bb5545363e7dfd543"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/receipts/la-ruse-verte.jsonl",
+      "bytes": 296915,
+      "sha256": "6925dfe09526bf56bc9ab6c5dab6dc4907da97314ab3dfd9fbdc4a023b6b1550"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/receipts/local-carry.jsonl",
+      "bytes": 236034,
+      "sha256": "4e2b7791babe04b0c927f2cb9fcaa9f8eee9c4e73c9aafbd77b330185ac5eb91"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/receipts/mirror-isles.jsonl",
+      "bytes": 339007,
+      "sha256": "d13ea552ffa5d95097595134219e97cdb811402b0df30dd5f8a65b034d9b778a"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/receipts/oriented-delivery.jsonl",
+      "bytes": 574932,
+      "sha256": "f8abea7dad0c4ec083d95d0b585f432042eee1fdf20ddf66202dec61aaee67df"
+    }
+  ]
+}

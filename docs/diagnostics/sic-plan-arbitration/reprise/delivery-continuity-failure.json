@@ -1,0 +1,11 @@
+{
+  "archive": "SIC-reprise-continuity-failure-public.tar.xz",
+  "bytes": 168764,
+  "sha256": "14b39087eadd2c5d5f34d7d43c9b516e9cacadc409b05d7c65333229393652da",
+  "files": 19,
+  "gate": "failed",
+  "sourceProvenance": "launcher attribution; paired loaded-byte replays pending",
+  "failure": "SS06level2nativeceiling125",
+  "privateReserveIncluded": false,
+  "sealedLevelsIncluded": false
+}

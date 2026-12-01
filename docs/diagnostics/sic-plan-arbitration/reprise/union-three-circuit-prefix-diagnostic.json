@@ -1,0 +1,1447 @@
+{
+  "schema": "sic-three-circuit-nonwinning-prefix-diagnostic-v1",
+  "generatedAt": "2026-12-01T03:58:18.047Z",
+  "inputCapture": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/union-three-circuit-physical-capture.json",
+    "sha256": "4f3d0601a54981c2864b328ba25c825e5f213111dac65ce7f2deac50963be512"
+  },
+  "inputNativeReceipt": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+    "sha256": "e87890e67d69e0ef254474e217b52738ad11cb604fce1b50c8212f754eea26d7",
+    "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+    "operationCount": 96,
+    "activeMs": 22605.372867000002,
+    "stopReason": "session_action_budget",
+    "nativeStatus": "stopped"
+  },
+  "sourceStaticRegistry": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/docs/diagnostics/sic-plan-arbitration/cycle-30-matrice-sources-ss10-ss25.json",
+    "sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+    "game": "SS10",
+    "level": 7
+  },
+  "fixture": {
+    "id": "f4-three-circuit-hydraulic-handoff-v2",
+    "specSha256": "b3915627d73ab25857f84a6525f9e621e1a1da16d2f92d80164daacc001f6948",
+    "physicalMapSha256": "506dcc9345f5a37ab1a871590e1b390d3b6839b4059ec0caa0be42c56274caab",
+    "roster": [
+      "thief",
+      "warrior"
+    ],
+    "ruleKernel": {
+      "kernel": 10,
+      "path": "experiments/sinking-star-ss10/src/core.ts",
+      "reference": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "gitBlob": "acf269055a2759ede64af5f0af75cb26d72e6ece",
+      "sha256": "709e819a0c4cf074c8057c35cbc17a56e25d15c40a77b934d7ff039d0e8db994",
+      "bytes": 37434,
+      "importIsolation": "Standalone core only; no official level definitions, author paths or solutions loaded"
+    }
+  },
+  "inputManifest": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-manifest.json",
+    "sha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf"
+  },
+  "physicalChainHead": "4322dff40efe866e2432e705d71440a039d3b03aa2075f590fea6ebe3f083e6d",
+  "nativeOutcome": {
+    "won": false,
+    "finalState": "NOT_FINISHED",
+    "operations": 96,
+    "activeMs": 22605.372867000002,
+    "stopReason": "session_action_budget"
+  },
+  "strictInitialAnchoredPrefix": {
+    "initialMatches": true,
+    "initialStateOperation": 0,
+    "totalRequiredSignatures": 5,
+    "transitionSignaturesReached": 0,
+    "checkpointsIncludingInitial": 1,
+    "bestWitnessStateIndices": [
+      0
+    ],
+    "bestWitnessOperationIndices": [
+      0
+    ],
+    "layers": [],
+    "firstMissingStaticObligation": {
+      "checkpointIndex": 1,
+      "signature": {
+        "moved": [],
+        "resources": {
+          "stones": {
+            "appeared": 1,
+            "disappeared": 1
+          }
+        },
+        "rotated": 0,
+        "pressureOn": [],
+        "pressureOff": []
+      },
+      "signatureKey": "[[],[[1,1],[0,0],[0,0],[0,0]],0,0,0]",
+      "reachablePredecessorStates": [
+        {
+          "stateIndex": 0,
+          "operation": 0
+        }
+      ],
+      "exactMatchingNextEdges": 0,
+      "scope": "Absent from every extension of the ordered initial-anchored prefix in this saved trajectory; not a physical impossibility claim."
+    },
+    "exhaustiveForThisFiniteTrace": true,
+    "stats": {
+      "inspectedEdges": 0,
+      "deduplicatedFrontiers": 0,
+      "capped": false
+    }
+  },
+  "individualSignaturesWithoutAnchoringOrCrossStepBinding": [
+    {
+      "checkpointIndex": 1,
+      "matchingSegmentCount": 0,
+      "firstUnboundSegment": null,
+      "scope": "Individual signature only, without initial anchoring or circuit binding to preceding obligations; diagnostic, zero credit."
+    },
+    {
+      "checkpointIndex": 2,
+      "matchingSegmentCount": 0,
+      "firstUnboundSegment": null,
+      "scope": "Individual signature only, without initial anchoring or circuit binding to preceding obligations; diagnostic, zero credit."
+    },
+    {
+      "checkpointIndex": 3,
+      "matchingSegmentCount": 494,
+      "firstUnboundSegment": {
+        "states": [
+          0,
+          15
+        ],
+        "operations": [
+          0,
+          15
+        ],
+        "movement": {
+          "moved": [
+            "thief",
+            "warrior"
+          ],
+          "resources": {
+            "stones": {
+              "appeared": 1,
+              "disappeared": 1
+            }
+          },
+          "rotated": 0,
+          "pressureOn": [
+            "bridge"
+          ],
+          "pressureOff": []
+        }
+      },
+      "scope": "Individual signature only, without initial anchoring or circuit binding to preceding obligations; diagnostic, zero credit."
+    },
+    {
+      "checkpointIndex": 4,
+      "matchingSegmentCount": 0,
+      "firstUnboundSegment": null,
+      "scope": "Individual signature only, without initial anchoring or circuit binding to preceding obligations; diagnostic, zero credit."
+    },
+    {
+      "checkpointIndex": 5,
+      "matchingSegmentCount": 355,
+      "firstUnboundSegment": {
+        "states": [
+          13,
+          62
+        ],
+        "operations": [
+          13,
+          62
+        ],
+        "movement": {
+          "moved": [
+            "thief",
+            "warrior"
+          ],
+          "resources": {},
+          "rotated": 0,
+          "pressureOn": [],
+          "pressureOff": []
+        }
+      },
+      "scope": "Individual signature only, without initial anchoring or circuit binding to preceding obligations; diagnostic, zero credit."
+    }
+  ],
+  "nonwinningAdjacentSignaturesDiagnosticOnly": [
+    {
+      "pair": 1,
+      "witness": null,
+      "credited": false
+    },
+    {
+      "pair": 2,
+      "witness": null,
+      "credited": false
+    },
+    {
+      "pair": 3,
+      "witness": null,
+      "credited": false
+    },
+    {
+      "pair": 4,
+      "witness": null,
+      "credited": false
+    }
+  ],
+  "physicalProgress": {
+    "pressureChanges": [
+      {
+        "operation": 13,
+        "on": [
+          "bridge"
+        ],
+        "off": [],
+        "active": [
+          "bridge"
+        ]
+      },
+      {
+        "operation": 34,
+        "on": [
+          "arrival"
+        ],
+        "off": [],
+        "active": [
+          "bridge",
+          "arrival"
+        ]
+      },
+      {
+        "operation": 62,
+        "on": [],
+        "off": [
+          "arrival"
+        ],
+        "active": [
+          "bridge"
+        ]
+      },
+      {
+        "operation": 77,
+        "on": [
+          "loading"
+        ],
+        "off": [],
+        "active": [
+          "bridge",
+          "loading"
+        ]
+      },
+      {
+        "operation": 86,
+        "on": [],
+        "off": [
+          "loading"
+        ],
+        "active": [
+          "bridge"
+        ]
+      },
+      {
+        "operation": 90,
+        "on": [
+          "loading"
+        ],
+        "off": [],
+        "active": [
+          "bridge",
+          "loading"
+        ]
+      }
+    ],
+    "resourceMotion": [
+      {
+        "operation": 10,
+        "before": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 4,
+              "y": 7
+            },
+            "status": "available"
+          },
+          {
+            "id": "stone-1",
+            "kind": "stone",
+            "at": {
+              "x": 11,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "after": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 5,
+              "y": 7
+            },
+            "status": "available"
+          },
+          {
+            "id": "stone-1",
+            "kind": "stone",
+            "at": {
+              "x": 11,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "operation": 13,
+        "before": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 5,
+              "y": 7
+            },
+            "status": "available"
+          },
+          {
+            "id": "stone-1",
+            "kind": "stone",
+            "at": {
+              "x": 11,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ],
+        "after": [
+          {
+            "id": "stone-0",
+            "kind": "stone",
+            "at": {
+              "x": 6,
+              "y": 7
+            },
+            "status": "available"
+          },
+          {
+            "id": "stone-1",
+            "kind": "stone",
+            "at": {
+              "x": 11,
+              "y": 8
+            },
+            "status": "available"
+          }
+        ]
+      }
+    ],
+    "eachRequiredCircuitActivatedSomeTime": true,
+    "finalPressure": [
+      "bridge",
+      "loading"
+    ],
+    "secondStoneNeverMoved": true,
+    "causalObservations": [
+      {
+        "operation": 10,
+        "command": {
+          "id": 4,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "test_reachable_object_contact",
+        "activeActor": "warrior",
+        "publicBefore": "68eeda4a74681b82a447f9012ab0143f03776139d52ca461bc7c020646956572",
+        "publicAfter": "1802208b7142682e740c3f73c10bda10b9b23cbc31087cb0f3fc989bd2d6450c",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:10",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 4,
+              "y": 7
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 4,
+              "y": 9
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [],
+        "physicalPhases": [
+          {
+            "kind": "push",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 3,
+                  "y": 7
+                },
+                "to": {
+                  "x": 4,
+                  "y": 7
+                }
+              },
+              {
+                "actor": "stone",
+                "from": {
+                  "x": 4,
+                  "y": 7
+                },
+                "to": {
+                  "x": 5,
+                  "y": 7
+                }
+              }
+            ]
+          }
+        ],
+        "gateClosed": [
+          true,
+          true
+        ]
+      },
+      {
+        "operation": 13,
+        "command": {
+          "id": 4,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "compose_object_with_stationary_mark",
+        "activeActor": "warrior",
+        "publicBefore": "1802208b7142682e740c3f73c10bda10b9b23cbc31087cb0f3fc989bd2d6450c",
+        "publicAfter": "ae3596aa07adff3917da4161cfbb890080fc2e922510247598437f3a97341468",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:13",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 5,
+              "y": 7
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 4,
+              "y": 9
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "push",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 4,
+                  "y": 7
+                },
+                "to": {
+                  "x": 5,
+                  "y": 7
+                }
+              },
+              {
+                "actor": "stone",
+                "from": {
+                  "x": 5,
+                  "y": 7
+                },
+                "to": {
+                  "x": 6,
+                  "y": 7
+                }
+              }
+            ]
+          },
+          {
+            "kind": "platform",
+            "moves": []
+          }
+        ],
+        "gateClosed": [
+          true,
+          true
+        ]
+      },
+      {
+        "operation": 22,
+        "command": {
+          "id": 4,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "compose_object_with_stationary_mark",
+        "activeActor": "thief",
+        "publicBefore": "11c63f941fe30b1245a912bba4ef76f3dd8143cfcb4e672f78853644e1db509b",
+        "publicAfter": "eee41eb84784a2ad24542829c8eb734d6bd99bd2ce0c247fdafe6c2c19d68231",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:22",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 5,
+              "y": 7
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 10,
+              "y": 9
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 9,
+                  "y": 9
+                },
+                "to": {
+                  "x": 10,
+                  "y": 9
+                }
+              }
+            ]
+          }
+        ],
+        "gateClosed": [
+          true,
+          true
+        ]
+      },
+      {
+        "operation": 26,
+        "command": {
+          "id": 2,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "compose_object_with_stationary_mark",
+        "activeActor": "thief",
+        "publicBefore": "4b481659fdc1ad1904620546ce78f387c05c35858a8694d5813b4bdb541b37ee",
+        "publicAfter": "c8c3fbe8f519853ea1bb508e14682635cb82a53cad8a055371271f9c6991936c",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:26",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 5,
+              "y": 7
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 11,
+              "y": 7
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge"
+        ],
+        "physicalPhases": [],
+        "gateClosed": [
+          true,
+          true
+        ]
+      },
+      {
+        "operation": 29,
+        "command": {
+          "id": 3,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "test_effect_to_open_observed_access",
+        "activeActor": "thief",
+        "publicBefore": "c8c3fbe8f519853ea1bb508e14682635cb82a53cad8a055371271f9c6991936c",
+        "publicAfter": "1b23b124560db93307cb88c04d8a7e05d26037f4a32e16021774dfa2047b285a",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:29",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 5,
+              "y": 7
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 10,
+              "y": 7
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 11,
+                  "y": 7
+                },
+                "to": {
+                  "x": 10,
+                  "y": 7
+                }
+              }
+            ]
+          }
+        ],
+        "gateClosed": [
+          true,
+          true
+        ]
+      },
+      {
+        "operation": 34,
+        "command": {
+          "id": 4,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "test_effect_to_open_observed_access",
+        "activeActor": "thief",
+        "publicBefore": "bc33b1ba397c59ead10316d25e37d5ff91417b5fb1f97406d45a19038e67848f",
+        "publicAfter": "c38f6dfb9a44b5653771ec2b626eaa6553855aa1068aafa841c4689791ca596a",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:34",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 5,
+              "y": 7
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 11,
+              "y": 11
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge",
+          "arrival"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 10,
+                  "y": 11
+                },
+                "to": {
+                  "x": 11,
+                  "y": 11
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "gateClosed": [
+          true,
+          false
+        ]
+      },
+      {
+        "operation": 37,
+        "command": {
+          "id": 6,
+          "data": {
+            "x": 18,
+            "y": 24
+          }
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "bring_actor_through_measured_gate",
+        "activeActor": "warrior",
+        "publicBefore": "c38f6dfb9a44b5653771ec2b626eaa6553855aa1068aafa841c4689791ca596a",
+        "publicAfter": "895f7bc7c61fb493ee1e0fe129d28b0ca370d5e0c8905d59b4474453dc6a0620",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:37",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 5,
+              "y": 7
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 11,
+              "y": 11
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge",
+          "arrival"
+        ],
+        "physicalPhases": [],
+        "gateClosed": [
+          true,
+          false
+        ]
+      },
+      {
+        "operation": 58,
+        "command": {
+          "id": 4,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "bring_actor_through_measured_gate",
+        "activeActor": "warrior",
+        "publicBefore": "e9d107530f8bf65cb67592152c798fdf094184b02fbd1f17d486f68bc4b78583",
+        "publicAfter": "7e258a5a77aae6b9c315a319f6eb152b0d717443876f499e7d4d3fe251544d1c",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:58",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 14,
+              "y": 13
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 11,
+              "y": 11
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge",
+          "arrival"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 13,
+                  "y": 13
+                },
+                "to": {
+                  "x": 14,
+                  "y": 13
+                }
+              }
+            ]
+          }
+        ],
+        "gateClosed": [
+          true,
+          false
+        ]
+      },
+      {
+        "operation": 61,
+        "command": {
+          "id": 6,
+          "data": {
+            "x": 36,
+            "y": 36
+          }
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "test_unmeasured_command_near_object",
+        "activeActor": "thief",
+        "publicBefore": "7e258a5a77aae6b9c315a319f6eb152b0d717443876f499e7d4d3fe251544d1c",
+        "publicAfter": "6add74e9abed27b25b4dc42eaa0e7ef4be22f63e45460929604d0cf42cd5d051",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:61",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 14,
+              "y": 13
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 11,
+              "y": 11
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge",
+          "arrival"
+        ],
+        "physicalPhases": [],
+        "gateClosed": [
+          true,
+          false
+        ]
+      },
+      {
+        "operation": 62,
+        "command": {
+          "id": 3,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "test_unmeasured_command_near_object",
+        "activeActor": "thief",
+        "publicBefore": "6add74e9abed27b25b4dc42eaa0e7ef4be22f63e45460929604d0cf42cd5d051",
+        "publicAfter": "4cc9c7366df254ea50631da5038b791e8270ba57ce0cf81fabb3611ad94f5238",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:62",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 14,
+              "y": 13
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 10,
+              "y": 11
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 11,
+                  "y": 11
+                },
+                "to": {
+                  "x": 10,
+                  "y": 11
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "gateClosed": [
+          true,
+          true
+        ]
+      },
+      {
+        "operation": 77,
+        "command": {
+          "id": 4,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "test_reachable_object_contact",
+        "activeActor": "thief",
+        "publicBefore": "7816dd6f555df711373de855319c991b93a12bdcdc4cf1043ec3dd242a8c79e4",
+        "publicAfter": "54c0865306f69570f53d2681b076f7b4c57919d0b0736714ab02377b9d086d66",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:77",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 14,
+              "y": 13
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 11,
+              "y": 9
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge",
+          "loading"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 10,
+                  "y": 9
+                },
+                "to": {
+                  "x": 11,
+                  "y": 9
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "gateClosed": [
+          false,
+          true
+        ]
+      },
+      {
+        "operation": 86,
+        "command": {
+          "id": 3,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "test_observed_object_interaction",
+        "activeActor": "thief",
+        "publicBefore": "e6b3011020967f8df043ecfab17b77ae2b1311cba761b9a8aaa16c50d15e52f2",
+        "publicAfter": "8c7ce6b7f2a61a6c844d990431c33cb30f13130f08cbeb78d6e4460ae9cf2ab6",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:86",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 14,
+              "y": 13
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 10,
+              "y": 9
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 11,
+                  "y": 9
+                },
+                "to": {
+                  "x": 10,
+                  "y": 9
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "gateClosed": [
+          true,
+          true
+        ]
+      },
+      {
+        "operation": 90,
+        "command": {
+          "id": 4,
+          "data": null
+        },
+        "nativeFamily": "sic_observed_actor_composition",
+        "nativeStrategy": "test_unmeasured_command_near_object",
+        "activeActor": "thief",
+        "publicBefore": "8c7ce6b7f2a61a6c844d990431c33cb30f13130f08cbeb78d6e4460ae9cf2ab6",
+        "publicAfter": "54c0865306f69570f53d2681b076f7b4c57919d0b0736714ab02377b9d086d66",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:90",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 14,
+              "y": 13
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 11,
+              "y": 9
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge",
+          "loading"
+        ],
+        "physicalPhases": [
+          {
+            "kind": "walk",
+            "moves": [
+              {
+                "actor": "hero",
+                "from": {
+                  "x": 10,
+                  "y": 9
+                },
+                "to": {
+                  "x": 11,
+                  "y": 9
+                }
+              }
+            ]
+          },
+          {
+            "kind": "gate",
+            "moves": []
+          }
+        ],
+        "gateClosed": [
+          false,
+          true
+        ]
+      },
+      {
+        "operation": 96,
+        "command": {
+          "id": 6,
+          "data": {
+            "x": 20,
+            "y": 23
+          }
+        },
+        "nativeFamily": "sic_field_repair",
+        "nativeStrategy": "test_local_repair",
+        "activeActor": "thief",
+        "publicBefore": "e6b3011020967f8df043ecfab17b77ae2b1311cba761b9a8aaa16c50d15e52f2",
+        "publicAfter": "e6b3011020967f8df043ecfab17b77ae2b1311cba761b9a8aaa16c50d15e52f2",
+        "publicFeedback": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": false,
+          "canUndo": true
+        },
+        "nativeTicket": "sra-v6-db03422f-c04d-4e4e-acc7-3e66da0793a7:native:96",
+        "heroes": [
+          {
+            "kind": "warrior",
+            "at": {
+              "x": 14,
+              "y": 13
+            }
+          },
+          {
+            "kind": "thief",
+            "at": {
+              "x": 11,
+              "y": 9
+            }
+          }
+        ],
+        "stones": [
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 8
+          }
+        ],
+        "pressure": [
+          "bridge",
+          "loading"
+        ],
+        "physicalPhases": [],
+        "gateClosed": [
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  "evidenceInterpretation": {
+    "firstStaticGap": "The first archived signature requires changed stone occupancy with both actors at their initial cells and no pressure change. The actual first push moves the warrior; before the warrior returns, bridge pressure is already active and the thief has moved. This is an exact-signature gap, not evidence that bridge preparation failed.",
+    "firstActorSpecificUnfulfilledContact": {
+      "operation": 26,
+      "observation": "The thief contacts the second stone from above; neither stone nor actor advances. The public frame changes but no push phase occurs.",
+      "followingDecision": {
+        "operation": 29,
+        "strategy": "test_effect_to_open_observed_access",
+        "consequence": "The thief tests access elsewhere. The second stone remains at its original cell throughout the episode."
+      },
+      "inference": "The next diagnostic should test reuse of the observed pushing capability by the compatible actor while preserving the held access; a mandatory route or next action is not proved by this trace."
+    },
+    "firstObservedLossOfTerminalAccess": {
+      "operation": 62,
+      "observation": "After the warrior reaches an exit at operation 58, the thief leaves the arrival button with no replacement load. Arrival pressure is released and the terminal gate closes.",
+      "strategy": "test_unmeasured_command_near_object",
+      "missingMechanismToTest": "Relieve the actor holding an access with a compatible persistent load, keeping the access usable for that actor’s own completion.",
+      "qualification": "This observed release is not claimed irreversible; no reachability search from the failed trace was run."
+    },
+    "noArtificialReturnPolicy": "Do not add a return-to-origin policy merely to manufacture the archived first signature. A valid alternative winning order and a full transfer proof remain separate questions."
+  },
+  "authorDependencyAndOrderEvidence": {
+    "artifacts": {
+      "dependency-qualification.json": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/course/dependency-qualification.json",
+        "sha256": "d89dc59227329d419f29b160649b1b82bdd63fd4bb679ebe7898ba31a212fb1b"
+      },
+      "order-audit.json": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/course/order-audit.json",
+        "sha256": "1aa70596dfefcbc15825199671b340ee5866a815ea92f5360b25b25b0385d55d"
+      },
+      "three-circuit-qualification.json": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/course/three-circuit-qualification.json",
+        "sha256": "5a72fa9db7c9a8751dd11e3f7c087913ef4951768ed8bf800d4ca29c04350f48"
+      },
+      "alternate-order-qualification.json": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/course/alternate-order-qualification.json",
+        "sha256": "d234fbf9b5f11edca5d4c074faed624d451c10152c1c91e09a83988f7bb5b34a"
+      }
+    },
+    "threeIndependentAblations": [
+      {
+        "forbidden": "bridge_activation",
+        "status": "exhausted_no_win",
+        "won": false,
+        "states": 50,
+        "expanded": 50,
+        "transitions": 300,
+        "removed": 5,
+        "maxDepth": 7,
+        "depthCensored": false,
+        "elapsedMs": 14.493555000000015,
+        "exhausted": true,
+        "stateSetSha256": "48e7989a91c364e9b1982b8ec60a4cb949514fbdd29c9ba969b58e639593db19"
+      },
+      {
+        "forbidden": "loading_activation",
+        "status": "exhausted_no_win",
+        "won": false,
+        "states": 1340,
+        "expanded": 1340,
+        "transitions": 8040,
+        "removed": 82,
+        "maxDepth": 48,
+        "depthCensored": false,
+        "elapsedMs": 68.63817399999999,
+        "exhausted": true,
+        "stateSetSha256": "4a129a5060ba5dddab046d9c8130d188b59a4af2288ec91d29e86d6228e8971b"
+      },
+      {
+        "forbidden": "arrival_activation",
+        "status": "exhausted_no_win",
+        "won": false,
+        "states": 15504,
+        "expanded": 15504,
+        "transitions": 93024,
+        "removed": 1583,
+        "maxDepth": 63,
+        "depthCensored": false,
+        "elapsedMs": 625.5209249999999,
+        "exhausted": true,
+        "stateSetSha256": "697b3482cfcdf1c6f525335ddba5e26d7edf95588fad3599ed048c1a69d20a97"
+      }
+    ],
+    "scope": "Facing and refusal display flags omitted only in this mirror-free, monster-free untimed world; core movements remain exact. Undo/reset cannot enlarge initial-world forward physical reachability.",
+    "necessary": "Each of the three activations is necessary on this synthetic map under the exhausted ablations; their conjunction alone is not a sufficient winning plan.",
+    "mandatoryFirstLoadingBeforeFirstArrival": false,
+    "orderClaimStatus": "Refuted by the existing same-map author WIN49, arrival at16 then loading at32; no additional physical replay of either author trace was run here.",
+    "count": {
+      "physicalMaps": 1,
+      "compositionIds": 1,
+      "authorWitnessTraces": 2
+    },
+    "autonomousCredit": 0
+  },
+  "analysisCode": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/diagnose-three-circuit-prefix.mjs",
+    "sha256": "91b175b028ddcc2087338377a93ad3f6d57fe47c7440907fe9bf827aae3f8333"
+  },
+  "matcher": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/scripts/sic-ordered-checkpoints.mjs",
+    "sha256": "713d91341be508f278f5dfa0f807eb1adc96ef7ad2ea49d5583819a6b34dabcc"
+  },
+  "diagnosticOnly": true,
+  "credit": {
+    "syntheticWinsAdded": 0,
+    "strictPairsAdded": 0,
+    "completeSignatureChainsCredited": 0,
+    "independentWholeCourseTransfersCredited": 0
+  },
+  "nativeSolverExecutions": 0,
+  "additionalPhysicalReplays": 0,
+  "physicalReplaysReferenced": 1,
+  "officialLevelReads": 0,
+  "privateReserveReads": 0,
+  "centralRegistryModified": false
+}
