@@ -4304,8 +4304,10 @@ async function useOpposedPassages(scene:Scene,h:History,o:NativeObservation,rema
       observedTargets:[...new Set([proof.gate,proof.platform].flatMap(cell=>
         cardinal.map(axis=>encode(next(cell,axis))).filter(site=>floor.has(site))))],
       refuted:new Set(h.opposedRejected??[])};
-    h.opposedRoute=await findRelayPlan(model,start,{maxNodes:12000,
+    const route=await findRelayPlan(model,start,{maxNodes:12000,
       yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal});
+    if(!route?.length)return;
+    h.opposedRoute=route;
   }
   const motion=h.opposedRoute?.[0];
   if(!motion||remaining<1)return;
