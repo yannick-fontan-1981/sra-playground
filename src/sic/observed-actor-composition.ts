@@ -260,7 +260,7 @@ type PassageExit = {
   roster:{ink:number;cell:Cell}[]; loads:Cell[]; evidence:string[];
   displacedReference?:{anchor:string;observation:string};
 };
-type Step = { opposed?: OpposedStep; opposedTrial?: { key:string; control:Cell; gate:Cell; platform:Cell; held:boolean }; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { capacityTrial?: Cell; opposed?: OpposedStep; opposedTrial?: { key:string; control:Cell; gate:Cell; platform:Cell; held:boolean }; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   passageExit?:PassageExit;
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   loadInquiry?:{actorContext:string;loadContext:string;motion:'push'|'pull';loads:Cell[]};
@@ -5797,6 +5797,31 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
         else route=undefined;
       }
     }
+    if(!route?.length&&field.measuredGround&&!field.testedActorPlacement&&pose.loads.length>=2
+      &&remaining>=4&&field.goals.length===pose.actors.length){
+      // A one-load return certifies a lower bound, not a limit. Seek a useful
+      // preparation for a two-load experiment and stop at its first return.
+      for(const [actor,capacity] of model.capacity.entries()){
+        const role=h.roles[h.shape!.inks[actor]!];
+        if(capacity!==1||!role?.verifiedPush||role.pull)continue;
+        const hypothetical=model.capacity.map((n,index)=>index===actor?2:n);
+        const extended=await findRelayPlan({...model,capacity:hypothetical},pose,{...search,maxNodes:6500});
+        if(execution?.signal?.aborted)return;
+        const trial=extended?.findIndex(step=>{
+          if(step.actor!==actor||step.before.loads.length!==step.after.loads.length)return false;
+          const motion=model.controls[actor]!.find(move=>move.action===step.action);
+          if(!motion)return false;
+          const from=step.before.actors[actor]!;
+          return step.before.loads.includes(from+motion.axis)&&step.before.loads.includes(from+2*motion.axis)
+            &&step.after.actors[actor]===from+motion.axis&&step.after.loads.includes(from+3*motion.axis);
+        })??-1;
+        if(extended&&trial>=0){
+          route=extended.slice(0,trial+1);
+          h.relayPurpose='test_two_load_capacity_for_group_access';
+          break;
+        }
+      }
+    }
     if(execution?.signal?.aborted)return;
     if(field.measuredGround&&route?.length){
       let commands=route.length, active=h.shape!.inks.indexOf(scene.active.ink);
@@ -5859,7 +5884,9 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       ? predicted.after.supports.find(cell => !predicted.before.supports.includes(cell)) : undefined;
     const subjectsMeet = h.relayPurpose === 'test_response_when_movable_subjects_meet'
       && (predicted.after.subjects?.length??0)<(predicted.before.subjects?.length??0);
+    const capacityTrial=h.relayPurpose==='test_two_load_capacity_for_group_access'&&predicted===line.at(-1);
     steps.push({action:command(predicted.action),from,actor:actor.ink,to,relay:predicted,...(pressure?{pressureTrial:to}:{}),
+      ...(capacityTrial?{capacityTrial:to}:{}),
       ...(created!==undefined?{supportTrial:decodeCell(created)}:{}),
       ...(subjectsMeet?{subjectTrial:true as const}:{}),
       ...(circuitTrial!==undefined&&field.phaseControls?.includes(circuitTrial)?{hydraulicTrial:decodeCell(circuitTrial)}:{}),
@@ -6153,7 +6180,21 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
         ?await pixelTransportOffer(scene,h,o,rows,execution,remaining):undefined;
       let optionalLoadInquiry:Offer|undefined;
-      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??await useOpposedPassages(scene,h,o,remaining,execution)??testOpposedPassageCue(scene,h,o)??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      // With a fixed, fully visible floor and a blocked destination, evaluate
+      // material coordination before spending more probes on unrelated cells.
+      let groundRelay:Offer|undefined;
+      if(!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan&&!pixelPlan
+        &&scene.goals.length===scene.actors.length&&!scene.provisionalGoals
+        &&scene.actors.length===h.shape!.inks.length&&scene.actors.length>=2
+        &&scene.plates.length===0&&loadCells(scene).length>=2
+        &&scene.actors.some(actor=>!!h.roles[actor.ink]?.verifiedPush)
+        &&scene.actors.every(actor=>observedDirections(h,actor.ink).length>=4)
+        &&![...scene.tiles.values()].some(tile=>tile.gate||tile.mirror||tile.pressurePlatform)
+        &&scene.goals.some(goal=>!scene.actors.some(actor=>actor.cell===goal||walks(scene,h,actor).has(goal)))){
+        bindMeasuredGroundRelay(scene,h);
+        if(h.relayField?.measuredGround)groundRelay=await relayOffer(scene,h,o,remaining,execution,handoff);
+      }
+      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??groundRelay??await useOpposedPassages(scene,h,o,remaining,execution)??testOpposedPassageCue(scene,h,o)??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
         ??(handoff?measureCompoundControls(scene,h,o,remaining):undefined)??measureIndependentControls(scene,h,o,remaining)
@@ -6955,6 +6996,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
             }
           }
           h.relay?.shift();
+          if(step.capacityTrial)learnProbedCargo(h,before,after,{...step,contact:step.capacityTrial},a,b);
           const field=h.relayField;
           if(field?.settleSubjectOnControl&&field.plate!==null&&step.relay.after.subjects?.includes(field.plate)){
             const prior=step.relay.before;
