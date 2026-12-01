@@ -30,6 +30,8 @@ import { compatibleConditions, discriminatingConditionProbe, plannedConditionPro
 import { frontierPlan, rememberFrontier, type FrontierMap } from './causal-frontier.ts';
 import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
   type BatteryDecision, type BatteryMemory, type TestInput } from './element-test-battery.ts';
+import { composeObservedLoads,inquireGateLoadRelease,type LoadConditionInquiry } from './observed-load-composition.ts';
+import { observedLoadTransition,type LoadEffectWitness,type LoadPlacement,type LoadTransitionWorld,type LoadMotor } from './observed-load-transition.ts';
 
 export const observedActorCompositionId = 'sic_observed_actor_composition';
 
@@ -112,6 +114,9 @@ type LoadHeldGate = {
   retained?: string;
 };
 type History = {
+  observedLoadEffects?:LoadEffectWitness[];
+  gateLoadTransformations?:{gate:Cell;control:Cell;loadContext:string;kind:'displacement'|'qualified_support'|'unqualified_change';
+    from:Cell;to:Cell|null;evidence:string[]}[];
   cargoHandoff?:{opener:number;receiver:number;entrance:Cell;source:Cell;glyph:string;evidence:string};
   pixelPlatforms?:Record<Cell,{medium:number; accent:number; frame:number}>;
   platformControls?:Record<Cell,{site:Cell; imprint:string}>;
@@ -247,11 +252,13 @@ type PassageExit = {
 type Step = { cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   passageExit?:PassageExit;
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
+  loadInquiry?:{actorContext:string;loadContext:string;motion:'push'|'pull';loads:Cell[]};
+  gateLoadInquiry?:{gate:Cell;control:Cell;loadContext:string;loads:Cell[]};
   roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; arrivalGates?:GateExpectation[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; cargoDestinations?:Cell[];
   evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean; repeatedEffect?: string[];
-  frontierArrival?:string; continuingExperiment?:string };
+  frontierArrival?:string; continuingExperiment?:string; loadExperiment?:true; loadConditionContext?:string };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
@@ -1532,6 +1539,208 @@ function loadCells(scene: Scene): Cell[] {
   return [...scene.tiles].filter(([,tile])=>tile.object).map(([cell])=>cell).sort();
 }
 
+function actorLoadContext(h:History,o:NativeObservation,ink:number) {
+  return JSON.stringify([h.shape!.pitch,h.shape!.mask,color(o,ink),[...o.available_action_refs].sort()]);
+}
+function cargoLoadContext(h:History,o:NativeObservation,tile:Tile) {
+  return inset(tile.pixels,h.shape!.pitch).split(',').map(ink=>color(o,Number(ink))).join(',');
+}
+
+/** Acquire a local displacement or its measured absence from public returns.
+ * A selection, a facing change or a remote change is not a cargo effect. */
+function learnObservedLoadEffects(h:History,before:Scene,after:Scene,action:NativeCommand,b:NativeObservation,a:NativeObservation) {
+  if(b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed||a.state==='GAME_OVER')return;
+  const actor=before.active,moved=after.active;
+  const motor=observedDirections(h,actor.ink).find(dir=>dir.action===action.action_ref);
+  if(!motor||actor.ink!==moved.ink||before.actors.some(peer=>peer.ink!==actor.ink
+    &&!after.actors.some(end=>end.ink===peer.ink&&end.cell===peer.cell)))return;
+  const front=next(actor.cell,motor.axis),rear=next(actor.cell,[-motor.axis[0],-motor.axis[1]]);
+  const push=before.tiles.get(front)?.object===true,contact=push?front:rear;
+  if(!before.tiles.get(contact)?.object)return;
+  const axis:Point=push?motor.axis:[-motor.axis[0],-motor.axis[1]],row:Cell[]=[];
+  for(let cell=contact;before.tiles.get(cell)?.object;cell=next(cell,axis))row.push(cell);
+  const context=cargoLoadContext(h,b,before.tiles.get(contact)!);
+  if(row.some(cell=>cargoLoadContext(h,b,before.tiles.get(cell)!)!==context))return;
+  const expected=loadCells(before).map(cell=>row.includes(cell)?next(cell,motor.axis):cell).sort();
+  const actual=loadCells(after),unchanged=JSON.stringify(actual)===JSON.stringify(loadCells(before));
+  const advances=moved.cell===front;
+  const shifted=advances&&JSON.stringify(actual)===JSON.stringify(expected)
+    &&row.every(cell=>after.tiles.get(next(cell,motor.axis))?.object
+      &&cargoLoadContext(h,a,after.tiles.get(next(cell,motor.axis))!)===context);
+  let motion:LoadEffectWitness['motion']|undefined;
+  if(shifted)motion=push?'push':'pull';
+  else if(unchanged&&!push&&advances)motion='no_pull';
+  else if(unchanged&&push&&moved.cell===actor.cell){
+    const landing=next(row.at(-1)!,motor.axis),tile=before.tiles.get(landing);
+    if(tile?.passable&&!portable(tile)&&!tile.gate&&!tile.pressurePlatform
+      &&!before.actors.some(peer=>peer.cell===landing))motion='no_push';
+  }
+  if(!motion)return;
+  const effect:LoadEffectWitness={actorContext:actorLoadContext(h,b,actor.ink),loadContext:context,motion,
+    capacity:row.length,evidence:[b.observation_ref,a.observation_ref]};
+  const memory=h.observedLoadEffects??=[];
+  const prior=memory.find(item=>item.actorContext===effect.actorContext&&item.loadContext===context
+    &&item.motion===motion&&item.capacity===row.length);
+  if(prior)prior.evidence=[...new Set([...prior.evidence,...effect.evidence])].slice(-8);
+  else memory.push(effect);
+}
+
+/** Joint actor/load positions are projected only through measured load effects.
+ * Unknown effects end the preparation at an admissible causal experiment. */
+function observedLoadWorld(scene:Scene,h:History,o:NativeObservation) {
+  const gateView=gateObservation(scene,h),goals=new Set(scene.goals),occupants=new Set(scene.actors.map(actor=>actor.cell));
+  const start:LoadPlacement={actors:scene.actors.map(actor=>({id:String(actor.ink),cell:actor.cell,context:actorLoadContext(h,o,actor.ink)})),
+    loads:loadCells(scene).map(cell=>({id:cell,cell,context:cargoLoadContext(h,o,scene.tiles.get(cell)!)}))};
+  const gatesAt=(pose:LoadPlacement)=>projectGateStates(gateView,h.arrivalGateLaws,
+    projectedPressure(scene,h,pose.actors,pose.loads.map(load=>load.cell)));
+  const supportRetained=(pose:LoadPlacement)=>Object.values(h.weightedPlatforms??{}).every(proof=>
+    proof.witness.controls.every(control=>{
+      const original=start.loads.find(load=>load.cell===control.cell);
+      return !!original&&pose.loads.some(load=>load.id===original.id&&load.cell===control.cell);
+    })&&(!proof.witness.holders?.length||proof.witness.holders.every(holder=>
+      pose.actors.some(actor=>actor.id===String(holder.ink)&&actor.cell===holder.cell))));
+  const gateEvidence=Object.values(h.arrivalGateLaws?.laws??{}).flatMap(law=>law.evidence);
+  const conditionGuard=(after:LoadPlacement,includeLoads:boolean)=>{
+    const gates=gatesAt(after),closed=[...after.actors,...(includeLoads?after.loads:[])].some(item=>gateView.gates[item.cell]&&gates[item.cell]!==true);
+    const retained=supportRetained(after);
+    return {admitted:!closed&&retained,reason:closed?'occupied_gate_not_open':retained?'observed_conditions_preserved':'weighted_support_condition_changed',evidence:gateEvidence};
+  };
+  const world:LoadTransitionWorld={effects:h.observedLoadEffects??[],traversable:(cell,pose)=>{
+    const tile=scene.tiles.get(cell);
+    if(!tile||tile.mirror||tile.preview)return false;
+    if(gateView.gates[cell])return gatesAt(pose)[cell]===true;
+    return tile.passable||goals.has(cell)||occupants.has(cell)||supported(scene,h,cell)||tile.object;
+  },guard:(_before,after)=>conditionGuard(after,true)};
+  const conditionInquiry=(pose:LoadPlacement,actor:string,motor:LoadMotor):LoadConditionInquiry|undefined=>{
+    // Keep actor safety as a hard condition. The load response is explicitly
+    // unknown and never becomes a measured transition in the search.
+    const departure=observedLoadTransition({...world,guard:(_before,after)=>conditionGuard(after,false)},pose,actor,motor);
+    if(departure?.kind!=='measured')return;
+    return inquireGateLoadRelease({before:pose,departure,gatesBefore:gatesAt(pose),gatesAfter:gatesAt(departure.after),
+      laws:h.arrivalGateLaws?.laws??{},...(h.revisionGateTrials?{tried:h.revisionGateTrials}:{})});
+  };
+  return {world,start,gateView,goals,occupants,gatesAt,gateEvidence,conditionInquiry};
+}
+
+function loadConditionContext(h:History) {
+  return JSON.stringify([Object.entries(h.arrivalGateLaws?.laws??{}).map(([cell,law])=>[cell,law.control,law.closedWhenPressed]).sort(),
+    (h.observedLoadEffects??[]).map(effect=>[effect.actorContext,effect.loadContext,effect.motion,effect.capacity]).sort()]);
+}
+
+function composeActorLoads(scene:Scene,h:History,o:NativeObservation,remaining:number,maxStates=6400,inspect?:Parameters<typeof composeObservedLoads>[0]['inspect']):Offer|undefined {
+  if(!h.observedLoadEffects?.length||!Object.keys(h.arrivalGateLaws?.laws??{}).length
+    ||scene.actors.length<2||!scene.destinationGroups.length||!loadCells(scene).length)return;
+  const {world,start,gateView,goals,occupants,gatesAt,gateEvidence,conditionInquiry}=observedLoadWorld(scene,h,o);
+  const bound=untestedDestinationBinding(scene,h);
+  const complete=(pose:LoadPlacement)=>scene.destinationGroups.some(group=>group.length>0&&group.length<=scene.actors.length
+    &&(bound?pose.actors.every(actor=>actor.cell===bound[Number(actor.id)]):group.every(cell=>pose.actors.some(actor=>actor.cell===cell)))
+    &&!h.arrangements?.[destinationOccupancy(pose.actors.map(actor=>({ink:Number(actor.id),cell:actor.cell})),group)]);
+  const destinationDistances=new Map<Cell,Map<number,number>>();
+  for(const goal of scene.goals){
+    const distances=new Map([[encode(goal),0]]);
+    for(const [cell,cost] of distances)for(const axis of cardinal){
+      const adjacent=next(decodeCell(cell),axis),tile=scene.tiles.get(adjacent),id=encode(adjacent);
+      if(!distances.has(id)&&tile&&!tile.mirror&&!tile.preview
+        &&(tile.passable||tile.object||tile.gate||goals.has(adjacent)||occupants.has(adjacent)||supported(scene,h,adjacent)))distances.set(id,cost+1);
+    }
+    destinationDistances.set(goal,distances);
+  }
+  const estimate=(pose:LoadPlacement)=>bound?pose.actors.reduce((sum,actor)=>sum+
+    (destinationDistances.get(bound[Number(actor.id)]!)?.get(encode(actor.cell))??Infinity),0):Math.min(...scene.destinationGroups
+    .filter(group=>group.length>0&&group.length<=scene.actors.length)
+    .map(group=>minimumAssignment(pose.actors.map(actor=>encode(actor.cell)),group.map(goal=>destinationDistances.get(goal)!))));
+  const plan=composeObservedLoads({world,start,active:String(scene.active.ink),
+    motors:id=>observedDirections(h,Number(id)).map(dir=>({command:dir.action,axis:dir.axis,evidence:[dir.evidence]})),
+    complete,maxOperations:remaining,maxStates,estimate,conditionInquiry,...(inspect?{inspect}:{})});
+  if(!plan)return;
+  const route:Step[]=plan.steps.map(transition=>{
+    const actor=transition.before.actors.find(part=>part.id===transition.actor)!,end=transition.after.actors.find(part=>part.id===transition.actor)!;
+    return {action:command(transition.command),actor:Number(actor.id),from:actor.cell,to:end.cell,
+      roster:transition.before.actors.map(part=>({ink:Number(part.id),cell:part.cell})),
+      loads:{from:transition.before.loads.map(load=>load.cell).sort(),to:transition.after.loads.map(load=>load.cell).sort()},
+      arrivalGates:gateExpectations(gateView,gatesAt(transition.before),gatesAt(transition.after))};
+  });
+  const question=plan.inquiry;
+  if(question?.kind==='inquiry'){
+    const actor=question.before.actors.find(part=>part.id===question.actor)!,load=question.before.loads.find(part=>part.id===question.contact)!;
+    route.push({action:command(question.command),actor:Number(actor.id),from:actor.cell,contact:load.cell,
+      loadInquiry:{actorContext:actor.context,loadContext:load.context,motion:question.motion,
+        loads:question.before.loads.map(part=>part.cell).sort()}});
+  }else if(question?.kind==='condition_inquiry'){
+    const actor=question.before.actors.find(part=>part.id===question.actor)!,end=question.actorAfter.actors.find(part=>part.id===question.actor)!;
+    route.push({action:command(question.command),actor:Number(actor.id),from:actor.cell,to:end.cell,
+      gateLoadInquiry:{gate:question.gate,control:question.control,loadContext:question.loadContext,
+        loads:question.before.loads.map(part=>part.cell).sort()},
+      revisionGate:{gate:question.gate,control:question.control,key:JSON.stringify(['gate_load_release',question.gate,question.control,question.loadContext])}});
+  }
+  if(!route.length)return;
+  const ink=route[0]!.actor,actor=scene.actors.find(part=>part.ink===ink)!;
+  const steps:Step[]=[],positions=new Map(scene.actors.map(part=>[part.ink,part.cell]));
+  let active=ink;
+  for(const step of route){
+    if(step.actor!==active){
+      steps.push({action:address(positions.get(step.actor)!,h.shape!),actor:active,from:positions.get(active)!,select:step.actor});
+      active=step.actor;
+    }
+    steps.push(step);
+    if(step.to)positions.set(step.actor,step.to);
+  }
+  const target=question?.kind==='condition_inquiry'?question.gate:question?question.before.loads.find(load=>load.id===question.contact)!.cell:route.at(-1)!.to!;
+  const test=JSON.stringify(['measured_load_composition',plan.kind,question?.actor??null,question?.kind==='inquiry'?question.motion:question?.kind??null,
+    plan.reached.actors.map(part=>[part.id,part.cell]),plan.reached.loads.map(load=>[load.id,load.cell])]);
+  const nextSelection=steps.findIndex(step=>step.select!==undefined);
+  const prefix=!question&&nextSelection>=0?steps.slice(0,nextSelection):steps;
+  return {...atOpportunity(scene,h,actor,prefix,question?'prepare_admissible_load_effect':'compose_measured_loads_and_conditions',955-prefix.length,test,target),
+    evidence:[...new Set([...gateEvidence,...plan.steps.flatMap(step=>step.evidence),...(question?.evidence??[])])],
+    ...(!question?{destinations:scene.goals}:{loadExperiment:true as const,loadConditionContext:loadConditionContext(h)})};
+}
+
+function loadInquiryAdmitted(scene:Scene,h:History,o:NativeObservation,step:Step) {
+  if(step.gateLoadInquiry){
+    const expected=step.gateLoadInquiry,motor=observedDirections(h,step.actor).find(dir=>dir.action===step.action.action_ref);
+    if(!motor||JSON.stringify(loadCells(scene))!==JSON.stringify(expected.loads))return false;
+    const model=observedLoadWorld(scene,h,o),actual=model.conditionInquiry(model.start,String(step.actor),
+      {command:motor.action,axis:motor.axis,evidence:[motor.evidence]});
+    return !!actual&&actual.gate===expected.gate&&actual.control===expected.control&&actual.loadContext===expected.loadContext;
+  }
+  const question=step.loadInquiry;
+  if(!question)return true;
+  if(!h.observedLoadEffects||JSON.stringify(loadCells(scene))!==JSON.stringify(question.loads)
+    ||actorLoadContext(h,o,step.actor)!==question.actorContext||!step.contact)return false;
+  const tile=scene.tiles.get(step.contact),motor=observedDirections(h,step.actor).find(dir=>dir.action===step.action.action_ref);
+  if(!tile?.object||cargoLoadContext(h,o,tile)!==question.loadContext||!motor)return false;
+  const {world,start}=observedLoadWorld(scene,h,o);
+  const result=observedLoadTransition(world,start,String(step.actor),{command:motor.action,axis:motor.axis,evidence:[motor.evidence]});
+  return result?.kind==='inquiry'&&result.admitted&&result.motion===question.motion;
+}
+
+function recordGateLoadTransformation(h:History,before:Scene,after:Scene,step:Step,b:NativeObservation,a:NativeObservation) {
+  const question=step.gateLoadInquiry;
+  if(!question||a.state!=='NOT_FINISHED'||b.level_epoch!==a.level_epoch)return;
+  if(after.active.ink!==step.actor||after.active.cell!==step.to||after.tiles.get(question.gate)?.gate?.open!==false
+    ||before.actors.some(actor=>actor.ink!==step.actor&&!after.actors.some(part=>part.ink===actor.ink&&part.cell===actor.cell)))return;
+  const prior=before.tiles.get(question.gate);
+  if(!prior?.object||cargoLoadContext(h,b,prior)!==question.loadContext)return;
+  const arrivals=cardinal.map(axis=>next(question.gate,axis)).filter(cell=>{
+    const tile=after.tiles.get(cell);
+    return tile?.object&&!before.tiles.get(cell)?.object&&cargoLoadContext(h,a,tile)===question.loadContext;
+  });
+  const supports=cardinal.map(axis=>next(question.gate,axis)).filter(cell=>
+    !matchesSupport(before,h,b,cell)&&matchesSupport(after,h,a,cell));
+  const retained=loadCells(before).filter(cell=>cell!==question.gate).every(cell=>{
+    const tile=after.tiles.get(cell);
+    return !!tile?.object&&cargoLoadContext(h,a,tile)===cargoLoadContext(h,b,before.tiles.get(cell)!);
+  });
+  const displaced=retained&&!after.tiles.get(question.gate)?.object&&arrivals.length===1
+    &&loadCells(after).length===loadCells(before).length;
+  const converted=retained&&!after.tiles.get(question.gate)?.object&&supports.length===1&&!!h.transfer?.support
+    &&loadCells(after).length===loadCells(before).length-1;
+  (h.gateLoadTransformations??=[]).push({gate:question.gate,control:question.control,loadContext:question.loadContext,
+    kind:displaced?'displacement':converted?'qualified_support':'unqualified_change',from:question.gate,
+    to:displaced?arrivals[0]!:converted?supports[0]!:null,
+    evidence:[b.observation_ref,a.observation_ref,...(converted?[h.transfer!.support!.evidence]:[])]});
+}
+
 function matchesSupport(scene:Scene,h:History,o:NativeObservation,cell:Cell) {
   const pattern=h.transfer?.support?.pattern, tile=scene.tiles.get(cell);
   return !!pattern&&!!tile&&pattern.length===tile.pixels.length
@@ -1733,12 +1942,14 @@ function simpleExperimentEnd(offer:Offer) {
   const end=offer.steps.findIndex(step=>step.contact!==undefined||step.revisionGate!==undefined);
   if(end<0||!offer.test&&!offer.steps[end]!.revisionGate)return -1;
   const fields=new Set(['action','from','actor','to','tile','select','contact','revisionGate']);
+  if(offer.loadExperiment)for(const field of ['loads','roster','arrivalGates','loadInquiry','gateLoadInquiry'])fields.add(field);
   return offer.steps.slice(0,end+1).every(step=>Object.keys(step).every(field=>fields.has(field)))?end:-1;
 }
 
-function experimentObjective(scene:Scene,o:NativeObservation) {
+function experimentObjective(scene:Scene,o:NativeObservation,offer?:Offer) {
   return JSON.stringify([o.level_epoch,o.levels_completed,!!scene.provisionalGoals,
-    [...scene.goals].sort().map(cell=>[cell,scene.actors.filter(actor=>actor.cell===cell).map(actor=>actor.ink).sort((a,b)=>a-b)])]);
+    [...scene.goals].sort().map(cell=>[cell,offer?.loadExperiment?null:scene.actors.filter(actor=>actor.cell===cell).map(actor=>actor.ink).sort((a,b)=>a-b)]),
+    scene.destinationsByInk??null]);
 }
 
 function unchangedOutside(scene:Scene,after:Scene,touched:readonly Cell[]) {
@@ -1749,25 +1960,33 @@ function unchangedOutside(scene:Scene,after:Scene,touched:readonly Cell[]) {
 function retainPendingExperiment(h:History,previous:History['pendingExperiment'],before:Scene,after:Scene,
     b:NativeObservation,a:NativeObservation,p:Proposal,index:number) {
   const step=p.steps[index]!, end=simpleExperimentEnd(p.offer);
-  if(end<0||a.state!=='NOT_FINISHED'||experimentObjective(before,b)!==experimentObjective(after,a)
+  if(end<0||a.state!=='NOT_FINISHED'||experimentObjective(before,b,p.offer)!==experimentObjective(after,a,p.offer)
     ||JSON.stringify([...b.available_action_refs].sort())!==JSON.stringify([...a.available_action_refs].sort()))return;
   const selected=step.select!==undefined&&step.select!==before.active.ink&&after.active.ink===step.select
     &&before.actors.length===after.actors.length
     &&before.actors.every(actor=>after.actors.some(peer=>peer.ink===actor.ink&&peer.cell===actor.cell))
     &&unchangedOutside(before,after,[before.active.cell,after.active.cell]);
-  const approaching=previous?.origin===p.offer.continuingExperiment&&previous?.at===b.observation_ref
+  const continuing=previous?.origin===p.offer.continuingExperiment&&previous?.at===b.observation_ref;
+  const startingLoadPreparation=p.offer.loadExperiment&&!p.offer.continuingExperiment;
+  const changedLoadCells=step.loads?[...step.loads.from.filter(cell=>!step.loads!.to.includes(cell)),
+    ...step.loads.to.filter(cell=>!step.loads!.from.includes(cell))]:[];
+  const checkedChanges=p.offer.loadExperiment?[...changedLoadCells,...step.arrivalGates?.map(gate=>gate.gate)??[]]:[];
+  const approaching=(continuing||startingLoadPreparation)
     &&step.select===undefined&&step.contact===undefined&&!step.revisionGate&&step.to!==undefined
     &&before.active.ink===step.actor&&before.active.cell===step.from
     &&after.active.ink===step.actor&&after.active.cell===step.to
     &&before.actors.length===after.actors.length
     &&before.actors.every(actor=>after.actors.some(peer=>peer.ink===actor.ink
       &&peer.cell===(actor.ink===step.actor?step.to:actor.cell)))
-    &&unchangedOutside(before,after,[step.from,step.to]);
+    &&(!step.loads||JSON.stringify(loadCells(before))===JSON.stringify(step.loads.from)
+      &&JSON.stringify(loadCells(after))===JSON.stringify(step.loads.to))
+    &&(!step.arrivalGates||verifyGateExpectations(gateObservation(after,h),step.arrivalGates,'after')!==false)
+    &&unchangedOutside(before,after,[step.from,step.to,...checkedChanges]);
   if(!selected&&!approaching)return;
   const tail=p.offer.steps.slice(index+1,end+1);
   if(!tail.length||tail[0]!.actor!==after.active.ink||tail[0]!.from!==after.active.cell)return;
-  const origin=selected?a.observation_ref:previous!.origin;
-  h.pendingExperiment={at:a.observation_ref,frame:a.frame_hash,objective:experimentObjective(after,a),
+  const origin=previous?.origin??(selected?a.observation_ref:b.observation_ref);
+  h.pendingExperiment={at:a.observation_ref,frame:a.frame_hash,objective:experimentObjective(after,a,p.offer),
     commands:JSON.stringify([...a.available_action_refs].sort()),origin,
     offer:{...p.offer,steps:tail,continuingExperiment:origin,
       evidence:[...new Set([...(p.offer.evidence??[]),b.observation_ref,a.observation_ref])]}};
@@ -1779,17 +1998,27 @@ function pendingExperimentOffer(scene:Scene,h:History,o:NativeObservation,remain
   const offer=pending.offer,step=offer.steps[0];
   const target=step?.contact??step?.to;
   const bound=!!step&&pending.at===o.observation_ref&&pending.frame===o.frame_hash&&o.state==='NOT_FINISHED'
-    &&pending.objective===experimentObjective(scene,o)&&pending.commands===JSON.stringify([...o.available_action_refs].sort())
+    &&pending.objective===experimentObjective(scene,o,offer)&&pending.commands===JSON.stringify([...o.available_action_refs].sort())
     &&offer.steps.length<=Math.min(remaining,execution?.remainingLevelActions??remaining)
     &&!execution?.signal?.aborted
     &&(execution?.deadlineMs===undefined||(execution.now??(()=>performance.now()))()<execution.deadlineMs)
     &&offer.steps.every(part=>o.available_action_refs.includes(part.action.action_ref))
     &&scene.active.ink===step.actor&&scene.active.cell===step.from
     &&(step.tile===undefined||target!==undefined&&tileKey(scene.tiles.get(target))===step.tile)
+    &&(!step.loads||JSON.stringify(loadCells(scene))===JSON.stringify(step.loads.from))
+    &&(!step.roster||step.roster.every(part=>scene.actors.some(actor=>actor.ink===part.ink&&actor.cell===part.cell)))
+    &&(!step.arrivalGates||verifyGateExpectations(gateObservation(scene,h),step.arrivalGates,'before')!==false)
+    &&loadInquiryAdmitted(scene,h,o,step)
     &&!(offer.test&&h.guarded.includes(offer.test))&&!refutedMovement(scene,h,step)
     &&!occupiedGateRisk(scene,h,step)&&!movesObservedHolder(scene,h,step)
     &&!h.rejectedLossChoices?.includes(materialChoice(o,step.action));
-  if(bound)return offer;
+  if(bound){
+    if(offer.loadExperiment&&offer.loadConditionContext&&offer.loadConditionContext!==loadConditionContext(h)){
+      const revised=composeActorLoads(scene,h,o,remaining);
+      if(revised)return {...revised,continuingExperiment:pending.origin};
+    }
+    return offer;
+  }
   delete h.pendingExperiment;
 }
 
@@ -5690,9 +5919,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
         ??(handoff?measureCompoundControls(scene,h,o,remaining):undefined)??measureIndependentControls(scene,h,o,remaining)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
-        ??cooperativeCoverageOffer(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
+        ??arrangeActors(scene,h)??cooperativeCoverageOffer(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution,handoff))
-        ??continueMeasuredGateAccess(scene,h,remaining)??arrangeActors(scene,h);
+        ??continueMeasuredGateAccess(scene,h,remaining)??composeActorLoads(scene,h,o,remaining);
       if(h.pixelRelays&&planned?.steps[0]?.gateHold){
         observeCrossingRadius(rows,scene,h,o);
         if(movesObservedHolder(scene,h,planned.steps[0])){
@@ -5735,7 +5964,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingSurvey=h.battery?.pending;
       const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
       const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
-      const acquiredPlan=!!(passageExit&&decision.choice===passageExit||jointPressure||passageProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pendingExperiment&&decision.choice===pendingExperiment||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||usual?.kind==='test_reciprocal_cargo_access'||usual?.steps[0]?.cargoHandoff||h.revisionResetProof||revision&&usual);
+      const acquiredPlan=!!(passageExit&&decision.choice===passageExit||jointPressure||passageProgress||weightedArrival||heldArrival||sharedPress||weightedCrossing||measuredContact||finish||accessTrial||gateTrial||phaseTrial||question||pendingExperiment&&decision.choice===pendingExperiment||pixelPlan&&decision.choice===pixelPlan||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||usual?.kind==='test_reciprocal_cargo_access'||usual?.kind==='prepare_admissible_load_effect'||usual?.kind==='compose_measured_loads_and_conditions'||usual?.steps[0]?.cargoHandoff||h.revisionResetProof||revision&&usual);
       const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
         repeated??revision?.evidence??[o.observation_ref]);
       // Before an optional contact, do an outstanding comparison first when its
@@ -5750,12 +5979,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       // Existing admissible plans and experiments keep their order. Only a
       // retained service, or an otherwise empty frontier, asks this actor to
       // leave a still-occupied passage before the holder is explored again.
-      const offer=guardedOffer??occupiedPassageExit(scene,h,o,remaining);
+      const offer:Offer|undefined=guardedOffer??occupiedPassageExit(scene,h,o,remaining);
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const conditionEvidence=offer.steps[0]?.relay?h.relayField?.gates.flatMap(gate=>gate.condition?.evidence??[])??[]:[];
       const supportEvidence:string[]=[];
-      const steps=offer.steps.slice(0,Math.min(remaining,16)).map(step=>{
+      const selectionBoundary=offer.loadExperiment?offer.steps.findIndex((step,index)=>index>0&&step.select!==undefined):-1;
+      const steps=offer.steps.slice(0,Math.min(remaining,16,selectionBoundary>0?selectionBoundary:Infinity)).map(step=>{
         const site=step.supportAccess??step.to;
         const proof=!site?undefined:h.pixelRelays?.[site];
         if(!site||!proof||!usableSupport(proof))return step;
@@ -5796,6 +6026,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
       if(step.passageExit&&(!scene||!passageExitBound(scene,h,step.passageExit)))
         return {admitted:false,reason:'occupied_passage_exit_premise_changed'};
+      if((step.loadInquiry||step.gateLoadInquiry)&&(!scene||!loadInquiryAdmitted(scene,h,o,step)))
+        return {admitted:false,reason:'load_inquiry_conditions_changed'};
       if(step.cargoExchangeTrial){
         const trial=step.cargoExchangeTrial;
         if(!scene||scene.active.ink!==step.actor||scene.active.cell!==step.from
@@ -6078,6 +6310,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {events:[]};
       }
       if(!after) return {events:[]};
+      learnObservedLoadEffects(h,before,after,action,b,a);
+      if(step.gateLoadInquiry){
+        recordGateLoadTransformation(h,before,after,step,b,a);
+        if(p.offer.test)h.guarded.push(p.offer.test);
+      }
       observeGateLaws(h.arrivalGateLaws??=emptyGateLaws(),gateObservation(before,h),gateObservation(after,h),
         b.observation_ref,a.observation_ref);
       refreshPixelSupports(after,h,a);
@@ -6521,6 +6758,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(a.state==='NOT_FINISHED'&&b.levels_completed===a.levels_completed)
           observeGateLaws(h.arrivalGateLaws??=emptyGateLaws(),gateObservation(before,h),gateObservation(after,h),
             b.observation_ref,a.observation_ref);
+        learnObservedLoadEffects(h,before,after,command,b,a);
         refreshPixelSupports(after,h,a);
         if(h.battery && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed)
           recordBatteryEdge(h.battery,batteryState(b),command,batteryState(a),a.observation_ref);
