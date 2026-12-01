@@ -1,9 +1,9 @@
 {
   "schema": "sic-phase04-checkpoint-v1",
-  "updated_at": "2026-12-01T05:32:57.741414+00:00",
+  "updated_at": "2026-12-01T05:55:55.654665+00:00",
   "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
   "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
-  "status": "restored_union_eight_receipts_qualified",
+  "status": "restored_union_plus_new_relay_qualified",
   "condition_service": {
     "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
     "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
@@ -81,7 +81,7 @@
     "process_status": "completed"
   },
   "constraints": {
-    "public_mandatory_wins": 21,
+    "public_mandatory_wins": 22,
     "historical_ss06_control_added": true,
     "officialSS10ToSS25Read": false,
     "reserveRead": false,
@@ -93,14 +93,14 @@
       4,
       5
     ],
-    "public_mandatory_wins_next_union": 21,
-    "newly_required_course": "f4-three-circuit-hydraulic-handoff-v2"
+    "public_mandatory_wins_next_union": 22,
+    "newly_required_course": "f4-three-circuit-hydraulic-handoff-v2",
+    "public_selected_maps_next_union": 42
   },
   "next_actions": [
-    "Verify existing completed51268 receipts; never rerun them automatically.",
-    "Qualify F2 roster hypotheses by public selection; diagnose F3 cargo-ray and same-glyph receiver; qualify SS06N6 public returns while preserving historical wins1to5.",
-    "Integrate qualified overlapping changes on one exact SHA and replay all41 public maps at96/85000, preserving21 mandatory wins.",
-    "Run historical continuity with its own original ceilings; independent F5 verdict remains unexecuted without a separate executor."
+    "Do not rerun completed sessions51268 and79386; all their native receipts are qualified.",
+    "Integrate qualified F2 substrate roster, F3 acquired exchange and SS06 unresolved-body changes on one SHA; replay42 public maps including22 mandatory wins and historical continuity with original ceilings.",
+    "Keep all provisional pair keys separate from historical22 and independent transfer0."
   ],
   "native_processes_running": false,
   "load_first_native": {
@@ -151,7 +151,7 @@
       "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
     ]
   },
-  "next_action": "Qualify F2 roster hypotheses by public selection; diagnose F3 cargo-ray and same-glyph receiver; qualify SS06N6 public returns while preserving historical wins1to5.",
+  "next_action": "Integrate qualified F2 substrate roster, F3 acquired exchange and SS06 unresolved-body changes on one SHA; replay42 public maps including22 mandatory wins and historical continuity with original ceilings.",
   "phase04_ss06_native": {
     "session": 24924,
     "engine": "f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8",
@@ -173,7 +173,7 @@
     "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
     "nativeEvidenceOnThisSHA": true,
     "contractsPassed": 80,
-    "status": "eight_public_native_cases_qualified"
+    "status": "nine_public_native_cases_qualified_across_two_manifests"
   },
   "restored_union_native": {
     "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
@@ -217,6 +217,137 @@
       "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/restored-course-prefix-diagnostic.json",
       "sha256": "429fde5f8616d336399ff37a865c86a0c29f856fc3e44114202ca9432e49cbb1",
       "bytes": 3165
+    }
+  },
+  "relay_course_native": {
+    "id": "phase04-new-corner-relay-native",
+    "candidate": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+    "reference": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+    "summary": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/source-paired-summary.json",
+      "sha256": "de1213a049b2bc72e28eb9e619a39d32294fdbfca6f8b29573d46492387833d2",
+      "bytes": 52085
+    },
+    "manifest": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/manifest.json",
+      "sha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+      "bytes": 59188
+    },
+    "budget": {
+      "operations": 96,
+      "activeMs": 85000
+    },
+    "newNativeEpisodes": 2,
+    "qualifiedComparisons": 1,
+    "sharedSubset": {
+      "cases": 1,
+      "baselineWins": 0,
+      "candidateWins": 1,
+      "baselineOperations": 96,
+      "candidateOperations": 56,
+      "candidateActiveMs": 12532.062374000001
+    },
+    "gains": [
+      "f4-push-pull-push-relay-v3"
+    ],
+    "losses": [],
+    "incidents": [],
+    "composition": "Required actor-specific load handoff around a corner: pushing, pulling, then pushing with a second load and final arrival arrangement.",
+    "units": {
+      "newSelectedPhysicalMaps": 1,
+      "physicalDesignsDeveloped": 3,
+      "declaredNewFamilies": 1,
+      "selectedAuthorTraces": 1,
+      "selectedAuthorSearchWitnesses": 1,
+      "allPublicSelectedMaps": 42
+    },
+    "physicalQualification": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/push-pull-push-v3-qualification.json",
+      "sha256": "adafee79d3483c06601dad0284e711a73bfa0f6ea1ff56e75ba7119d8cbaf2bf",
+      "bytes": 8655
+    },
+    "preFreezeDecision": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/pre-freeze-decision.json",
+      "sha256": "1f61f0e2036b6e7da8b98647349434d9a335afeb98d1966d04693af8259e3f3a",
+      "bytes": 2407
+    },
+    "firstChangedDecision": {
+      "operation": 51,
+      "samePublicPredecessor": true,
+      "reference": "Select another actor again.",
+      "candidate": "Execute the pending reachable-object experiment after selection50.",
+      "publicReturn": "No actor or load moves at51; the changed public frame is not counted as a material displacement. The subsequent acquired traction52 moves a load, followed by terminal arrangement53to56."
+    },
+    "nativeDiagnostic": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/native-diagnostic-v2.json",
+      "sha256": "3c15b983b488365e3ae6d379de5f3310845396a8592827eacbb9648ade8be855",
+      "bytes": 17814
+    },
+    "localStrictPairsOnThisWin": 9,
+    "newPairProposals": [
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/3",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/3",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/8/4"
+    ],
+    "historicalPairCreditAdded": 0,
+    "bestCourse": {
+      "case": "f4-push-pull-push-relay-v3",
+      "target": "SS10/2",
+      "strictPrefix": 2,
+      "requiredTransitions": 4,
+      "firstMissingCheckpoint": 3,
+      "diagnostic": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/strict-prefix-diagnostic.json",
+        "sha256": "2774171f0fb60366a33c0bd324574acf19be17bce1edcfb18addc9c29bb7da92",
+        "bytes": 4247
+      },
+      "meaning": "The initial push and subsequent pull match. Actor movements are interleaved before the third push: the warrior moves9 before the thief finishes clearing the corner. The whole strict order is absent; the functional win remains valid. No artificial return or static-signature policy is supplied to SIC."
+    },
+    "completeSignatureChainsAdded": 0,
+    "independentWholeCourseTransfersAdded": 0,
+    "promotion": "not_promoted_partial_public_panel_and_historical_gate_incomplete",
+    "session": 79386,
+    "processStatus": "completed_qualified"
+  },
+  "roster_substrate_component": {
+    "engine": "d21c2c5a2e22628fd3b9909b4390bf60a18ac0ad",
+    "evidenceCommit": "d8e8a89244674ce7b8e6278f58c394cbee90f2d6",
+    "base": "19f75c0c1d792e5a29d297d14588ce2df7f12fa3",
+    "status": "component_qualified_pending_full_native_union",
+    "identicalPerceptualContracts": {
+      "beforePassed": 3,
+      "afterPassed": 15,
+      "total": 15
+    },
+    "candidateDistinctContractsPassed": 54,
+    "microscopeComparisons": 2,
+    "voluntaryMicroscopeStopOperations": 6,
+    "budget": {
+      "operations": 96,
+      "activeMs": 85000
+    },
+    "nativeVictoryCredit": 0,
+    "firstDecisionChanged": 1,
+    "report": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/roster-substrate/local-evidence/roster-handoff.md",
+      "sha256": "015bd3788a7597c842117180f55229a566f9bfc34536e12220df055e23c41e97",
+      "bytes": 7843
+    },
+    "comparison": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/roster-substrate/local-evidence/roster-diagnostic-comparison.json",
+      "sha256": "c09d669e3760df228d51152e40c938ec11435adb9f627af2cd0e8f97274b1e81",
+      "bytes": 5221
+    },
+    "bundle": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/roster-substrate-artifacts/roster-substrate-final.bundle",
+      "sha256": "48fc6d57470b405833311eca2b9ab644911dddffacda8156e734fa33043c11ec",
+      "bytes": 69728
+    },
+    "patch": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/roster-substrate-artifacts/roster-substrate-final-production-tests.patch",
+      "sha256": "1679b7a14eb67c61738ccbefd4c0181b5df679f88a964070ed37326bb8f26d15",
+      "bytes": 54853
     }
   }
 }

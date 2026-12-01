@@ -2,7 +2,7 @@
 
 Branche de sauvegarde : `coordination/sic-reprise-20261130`.
 
-**Dernier jalon : l'union `5b71eb3d…` conserve le parcours F4 WIN94 et rétablit le témoin ressource WIN63. Ses huit reçus sont qualifiés : trois victoires, cinq plafonds, aucune perte dans le sous-ensemble apparié.** Les 18 autres témoins obligatoires ne sont pas encore rejoués sur ce SHA. SS06 gagne chronologiquement les niveaux 1 à 5 sur son correctif isolé ; le niveau 6 reste ouvert. Aucune promotion ni preuve indépendante de transfert complet n'est accordée.
+**Dernier jalon : une nouvelle carte originale de relais de charge est gagnée en 56 opérations sur `5b71eb3d…`, contre un plafond96 sur la référence publiée. Quatre clés de paire nouvelles sont proposées.** Le panneau propre de 5b71 comporte désormais neuf cartes qualifiées, quatre victoires et onze paires dédupliquées. Le crédit historique reste 22/831 ; dix clés nouvelles attendent F5. La meilleure chaîne stricte atteint 2/4 transitions, sans chaîne complète ni transfert indépendant.
 
 Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
 
@@ -18,6 +18,42 @@ Ce document est mis à jour à chaque jalon, avec le registre et les preuves pub
 - Les 128 niveaux officiels SS10–SS25 restent scellés. Seuls leurs noyaux de règles autonomes et le registre statique autorisé sont utilisés, sur des cartes synthétiques. Aucun de ces 128 niveaux n'a été lu ou exécuté. Le contrôle historique SS01–SS08, hors de ce périmètre scellé, conserve ses plafonds d'origine.
 - SIC reçoit les pixels et observations publics, les commandes disponibles et l'objectif. Les cartes, scénarios d'auteur, signatures et verdicts attendus restent dans l'évaluateur.
 - La réserve F5 reste privée. Son verdict indépendant est **non exécuté**. Les preuves publiques ne sont pas renommées en preuves aveugles.
+
+## Nouveau relais : une victoire et quatre propositions de paire
+
+La carte `f4-push-pull-push-relay-v3` ajoute une composition originale : un acteur pousse une charge jusqu'à un angle, un autre la tire, puis la première capacité de poussée doit dégager le passage. Une seconde charge et l'arrangement des deux arrivées complètent le problème. Trois cartes ont été développées avant tout épisode SIC ; **une seule carte et une seule famille déclarée** sont sélectionnées. Les traces d'auteur et de recherche ne sont pas comptées comme des cartes supplémentaires.
+
+La qualification a également éprouvé le vérificateur. Son premier essai d'ablation utilisait les coordonnées des lignes d'auteur alors que le noyau centre la carte ; aucune transition n'était retirée. Cet essai invalide est conservé. Le vérificateur corrigé utilise les positions compilées et exige un retrait effectif. Sur la carte sélectionnée, les trois ablations épuisent respectivement 30, 70 et 106 états sans victoire. Les trois inversions de l'ordre des premières transitions épuisent 30, 30 et 70 états sans victoire. Le témoin d'auteur WIN19 correspond aux quatre transitions de SS10N2 ; le plus court témoin physique WIN17 ne correspond pas à toute cette chaîne. Aucun ordre de signatures n'est donc attribué automatiquement à toute victoire physique.
+
+Le manifeste `2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6` a été scellé avant le rejeu. Les sources effectivement chargées sont celles de 657 (778 fichiers) et 5b71 (781 fichiers), vérifiées contre les objets Git. Les deux épisodes ont le même plafond 96/85 000, comptant toutes les opérations.
+
+| Mesure sur la même nouvelle carte | Référence657 | Union5b71 |
+|---|---:|---:|
+| Résultat natif qualifié | Plafond96 | **WIN56** |
+| Temps actif continu |22,50s|12,53s|
+| Paires strictes locales sur la trajectoire gagnante |0|9|
+| Chaînes complètes de signatures |0|0|
+| Transferts indépendants |0|0|
+
+Le premier geste différent est 51, depuis le même état public. La référence sélectionne encore un autre acteur ; le candidat exécute l'expérience de contact annoncée après la sélection 50. Ce retour ne déplace ni acteur ni charge : un simple changement d'image n'est pas présenté comme un déplacement matériel. La traction suivante 52 déplace effectivement la charge, puis l'arrangement terminal 53–56 gagne.
+
+Les quatre nouvelles clés sont **SS10/1/2, SS10/2/3, SS10/4/3 et SS10/8/4**, toujours préfixées par l'empreinte du registre statique. Les cinq autres clés observées sur ce cas sont déjà connues. La déduplication du panneau 5b71, sur ses deux manifestes et neuf reçus uniques, donne **11 paires**, et non 7 + 9. Le total des propositions nouvelles de toutes les versions passe de 6 à 10 ; aucune n'augmente encore le crédit historique 22.
+
+Le meilleur préfixe strict est désormais celui de ce relais : **2 transitions sur 4**, ancrées au départ. Le premier manque est le troisième checkpoint, qui demande une variation de charge avec le seul premier acteur déplacé. SIC entrelace les mouvements : le premier acteur avance à l’opération 9 avant que l'autre ait fini de dégager l'angle. Les obligations physiques sont satisfaites et la carte est gagnée, mais cet ordre exact de signatures n'est pas attesté. Aucun retour artificiel à l'origine ni signature statique n'est ajouté à la politique de SIC pour fabriquer ce résultat.
+
+Une projection séparée recompte 92 reçus uniques sur trois moteurs :657 possède 42 cartes / 18 victoires / 11 paires ; U possède 41 / 20 / 14 ;5b71 possède 9 / 4 / 11. Ce sont des périmètres distincts. Le corpus sélectionné comprend maintenant 42 cartes, dont un témoin physique négatif ; la prochaine union doit préserver **22 victoires synthétiques obligatoires**, dont ce nouveau relais. Les 18 autres témoins gagnants restent non sélectionnés sur 5b71.
+
+[Comparaison du relais](phase04-relay-summary.json) — [premier maillon manquant](phase04-relay-prefix.json) — [projection dédupliquée par moteur](phase04-qualified-panels.json) — [archive de reprise](SIC-reprise-relay-and-roster-public.tar.xz). La session 79386 est terminée ; ses deux reçus ne doivent pas être relancés automatiquement.
+
+### Correctif F2 sauvegardé, mesure native complète à venir
+
+Le moteur de composant `d21c2c5a2e22628fd3b9909b4390bf60a18ac0ad`, avec le commit de tests et remise `d8e8a89244674ce7b8e6278f58c394cbee90f2d6`, vérifie un corps visible sur un substrat différent. La réunion de deux détecteurs ne fait que proposer une sélection. Le transfert observé du marqueur, la libération de l'ancien marqueur et les positions conservées qualifient ensuite le corps ; sa motricité exige un retour distinct. Un rôle antérieur reste effectivement réutilisé après cet élargissement.
+
+Les quinze mêmes contrats perceptifs passent de 3/15 à 15/15 ; 54 contrats candidats distincts sont couverts au total. Deux anciennes attentes de contrôle ont été examinées et conservées dans les diagnostics : la première commande n'est plus forcément une calibration quand une sélection doit être éprouvée, et un transformateur de témoin dessinait deux marqueurs sur le troisième corps. Les contrats corrigés sont aussi rejoués sur leur référence. Un retour de porte non encore acquise reste explicitement `matched:null` et clôt le préfixe.
+
+Les quatre microscopes (deux cartes, deux versions) conservent le plafond 96/85 et s'arrêtent volontairement après six commandes, conformément à leur déclaration préalable. Leurs 39 imports sont attestés. Ils prouvent le premier choix de sélection et son retour, **aucune victoire native, paire ou chaîne supplémentaire**. Ce correctif doit encore rejoindre les autres modifications de `observed-actor-composition.ts` et passer le rejeu sur un unique SHA.
+
+[Bundle F2 complet](sic-roster-substrate-final.bundle) — [remise F2](phase04-roster-handoff.md). Le bundle demande le commit 19f75, inclus dans le bundle de l'union5b71. Le travail SS06 sur les corps non résolus et le travail F3 sur la consommation d'un échange acquis restent séparés jusqu'à leur qualification commune.
 
 ## Union restaurée : huit reçus sur un même moteur
 

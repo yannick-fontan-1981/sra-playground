@@ -1,0 +1,165 @@
+{
+  "schema": "sic-winning-course-initial-prefix-diagnostic-v1",
+  "createdAt": "2026-12-01T05:50:51.505Z",
+  "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+  "receipt": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+    "sha256": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812"
+  },
+  "summary": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/source-paired-summary.json",
+    "sha256": "de1213a049b2bc72e28eb9e619a39d32294fdbfca6f8b29573d46492387833d2"
+  },
+  "staticRegistry": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/docs/diagnostics/sic-plan-arbitration/cycle-30-matrice-sources-ss10-ss25.json",
+    "sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263"
+  },
+  "physicalChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4",
+  "nativeWon": true,
+  "operations": 56,
+  "strictInitialAnchoredPrefix": {
+    "initialMatches": true,
+    "initialStateOperation": 0,
+    "totalRequiredSignatures": 4,
+    "transitionSignaturesReached": 2,
+    "checkpointsIncludingInitial": 3,
+    "bestWitnessStateIndices": [
+      0,
+      4,
+      7
+    ],
+    "bestWitnessOperationIndices": [
+      0,
+      4,
+      7
+    ],
+    "layers": [
+      {
+        "signaturesReached": 1,
+        "distinctEndpointsAndBindings": 4,
+        "witnessStateIndices": [
+          0,
+          4
+        ],
+        "witnessOperationIndices": [
+          0,
+          4
+        ]
+      },
+      {
+        "signaturesReached": 2,
+        "distinctEndpointsAndBindings": 9,
+        "witnessStateIndices": [
+          0,
+          4,
+          7
+        ],
+        "witnessOperationIndices": [
+          0,
+          4,
+          7
+        ]
+      }
+    ],
+    "firstMissingStaticObligation": {
+      "checkpointIndex": 3,
+      "signature": {
+        "moved": [
+          "warrior"
+        ],
+        "resources": {
+          "stones": {
+            "appeared": 1,
+            "disappeared": 1
+          }
+        },
+        "rotated": 0,
+        "pressureOn": [],
+        "pressureOff": []
+      },
+      "signatureKey": "[[\"warrior\"],[[1,1],[0,0],[0,0],[0,0]],0,0,0]",
+      "reachablePredecessorStates": [
+        {
+          "stateIndex": 7,
+          "operation": 7
+        },
+        {
+          "stateIndex": 8,
+          "operation": 8
+        },
+        {
+          "stateIndex": 43,
+          "operation": 45
+        },
+        {
+          "stateIndex": 44,
+          "operation": 46
+        },
+        {
+          "stateIndex": 47,
+          "operation": 49
+        },
+        {
+          "stateIndex": 48,
+          "operation": 50
+        },
+        {
+          "stateIndex": 49,
+          "operation": 51
+        },
+        {
+          "stateIndex": 50,
+          "operation": 52
+        },
+        {
+          "stateIndex": 51,
+          "operation": 53
+        }
+      ],
+      "exactMatchingNextEdges": 0,
+      "scope": "Absent from every extension of the ordered initial-anchored prefix in this saved trajectory; not a physical impossibility claim."
+    },
+    "exhaustiveForThisFiniteTrace": true,
+    "stats": {
+      "inspectedEdges": 17,
+      "deduplicatedFrontiers": 13,
+      "capped": false
+    }
+  },
+  "existingAdjacentMatches": {
+    "game": "SS10",
+    "level": 2,
+    "winningTrajectoryRequired": true,
+    "adjacent": [
+      {
+        "id": "f4-push-pull-push-relay-v3/candidate",
+        "states": [
+          0,
+          4,
+          7
+        ]
+      },
+      null,
+      {
+        "id": "f4-push-pull-push-relay-v3/candidate",
+        "states": [
+          0,
+          4,
+          50
+        ]
+      }
+    ],
+    "complete": null,
+    "officialTransferAttested": false,
+    "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+  },
+  "physicalReplays": 1,
+  "nativeExecutions": 0,
+  "newCredit": 0,
+  "officialSS10To25Read": false,
+  "reserveRead": false,
+  "code": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/diagnose-prefix.mjs",
+    "sha256": "78399e7700d78f1b74d820d76de7fe13634767fac9f8f129ea81dfe0c76fc377"
+  }
+}

@@ -1,0 +1,1236 @@
+{
+  "schema": "sourcepairedcomparisonv1",
+  "comparedAt": "2026-12-01T05:49:17.334Z",
+  "provenanceRule": "Each receipt retains its own original campaign/engine/implementation binding. Revalidation is not a refreshed native execution.",
+  "nativeExecutionsLaunched": 0,
+  "officialLevelsExecuted": 0,
+  "reserveUsed": false,
+  "independentVerdict": "not_executed",
+  "sources": {
+    "reference": {
+      "root": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
+      "manifest": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/manifest.json",
+      "manifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+      "arm": "baseline",
+      "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "originalCheckoutReference": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "receipts": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts",
+      "selectedManifestCases": 1,
+      "implementationVerifiedAgainstOwnManifest": true,
+      "frozenGitExecutableVerifications": [
+        {
+          "verified": true,
+          "executableManifestHash": "f3eb51dd3bed7eb8c4280ac3231b7675f0bb0cc2494f133d2d787de96349fac0",
+          "gitSourceFiles": 826,
+          "originalCheckoutFiles": 829,
+          "allSourceDifferences": 9,
+          "currentEngineWorktreeRequired": false,
+          "qualification": "Historical executed-byte attestations checked against their original Git objects; no native execution was launched."
+        }
+      ],
+      "verifier": {
+        "cliSha256": "9c131014e762cefb4c277d5e069fa320a244f11df7673edcfca25f4b4ec5e306",
+        "evidenceSha256": "5184f8e3185f684cf851e5a0e380c4e0f26c77b5cbe7818f640a004cbbeef632"
+      },
+      "receiptReuse": "existing_native_executions_revalidated_without_new_SIC_execution"
+    },
+    "candidate": {
+      "root": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
+      "manifest": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/manifest.json",
+      "manifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+      "arm": "candidate",
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "originalCheckoutReference": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "receipts": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts",
+      "selectedManifestCases": 1,
+      "implementationVerifiedAgainstOwnManifest": true,
+      "frozenGitExecutableVerifications": [
+        {
+          "verified": true,
+          "executableManifestHash": "84a61d367bed9b843af9cc408be64d67b32699d3960694562a9ed1443c58f479",
+          "gitSourceFiles": 829,
+          "originalCheckoutFiles": 829,
+          "allSourceDifferences": 0,
+          "currentEngineWorktreeRequired": false,
+          "qualification": "Historical executed-byte attestations checked against their original Git objects; no native execution was launched."
+        }
+      ],
+      "verifier": {
+        "cliSha256": "9c131014e762cefb4c277d5e069fa320a244f11df7673edcfca25f4b4ec5e306",
+        "evidenceSha256": "5184f8e3185f684cf851e5a0e380c4e0f26c77b5cbe7818f640a004cbbeef632"
+      },
+      "receiptReuse": "existing_native_executions_revalidated_without_new_SIC_execution"
+    }
+  },
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 85000
+  },
+  "caseScope": "union",
+  "compatibility": {
+    "compatible": true,
+    "issues": [],
+    "criticalHarness": {
+      "scripts/sic-public-replay/runner.mjs": {
+        "reference": "47f3698ca4cbf34ddcc5181fa6f445ed806338bf9abe20e0c1253d5235cfd1c0",
+        "candidate": "47f3698ca4cbf34ddcc5181fa6f445ed806338bf9abe20e0c1253d5235cfd1c0",
+        "equal": true
+      },
+      "scripts/sic-public-replay/worker.mjs": {
+        "reference": "478844851462bfedb4eb68bad24ec66c972ebb69a044b268ee7078f0d3e4500c",
+        "candidate": "478844851462bfedb4eb68bad24ec66c972ebb69a044b268ee7078f0d3e4500c",
+        "equal": true
+      },
+      "scripts/sic-public-replay/evidence.mjs": {
+        "reference": "5184f8e3185f684cf851e5a0e380c4e0f26c77b5cbe7818f640a004cbbeef632",
+        "candidate": "5184f8e3185f684cf851e5a0e380c4e0f26c77b5cbe7818f640a004cbbeef632",
+        "equal": true
+      },
+      "scripts/sic-public-replay/provenance.mjs": {
+        "reference": "196a2e2edad7ee8a408e1a6a444677d329aed7ea884bd85a47b85a483730d047",
+        "candidate": "196a2e2edad7ee8a408e1a6a444677d329aed7ea884bd85a47b85a483730d047",
+        "equal": true
+      },
+      "scripts/sic-public-replay/kernels.mjs": {
+        "reference": "dca3a2b5134f4bf5d0d16886a73e8f50a2fe335afa039e2db5d96740fd7a8640",
+        "candidate": "dca3a2b5134f4bf5d0d16886a73e8f50a2fe335afa039e2db5d96740fd7a8640",
+        "equal": true
+      },
+      "scripts/sic-source-rule-kernels.mjs": {
+        "reference": "c3e244bff6b38ecfbf2704f8ed4e0242e02ddbfc57c28f51f35dd6ed2eb42542",
+        "candidate": "c3e244bff6b38ecfbf2704f8ed4e0242e02ddbfc57c28f51f35dd6ed2eb42542",
+        "equal": true
+      },
+      "scripts/sic-ordered-checkpoints.mjs": {
+        "reference": "713d91341be508f278f5dfa0f807eb1adc96ef7ad2ea49d5583819a6b34dabcc",
+        "candidate": "713d91341be508f278f5dfa0f807eb1adc96ef7ad2ea49d5583819a6b34dabcc",
+        "equal": true
+      }
+    }
+  },
+  "comparedCaseCount": 1,
+  "comparableCases": 1,
+  "qualifiedComparisons": 1,
+  "uniqueReceiptCount": 2,
+  "counts": {
+    "reference": {
+      "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "uniqueReceiptCount": 1,
+      "verifiedReceipts": 1,
+      "qualified": 1,
+      "unqualified": 0,
+      "autonomousVictories": 0,
+      "boundedNonWins": 1,
+      "ceilings": 1,
+      "strictPairs": 0,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0,
+      "pairCreditScope": "Local strict matches from verified winning public traces, grouped by engine and registry/game/level/pair; independent F5 credit is not granted here.",
+      "pairs": [],
+      "completeChains": []
+    },
+    "candidate": {
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "uniqueReceiptCount": 1,
+      "verifiedReceipts": 1,
+      "qualified": 1,
+      "unqualified": 0,
+      "autonomousVictories": 1,
+      "boundedNonWins": 0,
+      "ceilings": 0,
+      "strictPairs": 9,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0,
+      "pairCreditScope": "Local strict matches from verified winning public traces, grouped by engine and registry/game/level/pair; independent F5 credit is not granted here.",
+      "pairs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  9,
+                  38
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 6,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  7,
+                  9,
+                  27
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  4,
+                  50,
+                  51
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 2,
+          "pair": 1,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  7
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/3",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 2,
+          "pair": 3,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 4,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  28,
+                  31,
+                  37
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/3",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 4,
+          "pair": 3,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  9,
+                  32,
+                  33
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/8/4",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 8,
+          "pair": 4,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        }
+      ],
+      "completeChains": []
+    }
+  },
+  "byEngine": {
+    "657157bb5349f34ae63247e64c3a6e03c6d838be": {
+      "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "uniqueReceiptCount": 1,
+      "verifiedReceipts": 1,
+      "qualified": 1,
+      "unqualified": 0,
+      "autonomousVictories": 0,
+      "boundedNonWins": 1,
+      "ceilings": 1,
+      "strictPairs": 0,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0,
+      "pairCreditScope": "Local strict matches from verified winning public traces, grouped by engine and registry/game/level/pair; independent F5 credit is not granted here.",
+      "pairs": [],
+      "completeChains": []
+    },
+    "5b71eb3d5845ff6b384ec371a04eb786c633611e": {
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "uniqueReceiptCount": 1,
+      "verifiedReceipts": 1,
+      "qualified": 1,
+      "unqualified": 0,
+      "autonomousVictories": 1,
+      "boundedNonWins": 0,
+      "ceilings": 0,
+      "strictPairs": 9,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0,
+      "pairCreditScope": "Local strict matches from verified winning public traces, grouped by engine and registry/game/level/pair; independent F5 credit is not granted here.",
+      "pairs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  9,
+                  38
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 6,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  7,
+                  9,
+                  27
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  4,
+                  50,
+                  51
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 2,
+          "pair": 1,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  7
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/3",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 2,
+          "pair": 3,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 4,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  28,
+                  31,
+                  37
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/3",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 4,
+          "pair": 3,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  9,
+                  32,
+                  33
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/8/4",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 8,
+          "pair": 4,
+          "proofs": [
+            {
+              "fixture": "f4-push-pull-push-relay-v3",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+              "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+              "originalManifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+              "witness": {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              },
+              "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4"
+            }
+          ]
+        }
+      ],
+      "completeChains": []
+    }
+  },
+  "gains": [
+    "f4-push-pull-push-relay-v3"
+  ],
+  "losses": [],
+  "incidents": [],
+  "pairPanelDifference": {
+    "scope": "same_qualified_paired_cases_only",
+    "pairedQualifiedCases": 1,
+    "referencePairsInPairedCases": 0,
+    "candidatePairsInPairedCases": 9,
+    "referenceOnlyKeys": [],
+    "candidateOnlyKeys": [
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/3",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/3",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/8/4"
+    ],
+    "newHistoricalCredit": 0,
+    "qualification": "Differences between the verified local panels; no historical or independent credit is added."
+  },
+  "mandatoryControls": {
+    "explicit": [],
+    "referenceWins": [],
+    "failed": [],
+    "unverified": []
+  },
+  "promotion": {
+    "decided": false,
+    "blockedByLostReferenceWins": [],
+    "blockedByFailedMandatoryControls": [],
+    "unresolvedMandatoryControls": [],
+    "qualification": "Any verified reference victory lost on the same frozen case blocks promotion; incidents and missing cases remain unresolved, not measured losses."
+  },
+  "cases": [
+    {
+      "id": "f4-push-pull-push-relay-v3",
+      "physicalMapSha256": "7018f0ecaa2d609f4146afc028235df263e34164f23118f19ac02f8cd8f2d689",
+      "compositionId": "push_pull_push_corner_relay",
+      "compositionFamilyId": "push_pull_push_corner_relay",
+      "comparable": true,
+      "comparability": {
+        "compatible": true,
+        "issues": []
+      },
+      "mandatory": {
+        "explicit": false,
+        "referenceWin": false
+      },
+      "reference": {
+        "status": "executed",
+        "fixture": "f4-push-pull-push-relay-v3",
+        "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.baseline.json",
+        "receiptHash": "164522e5f9d61a52e9b5ef2b9c51ca25f2b9d68ab71f161c3d5ead1193d4b9e8",
+        "receiptSha256": "164522e5f9d61a52e9b5ef2b9c51ca25f2b9d68ab71f161c3d5ead1193d4b9e8",
+        "nativeReceiptChainHead": "24bca3270d03976d07f1f859d1cd8e27557928b5e1cf9de1c3eb39f6fe43ddb3",
+        "manifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+        "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "outcome": {
+          "kind": "non_win",
+          "qualified": true,
+          "reason": "native_budget_ceiling",
+          "nativeStopReason": "session_action_budget",
+          "scientificCensoring": true,
+          "impossibilityEstablished": false
+        },
+        "envelope": {
+          "valid": true,
+          "reasons": [],
+          "withinActiveBudget": true,
+          "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+          "nativeWinInBudget": false
+        },
+        "operations": 96,
+        "activeMs": 22499.60095,
+        "clock": {
+          "kind": "continuous_parent_monotonic",
+          "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+        },
+        "nativeStop": {
+          "hostReason": "session_action_budget",
+          "nativeStatus": "stopped",
+          "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+          "nativeReason": "session_action_budget",
+          "lastNativeKind": "stopped"
+        },
+        "undo": 0,
+        "reset": 0,
+        "physicalRevalidationChainHead": "bd7b25d5fa0c60f49feb8352e9b65c185eb1bc4ed9cc5f511b59d9548cd4d1d1",
+        "staticMatches": [],
+        "nativeReplayedNow": false,
+        "physicalTraceRevalidatedNow": true
+      },
+      "candidate": {
+        "status": "executed",
+        "fixture": "f4-push-pull-push-relay-v3",
+        "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/receipts/f4-push-pull-push-relay-v3.candidate.json",
+        "receiptHash": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+        "receiptSha256": "3c84341e331828ec993a5fe3c68d6f0abd25095ed3911a8373a94da614164812",
+        "nativeReceiptChainHead": "29983754b38d502cc8b349a4ca94246574ceec8ef9b3fed95587660924342845",
+        "manifestSha256": "2b05bfc3b3106bc6a76ba36c3842dca8db3c53f0aab54c22a848c2c97b00b2d6",
+        "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+        "outcome": {
+          "kind": "win",
+          "qualified": true,
+          "reason": "native_win_within_budget",
+          "nativeStopReason": "target_levels_completed",
+          "scientificCensoring": false,
+          "impossibilityEstablished": false
+        },
+        "envelope": {
+          "valid": true,
+          "reasons": [],
+          "withinActiveBudget": true,
+          "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+          "nativeWinInBudget": true
+        },
+        "operations": 56,
+        "activeMs": 12532.062374000001,
+        "clock": {
+          "kind": "continuous_parent_monotonic",
+          "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+        },
+        "nativeStop": {
+          "hostReason": "target_levels_completed",
+          "nativeStatus": "stopped",
+          "nativeMessage": "The game reports WIN.",
+          "nativeReason": "target_levels_completed",
+          "lastNativeKind": "stopped"
+        },
+        "undo": 0,
+        "reset": 0,
+        "physicalRevalidationChainHead": "58f72450b7eab31ac4919a65ce87d36eaedd7f9c2932c97a5e3c319fe5f855a4",
+        "staticMatches": [
+          {
+            "game": "SS10",
+            "level": 1,
+            "winningTrajectoryRequired": true,
+            "adjacent": [
+              null,
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  9,
+                  38
+                ]
+              },
+              null,
+              null,
+              null,
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  7,
+                  9,
+                  27
+                ]
+              },
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  4,
+                  50,
+                  51
+                ]
+              }
+            ],
+            "complete": null,
+            "officialTransferAttested": false,
+            "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+          },
+          {
+            "game": "SS10",
+            "level": 2,
+            "winningTrajectoryRequired": true,
+            "adjacent": [
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  7
+                ]
+              },
+              null,
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              }
+            ],
+            "complete": null,
+            "officialTransferAttested": false,
+            "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+          },
+          {
+            "game": "SS10",
+            "level": 4,
+            "winningTrajectoryRequired": true,
+            "adjacent": [
+              null,
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  28,
+                  31,
+                  37
+                ]
+              },
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              }
+            ],
+            "complete": null,
+            "officialTransferAttested": false,
+            "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+          },
+          {
+            "game": "SS10",
+            "level": 5,
+            "winningTrajectoryRequired": true,
+            "adjacent": [
+              null,
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  9,
+                  32,
+                  33
+                ]
+              }
+            ],
+            "complete": null,
+            "officialTransferAttested": false,
+            "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+          },
+          {
+            "game": "SS10",
+            "level": 8,
+            "winningTrajectoryRequired": true,
+            "adjacent": [
+              null,
+              null,
+              null,
+              {
+                "id": "f4-push-pull-push-relay-v3/candidate",
+                "states": [
+                  0,
+                  4,
+                  50
+                ]
+              },
+              null,
+              null
+            ],
+            "complete": null,
+            "officialTransferAttested": false,
+            "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+          }
+        ],
+        "nativeReplayedNow": false,
+        "physicalTraceRevalidatedNow": true
+      },
+      "firstDecisionAndReturnDivergences": {
+        "first": {
+          "kind": "native_plan",
+          "operation": 1,
+          "samePublicPredecessor": true,
+          "reference": {
+            "operation": 1,
+            "command": {
+              "id": 1,
+              "data": {}
+            },
+            "publicBefore": "acd50c38098910c8bd706cf96a8a93340b758a261ff0be8da3baa9bc4a2f0831",
+            "publicAfter": "5650be7a401897b8e58494631951be62b43ce5312306cb57f3acdb2babbd8815",
+            "publicFeedback": {
+              "state": "NOT_FINISHED",
+              "levelsCompleted": 0,
+              "changed": true,
+              "canUndo": true
+            },
+            "nativePlan": {
+              "family": "sic_observed_actor_composition",
+              "strategy": "calibrate_actor_action",
+              "authority": "sicOnly",
+              "objective": "G_official_completion",
+              "subObjective": "actor-composition:sic-need:382d82d0585717492b17b418a2676fe63091b435aae45da87cca26de6667d45b",
+              "planned": 1,
+              "index": 0
+            },
+            "operationReceiptHash": "02321d76502f309eff6e6374b1ba85cf017613a4eacc04b8c4ed0586147566e4"
+          },
+          "candidate": {
+            "operation": 1,
+            "command": {
+              "id": 1,
+              "data": {}
+            },
+            "publicBefore": "acd50c38098910c8bd706cf96a8a93340b758a261ff0be8da3baa9bc4a2f0831",
+            "publicAfter": "5650be7a401897b8e58494631951be62b43ce5312306cb57f3acdb2babbd8815",
+            "publicFeedback": {
+              "state": "NOT_FINISHED",
+              "levelsCompleted": 0,
+              "changed": true,
+              "canUndo": true
+            },
+            "nativePlan": {
+              "family": "sic_observed_actor_composition",
+              "strategy": "calibrate_actor_action",
+              "authority": "sicOnly",
+              "objective": "G_official_completion",
+              "subObjective": "actor-composition:sic-need:b74b68c4e78fb55004ed5bf70e4a7d18d82d926b3d32afd6b24458bfeb496338",
+              "planned": 1,
+              "index": 0
+            },
+            "operationReceiptHash": "1778ccb76c402871f5b8dfcf6f8838701bc25e67f5da62b4dcb740d9c8f5858b"
+          }
+        },
+        "firstExecutedCommand": {
+          "kind": "executed_command",
+          "operation": 51,
+          "samePublicPredecessor": true,
+          "reference": {
+            "operation": 51,
+            "command": {
+              "id": 6,
+              "data": {
+                "x": 30,
+                "y": 24
+              }
+            },
+            "publicBefore": "524b9c2d558ec9f1233e3a5aaac27d3e6360dd530cd2dafae695e173335480c6",
+            "publicAfter": "6f97675f45b085f02e3833a221fb0b22fe90bd27c4627eeab7394152ffa22c89",
+            "publicFeedback": {
+              "state": "NOT_FINISHED",
+              "levelsCompleted": 0,
+              "changed": true,
+              "canUndo": true
+            },
+            "nativePlan": {
+              "family": "sic_observed_actor_composition",
+              "strategy": "test_observed_object_interaction",
+              "authority": "sicOnly",
+              "objective": "G_official_completion",
+              "subObjective": "actor-composition:sic-need:d57a2933ab35b98cec615166f3927af6eca67e65745f7c01351c17c3c9d799eb",
+              "planned": 1,
+              "index": 0
+            },
+            "operationReceiptHash": "3050a438612ed43af9f3b34a6e11be46ecd60bec27702d1ff960e77a9447ab80"
+          },
+          "candidate": {
+            "operation": 51,
+            "command": {
+              "id": 2,
+              "data": {}
+            },
+            "publicBefore": "524b9c2d558ec9f1233e3a5aaac27d3e6360dd530cd2dafae695e173335480c6",
+            "publicAfter": "44eaad53df4948876fb37db031530c08ced31815b17a1e725fc8e3a0e3e62a80",
+            "publicFeedback": {
+              "state": "NOT_FINISHED",
+              "levelsCompleted": 0,
+              "changed": true,
+              "canUndo": true
+            },
+            "nativePlan": {
+              "family": "sic_observed_actor_composition",
+              "strategy": "test_reachable_object_composition",
+              "authority": "sicOnly",
+              "objective": "G_official_completion",
+              "subObjective": "actor-composition:sic-need:dec4f8ed8fd9c3d294b42e3701132572c8b2bb0ce2c90faf6129e41a129ee315",
+              "planned": 1,
+              "index": 0
+            },
+            "operationReceiptHash": "274edd1b56c2f65a60b3b86742f3e58154ddebd4cdec26f08b61a5b8e5267e87"
+          }
+        },
+        "firstNativePlan": {
+          "kind": "native_plan",
+          "operation": 1,
+          "samePublicPredecessor": true,
+          "reference": {
+            "operation": 1,
+            "command": {
+              "id": 1,
+              "data": {}
+            },
+            "publicBefore": "acd50c38098910c8bd706cf96a8a93340b758a261ff0be8da3baa9bc4a2f0831",
+            "publicAfter": "5650be7a401897b8e58494631951be62b43ce5312306cb57f3acdb2babbd8815",
+            "publicFeedback": {
+              "state": "NOT_FINISHED",
+              "levelsCompleted": 0,
+              "changed": true,
+              "canUndo": true
+            },
+            "nativePlan": {
+              "family": "sic_observed_actor_composition",
+              "strategy": "calibrate_actor_action",
+              "authority": "sicOnly",
+              "objective": "G_official_completion",
+              "subObjective": "actor-composition:sic-need:382d82d0585717492b17b418a2676fe63091b435aae45da87cca26de6667d45b",
+              "planned": 1,
+              "index": 0
+            },
+            "operationReceiptHash": "02321d76502f309eff6e6374b1ba85cf017613a4eacc04b8c4ed0586147566e4"
+          },
+          "candidate": {
+            "operation": 1,
+            "command": {
+              "id": 1,
+              "data": {}
+            },
+            "publicBefore": "acd50c38098910c8bd706cf96a8a93340b758a261ff0be8da3baa9bc4a2f0831",
+            "publicAfter": "5650be7a401897b8e58494631951be62b43ce5312306cb57f3acdb2babbd8815",
+            "publicFeedback": {
+              "state": "NOT_FINISHED",
+              "levelsCompleted": 0,
+              "changed": true,
+              "canUndo": true
+            },
+            "nativePlan": {
+              "family": "sic_observed_actor_composition",
+              "strategy": "calibrate_actor_action",
+              "authority": "sicOnly",
+              "objective": "G_official_completion",
+              "subObjective": "actor-composition:sic-need:b74b68c4e78fb55004ed5bf70e4a7d18d82d926b3d32afd6b24458bfeb496338",
+              "planned": 1,
+              "index": 0
+            },
+            "operationReceiptHash": "1778ccb76c402871f5b8dfcf6f8838701bc25e67f5da62b4dcb740d9c8f5858b"
+          }
+        },
+        "firstPublicReturn": {
+          "kind": "public_return",
+          "operation": 51,
+          "samePublicPredecessor": true,
+          "reference": {
+            "operation": 51,
+            "command": {
+              "id": 6,
+              "data": {
+                "x": 30,
+                "y": 24
+              }
+            },
+            "publicBefore": "524b9c2d558ec9f1233e3a5aaac27d3e6360dd530cd2dafae695e173335480c6",
+            "publicAfter": "6f97675f45b085f02e3833a221fb0b22fe90bd27c4627eeab7394152ffa22c89",
+            "publicFeedback": {
+              "state": "NOT_FINISHED",
+              "levelsCompleted": 0,
+              "changed": true,
+              "canUndo": true
+            },
+            "nativePlan": {
+              "family": "sic_observed_actor_composition",
+              "strategy": "test_observed_object_interaction",
+              "authority": "sicOnly",
+              "objective": "G_official_completion",
+              "subObjective": "actor-composition:sic-need:d57a2933ab35b98cec615166f3927af6eca67e65745f7c01351c17c3c9d799eb",
+              "planned": 1,
+              "index": 0
+            },
+            "operationReceiptHash": "3050a438612ed43af9f3b34a6e11be46ecd60bec27702d1ff960e77a9447ab80"
+          },
+          "candidate": {
+            "operation": 51,
+            "command": {
+              "id": 2,
+              "data": {}
+            },
+            "publicBefore": "524b9c2d558ec9f1233e3a5aaac27d3e6360dd530cd2dafae695e173335480c6",
+            "publicAfter": "44eaad53df4948876fb37db031530c08ced31815b17a1e725fc8e3a0e3e62a80",
+            "publicFeedback": {
+              "state": "NOT_FINISHED",
+              "levelsCompleted": 0,
+              "changed": true,
+              "canUndo": true
+            },
+            "nativePlan": {
+              "family": "sic_observed_actor_composition",
+              "strategy": "test_reachable_object_composition",
+              "authority": "sicOnly",
+              "objective": "G_official_completion",
+              "subObjective": "actor-composition:sic-need:dec4f8ed8fd9c3d294b42e3701132572c8b2bb0ce2c90faf6129e41a129ee315",
+              "planned": 1,
+              "index": 0
+            },
+            "operationReceiptHash": "274edd1b56c2f65a60b3b86742f3e58154ddebd4cdec26f08b61a5b8e5267e87"
+          }
+        },
+        "firstNativeReturn": {
+          "kind": "native_return",
+          "atOperation": 50,
+          "reference": {
+            "atOperation": 50,
+            "type": "resume",
+            "kind": "action",
+            "reason": null,
+            "command": {
+              "actionRef": "ACTION6",
+              "data": {
+                "x": 30,
+                "y": 24
+              }
+            },
+            "canUndoAction": false,
+            "canResetLevel": false,
+            "actions": 50,
+            "levelsCompleted": 0
+          },
+          "candidate": {
+            "atOperation": 50,
+            "type": "resume",
+            "kind": "action",
+            "reason": null,
+            "command": {
+              "actionRef": "ACTION2",
+              "data": {}
+            },
+            "canUndoAction": false,
+            "canResetLevel": false,
+            "actions": 50,
+            "levelsCompleted": 0
+          }
+        },
+        "nativeStops": {
+          "reference": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "candidate": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          }
+        },
+        "firstStop": {
+          "kind": "native_stop",
+          "operation": 57,
+          "reference": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "candidate": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          }
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/relay-course/comparison-config.json",
+    "sha256": "778f62f5874952e7e3a458bda6e470b6798090224ecd4cb9da4aebfa13956776"
+  },
+  "reader": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/compare-frozen-campaigns.mjs",
+    "sha256": "c679482f0d87e54d85c042c2006efd15be0194bec225641f4c6d9fb2f9c27c0b"
+  }
+}

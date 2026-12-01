@@ -1,0 +1,12 @@
+{
+  "archive": "SIC-reprise-relay-and-roster-public.tar.xz",
+  "bytes": 382088,
+  "sha256": "53ba3d5336651ae0d268b42dc64ebce360c787a31c1d06f93d44b2ed577e9c9e",
+  "files": 73,
+  "reserveIncluded": false,
+  "sealedLevelsIncluded": false,
+  "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+  "newNativeEpisodes": 2,
+  "rosterComponentCode": "d21c2c5a2e22628fd3b9909b4390bf60a18ac0ad",
+  "rosterBundlePrerequisite": "19f75c0c1d792e5a29d297d14588ce2df7f12fa3"
+}
