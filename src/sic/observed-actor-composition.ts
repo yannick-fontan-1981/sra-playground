@@ -118,7 +118,10 @@ type OpposedPassages = { control: Cell; gate: Cell; platform: Cell; accent: numb
   platformWhenHeld: boolean; evidence: [string,string]; epoch: NativeObservation['level_epoch'] };
 type OpposedStep = { proof: OpposedPassages; motion: RelayStep; inks: number[]; selected?: number };
 type GroundMaterialEntry = {frame:string;reference:string;pose:RelayState;floor:number[];goals:number[];active:number;inks:number[]};
+type SupportConversion = {actor:number; medium:number; material:string; glyph:string; evidence:[string,string]; epoch:NativeObservation['level_epoch']};
 type History = {
+  supportConversion?: SupportConversion;
+  supportConversionTrials?: string[];
   groundMaterialEntry?: GroundMaterialEntry;
   groundMaterialRestart?: {at:string;steps:RelayStep[];continuation:RelayStep[];evidence:string[]};
   groundMaterialContinuation?: RelayStep[];
@@ -265,7 +268,7 @@ type PassageExit = {
   roster:{ink:number;cell:Cell}[]; loads:Cell[]; evidence:string[];
   displacedReference?:{anchor:string;observation:string};
 };
-type Step = { capacityTrial?: Cell; opposed?: OpposedStep; opposedTrial?: { key:string; control:Cell; gate:Cell; platform:Cell; held:boolean }; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { supportConversion?: {cargo:Cell; landing:Cell; attempt:string}; capacityTrial?: Cell; opposed?: OpposedStep; opposedTrial?: { key:string; control:Cell; gate:Cell; platform:Cell; held:boolean }; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   passageExit?:PassageExit;
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   loadInquiry?:{actorContext:string;loadContext:string;motion:'push'|'pull';loads:Cell[]};
@@ -3775,6 +3778,58 @@ function supportOpensObjective(scene:Scene,h:History,newSupports:readonly Cell[]
   return false;
 }
 
+/** A newly visible footing can open a route to the next preparation as
+ * well as a route directly to a goal. Keep the witnessed local effect. */
+function supportConversionReturn(h:History,before:Scene,after:Scene,command:NativeCommand,b:NativeObservation,a:NativeObservation) {
+  if(!h.shape||before.actors.length<2||b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed
+    ||a.state!=='NOT_FINISHED'||after.active.ink!==before.active.ink)return;
+  const actor=before.active;
+  const direction=observedDirections(h,actor.ink).find(move=>move.action===command.action_ref);
+  if(!direction)return;
+  const cargo=next(actor.cell,direction.axis), landing=next(cargo,direction.axis);
+  const load=before.tiles.get(cargo), base=before.tiles.get(landing), surface=after.tiles.get(landing);
+  if(after.active.cell!==cargo||!portable(load)||!base?.uniform||base.passable||background(base,h.shape)
+    ||!surface||!alternatingBody(surface)||after.actors.some(part=>part.cell===landing))return;
+  if(JSON.stringify(loadCells(before).filter(cell=>cell!==cargo))!==JSON.stringify(loadCells(after))
+    ||before.actors.some(part=>part.ink!==actor.ink&&!after.actors.some(real=>real.ink===part.ink&&real.cell===part.cell)))return;
+  return {site:landing,proof:{actor:actor.ink,medium:base.pixels[0]!,material:cargoLoadContext(h,b,load!),
+    glyph:tileKey(surface),evidence:[b.observation_ref,a.observation_ref] as [string,string],epoch:a.level_epoch}};
+}
+
+function prepareRepeatedSupport(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined{
+  const witness=h.supportConversion;
+  if(!witness||witness.epoch!==o.level_epoch||remaining<1||scene.provisionalGoals||!scene.goals.length)return;
+  const actor=scene.actors.find(part=>part.ink===witness.actor);
+  if(!actor)return;
+  const paths=walks(scene,h,actor);
+  const goals=new Set(scene.goals);
+  const choices:{route:Step[];cargo:Cell;landing:Cell;attempt:string;test:Step;score:number}[]=[];
+  for(const path of paths.values())for(const motor of observedDirections(h,actor.ink)){
+    const cargo=next(path.cell,motor.axis),landing=next(cargo,motor.axis);
+    const body=scene.tiles.get(cargo),medium=scene.tiles.get(landing);
+    if(!portable(body)||cargoLoadContext(h,o,body!)!==witness.material||!medium?.uniform
+      ||medium.pixels[0]!==witness.medium||medium.passable||paths.has(landing)
+      ||scene.actors.some(part=>part.cell===cargo||part.cell===landing))continue;
+    const attempt=JSON.stringify([actor.ink,path.cell,cargo,landing,tileKey(body),tileKey(medium)]);
+    if(h.supportConversionTrials?.includes(attempt))continue;
+    // Look for a new dry landing or a further manipulable body. This does
+    // not make a predicted support traversable before its physical return.
+    const beyond=cardinal.map(axis=>next(landing,axis)).filter(cell=>cell!==cargo&&!paths.has(cell)
+      &&(goals.has(cell)||scene.tiles.get(cell)?.passable||portable(scene.tiles.get(cell))));
+    if(!beyond.length)continue;
+    const score=path.route.length+Math.min(...beyond.flatMap(cell=>scene.goals.map(goal=>distance(cell,goal))))/4;
+    choices.push({route:path.route,cargo,landing,attempt,score,
+      test:{actor:actor.ink,from:path.cell,to:cargo,action:command(motor.action),tile:tileKey(body)}});
+  }
+  choices.sort((a,b)=>a.score-b.score);
+  const chosen=choices[0];
+  if(!chosen||actor.ink!==scene.active.ink&&!o.available_action_refs.includes('ACTION6'))return;
+  const step=actor.ink!==scene.active.ink?actorSwitch(scene,h,actor):chosen.route[0]??{
+    ...chosen.test,supportConversion:{cargo:chosen.cargo,landing:chosen.landing,attempt:chosen.attempt}};
+  return {ink:actor.ink,steps:[step],kind:'prepare_next_access_by_measured_material_conversion',score:920,target:chosen.landing,
+    evidence:[...witness.evidence,o.observation_ref]};
+}
+
 function opensAccessByPush(scene:Scene,h:History,actor:Actor,cargo:Cell,destination:Cell){
   const tiles=new Map(scene.tiles);
   tiles.set(cargo,{...tiles.get(cargo)!,object:false,passable:true});
@@ -6241,7 +6296,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(h.relayField?.measuredGround)groundRelay=await relayOffer(scene,h,o,remaining,execution,handoff);
       }
       if(h.groundMaterialRestart?.at===o.observation_ref)return null;
-      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??groundRelay??await useOpposedPassages(scene,h,o,remaining,execution)??testOpposedPassageCue(scene,h,o)??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??groundRelay??prepareRepeatedSupport(scene,h,o,remaining)??await useOpposedPassages(scene,h,o,remaining,execution)??testOpposedPassageCue(scene,h,o)??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
         ??(handoff?measureCompoundControls(scene,h,o,remaining):undefined)??measureIndependentControls(scene,h,o,remaining)
@@ -6396,6 +6451,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       const destination=step.contact??step.to??(step.tile&&observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)
         ?next(step.from,observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)!.axis):undefined);
+      if(step.supportConversion){
+        const transfer=step.supportConversion, witness=h.supportConversion;
+        const cargo=scene?.tiles.get(transfer.cargo), medium=scene?.tiles.get(transfer.landing);
+        if(!scene||!witness||witness.epoch!==o.level_epoch||witness.actor!==step.actor||!portable(cargo)
+          ||cargoLoadContext(h,o,cargo!)!==witness.material||!medium?.uniform||medium.pixels[0]!==witness.medium
+          ||scene.actors.some(part=>part.cell===transfer.landing))
+          return {admitted:false,reason:'material_conversion_premise_changed'};
+      }
       if(step.opposedTrial){
         const expected=step.opposedTrial, cue=scene&&opposedPassageCue(scene,h);
         if(!cue||cue.control!==expected.control||cue.gate!==expected.gate||cue.platform!==expected.platform||cue.held!==expected.held)
@@ -6501,7 +6564,12 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {matched,seal_prefix:boundary||!matched||index===p.steps.length-1,
           reason:boundary?'official_boundary':matched?'transport_pose_confirmed':'transport_pose_contradicted'};
       }
-      if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a,observedTrialSupport(h,step,prior,scene)))
+      const prepared=prior&&scene?supportConversionReturn(h,prior,scene,step.action,b,a):undefined;
+      if(step.supportConversion&&!boundary){
+        const matched=prepared?.site===step.supportConversion.landing;
+        return {matched,seal_prefix:true,reason:matched?'material_conversion_confirmed':'material_conversion_refuted'};
+      }
+      if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a,prepared?.site??observedTrialSupport(h,step,prior,scene)))
         return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
       if(prior&&scene&&observedLinkedMaterialConversion(h,step,prior,scene,b,a))
         return {matched:true,seal_prefix:true,reason:'linked_obstruction_conversion_verified'};
@@ -6841,7 +6909,15 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);
       learnMobileSupportMotion(h,before,after,action,b,a);
       if(!step.hydraulicTrial)bindObservedPlatformPhase(before,after,h,b,a);
-      if(unplannedMaterialLoss(h,step,before,after,b,a,trialSupport)){
+      const prepared=supportConversionReturn(h,before,after,action,b,a);
+      if(prepared){
+        h.supportConversion=prepared.proof;
+        bindPixelSupport(after,h,a,prepared.site);
+      }else if(step.supportConversion){
+        const used=h.supportConversionTrials??=[];
+        h.supportConversionTrials=[...new Set([...used.slice(-31),step.supportConversion.attempt])];
+      }
+      if(unplannedMaterialLoss(h,step,before,after,b,a,prepared?.site??trialSupport)){
         const failedRoute = movementLossRoute(before,step,action);
         h.materialLoss={evidence:a.observation_ref,choice:materialChoice(b,action),...(p.offer.test?{test:p.offer.test}:{}),
           ...(failedRoute?{route:failedRoute}:{})};
