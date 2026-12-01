@@ -2,7 +2,7 @@
 
 Branche de sauvegarde : `coordination/sic-reprise-20261130`.
 
-**Dernier jalon : SS06 niveau 2 est gagné en 35 commandes sur `f07bca2d…`, avec provenance des octets exécutés. Le parcours chronologique gagne les niveaux 1 à 5, puis atteint le plafond au niveau 6.** Le cours synthétique F4 reste attesté WIN94 sur `37795cf9…`, qui perd toutefois le témoin ressource obligatoire. Ces résultats sont conservés séparément ; aucune promotion n'est accordée et la couverture complète reste ouverte.
+**Dernier jalon : l'union `5b71eb3d…` conserve le parcours F4 WIN94 et rétablit le témoin ressource WIN63. Ses huit reçus sont qualifiés : trois victoires, cinq plafonds, aucune perte dans le sous-ensemble apparié.** Les 18 autres témoins obligatoires ne sont pas encore rejoués sur ce SHA. SS06 gagne chronologiquement les niveaux 1 à 5 sur son correctif isolé ; le niveau 6 reste ouvert. Aucune promotion ni preuve indépendante de transfert complet n'est accordée.
 
 Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
 
@@ -18,6 +18,49 @@ Ce document est mis à jour à chaque jalon, avec le registre et les preuves pub
 - Les 128 niveaux officiels SS10–SS25 restent scellés. Seuls leurs noyaux de règles autonomes et le registre statique autorisé sont utilisés, sur des cartes synthétiques. Aucun de ces 128 niveaux n'a été lu ou exécuté. Le contrôle historique SS01–SS08, hors de ce périmètre scellé, conserve ses plafonds d'origine.
 - SIC reçoit les pixels et observations publics, les commandes disponibles et l'objectif. Les cartes, scénarios d'auteur, signatures et verdicts attendus restent dans l'évaluateur.
 - La réserve F5 reste privée. Son verdict indépendant est **non exécuté**. Les preuves publiques ne sont pas renommées en preuves aveugles.
+
+## Union restaurée : huit reçus sur un même moteur
+
+Le SHA exact `5b71eb3d5845ff6b384ec371a04eb786c633611e` réunit la composition de charge, le maintien entre familles, la continuation d'un service vérifié, la conversion matérielle SS06 et la correction de priorité qui avait perdu le témoin ressource. **80 contrats communs et le contrôle TypeScript ciblé passent.** Les 781 fichiers chargés ont été comparés aux objets Git ; aucun remplacement de source n'est employé. Le manifeste `35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed` fige huit cartes avant les épisodes natifs, avec le même budget **96 opérations / 85 secondes actives continues**.
+
+| Carte ou sous-ensemble | Résultat de 5b71 | Temps actif |
+|---|---:|---:|
+| Parcours à trois circuits | **WIN94** | 22,83 s |
+| Ressource, maintien et refus public | **WIN63** | 13,23 s |
+| Compatibilité du maintien terminal | WIN18 | 4,04 s |
+| F2-02-T0-B | Plafond96 | 25,64 s |
+| F2-02-T1-B | Plafond96 | 26,99 s |
+| F3 cargo-ray 0 | Plafond96 | 23,51 s |
+| F3 cargo-ray 1 | Plafond96 | 24,54 s |
+| F3 récepteur au même glyphe | Plafond96 | 28,75 s |
+
+Il s'agit de **huit cartes existantes**, six identifiants de conception et six familles déclarées ; aucune carte ni composition physique nouvelle n'est ajoutée. La nouveauté mesurée est la coexistence de ces services dans un seul exécutable. Les comparaisons réutilisent les huit mêmes reçus, sans les compter trois fois :
+
+- Face à U, les huit cas communs passent de deux à trois victoires : gain du parcours, aucune perte, aucun incident. Les 18 autres victoires obligatoires de U restent non sélectionnées.
+- Face à 37795, les trois cas F4 communs passent de deux à trois victoires : la ressource est rétablie, le parcours et le compatible sont conservés.
+- Face à 9047, les trois cas communs conservent une victoire et deux plafonds. La victoire ressource passe de 69 à 63 opérations ; les deux F2 restent non gagnants.
+
+**Première décision réellement changée.** Sur la ressource, à l'opération 12 face à 37795, la sélection du travail de pression accessible remplace une question facultative de préparation de charge. Les 56 premiers gestes retrouvent ceux du témoin WIN69 ; la nouvelle suite gagne en 63 opérations. Sur F2, le retour de dégagement19 est désormais conservé comme progrès : à20 face à9047, SIC sélectionne le détenteur au lieu de Reset, puis libère sûrement la condition21. Les deux épisodes natifs terminent sans GAME_OVER, Undo ni Reset. La sélection et l'acquisition des effets du troisième corps restent à établir depuis les pixels publics. Les trois F3 gardent les mêmes gestes et retours que U ; leur blocage reste ouvert. Une différence d'identifiant opaque de plan à l'opération1 n'est pas présentée comme un changement de comportement.
+
+**Paires et parcours.** Le panneau propre de 5b71 contient sept paires strictes : SS10/1/6, SS10/1/7, SS10/2/1, SS10/4/2, SS10/5/2, SS10/7/3 et SS10/7/4. Chacune renvoie à son reçu, son manifeste original et sa revalidation physique. Ce sont des réattestations des clés déjà observées, sans clé nouvelle au présent jalon. Les six propositions nouvelles cumulées restent dédupliquées et en attente du reçu F5 ; le crédit historique reste **22/831**. Le panneau de la référence active 657 conserve séparément ses propres 11 paires sur 41 cartes.
+
+Le meilleur candidat fonctionnel reste le parcours à trois circuits WIN94. Son propre rejeu physique sur 5b71 confirme toutefois **zéro des cinq transitions du préfixe strict ancré au départ** : le premier checkpoint demande une pierre déplacée, avec les acteurs revenus à leur position initiale, sans rotation ni changement de pression. Cette obligation n'est pas attestée par la trajectoire gagnante. Les paires locales SS10 N7/3 et /4 ne valent donc pas chaîne complète. Les deux compteurs restent distincts : **0/128 chaînes autonomes complètes et 0/128 transferts indépendants**.
+
+La session51268 est terminée, ses huit empreintes sont conservées dans le fichier de processus. Ne pas la relancer après interruption. Les diagnostics F2, F3 et SS06 se poursuivent sur des checkouts isolés ; leurs tests de composant ne sont pas des victoires natives. Le prochain candidat devra conserver les **21 victoires synthétiques obligatoires** et les cinq victoires SS06, puis passer le gate de continuité selon son budget historique.
+
+[Comparaison avec U](phase04-restored-vs-U-summary.json) — [comparaison avec 37795](phase04-restored-vs-37795-summary.json) — [comparaison avec 9047](phase04-restored-vs-9047-summary.json) — [premier maillon strict manquant](phase04-restored-course-prefix.json) — [bundle exact 5b71](sic-restored-union-5b71eb3d.bundle) — [archive publique](SIC-reprise-restored-union-public.tar.xz).
+
+### Reprise exécutable de ce jalon
+
+Importer `sic-restored-union-5b71eb3d.bundle` après le bundle 37795, puis extraire l'archive publique à côté des archives antérieures. Le bundle contient aussi l'union intermédiaire19f75. La branche GitHub de sauvegarde contient les artefacts ; le moteur local est restitué par les bundles, sans supposer que ses commits sont directement publiés comme têtes de branche GitHub.
+
+Depuis `sic-reprise`, contrôler `CHECKPOINT.json`, le SHA du checkout `phase04/integration` et `phase04/integration/local-evidence/restored-receipts/candidate-campaign-process.json`. Le contrôleur est terminé et aucun épisode natif de ce lot ne reste à lancer. La requalification est reproductible, sans nouvel épisode SIC :
+
+```bash
+node compare-frozen-campaigns.mjs phase04/restored-vs-U-config.json phase04/integration/local-evidence/restored-vs-U-rechecked.json
+```
+
+Conserver les résumés originaux. La prochaine action de développement est la qualification publique des hypothèses de sélection F2, des effets superposés F3 et du retour SS06 N6. Ensuite seulement, figer leur union et exécuter les contrôles communs. La réserve reste hors de ces échanges et son verdict indépendant reste non exécuté.
 
 ## Correction SS06 mesurée depuis le niveau 1
 
@@ -41,7 +84,7 @@ La prochaine rupture est la répétition au niveau 6. Les cinq victoires histori
 
 [Comparaison SS06 qualifiée](phase04-ss06-comparison.json) — [bundle de correction](sic-productive-release-complete.bundle) — [archive publique de reprise](SIC-reprise-ss06-progress-public.tar.xz). La session24924 est terminée. Cette campagne n'ajoute aucune paire au registre SS10–SS25 ni aucun transfert indépendant.
 
-## Nouveau parcours synthétique gagné, régression obligatoire à corriger
+## Jalon antérieur : nouveau parcours gagné et régression conservée dans les preuves
 
 Le SHA exact `37795cf9a02c94d664245ebab62110201bc8dab9` réunit le service9047 et le prototype de charge05033. Quatre conflits ont été résolus en gardant les deux gardes, les deux observateurs publics et les services de continuation. **59contrats communs et le contrôle TypeScript ciblé passent**. Les781fichiers effectivement chargés ont été vérifiés contre les objets Git ; la référenceU en charge779. Le manifeste `4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0` a figé les trois cartes avant leur exécution. Les trois reçus sont terminés et qualifiés, avec96opérations et85000ms continues dans chaque bras.
 

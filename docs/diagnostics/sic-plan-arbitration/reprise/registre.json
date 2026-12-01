@@ -2507,7 +2507,13 @@
       "newHistoricalCredits": 0,
       "completeSignatureChains": 0,
       "independentWholeCourseTransfers": 0,
-      "firstMissingStrictCourseLink": "SS10N7 initial anchored preparation signature still absent; native course win does not establish the complete static signature chain or official transfer."
+      "firstMissingStrictCourseLink": "SS10N7 initial anchored preparation signature still absent; native course win does not establish the complete static signature chain or official transfer.",
+      "strictPrefixDiagnostic": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/first-course-prefix-diagnostic.json",
+        "sha256": "6a502bc0d07ebbc7a08cf9e878bb461cd1b4d93c2395514bf62d0fd04923be8d"
+      },
+      "strictPrefixSignaturesReached": 0,
+      "strictPrefixRequiredSignatures": 5
     },
     {
       "id": "phase04-ss06-productive-release-historical",
@@ -2837,6 +2843,1099 @@
       "newSS10To25PairCredit": 0,
       "newIndependentCourseCredit": 0,
       "promoted": false
+    },
+    {
+      "id": "phase04-restored-union-eight-case",
+      "type": "sourcepairedcomparisonv1",
+      "candidate": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "reference": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-U-summary.json",
+        "sha256": "3a09b9ca65d6dc62aeb68c472b3a331ba54db1c85df666a33557fc9c9605db75",
+        "bytes": 314603
+      },
+      "additionalComparisons": {
+        "U": {
+          "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-U-summary.json",
+          "sha256": "3a09b9ca65d6dc62aeb68c472b3a331ba54db1c85df666a33557fc9c9605db75",
+          "bytes": 314603
+        },
+        "9047": {
+          "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-9047-summary.json",
+          "sha256": "54fa1dc4b772f0ef9456550badf354befc27b25de15f43c6a101893cf75c7b6f",
+          "bytes": 119261
+        },
+        "37795": {
+          "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-37795-summary.json",
+          "sha256": "102fbc846a2a642840fa814037719ac5e43e70b27eb5affbffd9165d9548e7ec",
+          "bytes": 123037
+        }
+      },
+      "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 85000
+      },
+      "qualified_comparisons": 8,
+      "new_candidate_episodes": 8,
+      "comparisonReuseRule": "Three comparisons reuse the same eight candidate receipts; native episodes are not added across comparisons.",
+      "shared_subset": {
+        "cases": 8,
+        "reference_wins": 2,
+        "candidate_wins": 3
+      },
+      "candidate_counts": {
+        "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+        "uniqueReceiptCount": 8,
+        "verifiedReceipts": 8,
+        "qualified": 8,
+        "unqualified": 0,
+        "autonomousVictories": 3,
+        "boundedNonWins": 5,
+        "ceilings": 5,
+        "strictPairs": 7,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      },
+      "gainsComparedWithU": [
+        "f4-three-circuit-hydraulic-handoff-v2"
+      ],
+      "lossesComparedWithU": [],
+      "gainsComparedWith37795": [
+        "f4-resource-first-public-refusal"
+      ],
+      "lossesComparedWith37795": [],
+      "incidents": [],
+      "composition_change": "One executable composes acquired load/gate effects, verified condition-service continuation, productive material conversion and priority of accessible acquired work over optional unknown load questions.",
+      "newPhysicalMaps": 0,
+      "selectedExistingPhysicalMaps": 8,
+      "selectedDesignIds": 6,
+      "selectedDeclaredFamilies": 6,
+      "first_changed_decisions": {
+        "U": [
+          {
+            "case": "f4-local-pairs-compatible",
+            "command": null,
+            "publicReturn": null
+          },
+          {
+            "case": "f4-resource-first-public-refusal",
+            "command": {
+              "kind": "executed_command",
+              "operation": 57,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 57,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 42,
+                    "y": 36
+                  }
+                },
+                "publicBefore": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+                "publicAfter": "945f61a9c2a82572d18787d2048aa6d4eea8bab67fc9e9824bf9bc37d27fd9e2",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "verify_controller_for_cooperative_coverage",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:e94c5b5c411fcfa64989331481b9a0cc4aa2b408e6d295ebac268b65b3bde4d7",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "938b27ef59b23f550fc13349c8dd88c3306dbbe24fbfc435132504681da05c3c"
+              },
+              "candidate": {
+                "operation": 57,
+                "command": {
+                  "id": 4,
+                  "data": {}
+                },
+                "publicBefore": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+                "publicAfter": "7d99b03f96276dba3cec1851965d48aa6b80e70bd872c67502296274e4dc7bbb",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_complete_destination_arrangement",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:b3ec1b68df3f2b061f0be124263f0d0f16c653ce477c61c280f7693b46d99aa3",
+                  "planned": 3,
+                  "index": 0
+                },
+                "operationReceiptHash": "eeb18966047c01132be0a26a08552c227d27d5cf58432f1ca74f4ed6b1a6d8c5"
+              }
+            },
+            "publicReturn": {
+              "kind": "public_return",
+              "operation": 57,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 57,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 42,
+                    "y": 36
+                  }
+                },
+                "publicBefore": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+                "publicAfter": "945f61a9c2a82572d18787d2048aa6d4eea8bab67fc9e9824bf9bc37d27fd9e2",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "verify_controller_for_cooperative_coverage",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:e94c5b5c411fcfa64989331481b9a0cc4aa2b408e6d295ebac268b65b3bde4d7",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "938b27ef59b23f550fc13349c8dd88c3306dbbe24fbfc435132504681da05c3c"
+              },
+              "candidate": {
+                "operation": 57,
+                "command": {
+                  "id": 4,
+                  "data": {}
+                },
+                "publicBefore": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+                "publicAfter": "7d99b03f96276dba3cec1851965d48aa6b80e70bd872c67502296274e4dc7bbb",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_complete_destination_arrangement",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:b3ec1b68df3f2b061f0be124263f0d0f16c653ce477c61c280f7693b46d99aa3",
+                  "planned": 3,
+                  "index": 0
+                },
+                "operationReceiptHash": "eeb18966047c01132be0a26a08552c227d27d5cf58432f1ca74f4ed6b1a6d8c5"
+              }
+            }
+          },
+          {
+            "case": "f4-three-circuit-hydraulic-handoff-v2",
+            "command": {
+              "kind": "executed_command",
+              "operation": 61,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 61,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 36,
+                    "y": 36
+                  }
+                },
+                "publicBefore": "7e258a5a77aae6b9c315a319f6eb152b0d717443876f499e7d4d3fe251544d1c",
+                "publicAfter": "6add74e9abed27b25b4dc42eaa0e7ef4be22f63e45460929604d0cf42cd5d051",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_unmeasured_command_near_object",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:5f5bfc1034a837fc804f7a9cf9ecd5fab4d7660a9cb26092e18913acf4812942",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "64b3943877294438ae75237438093fb1d75b72979298f7dfa0de520a623932a1"
+              },
+              "candidate": {
+                "operation": 61,
+                "command": {
+                  "id": 3,
+                  "data": {}
+                },
+                "publicBefore": "7e258a5a77aae6b9c315a319f6eb152b0d717443876f499e7d4d3fe251544d1c",
+                "publicAfter": "76a21174d9faa3f6dc5a3a0a710a095c8a95c821d91d22deb237599748dc76e5",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "prepare_admissible_load_effect",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:e9ee13c98afac4f5a5cbbcf82a601846e61f224bb428d07fdd6f83083c9fdab3",
+                  "planned": 12,
+                  "index": 0
+                },
+                "operationReceiptHash": "1f38ed327afc14791c9382648e97e8b414a9f889e8485480da6306a67ab53394"
+              }
+            },
+            "publicReturn": {
+              "kind": "public_return",
+              "operation": 61,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 61,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 36,
+                    "y": 36
+                  }
+                },
+                "publicBefore": "7e258a5a77aae6b9c315a319f6eb152b0d717443876f499e7d4d3fe251544d1c",
+                "publicAfter": "6add74e9abed27b25b4dc42eaa0e7ef4be22f63e45460929604d0cf42cd5d051",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_unmeasured_command_near_object",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:5f5bfc1034a837fc804f7a9cf9ecd5fab4d7660a9cb26092e18913acf4812942",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "64b3943877294438ae75237438093fb1d75b72979298f7dfa0de520a623932a1"
+              },
+              "candidate": {
+                "operation": 61,
+                "command": {
+                  "id": 3,
+                  "data": {}
+                },
+                "publicBefore": "7e258a5a77aae6b9c315a319f6eb152b0d717443876f499e7d4d3fe251544d1c",
+                "publicAfter": "76a21174d9faa3f6dc5a3a0a710a095c8a95c821d91d22deb237599748dc76e5",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "prepare_admissible_load_effect",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:e9ee13c98afac4f5a5cbbcf82a601846e61f224bb428d07fdd6f83083c9fdab3",
+                  "planned": 12,
+                  "index": 0
+                },
+                "operationReceiptHash": "1f38ed327afc14791c9382648e97e8b414a9f889e8485480da6306a67ab53394"
+              }
+            }
+          },
+          {
+            "case": "F2-02-T0-B",
+            "command": {
+              "kind": "executed_command",
+              "operation": 18,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 18,
+                "command": {
+                  "id": 4,
+                  "data": {}
+                },
+                "publicBefore": "2c36396d2e300e97d216a923fb35eb50ad2a18e125fb7efa4a61d26659ede9c4",
+                "publicAfter": "5f9bb24d2f41c7a00eae483c29040090b8a853c6e46f65dc82ba813288886ea8",
+                "publicFeedback": {
+                  "state": "GAME_OVER",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_test_prepared_effects",
+                  "strategy": "witnessedPreview",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "sic-need:fb4586948f280c96fa0779416ba98d4cdba7aaf248c3509843eb82b451575945",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "67aa67e16be6924f04192e112bc923ba00616d1b3d4a22caee0bea0f3bf0dad0"
+              },
+              "candidate": {
+                "operation": 18,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 30,
+                    "y": 12
+                  }
+                },
+                "publicBefore": "2c36396d2e300e97d216a923fb35eb50ad2a18e125fb7efa4a61d26659ede9c4",
+                "publicAfter": "6c84caaff8a2b02316d46b18fbc256d4b506f6ce4cca0014686c6c77309aea15",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "exit_occupied_passage_preserving_condition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:9c331ce22f1b78d41711b57a6220e29fb312f04265164158c801e4fad10b5cc7",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "93029e0ca96197c1aa149f74b221b2a65c602c2c9733df5ef52d8d48b99cce4e"
+              }
+            },
+            "publicReturn": {
+              "kind": "public_return",
+              "operation": 18,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 18,
+                "command": {
+                  "id": 4,
+                  "data": {}
+                },
+                "publicBefore": "2c36396d2e300e97d216a923fb35eb50ad2a18e125fb7efa4a61d26659ede9c4",
+                "publicAfter": "5f9bb24d2f41c7a00eae483c29040090b8a853c6e46f65dc82ba813288886ea8",
+                "publicFeedback": {
+                  "state": "GAME_OVER",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_test_prepared_effects",
+                  "strategy": "witnessedPreview",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "sic-need:fb4586948f280c96fa0779416ba98d4cdba7aaf248c3509843eb82b451575945",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "67aa67e16be6924f04192e112bc923ba00616d1b3d4a22caee0bea0f3bf0dad0"
+              },
+              "candidate": {
+                "operation": 18,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 30,
+                    "y": 12
+                  }
+                },
+                "publicBefore": "2c36396d2e300e97d216a923fb35eb50ad2a18e125fb7efa4a61d26659ede9c4",
+                "publicAfter": "6c84caaff8a2b02316d46b18fbc256d4b506f6ce4cca0014686c6c77309aea15",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "exit_occupied_passage_preserving_condition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:9c331ce22f1b78d41711b57a6220e29fb312f04265164158c801e4fad10b5cc7",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "93029e0ca96197c1aa149f74b221b2a65c602c2c9733df5ef52d8d48b99cce4e"
+              }
+            }
+          },
+          {
+            "case": "epistemic-same-glyph-receiver:0:identity:1",
+            "command": null,
+            "publicReturn": null
+          },
+          {
+            "case": "F2-02-T1-B",
+            "command": {
+              "kind": "executed_command",
+              "operation": 18,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 18,
+                "command": {
+                  "id": 4,
+                  "data": {}
+                },
+                "publicBefore": "f4bd86de30e58dae78cb5bfa834c67ade6e83d885c5082491b6c8f4977658706",
+                "publicAfter": "87ab33ace885483a4b7fe09c6f5f0035b9b7975811ea7fe3ccd3c63bc1cef057",
+                "publicFeedback": {
+                  "state": "GAME_OVER",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_test_prepared_effects",
+                  "strategy": "witnessedPreview",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "sic-need:91fac1863d46236b6651ff00b0ccdd92f8a7f939556a7322aab679da28bb966d",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "34b0275265bb1ae069b6ccaee614c16ee6d50746c972d4a581e81ce4e0de3214"
+              },
+              "candidate": {
+                "operation": 18,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 33,
+                    "y": 15
+                  }
+                },
+                "publicBefore": "f4bd86de30e58dae78cb5bfa834c67ade6e83d885c5082491b6c8f4977658706",
+                "publicAfter": "4711a41039d15b8520bc2ba4dbc0f2cfbaa4435c25f3f4a236786924e98e6c98",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "exit_occupied_passage_preserving_condition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:923ddf070bd56620d9ca27fca8c87e6839238945ae55e0b5a81058195235edba",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "710cac54d23fe0b7c876070255d1633eccdac1b886552fdad60f021e11ff906e"
+              }
+            },
+            "publicReturn": {
+              "kind": "public_return",
+              "operation": 18,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 18,
+                "command": {
+                  "id": 4,
+                  "data": {}
+                },
+                "publicBefore": "f4bd86de30e58dae78cb5bfa834c67ade6e83d885c5082491b6c8f4977658706",
+                "publicAfter": "87ab33ace885483a4b7fe09c6f5f0035b9b7975811ea7fe3ccd3c63bc1cef057",
+                "publicFeedback": {
+                  "state": "GAME_OVER",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_test_prepared_effects",
+                  "strategy": "witnessedPreview",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "sic-need:91fac1863d46236b6651ff00b0ccdd92f8a7f939556a7322aab679da28bb966d",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "34b0275265bb1ae069b6ccaee614c16ee6d50746c972d4a581e81ce4e0de3214"
+              },
+              "candidate": {
+                "operation": 18,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 33,
+                    "y": 15
+                  }
+                },
+                "publicBefore": "f4bd86de30e58dae78cb5bfa834c67ade6e83d885c5082491b6c8f4977658706",
+                "publicAfter": "4711a41039d15b8520bc2ba4dbc0f2cfbaa4435c25f3f4a236786924e98e6c98",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "exit_occupied_passage_preserving_condition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:923ddf070bd56620d9ca27fca8c87e6839238945ae55e0b5a81058195235edba",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "710cac54d23fe0b7c876070255d1633eccdac1b886552fdad60f021e11ff906e"
+              }
+            }
+          },
+          {
+            "case": "f3-cargo-ray-0-s0-identity",
+            "command": null,
+            "publicReturn": null
+          },
+          {
+            "case": "f3-cargo-ray-1-s0-identity",
+            "command": null,
+            "publicReturn": null
+          }
+        ],
+        "9047": [
+          {
+            "case": "F2-02-T0-B",
+            "command": {
+              "kind": "executed_command",
+              "operation": 20,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 20,
+                "command": {
+                  "method": "reset"
+                },
+                "publicBefore": "b18d2ee4f8ffef18196246c2f4eef637152b8d21bca4d29006f1d791b26f9416",
+                "publicAfter": "e4deac8d728bb5d320ae523e0357898a0b0d3d356bff30c0cf0442b3464c0875",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": false
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "exit_occupied_passage_preserving_condition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:05129c626cc73d6bcb97aae04dcb306cf4e40c1951aab06a95ca7d2797b38bd1",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "895b1b513af111f7233793e59603f025987bef9d090c9fc8de20b5dbac1677a9"
+              },
+              "candidate": {
+                "operation": 20,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 12,
+                    "y": 12
+                  }
+                },
+                "publicBefore": "b18d2ee4f8ffef18196246c2f4eef637152b8d21bca4d29006f1d791b26f9416",
+                "publicAfter": "44c4a2c21ce9ef49c557f88fe2e9a3d799afad440eb21022ce1fc42fc5176ef4",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_observed_object_interaction",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:a938623e51702a96b0ece1e6b24a73270048bfacfbb499ffe1cf1f81e6c53c91",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "a549fbead155b957edc3d9e6405d7ac841ba56102c199b26f2f035d07998bfef"
+              }
+            },
+            "publicReturn": {
+              "kind": "public_return",
+              "operation": 20,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 20,
+                "command": {
+                  "method": "reset"
+                },
+                "publicBefore": "b18d2ee4f8ffef18196246c2f4eef637152b8d21bca4d29006f1d791b26f9416",
+                "publicAfter": "e4deac8d728bb5d320ae523e0357898a0b0d3d356bff30c0cf0442b3464c0875",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": false
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "exit_occupied_passage_preserving_condition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:05129c626cc73d6bcb97aae04dcb306cf4e40c1951aab06a95ca7d2797b38bd1",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "895b1b513af111f7233793e59603f025987bef9d090c9fc8de20b5dbac1677a9"
+              },
+              "candidate": {
+                "operation": 20,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 12,
+                    "y": 12
+                  }
+                },
+                "publicBefore": "b18d2ee4f8ffef18196246c2f4eef637152b8d21bca4d29006f1d791b26f9416",
+                "publicAfter": "44c4a2c21ce9ef49c557f88fe2e9a3d799afad440eb21022ce1fc42fc5176ef4",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_observed_object_interaction",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:a938623e51702a96b0ece1e6b24a73270048bfacfbb499ffe1cf1f81e6c53c91",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "a549fbead155b957edc3d9e6405d7ac841ba56102c199b26f2f035d07998bfef"
+              }
+            }
+          },
+          {
+            "case": "F2-02-T1-B",
+            "command": {
+              "kind": "executed_command",
+              "operation": 20,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 20,
+                "command": {
+                  "method": "reset"
+                },
+                "publicBefore": "dfaeacc34838a1ecbb0b993aab6f5b356dbe88a51398d98b7b59529789e46005",
+                "publicAfter": "a5f12b050fabbb6b33cfa2c7c6e90a333f2cffed593c39583a13ffb1c763d199",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": false
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "exit_occupied_passage_preserving_condition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:3039ba0f57a8eb2d8e8aabf6317b3c5b831cea1ed96b748be129e72e3426b6fd",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "c278cbaa940197e1e986a92871783bcc6fa38bdde0e76dc9ea403c3440f77a60"
+              },
+              "candidate": {
+                "operation": 20,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 15,
+                    "y": 15
+                  }
+                },
+                "publicBefore": "dfaeacc34838a1ecbb0b993aab6f5b356dbe88a51398d98b7b59529789e46005",
+                "publicAfter": "a07b85e511a3fd944d42e3cc6b98c01777a320ed3db74d1b10293b4973bc8746",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_observed_object_interaction",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:910169086e72cc7d652f61bf1c457890bc15dda87006e693368bc7ed1a13f58e",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "02bcb263dc49b57c1a68c5803ec6fed4e30cb0c3b22336c0b24b3c8d3a35449e"
+              }
+            },
+            "publicReturn": {
+              "kind": "public_return",
+              "operation": 20,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 20,
+                "command": {
+                  "method": "reset"
+                },
+                "publicBefore": "dfaeacc34838a1ecbb0b993aab6f5b356dbe88a51398d98b7b59529789e46005",
+                "publicAfter": "a5f12b050fabbb6b33cfa2c7c6e90a333f2cffed593c39583a13ffb1c763d199",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": false
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "exit_occupied_passage_preserving_condition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:3039ba0f57a8eb2d8e8aabf6317b3c5b831cea1ed96b748be129e72e3426b6fd",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "c278cbaa940197e1e986a92871783bcc6fa38bdde0e76dc9ea403c3440f77a60"
+              },
+              "candidate": {
+                "operation": 20,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 15,
+                    "y": 15
+                  }
+                },
+                "publicBefore": "dfaeacc34838a1ecbb0b993aab6f5b356dbe88a51398d98b7b59529789e46005",
+                "publicAfter": "a07b85e511a3fd944d42e3cc6b98c01777a320ed3db74d1b10293b4973bc8746",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_observed_object_interaction",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:910169086e72cc7d652f61bf1c457890bc15dda87006e693368bc7ed1a13f58e",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "02bcb263dc49b57c1a68c5803ec6fed4e30cb0c3b22336c0b24b3c8d3a35449e"
+              }
+            }
+          },
+          {
+            "case": "f4-resource-first-public-refusal",
+            "command": {
+              "kind": "executed_command",
+              "operation": 57,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 57,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 42,
+                    "y": 36
+                  }
+                },
+                "publicBefore": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+                "publicAfter": "945f61a9c2a82572d18787d2048aa6d4eea8bab67fc9e9824bf9bc37d27fd9e2",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "verify_controller_for_cooperative_coverage",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:173efb38ace95f4452b754f2687ef3a26662fd96dbe10c798861c5fcfc88e801",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "e559ee228543278fb795233f763f55d6e8d8d0bd856d554e7168bc30083eecb5"
+              },
+              "candidate": {
+                "operation": 57,
+                "command": {
+                  "id": 4,
+                  "data": {}
+                },
+                "publicBefore": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+                "publicAfter": "7d99b03f96276dba3cec1851965d48aa6b80e70bd872c67502296274e4dc7bbb",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_complete_destination_arrangement",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:b3ec1b68df3f2b061f0be124263f0d0f16c653ce477c61c280f7693b46d99aa3",
+                  "planned": 3,
+                  "index": 0
+                },
+                "operationReceiptHash": "eeb18966047c01132be0a26a08552c227d27d5cf58432f1ca74f4ed6b1a6d8c5"
+              }
+            },
+            "publicReturn": {
+              "kind": "public_return",
+              "operation": 57,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 57,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 42,
+                    "y": 36
+                  }
+                },
+                "publicBefore": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+                "publicAfter": "945f61a9c2a82572d18787d2048aa6d4eea8bab67fc9e9824bf9bc37d27fd9e2",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "verify_controller_for_cooperative_coverage",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:173efb38ace95f4452b754f2687ef3a26662fd96dbe10c798861c5fcfc88e801",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "e559ee228543278fb795233f763f55d6e8d8d0bd856d554e7168bc30083eecb5"
+              },
+              "candidate": {
+                "operation": 57,
+                "command": {
+                  "id": 4,
+                  "data": {}
+                },
+                "publicBefore": "9630c4f1fc5e932bf8c752dd4a07aa903f54ab96a26e3b6344d88b250ddbfc65",
+                "publicAfter": "7d99b03f96276dba3cec1851965d48aa6b80e70bd872c67502296274e4dc7bbb",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_complete_destination_arrangement",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:b3ec1b68df3f2b061f0be124263f0d0f16c653ce477c61c280f7693b46d99aa3",
+                  "planned": 3,
+                  "index": 0
+                },
+                "operationReceiptHash": "eeb18966047c01132be0a26a08552c227d27d5cf58432f1ca74f4ed6b1a6d8c5"
+              }
+            }
+          }
+        ],
+        "37795": [
+          {
+            "case": "f4-three-circuit-hydraulic-handoff-v2",
+            "command": null,
+            "publicReturn": null
+          },
+          {
+            "case": "f4-resource-first-public-refusal",
+            "command": {
+              "kind": "executed_command",
+              "operation": 12,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 12,
+                "command": {
+                  "id": 3,
+                  "data": {}
+                },
+                "publicBefore": "300a8197266117091ac4aebc6441da6102cc5a3ece58c96f0c90e04a2663afd8",
+                "publicAfter": "b320c7254495d267410b46425f2a9da8e9c031b8f5fd717500e96f0195324a91",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "prepare_admissible_load_effect",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:1af3de95f8bef77295c102289a674b3cc9ff15b600698aac50b012d5679fc840",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "048ffc89ae341107d46ceab8ccfeb929f67b579cbbcb14052b0a5f4ef1ed2669"
+              },
+              "candidate": {
+                "operation": 12,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 27,
+                    "y": 30
+                  }
+                },
+                "publicBefore": "300a8197266117091ac4aebc6441da6102cc5a3ece58c96f0c90e04a2663afd8",
+                "publicAfter": "1e890a8ab5aaa2bde231d26185bdc6ad6dabfa47bd8ca452ff8f9bfebddae2c4",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_reachable_pressure_composition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:a2275c84f895b106d618676770c1413251299d69c148f436e7e9863de474ccac",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "845733d7e8abdf0c252048d9c88cbc3894d6393299bc3e7739873916912f7e93"
+              }
+            },
+            "publicReturn": {
+              "kind": "public_return",
+              "operation": 12,
+              "samePublicPredecessor": true,
+              "reference": {
+                "operation": 12,
+                "command": {
+                  "id": 3,
+                  "data": {}
+                },
+                "publicBefore": "300a8197266117091ac4aebc6441da6102cc5a3ece58c96f0c90e04a2663afd8",
+                "publicAfter": "b320c7254495d267410b46425f2a9da8e9c031b8f5fd717500e96f0195324a91",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "prepare_admissible_load_effect",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:1af3de95f8bef77295c102289a674b3cc9ff15b600698aac50b012d5679fc840",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "048ffc89ae341107d46ceab8ccfeb929f67b579cbbcb14052b0a5f4ef1ed2669"
+              },
+              "candidate": {
+                "operation": 12,
+                "command": {
+                  "id": 6,
+                  "data": {
+                    "x": 27,
+                    "y": 30
+                  }
+                },
+                "publicBefore": "300a8197266117091ac4aebc6441da6102cc5a3ece58c96f0c90e04a2663afd8",
+                "publicAfter": "1e890a8ab5aaa2bde231d26185bdc6ad6dabfa47bd8ca452ff8f9bfebddae2c4",
+                "publicFeedback": {
+                  "state": "NOT_FINISHED",
+                  "levelsCompleted": 0,
+                  "changed": true,
+                  "canUndo": true
+                },
+                "nativePlan": {
+                  "family": "sic_observed_actor_composition",
+                  "strategy": "test_reachable_pressure_composition",
+                  "authority": "sicOnly",
+                  "objective": "G_official_completion",
+                  "subObjective": "actor-composition:sic-need:a2275c84f895b106d618676770c1413251299d69c148f436e7e9863de474ccac",
+                  "planned": 1,
+                  "index": 0
+                },
+                "operationReceiptHash": "845733d7e8abdf0c252048d9c88cbc3894d6393299bc3e7739873916912f7e93"
+              }
+            }
+          },
+          {
+            "case": "f4-local-pairs-compatible",
+            "command": null,
+            "publicReturn": null
+          }
+        ]
+      },
+      "semanticFirstDecisions": [
+        {
+          "against": "37795",
+          "case": "f4-resource-first-public-refusal",
+          "operation": 12,
+          "change": "Select the accessible measured pressure task instead of optional load preparation; WIN63. First 56 commands match the earlier WIN69 reference."
+        },
+        {
+          "against": "9047",
+          "cases": [
+            "F2-02-T0-B",
+            "F2-02-T1-B"
+          ],
+          "operation": 20,
+          "change": "Retain verified passage-exit progress instead of Reset; select the condition holder and safely release at21. Both native episodes reach96 without death, Undo or Reset, but do not win."
+        },
+        {
+          "against": "U",
+          "case": "f4-three-circuit-hydraulic-handoff-v2",
+          "operation": 61,
+          "change": "Prepare the acquired load composition; WIN94, unchanged from37795."
+        }
+      ],
+      "opaquePlanIdsDoNotEstablishBehaviouralDivergence": true,
+      "bestCourse": {
+        "case": "f4-three-circuit-hydraulic-handoff-v2",
+        "nativeWinOperations": 94,
+        "strictPrefixDiagnostic": {
+          "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/restored-course-prefix-diagnostic.json",
+          "sha256": "429fde5f8616d336399ff37a865c86a0c29f856fc3e44114202ca9432e49cbb1",
+          "bytes": 3165
+        },
+        "firstMissingLink": "Initial-anchored preparation: one stone relocation with no actor net movement, no rotation and no pressure change; strict checkpoint1 is absent."
+      },
+      "otherMandatoryWinsUnverified": 18,
+      "promotion": "not_promoted_partial_panel_and_incomplete_historical_gate",
+      "new_historical_pair_credit": 0,
+      "new_complete_signature_chains": 0,
+      "new_independent_whole_course_transfer_credit": 0
     }
   ],
   "course_signature_evidence": [],
@@ -3017,7 +4116,7 @@
     "new_autonomous_wins": 0,
     "new_pair_credit": 0,
     "new_course_credit": 0,
-    "next_action": "Qualify resource-arbitration repair, F2 continuation from initial observation, and first SS06N6 repetition; freeze a single union before the next native campaign.",
+    "next_action": "Qualify F2 roster hypotheses by public selection; diagnose F3 cargo-ray and same-glyph receiver; qualify SS06N6 public returns while preserving historical wins1to5.",
     "F4_corrected_physical_qualification": {
       "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/f4/local-evidence/reprise-01/f4-corrected-qualification.json",
       "author_win_operations": 21,
@@ -3130,10 +4229,10 @@
       "latest_milestone": "JSON native correction 12/12 verified wins",
       "latest_archive": "SIC-reprise-jalon-03-json-public.tar.xz",
       "latest_archive_sha256": "1efee249f3aac536372586fe03afdb1484aada25b0e158b7d504172403a6c953",
-      "last_confirmed_remote_commit": "8caa2bf63f17250e2b8c9320d954e984749e7017"
+      "last_confirmed_remote_commit": "c55c2c1ebf7e29c93d64999f9f1a18a92043135c"
     }
   },
-  "updated_at": "2026-12-01T05:05:14.479533+00:00",
+  "updated_at": "2026-12-01T05:32:57.741414+00:00",
   "source_registry_location": {
     "commit": "ee8eb680949bb024711566c86ade40de8ecd4e34",
     "branch": "coordination/sic-f2-f5-20261130",
@@ -9925,6 +11024,874 @@
       ],
       "otherMandatoryWinsUnverified": 18,
       "absenceMeaning": "Different public subset; not a replacement for the complete U panel. Mandatory loss is a measured regression."
+    },
+    {
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "role": "local_partial_candidate_resource_restored_not_promoted",
+      "campaigns": [
+        {
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "comparison": {
+            "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-U-summary.json",
+            "sha256": "3a09b9ca65d6dc62aeb68c472b3a331ba54db1c85df666a33557fc9c9605db75",
+            "bytes": 314603
+          }
+        }
+      ],
+      "distinctFrozenPhysicalMaps": 8,
+      "declaredDesignIds": 6,
+      "declaredCompositionFamilies": 6,
+      "autonomousEpisodes": 8,
+      "qualifiedEpisodes": 8,
+      "autonomousVictories": 3,
+      "localReplayedStrictPairs": 7,
+      "localCompleteSignatureChains": 0,
+      "coordinationNewF5CreditsGranted": 0,
+      "independentWholeCourseTransfers": 0,
+      "pairs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 6,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "be0c2670086d5dd1769df98af6e06c523d7211e5e32ac4d15d118db966b9b583",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  1,
+                  4
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  77,
+                  79,
+                  82
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "be0c2670086d5dd1769df98af6e06c523d7211e5e32ac4d15d118db966b9b583",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  1,
+                  4,
+                  5
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-resource-first-public-refusal",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "f8697febda71b2ee599953c42c59409485b1f6a4df5072ff9e5ccd0bac118511",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  9,
+                  40,
+                  53
+                ]
+              },
+              "physicalRevalidationChainHead": "a3946b8a7888ca6356b355dcbc83de2c3892c9f0b2cfef5b0e5101a1d13958ab"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  77,
+                  88,
+                  89
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "be0c2670086d5dd1769df98af6e06c523d7211e5e32ac4d15d118db966b9b583",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  4,
+                  6
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-resource-first-public-refusal",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "f8697febda71b2ee599953c42c59409485b1f6a4df5072ff9e5ccd0bac118511",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  56,
+                  59,
+                  61
+                ]
+              },
+              "physicalRevalidationChainHead": "a3946b8a7888ca6356b355dcbc83de2c3892c9f0b2cfef5b0e5101a1d13958ab"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  83,
+                  88,
+                  90
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 2,
+          "pair": 1,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  72,
+                  73,
+                  78
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 4,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  0,
+                  4,
+                  10
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/3",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 7,
+          "pair": 3,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  13,
+                  75,
+                  77
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 7,
+          "pair": 4,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  75,
+                  77,
+                  82
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        }
+      ],
+      "completeChains": [],
+      "locallyNovelPairCandidatesPendingF5": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
+      ],
+      "newPendingKeysInThisMilestone": [],
+      "mandatoryWinsLost": [],
+      "otherMandatoryWinsUnverified": 18,
+      "episodes": [
+        {
+          "status": "executed",
+          "fixture": "f4-local-pairs-compatible",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-local-pairs-compatible.candidate.json",
+          "receiptHash": "be0c2670086d5dd1769df98af6e06c523d7211e5e32ac4d15d118db966b9b583",
+          "receiptSha256": "be0c2670086d5dd1769df98af6e06c523d7211e5e32ac4d15d118db966b9b583",
+          "nativeReceiptChainHead": "f2679af1c9bff0d56149358fc7762868724b81dd34111e57436395f9f94ead05",
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "operations": 18,
+          "activeMs": 4042.9897469999996,
+          "clock": {
+            "kind": "continuous_parent_monotonic",
+            "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+          },
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "undo": 0,
+          "reset": 0,
+          "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae",
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    1,
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    0,
+                    4,
+                    6
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ],
+          "nativeReplayedNow": false,
+          "physicalTraceRevalidatedNow": true
+        },
+        {
+          "status": "executed",
+          "fixture": "f4-resource-first-public-refusal",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-resource-first-public-refusal.candidate.json",
+          "receiptHash": "f8697febda71b2ee599953c42c59409485b1f6a4df5072ff9e5ccd0bac118511",
+          "receiptSha256": "f8697febda71b2ee599953c42c59409485b1f6a4df5072ff9e5ccd0bac118511",
+          "nativeReceiptChainHead": "04ff80c26c2b05710001340aa3597f512cb64d3ecdd0262e8488fc42019a7e4c",
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "operations": 63,
+          "activeMs": 13233.423341999998,
+          "clock": {
+            "kind": "continuous_parent_monotonic",
+            "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+          },
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "undo": 0,
+          "reset": 0,
+          "physicalRevalidationChainHead": "a3946b8a7888ca6356b355dcbc83de2c3892c9f0b2cfef5b0e5101a1d13958ab",
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-resource-first-public-refusal/candidate",
+                  "states": [
+                    9,
+                    40,
+                    53
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-resource-first-public-refusal/candidate",
+                  "states": [
+                    56,
+                    59,
+                    61
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ],
+          "nativeReplayedNow": false,
+          "physicalTraceRevalidatedNow": true
+        },
+        {
+          "status": "executed",
+          "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+          "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+          "receiptSha256": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+          "nativeReceiptChainHead": "da06e9d2294ca4a6f31c44005aec97160528a8c338c9b007c623b5707b9128b9",
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": true
+          },
+          "operations": 94,
+          "activeMs": 22833.082798,
+          "clock": {
+            "kind": "continuous_parent_monotonic",
+            "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+          },
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "undo": 0,
+          "reset": 0,
+          "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d",
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                  "states": [
+                    77,
+                    79,
+                    82
+                  ]
+                },
+                {
+                  "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                  "states": [
+                    77,
+                    88,
+                    89
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 2,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                {
+                  "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                  "states": [
+                    72,
+                    73,
+                    78
+                  ]
+                },
+                null,
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 4,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                  "states": [
+                    0,
+                    4,
+                    10
+                  ]
+                },
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                  "states": [
+                    83,
+                    88,
+                    90
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 7,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                {
+                  "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                  "states": [
+                    13,
+                    75,
+                    77
+                  ]
+                },
+                {
+                  "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                  "states": [
+                    75,
+                    77,
+                    82
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ],
+          "nativeReplayedNow": false,
+          "physicalTraceRevalidatedNow": true
+        },
+        {
+          "status": "executed",
+          "fixture": "F2-02-T0-B",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/F2-02-T0-B.candidate.json",
+          "receiptHash": "889b1ea0bd7e637731adab42e09d51cbad0a25f2ec299e9ce371623610476817",
+          "receiptSha256": "889b1ea0bd7e637731adab42e09d51cbad0a25f2ec299e9ce371623610476817",
+          "nativeReceiptChainHead": "893a379f2fb6785be4d17f361c8caa290e75d8e2772e8cff2fa84806cf5725c2",
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "operations": 96,
+          "activeMs": 25636.29825600001,
+          "clock": {
+            "kind": "continuous_parent_monotonic",
+            "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+          },
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "undo": 0,
+          "reset": 0,
+          "physicalRevalidationChainHead": "23e854217770d162ce3b18b277ad6f13af634dee42218eb447db818f3563ca47",
+          "staticMatches": [],
+          "nativeReplayedNow": false,
+          "physicalTraceRevalidatedNow": true
+        },
+        {
+          "status": "executed",
+          "fixture": "epistemic-same-glyph-receiver:0:identity:1",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/epistemic-same-glyph-receiver:0:identity:1.candidate.json",
+          "receiptHash": "6f90c74cd9044be9dbbc7c1538d8716ae7e0171bdf00e6f843d3e97b94936299",
+          "receiptSha256": "6f90c74cd9044be9dbbc7c1538d8716ae7e0171bdf00e6f843d3e97b94936299",
+          "nativeReceiptChainHead": "f62211927beeaf6927ff080a4291e01acaa80f0f65708cbf7cfcf4bea2d646f5",
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "operations": 96,
+          "activeMs": 28754.111047000013,
+          "clock": {
+            "kind": "continuous_parent_monotonic",
+            "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+          },
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "undo": 0,
+          "reset": 0,
+          "physicalRevalidationChainHead": "b5d7ffaad528701f86a137c38680fcb5b627a94e426399ce7a30c24c1dbd85c4",
+          "staticMatches": [],
+          "nativeReplayedNow": false,
+          "physicalTraceRevalidatedNow": true
+        },
+        {
+          "status": "executed",
+          "fixture": "F2-02-T1-B",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/F2-02-T1-B.candidate.json",
+          "receiptHash": "90dc366594a533f48d5fcb8a47929c0503c798c0f5e5204f2908236e58d3523a",
+          "receiptSha256": "90dc366594a533f48d5fcb8a47929c0503c798c0f5e5204f2908236e58d3523a",
+          "nativeReceiptChainHead": "2dc728eb716d7a64a64ad703e6e70c5666d710033eab2153999a2b49fcdb8ef2",
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "operations": 96,
+          "activeMs": 26989.54875700001,
+          "clock": {
+            "kind": "continuous_parent_monotonic",
+            "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+          },
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "undo": 0,
+          "reset": 0,
+          "physicalRevalidationChainHead": "f4e65cbd73e13f64d0a9eec8592d2b95e7fb94b1b6b2bccdc828791e275b7384",
+          "staticMatches": [],
+          "nativeReplayedNow": false,
+          "physicalTraceRevalidatedNow": true
+        },
+        {
+          "status": "executed",
+          "fixture": "f3-cargo-ray-0-s0-identity",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f3-cargo-ray-0-s0-identity.candidate.json",
+          "receiptHash": "3a11ca7d106e795d160613f9ca5aceb086d232f3c1c604e28623adbe8772c39c",
+          "receiptSha256": "3a11ca7d106e795d160613f9ca5aceb086d232f3c1c604e28623adbe8772c39c",
+          "nativeReceiptChainHead": "4276a69b16c0a5478520729e9ea79c37913649346ca3502db426d91175c7d4c4",
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "operations": 96,
+          "activeMs": 23505.303396000003,
+          "clock": {
+            "kind": "continuous_parent_monotonic",
+            "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+          },
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "undo": 0,
+          "reset": 0,
+          "physicalRevalidationChainHead": "73b66d4ebad374362aa1e49336396486207b4ddc965dcc37805132796b893f29",
+          "staticMatches": [],
+          "nativeReplayedNow": false,
+          "physicalTraceRevalidatedNow": true
+        },
+        {
+          "status": "executed",
+          "fixture": "f3-cargo-ray-1-s0-identity",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f3-cargo-ray-1-s0-identity.candidate.json",
+          "receiptHash": "268738d2633e1768c22b3293b6dbe7fe8910fb26954b99aacf3574f1e5b98f8d",
+          "receiptSha256": "268738d2633e1768c22b3293b6dbe7fe8910fb26954b99aacf3574f1e5b98f8d",
+          "nativeReceiptChainHead": "74dff89930ba402b54802c787db754338e2fad9602d0b92ae4692575a3fb05c8",
+          "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "operations": 96,
+          "activeMs": 24544.395936,
+          "clock": {
+            "kind": "continuous_parent_monotonic",
+            "convention": "parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded"
+          },
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "undo": 0,
+          "reset": 0,
+          "physicalRevalidationChainHead": "86103d7bd6761e6c9cb712da574d821c7f09e2b6de70c0cc93aebc2f20a08b35",
+          "staticMatches": [],
+          "nativeReplayedNow": false,
+          "physicalTraceRevalidatedNow": true
+        }
+      ],
+      "scope": "Eight selected existing public maps; complete U panel41 is preserved separately. An unselected case is not a loss."
     }
   ],
   "local_pair_candidates_pending_F5": [
@@ -10323,18 +12290,291 @@
           ]
         }
       ]
+    },
+    {
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "source": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-U-summary.json",
+        "sha256": "3a09b9ca65d6dc62aeb68c472b3a331ba54db1c85df666a33557fc9c9605db75",
+        "bytes": 314603
+      },
+      "historicalCreditGranted": false,
+      "proofs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 6,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "be0c2670086d5dd1769df98af6e06c523d7211e5e32ac4d15d118db966b9b583",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  1,
+                  4
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  77,
+                  79,
+                  82
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "be0c2670086d5dd1769df98af6e06c523d7211e5e32ac4d15d118db966b9b583",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  1,
+                  4,
+                  5
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-resource-first-public-refusal",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "f8697febda71b2ee599953c42c59409485b1f6a4df5072ff9e5ccd0bac118511",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  9,
+                  40,
+                  53
+                ]
+              },
+              "physicalRevalidationChainHead": "a3946b8a7888ca6356b355dcbc83de2c3892c9f0b2cfef5b0e5101a1d13958ab"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  77,
+                  88,
+                  89
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "be0c2670086d5dd1769df98af6e06c523d7211e5e32ac4d15d118db966b9b583",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  4,
+                  6
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-resource-first-public-refusal",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "f8697febda71b2ee599953c42c59409485b1f6a4df5072ff9e5ccd0bac118511",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  56,
+                  59,
+                  61
+                ]
+              },
+              "physicalRevalidationChainHead": "a3946b8a7888ca6356b355dcbc83de2c3892c9f0b2cfef5b0e5101a1d13958ab"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  83,
+                  88,
+                  90
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 2,
+          "pair": 1,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  72,
+                  73,
+                  78
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/2",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 4,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  0,
+                  4,
+                  10
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/3",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 7,
+          "pair": 3,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  13,
+                  75,
+                  77
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4",
+          "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 7,
+          "pair": 4,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604",
+              "originalManifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  75,
+                  77,
+                  82
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        }
+      ]
     }
   ],
   "ongoing_phase04": {
     "schema": "sic-phase04-checkpoint-v1",
-    "updated_at": "2026-12-01T05:05:14.479533+00:00",
+    "updated_at": "2026-12-01T05:32:57.741414+00:00",
     "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
     "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
-    "status": "course_native_win_qualified_mandatory_resource_regression",
+    "status": "restored_union_eight_receipts_qualified",
     "condition_service": {
       "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
       "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
-      "first_missing_service": "Preserve the already-verified passage exit as progress in native cycle handling and subsequent cross-family arbitration.",
+      "first_missing_service": "Recognize and publicly verify an additional selectable actor across differing substrates without assuming a roster or learning an actuator from appearance.",
       "native_manifest": {
         "path": "phase04/integration/local-evidence/condition-manifest.json",
         "sha256": "84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de",
@@ -10385,7 +12625,9 @@
       },
       "prototype_commit": "c5b2c74f7e8c434ee746a5820aff7299b7449d29",
       "bundle": "/workspace/scratch/6056ad76b8ab/sic-reprise/sic-load-prototype-91a993c0.bundle",
-      "status": "component_only_no_native_credit"
+      "status": "native_WIN94_repeated_on5b71",
+      "measured_engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "next_missing_link": "Initial-anchored strict preparation checkpoint1; native victory is not the complete signature chain."
     },
     "historical_failure": {
       "game": "SS06",
@@ -10406,7 +12648,7 @@
       "process_status": "completed"
     },
     "constraints": {
-      "public_mandatory_wins": 20,
+      "public_mandatory_wins": 21,
       "historical_ss06_control_added": true,
       "officialSS10ToSS25Read": false,
       "reserveRead": false,
@@ -10422,10 +12664,10 @@
       "newly_required_course": "f4-three-circuit-hydraulic-handoff-v2"
     },
     "next_actions": [
-      "Do not rerun completed session71619; verify five receipts under manifest84720136.",
-      "Qualify F2 service progress and continuation; qualify SS06 material/support identity; qualify F4 gate-to-load effect in isolated components.",
-      "Freeze a single integrated engine SHA and replay all41 public cases with the same96operations/85000ms.",
-      "Run the historical continuity gate with its original per-level ceilings; preserve all20 public mandatory wins."
+      "Verify existing completed51268 receipts; never rerun them automatically.",
+      "Qualify F2 roster hypotheses by public selection; diagnose F3 cargo-ray and same-glyph receiver; qualify SS06N6 public returns while preserving historical wins1to5.",
+      "Integrate qualified overlapping changes on one exact SHA and replay all41 public maps at96/85000, preserving21 mandatory wins.",
+      "Run historical continuity with its own original ceilings; independent F5 verdict remains unexecuted without a separate executor."
     ],
     "native_processes_running": false,
     "load_first_native": {
@@ -10476,7 +12718,7 @@
         "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
       ]
     },
-    "next_action": "Qualify resource-arbitration repair, F2 continuation from initial observation, and first SS06N6 repetition; freeze a single union before the next native campaign.",
+    "next_action": "Qualify F2 roster hypotheses by public selection; diagnose F3 cargo-ray and same-glyph receiver; qualify SS06N6 public returns while preserving historical wins1to5.",
     "phase04_ss06_native": {
       "session": 24924,
       "engine": "f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8",
@@ -10492,6 +12734,57 @@
       "firstFailureLevel": 6,
       "firstFailureCap": 125,
       "historicalGatePassed": false
+    },
+    "working_integration": {
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
+      "nativeEvidenceOnThisSHA": true,
+      "contractsPassed": 80,
+      "status": "eight_public_native_cases_qualified"
+    },
+    "restored_union_native": {
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "session": 51268,
+      "manifest": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-manifest.json",
+      "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+      "cases": 8,
+      "status": "completed_qualified",
+      "contractsPassed": 80,
+      "counts": {
+        "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+        "uniqueReceiptCount": 8,
+        "verifiedReceipts": 8,
+        "qualified": 8,
+        "unqualified": 0,
+        "autonomousVictories": 3,
+        "boundedNonWins": 5,
+        "ceilings": 5,
+        "strictPairs": 7,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      },
+      "comparisons": {
+        "U": {
+          "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-U-summary.json",
+          "sha256": "3a09b9ca65d6dc62aeb68c472b3a331ba54db1c85df666a33557fc9c9605db75",
+          "bytes": 314603
+        },
+        "9047": {
+          "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-9047-summary.json",
+          "sha256": "54fa1dc4b772f0ef9456550badf354befc27b25de15f43c6a101893cf75c7b6f",
+          "bytes": 119261
+        },
+        "37795": {
+          "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-37795-summary.json",
+          "sha256": "102fbc846a2a642840fa814037719ac5e43e70b27eb5affbffd9165d9548e7ec",
+          "bytes": 123037
+        }
+      },
+      "strictPrefixDiagnostic": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/restored-course-prefix-diagnostic.json",
+        "sha256": "429fde5f8616d336399ff37a865c86a0c29f856fc3e44114202ca9432e49cbb1",
+        "bytes": 3165
+      }
     }
   }
 }

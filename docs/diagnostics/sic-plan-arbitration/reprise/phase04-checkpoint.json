@@ -1,13 +1,13 @@
 {
   "schema": "sic-phase04-checkpoint-v1",
-  "updated_at": "2026-12-01T05:05:14.479533+00:00",
+  "updated_at": "2026-12-01T05:32:57.741414+00:00",
   "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
   "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
-  "status": "course_native_win_qualified_mandatory_resource_regression",
+  "status": "restored_union_eight_receipts_qualified",
   "condition_service": {
     "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
     "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
-    "first_missing_service": "Preserve the already-verified passage exit as progress in native cycle handling and subsequent cross-family arbitration.",
+    "first_missing_service": "Recognize and publicly verify an additional selectable actor across differing substrates without assuming a roster or learning an actuator from appearance.",
     "native_manifest": {
       "path": "phase04/integration/local-evidence/condition-manifest.json",
       "sha256": "84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de",
@@ -58,7 +58,9 @@
     },
     "prototype_commit": "c5b2c74f7e8c434ee746a5820aff7299b7449d29",
     "bundle": "/workspace/scratch/6056ad76b8ab/sic-reprise/sic-load-prototype-91a993c0.bundle",
-    "status": "component_only_no_native_credit"
+    "status": "native_WIN94_repeated_on5b71",
+    "measured_engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+    "next_missing_link": "Initial-anchored strict preparation checkpoint1; native victory is not the complete signature chain."
   },
   "historical_failure": {
     "game": "SS06",
@@ -79,7 +81,7 @@
     "process_status": "completed"
   },
   "constraints": {
-    "public_mandatory_wins": 20,
+    "public_mandatory_wins": 21,
     "historical_ss06_control_added": true,
     "officialSS10ToSS25Read": false,
     "reserveRead": false,
@@ -95,10 +97,10 @@
     "newly_required_course": "f4-three-circuit-hydraulic-handoff-v2"
   },
   "next_actions": [
-    "Do not rerun completed session71619; verify five receipts under manifest84720136.",
-    "Qualify F2 service progress and continuation; qualify SS06 material/support identity; qualify F4 gate-to-load effect in isolated components.",
-    "Freeze a single integrated engine SHA and replay all41 public cases with the same96operations/85000ms.",
-    "Run the historical continuity gate with its original per-level ceilings; preserve all20 public mandatory wins."
+    "Verify existing completed51268 receipts; never rerun them automatically.",
+    "Qualify F2 roster hypotheses by public selection; diagnose F3 cargo-ray and same-glyph receiver; qualify SS06N6 public returns while preserving historical wins1to5.",
+    "Integrate qualified overlapping changes on one exact SHA and replay all41 public maps at96/85000, preserving21 mandatory wins.",
+    "Run historical continuity with its own original ceilings; independent F5 verdict remains unexecuted without a separate executor."
   ],
   "native_processes_running": false,
   "load_first_native": {
@@ -149,7 +151,7 @@
       "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
     ]
   },
-  "next_action": "Qualify resource-arbitration repair, F2 continuation from initial observation, and first SS06N6 repetition; freeze a single union before the next native campaign.",
+  "next_action": "Qualify F2 roster hypotheses by public selection; diagnose F3 cargo-ray and same-glyph receiver; qualify SS06N6 public returns while preserving historical wins1to5.",
   "phase04_ss06_native": {
     "session": 24924,
     "engine": "f07bca2db8ec71e80ae6bc9e601ca079b76d5aa8",
@@ -165,5 +167,56 @@
     "firstFailureLevel": 6,
     "firstFailureCap": 125,
     "historicalGatePassed": false
+  },
+  "working_integration": {
+    "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+    "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
+    "nativeEvidenceOnThisSHA": true,
+    "contractsPassed": 80,
+    "status": "eight_public_native_cases_qualified"
+  },
+  "restored_union_native": {
+    "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+    "session": 51268,
+    "manifest": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-manifest.json",
+    "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+    "cases": 8,
+    "status": "completed_qualified",
+    "contractsPassed": 80,
+    "counts": {
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "uniqueReceiptCount": 8,
+      "verifiedReceipts": 8,
+      "qualified": 8,
+      "unqualified": 0,
+      "autonomousVictories": 3,
+      "boundedNonWins": 5,
+      "ceilings": 5,
+      "strictPairs": 7,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    },
+    "comparisons": {
+      "U": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-U-summary.json",
+        "sha256": "3a09b9ca65d6dc62aeb68c472b3a331ba54db1c85df666a33557fc9c9605db75",
+        "bytes": 314603
+      },
+      "9047": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-9047-summary.json",
+        "sha256": "54fa1dc4b772f0ef9456550badf354befc27b25de15f43c6a101893cf75c7b6f",
+        "bytes": 119261
+      },
+      "37795": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-37795-summary.json",
+        "sha256": "102fbc846a2a642840fa814037719ac5e43e70b27eb5affbffd9165d9548e7ec",
+        "bytes": 123037
+      }
+    },
+    "strictPrefixDiagnostic": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/restored-course-prefix-diagnostic.json",
+      "sha256": "429fde5f8616d336399ff37a865c86a0c29f856fc3e44114202ca9432e49cbb1",
+      "bytes": 3165
+    }
   }
 }

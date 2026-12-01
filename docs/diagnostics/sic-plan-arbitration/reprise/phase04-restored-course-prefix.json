@@ -1,0 +1,101 @@
+{
+  "schema": "sic-winning-course-initial-prefix-diagnostic-v1",
+  "createdAt": "2026-12-01T05:32:14.006Z",
+  "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+  "receipt": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+    "sha256": "e8d5ca30531f88b2cef47acc8dc88c2a5e9b49bd0acb7e650b500bc802509604"
+  },
+  "summary": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-U-summary.json",
+    "sha256": "3a09b9ca65d6dc62aeb68c472b3a331ba54db1c85df666a33557fc9c9605db75"
+  },
+  "staticRegistry": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/docs/diagnostics/sic-plan-arbitration/cycle-30-matrice-sources-ss10-ss25.json",
+    "sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263"
+  },
+  "physicalChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d",
+  "nativeWon": true,
+  "operations": 94,
+  "strictInitialAnchoredPrefix": {
+    "initialMatches": true,
+    "initialStateOperation": 0,
+    "totalRequiredSignatures": 5,
+    "transitionSignaturesReached": 0,
+    "checkpointsIncludingInitial": 1,
+    "bestWitnessStateIndices": [
+      0
+    ],
+    "bestWitnessOperationIndices": [
+      0
+    ],
+    "layers": [],
+    "firstMissingStaticObligation": {
+      "checkpointIndex": 1,
+      "signature": {
+        "moved": [],
+        "resources": {
+          "stones": {
+            "appeared": 1,
+            "disappeared": 1
+          }
+        },
+        "rotated": 0,
+        "pressureOn": [],
+        "pressureOff": []
+      },
+      "signatureKey": "[[],[[1,1],[0,0],[0,0],[0,0]],0,0,0]",
+      "reachablePredecessorStates": [
+        {
+          "stateIndex": 0,
+          "operation": 0
+        }
+      ],
+      "exactMatchingNextEdges": 0,
+      "scope": "Absent from every extension of the ordered initial-anchored prefix in this saved trajectory; not a physical impossibility claim."
+    },
+    "exhaustiveForThisFiniteTrace": true,
+    "stats": {
+      "inspectedEdges": 0,
+      "deduplicatedFrontiers": 0,
+      "capped": false
+    }
+  },
+  "existingAdjacentMatches": {
+    "game": "SS10",
+    "level": 7,
+    "winningTrajectoryRequired": true,
+    "adjacent": [
+      null,
+      null,
+      {
+        "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+        "states": [
+          13,
+          75,
+          77
+        ]
+      },
+      {
+        "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+        "states": [
+          75,
+          77,
+          82
+        ]
+      }
+    ],
+    "complete": null,
+    "officialTransferAttested": false,
+    "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+  },
+  "physicalReplays": 1,
+  "nativeExecutions": 0,
+  "newCredit": 0,
+  "officialSS10To25Read": false,
+  "reserveRead": false,
+  "code": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/diagnose-restored-course-prefix.mjs",
+    "sha256": "59c9b73a28e9ee1082c431b53fe0b22766f2afa3dd172d66ea8264f5eb8797c2"
+  }
+}

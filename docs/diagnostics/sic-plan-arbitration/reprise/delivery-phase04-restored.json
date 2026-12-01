@@ -1,0 +1,11 @@
+{
+  "archive": "SIC-reprise-restored-union-public.tar.xz",
+  "bytes": 1367912,
+  "sha256": "61a8ab5dc7dadfb47dcc49bec5546e8ca6cc302f821b4f823cba57f99e61d9df",
+  "files": 119,
+  "reserveIncluded": false,
+  "sealedLevelsIncluded": false,
+  "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+  "bundlePrerequisite": "37795cf9a02c94d664245ebab62110201bc8dab9",
+  "newNativeEpisodes": 8
+}

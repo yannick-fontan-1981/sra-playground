@@ -1,8 +1,8 @@
 {
   "schema": "sic-reprise-root-checkpoint-v3",
-  "updated_at": "2026-12-01T05:05:14.479533+00:00",
+  "updated_at": "2026-12-01T05:32:57.741414+00:00",
   "canonical_registry": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
-  "registry_sha256": "5cf5732ee924e34d445b58a5b7d595e0ca9a4edf09923da426e3f6ae0dabfed2",
+  "registry_sha256": "a09dd4ee16eb84b58cdb00614797c36fe0bb646be51178ea940fc191c8c03944",
   "phase02_status": "complete",
   "phase02_manifest": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
@@ -16,13 +16,13 @@
   },
   "phase03_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/CHECKPOINT.json",
   "native_processes_running": false,
-  "next_action": "Qualify resource-arbitration repair, F2 continuation from initial observation, and first SS06N6 repetition; freeze a single union before the next native campaign.",
+  "next_action": "Qualify F2 roster hypotheses by public selection; diagnose F3 cargo-ray and same-glyph receiver; qualify SS06N6 public returns while preserving historical wins1to5.",
   "publication": {
     "authorized_checkpoint_branch": "coordination/sic-reprise-20261130",
-    "push_status": "course_and_regression_checkpoint_verified",
+    "push_status": "restored_eight_receipt_checkpoint_prepared",
     "main_merge": false,
     "site_deployment": false,
-    "last_confirmed_remote_commit": "df9c1e516de8a5bdc57c7c9824622bb740550fbb"
+    "last_confirmed_remote_commit": "c55c2c1ebf7e29c93d64999f9f1a18a92043135c"
   },
   "official_levels_read": 0,
   "private_reserve_read": false,
@@ -170,5 +170,60 @@
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/ss06-native-evidence/compared-with657.json",
     "sha256": "6cd9a2577f6db1203c612769472a9cba2055aea1687159c4db518303668dbab4",
     "bytes": 20731
+  },
+  "working_integration": {
+    "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+    "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
+    "nativeEvidenceOnThisSHA": true,
+    "contractsPassed": 80,
+    "status": "eight_public_native_cases_qualified"
+  },
+  "component_interruption_recovery": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/interruption-recovery-note.json",
+    "sha256": "2f854a79a58f099e7204e201a19b9298abeb46a78ce705416ef7600c0616ef18"
+  },
+  "restored_union_native": {
+    "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+    "session": 51268,
+    "manifest": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-manifest.json",
+    "manifestSha256": "35295543d1708d6b4e433626fb8b94f04e755b97cda3766457d3596f6bbaf2ed",
+    "cases": 8,
+    "status": "completed_qualified",
+    "contractsPassed": 80,
+    "counts": {
+      "engine": "5b71eb3d5845ff6b384ec371a04eb786c633611e",
+      "uniqueReceiptCount": 8,
+      "verifiedReceipts": 8,
+      "qualified": 8,
+      "unqualified": 0,
+      "autonomousVictories": 3,
+      "boundedNonWins": 5,
+      "ceilings": 5,
+      "strictPairs": 7,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    },
+    "comparisons": {
+      "U": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-U-summary.json",
+        "sha256": "3a09b9ca65d6dc62aeb68c472b3a331ba54db1c85df666a33557fc9c9605db75",
+        "bytes": 314603
+      },
+      "9047": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-9047-summary.json",
+        "sha256": "54fa1dc4b772f0ef9456550badf354befc27b25de15f43c6a101893cf75c7b6f",
+        "bytes": 119261
+      },
+      "37795": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/restored-vs-37795-summary.json",
+        "sha256": "102fbc846a2a642840fa814037719ac5e43e70b27eb5affbffd9165d9548e7ec",
+        "bytes": 123037
+      }
+    },
+    "strictPrefixDiagnostic": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/restored-course-prefix-diagnostic.json",
+      "sha256": "429fde5f8616d336399ff37a865c86a0c29f856fc3e44114202ca9432e49cbb1",
+      "bytes": 3165
+    }
   }
 }
