@@ -22,6 +22,8 @@ import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { measureDottedAura, projectAuraSubstrate } from './anchored-aura.ts';
 import { revalidateSupport, usableSupport, type SupportProof } from './observed-support-ledger.ts';
 import { alternatingSurface, matchesLayeredSupport, uniqueCargoRay } from './observed-pixel-transport.ts';
+import { emptyGateLaws, observeGateLaws, projectGateStates, gateExpectations, verifyGateExpectations,
+  type GateObservation, type GateLawMemory, type GateExpectation } from './observed-gate-contract.ts';
 
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import { compatibleConditions, discriminatingConditionProbe, plannedConditionProbe, type ObservedCondition } from './condition-composition.ts';
@@ -149,6 +151,7 @@ type History = {
   frontierObservations?:FrontierMap;
   frontierContinuation?:string;
   conditionalGates?:Record<Cell,{ controls:Cell[]; samples:ObservedCondition[] }>;
+  arrivalGateLaws?:GateLawMemory;
   transportUsefulness?: EffectUsefulnessMemory;
   cooperativeCoverage?: Coverage;
   parallelObservations?: Record<number,{radius:number;reference:string}>;
@@ -200,6 +203,7 @@ type History = {
   rejectedLossChoices?:string[];
   rejectedLossRoutes?:Record<string,string>;
   objectTrialClasses?:Record<string,string>;
+  objectSelectionGlyphs?:Record<string,{glyph:string;evidence:string[]}>;
   selectedObjectTrial?: {at:string;actor:number;test:string;target?:Cell};
   accessTrials?:Record<Cell,{actor:number; cleared:Cell; reference:string; holder?:GateHolder; phase?:string[]}>;
   pendingGate?:PendingGate;
@@ -236,7 +240,7 @@ type CrossingPrediction = {
 };
 type Step = { cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
-  roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
+  roster?: {ink:number;cell:Cell}[]; gateHold?:Cell; arrivalGates?:GateExpectation[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   transport?: TransportStep; coverage?: TransportForecast; supportTrial?: Cell; subjectTrial?: true; hydraulicTrial?:Cell; hydraulicRelease?:boolean; phaseEvidence?:string; revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true}; testedPhaseControl?: Cell; testedPhaseRelease?: Cell; phaseReference?: Cell; phaseCompare?: boolean; };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; cargoDestinations?:Cell[];
   evidence?:string[]; testsAccessTo?:AccessTrial[]; gateTrial?:GateTrial; measureGate?:PendingGate; battery?: BatteryDecision; phaseContrast?: boolean; repeatedEffect?: string[];
@@ -1569,6 +1573,84 @@ function pressureHeld(scene: Scene, cell: Cell) {
   return scene.actors.some(actor=>actor.cell===cell)||portable(scene.tiles.get(cell));
 }
 
+function gateObservation(scene:Scene,h:History):GateObservation {
+  const controls:GateObservation['controls']={}, gates:GateObservation['gates']={};
+  for(const cell of scene.plates){
+    const tile=scene.tiles.get(cell), accent=h.switches[cell]??tile?.plateAccent;
+    if(accent===undefined||accent===null)continue;
+    const held=pressureHeld(scene,cell);
+    controls[cell]={accent,held:held?true:tile?.plate||tile?.plateAccent===accent?false:undefined};
+  }
+  for(const [cell,prior] of Object.entries(h.gates)){
+    const visible=scene.tiles.get(cell)?.gate;
+    gates[cell]={accent:visible?.accent??prior.accent,open:visible?.open};
+  }
+  for(const [cell,tile] of scene.tiles)if(tile.gate)gates[cell]={...tile.gate};
+  return {controls,gates};
+}
+
+function projectedPressure(scene:Scene,h:History,positions:readonly {cell:Cell}[],loads=loadCells(scene)) {
+  return new Set(scene.plates.filter(cell=>positions.some(actor=>actor.cell===cell)||loads.includes(cell)));
+}
+
+function arrivalGateRoute(scene:Scene,h:History,route:readonly Step[]):Step[]|undefined {
+  const view=gateObservation(scene,h);
+  if(!Object.keys(view.gates).length)return [...route];
+  let positions=scene.actors.map(({ink,cell})=>({ink,cell})), loads=loadCells(scene);
+  const steps:Step[]=[];
+  for(const step of route){
+    if(!step.to||step.select!==undefined)return;
+    const before=projectGateStates(view,h.arrivalGateLaws,projectedPressure(scene,h,positions,loads));
+    if(view.gates[step.to]&&before[step.to]!==true)return;
+    positions=positions.map(actor=>actor.ink===step.actor?{...actor,cell:step.to!}:actor);
+    if(step.loads)loads=step.loads.to;
+    else if(h.roles[step.actor]?.pull){
+      const motor=observedDirections(h,step.actor).find(dir=>dir.action===step.action.action_ref);
+      if(motor){
+        const rear=next(step.from,[-motor.axis[0],-motor.axis[1]]);
+        if(loads.includes(rear))loads=loads.map(cell=>cell===rear?step.from:cell);
+      }
+    }
+    const after=projectGateStates(view,h.arrivalGateLaws,projectedPressure(scene,h,positions,loads));
+    if(positions.some(actor=>view.gates[actor.cell]&&after[actor.cell]!==true)
+      ||loads.some(cell=>before[cell]===true&&after[cell]===false))return;
+    steps.push({...step,arrivalGates:gateExpectations(view,before,after)});
+  }
+  return steps;
+}
+
+function occupiedGateRisk(scene:Scene,h:History,step:Step):'closing'|'unmeasured'|false {
+  if(step.select!==undefined)return false;
+  // Compound/parallel actions already have their own full transition contract.
+  if(step.relay||step.expectedActors||step.platform||step.transport||step.coverage||step.crossing)return false;
+  const motor=observedDirections(h,step.actor).find(dir=>dir.action===step.action.action_ref);
+  const to=step.to??(motor?next(step.from,motor.axis):undefined);
+  if(!to)return false;
+  const positions=scene.actors.map(actor=>({cell:actor.ink===step.actor?to:actor.cell}));
+  let loads=step.loads?.to??loadCells(scene);
+  if(!step.loads&&h.roles[step.actor]?.pull){
+    const motor=observedDirections(h,step.actor).find(dir=>dir.action===step.action.action_ref);
+    if(motor){
+      const rear=next(step.from,[-motor.axis[0],-motor.axis[1]]);
+      if(loads.includes(rear))loads=loads.map(cell=>cell===rear?step.from:cell);
+    }
+  }
+  const view=gateObservation(scene,h), held=projectedPressure(scene,h,positions,loads);
+  const prediction=projectGateStates(view,h.arrivalGateLaws,held);
+  if(positions.some(actor=>prediction[actor.cell]===false))return 'closing';
+  // Defer an unmeasured single-input release while a peer occupies its only
+  // visible passage. The input may be probed after that peer exits. Multiple
+  // gates/controls need a composed transition model: a closing piston can be
+  // the producer of the next passage, so no global keep-open rule applies.
+  const controls=Object.entries(view.controls), gates=Object.entries(view.gates);
+  if(controls.length===1&&gates.length===1){
+    const [control,input]=controls[0]!, [gate,output]=gates[0]!;
+    if(input.accent===output.accent&&input.held===true&&!held.has(control)&&prediction[gate]===undefined
+      &&scene.actors.some(actor=>actor.ink!==step.actor&&actor.cell===gate))return 'unmeasured';
+  }
+  return false;
+}
+
 function readPressureAssignment(scene:Scene,controls:readonly Cell[]) {
   let inputs=0;
   for(const [i, cell] of controls.entries()){
@@ -2301,8 +2383,13 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
   const candidates=scene.destinationGroups.filter(group=>group.length>0&&group.length<=scene.actors.length);
   if(scene.actors.length<2||!candidates.length||scene.actors.some(actor=>!observedDirections(h,actor.ink).length))return;
   const goals=new Set(candidates.flat()), occupants=new Set(scene.actors.map(actor=>actor.cell));
-  const floor=(cell:Cell)=>{
+  const gateView=gateObservation(scene,h), loads=loadCells(scene);
+  const gatesAt=(positions:readonly {cell:Cell}[])=>projectGateStates(gateView,h.arrivalGateLaws,
+    projectedPressure(scene,h,positions,loads));
+  const floor=(cell:Cell,gates?:Record<Cell,boolean|undefined>)=>{
     const tile=scene.tiles.get(cell);
+    if(gateView.gates[cell])return !!tile&&!portable(tile)&&(gates?gates[cell]===true
+      :gateView.gates[cell].open===true||!!h.arrivalGateLaws?.laws[cell]);
     return !!tile&&!portable(tile)&&tile.gate?.open!==false
       &&(tile.passable||goals.has(cell)||occupants.has(cell)||supported(scene,h,cell));
   };
@@ -2350,25 +2437,34 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
         const actor=scene.actors.find(part=>part.ink===ink)!;
         const boundary=route.findIndex(step=>step.actor!==ink);
         const steps=boundary<0?route:route.slice(0,boundary);
-        const evidence=group.flatMap(goal=>accessEvidence(h,goal,route));
+        const evidence=[...new Set([...group.flatMap(goal=>accessEvidence(h,goal,route)),
+          ...Object.values(h.arrivalGateLaws?.laws??{}).flatMap(law=>law.evidence)])];
         return {...atOpportunity(scene,h,actor,steps,'test_complete_destination_arrangement',960-steps.length,
           destinationOccupancy(current.roster,group),steps.at(-1)!.to!),destinations:group,...(evidence.length?{evidence}:{})};
       }
+      const currentGates=gatesAt(current.roster);
       for(const [index,actor] of current.roster.entries())for(const motor of observedDirections(h,actor.ink)){
         const to=next(actor.cell,motor.axis);
-        if(!floor(to)||current.roster.some(peer=>peer.cell===to))continue;
+        if(!floor(to,currentGates)||current.roster.some(peer=>peer.cell===to))continue;
         if(h.roles[actor.ink]?.pull){
           const rear=next(actor.cell,[-motor.axis[0],-motor.axis[1]]);
           if(portable(scene.tiles.get(rear))||current.roster.some(peer=>peer.cell===rear))continue;
         }
         const moved=current.roster.map((part,id)=>id===index?{ink:part.ink,cell:to}:part);
+        const afterGates=gatesAt(moved);
+        // Closing a piston on a remaining occupant is an unmodelled motion or
+        // loss, not a valid arrangement transition. Releasing an empty passage
+        // after its consumer has left remains available to the search.
+        if(moved.some(part=>gateView.gates[part.cell]&&afterGates[part.cell]!==true)
+          ||loads.some(cell=>currentGates[cell]===true&&afterGates[cell]===false))continue;
         const key=stateKey(moved,actor.ink), nextCost=current.cost+1+Number(actor.ink!==current.active);
         if((seen.get(key)??Infinity)<=nextCost)continue;
         const nextRank=nextCost+estimate(moved);
         if(!Number.isFinite(nextRank))continue;
         seen.set(key,nextCost);
         (pending[nextRank]??=[]).push({roster:moved,active:actor.ink,cost:nextCost,parent:current,
-          step:{action:command(motor.action),actor:actor.ink,from:actor.cell,to,roster:current.roster}});
+          step:{action:command(motor.action),actor:actor.ink,from:actor.cell,to,roster:current.roster,
+            ...(Object.keys(gateView.gates).length?{arrivalGates:gateExpectations(gateView,currentGates,afterGates)}:{})}});
       }
     }
   }
@@ -2567,7 +2663,9 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
       if(bound&&bound[actor.ink]!==goal)continue;
       const route=paths.get(goal)?.route;
       if (route?.length) {
-        add(route,'bring_actor_to_unoccupied_destination',1000-route.length,undefined,undefined,accessEvidence(h,goal,route));
+        const arrival=arrivalGateRoute(scene,h,route);
+        if(arrival)add(arrival,'bring_actor_to_unoccupied_destination',1000-route.length,undefined,undefined,
+          [...accessEvidence(h,goal,route),...Object.values(h.arrivalGateLaws?.laws??{}).flatMap(law=>law.evidence)]);
       }
     }
     for(const {cell,route} of paths.values()) {
@@ -3902,6 +4000,8 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
     const directions=observedDirections(h,actor.ink);
     for(const object of objects){
       if(object.cell===actor.cell)continue;
+      const peer=object.kind==='actor'?scene.actors.find(part=>part.cell===object.cell):undefined;
+      const selectionGlyph=peer&&h.objectSelectionGlyphs?.[JSON.stringify([peer.ink,object.glyph])];
       for(const axis of cardinal){
         const stance=next(object.cell,axis), approach=reachable.get(stance);
         if(!approach)continue;
@@ -3915,7 +4015,9 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
           if(motion&&(!landing||!tile||background(tile,h.shape!)||tile.gate?.open===false||occupied.has(landing)
             ||toward&&isKnownMedium(tile,h,o)||away&&!tile.passable&&!supported(scene,h,landing)))continue;
           const probeLanding=landing?{cell:landing,glyph:tileKey(tile)}:undefined;
-          const test=JSON.stringify(['object_interaction',object.cell,object.glyph,actor.ink,stance,ref,probeLanding?.glyph??null]);
+          // A measured selection marker changes control, not the identity of a
+          // previously tested contact. Keep the raw glyph on the execution guard.
+          const test=JSON.stringify(['object_interaction',object.cell,selectionGlyph?.glyph??object.glyph,actor.ink,stance,ref,probeLanding?.glyph??null]);
           if(h.guarded.includes(test))continue;
           const contact={action:command(ref),actor:actor.ink,from:stance,contact:object.cell,tile:object.glyph,
             ...(probeLanding?{probeLanding}:{})};
@@ -3926,7 +4028,7 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
             &&pressureHeld(scene,stroke.receiver)&&stroke.reflector?.cell===object.cell&&!!scene.tiles.get(object.cell)?.mirror);
           const opportunity=atOpportunity(scene,h,actor,[...approach.route,contact],'test_observed_object_interaction',
             45+(object.kind==='undetermined'?20:0)-approach.route.length-(repeated?24:0)+(contrastsStroke?500:0),test,object.cell);
-          if(contrastsStroke)opportunity.evidence=[stroke.before,stroke.after];
+          if(selectionGlyph||contrastsStroke)opportunity.evidence=[...(selectionGlyph?.evidence??[]),...(contrastsStroke?[stroke.before,stroke.after]:[])];
           if(toward&&landing&&blocked.length&&opportunity.steps.length<remaining){
             const targets=accessAfterPush(scene,h,actor,object.cell,landing,blocked,remaining-opportunity.steps.length);
             if(targets.length){
@@ -3947,7 +4049,7 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
     const active=opportunities.filter(offer=>offer.ink===continuation.actor&&offer.steps[0]?.select===undefined);
     return active.find(offer=>offer.test===continuation.test)
       ??active.find(offer=>offer.target===continuation.target)
-      ??active[0]??opportunities[0];
+      ??opportunities[0];
   }
   return opportunities[0];
 }
@@ -5477,6 +5579,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const choices=[weightedArrival,heldArrival,sharedPress,passageProgress,weightedCrossing,jointPressure,cargoHandoff,gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,cargoExchangeTrial,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
         &&!refutedMovement(scene,h,candidate.steps[0]!)
+        &&!occupiedGateRisk(scene,h,candidate.steps[0]!)
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       const decision=reviseSubgoal(admissible,h.repeatedTransitions,candidate=>transitionKey(o,candidate.steps[0]!.action),revision?.evidence);
       const usual=decision.choice&&decision.evidence
@@ -5498,7 +5601,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const frontierReason=!acquiredPlan&&!pendingSurvey
         ? (repeated??(h.frontierContinuation===o.observation_ref?[o.observation_ref]:undefined)):undefined;
       const broader=handoff?inputFrontier(scene,h,o,remaining,frontierReason):undefined;
-      const offer=broader??(survey && (surveyDue || preflight) ? survey : usual);
+      const preferred=broader??(survey && (surveyDue || preflight) ? survey : usual);
+      const offer=preferred&&occupiedGateRisk(scene,h,preferred.steps[0]!)?usual:preferred;
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const conditionEvidence=offer.steps[0]?.relay?h.relayField?.gates.flatMap(gate=>gate.condition?.evidence??[])??[]:[];
@@ -5540,6 +5644,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {admitted:false,reason:'load_holding_passage_changed'};
       if(scene&&movesObservedHolder(scene,h,step))
         return {admitted:false,reason:'conditional_crossing_would_displace_holder'};
+      const gateRisk=scene&&occupiedGateRisk(scene,h,step);
+      if(gateRisk)return {admitted:false,reason:gateRisk==='closing'?'observed_gate_would_close_on_occupant'
+        :'unmeasured_gate_control_with_occupant'};
+      if(step.arrivalGates&&(!scene||verifyGateExpectations(gateObservation(scene,h),step.arrivalGates,'before')===false))
+        return {admitted:false,reason:'arrival_gate_premise_changed'};
       if(scene&&step.crossing&&supportPhase(scene,h)!==step.crossing.phase)
         return {admitted:false,reason:'conditional_crossing_phase_changed'};
       if(scene&&step.pixelSupport){
@@ -5633,6 +5742,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a,observedTrialSupport(h,step,prior,scene)))
         return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
+      if(step.arrivalGates&&!boundary){
+        const agreement=scene&&verifyGateExpectations(gateObservation(scene,h),step.arrivalGates,'after');
+        if(agreement!==true)return {matched:agreement===false?false:null,seal_prefix:true,
+          reason:agreement===false?'arrival_gate_outcome_contradicted':'arrival_gate_outcome_unobserved'};
+      }
        if(step.supportTrial&&!boundary)return {matched:null,seal_prefix:true,reason:'observe_possible_support_after_displacement'};
       if(step.subjectTrial&&!boundary)return {matched:null,seal_prefix:true,reason:'observe_response_to_joint_subject_motion'};
       if(step.coverage){
@@ -5675,6 +5789,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       return {matched,seal_prefix:sealed,reason:boundary?'official_boundary':matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
     record(b,a,action,first,second,p,index,frames=[]) {
+      const selectedObjectTrial=h.selectedObjectTrial;
+      delete h.selectedObjectTrial;
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
       if(pendingGate)delete h.pendingGate;
       if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
@@ -5782,6 +5898,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return {events:[]};
       }
       if(!after) return {events:[]};
+      observeGateLaws(h.arrivalGateLaws??=emptyGateLaws(),gateObservation(before,h),gateObservation(after,h),
+        b.observation_ref,a.observation_ref);
       refreshPixelSupports(after,h,a);
       learnLoadHeldGate(h,step,before,after,b,a,frames);
       const weight=h.loadHeldGate;
@@ -5919,9 +6037,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           learnProbedCargo(h, before, after, {...step, contact}, a);
         }
       }
-      if(h.shape?.witnessedPeerRim&&p.offer.kind==='test_observed_object_interaction'&&p.offer.test
-        &&step.select!==undefined&&step.select!==before.active.ink&&after.active.ink===step.select){
-        h.selectedObjectTrial={at:a.observation_ref,actor:step.select,test:p.offer.test,target:p.offer.target};
+      // A confirmed control transfer preserves the intended contact for every
+      // observed actor interface. Selection and approach still prove no contact.
+      const selectedContact=step.select!==undefined&&step.select!==before.active.ink&&after.active.ink===step.select;
+      const approachingContact=selectedObjectTrial?.at===b.observation_ref&&selectedObjectTrial.actor===before.active.ink
+        &&selectedObjectTrial.target===p.offer.target&&step.to!==undefined&&after.active.ink===before.active.ink
+        &&after.active.cell===step.to;
+      if(p.offer.kind==='test_observed_object_interaction'&&p.offer.test&&!step.contact&&(selectedContact||approachingContact)){
+        h.selectedObjectTrial={at:a.observation_ref,actor:after.active.ink,test:p.offer.test,target:p.offer.target};
       }
       if (step.select !== undefined && p.offer.test && (p.offer.kind === 'compare_controller_for_cooperative_coverage'
         || p.offer.kind === 'verify_controller_for_cooperative_coverage')) h.guarded.push(p.offer.test);
@@ -6015,6 +6138,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(step.select!==undefined){
         if(observed.ink===step.select && before.actors.every(part=>after.actors.some(end=>part.ink===end.ink&&part.cell===end.cell))){
           h.selections[observed.ink]=a.observation_ref;
+          const peer=after.actors.find(part=>part.ink===actor.ink), first=before.tiles.get(actor.cell)!, second=after.tiles.get(actor.cell)!;
+          if(actor.ink!==observed.ink&&actor.marker!==null&&peer?.marker===null){
+            const key=JSON.stringify([actor.ink,tileKey(first)]);
+            if(first.pixels.every((ink,index)=>second.pixels[index]===(index===actor.marker?actor.ink:ink)))
+              (h.objectSelectionGlyphs??={})[key]={glyph:tileKey(second),evidence:[b.observation_ref,a.observation_ref]};
+            else if(h.objectSelectionGlyphs)delete h.objectSelectionGlyphs[key];
+          }
         }else h.guarded.push(JSON.stringify([actor.ink,actor.cell,'ACTION6',step.select]));
       }else if(p.offer.kind==='calibrate_actor_action'){
         const axis=markerAxis(observed.marker,h.shape.pitch), prior=markerAxis(actor.marker,h.shape.pitch);

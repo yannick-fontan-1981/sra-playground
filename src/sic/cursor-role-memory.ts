@@ -21,7 +21,9 @@ const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const color = (observation: NativeObservation, ink: number) => observation.palette?.[ink] || String(ink);
 const appearance = (observation: NativeObservation, entity: NativeEntity) => JSON.stringify([color(observation, entity.palette_value), entity.mask]);
 const interfaceKey = (observation: NativeObservation) => [...observation.available_action_refs].sort().join(',');
-const effectKey = (effect: Effect) => JSON.stringify([effect.action, effect.locus ?? null]);
+// A public input can have different effects on different observed substrates.
+// Keep those witnessed scopes separate both when acquiring and when refuting.
+const effectKey = (effect: Effect) => JSON.stringify([effect.action, effect.locus ?? null, effect.floor]);
 
 function indexed(observation: NativeObservation, frameArea = Infinity) {
   const bySprite = new Map<string, NativeEntity[]>();

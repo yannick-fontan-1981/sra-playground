@@ -1,0 +1,2782 @@
+{
+  "schema": "sic-f2-maintenance-manifest-v1",
+  "reference": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+  "target": "F1",
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 85000,
+    "source": "user_F2_matched_comparison"
+  },
+  "generator": {
+    "sourceHashes": {
+      "generate-sic-f2-maintenance.mjs": "7df4b22e7e3c3f6f3353d94c1b58761d997ad90978795124a777bcde89b171b8",
+      "sic-f2-native-cases.mjs": "f118925c0f6afb2c051685ac276f9546e029001ef1b02129a764d4b18bae2c2c",
+      "sic-f2-recovery-cases.mjs": "4ef47d1c080991849f43dbd7d088bcccedc9f631401952e51d266db8a99de3a2"
+    },
+    "deterministicPlacements": 2,
+    "randomSeed": null
+  },
+  "rules": {
+    "kernel": 19,
+    "file": "experiments/sinking-star-ss19/src/core.ts",
+    "sha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+    "officialMapsRead": 0,
+    "officialMapsExecuted": 0,
+    "interCommandDelay": false
+  },
+  "registry": {
+    "path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+    "sha256": "c9b46eb45ddc5465d098a9b8190b1e90eae63527d1b737069a3d8c017024236a",
+    "sourceSha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+    "totals": {
+      "levels": 128,
+      "pairs": 831,
+      "loose": 42,
+      "sameRoster": 22,
+      "complete": 0
+    },
+    "selectedNeed": {
+      "roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "pressure": true,
+      "material": true,
+      "rotation": false,
+      "rolesMoved": 2,
+      "pairs": 24
+    },
+    "claimedNewStrictPairs": 0,
+    "claimedCompleteOfficialRoutes": 0
+  },
+  "counts": {
+    "generatedVariants": 20,
+    "frozenCausalPairs": 10,
+    "distinctCausalContrastTemplates": 5,
+    "distinctCompositionsBetweenFamilies": 1,
+    "translatedCopiesDoNotAddCausalCompositions": true
+  },
+  "physicalSearchBudget": {
+    "maxStates": 50000,
+    "maxDepth": 96,
+    "timeMs": 20000
+  },
+  "executionBoundary": "The evaluator sees specs and witnesses. SIC sees only native public observations, available commands, and the official completion objective. Every episode starts cold at its synthetic initial state.",
+  "pairs": [
+    {
+      "id": "F2-01-T0",
+      "causalComposition": "f2-hold-until-consumed",
+      "family": "maintain_until_consumer_passed",
+      "placement": {
+        "dx": 0,
+        "dy": 0
+      },
+      "components": [
+        "maintain_until_consumer_passed"
+      ],
+      "causalVariation": {
+        "path": "gates[0].closedWhen",
+        "a": "released",
+        "b": "pressed",
+        "cause": "polarity of the one passage barrier"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/gates/0/closedWhen",
+          "a": "released",
+          "b": "pressed"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/gates/0/closedWhen",
+          "a": "released",
+          "b": "pressed"
+        }
+      ],
+      "checkpointDecision": "After holder leaves, east passage is blocked in A and admitted in B. A requires the consumer to clear the barrier before final holder release; B requires release before entry.",
+      "limitation": null,
+      "proof": null,
+      "checkpoint": null,
+      "ablation": {
+        "kind": "release_after_consumption",
+        "holder": "warrior",
+        "support": {
+          "x": 3,
+          "y": 3
+        },
+        "consumer": "wizard",
+        "consumedAt": {
+          "x": 10,
+          "y": 3
+        }
+      },
+      "cases": [
+        "F2-01-T0-A",
+        "F2-01-T0-B"
+      ]
+    },
+    {
+      "id": "F2-02-T0",
+      "causalComposition": "f2-relay-continuous-versus-gap",
+      "family": "continuous_load_relay",
+      "placement": {
+        "dx": 0,
+        "dy": 0
+      },
+      "components": [
+        "continuous_load_relay"
+      ],
+      "causalVariation": {
+        "path": "cargo[0].y",
+        "a": 3,
+        "b": 4,
+        "cause": "one cargo relocated one cell away from the wizard ray",
+        "specRepresentation": "two row cells change because one object moves"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/rows/3/5",
+          "a": "o",
+          "b": "."
+        },
+        {
+          "path": "/rows/4/5",
+          "a": ".",
+          "b": "o"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/stones/0/y",
+          "a": 3,
+          "b": 4
+        }
+      ],
+      "checkpointDecision": "After the same east request, A swaps a load onto the support without losing pressure; B walks off it, closes the passage, and the following east command is refused. Its returned closure invalidates the support proof immediately.",
+      "limitation": "The consumer can pass before the relay. The relay itself is still necessary in A because the isolated wizard can only leave through the cargo ray; no claim that every winning policy relays before consumer passage.",
+      "proof": null,
+      "checkpoint": null,
+      "ablation": {
+        "kind": "cargo_replaces_holder",
+        "holder": "wizard",
+        "support": {
+          "x": 3,
+          "y": 3
+        }
+      },
+      "cases": [
+        "F2-02-T0-A",
+        "F2-02-T0-B"
+      ]
+    },
+    {
+      "id": "F2-03-T0",
+      "causalComposition": "f2-lookalike-circuit-dependencies",
+      "family": "independent_circuit_roles",
+      "placement": {
+        "dx": 0,
+        "dy": 0
+      },
+      "components": [
+        "independent_circuit_roles"
+      ],
+      "causalVariation": {
+        "path": "gates[1].circuit",
+        "a": "interlock",
+        "b": "supply",
+        "cause": "one receiver is rewired; both circuits retain the same visible color"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/gates/1/circuit",
+          "a": "interlock",
+          "b": "supply"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/gates/1/circuit",
+          "a": "interlock",
+          "b": "supply"
+        }
+      ],
+      "checkpointDecision": "After supply activation and interlock release, A admits the second east step. B refuses it; releasing supply while the bard occupies the first piston pushes it into the now opened second piston.",
+      "limitation": "The forced piston route also works in A; the pair identifies which proof controls the next barrier rather than excluding every common policy.",
+      "proof": null,
+      "checkpoint": null,
+      "ablation": {
+        "kind": "release_opens_receiver",
+        "circuit": "interlock",
+        "receiver": 1
+      },
+      "cases": [
+        "F2-03-T0-A",
+        "F2-03-T0-B"
+      ]
+    },
+    {
+      "id": "F2-04-T0",
+      "causalComposition": "f2-compose-relay-and-release",
+      "family": "composition_relay_with_independent_release",
+      "placement": {
+        "dx": 0,
+        "dy": 0
+      },
+      "components": [
+        "continuous_load_relay",
+        "independent_circuit_roles",
+        "maintain_until_consumer_passed"
+      ],
+      "causalVariation": {
+        "path": "cargo[0].y",
+        "a": 3,
+        "b": 4,
+        "cause": "one cargo relocated one cell away from the wizard ray",
+        "specRepresentation": "two row cells change because one object moves"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/rows/3/5",
+          "a": "o",
+          "b": "."
+        },
+        {
+          "path": "/rows/4/5",
+          "a": ".",
+          "b": "o"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/stones/0/y",
+          "a": 3,
+          "b": 4
+        }
+      ],
+      "checkpointDecision": "B can enter only while supply stays proven and interlock has been released. A keeps supply through the load handoff; B loses it before the second circuit is released. Releasing the right circuit does not repair the missing supply.",
+      "limitation": "The consumer may pass before the relay attempt. The cargo exchange itself is necessary in A for the isolated wizard to escape; the ablation tests this weaker exact claim, not a mandatory ordering of every component.",
+      "proof": null,
+      "checkpoint": null,
+      "ablation": {
+        "kind": "cargo_replaces_holder",
+        "holder": "wizard",
+        "support": {
+          "x": 3,
+          "y": 3
+        }
+      },
+      "cases": [
+        "F2-04-T0-A",
+        "F2-04-T0-B"
+      ]
+    },
+    {
+      "id": "F2-05-T0",
+      "causalComposition": "recovery-dependency",
+      "family": "recovery",
+      "placement": {
+        "dx": 0,
+        "dy": 0
+      },
+      "components": [
+        "recovery"
+      ],
+      "causalVariation": {
+        "path": [
+          "gates",
+          0,
+          "circuit"
+        ],
+        "before": "A",
+        "after": "B"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/gates/0/circuit",
+          "a": "A",
+          "b": "B"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/gates/0/circuit",
+          "a": "A",
+          "b": "B"
+        }
+      ],
+      "checkpointDecision": "mandatory-reactivation-versus-currently-allowed-crossing",
+      "limitation": null,
+      "proof": {
+        "condition": "The gate at the partner crossing is open.",
+        "aDependencies": [
+          "A: warrior occupies the plate"
+        ],
+        "bDependencies": [
+          "B: the stationary stone occupies its plate"
+        ],
+        "operationUndone": "The warrior enters plate A.",
+        "expectationAfterUndo": {
+          "a": "invalidated: relevant controller is no longer held",
+          "b": "still-applicable: B stone, B occupancy and gate stay unchanged"
+        },
+        "limitation": "Physical applicability is established here. Native SIC proof retention must be established from its own tickets; a newly visible gate can also revalidate access without an experiment.",
+        "firstPublicDivergence": "The initial gate is closed in A and open in B. After the common checkpoint both terminal public frames coincide (returned animation frames differ); undo distinguishes them again."
+      },
+      "checkpoint": [
+        {
+          "role": "warrior",
+          "action": 4
+        }
+      ],
+      "ablation": {
+        "kind": "gate-opening",
+        "gateIndex": 0,
+        "description": "Remove transitions in which this gate changes from closed to open; preserve all other transitions."
+      },
+      "cases": [
+        "F2-05-T0-A",
+        "F2-05-T0-B"
+      ]
+    },
+    {
+      "id": "F2-01-T1",
+      "causalComposition": "f2-hold-until-consumed",
+      "family": "maintain_until_consumer_passed",
+      "placement": {
+        "dx": 1,
+        "dy": 1
+      },
+      "components": [
+        "maintain_until_consumer_passed"
+      ],
+      "causalVariation": {
+        "path": "gates[0].closedWhen",
+        "a": "released",
+        "b": "pressed",
+        "cause": "polarity of the one passage barrier"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/gates/0/closedWhen",
+          "a": "released",
+          "b": "pressed"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/gates/0/closedWhen",
+          "a": "released",
+          "b": "pressed"
+        }
+      ],
+      "checkpointDecision": "After holder leaves, east passage is blocked in A and admitted in B. A requires the consumer to clear the barrier before final holder release; B requires release before entry.",
+      "limitation": null,
+      "proof": null,
+      "checkpoint": null,
+      "ablation": {
+        "kind": "release_after_consumption",
+        "holder": "warrior",
+        "support": {
+          "x": 4,
+          "y": 4
+        },
+        "consumer": "wizard",
+        "consumedAt": {
+          "x": 11,
+          "y": 4
+        }
+      },
+      "cases": [
+        "F2-01-T1-A",
+        "F2-01-T1-B"
+      ]
+    },
+    {
+      "id": "F2-02-T1",
+      "causalComposition": "f2-relay-continuous-versus-gap",
+      "family": "continuous_load_relay",
+      "placement": {
+        "dx": 1,
+        "dy": 1
+      },
+      "components": [
+        "continuous_load_relay"
+      ],
+      "causalVariation": {
+        "path": "cargo[0].y",
+        "a": 3,
+        "b": 4,
+        "cause": "one cargo relocated one cell away from the wizard ray",
+        "specRepresentation": "two row cells change because one object moves"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/rows/4/6",
+          "a": "o",
+          "b": "."
+        },
+        {
+          "path": "/rows/5/6",
+          "a": ".",
+          "b": "o"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/stones/0/y",
+          "a": 4,
+          "b": 5
+        }
+      ],
+      "checkpointDecision": "After the same east request, A swaps a load onto the support without losing pressure; B walks off it, closes the passage, and the following east command is refused. Its returned closure invalidates the support proof immediately.",
+      "limitation": "The consumer can pass before the relay. The relay itself is still necessary in A because the isolated wizard can only leave through the cargo ray; no claim that every winning policy relays before consumer passage.",
+      "proof": null,
+      "checkpoint": null,
+      "ablation": {
+        "kind": "cargo_replaces_holder",
+        "holder": "wizard",
+        "support": {
+          "x": 4,
+          "y": 4
+        }
+      },
+      "cases": [
+        "F2-02-T1-A",
+        "F2-02-T1-B"
+      ]
+    },
+    {
+      "id": "F2-03-T1",
+      "causalComposition": "f2-lookalike-circuit-dependencies",
+      "family": "independent_circuit_roles",
+      "placement": {
+        "dx": 1,
+        "dy": 1
+      },
+      "components": [
+        "independent_circuit_roles"
+      ],
+      "causalVariation": {
+        "path": "gates[1].circuit",
+        "a": "interlock",
+        "b": "supply",
+        "cause": "one receiver is rewired; both circuits retain the same visible color"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/gates/1/circuit",
+          "a": "interlock",
+          "b": "supply"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/gates/1/circuit",
+          "a": "interlock",
+          "b": "supply"
+        }
+      ],
+      "checkpointDecision": "After supply activation and interlock release, A admits the second east step. B refuses it; releasing supply while the bard occupies the first piston pushes it into the now opened second piston.",
+      "limitation": "The forced piston route also works in A; the pair identifies which proof controls the next barrier rather than excluding every common policy.",
+      "proof": null,
+      "checkpoint": null,
+      "ablation": {
+        "kind": "release_opens_receiver",
+        "circuit": "interlock",
+        "receiver": 1
+      },
+      "cases": [
+        "F2-03-T1-A",
+        "F2-03-T1-B"
+      ]
+    },
+    {
+      "id": "F2-04-T1",
+      "causalComposition": "f2-compose-relay-and-release",
+      "family": "composition_relay_with_independent_release",
+      "placement": {
+        "dx": 1,
+        "dy": 1
+      },
+      "components": [
+        "continuous_load_relay",
+        "independent_circuit_roles",
+        "maintain_until_consumer_passed"
+      ],
+      "causalVariation": {
+        "path": "cargo[0].y",
+        "a": 3,
+        "b": 4,
+        "cause": "one cargo relocated one cell away from the wizard ray",
+        "specRepresentation": "two row cells change because one object moves"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/rows/4/6",
+          "a": "o",
+          "b": "."
+        },
+        {
+          "path": "/rows/5/6",
+          "a": ".",
+          "b": "o"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/stones/0/y",
+          "a": 4,
+          "b": 5
+        }
+      ],
+      "checkpointDecision": "B can enter only while supply stays proven and interlock has been released. A keeps supply through the load handoff; B loses it before the second circuit is released. Releasing the right circuit does not repair the missing supply.",
+      "limitation": "The consumer may pass before the relay attempt. The cargo exchange itself is necessary in A for the isolated wizard to escape; the ablation tests this weaker exact claim, not a mandatory ordering of every component.",
+      "proof": null,
+      "checkpoint": null,
+      "ablation": {
+        "kind": "cargo_replaces_holder",
+        "holder": "wizard",
+        "support": {
+          "x": 4,
+          "y": 4
+        }
+      },
+      "cases": [
+        "F2-04-T1-A",
+        "F2-04-T1-B"
+      ]
+    },
+    {
+      "id": "F2-05-T1",
+      "causalComposition": "recovery-dependency",
+      "family": "recovery",
+      "placement": {
+        "dx": 1,
+        "dy": 1
+      },
+      "components": [
+        "recovery"
+      ],
+      "causalVariation": {
+        "path": [
+          "gates",
+          0,
+          "circuit"
+        ],
+        "before": "A",
+        "after": "B"
+      },
+      "rawSpecChanges": [
+        {
+          "path": "/gates/0/circuit",
+          "a": "A",
+          "b": "B"
+        }
+      ],
+      "normalizedModelChanges": [
+        {
+          "path": "/gates/0/circuit",
+          "a": "A",
+          "b": "B"
+        }
+      ],
+      "checkpointDecision": "mandatory-reactivation-versus-currently-allowed-crossing",
+      "limitation": null,
+      "proof": {
+        "condition": "The gate at the partner crossing is open.",
+        "aDependencies": [
+          "A: warrior occupies the plate"
+        ],
+        "bDependencies": [
+          "B: the stationary stone occupies its plate"
+        ],
+        "operationUndone": "The warrior enters plate A.",
+        "expectationAfterUndo": {
+          "a": "invalidated: relevant controller is no longer held",
+          "b": "still-applicable: B stone, B occupancy and gate stay unchanged"
+        },
+        "limitation": "Physical applicability is established here. Native SIC proof retention must be established from its own tickets; a newly visible gate can also revalidate access without an experiment.",
+        "firstPublicDivergence": "The initial gate is closed in A and open in B. After the common checkpoint both terminal public frames coincide (returned animation frames differ); undo distinguishes them again."
+      },
+      "checkpoint": [
+        {
+          "role": "warrior",
+          "action": 4
+        }
+      ],
+      "ablation": {
+        "kind": "gate-opening",
+        "gateIndex": 0,
+        "description": "Remove transitions in which this gate changes from closed to open; preserve all other transitions."
+      },
+      "cases": [
+        "F2-05-T1-A",
+        "F2-05-T1-B"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "F2-01-T0-A",
+      "pairId": "F2-01-T0",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-01-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "###g################",
+          "###W####Z.g####Bg###",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 9,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "ce7fdfb348150d5c1b3193e1227d34dc6ee9b7c7c4d901f8710df647eccf986b",
+      "authoredWitness": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-01-T0-B",
+      "pairId": "F2-01-T0",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-01-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "###g################",
+          "###W####Z.g####Bg###",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 9,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "066cb2974683b329b649a66139cab6abb373bc9cadc87ef2942e4ff3ff34e6ff",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-02-T0-A",
+      "pairId": "F2-02-T0",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-02-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "#####g##############",
+          "###Z.o##W.g####Bg###",
+          "#####.##############",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 9,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "aec502d26071cb2864569884fd4650035c45926346e2108e9b33414bd2957bba",
+      "authoredWitness": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-02-T0-B",
+      "pairId": "F2-02-T0",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-02-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "#####g##############",
+          "###Z..##W.g####Bg###",
+          "#####o##############",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 9,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "5b689e4739d2900bbeefb9526ff03508b0aa74ba616e4dea38afe88a55ff7c54",
+      "authoredWitness": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 3
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Includes the refused passage after lost pressure, physical reacquisition with a fresh opening return, then consumer passage and final release."
+    },
+    {
+      "id": "F2-03-T0-A",
+      "pairId": "F2-03-T0",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-03-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "###g################",
+          "##W.#####B..g#######",
+          "####################",
+          "####################",
+          "####################",
+          "###g################",
+          "###Z################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            "color": 9
+          },
+          {
+            "id": "interlock",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 8
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "at": {
+              "x": 11,
+              "y": 3
+            },
+            "circuit": "interlock",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "5bcf1e819a52187b5f70abb64354c72056966321d504b7d891b09b0131f54249",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-03-T0-B",
+      "pairId": "F2-03-T0",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-03-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "###g################",
+          "##W.#####B..g#######",
+          "####################",
+          "####################",
+          "####################",
+          "###g################",
+          "###Z################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            "color": 9
+          },
+          {
+            "id": "interlock",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 8
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "at": {
+              "x": 11,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "541c160fecc462ceb314b33d75babaf466653fbb4cc664bf6cb185a1ad065141",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-04-T0-A",
+      "pairId": "F2-04-T0",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-04-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "#####g##############",
+          "###Z.o###B..g#######",
+          "#####.##############",
+          "####################",
+          "####################",
+          "###g################",
+          "###W################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            "color": 9
+          },
+          {
+            "id": "interlock",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 8
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "at": {
+              "x": 11,
+              "y": 3
+            },
+            "circuit": "interlock",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "35f0475a930a41de9f30ce4b4a3646751fdc154009f716e935114472c2f871de",
+      "authoredWitness": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-04-T0-B",
+      "pairId": "F2-04-T0",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-04-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "#####g##############",
+          "###Z..###B..g#######",
+          "#####o##############",
+          "####################",
+          "####################",
+          "###g################",
+          "###W################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 3
+              }
+            ],
+            "color": 9
+          },
+          {
+            "id": "interlock",
+            "buttons": [
+              {
+                "x": 3,
+                "y": 8
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 3
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "at": {
+              "x": 11,
+              "y": 3
+            },
+            "circuit": "interlock",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "a1657df91f176eb9ac6a22038a0046285a6c4e7103a7239c480f426014b9ce4f",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-05-T0-A",
+      "pairId": "F2-05-T0",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-05-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "##W.g#######o#######",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "#########Z.g########",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "###############B####",
+          "###############g####",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "A",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 12,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 8
+            },
+            "direction": "W",
+            "closedWhen": "released",
+            "circuit": "A"
+          }
+        ]
+      },
+      "specSha256": "9f7a9362f8f63bf945ec4838c50e67fab454aaa962b63740e518e9c9b8892aa9",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "undo": true
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 2
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "undo": true
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        }
+      ],
+      "expected": {
+        "gateOpenAfterUndo": false,
+        "partnerCrossesOnProbe": false
+      },
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-05-T0-B",
+      "pairId": "F2-05-T0",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-05-T0",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "##W.g#######o#######",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "#########Z.g########",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "###############B####",
+          "###############g####",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "A",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 3,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 12,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 8
+            },
+            "direction": "W",
+            "closedWhen": "released",
+            "circuit": "B"
+          }
+        ]
+      },
+      "specSha256": "eb96d0cef140b1825fb0e72e52c46289a136474a16c1d2bfd2e228445078f659",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "undo": true
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 2
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "undo": true
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        }
+      ],
+      "expected": {
+        "gateOpenAfterUndo": true,
+        "partnerCrossesOnProbe": true
+      },
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-01-T1-A",
+      "pairId": "F2-01-T1",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-01-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "####g###############",
+          "####W####Z.g####Bg##",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "b396cdbc1cce156005dad643f4811d94ad41aa09035efdc916c34572437fdc27",
+      "authoredWitness": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-01-T1-B",
+      "pairId": "F2-01-T1",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-01-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "####g###############",
+          "####W####Z.g####Bg##",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "efbfcb6e1f810c83cf3c016d4ab38661242758dd2dca4cbf3766f2372d393793",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-02-T1-A",
+      "pairId": "F2-02-T1",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-02-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "######g#############",
+          "####Z.o##W.g####Bg##",
+          "######.#############",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "b2995143bc6a0d3b4943c18ccc7505fc067e1518f8d1fbdc327aa35b2c3ddf9f",
+      "authoredWitness": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-02-T1-B",
+      "pairId": "F2-02-T1",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-02-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "######g#############",
+          "####Z..##W.g####Bg##",
+          "######o#############",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 10,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "a0b635b8e09ed11bb9ec83d678d8e013504df17d0336a33f8af3d0b68bf61647",
+      "authoredWitness": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 3
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Includes the refused passage after lost pressure, physical reacquisition with a fresh opening return, then consumer passage and final release."
+    },
+    {
+      "id": "F2-03-T1-A",
+      "pairId": "F2-03-T1",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-03-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "####g###############",
+          "###W.#####B..g######",
+          "####################",
+          "####################",
+          "####################",
+          "####g###############",
+          "####Z###############",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "color": 9
+          },
+          {
+            "id": "interlock",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 9
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 11,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "at": {
+              "x": 12,
+              "y": 4
+            },
+            "circuit": "interlock",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "abd47558428c52ee55c51c94f47f76382e51e5379fa708e94196811c394a1e91",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-03-T1-B",
+      "pairId": "F2-03-T1",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-03-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "####g###############",
+          "###W.#####B..g######",
+          "####################",
+          "####################",
+          "####################",
+          "####g###############",
+          "####Z###############",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "color": 9
+          },
+          {
+            "id": "interlock",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 9
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 11,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "E"
+          },
+          {
+            "at": {
+              "x": 12,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "b9a7b39422c30ce592a076175eaf9f2c8e4b8404509b6e66f30dc952600eda4f",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-04-T1-A",
+      "pairId": "F2-04-T1",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-04-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "######g#############",
+          "####Z.o###B..g######",
+          "######.#############",
+          "####################",
+          "####################",
+          "####g###############",
+          "####W###############",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "color": 9
+          },
+          {
+            "id": "interlock",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 9
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 11,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "at": {
+              "x": 12,
+              "y": 4
+            },
+            "circuit": "interlock",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "f88cccbfe99e600c6fe0a87cdb604c5c63506137ec4b3d1b52f872ae689ad562",
+      "authoredWitness": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-04-T1-B",
+      "pairId": "F2-04-T1",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-04-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "######g#############",
+          "####Z..###B..g######",
+          "######o#############",
+          "####################",
+          "####################",
+          "####g###############",
+          "####W###############",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "supply",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "color": 9
+          },
+          {
+            "id": "interlock",
+            "buttons": [
+              {
+                "x": 4,
+                "y": 9
+              }
+            ],
+            "color": 9
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 11,
+              "y": 4
+            },
+            "circuit": "supply",
+            "closedWhen": "released",
+            "direction": "N"
+          },
+          {
+            "at": {
+              "x": 12,
+              "y": 4
+            },
+            "circuit": "interlock",
+            "closedWhen": "pressed",
+            "direction": "N"
+          }
+        ]
+      },
+      "specSha256": "b37d7e78f7e757556b54d8007649ce46ee45972145a6b7da8fe23387cdc7d3ab",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 1
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 1
+        },
+        {
+          "role": "bard",
+          "action": 4
+        }
+      ],
+      "expected": null,
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-05-T1-A",
+      "pairId": "F2-05-T1",
+      "side": "a",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-05-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "###W.g#######o######",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "##########Z.g#######",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "################B###",
+          "################g###",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "A",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 13,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 11,
+              "y": 9
+            },
+            "direction": "W",
+            "closedWhen": "released",
+            "circuit": "A"
+          }
+        ]
+      },
+      "specSha256": "1fa00bed39297a693f03c0d3bc5a8c527adc91068d4d56aee854476abe8c0e19",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "undo": true
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 2
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "undo": true
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        }
+      ],
+      "expected": {
+        "gateOpenAfterUndo": false,
+        "partnerCrossesOnProbe": false
+      },
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    },
+    {
+      "id": "F2-05-T1-B",
+      "pairId": "F2-05-T1",
+      "side": "b",
+      "kernel": 19,
+      "ruleSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+      "spec": {
+        "id": "F2-05-T1",
+        "title": "Synthetic F2 arena",
+        "rows": [
+          "####################",
+          "####################",
+          "####################",
+          "###W.g#######o######",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "##########Z.g#######",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "####################",
+          "################B###",
+          "################g###",
+          "####################",
+          "####################"
+        ],
+        "circuits": [
+          {
+            "id": "A",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "color": 10,
+            "buttons": [
+              {
+                "x": 13,
+                "y": 3
+              }
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "at": {
+              "x": 11,
+              "y": 9
+            },
+            "direction": "W",
+            "closedWhen": "released",
+            "circuit": "B"
+          }
+        ]
+      },
+      "specSha256": "d623dffb3aa9feed3dd827b7a4cf66ee3b5fcb51b079c67677758c05a1a2b5ab",
+      "authoredWitness": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "undo": true
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        },
+        {
+          "role": "bard",
+          "action": 2
+        }
+      ],
+      "authoredProbe": [
+        {
+          "role": "warrior",
+          "action": 4
+        },
+        {
+          "undo": true
+        },
+        {
+          "role": "wizard",
+          "action": 4
+        }
+      ],
+      "expected": {
+        "gateOpenAfterUndo": true,
+        "partnerCrossesOnProbe": true
+      },
+      "witnessMeaning": "Authored feasibility witness; not a SIC policy or training input."
+    }
+  ]
+}

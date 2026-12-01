@@ -1,0 +1,81 @@
+{
+  "schema": "sic-maintenance-checkpoint-v1",
+  "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance",
+  "branch": "local/sic-phase02-maintenance",
+  "laboratoryBase": "c7f003fbd8c63a9b34459590a922ae4c8661368b",
+  "publishedEngine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+  "commands": [
+    "node --import ./local-evidence/maintenance/reference-loader.mjs --test --test-name-pattern=\"an arrival arrangement\" tests/sic-arrival-maintenance.test.ts",
+    "node --test tests/sic-arrival-maintenance.test.ts tests/sic-observed-gate-contract.test.ts",
+    "./node_modules/.bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --verbatimModuleSyntax --isolatedModules --strict --noUncheckedIndexedAccess --noFallthroughCasesInSwitch --skipLibCheck src/sic/observed-actor-composition.ts src/sic/observed-gate-contract.ts",
+    "node scripts/sic-arrival-component-probe.mjs f4-local-pairs-compatible 32",
+    "node scripts/sic-arrival-component-probe.mjs f4-resource-first-public-refusal 32",
+    "node scripts/sic-arrival-component-probe.mjs F2-02-T0-A 20 ../../f2",
+    "node scripts/sic-arrival-component-probe.mjs F2-02-T0-B 20 ../../f2",
+    "node scripts/sic-arrival-component-probe.mjs F2-03-T0-B 20 ../../f2"
+  ],
+  "results": {
+    "regressionBaseline": {
+      "tests": 1,
+      "failed": 1,
+      "expected": true
+    },
+    "candidateTests": {
+      "tests": 11,
+      "passed": 11
+    },
+    "targetedTypecheck": "passed",
+    "nativeEpisodesLaunched": 0,
+    "newCredits": {
+      "autonomousSyntheticWins": 0,
+      "strictPairs": 0,
+      "completeSignatures": 0,
+      "independentCourseTransfers": 0
+    },
+    "f2_03_firstCommandDivergenceWithin20": null
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance/local-evidence/maintenance/reference-failure.log",
+      "sha256": "f29ea70252a22ceb605bb1c1e14860e850b9de38bf7eb535c9def3be7844a051"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance/local-evidence/maintenance/candidate-tests.log",
+      "sha256": "caa3a5d30c6de0e90706499190082c1083e3ee7713471d5fdee02ee6e77d3858"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance/local-evidence/maintenance/candidate-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance/local-evidence/maintenance/f4-compatible-after.json",
+      "sha256": "fef71b46dc520b4090191433813a3d9ffafa6e2dfc4c51ebc9af6d71a3548f24"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance/local-evidence/maintenance/f4-resource-after.json",
+      "sha256": "ebba80398ac05c5ebaebdd5f610a7e5089085cdaa95fbf4ffb29614ca8fa5c78"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance/local-evidence/maintenance/f2-02-a-after.json",
+      "sha256": "b14150a85b9e4cba1d4ecaad7b8ade131b0abb709a740d8cfe3f35a30a325e9e"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance/local-evidence/maintenance/f2-02-b-after.json",
+      "sha256": "6962155e1c4e5f51412116ad0ae1435819ab75bfc9ec42a4671cc1fd60c8c597"
+    },
+    {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/maintenance/local-evidence/maintenance/f2-03-b-after.json",
+      "sha256": "7e1afd1b81659009d87578e9e83ca198c33d2a022ca90d7f9a554e2e1a082a8b"
+    }
+  ],
+  "missingValidation": [
+    "experiments/sinking-star-ss08/src/levels.ts",
+    "npm run test:sic-continuity not executed"
+  ],
+  "next": "Apply contact and maintenance commits on one local SHA, then execute provenance-attested native controls at 96 operations / 85000 active ms in series.",
+  "scope": {
+    "officialLevelsRead": 0,
+    "privateReserveAccessed": false,
+    "published": false
+  }
+}
