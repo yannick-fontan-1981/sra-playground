@@ -114,7 +114,13 @@ type LoadHeldGate = {
   sourceActor: number;
   retained?: string;
 };
+type OpposedPassages = { control: Cell; gate: Cell; platform: Cell; accent: number; frame: number; medium: number;
+  platformWhenHeld: boolean; evidence: [string,string]; epoch: NativeObservation['level_epoch'] };
+type OpposedStep = { proof: OpposedPassages; motion: RelayStep; inks: number[]; selected?: number };
 type History = {
+  opposedPassages?: OpposedPassages;
+  opposedRoute?: RelayStep[];
+  opposedRejected?: string[];
   observedLoadEffects?:LoadEffectWitness[];
   gateLoadTransformations?:{gate:Cell;control:Cell;loadContext:string;kind:'displacement'|'qualified_support'|'unqualified_change';
     from:Cell;to:Cell|null;evidence:string[]}[];
@@ -253,7 +259,7 @@ type PassageExit = {
   roster:{ink:number;cell:Cell}[]; loads:Cell[]; evidence:string[];
   displacedReference?:{anchor:string;observation:string};
 };
-type Step = { cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type Step = { opposed?: OpposedStep; cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   passageExit?:PassageExit;
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   loadInquiry?:{actorContext:string;loadContext:string;motion:'push'|'pull';loads:Cell[]};
@@ -4195,6 +4201,81 @@ async function platformOffer(scene:Scene,h:History,o:NativeObservation,remaining
   return {ink:scene.active.ink,steps,score:900,kind:loadsControl?'reflect_loads_onto_linked_controls':'compose_reflection_and_conditional_platform_access'};
 }
 
+function learnOpposedPassages(h:History,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation) {
+  if(before.actors.length<2||before.plates.length!==1||before.actors.length!==after.actors.length
+    ||loadCells(before).length||loadCells(after).length)return;
+  const control=before.plates[0]!, accent=h.switches[control];
+  const held=pressureHeld(after,control);
+  if(accent===undefined||!after.plates.includes(control)||held===pressureHeld(before,control))return;
+  const gates=[...after.tiles].filter(([cell,tile])=>{
+    const prior=before.tiles.get(cell)?.gate;
+    return prior?.accent===accent&&tile.gate?.accent===accent&&tile.gate.open!==prior.open;
+  });
+  const platforms=[...after.tiles].filter(([cell,tile])=>{
+    const prior=before.tiles.get(cell)?.pressurePlatform, now=tile.pressurePlatform;
+    return prior?.accent===accent&&now?.accent===accent&&prior.frame===now.frame&&prior.medium===now.medium&&prior.active!==now.active;
+  });
+  if(gates.length!==1||platforms.length!==1)return;
+  const [gate, gateTile]=gates[0]!, [platform, platformTile]=platforms[0]!;
+  const mark=platformTile.pressurePlatform!;
+  if(gateTile.gate!.open===mark.active)return;
+  const old=h.opposedPassages;
+  if(old?.control===control&&old.gate===gate&&old.platform===platform&&old.accent===accent&&old.frame===mark.frame
+    &&old.medium===mark.medium&&old.platformWhenHeld===(mark.active===held)&&old.epoch===a.level_epoch)return;
+  h.opposedPassages={control,gate,platform,accent,frame:mark.frame,medium:mark.medium,
+    platformWhenHeld:mark.active===held,evidence:[b.observation_ref,a.observation_ref],epoch:a.level_epoch};
+  delete h.opposedRoute;
+  delete h.opposedRejected;
+}
+
+function opposedStateMatches(scene:Scene,proof:OpposedPassages,inks:readonly number[],pose:RelayState) {
+  if(scene.actors.length!==inks.length||!inks.every((ink,i)=>
+    scene.actors.some(actor=>actor.ink===ink&&encode(actor.cell)===pose.actors[i])))return false;
+  const platformOpen=pressureHeld(scene,proof.control)===proof.platformWhenHeld;
+  const platform=scene.tiles.get(proof.platform)?.pressurePlatform;
+  const gate=scene.tiles.get(proof.gate)?.gate;
+  const occupied=(cell:Cell)=>scene.actors.some(actor=>actor.cell===cell);
+  return (platform?platform.accent===proof.accent&&platform.frame===proof.frame&&platform.medium===proof.medium&&platform.active===platformOpen
+    :platformOpen&&occupied(proof.platform))
+    &&(gate?gate.accent===proof.accent&&gate.open!==platformOpen:!platformOpen&&occupied(proof.gate));
+}
+
+async function useOpposedPassages(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution):Promise<Offer|undefined>{
+  const proof=h.opposedPassages;
+  if(!proof||proof.epoch!==o.level_epoch||scene.provisionalGoals||scene.goals.length!==scene.actors.length
+    ||loadCells(scene).length||relayReflectors(scene).length||!scene.plates.includes(proof.control))return;
+  const inks=scene.actors.map(actor=>actor.ink).sort((a,b)=>a-b);
+  const controls=inks.map(ink=>observedDirections(h,ink).map(dir=>({action:dir.action,axis:toAxis(dir.axis)})));
+  if(controls.some(directions=>directions.length<2))return;
+  const start:RelayState={actors:inks.map(ink=>encode(scene.actors.find(actor=>actor.ink===ink)!.cell)),
+    loads:[],reflectors:[],supports:[]};
+  if(!opposedStateMatches(scene,proof,inks,start))return;
+  if(h.opposedRoute?.length&&!sameRelayPose(start,h.opposedRoute[0]!.before))delete h.opposedRoute;
+  if(!h.opposedRoute?.length){
+    const floor=new Set<number>();
+    for(const [cell,tile] of scene.tiles)if((tile.passable&&!portable(tile)&&!tile.pressurePlatform&&!tile.gate)
+      ||cell===proof.gate||cell===proof.control||scene.goals.includes(cell))floor.add(encode(cell));
+    start.actors.filter(cell=>cell!==encode(proof.platform)).forEach(cell=>floor.add(cell));
+    const control=encode(proof.control), platform=encode(proof.platform);
+    const model:RelayModel={floor,water:new Set([platform]),plate:control,goals:scene.goals.map(encode),
+      gates:[{cell:encode(proof.gate),control,closedWhenPressed:proof.platformWhenHeld}],
+      platforms:[{cell:platform,control,activeWhenPressed:proof.platformWhenHeld}],
+      arms:[],trigger:'',controls,capacity:inks.map(()=>0),activeActor:inks.indexOf(scene.active.ink),
+      refuted:new Set(h.opposedRejected??[])};
+    h.opposedRoute=await findRelayPlan(model,start,{maxNodes:12000,
+      yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal});
+  }
+  const motion=h.opposedRoute?.[0];
+  if(!motion||remaining<1)return;
+  const ink=inks[motion.actor]!, actor=scene.actors.find(member=>member.ink===ink)!;
+  if(ink!==scene.active.ink&&!o.available_action_refs.includes('ACTION6'))return;
+  const select=ink===scene.active.ink?undefined:ink;
+  const step=select===undefined?{action:command(motion.action),actor:ink,from:actor.cell,to:decodeCell(motion.after.actors[motion.actor]!)}
+    :actorSwitch(scene,h,actor);
+  return {kind:'compose_opposed_passages_from_linked_return',ink,score:980,
+    steps:[{...step,opposed:{proof,motion,inks,selected:select}}], evidence:[...proof.evidence,o.observation_ref]};
+}
+
 function actorSwitch(scene:Scene,h:History,actor:Actor):Step {
   return {action:address(actor.cell,h.shape!),from:scene.active.cell,actor:scene.active.ink,select:actor.ink};
 }
@@ -6028,7 +6109,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       let pixelPlan=!measuredContact&&!finish&&!accessTrial&&!early&&!temporal&&!cargoPlan
         ?await pixelTransportOffer(scene,h,o,rows,execution,remaining):undefined;
       let optionalLoadInquiry:Offer|undefined;
-      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      let planned=measuredContact??finish??accessTrial??early??temporal??cargoPlan??pixelPlan??await useOpposedPassages(scene,h,o,remaining,execution)??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)
         ??(handoff?measureCompoundControls(scene,h,o,remaining):undefined)??measureIndependentControls(scene,h,o,remaining)
@@ -6182,6 +6263,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       const destination=step.contact??step.to??(step.tile&&observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)
         ?next(step.from,observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)!.axis):undefined);
+      if(step.opposed&&(!scene||loadCells(scene).length
+        ||h.opposedPassages?.evidence[1]!==step.opposed.proof.evidence[1]
+        ||step.opposed.proof.epoch!==o.level_epoch
+        ||!opposedStateMatches(scene,step.opposed.proof,step.opposed.inks,step.opposed.motion.before)))
+        return {admitted:false,reason:'opposed_passage_premise_changed'};
       const admitted=!!scene && (!p.offer.battery || p.offer.battery.from===batteryState(o))
         && !h.rejectedLossChoices?.includes(materialChoice(o,step.action)) && !refutedMovement(scene,h,step)
         && scene.active.ink===step.actor&&scene.active.cell===step.from
@@ -6243,6 +6329,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
+      if(step.opposed){
+        const phase=step.opposed;
+        const matched=boundary||a.state==='WIN'||a.state==='NOT_FINISHED'&&!!scene
+          &&scene.active.ink===(phase.selected??step.actor)
+          &&opposedStateMatches(scene,phase.proof,phase.inks,phase.selected===undefined?phase.motion.after:phase.motion.before);
+        return {matched,seal_prefix:true,reason:matched?'opposed_passage_step_confirmed':'opposed_passage_step_refuted'};
+      }
       if(step.passageExit&&!boundary) {
         const exit=step.passageExit,arrived=step.select===undefined;
         const matched=a.state==='NOT_FINISHED'&&!!scene&&passageExitBound(scene,h,exit,arrived)
@@ -6639,6 +6732,17 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       recordRevisionGate(h,step,before,after,b,a);
       recordPhasedComparison(h,step,before,after,b,a);
       learnControlStroke(h,step,before,after,b,a);
+      learnOpposedPassages(h,before,after,b,a);
+      if(step.opposed){
+        const phase=step.opposed;
+        if(!opposedStateMatches(after,phase.proof,phase.inks,phase.selected===undefined?phase.motion.after:phase.motion.before)){
+          if(phase.selected===undefined){
+            const rejected=h.opposedRejected??=[];
+            h.opposedRejected=[...new Set([...rejected.slice(-95),relayTransitionKey(phase.motion.before,phase.motion.actor,phase.motion.action)])];
+          }
+          delete h.opposedRoute;
+        }else if(phase.selected===undefined)h.opposedRoute?.shift();
+      }
       if(h.relayField?.revisionRelay&&!h.relay?.length&&!h.revisionRestarted&&h.relayChecked.length>=2
         &&h.revisionStartMirrors!==revisionMirrorKey(after)&&h.revisionGateLaws&&Object.keys(h.revisionGateLaws).length)
         h.revisionRestartAt=a.observation_ref;
