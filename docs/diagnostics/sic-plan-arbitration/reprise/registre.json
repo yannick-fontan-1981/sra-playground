@@ -6,7 +6,7 @@
   "user_facing_date": "2026-11-30",
   "coordinator": "single-conversation-local-coordination",
   "repository": "yannick-fontan-1981/sra-playground",
-  "registry_branch": null,
+  "registry_branch": "coordination/sic-reprise-20261130",
   "registry_path": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
   "protocol_path": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/fiche-commune.md",
   "baseline": {
@@ -2047,6 +2047,49 @@
       "scope": "12 mandatory public controls; not a complete41-map panel",
       "promoted": false,
       "independent_F5_credit": false
+    },
+    {
+      "id": "phase03-terminal-undo-native",
+      "type": "equal_budget_isolated_recovery_measure",
+      "engines": {
+        "baseline": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+        "candidate": "4c74f2e2ca104f0daf261c52f9a452266af609d8"
+      },
+      "manifest_sha256": "9dd68cd81c987f82cf114ab509c1f221321a89d4654c953de4ccb93debe7146a",
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery/local-evidence/terminal-undo-summary.json",
+        "sha256": "d30d67eee6819792a2d3576ca7d154d7f3732bdb3de4789af648421eaa29681c",
+        "bytes": 17284
+      },
+      "counts": {
+        "baseline": {
+          "executed": 1,
+          "qualified": 1,
+          "unqualified": 0,
+          "autonomousVictories": 0,
+          "strictPairs": 0,
+          "completeSignatureChains": 0,
+          "independentWholeCourseTransfers": 0
+        },
+        "candidate": {
+          "executed": 1,
+          "qualified": 1,
+          "unqualified": 0,
+          "autonomousVictories": 0,
+          "strictPairs": 0,
+          "completeSignatureChains": 0,
+          "independentWholeCourseTransfers": 0
+        }
+      },
+      "first_decision": {
+        "operation": 21,
+        "baseline": "reset",
+        "candidate": "undo"
+      },
+      "new_win_credit": 0,
+      "new_pair_credit": 0,
+      "whole_course_transfer_credit": 0,
+      "first_missing_link": "An admissible useful plan after restoration; the compact arena receipt does not expose the precise internal reason of the final refusal."
     }
   ],
   "course_signature_evidence": [],
@@ -2310,12 +2353,30 @@
     "checkpoint_document": "docs/diagnostics/sic-plan-arbitration/reprise/SUIVI-SIC.md",
     "authorization_user_text": "commit régulierement et tient à jours un document de suivi poussé sur github pour pouvoir continuer en cas de crash ou d arret",
     "github_checkpoint": {
-      "last_confirmed_commit": "e6b98bc8dab058ab925bc3098854da0597ee5398",
+      "schema": "sic-github-checkpoint-v1",
       "branch": "coordination/sic-reprise-20261130",
-      "verified": true
+      "remote_commit": "b0861524ab0b0061b8b452774064b86cab5a2489",
+      "document": "docs/diagnostics/sic-plan-arbitration/reprise/SUIVI-SIC.md",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/coordination/sic-reprise-20261130/docs/diagnostics/sic-plan-arbitration/reprise/SUIVI-SIC.md",
+      "verified_head_and_8_blob_identities": true,
+      "source_engine_bundle": "sic-tested-engine-e6308bba.bundle",
+      "public_archive": "SIC-reprise-jalon-02-public.tar.xz",
+      "archive_sha256": "834910b84b35650058982286cd67c208b532df2306c156cf9f09f880ef551722",
+      "private_reserve_included": false,
+      "official_levels_included": false,
+      "main_merged": false,
+      "site_deployed": false,
+      "native_processes_running": false,
+      "publication_method": "GitHub connector Git objects and leased branch update",
+      "shell_push_failure": "fatal: could not read Username for https://github.com: No such device or address",
+      "auto_review_rejection": false,
+      "previous_commit": "e6b98bc8dab058ab925bc3098854da0597ee5398",
+      "latest_milestone": "JSON native correction 12/12 verified wins",
+      "latest_archive": "SIC-reprise-jalon-03-json-public.tar.xz",
+      "latest_archive_sha256": "1efee249f3aac536372586fe03afdb1484aada25b0e158b7d504172403a6c953"
     }
   },
-  "updated_at": "2026-12-01T03:16:49.357264+00:00",
+  "updated_at": "2026-12-01T03:31:06.215325+00:00",
   "source_registry_location": {
     "commit": "ee8eb680949bb024711566c86ade40de8ecd4e34",
     "branch": "coordination/sic-f2-f5-20261130",
@@ -2470,9 +2531,9 @@
   },
   "ongoing_phase03": {
     "schema": "sic-phase03-checkpoint-v1",
-    "updated_at": "2026-12-01T02:46:02.728478+00:00",
+    "updated_at": "2026-12-01T03:31:06.215325+00:00",
     "base": "e6308bba902a7e92f17cad33d83f6de86627a3df",
-    "status": "isolated_JSON_native_comparison_complete",
+    "status": "union_frozen_native_campaign_running",
     "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration",
     "prepared_gate_json_fix": {
       "isolated_commit": "714ea005a47231a4262260adb3c734dc4cf2eeb2",
@@ -2482,21 +2543,39 @@
     },
     "continuation": {
       "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuation",
-      "diagnostic_commit": "f7c6fb0e481be5e43cea3f204a81653477b16fe6",
-      "status": "public_prefix_reconstruction_pending"
+      "code_commit": "d9eaf2bf0fcd7ad169cc4618cd5482b4c962e17b",
+      "status": "integrated_contracts_passed"
     },
     "recovery": {
       "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery",
-      "status": "public_game_over_undo_contract_preparation"
+      "code_commit": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+      "status": "isolated_native_replay_complete",
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery/local-evidence/terminal-undo-summary.json",
+        "sha256": "d30d67eee6819792a2d3576ca7d154d7f3732bdb3de4789af648421eaa29681c",
+        "bytes": 17284
+      },
+      "result": {
+        "baselineOperations": 40,
+        "baselineReset": 1,
+        "candidateOperations": 21,
+        "candidateUndo": 1,
+        "wins": 0,
+        "restoredPublicHash": "7f750e76e3b22715ac8d1c5e8db311acb5b9b97334fbae8a73088120afafe4cd",
+        "firstMissingLink": "An admissible useful plan after restoration; the compact arena receipt does not expose the precise internal reason of the final refusal."
+      }
     },
     "must_preserve": "all baseline victories from frozen41case phase02 corpus, including newly observed F2 and F3 wins",
-    "native_campaign_running": null,
+    "native_campaign_running": {
+      "session": 49933,
+      "process_file": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/candidate-campaign-process.json"
+    },
     "next_actions": [
-      "Measure terminalUndo independently onF2-02-T0-B",
-      "Integrate admissible experiment continuation and Undo with serialized gate correction",
-      "Freeze union and compare all41publicmaps against verified657receipts",
+      "Verify live process and preserve each finished receipt",
+      "Complete41candidate episodes and compare existing657receipts under their own seal",
       "Run guarded full sic-continuity",
-      "Commit and update GitHub checkpoint branch"
+      "Reconcile panels by engineSHA; keep independent F5 not_executed",
+      "Publish completed checkpoint on authorized branch"
     ],
     "json_candidate": "bac9ee9a68ba0f753b0948b81c59af0e5c065a1f",
     "json_summary": {
@@ -2524,7 +2603,21 @@
         "independentWholeCourseTransfers": 0
       }
     },
-    "json_process_state": "completed"
+    "json_process_state": "completed",
+    "union": {
+      "candidate": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "manifest": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-manifest.json",
+        "sha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+        "bytes": 2242908
+      },
+      "selectedMaps": 41,
+      "mandatoryControls": 20,
+      "contractsPassed": 37,
+      "recoveryRegressionPassed": 19,
+      "referenceReusedNotRerun": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "referenceManifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6"
+    }
   },
   "public_engine_panels": [
     {

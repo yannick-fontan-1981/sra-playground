@@ -1,8 +1,8 @@
 {
   "schema": "sic-reprise-root-checkpoint-v3",
-  "updated_at": "2026-12-01T03:16:49.357264+00:00",
+  "updated_at": "2026-12-01T03:31:06.215325+00:00",
   "canonical_registry": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
-  "registry_sha256": "4409d9399cdafbfc779a7fdb925909e1171f5cc5bc0b87a5922e5750a008d57e",
+  "registry_sha256": "fa2746c3d906c6e712fbf33b7d3eab72991f20c083c0c7cb382faba85519a972",
   "phase02_status": "complete",
   "phase02_manifest": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
@@ -15,21 +15,54 @@
     "bytes": 375144
   },
   "phase03_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/CHECKPOINT.json",
-  "native_processes_running": false,
-  "next_action": "Measure terminalUndo independently onF2-02-T0-B",
+  "native_processes_running": true,
+  "next_action": "Poll session49933; verify process file and receipts before any restart",
   "publication": {
     "authorized_checkpoint_branch": "coordination/sic-reprise-20261130",
     "push_status": "previous_checkpoint_verified",
     "main_merge": false,
     "site_deployment": false,
-    "last_confirmed_remote_commit": "e6b98bc8dab058ab925bc3098854da0597ee5398"
+    "last_confirmed_remote_commit": "b0861524ab0b0061b8b452774064b86cab5a2489"
   },
   "official_levels_read": 0,
   "private_reserve_read": false,
-  "phase03_status": "isolated_JSON_native_comparison_complete",
+  "phase03_status": "union_frozen_native_campaign_running",
   "phase03_json_summary": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/json-summary.json",
     "sha256": "e3ae9930326d1c524b8bef7c9fa471bed4dde92559b4535a7acaa48d039c5fc1",
     "bytes": 107950
+  },
+  "phase03_union": {
+    "candidate": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+    "manifest": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-manifest.json",
+      "sha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+      "bytes": 2242908
+    },
+    "selectedMaps": 41,
+    "mandatoryControls": 20,
+    "contractsPassed": 37,
+    "recoveryRegressionPassed": 19,
+    "referenceReusedNotRerun": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+    "referenceManifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6"
+  },
+  "phase03_terminal_undo": {
+    "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery",
+    "code_commit": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+    "status": "isolated_native_replay_complete",
+    "summary": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/recovery/local-evidence/terminal-undo-summary.json",
+      "sha256": "d30d67eee6819792a2d3576ca7d154d7f3732bdb3de4789af648421eaa29681c",
+      "bytes": 17284
+    },
+    "result": {
+      "baselineOperations": 40,
+      "baselineReset": 1,
+      "candidateOperations": 21,
+      "candidateUndo": 1,
+      "wins": 0,
+      "restoredPublicHash": "7f750e76e3b22715ac8d1c5e8db311acb5b9b97334fbae8a73088120afafe4cd",
+      "firstMissingLink": "An admissible useful plan after restoration; the compact arena receipt does not expose the precise internal reason of the final refusal."
+    }
   }
 }

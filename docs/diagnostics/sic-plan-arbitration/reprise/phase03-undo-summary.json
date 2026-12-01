@@ -1,0 +1,468 @@
+{
+  "schema": "sic-public-summary-v1",
+  "manifestHash": "9dd68cd81c987f82cf114ab509c1f221321a89d4654c953de4ccb93debe7146a",
+  "engines": {
+    "baseline": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+    "candidate": "4c74f2e2ca104f0daf261c52f9a452266af609d8"
+  },
+  "budget": {
+    "actions": 96,
+    "activeTimeMs": 85000,
+    "source": "User consolidated SIC reprise",
+    "counted": [
+      "direction",
+      "reflection",
+      "selection",
+      "refusal",
+      "no_effect",
+      "undo",
+      "reset"
+    ],
+    "clock": "Continuous parent monotonic from first public observation sent after ready through terminal result; startup excluded"
+  },
+  "inventory": {
+    "generatedAuthorScenarios": 38,
+    "generatedPhysicalMaps": 35,
+    "selectedCases": 1,
+    "selectedPhysicalMaps": 1,
+    "selectedDeclaredCompositionIds": 1,
+    "selectedCompositionFamilies": 1,
+    "compositionCountUnit": "Declared design identifiers and declared families only; F2 templates are one maintain-relay-release family",
+    "newlyAttestedAutonomousCompositions": 0,
+    "selectedAuthorTraces": 1
+  },
+  "counts": {
+    "baseline": {
+      "executed": 1,
+      "qualified": 1,
+      "unqualified": 0,
+      "autonomousVictories": 0,
+      "strictPairs": 0,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    },
+    "candidate": {
+      "executed": 1,
+      "qualified": 1,
+      "unqualified": 0,
+      "autonomousVictories": 0,
+      "strictPairs": 0,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    }
+  },
+  "qualifiedComparisons": 1,
+  "gains": [],
+  "losses": [],
+  "failedMandatoryControls": [],
+  "unverifiedMandatoryControls": [],
+  "promotion": "Not decided by this harness; any mandatory-control lost victory blocks promotion",
+  "pairs": {
+    "baseline": [],
+    "candidate": []
+  },
+  "completeSignatureChains": {
+    "baseline": [],
+    "candidate": []
+  },
+  "cases": [
+    {
+      "id": "F2-02-T0-B",
+      "workstream": "F2",
+      "compositionId": "F2-02",
+      "compositionFamilyId": "F2-maintenance-relay-release",
+      "templateId": "F2-02",
+      "mandatoryControl": false,
+      "physicalMapSha256": "e41833842fbe197f48beea89868d8c053462816687382752356bc18717b4353f",
+      "physicalAuthorWin": true,
+      "arms": {
+        "baseline": {
+          "status": "executed",
+          "receipt": "local-evidence/terminal-undo-receipts/F2-02-T0-B.baseline.json",
+          "receiptSha256": "614dcaa26792b502ba4fa3637d490725fd3d82f29e89f1dba5ae67cd23959473",
+          "engine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "documented_native_abstention",
+            "nativeStopReason": "no_admissible_prefix",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 40,
+          "activeMs": 9894.060884,
+          "stopReason": "no_admissible_prefix",
+          "undo": 0,
+          "reset": 1,
+          "independentlyReplayedChainHead": "b7590f3d3819e2a7d3dfa99da0ff6927ea55c62991af69c3b88107bd3162ba8e",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 12,
+                  "y": 12
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "e4deac8d728bb5d320ae523e0357898a0b0d3d356bff30c0cf0442b3464c0875",
+              "samePublicPredecessor": false
+            }
+          }
+        },
+        "candidate": {
+          "status": "executed",
+          "receipt": "local-evidence/terminal-undo-receipts/F2-02-T0-B.candidate.json",
+          "receiptSha256": "067fe9c0264bbfc5a75ecb6e3ceae5f88523e8020983427a283d11eda5cce55b",
+          "engine": "4c74f2e2ca104f0daf261c52f9a452266af609d8",
+          "envelope": {
+            "valid": true,
+            "reasons": [],
+            "withinActiveBudget": true,
+            "evidenceScope": "Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.",
+            "nativeWinInBudget": false
+          },
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "documented_native_abstention",
+            "nativeStopReason": "no_admissible_prefix",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "operationCount": 21,
+          "activeMs": 5461.077517,
+          "stopReason": "no_admissible_prefix",
+          "undo": 1,
+          "reset": 0,
+          "independentlyReplayedChainHead": "9becbb3303ee2678c1db647f3f513ce2c4bc0d0fee59c4c4c7add41493009f7f",
+          "staticMatches": [],
+          "divergenceFromAuthor": {
+            "firstIsAuthor": true,
+            "secondIsAutonomous": true,
+            "difference": {
+              "operation": 1,
+              "previous": {
+                "id": 6,
+                "data": {
+                  "x": 12,
+                  "y": 12
+                }
+              },
+              "reference": {
+                "id": 1
+              },
+              "publicBeforePrevious": null,
+              "publicBeforeReference": "e4deac8d728bb5d320ae523e0357898a0b0d3d356bff30c0cf0442b3464c0875",
+              "samePublicPredecessor": false
+            }
+          }
+        }
+      },
+      "firstDecisionOrStopDivergence": {
+        "kind": "executed_command",
+        "operation": 21,
+        "baselineCommand": {
+          "method": "reset"
+        },
+        "candidateCommand": {
+          "method": "undo"
+        },
+        "baselinePublicBefore": "5f9bb24d2f41c7a00eae483c29040090b8a853c6e46f65dc82ba813288886ea8",
+        "candidatePublicBefore": "5f9bb24d2f41c7a00eae483c29040090b8a853c6e46f65dc82ba813288886ea8",
+        "samePublicPredecessor": true,
+        "baselineStopReason": "no_admissible_prefix",
+        "candidateStopReason": "no_admissible_prefix",
+        "baselineNativeStop": {
+          "hostReason": "no_admissible_prefix",
+          "nativeStatus": "stopped",
+          "nativeMessage": "V6 stopped: no_admissible_prefix. Its acquired evidence is retained for inspection.",
+          "nativeReason": "no_admissible_prefix",
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 39,
+            "kind": "stopped",
+            "reason": "no_admissible_prefix",
+            "nativeActiveMs": 9283.227838000006,
+            "externalActiveMs": 9890.627129
+          }
+        },
+        "candidateNativeStop": {
+          "hostReason": "no_admissible_prefix",
+          "nativeStatus": "stopped",
+          "nativeMessage": "V6 stopped: no_admissible_prefix. Its acquired evidence is retained for inspection.",
+          "nativeReason": "no_admissible_prefix",
+          "lastNativeReturn": {
+            "type": "resume",
+            "sequence": 20,
+            "kind": "stopped",
+            "reason": "no_admissible_prefix",
+            "nativeActiveMs": 5156.4839209999955,
+            "externalActiveMs": 5458.607862999999
+          }
+        },
+        "baselinePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:20:frame:7f750e76e3b22715",
+          "family": "sic_test_prepared_effects",
+          "strategy": "witnessedPreview",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "sic-need:c072f0a2642cf3cd700c16c6ef9329a59918bff851ead87bdc0436fa9eafb893",
+          "strategyObjective": {
+            "strategy": "witnessedPreview",
+            "parent": "G_official_completion",
+            "aim": "Test whether this subject reaches the indicated site using its witnessed action",
+            "observationRef": "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:20:frame:7f750e76e3b22715"
+          },
+          "witnessedPreviewForecast": {
+            "kind": "action_conditioned_subject_arrival",
+            "key": "[\"94e49564b8b865b18a4d073b\",\"609521cf6438d95e7ac5e265\",\"ACTION4\",null]",
+            "actor": "94e49564b8b865b18a4d073b",
+            "indicator": "609521cf6438d95e7ac5e265",
+            "gesture": {
+              "op": "ACTION4"
+            },
+            "command": "ACTION4",
+            "from": [
+              24,
+              26
+            ],
+            "indicated": [
+              22,
+              22
+            ],
+            "peers": [],
+            "before": "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:20:frame:7f750e76e3b22715",
+            "epoch": 1,
+            "basis": "observed_here",
+            "witness": {
+              "after": "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:5:frame:6c84caaff8a2b023",
+              "arrived": [
+                62,
+                24
+              ],
+              "arrivedBox": [
+                31,
+                12,
+                31,
+                12
+              ],
+              "before": "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:4:frame:b18d2ee4f8ffef18",
+              "command": "ACTION4",
+              "epoch": 1,
+              "from": [
+                52,
+                24
+              ],
+              "fromBox": [
+                26,
+                12,
+                26,
+                12
+              ],
+              "geometry": {
+                "pivots": []
+              },
+              "indicated": [
+                62,
+                24
+              ],
+              "indicatorChanged": true,
+              "indicatorForm": "6a8648d56a04fd5ecafc0cf9467f3fb61d3aaea041e23ffb8b07b0a9cf5a09fe",
+              "peers": [],
+              "subjectForm": "6661afe7e976a28e5ca9c7283584e7a9501a494318d9354e874d08649a4d8a53"
+            },
+            "calibration": {
+              "hit": 0,
+              "lastMiss": "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:8:frame:6c84caaff8a2b023",
+              "lastRival": "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:20:frame:7f750e76e3b22715",
+              "miss": 1,
+              "rivalHit": 0,
+              "rivalMiss": 12
+            }
+          },
+          "need": {
+            "kind": "test_prepared_effect",
+            "scope": "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1",
+            "subjects": [
+              "94e49564b8b865b18a4d073b",
+              "609521cf6438d95e7ac5e265",
+              "ACTION4"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "verify_the_future_layout_of_the_named_subjects_after_the_selected_action",
+            "id": "sic-need:c072f0a2642cf3cd700c16c6ef9329a59918bff851ead87bdc0436fa9eafb893",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:20:frame:7f750e76e3b22715",
+              "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:4:frame:b18d2ee4f8ffef18",
+              "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:5:frame:6c84caaff8a2b023"
+            ]
+          },
+          "observationRef": "sra-v6-32f14feb-c697-4ab6-9ff8-a3cf48d4dfd3:epoch:1:revision:20:frame:7f750e76e3b22715",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION4",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION4",
+              "data": {}
+            }
+          ]
+        },
+        "candidatePlan": {
+          "kind": "sic_native_plan",
+          "id": "sic-plan:sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:20:frame:7f750e76e3b22715",
+          "family": "sic_test_prepared_effects",
+          "strategy": "witnessedPreview",
+          "objective": "G_official_completion",
+          "authority": "sicOnly",
+          "subObjective": "sic-need:bb6b6f582ed52e6ca4ab9f26b12be21f575d5da53bb7415957ff84858903e580",
+          "strategyObjective": {
+            "strategy": "witnessedPreview",
+            "parent": "G_official_completion",
+            "aim": "Test whether this subject reaches the indicated site using its witnessed action",
+            "observationRef": "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:20:frame:7f750e76e3b22715"
+          },
+          "witnessedPreviewForecast": {
+            "kind": "action_conditioned_subject_arrival",
+            "key": "[\"94e49564b8b865b18a4d073b\",\"609521cf6438d95e7ac5e265\",\"ACTION4\",null]",
+            "actor": "94e49564b8b865b18a4d073b",
+            "indicator": "609521cf6438d95e7ac5e265",
+            "gesture": {
+              "op": "ACTION4"
+            },
+            "command": "ACTION4",
+            "from": [
+              24,
+              26
+            ],
+            "indicated": [
+              22,
+              22
+            ],
+            "peers": [],
+            "before": "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:20:frame:7f750e76e3b22715",
+            "epoch": 1,
+            "basis": "observed_here",
+            "witness": {
+              "after": "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:5:frame:6c84caaff8a2b023",
+              "arrived": [
+                62,
+                24
+              ],
+              "arrivedBox": [
+                31,
+                12,
+                31,
+                12
+              ],
+              "before": "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:4:frame:b18d2ee4f8ffef18",
+              "command": "ACTION4",
+              "epoch": 1,
+              "from": [
+                52,
+                24
+              ],
+              "fromBox": [
+                26,
+                12,
+                26,
+                12
+              ],
+              "geometry": {
+                "pivots": []
+              },
+              "indicated": [
+                62,
+                24
+              ],
+              "indicatorChanged": true,
+              "indicatorForm": "6a8648d56a04fd5ecafc0cf9467f3fb61d3aaea041e23ffb8b07b0a9cf5a09fe",
+              "peers": [],
+              "subjectForm": "6661afe7e976a28e5ca9c7283584e7a9501a494318d9354e874d08649a4d8a53"
+            },
+            "calibration": {
+              "hit": 0,
+              "lastMiss": "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:8:frame:6c84caaff8a2b023",
+              "lastRival": "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:20:frame:7f750e76e3b22715",
+              "miss": 1,
+              "rivalHit": 0,
+              "rivalMiss": 12
+            }
+          },
+          "need": {
+            "kind": "test_prepared_effect",
+            "scope": "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1",
+            "subjects": [
+              "94e49564b8b865b18a4d073b",
+              "609521cf6438d95e7ac5e265",
+              "ACTION4"
+            ],
+            "parentObjective": "G_official_completion",
+            "satisfactionContract": "verify_the_future_layout_of_the_named_subjects_after_the_selected_action",
+            "id": "sic-need:bb6b6f582ed52e6ca4ab9f26b12be21f575d5da53bb7415957ff84858903e580",
+            "status": "assigned",
+            "evidence": [
+              "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:20:frame:7f750e76e3b22715",
+              "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:4:frame:b18d2ee4f8ffef18",
+              "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:5:frame:6c84caaff8a2b023"
+            ]
+          },
+          "observationRef": "sra-v6-d63325d2-9c89-44a9-80b7-498971cf16a2:epoch:1:revision:20:frame:7f750e76e3b22715",
+          "index": 0,
+          "planned": 1,
+          "command": {
+            "action_ref": "ACTION4",
+            "data": {}
+          },
+          "commands": [
+            {
+              "action_ref": "ACTION4",
+              "data": {}
+            }
+          ]
+        },
+        "baselineReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": false
+        },
+        "candidateReturn": {
+          "state": "NOT_FINISHED",
+          "levelsCompleted": 0,
+          "changed": true,
+          "canUndo": true
+        }
+      }
+    }
+  ],
+  "officialLevelsExecuted": 0,
+  "independentVerdict": "not_executed",
+  "reserveUsed": false,
+  "historicalBaseline": {
+    "strictPairs": 22,
+    "targetPairs": 831,
+    "completeIndependentTransfers": 0,
+    "targetCourses": 128
+  }
+}
