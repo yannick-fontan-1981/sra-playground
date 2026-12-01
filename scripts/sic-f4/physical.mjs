@@ -86,13 +86,15 @@ function makeReplay(core, fixture) {
       if (previous) { state = previous.state; lineage = previous.lineage; effective = previous.effective; }
     } else {
       assert.ok(Number.isInteger(op.id) && op.id >= 1 && op.id <= 6, 'Invalid native action');
+      const phaseLineage = copy(lineage);
       detail = core.stepDetailed(model, state, op.id, op.data);
       changed = JSON.stringify(detail.state) !== JSON.stringify(state);
       if (changed && !detail.blockedMirrorIndices?.length) history.push({ state, lineage, effective: [...effective] });
       lineage = advanceLineage(lineage, detail, index);
       state = detail.state;
       observation = session.action(op.id, op.data);
-      if (changed || detail.phases.length) effective = [...effective, { operation: index, state: copy(state), lineage: copy(lineage) }];
+      if (changed || detail.phases.length) effective = [...effective, { operation: index,
+        state: copy(state), lineage: copy(lineage), phaseLineage, phases: copy(detail.phases) }];
     }
     assert.equal(hash(core.renderWorld(model, state)), hash(observation.frame), 'Session/core rendered return mismatch');
     assert.equal(observation.state === 'WIN', state.complete, 'Session/core terminal mismatch');
@@ -111,13 +113,25 @@ function makeReplay(core, fixture) {
 function obligations(core, fixture, replay) {
   const source = fixture.meta.order === 'hold_cross_release' ? 'hold' : 'source';
   const access = coordinate(fixture, fixture.meta.accessGate), plate = coordinate(fixture, fixture.meta.finalPlate);
-  const timeline = replay.effective();
+  // The dependency proof must see native piston phases as well as final returns.
+  // Undo/reset already retract the corresponding effective records above.
+  const timeline = replay.effective().flatMap(item => {
+    if (!item.phases?.length) return [item];
+    let lineage = item.phaseLineage;
+    const expanded = item.phases.map((phase, phaseIndex) => {
+      lineage = advanceLineage(lineage, { phases: [phase] }, item.operation);
+      return { operation: item.operation, phase: phaseIndex, state: phase.after, lineage };
+    });
+    expanded.push({ operation: item.operation, phase: 'settled_return', state: item.state, lineage: item.lineage });
+    return expanded;
+  });
   const sourceHeld = item => core.circuitPressed(replay.model, item.state, source);
   const cargoOnPlate = item => Object.values(item.lineage).find(r => fixture.meta.allowedResourceIds.includes(r.id)
     && r.kind === 'stone' && same(r.at, plate));
   const reached = {};
   for (const [index, item] of timeline.entries()) {
-    const remember = (id, evidence = {}) => { reached[id] ??= { id, operation: item.operation, effectiveIndex: index, ...evidence }; };
+    const remember = (id, evidence = {}) => { reached[id] ??= { id, operation: item.operation,
+      phase: item.phase ?? 'settled_return', effectiveIndex: index, ...evidence }; };
     if (sourceHeld(item)) remember('access_prepared', { circuit: source });
     if (item.state.heroes.some(h => h.kind === fixture.meta.accessConsumer && same(h.at, access)))
       remember('access_consumed', { actor: fixture.meta.accessConsumer });
@@ -169,7 +183,8 @@ function obligations(core, fixture, replay) {
       if (id === 'holder_released') matches = !sourceHeld(item);
       if (id === 'two_arrivals') matches = item.state.complete;
       if (!matches) continue;
-      const path = [{ id, operation: item.operation, effectiveIndex: index, ...evidence }, ...orderedFrom(slot + 1, index, nextResource)];
+      const path = [{ id, operation: item.operation, phase: item.phase ?? 'settled_return',
+        effectiveIndex: index, ...evidence }, ...orderedFrom(slot + 1, index, nextResource)];
       if (path.length > best.length) best = path;
       if (path.length === fixture.meta.required.length - slot) break;
     }
@@ -178,7 +193,8 @@ function obligations(core, fixture, replay) {
   }
   const ordered = orderedFrom(0, 0, null);
   const missing = fixture.meta.required.slice(ordered.length);
-  return { reached: ordered, allReached: Object.values(reached), missing, firstMissing: missing[0] ?? null,
+  return { reached: ordered, allReached: Object.values(reached), missing,
+    unobserved: fixture.meta.required.filter(id => !reached[id]), firstMissing: missing[0] ?? null,
     complete: replay.state().complete && !missing.length };
 }
 
@@ -192,6 +208,8 @@ export function evaluateF4Trajectory(core, fixture, operations) {
     recoveries: replay.operations.filter(op => op.method).length,
     obligationsReached: evaluated.reached, allObligationsObserved: evaluated.allReached,
     missingObligations: evaluated.missing, firstMissingObligation: evaluated.firstMissing,
+    unobservedObligations: evaluated.unobserved,
+    missingObligationsMeaning: 'remaining ordered suffix; separately see unobservedObligations',
     completeTrajectory: evaluated.complete,
     lineage: copy(replay.lineage()),
     firstPublicRefusal: replay.trajectory.find(row => row.refused)?.operation ?? null,

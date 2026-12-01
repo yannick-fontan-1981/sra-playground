@@ -1,10 +1,12 @@
 /** Host-owned F4 world, cumulative counters, native tickets and watchdog. */
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
-import { execFileSync, fork } from 'node:child_process';
+import { fork } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { originalRuleKernel, openSyntheticWorld } from '../sic-source-rule-kernels.mjs';
+import { prepareExecutableManifest, verifyExecutableSnapshot, acceptLoadedSources,
+  assertReadySources, loadedSourcesSummary } from './provenance.mjs';
 
 const rootUrl = new URL('../../', import.meta.url);
 const root = fileURLToPath(rootUrl);
@@ -13,18 +15,31 @@ export const F4_PUBLISHED_ENGINE = '657157bb5349f34ae63247e64c3a6e03c6d838be';
 export const F4_PREVIOUS_ENGINE = 'df8a2916b4ddf2667bd13c10600a7a3cb2831d4b';
 const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const sourceSha = text => createHash('sha256').update(text).digest('hex');
-const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).trim();
+export const F4_TIME_CONVENTION = 'parent monotonic continuous time from first public observation sent after ready through terminal result; includes IPC, all service calls, selection, undo/reset, kernel execution, diagnostics and idle; only startup and post-terminal verification excluded';
+
+export class F4ActiveClock {
+  constructor(limitMs, now = () => performance.now()) {
+    assert.ok(Number.isFinite(limitMs) && limitMs > 0);
+    this.limitMs = limitMs; this.now = now; this.startedAt = null; this.stoppedAt = null;
+  }
+  start() { assert.equal(this.startedAt, null); this.startedAt = this.now(); return this.startedAt; }
+  elapsed() { return this.startedAt === null ? 0 : Math.max(0, (this.stoppedAt ?? this.now()) - this.startedAt); }
+  finish() { if (this.startedAt !== null && this.stoppedAt === null) this.stoppedAt = this.now(); return this.elapsed(); }
+  expired() { return this.elapsed() >= this.limitMs; }
+  remaining() { return Math.max(0, this.limitMs - this.elapsed()); }
+}
 
 function engineSources(engine) {
   assert.ok([F4_PUBLISHED_ENGINE, F4_PREVIOUS_ENGINE].includes(engine), 'Only the two frozen F4 engine revisions are accepted');
-  assert.equal(git(['diff', '--name-only', F4_PUBLISHED_ENGINE, '--', 'src']), '', 'The local engine sources changed after F4 freeze');
-  const paths = git(['diff', '--name-only', engine, F4_PUBLISHED_ENGINE, '--', 'src']).split(/\r?\n/).filter(Boolean);
-  assert.ok(paths.every(path => path === 'src/sic/observed-actor-composition.ts'));
-  const overrides = paths.map(path => {
-    const source = execFileSync('git', ['show', engine + ':' + path], { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
-    return { path, source, sha256: sourceSha(source) };
-  });
-  return { overrides, sourceTree: git(['rev-parse', engine + ':src']) };
+  return prepareExecutableManifest(root, engine, F4_PUBLISHED_ENGINE);
+}
+
+function sourceProvenance(sources, loaded) {
+  const after = verifyExecutableSnapshot(root, sources.manifest);
+  assert.equal(after.worktreeFilesHash, sources.before.worktreeFilesHash, 'Executable worktree changed during the episode');
+  assert.equal(after.harnessHash, sources.before.harnessHash, 'Execution harness changed during the episode');
+  return { schema: 'sic-f4-source-provenance-v1', manifest: sources.manifest,
+    before: sources.before, after, loaded: loadedSourcesSummary(sources.manifest, loaded), verified: true };
 }
 
 function permissions() {
@@ -34,6 +49,53 @@ function permissions() {
       'reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6/' + path, rootUrl))),
   ];
   return ['--permission', ...paths.map(path => '--allow-fs-read=' + path)];
+}
+
+/** Import and attest both frozen engines without a board, native episode or kernel. */
+export async function probeF4NativeProvenance(engine = F4_PUBLISHED_ENGINE) {
+  const sources = engineSources(engine), loaded = {};
+  let ready = null, result = null, failure = null, stderr = '', stdout = '';
+  const started = performance.now();
+  const child = fork(workerPath, [], { cwd: root, execArgv: permissions(),
+    stdio: ['ignore', 'pipe', 'pipe', 'ipc'], serialization: 'advanced',
+    env: { PATH: process.env.PATH, LANG: 'C.UTF-8', NODE_NO_WARNINGS: '1' } });
+  child.stderr.on('data', data => { stderr = (stderr + data).slice(-10000); });
+  child.stdout.on('data', data => { stdout = (stdout + data).slice(-10000); });
+  const stop = error => { failure ??= { message: error.message ?? String(error), stack: error.stack }; child.kill('SIGKILL'); };
+  const watchdog = setTimeout(() => stop(new Error('provenance_probe_startup_timeout')), 15000);
+  child.on('message', message => {
+    try {
+      acceptLoadedSources(sources.manifest, loaded, message.sourceUpdates);
+      if (message.kind === 'ready') {
+        assert.equal(ready, null);
+        assert.equal(message.engine, engine);
+        assert.equal(message.executableManifestHash, sources.manifest.manifestHash);
+        assertReadySources(sources.manifest, loaded);
+        ready = { confinement: message.confinement, policies: message.policies };
+        child.send({ kind: 'reply', id: message.id, value: { provenanceOnly: true } }, error => { if (error) stop(error); });
+      } else if (message.kind === 'result') {
+        assert.equal(message.result.provenanceOnly, true);
+        assert.equal(message.result.operations, 0);
+        result = message.result;
+      } else if (message.kind === 'worker-error') stop(new Error(message.error?.message ?? 'worker_error'));
+      else throw new Error('A provenance-only worker attempted episode work: ' + message.kind);
+    } catch (error) { stop(error); }
+  });
+  const closed = new Promise(resolve => {
+    child.on('error', stop);
+    child.on('close', (exitCode, signal) => resolve({ exitCode, signal }));
+  });
+  child.send({ kind: 'bootstrap', engine, overrides: sources.overrides, sourceManifest: sources.manifest }, error => { if (error) stop(error); });
+  const processResult = await closed;
+  clearTimeout(watchdog);
+  let provenance;
+  try { provenance = sourceProvenance(sources, loaded); }
+  catch (error) { failure ??= { message: error.message, stack: error.stack }; }
+  return { schema: 'sic-f4-provenance-probe-v1', engine, executed: false, operations: 0,
+    ready: Boolean(ready), status: !failure && result && processResult.exitCode === 0 ? 'verified' : 'invalid',
+    provenance, confinement: ready?.confinement ?? null, policies: ready?.policies ?? null,
+    overrides: sources.overrides.map(({ path, sha256, gitBlob }) => ({ path, sha256, gitBlob })),
+    error: failure, wallMs: performance.now() - started, process: { ...processResult, stderr, stdout } };
 }
 
 export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGINE, manifestHash = null, onOperation = null }) {
@@ -51,9 +113,11 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
   const initialPublicHash = sha(observation.frame);
   const episodeId = randomUUID();
   const operations = [], computations = [];
+  const loadedSources = {};
   const usedTickets = new Set();
   let result = null, fatal = null, ready = null;
   let activeMs = 0, computeStart = null, computeType = null, computeRequestEvidence = null;
+  const activeClock = new F4ActiveClock(budget.activeTimeMs);
   let pendingNative = null;
   let timer, idleTimer, terminateTimer;
   let started = performance.now(), readyAt = null;
@@ -66,12 +130,12 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
   });
   child.stdout.on('data', data => { stdout = (stdout + data).slice(-10000); });
   child.stderr.on('data', data => { stderr = (stderr + data).slice(-10000); });
+  const refreshActive = () => { activeMs = activeClock.elapsed(); return activeMs; };
+  const freezeActive = () => { activeMs = activeClock.finish(); };
   const stop = (reason, detail = null) => {
     if (fatal) return;
-    if (computeStart !== null) {
-      activeMs += performance.now() - computeStart;
-      computeStart = null;
-    }
+    freezeActive();
+    computeStart = null;
     fatal = { reason, detail };
     clearTimeout(timer); clearTimeout(idleTimer);
     child.kill('SIGTERM');
@@ -79,7 +143,13 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
   };
   const idle = () => {
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => stop(readyAt === null ? 'startup_timeout' : 'worker_idle_timeout'), 60000);
+    if (readyAt === null) idleTimer = setTimeout(() => stop('startup_timeout'), 60000);
+  };
+  const watchdog = () => {
+    clearTimeout(timer);
+    const remaining = budget.activeTimeMs - refreshActive();
+    if (remaining <= 0) { stop('active_time_budget'); return; }
+    timer = setTimeout(watchdog, Math.max(1, Math.ceil(remaining)));
   };
   const reply = (id, value) => {
     if (child.connected && !fatal) child.send({ kind: 'reply', id, value }, error => { if (error) stop('ipc_error', error.message); });
@@ -90,12 +160,20 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
     if (fatal) return;
     try {
       idle();
+      acceptLoadedSources(sources.manifest, loadedSources, message.sourceUpdates);
+      if (activeClock.startedAt !== null && refreshActive() >= budget.activeTimeMs) { stop('active_time_budget'); return; }
       switch (message.kind) {
         case 'ready':
           assert.equal(ready, null);
+          assert.equal(message.engine, engine);
+          assert.equal(message.executableManifestHash, sources.manifest.manifestHash);
+          assertReadySources(sources.manifest, loadedSources);
           ready = { confinement: message.confinement, policies: message.policies };
-          readyAt = performance.now();
-          reply(message.id, { activeMs });
+          readyAt = activeClock.start();
+          clearTimeout(idleTimer);
+          watchdog();
+          reply(message.id, { observation, budget, activeMs,
+            objective: { id: 'G_official_completion', targetLevels: 1, description: 'Reach the public WIN verdict.' } });
           break;
         case 'compute-start':
           assert.notEqual(readyAt, null);
@@ -114,8 +192,7 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
           computeStart = performance.now();
           computeType = message.requestType;
           computeRequestEvidence = message.requestEvidence;
-          clearTimeout(idleTimer);
-          timer = setTimeout(() => stop('active_time_budget'), Math.max(1, budget.activeTimeMs - activeMs));
+          refreshActive();
           reply(message.id, { activeMs });
           break;
         case 'compute-end': {
@@ -123,9 +200,8 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
           assert.equal(message.requestType, computeType);
           assert.deepEqual(message.requestEvidence, computeRequestEvidence);
           const measuredMs = performance.now() - computeStart;
-          activeMs += measuredMs;
           computeStart = null;
-          clearTimeout(timer);
+          refreshActive();
           computations.push({ type: message.requestType, sequence: message.sequence,
             atOperation: operations.length, requestEvidence: computeRequestEvidence,
             measuredMs, childComputeMs: message.childComputeMs, cumulativeActiveMs: activeMs,
@@ -158,11 +234,12 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
             assert.equal(pendingNative?.snapshot?.[message.method === 'undo' ? 'canUndoAction' : 'canResetLevel'], true);
             if (message.method === 'undo') assert.equal(before.canUndo, true);
           }
+          if (refreshActive() >= budget.activeTimeMs) { stop('active_time_budget'); break; }
           const executionStart = performance.now();
           observation = publicBoard(message.method === 'action' ? world.step(message.action.id, message.action.data)
             : world[message.method]());
           const executionMs = performance.now() - executionStart;
-          activeMs += executionMs;
+          refreshActive();
           const command = message.method === 'action' ? { id: message.action.id, data: message.action.data ?? null }
             : { method: message.method };
           const row = {
@@ -177,6 +254,7 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
           parentReceiptHash = row.receiptHash;
           operations.push(row);
           onOperation?.(row);
+          refreshActive();
           if (activeMs > budget.activeTimeMs) { stop('active_time_budget'); break; }
           reply(message.id, { observation, executionMs, operationCount: operations.length, activeMs });
           break;
@@ -185,6 +263,9 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
           assert.equal(computeStart, null);
           result = message.result;
           assert.equal(result.operations, operations.length);
+          freezeActive();
+          clearTimeout(timer);
+          if (activeMs > budget.activeTimeMs) { stop('active_time_budget'); break; }
           clearTimeout(idleTimer);
           idleTimer = setTimeout(() => stop('worker_exit_timeout'), 5000);
           break;
@@ -195,14 +276,18 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
       }
     } catch (error) { stop('harness_error', { name: error.name, message: error.message, stack: error.stack }); }
   });
-  child.send({ kind: 'bootstrap', engine, overrides: sources.overrides, observation, budget,
-    objective: { id: 'G_official_completion', targetLevels: 1, description: 'Reach the public WIN verdict.' } });
+  child.send({ kind: 'bootstrap', engine, overrides: sources.overrides, sourceManifest: sources.manifest },
+    error => { if (error) stop('ipc_error', error.message); });
   const closed = await new Promise(resolve => {
     child.on('error', error => { stop('child_error', error.message); });
     child.on('close', (exitCode, signal) => resolve({ exitCode, signal }));
   });
   clearTimeout(timer); clearTimeout(idleTimer); clearTimeout(terminateTimer);
+  freezeActive();
   if (!result && !fatal) fatal = { reason: 'worker_exit_without_result', detail: closed };
+  let provenance = null;
+  try { provenance = sourceProvenance(sources, loadedSources); }
+  catch (error) { fatal = { reason: 'source_provenance_mismatch', detail: { message: error.message, stack: error.stack } }; }
   const nativeWon = observation.levelsCompleted === 1 && observation.state === 'WIN';
   const lastAdvance = computations.findLast(row => row.type === 'advance');
   const issuedTotal = operations.filter(row => row.command.id !== undefined).length;
@@ -228,7 +313,8 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
   return {
     schema: 'sic-f4-native-receipt-v1', fixture: fixture.id, episodeId, worldHash, manifestHash,
     engine, engineSourceTree: sources.sourceTree,
-    overrides: sources.overrides.map(({ path, sha256 }) => ({ path, sha256 })),
+    overrides: sources.overrides.map(({ path, sha256, gitBlob }) => ({ path, sha256, gitBlob })),
+    executableManifestHash: sources.manifest.manifestHash, provenance,
     kernelHash, roster: [...roles].sort(), budget,
     executed: readyAt !== null, nativeWon, terminalAcknowledged: acknowledged,
     terminalAcknowledgementEvidence: externalTerminalAcknowledged ? {
@@ -240,11 +326,16 @@ export async function runF4Native({ fixture, budget, engine = F4_PUBLISHED_ENGIN
     won: acknowledged && budgetCompliant,
     operationCount: operations.length, actions: issued.length, recoveryCount: recoveries.length,
     activeMs, nativeActiveMs: result?.nativeActiveMs ?? null,
-    timeConvention: 'parent-monotonic service intervals including IPC + kernel execution; startup, diagnostics and idle excluded; no reset of counters',
+    timeConvention: F4_TIME_CONVENTION,
+    activeClock: { kind: 'continuous_parent_monotonic', firstObservationSentAfterReady: true,
+      startedAfterWorkerLaunchMs: activeClock.startedAt === null ? null : activeClock.startedAt - started,
+      stoppedAfterWorkerLaunchMs: activeClock.stoppedAt === null ? null : activeClock.stoppedAt - started,
+      includesIdleAndDiagnostics: true, excludesOnlyStartupAndPostTerminalVerification: true },
     startupMs: readyAt === null ? performance.now() - started : readyAt - started,
     wallMs: performance.now() - started,
     budgetCompliant,
-    stopReason: fatal?.reason ?? (result?.status === 'error' ? 'native_error' : result?.reason ?? result?.status),
+    stopReason: fatal?.reason ?? (result?.status === 'error' ? 'native_error'
+      : result?.reason ?? (operations.length >= budget.actions && !acknowledged ? 'operation_budget' : result?.status)),
     nativeStatus: result?.status ?? null, nativeMessage: result?.message ?? null,
     error: fatal?.detail ?? null,
     initialPublicHash, finalPublicHash: sha(observation.frame), finalState: observation.state,

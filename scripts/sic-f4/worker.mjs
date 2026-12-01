@@ -2,15 +2,40 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { readFileSync, realpathSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { relative, resolve } from 'node:path';
 
 const root = new URL('../../', import.meta.url);
 const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const sourceSha = text => createHash('sha256').update(text).digest('hex');
+const sourceRoot = resolve(fileURLToPath(root));
+let expectedSources = null;
+const loadedSources = new Map(), sourceUpdates = new Map();
 let nextId = 0;
 const pending = new Map();
-const send = message => new Promise((resolve, reject) => process.send(message, error => error ? reject(error) : resolve()));
+const send = message => {
+  const updates = Object.fromEntries(sourceUpdates);
+  sourceUpdates.clear();
+  return new Promise((resolve, reject) => process.send({ ...message, sourceUpdates: updates }, error => error ? reject(error) : resolve()));
+};
+
+function attest(path, source, via) {
+  assert.ok(expectedSources && Object.hasOwn(expectedSources, path), 'Unidentified loaded source: ' + path);
+  const expected = expectedSources[path];
+  const bytes = typeof source === 'string' ? Buffer.from(source) : Buffer.from(source);
+  const sha256 = sourceSha(bytes);
+  assert.equal(sha256, expected.sha256, 'Loaded bytes differ from the selected engine commit: ' + path);
+  assert.equal(bytes.byteLength, expected.bytes, 'Loaded source size differs: ' + path);
+  assert.equal(createHash('sha1').update('blob ' + bytes.byteLength + '\0').update(bytes).digest('hex'), expected.gitBlob,
+    'Loaded bytes differ from the immutable Git blob: ' + path);
+  const entry = { sha256, bytes: bytes.byteLength, gitBlob: expected.gitBlob, delivery: expected.delivery,
+    via: [...new Set([...(loadedSources.get(path)?.via ?? []), via])].sort() };
+  loadedSources.set(path, entry);
+  sourceUpdates.set(path, entry);
+  return source;
+}
 const rpc = async (kind, data = {}) => {
   const id = ++nextId;
   const result = new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
@@ -40,31 +65,47 @@ globalThis.fetch = () => { throw new Error('F4 worker fetch denied'); };
 globalThis.WebSocket = undefined;
 
 async function main(configuration) {
-  const { observation, budget, overrides = [], engine, objective } = configuration;
-  assert.equal(objective.id, 'G_official_completion');
-  assert.equal(observation.gameCode, 'LAB0');
-  assert.equal(observation.level, 1);
-  assert.equal(observation.levelsCompleted, 0);
-  assert.ok(Number.isSafeInteger(budget.actions) && budget.actions > 0);
-  assert.ok(Number.isSafeInteger(budget.activeTimeMs) && budget.activeTimeMs > 0);
+  const { overrides = [], engine, sourceManifest } = configuration;
+  assert.match(engine, /^[0-9a-f]{40}$/);
+  assert.equal(sourceManifest?.engine, engine);
+  const { manifestHash, ...manifestBody } = sourceManifest;
+  assert.equal(sourceSha(JSON.stringify(manifestBody)), manifestHash, 'Source manifest changed before bootstrap');
+  expectedSources = sourceManifest.files;
+  attest('package.json', readFileSync(new URL('package.json', root)), 'package_read');
   const sources = new Map();
   for (const entry of overrides) {
     assert.equal(entry.path, 'src/sic/observed-actor-composition.ts');
     assert.equal(sourceSha(entry.source), entry.sha256);
+    assert.equal(entry.sha256, expectedSources[entry.path]?.sha256);
+    assert.equal(entry.gitBlob, expectedSources[entry.path]?.gitBlob);
+    assert.equal(expectedSources[entry.path].delivery, 'verified_commit_override');
     sources.set(new URL(entry.path, root).href, entry.source);
   }
+  for (const [path, expected] of Object.entries(expectedSources))
+    assert.equal(sources.has(new URL(path, root).href), expected.delivery === 'verified_commit_override', 'Incomplete override manifest: ' + path);
   registerHooks({
     resolve(specifier, context, next) {
       if (denied(specifier)) throw new Error('F4 worker network module denied');
       return next(specifier, context);
     },
     load(url, context, next) {
+      assert.ok(url.startsWith('file:') || url.startsWith('node:'), 'Module URL is outside the pinned source');
+      if (url.startsWith('node:')) return next(url, context);
+      const file = fileURLToPath(url), path = relative(sourceRoot, file);
+      assert.ok(path !== '..' && !path.startsWith('../') && Object.hasOwn(expectedSources, path), 'Module escaped the source manifest: ' + path);
+      assert.equal(realpathSync(file), resolve(sourceRoot, path), 'Module traverses a symbolic link: ' + path);
       const loaded = next(url, context);
-      return sources.has(url) ? { ...loaded, source: sources.get(url) } : loaded;
+      const selected = sources.has(url) ? { ...loaded, source: sources.get(url) } : loaded;
+      assert.ok(selected.source !== null && selected.source !== undefined, 'Module source cannot be attested: ' + path);
+      attest(path, selected.source, 'module_hook');
+      return selected;
     },
   });
   const base = new URL('reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6/', root);
-  const json = async path => JSON.parse(await readFile(new URL(path, base), 'utf8'));
+  const json = async path => {
+    const url = new URL(path, base);
+    return JSON.parse(attest(relative(sourceRoot, fileURLToPath(url)), await readFile(url), 'policy_read'));
+  };
   const [runtime, browser, serviceModule, recovery, common, strategy, targetTree] = await Promise.all([
     import('../../src/logos-engine/v6-native-runtime.ts'),
     import('../../src/runtime/v6-agent.ts'),
@@ -87,7 +128,21 @@ async function main(configuration) {
   assert.equal(confinement.nodePermissions, true);
   for (const key of ['experimentsReadable', 'manifestReadable', 'generatorReadable', 'filesystemWritable', 'childProcessAllowed', 'workerThreadsAllowed'])
     assert.equal(confinement[key], false, key);
-  await rpc('ready', { engine, confinement, policies: { common: sha(common), strategy: sha(strategy), targetTree: sha(targetTree) } });
+  // The first board is deliberately withheld until imports and source attestation
+  // complete. All subsequent elapsed time belongs to the external episode clock.
+  const activation = await rpc('ready', { engine, executableManifestHash: manifestHash, confinement,
+    policies: { common: sha(common), strategy: sha(strategy), targetTree: sha(targetTree) } });
+  if (activation.provenanceOnly === true) {
+    await send({ kind: 'result', result: { provenanceOnly: true, operations: 0, status: 'provenance_ready', engine } });
+    return;
+  }
+  const { observation, budget, objective } = activation;
+  assert.equal(objective.id, 'G_official_completion');
+  assert.equal(observation.gameCode, 'LAB0');
+  assert.equal(observation.level, 1);
+  assert.equal(observation.levelsCompleted, 0);
+  assert.ok(Number.isSafeInteger(budget.actions) && budget.actions > 0);
+  assert.ok(Number.isSafeInteger(budget.activeTimeMs) && budget.activeTimeMs > 0);
 
   let board = observation;
   let used = 0;

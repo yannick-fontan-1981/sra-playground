@@ -5,7 +5,8 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { originalRuleKernel } from '../sic-source-rule-kernels.mjs';
-import { sha256, replayF4Operations, matchStaticCandidate, validateNativeEnvelope, firstCommandDivergence } from './evidence.mjs';
+import { sha256, replayF4Operations, matchStaticCandidate, validateNativeEnvelope, classifyNativeOutcome, firstCommandDivergence } from './evidence.mjs';
+import { physicalMapIdentity } from './qualification.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const laboratory = 'docs/diagnostics/sic-plan-arbitration/f4';
@@ -14,10 +15,10 @@ const previous = 'df8a2916b4ddf2667bd13c10600a7a3cb2831d4b';
 const archive = 'docs/diagnostics/sic-plan-arbitration/cycle-30-matrice-sources-ss10-ss25.json';
 const frontier = 'docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json';
 const defaultBudget = { actions: 96, activeTimeMs: 85_000,
-  source: 'User F4 initial contract, corroborated by published cycle-51-passage-transmis.md',
-  f1Status: 'No later F1 sheet found; local matched comparison pending F1 ratification',
+  source: 'User consolidated reprise and SIC-COORD-F2-F5-20261130-v1',
+  f1Status: 'Confirmed common budget, local-only execution',
   counted: ['direction', 'reflection', 'selection', 'refusal', 'no_effect', 'undo', 'reset'],
-  clock: 'Host cumulative service-request intervals plus native world execution and recoveries; startup separate; no reset of clock' };
+  clock: 'Continuous host monotonic clock from first observation delivery after ready through terminal result; startup separate; no reset of clock' };
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const json = value => JSON.stringify(value, null, 2) + '\n';
 async function save(path, value) {
@@ -29,8 +30,14 @@ const sourceFiles = async () => (await readdir(join(root, 'scripts/sic-f4')))
 
 async function seal(output, budgetFile) {
   const { generateF4Cases } = await import('./generator.mjs');
-  const cases = generateF4Cases();
-  const budget = budgetFile ? { ...defaultBudget, ...await parse(budgetFile), sourceFile: budgetFile,
+  const generatedCases = generateF4Cases();
+  const selection = budgetFile ? await parse(budgetFile) : {};
+  const { caseIds, ...budgetOverrides } = selection;
+  const cases = caseIds ? generatedCases.filter(fixture => caseIds.includes(fixture.id)) : generatedCases;
+  if (caseIds) assert.equal(cases.length, new Set(caseIds).size, 'Unknown or duplicated selected case');
+  assert.equal(new Set(cases.map(physicalMapIdentity)).size, cases.length,
+    'Select one autonomous episode per physical map; author trace variants are not distinct maps');
+  const budget = budgetFile ? { ...defaultBudget, ...budgetOverrides, sourceFile: budgetFile,
     sourceFileSha256: sha256(await readFile(budgetFile)) } : defaultBudget;
   assert.ok(Number.isSafeInteger(budget.actions) && budget.actions > 0);
   assert.ok(Number.isSafeInteger(budget.activeTimeMs) && budget.activeTimeMs > 0);
@@ -43,15 +50,28 @@ async function seal(output, budgetFile) {
   for (const fixture of cases) assert.deepEqual([...fixture.roster].sort(), ['thief', 'warrior']);
   assert.equal(new Set(cases.map(row => row.id)).size, cases.length);
   execFileSync('git', ['diff', '--quiet', reference, '--', 'src'], { cwd: root });
-  const implementation = await Promise.all((await sourceFiles()).map(async path => ({ path,
+  const implementation = await Promise.all([...(await sourceFiles()), 'scripts/sic-source-rule-kernels.mjs',
+    'scripts/sic-ordered-checkpoints.mjs'].map(async path => ({ path,
     sha256: sha256(await readFile(join(root, path))) })));
   const manifest = {
     schema: 'sic-f4-full-course-v1', campaign: 'F4-20261130', reference,
     comparison: { previous, reference, f4ProductionChange: false,
       sourceTrees: Object.fromEntries([previous, reference].map(engine => [engine,
         execFileSync('git', ['rev-parse', engine + ':src'], { cwd: root, encoding: 'utf8' }).trim()])),
+      engineTrees: Object.fromEntries([previous, reference].map(engine => [engine,
+        execFileSync('git', ['--no-replace-objects', 'rev-parse', engine + '^{tree}'], { cwd: root, encoding: 'utf8' }).trim()])),
       purpose: 'Measure the earlier published engine against the requested published reference on the same new worlds.' },
     baseline: { strictAdjacentPairs: 22, adjacentPairs: 831, completeCourses: 0, targetCourses: 128 },
+    inventory: {
+      generatedAuthorScenarios: generatedCases.length,
+      generatedPhysicalMaps: new Set(generatedCases.map(physicalMapIdentity)).size,
+      generatedDeclaredCompositions: new Set(generatedCases.map(fixture => fixture.meta.compositionId)).size,
+      selectedEpisodes: cases.length,
+      selectedPhysicalMaps: new Set(cases.map(physicalMapIdentity)).size,
+      selectedDeclaredCompositions: new Set(cases.map(fixture => fixture.meta.compositionId)).size,
+      excludedScenarioIds: generatedCases.filter(fixture => !cases.includes(fixture)).map(fixture => fixture.id),
+      qualification: 'Only the corrected resource course and separately qualified terminal compatibility controls enter this freeze.',
+    },
     budget, implementation,
     ruleKernel: { path: 'experiments/sinking-star-ss10/src/core.ts', sha256: digest,
       importIsolation: 'Standalone core only; no official level definitions, author paths or solutions loaded' },
@@ -72,7 +92,7 @@ async function seal(output, budgetFile) {
       localPairs: 'Signature witnesses are separate from whole-course compatibility and from official transfer',
       sourceCertificate: 'Static inventory is not exhaustive and matchedSicLevelCertificate remains absent',
     },
-    cases: cases.map(fixture => ({ ...fixture, specSha256: sha256(fixture.spec) })),
+    cases: cases.map(fixture => ({ ...fixture, physicalMapSha256: physicalMapIdentity(fixture), specSha256: sha256(fixture.spec) })),
   };
   await save(output, manifest);
   console.log(json({ manifest: output, sha256: sha256(json(manifest)), cases: cases.length, budget }));
@@ -118,6 +138,8 @@ async function native(manifestPath, id, arm, output) {
   const fixture = manifest.cases.find(row => row.id === id);
   assert.ok(fixture, 'Unknown predeclared fixture');
   assert.ok(arm === 'previous' || arm === 'reference', 'Use a predeclared comparison arm');
+  try { await readFile(output); throw new Error('Refusing to overwrite an existing receipt: ' + output); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
   const { runF4Native } = await import('./runner.mjs');
   const receipt = await runF4Native({ fixture, budget: manifest.budget, engine: manifest.comparison[arm], manifestHash });
   await save(output, receipt);
@@ -126,11 +148,37 @@ async function native(manifestPath, id, arm, output) {
 }
 
 async function campaign(manifestPath, outputDirectory) {
-  const { manifest } = await loadManifest(manifestPath);
+  const { manifest, manifestHash } = await loadManifest(manifestPath);
   await mkdir(outputDirectory, { recursive: true });
+  const { core, Session } = await originalRuleKernel(10);
+  const processPath = join(outputDirectory, 'campaign-process.json');
+  const processState = { schema: 'sic-f4-campaign-process-v1', pid: process.pid,
+    manifestPath, manifestHash, startedAt: new Date().toISOString(), status: 'running', completed: [], current: null };
+  await save(processPath, processState);
   // Serial worlds and arms: no competition for CPU during a budgeted measurement.
-  for (const fixture of manifest.cases) for (const arm of ['previous', 'reference'])
-    await native(manifestPath, fixture.id, arm, join(outputDirectory, `${fixture.id}.${arm}.json`));
+  try {
+    for (const fixture of manifest.cases) for (const arm of ['previous', 'reference']) {
+      const output = join(outputDirectory, `${fixture.id}.${arm}.json`);
+      processState.current = { fixture: fixture.id, arm, engine: manifest.comparison[arm], output, startedAt: new Date().toISOString() };
+      await save(processPath, processState);
+      let existing;
+      try { existing = await parse(output); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+      if (existing) {
+        const replay = replayF4Operations(core, Session, fixture, existing.operations);
+        const envelope = validateNativeEnvelope(manifest, fixture, existing, replay, manifestHash);
+        assert.equal(existing.engine, manifest.comparison[arm]);
+        assert.equal(envelope.valid, true, 'Existing receipt is not qualified; preserve it and investigate before a new attempt');
+        console.log(json({ fixture: fixture.id, arm, resumed: 'existing_verified_receipt_no_rerun' }));
+      } else await native(manifestPath, fixture.id, arm, output);
+      processState.completed.push({ fixture: fixture.id, arm, output, sha256: sha256(await readFile(output)) });
+      processState.current = null;
+      await save(processPath, processState);
+    }
+    processState.status = 'completed';
+  } catch (error) {
+    processState.status = 'stopped_on_error'; processState.error = { name: error.name, message: error.message };
+    throw error;
+  } finally { processState.finishedAt = new Date().toISOString(); await save(processPath, processState); }
 }
 
 async function summarize(manifestPath, directory, physicalPath, output) {
@@ -152,28 +200,43 @@ async function summarize(manifestPath, directory, physicalPath, output) {
         arms[arm] = { status: 'non exécuté', reason: 'No replay receipt is available' };
         continue;
       }
+      assert.equal(receipt.engine, manifest.comparison[arm], 'Receipt belongs to the other comparison arm');
       raw[arm] = receipt;
       const replay = replayF4Operations(core, Session, fixture, receipt.operations);
       const envelope = validateNativeEnvelope(manifest, fixture, receipt, replay, manifestHash);
+      const outcome = classifyNativeOutcome(receipt, envelope);
       const course = evaluateF4Trajectory(core, fixture, receipt.operations.map(operation => operation.command ?? operation));
       const staticMatching = matchStaticCandidate(manifest.candidate, replay, fixture.id + '/' + arm);
       arms[arm] = { status: 'executed', receipt: receiptPath, receiptSha256: sha256(await readFile(receiptPath)),
-        engine: receipt.engine, envelope, nativeWon: receipt.nativeWon, terminalAcknowledged: receipt.terminalAcknowledged,
+        engine: receipt.engine, envelope, outcome, nativeWon: receipt.nativeWon, terminalAcknowledged: receipt.terminalAcknowledged,
         operationCount: receipt.operationCount, activeMs: receipt.activeMs, stopReason: receipt.stopReason,
         course, staticMatching, independentlyReplayedChainHead: replay.chainHead,
         divergenceFromAuthor: firstCommandDivergence(authored.proof.authorOperations ?? [], receipt.operations) };
     }
+    const commandDivergence = raw.previous && raw.reference ? firstCommandDivergence(raw.previous.operations, raw.reference.operations) : null;
+    const stopDivergence = raw.previous && raw.reference && raw.previous.stopReason !== raw.reference.stopReason
+      ? { operation: Math.min(raw.previous.operationCount, raw.reference.operationCount) + 1,
+        kind: 'native_stop', previousReason: raw.previous.stopReason, referenceReason: raw.reference.stopReason } : null;
     cases.push({ id: fixture.id, variant: fixture.variant, arms,
-      firstCommandDivergence: raw.previous && raw.reference ? firstCommandDivergence(raw.previous.operations, raw.reference.operations) : null,
+      firstCommandDivergence: commandDivergence,
+      firstDecisionOrStopDivergence: commandDivergence ? { ...commandDivergence, kind: 'executed_command',
+        previousPlan: raw.previous.operations[commandDivergence.operation - 1]?.authority?.plan ?? null,
+        referencePlan: raw.reference.operations[commandDivergence.operation - 1]?.authority?.plan ?? null,
+        previousReturn: raw.previous.operations[commandDivergence.operation - 1]?.publicFeedback ?? null,
+        referenceReturn: raw.reference.operations[commandDivergence.operation - 1]?.publicFeedback ?? null,
+        previousStopReason: raw.previous.stopReason, referenceStopReason: raw.reference.stopReason } : stopDivergence,
       physicalWin: authored.independentlyReplayed.nativeWon });
   }
   const counts = arm => ({ executed: cases.filter(row => row.arms[arm].status === 'executed').length,
+    qualified: cases.filter(row => row.arms[arm].outcome?.qualified).length,
+    unqualified: cases.filter(row => row.arms[arm].status === 'executed' && !row.arms[arm].outcome?.qualified).length,
     nativeWinsWithinBudget: cases.filter(row => row.arms[arm].envelope?.nativeWinInBudget).length,
     fullStaticSequenceMatches: cases.filter(row => row.arms[arm].envelope?.nativeWinInBudget && row.arms[arm].staticMatching.complete).length });
-  const gain = cases.filter(row => !row.arms.previous.envelope?.nativeWinInBudget && row.arms.reference.envelope?.nativeWinInBudget).map(row => row.id);
-  const loss = cases.filter(row => row.arms.previous.envelope?.nativeWinInBudget && !row.arms.reference.envelope?.nativeWinInBudget).map(row => row.id);
+  const paired = cases.filter(row => row.arms.previous.outcome?.qualified && row.arms.reference.outcome?.qualified);
+  const gain = paired.filter(row => row.arms.previous.outcome.kind !== 'win' && row.arms.reference.outcome.kind === 'win').map(row => row.id);
+  const loss = paired.filter(row => row.arms.previous.outcome.kind === 'win' && row.arms.reference.outcome.kind !== 'win').map(row => row.id);
   const summary = { schema: 'sic-f4-summary-v1', manifestHash, comparison: manifest.comparison, budget: manifest.budget,
-    counts: { previous: counts('previous'), reference: counts('reference') }, gains: gain, losses: loss,
+    counts: { previous: counts('previous'), reference: counts('reference'), qualifiedComparisons: paired.length }, gains: gain, losses: loss,
     cases, officialExecutions: 0, officialTransferAttested: false,
     baselineUnchangedWithoutIntegration: manifest.baseline };
   await save(output, summary);

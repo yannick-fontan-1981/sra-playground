@@ -1,5 +1,5 @@
 /** F4 author-side generator. No archived map, solution, or production policy is imported. */
-export const F4_GENERATOR_VERSION = 'f4-native-dependency-courses-v1';
+export const F4_GENERATOR_VERSION = 'f4-native-dependency-courses-v2';
 
 const point = (x, y) => ({ x, y });
 const move = (id, count = 1) => Array.from({ length: count }, () => ({ id }));
@@ -21,7 +21,8 @@ function resourceFirst(id, spare = false) {
       ...common(id),
       rows: paint(12, 9,
         [[3, 2, 7], [4, spare ? 2 : 3, 5], [4, 7, 7], [5, spare ? 2 : 3, 5], [5, 7, 7], [6, 3, 10]],
-        [[3, 3, 'W'], [4, 3, 'o'], [4, 4, 'T'], [6, 3, '~'], [9, 6, 'g'], [10, 6, 'g'], ...(spare ? [[3, 4, 'o']] : [])]),
+        [[3, 3, 'W'], [4, 3, 'o'], [4, 4, 'T'], [6, 3, '~'], [9, 6, 'g'], [10, 6, 'g'],
+          ...(spare ? [[3, 4, 'o']] : [[3, 4, '#'], [3, 5, '#']])]),
       circuits: [
         { id: 'source', buttons: [sourcePlate], color: 10 },
         { id: 'destination', buttons: [finalPlate], color: 15 },
@@ -33,6 +34,7 @@ function resourceFirst(id, spare = false) {
     },
     meta: {
       order: 'resource_then_access', sourcePlate, finalPlate,
+      compositionId: spare ? 'cargo_replacement_and_terminal_access' : 'prepared_access_cargo_and_terminal_access',
       accessGate: point(5, 4), terminalGate: point(8, 6), trapWater: point(6, 3),
       resources: [{ id: 'cargo', at: point(4, 3) }, ...(spare ? [{ id: 'replacement', at: point(3, 4) }] : [])],
       transmission: 'thief_pull_then_native_piston', accessConsumer: 'thief',
@@ -71,6 +73,7 @@ function accessFirst(id) {
     },
     meta: {
       order: 'held_access_then_resource', sourcePlate, finalPlate,
+      compositionId: 'actor_held_access_cargo_and_terminal_access',
       accessGate: point(5, 4), terminalGate: point(8, 6), trapWater: point(5, 7),
       resources: [{ id: 'cargo', at: point(5, 5) }],
       transmission: 'thief_holds_access_for_warrior_push', accessConsumer: 'warrior',
@@ -106,6 +109,7 @@ function contrast(id, impossible) {
     roster: ['thief', 'warrior'], kind: 'compatibility_control',
     meta: {
       expectedPhysicalWin: !impossible,
+      compositionId: 'held_access_and_terminal_compatibility',
       order: 'hold_cross_release', resources: [], allowedResourceIds: [],
       sourcePlate: point(2, 3), accessGate: point(4, 2), terminalGate: point(4, 2),
       accessConsumer: 'warrior',

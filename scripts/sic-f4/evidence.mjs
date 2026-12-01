@@ -166,6 +166,28 @@ export function validateNativeEnvelope(manifest, fixture, receipt, replay, manif
   require(JSON.stringify(receipt.budget) === JSON.stringify(manifest.budget), 'budget_identity');
   require(receipt.engine === manifest.comparison.reference || receipt.engine === manifest.comparison.previous, 'engine_identity');
   if (manifest.comparison.sourceTrees) require(receipt.engineSourceTree === manifest.comparison.sourceTrees[receipt.engine], 'engine_tree');
+  const provenance = receipt.provenance;
+  require(provenance?.verified === true && provenance.before?.verified === true
+    && provenance.after?.verified === true, 'exact_executable_provenance');
+  require(provenance?.manifest?.engine === receipt.engine
+    && provenance?.loaded?.exactEngine === receipt.engine, 'loaded_engine_identity');
+  require(provenance?.manifest?.engineSourceTree === receipt.engineSourceTree, 'loaded_source_tree');
+  if (manifest.comparison.engineTrees) require(provenance?.manifest?.engineTree === manifest.comparison.engineTrees[receipt.engine], 'loaded_commit_tree');
+  if (provenance?.manifest) {
+    const { manifestHash: expected, ...body } = provenance.manifest;
+    require(sha256(body) === expected && receipt.executableManifestHash === expected, 'executable_manifest_integrity');
+    require(provenance.before?.manifestHash === expected && provenance.after?.manifestHash === expected
+      && provenance.loaded?.executableManifestHash === expected, 'provenance_snapshot_binding');
+    const loaded = Object.entries(provenance.loaded?.files ?? {});
+    require(loaded.length > 0 && loaded.length === provenance.loaded?.loadedFileCount, 'loaded_inventory');
+    for (const [path, entry] of loaded) {
+      const expectedFile = provenance.manifest.files?.[path];
+      require(expectedFile && entry.sha256 === expectedFile.sha256 && entry.gitBlob === expectedFile.gitBlob
+        && entry.bytes === expectedFile.bytes, 'loaded_bytes:' + path);
+    }
+  }
+  require(receipt.activeClock?.kind === 'continuous_parent_monotonic'
+    && receipt.activeClock.firstObservationSentAfterReady === true, 'common_active_clock');
   require(receipt.operationCount === receipt.operations.length && receipt.operationCount === replay.operationCount, 'operation_accounting');
   require(receipt.operationCount <= manifest.budget.actions, 'operation_budget');
   const withinActiveBudget = Number.isFinite(receipt.activeMs) && receipt.activeMs >= 0 && receipt.activeMs <= manifest.budget.activeTimeMs;
@@ -220,6 +242,30 @@ export function validateNativeEnvelope(manifest, fixture, receipt, replay, manif
   return { valid: reasons.length === 0, reasons, withinActiveBudget,
     evidenceScope: 'Host receipts from a trusted pinned worker, with replayed physics; hashes are integrity checks, not an external execution signature.',
     nativeWinInBudget: reasons.length === 0 && replay.nativeWon && withinActiveBudget && receipt.terminalAcknowledged === true };
+}
+
+/** A known ceiling is a bounded non-win; an incident is never a comparison loss. */
+export function classifyNativeOutcome(receipt, envelope) {
+  const result = (kind, qualified, reason, censored = false) => ({ kind, qualified, reason,
+    nativeStopReason: receipt.stopReason ?? null, scientificCensoring: censored,
+    impossibilityEstablished: false });
+  if (!envelope.valid) return result('unqualified', false, 'invalid_receipt');
+  if (envelope.nativeWinInBudget) return result('win', true, 'native_win_within_budget');
+  if (receipt.stopReason === 'active_time_budget' && receipt.activeMs >= receipt.budget.activeTimeMs)
+    return result('non_win', true, 'active_time_ceiling', true);
+  const nativeCeilings = ['session_action_budget', 'level_action_budget', 'level_active_time_budget'];
+  if (nativeCeilings.includes(receipt.stopReason)) return result('non_win', true, 'native_budget_ceiling', true);
+  if (receipt.operationCount === receipt.budget.actions && receipt.process?.exitCode === 0
+    && !receipt.error && !['error', null].includes(receipt.nativeStatus))
+    return result('non_win', true, 'operation_ceiling', true);
+  if (receipt.finalState === 'GAME_OVER' && receipt.process?.exitCode === 0 && !receipt.error)
+    return result('non_win', true, 'native_game_over');
+  const nativeStops = receipt.computations?.filter(row => row.result?.kind === 'stopped') ?? [];
+  if (receipt.process?.exitCode === 0 && !receipt.error && typeof receipt.stopReason === 'string'
+    && nativeStops.some(row => row.result.reason === receipt.stopReason)
+    && !['error', 'not_initialized'].includes(receipt.stopReason))
+    return result('non_win', true, 'documented_native_abstention');
+  return result('unqualified', false, 'unknown_stop_or_execution_incident');
 }
 
 export function firstCommandDivergence(first, second) {
