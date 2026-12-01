@@ -1,8 +1,8 @@
 {
   "schema": "sic-reprise-root-checkpoint-v3",
-  "updated_at": "2026-12-01T04:42:16.983699+00:00",
+  "updated_at": "2026-12-01T04:53:05.358500+00:00",
   "canonical_registry": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
-  "registry_sha256": "4a31ccce2699ef39da12c459910a6d58b5ee5bfe3c05558c8b420d28ac8d899c",
+  "registry_sha256": "7b5a913776c2745e6bed20daad09625f21e884a1e3a3488c9983a9500f4a4434",
   "phase02_status": "complete",
   "phase02_manifest": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
@@ -16,13 +16,13 @@
   },
   "phase03_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/CHECKPOINT.json",
   "native_processes_running": false,
-  "next_action": "Qualify F2 service progress and continuation; qualify SS06 material/support identity; qualify F4 gate-to-load effect in isolated components.",
+  "next_action": "Repair resource regression at first changed command12 while preserving courseWIN94; SS06 and F2 continuation patches remain isolated.",
   "publication": {
     "authorized_checkpoint_branch": "coordination/sic-reprise-20261130",
-    "push_status": "previous_checkpoint_verified_next_condition_checkpoint_prepared",
+    "push_status": "condition_checkpoint_verified",
     "main_merge": false,
     "site_deployment": false,
-    "last_confirmed_remote_commit": "8caa2bf63f17250e2b8c9320d954e984749e7017"
+    "last_confirmed_remote_commit": "dccc07cdca69eb4cfa32b9e37f1400cbb1c6408a"
   },
   "official_levels_read": 0,
   "private_reserve_read": false,
@@ -152,5 +152,11 @@
     "strictPairs": 2,
     "completeSignatureChains": 0,
     "independentWholeCourseTransfers": 0
+  },
+  "load_first_native_session": 23145,
+  "phase04_load_first_summary": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-source-paired-summary.json",
+    "sha256": "fe7e68feb2c45592ff31a7b324836944eb49e8d5b1c0d29aeb4e5ee01482ea77",
+    "bytes": 261597
   }
 }

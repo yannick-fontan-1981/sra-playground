@@ -1,9 +1,9 @@
 {
   "schema": "sic-phase04-checkpoint-v1",
-  "updated_at": "2026-12-01T04:42:16.983699+00:00",
+  "updated_at": "2026-12-01T04:53:05.358500+00:00",
   "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
   "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
-  "status": "condition_five_case_complete_components_under_development",
+  "status": "course_native_win_qualified_mandatory_resource_regression",
   "condition_service": {
     "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
     "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
@@ -91,5 +91,54 @@
     "Freeze a single integrated engine SHA and replay all41 public cases with the same96operations/85000ms.",
     "Run the historical continuity gate with its original per-level ceilings; preserve all20 public mandatory wins."
   ],
-  "native_processes_running": false
+  "native_processes_running": false,
+  "load_first_native": {
+    "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+    "manifest": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-manifest.json",
+    "sha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+    "status": "completed_qualified",
+    "cases": 3,
+    "budget": {
+      "operations": 96,
+      "activeMs": 85000
+    },
+    "contractsPassed": 59,
+    "strictTypecheckPassed": true,
+    "nativeWins": null,
+    "session": 23145,
+    "rawWins": 2,
+    "mandatoryLosses": [
+      "f4-resource-first-public-refusal"
+    ],
+    "summary": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-source-paired-summary.json",
+      "sha256": "fe7e68feb2c45592ff31a7b324836944eb49e8d5b1c0d29aeb4e5ee01482ea77",
+      "bytes": 261597
+    },
+    "counts": {
+      "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+      "uniqueReceiptCount": 3,
+      "verifiedReceipts": 3,
+      "qualified": 3,
+      "unqualified": 0,
+      "autonomousVictories": 2,
+      "boundedNonWins": 1,
+      "ceilings": 1,
+      "strictPairs": 7,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    },
+    "gains": [
+      "f4-three-circuit-hydraulic-handoff-v2"
+    ],
+    "losses": [
+      "f4-resource-first-public-refusal"
+    ],
+    "promotion": "blocked",
+    "newPendingPairs": [
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+      "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
+    ]
+  },
+  "next_action": "Repair resource regression at first changed command12 while preserving courseWIN94; SS06 and F2 continuation patches remain isolated."
 }

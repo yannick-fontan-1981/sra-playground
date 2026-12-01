@@ -2,7 +2,7 @@
 
 Branche de sauvegarde : `coordination/sic-reprise-20261130`.
 
-**Dernier jalon : service de condition `9047d1f3…` mesuré sur cinq cartes à budget égal : une victoire conservée, quatre plafonds, aucun gain ni perte.** Le service dégage physiquement le passage, mais le moteur interrompt ensuite ce progrès reconnu comme un cycle. Le meilleur candidat mesuré sur les 41 cartes reste l’union `0698339c…` : 20 victoires contre 18, deux gains, aucune perte et aucun incident. La couverture complète n’est pas atteinte.
+**Dernier jalon : le parcours synthétique F4 à trois circuits est gagné par SIC en94opérations et23,47secondes actives sur `37795cf9…`. Le même SHA perd toutefois le témoin ressource obligatoire : WIN69 devient non-gagné96. Sa promotion est bloquée.** Le meilleur candidat intégralement mesuré sur les41cartes reste U`0698339c…` avec20victoires, sans perte dans ce corpus. La chaîne complète de signatures et le transfert indépendant restent non attestés.
 
 Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
 
@@ -19,7 +19,25 @@ Ce document est mis à jour à chaque jalon, avec le registre et les preuves pub
 - SIC reçoit les pixels et observations publics, les commandes disponibles et l'objectif. Les cartes, scénarios d'auteur, signatures et verdicts attendus restent dans l'évaluateur.
 - La réserve F5 reste privée. Son verdict indépendant est **non exécuté**. Les preuves publiques ne sont pas renommées en preuves aveugles.
 
-## Jalon phase04 : cinq reçus natifs, service acquis et continuation manquante
+## Nouveau parcours synthétique gagné, régression obligatoire à corriger
+
+Le SHA exact `37795cf9a02c94d664245ebab62110201bc8dab9` réunit le service9047 et le prototype de charge05033. Quatre conflits ont été résolus en gardant les deux gardes, les deux observateurs publics et les services de continuation. **59contrats communs et le contrôle TypeScript ciblé passent**. Les781fichiers effectivement chargés ont été vérifiés contre les objets Git ; la référenceU en charge779. Le manifeste `4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0` a figé les trois cartes avant leur exécution. Les trois reçus sont terminés et qualifiés, avec96opérations et85000ms continues dans chaque bras.
+
+| Carte déjà présente dans le corpus | U0698339c | Union37795cf9 | Verdict à budget égal |
+|---|---:|---:|---|
+| Parcours à trois circuits | Non-gagné96 | **WIN94 /23,47s** | Un gain |
+| Ressource, maintien et refus public | WIN69 | Non-gagné96 /26,58s | **Une perte obligatoire** |
+| Compatibilité du maintien terminal | WIN18 | WIN18 /4,11s | Victoire conservée |
+
+Le gain provient d'une composition d'effets de charge acquis par acteur, d'une libération interrogée alors que les acteurs ont quitté le passage, puis d'une révision du plan après deux prévisions de pair réfutées. Le premier geste différent du parcours est61 ; les soixante premiers gestes sont ceux deU. La charge est préparée72, le passage franchi73, le pair dégagé75 et la libération77 produit le déplacement vers le contrôle d'arrivée. Les prévisions82/83 restent réfutées dans les preuves ; leur présence ne valide aucun modèle général de traction des pairs.
+
+La perte du témoin ressource commence plus tôt : à12, une nouvelle préparation de charge remplace la sélection pour la composition de pression. C'est le prochain défaut à isoler. La victoire synthétique du parcours ne l'annule pas. Les18autres contrôles gagnants deU restent non sélectionnés sur ceSHA ; la coexistence de ces changements n'est pas créditée.
+
+Le panneau propre de ce sous-ensemble contient **7paires strictes**, dont quatre absentes du panneauU : `SS10/2/1`, `SS10/4/2`, `SS10/7/3`, `SS10/7/4`. Deux sont déjà historiques ; seules `SS10/2/1` et `SS10/7/4` s'ajoutent aux propositions nouvelles, qui passent de4à6clés dédupliquées en attenteF5. **Le crédit historique reste22/831.** Le parcours gagnant atteste les paires3et4 deSS10N7, mais pas sa chaîne complète : le premier maillon strict de préparation ancrée au départ manque encore. Cela reste distinct du succès fonctionnel de la carte synthétique. Le compteur de chaînes autonomes complètes et celui des transferts indépendants restent chacun0/128.
+
+[Comparaison qualifiée](phase04-load-first-summary.json) — [bundle de l'union37795](sic-load-condition-37795cf9.bundle) — [archive publique](SIC-reprise-first-course-native-public.tar.xz). Les reçus et les compteurs de ceSHA sont conservés même si la prochaine correction change la trajectoire. Session23145 terminée ; aucune relance nécessaire.
+
+## Jalon précédent : cinq reçus natifs, service acquis et continuation manquante
 
 Le candidat isolé `9047d1f3f9267660bee2f0f99c7ca236d3e75685` ajoute un service public de maintien entre familles. Le manifeste figé `84720136abf613227d9384ad9e5d030d10c1aa68cee47a3faa50021b94f2c3de` sélectionne cinq cartes déjà présentes dans U : F2-02-T0-B, F2-02-T1-B, F2-02-T0-A, F2-03-T0-B et le contrôle F4 ressource. Les cinq nouveaux reçus sont qualifiés, confrontés aux reçus U sous leur sceau d'origine, avec les mêmes 96 opérations / 85 secondes actives. Ce lot n'ajoute aucune carte ni composition physique au corpus.
 
@@ -113,7 +131,7 @@ Le manifeste `phase02/integration/local-evidence/phase02-manifest.json` porte l'
 
 Les 10 clés de l'ancien panneau `0210bdb34ff6f7273a72f8c110a31f47752c2bea` ont désormais leurs propres reçus sur **657157bb**. Elles ont également été retrouvées dans les trajectoires gagnantes du candidat. L'ancien panneau reste archivé avec sa provenance d'origine.
 
-Le crédit historique de coordination reste **22 paires sur 831**. Quatre clés nouvelles sont observées localement et attendent le reçu indépendant exigé par le protocole : `SS10/1/6`, `SS10/1/7`, `SS10/5/2`, `SS23/4/2`. Cette dernière apparaît déjà sur la référence publiée ; les trois premières apparaissent grâce aux nouvelles victoires F4 du candidat. La déduplication inclut toujours l'empreinte du registre statique, le jeu, le niveau et le numéro de paire.
+Le crédit historique de coordination reste **22 paires sur 831**. À ce jalon antérieur, quatre clés nouvelles étaient observées localement et attendaient le reçu indépendant exigé par le protocole : `SS10/1/6`, `SS10/1/7`, `SS10/5/2`, `SS23/4/2`. Cette dernière apparaît déjà sur la référence publiée ; les trois premières apparaissent grâce aux nouvelles victoires F4 du candidat. La déduplication inclut toujours l'empreinte du registre statique, le jeu, le niveau et le numéro de paire.
 
 ### F4 : deux gains, parcours à trois circuits encore ouvert
 
@@ -168,7 +186,7 @@ L'archive contient les reçus complets, les manifestes figés, les scripts publi
 2. Récupérer cette branche avec un checkout sparse. Conserver la liste d'accès public fournie dans l'archive. Ne pas matérialiser les fichiers de niveaux SS10–SS25 ; les cinq fichiers `core.ts` autorisés sont suffisants pour les arènes publiques.
 3. Extraire l'archive dans un répertoire de travail. Importer le bundle Git après avoir récupéré son prérequis publié : il contient le moteur exact e6308bba et le harnais. Les dépendances suivent `package-lock.json`.
 4. La campagne phase02 est **terminée** : ses processus indiquent `completed` ou `receipt_saved`. Vérifier les reçus existants avant toute relance. Un journal interrompu ne vaut pas reçu de victoire ; aucun reçu terminé ne doit être écrasé.
-5. Les cinq épisodes condition9047 sont terminés, comme les campagnes ci-dessous ; vérifier les processus et les reçus, puis travailler les composants phase04 avant de figer une nouvelle union. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. La mesure isolée Undo est terminée ; la campagne union0698339c est terminée et vérifiée. Contrôler le processus de continuité avant toute relance. Tout nouveau contrôle gagnant est à préserver.
+5. Les trois épisodes37795 sont terminés : conserver WIN94 et la perte du témoin ressource ; corriger cette régression avant promotion. Les cinq épisodes condition9047 sont terminés, comme les campagnes ci-dessous ; vérifier les processus et les reçus, puis travailler les composants phase04 avant de figer une nouvelle union. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. La mesure isolée Undo est terminée ; la campagne union0698339c est terminée et vérifiée. Contrôler le processus de continuité avant toute relance. Tout nouveau contrôle gagnant est à préserver.
 6. Recalculer les panneaux à partir des reçus du SHA effectivement exécuté. Un témoin d'auteur, une victoire autonome, une paire locale, une chaîne complète et un transfert indépendant restent cinq mesures séparées.
 7. Mettre à jour ce document, le registre et l'archive après chaque jalon, committer et pousser sur cette branche de sauvegarde.
 

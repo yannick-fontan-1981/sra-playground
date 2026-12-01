@@ -2254,6 +2254,260 @@
       "new_historical_pair_credit": 0,
       "new_complete_signature_chains": 0,
       "new_independent_whole_course_transfer_credit": 0
+    },
+    {
+      "id": "phase04-load-condition-first-native",
+      "candidate": "37795cf9a02c94d664245ebab62110201bc8dab9",
+      "reference": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-source-paired-summary.json",
+        "sha256": "fe7e68feb2c45592ff31a7b324836944eb49e8d5b1c0d29aeb4e5ee01482ea77",
+        "bytes": 261597
+      },
+      "budget": {
+        "actions": 96,
+        "activeTimeMs": 85000
+      },
+      "sharedSubset": {
+        "cases": 3,
+        "referenceWins": 2,
+        "candidateWins": 2
+      },
+      "newCandidateEpisodes": 3,
+      "gains": [
+        "f4-three-circuit-hydraulic-handoff-v2"
+      ],
+      "losses": [
+        "f4-resource-first-public-refusal"
+      ],
+      "incidents": [],
+      "candidateCounts": {
+        "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+        "uniqueReceiptCount": 3,
+        "verifiedReceipts": 3,
+        "qualified": 3,
+        "unqualified": 0,
+        "autonomousVictories": 2,
+        "boundedNonWins": 1,
+        "ceilings": 1,
+        "strictPairs": 7,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      },
+      "mandatoryControls": {
+        "explicit": [
+          "f4-local-pairs-compatible",
+          "f4-resource-first-public-refusal",
+          "quartet-handoff-23",
+          "quartet-handoff-24",
+          "quartet-handoff-25",
+          "quartet-handoff-23-elbow",
+          "quartet-handoff-24-elbow",
+          "cargo-on-exit",
+          "dual-circuit-visible-gate",
+          "epistemic-same-glyph-receiver:0:identity:0",
+          "f3-goal-control-0-s0-identity",
+          "f3-goal-control-1-s0-identity",
+          "F2-04-T0-B",
+          "F2-05-T0-B",
+          "F2-04-T1-B",
+          "F2-05-T1-B",
+          "f3-actor-chain-0-s0-identity",
+          "f3-actor-chain-1-s0-identity",
+          "epistemic-reaction-refutes-generalization:0:identity:0",
+          "epistemic-reaction-refutes-generalization:0:identity:1"
+        ],
+        "referenceWins": [
+          "f4-local-pairs-compatible",
+          "f4-resource-first-public-refusal",
+          "quartet-handoff-23",
+          "quartet-handoff-24",
+          "quartet-handoff-25",
+          "quartet-handoff-23-elbow",
+          "quartet-handoff-24-elbow",
+          "cargo-on-exit",
+          "dual-circuit-visible-gate",
+          "epistemic-same-glyph-receiver:0:identity:0",
+          "f3-goal-control-0-s0-identity",
+          "f3-goal-control-1-s0-identity",
+          "F2-04-T0-B",
+          "F2-05-T0-B",
+          "F2-04-T1-B",
+          "F2-05-T1-B",
+          "f3-actor-chain-0-s0-identity",
+          "f3-actor-chain-1-s0-identity",
+          "epistemic-reaction-refutes-generalization:0:identity:0",
+          "epistemic-reaction-refutes-generalization:0:identity:1"
+        ],
+        "failed": [
+          {
+            "id": "f4-resource-first-public-refusal",
+            "lostReferenceWin": true,
+            "explicit": true
+          }
+        ],
+        "unverified": [
+          {
+            "id": "quartet-handoff-23",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "quartet-handoff-24",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "quartet-handoff-25",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "quartet-handoff-23-elbow",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "quartet-handoff-24-elbow",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "cargo-on-exit",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "dual-circuit-visible-gate",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "epistemic-same-glyph-receiver:0:identity:0",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "f3-goal-control-0-s0-identity",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "f3-goal-control-1-s0-identity",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "F2-04-T0-B",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "F2-05-T0-B",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "F2-04-T1-B",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "F2-05-T1-B",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "f3-actor-chain-0-s0-identity",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "f3-actor-chain-1-s0-identity",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "epistemic-reaction-refutes-generalization:0:identity:0",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          },
+          {
+            "id": "epistemic-reaction-refutes-generalization:0:identity:1",
+            "referenceStatus": "executed",
+            "candidateStatus": "not_selected",
+            "incompatible": true,
+            "referenceWin": true,
+            "explicit": true
+          }
+        ]
+      },
+      "promotion": "blocked_mandatory_loss",
+      "compositionNewlyWon": "Existing three-circuit map combining acquired load effects, a public gate-to-load inquiry, retained conditions and replanning after contradictions. New physical maps:0.",
+      "firstChangedExecutedCommand": {
+        "course": 61,
+        "resourceRegression": 12
+      },
+      "opaqueNativePlanIdentifierDifferenceAtOperation1IsNotAChangedCommand": true,
+      "newLocalPendingPairKeys": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
+      ],
+      "newHistoricalCredits": 0,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0,
+      "firstMissingStrictCourseLink": "SS10N7 initial anchored preparation signature still absent; native course win does not establish the complete static signature chain or official transfer."
     }
   ],
   "course_signature_evidence": [],
@@ -2434,7 +2688,7 @@
     "new_autonomous_wins": 0,
     "new_pair_credit": 0,
     "new_course_credit": 0,
-    "next_action": "Qualify F2 service progress and continuation; qualify SS06 material/support identity; qualify F4 gate-to-load effect in isolated components.",
+    "next_action": "Repair resource regression at first changed command12 while preserving courseWIN94; SS06 and F2 continuation patches remain isolated.",
     "F4_corrected_physical_qualification": {
       "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/f4/local-evidence/reprise-01/f4-corrected-qualification.json",
       "author_win_operations": 21,
@@ -2550,7 +2804,7 @@
       "last_confirmed_remote_commit": "8caa2bf63f17250e2b8c9320d954e984749e7017"
     }
   },
-  "updated_at": "2026-12-01T04:42:16.983699+00:00",
+  "updated_at": "2026-12-01T04:53:05.358500+00:00",
   "source_registry_location": {
     "commit": "ee8eb680949bb024711566c86ade40de8ecd4e34",
     "branch": "coordination/sic-f2-f5-20261130",
@@ -9069,12 +9323,287 @@
       "newPairKeysComparedWithU": [],
       "mandatoryWinsStillUnverifiedOnThisSHA": 19,
       "scope": "Five selected public maps; not a replacement for the complete 41-map U panel."
+    },
+    {
+      "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+      "role": "local_partial_candidate_blocked_by_mandatory_loss",
+      "campaigns": [
+        {
+          "manifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+          "comparison": {
+            "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-source-paired-summary.json",
+            "sha256": "fe7e68feb2c45592ff31a7b324836944eb49e8d5b1c0d29aeb4e5ee01482ea77",
+            "bytes": 261597
+          }
+        }
+      ],
+      "distinctFrozenPhysicalMaps": 3,
+      "declaredDesignIds": 3,
+      "declaredCompositionFamilies": 3,
+      "autonomousEpisodes": 3,
+      "qualifiedEpisodes": 3,
+      "autonomousVictories": 2,
+      "localReplayedStrictPairs": 7,
+      "localCompleteSignatureChains": 0,
+      "coordinationNewF5CreditsGranted": 0,
+      "independentWholeCourseTransfers": 0,
+      "pairs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 6,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "43b10c83b1b8573679e2bd8d9363847eb5b27d101e63eefeb36982e67269be14",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  1,
+                  4
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  77,
+                  79,
+                  82
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "43b10c83b1b8573679e2bd8d9363847eb5b27d101e63eefeb36982e67269be14",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  1,
+                  4,
+                  5
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  77,
+                  88,
+                  89
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "43b10c83b1b8573679e2bd8d9363847eb5b27d101e63eefeb36982e67269be14",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  4,
+                  6
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  83,
+                  88,
+                  90
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 2,
+          "pair": 1,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  72,
+                  73,
+                  78
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/2",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 4,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  0,
+                  4,
+                  10
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/3",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 7,
+          "pair": 3,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  13,
+                  75,
+                  77
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 7,
+          "pair": 4,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  75,
+                  77,
+                  82
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        }
+      ],
+      "completeChains": [],
+      "locallyNovelPairCandidatesPendingF5": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
+      ],
+      "newPendingKeysInThisMilestone": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
+      ],
+      "mandatoryWinsLost": [
+        "f4-resource-first-public-refusal"
+      ],
+      "otherMandatoryWinsUnverified": 18,
+      "absenceMeaning": "Different public subset; not a replacement for the complete U panel. Mandatory loss is a measured regression."
     }
   ],
   "local_pair_candidates_pending_F5": [
     "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
     "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+    "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
     "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+    "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4",
     "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2"
   ],
   "local_pair_proof_additions": [
@@ -9224,14 +9753,255 @@
           ]
         }
       ]
+    },
+    {
+      "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+      "source": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-source-paired-summary.json",
+        "sha256": "fe7e68feb2c45592ff31a7b324836944eb49e8d5b1c0d29aeb4e5ee01482ea77",
+        "bytes": 261597
+      },
+      "historicalCreditGranted": false,
+      "proofs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 6,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "43b10c83b1b8573679e2bd8d9363847eb5b27d101e63eefeb36982e67269be14",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  1,
+                  4
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  77,
+                  79,
+                  82
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "43b10c83b1b8573679e2bd8d9363847eb5b27d101e63eefeb36982e67269be14",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  1,
+                  4,
+                  5
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  77,
+                  88,
+                  89
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-local-pairs-compatible",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "43b10c83b1b8573679e2bd8d9363847eb5b27d101e63eefeb36982e67269be14",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  4,
+                  6
+                ]
+              },
+              "physicalRevalidationChainHead": "da2227b05d68673d0e41760cfaa93214343d1d50930725b46c95f09cc75995ae"
+            },
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  83,
+                  88,
+                  90
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 2,
+          "pair": 1,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  72,
+                  73,
+                  78
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/4/2",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 4,
+          "pair": 2,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  0,
+                  4,
+                  10
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/3",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 7,
+          "pair": 3,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  13,
+                  75,
+                  77
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4",
+          "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 7,
+          "pair": 4,
+          "proofs": [
+            {
+              "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+              "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+              "receiptHash": "7e42f7cdbd8c7ef31efabe045bd8d097f804b69122d15d2c66221b23df3dc0c2",
+              "originalManifestSha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+              "witness": {
+                "id": "f4-three-circuit-hydraulic-handoff-v2/candidate",
+                "states": [
+                  75,
+                  77,
+                  82
+                ]
+              },
+              "physicalRevalidationChainHead": "079458b242bb80b9c80eb0af4906d6f21af0c8fcb543ebc44e4b441f9a15ed9d"
+            }
+          ]
+        }
+      ]
     }
   ],
   "ongoing_phase04": {
     "schema": "sic-phase04-checkpoint-v1",
-    "updated_at": "2026-12-01T04:42:16.983699+00:00",
+    "updated_at": "2026-12-01T04:53:05.358500+00:00",
     "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
     "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
-    "status": "condition_five_case_complete_components_under_development",
+    "status": "course_native_win_qualified_mandatory_resource_regression",
     "condition_service": {
       "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service",
       "reconstruction": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/condition-service/local-evidence/f2-condition-u-reconstruction.json",
@@ -9319,6 +10089,55 @@
       "Freeze a single integrated engine SHA and replay all41 public cases with the same96operations/85000ms.",
       "Run the historical continuity gate with its original per-level ceilings; preserve all20 public mandatory wins."
     ],
-    "native_processes_running": false
+    "native_processes_running": false,
+    "load_first_native": {
+      "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+      "manifest": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-manifest.json",
+      "sha256": "4063c308088583579032aea7223726a70c3a2794219d133502f4e54489fe16e0",
+      "status": "completed_qualified",
+      "cases": 3,
+      "budget": {
+        "operations": 96,
+        "activeMs": 85000
+      },
+      "contractsPassed": 59,
+      "strictTypecheckPassed": true,
+      "nativeWins": null,
+      "session": 23145,
+      "rawWins": 2,
+      "mandatoryLosses": [
+        "f4-resource-first-public-refusal"
+      ],
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration/local-evidence/load-first-source-paired-summary.json",
+        "sha256": "fe7e68feb2c45592ff31a7b324836944eb49e8d5b1c0d29aeb4e5ee01482ea77",
+        "bytes": 261597
+      },
+      "counts": {
+        "engine": "37795cf9a02c94d664245ebab62110201bc8dab9",
+        "uniqueReceiptCount": 3,
+        "verifiedReceipts": 3,
+        "qualified": 3,
+        "unqualified": 0,
+        "autonomousVictories": 2,
+        "boundedNonWins": 1,
+        "ceilings": 1,
+        "strictPairs": 7,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      },
+      "gains": [
+        "f4-three-circuit-hydraulic-handoff-v2"
+      ],
+      "losses": [
+        "f4-resource-first-public-refusal"
+      ],
+      "promotion": "blocked",
+      "newPendingPairs": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/2/1",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/7/4"
+      ]
+    },
+    "next_action": "Repair resource regression at first changed command12 while preserving courseWIN94; SS06 and F2 continuation patches remain isolated."
   }
 }

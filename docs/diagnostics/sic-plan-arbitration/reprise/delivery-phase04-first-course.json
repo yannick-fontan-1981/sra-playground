@@ -1,0 +1,13 @@
+{
+  "archive": "SIC-reprise-first-course-native-public.tar.xz",
+  "bytes": 1146996,
+  "sha256": "b592f0d44fa1c60604da9e2ffbbc6bd5034dac236828fab62835165be8636f93",
+  "files": 28,
+  "candidate": "37795cf9a02c94d664245ebab62110201bc8dab9",
+  "newNativeEpisodes": 3,
+  "gain": 1,
+  "mandatoryLoss": 1,
+  "promoted": false,
+  "officialLevelsIncluded": false,
+  "reserveIncluded": false
+}
