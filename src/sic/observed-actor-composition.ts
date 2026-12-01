@@ -120,7 +120,8 @@ type OpposedStep = { proof: OpposedPassages; motion: RelayStep; inks: number[]; 
 type GroundMaterialEntry = {frame:string;reference:string;pose:RelayState;floor:number[];goals:number[];active:number;inks:number[]};
 type History = {
   groundMaterialEntry?: GroundMaterialEntry;
-  groundMaterialRestart?: {at:string;steps:RelayStep[];evidence:string[]};
+  groundMaterialRestart?: {at:string;steps:RelayStep[];continuation:RelayStep[];evidence:string[]};
+  groundMaterialContinuation?: RelayStep[];
   groundMaterialRestarted?: true;
   opposedPassages?: OpposedPassages;
   opposedRoute?: RelayStep[];
@@ -5845,8 +5846,13 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
         if(extended||!rearEvidence.length||!entry||h.groundMaterialRestarted||sameRelayPose(pose,entry.pose)
           ||entry.inks.join(',')!==h.shape!.inks.join(',')||entry.floor.join(',')!==field.floor.join(',')
           ||entry.goals.join(',')!==field.goals.join(',')||remaining<8)continue;
-        const fromEntry=await findRelayPlan({...expanded,activeActor:entry.active,refuted:undefined},entry.pose,
-          {...search,maxNodes:6500});
+        const entryModel={...expanded,activeActor:entry.active,refuted:undefined};
+        const options={...search,maxNodes:6500};
+        const short=entry.floor.length<=48&&entry.inks.length<=3
+          ?await findRelayPlan(entryModel,entry.pose,{...options,
+            objective:{accept:state=>entry.goals.every(goal=>state.actors.includes(goal)),rank:()=>0}})
+          :undefined;
+        const fromEntry=short??await findRelayPlan(entryModel,entry.pose,options);
         if(execution?.signal?.aborted)return;
         const entryTrial=findTrial(fromEntry);
         if(!fromEntry||entryTrial<0)continue;
@@ -5857,7 +5863,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
         }
         if(cost>remaining)continue;
         h.groundMaterialRestart={at:o.observation_ref,steps:fromEntry.slice(0,entryTrial+1),
-          evidence:[entry.reference,role.verifiedPush,...rearEvidence]};
+          continuation:fromEntry.slice(entryTrial+1),evidence:[entry.reference,role.verifiedPush,...rearEvidence]};
         return;
       }
     }
@@ -7038,7 +7044,17 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
             }
           }
           h.relay?.shift();
-          if(step.capacityTrial)learnProbedCargo(h,before,after,{...step,contact:step.capacityTrial},a,b);
+          if(step.capacityTrial){
+            const continuing=h.groundMaterialContinuation, field=h.relayField;
+            const proved=learnProbedCargo(h,before,after,{...step,contact:step.capacityTrial},a,b);
+            delete h.groundMaterialContinuation;
+            if(proved!==undefined&&proved>=2&&field?.measuredGround&&continuing?.length
+              &&sameRelayPose(step.relay.after,continuing[0]!.before)){
+              h.relayField=field;
+              h.relay=continuing;
+              h.relayPurpose='complete_measured_material_handoff';
+            }
+          }
           const field=h.relayField;
           if(field?.settleSubjectOnControl&&field.plate!==null&&step.relay.after.subjects?.includes(field.plate)){
             const prior=step.relay.before;
@@ -7058,6 +7074,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
             h.relayChecked=[];
           }
           delete h.relay;
+          if(step.capacityTrial)delete h.groundMaterialContinuation;
         }
       }
       if(p.offer.kind==='test_reachable_pressure_composition'&&p.offer.target===step.to&&p.offer.test){
@@ -7183,7 +7200,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const field:RelayField={floor:entry.floor,goals:entry.goals,water:[],waterInks:{},arms:[],plate:null,gates:[],
           measuredGround:true,learnedMobility:true};
         const resumed={...base,shape:h.shape,roles:h.roles,directions:h.directions,selections:h.selections,
-          relayField:field,relay:h.groundMaterialRestart.steps,relayPurpose:'test_two_load_capacity_for_group_access'};
+          relayField:field,relay:h.groundMaterialRestart.steps,relayPurpose:'test_two_load_capacity_for_group_access',
+          groundMaterialContinuation:h.groundMaterialRestart.continuation};
         const scene=decode(_rows,h.shape,resumed);
         return scene&&sameRelayPose(relayPose(scene,resumed),entry.pose)&&matchingMeasuredGround(scene,resumed,field)?resumed:base;
       }
