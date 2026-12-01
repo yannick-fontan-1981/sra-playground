@@ -1,0 +1,105 @@
+# SIC — suivi unique et reprise après interruption
+
+Branche de sauvegarde : `coordination/sic-reprise-20261130`.
+
+**État du jalon : campagne publique de 82 épisodes terminée ; candidat non promu.** Les corrections de sérialisation, de continuation d'expérience et de récupération sont en cours de qualification. L'objectif de couverture complète n'est pas atteint.
+
+Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
+
+## Références et règles persistantes
+
+- Référence moteur publiée et active : `657157bb5349f34ae63247e64c3a6e03c6d838be`.
+- Coordination F1 reçue : `ee8eb680949bb024711566c86ade40de8ecd4e34`.
+- Remise F4 reçue : `92a2d4d5da77080148a98574a4f33dca875b32a0`.
+- Laboratoire F4 corrigé : `c7f003fbd8c63a9b34459590a922ae4c8661368b`.
+- Premier candidat commun mesuré : `e6308bba902a7e92f17cad33d83f6de86627a3df`.
+- Empreinte du registre statique : `ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263`.
+- Budget commun : **96 opérations et 85 000 ms actives continues**, par carte et par version. Sélections, refus, gestes sans effet, undo et reset comptent. Les anciens reçus conservent leur budget et leur convention d'horloge.
+- Les 128 niveaux officiels SS10–SS25 restent scellés. Seuls leurs noyaux de règles autonomes et le registre statique autorisé sont utilisés, sur des cartes synthétiques. Aucun niveau officiel n'a été lu ou exécuté.
+- SIC reçoit les pixels et observations publics, les commandes disponibles et l'objectif. Les cartes, scénarios d'auteur, signatures et verdicts attendus restent dans l'évaluateur.
+- La réserve F5 reste privée. Son verdict indépendant est **non exécuté**. Les preuves publiques ne sont pas renommées en preuves aveugles.
+
+## Résultat vérifié du corpus figé
+
+Le manifeste `phase02/integration/local-evidence/phase02-manifest.json` porte l'empreinte `b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6`. Il sélectionne 41 cartes physiques distinctes : 4 F4, 20 F2, 10 F3 et 7 témoins historiques. Ses 17 identifiants de conception et 13 familles déclarées sont des unités de classement, pas autant de compositions nouvellement attestées.
+
+| Mesure | Référence 657157bb | Candidat e6308bba |
+|---|---:|---:|
+| Épisodes exécutés | 41 | 41 |
+| Épisodes qualifiés | 41 | 23 |
+| Incidents de sérialisation | 0 | 18 |
+| Victoires autonomes | 18 | 10 |
+| Paires strictes rejouées localement sur ce SHA | 11 | 14 |
+| Chaînes complètes de signatures autonomes | 0 | 0 |
+| Preuves indépendantes de transfert d'un parcours entier | 0 | 0 |
+
+Les 10 clés de l'ancien panneau `0210bdb34ff6f7273a72f8c110a31f47752c2bea` ont désormais leurs propres reçus sur **657157bb**. Elles ont également été retrouvées dans les trajectoires gagnantes du candidat. L'ancien panneau reste archivé avec sa provenance d'origine.
+
+Le crédit historique de coordination reste **22 paires sur 831**. Quatre clés nouvelles sont observées localement et attendent le reçu indépendant exigé par le protocole : `SS10/1/6`, `SS10/1/7`, `SS10/5/2`, `SS23/4/2`. Cette dernière apparaît déjà sur la référence publiée ; les trois premières apparaissent grâce aux nouvelles victoires F4 du candidat. La déduplication inclut toujours l'empreinte du registre statique, le jeu, le niveau et le numéro de paire.
+
+### F4 : deux gains, parcours à trois circuits encore ouvert
+
+Le contournement physique initial en 16 opérations a été reproduit, puis éliminé. Un second contournement en 30 opérations a été éliminé aussi. L'arène corrigée conserve un témoin gagnant d'auteur ; ses ablations de préparation, franchissement et transmission ont été épuisées sans victoire.
+
+Sur le candidat commun, le contrôle compatible passe de non-gagné à **WIN18 / 4,30 s** ; l'arène ressource passe de non-gagnée à **WIN69 / 14,67 s**. Les deux références atteignent 96 opérations. La première décision de maintien changée intervient à l'opération 10 sur compatible et à l'opération 15 sur ressource. Le moteur recalcule désormais la pression pendant la recherche d'arrangement et vérifie l'effet distant de chaque déplacement.
+
+La nouvelle carte à trois circuits possède un témoin d'auteur WIN45 correspondant à toute la signature statique SS10 N7, aux indices `[0,2,6,28,30,45]`. Les trois activations sont nécessaires : les ablations indépendantes épuisent 50, 1 340 et 15 504 états. Cependant, un autre témoin WIN49 active temporairement l'arrivée avant le chargement : un ordre universel des premières activations est donc réfuté. Les deux traces sont jouées sur **une seule carte**, sans victoire autonome supplémentaire.
+
+Le rejeu autonome de cette carte reste non gagnant à 96 opérations sur les deux moteurs. L'audit de 91 commandes du candidat reproduit chaque empreinte publique : après les sélections 82, 84 et 90, l'action causale suivante est refusée par le garde de maintien. La continuation seule ne suffit pas ; la prochaine correction doit éviter les sélections dont la suite est déjà inadmissible, sans contourner ce garde.
+
+### F2 : les vingt cas ont maintenant été exécutés
+
+La remise interrompue a été récupérée, ses cinq épisodes terminés analysés, et le cas interrompu repris depuis un départ reproductible. La campagne complète a ensuite exécuté les vingt cartes sur chaque version, y compris les quatorze auparavant non lancées.
+
+La référence gagne quatre cartes : F2-04-B et F2-05-B dans les deux transformations. Le candidat e6308bba n'en gagne aucune et subit douze incidents JSON sur cette famille. Ces quatre victoires deviennent des contrôles obligatoires pour la suite.
+
+Sur F2-02-B, le garde local évite le départ dangereux à l'opération 10, mais une autre famille autorise le geste fatal 20. Le retour est GAME_OVER, puis Reset21 ; aucun Undo n'est choisi. Les dix-neuf gestes rejoués après le reset reproduisent exactement le préfixe antérieur. Le contrat de maintien entre familles et la récupération effective restent à éprouver.
+
+### F3 : physique qualifiée, mémoire distincte des victoires
+
+Les deux générateurs ont été récupérés ; les deux cartes invalides par effectif ont été réparées avant sélection. Trente cartes physiques dans trois présentations ont été qualifiées par 108 trajectoires d'auteur. Dix cartes de base ont été retenues pour le comparatif autonome.
+
+Le correctif `cursor-role-memory.ts` a été reproduit sur les neuf mêmes contrats : 5 réussites / 4 échecs avant, 9 / 0 après. Il conserve des effets distincts selon le substrat et réfute seulement le contexte contredit. Ces tests de composant ne créditent aucune victoire d'arène.
+
+Les réceptions aux pixels identiques, destinations également commandes et réfutations préservant les autres acquis ont maintenant des reçus autonomes. Les incidents du candidat doivent être corrigés avant de conclure à ses effets sur ces cas.
+
+## Régression bloquante et corrections en préparation
+
+Le candidat échoue sur une valeur `undefined` persistée dans une attente de porte occultée : le sérialiseur natif exige des valeurs JSON explicites. **Dix cartes gagnées par la référence** rencontrent cet incident, dont le témoin obligatoire `cargo-on-exit`. L'absence de pertes dans le seul sous-ensemble des comparaisons qualifiées ne constitue donc pas une absence de régression.
+
+Le correctif isolé `714ea005a47231a4262260adb3c734dc4cf2eeb2` normalise cet inconnu en `null`, sans le transformer en confirmation. Douze contrats passent avec le véritable sérialiseur. La reconstruction du préfixe cargo retrouve l'erreur ancienne après huit commandes puis obtient WIN9 dans le composant corrigé. **Le rejeu natif à budget égal reste requis.**
+
+Le correctif de récupération `4c74f2e2ca104f0daf261c52f9a452266af609d8` ouvre Undo après un GAME_OVER public réversible, vérifie le retour à l'état précédent et conserve la preuve du geste fatal. Six contrats passent, contre deux auparavant. Aucun effet sur une victoire d'arène n'est encore crédité.
+
+Les prérequis autorisés du gate `test:sic-continuity` ont été récupérés et vérifiés : noyaux et niveaux SS01–SS08, anciens assets Python et runtime épinglé. Le gate complet sera exécuté sur le prochain candidat figé, avec la garde empêchant l'accès aux niveaux SS10–SS25.
+
+## Fichiers de reprise
+
+- [Registre unique — miroir du point de reprise](registre.json).
+- [Checkpoint courant](CHECKPOINT.json).
+- [Résumé vérifié des 82 épisodes](phase02-summary.json).
+- [Projection dédupliquée par SHA](phase02-registry-projection.json).
+- [Archive publique du jalon 02](SIC-reprise-jalon-02-public.zip) et [inventaire des empreintes](delivery-phase02.json).
+
+L'archive contient les reçus complets, les manifestes figés, les scripts publics, les résultats de composants, les points de reprise et les correctifs publics. La réserve privée en est exclue. Les anciens reçus y conservent leurs identités et leurs budgets.
+
+## Reprendre après crash ou arrêt
+
+1. Lire ce document, puis `CHECKPOINT.json` et `registre.json`. Ne pas exécuter l'ancien `update-registry.py`, qui décrit le jalon 01.
+2. Récupérer cette branche avec un checkout sparse. Conserver la liste d'accès public fournie dans l'archive. Ne pas matérialiser les fichiers de niveaux SS10–SS25 ; les cinq fichiers `core.ts` autorisés sont suffisants pour les arènes publiques.
+3. Extraire l'archive dans un répertoire de travail. Le code moteur e6308bba et le harnais sont dans l'historique de cette branche. Les dépendances suivent `package-lock.json`.
+4. La campagne phase02 est **terminée** : ses processus indiquent `completed` ou `receipt_saved`. Vérifier les reçus existants avant toute relance. Un journal interrompu ne vaut pas reçu de victoire ; aucun reçu terminé ne doit être écrasé.
+5. Appliquer et figer la correction JSON sur la base commune, puis rejouer `cargo-on-exit` et les dix victoires affectées au même budget. Mesurer ensuite la continuation admissible et Undo sur leurs propres SHA, puis sur une union unique. Tout nouveau contrôle gagnant est à préserver.
+6. Recalculer les panneaux à partir des reçus du SHA effectivement exécuté. Un témoin d'auteur, une victoire autonome, une paire locale, une chaîne complète et un transfert indépendant restent cinq mesures séparées.
+7. Mettre à jour ce document, le registre et l'archive après chaque jalon, committer et pousser sur cette branche de sauvegarde.
+
+Première commande de vérification des preuves phase02, depuis le checkout correspondant :
+
+```sh
+node scripts/sic-public-replay/cli.mjs summarize \
+  local-evidence/phase02-manifest.json \
+  local-evidence/phase02-receipts \
+  local-evidence/phase02-summary-verified-again.json
+```
+
+Elle reconstruit les transitions et vérifie les reçus ; elle ne relance pas SIC. Le manifeste et les reçus originaux doivent rester intacts.
