@@ -2090,6 +2090,59 @@
       "new_pair_credit": 0,
       "whole_course_transfer_credit": 0,
       "first_missing_link": "An admissible useful plan after restoration; the compact arena receipt does not expose the precise internal reason of the final refusal."
+    },
+    {
+      "id": "phase03-frozen-union-public",
+      "type": "sourcepairedcomparisonv1",
+      "candidate": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "reference": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "summary": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-source-paired-summary.json",
+        "sha256": "4ff553c554e479c452dcf30cf47055a200dc4b88865b53b33cb5bc0036adb48f",
+        "bytes": 633115
+      },
+      "counts": {
+        "reference": {
+          "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+          "uniqueReceiptCount": 41,
+          "verifiedReceipts": 41,
+          "qualified": 41,
+          "unqualified": 0,
+          "autonomousVictories": 18,
+          "boundedNonWins": 23,
+          "ceilings": 23,
+          "strictPairs": 11,
+          "completeSignatureChains": 0,
+          "independentWholeCourseTransfers": 0
+        },
+        "candidate": {
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "uniqueReceiptCount": 41,
+          "verifiedReceipts": 41,
+          "qualified": 41,
+          "unqualified": 0,
+          "autonomousVictories": 20,
+          "boundedNonWins": 21,
+          "ceilings": 19,
+          "strictPairs": 14,
+          "completeSignatureChains": 0,
+          "independentWholeCourseTransfers": 0
+        }
+      },
+      "qualified_comparisons": 41,
+      "gains": [
+        "f4-local-pairs-compatible",
+        "f4-resource-first-public-refusal"
+      ],
+      "losses": [],
+      "incidents": [],
+      "reference_episodes_reused": 41,
+      "new_candidate_episodes": 41,
+      "budget_identical": true,
+      "all20_mandatory_preserved": true,
+      "new_historical_pair_credit": 0,
+      "new_course_transfer_credit": 0,
+      "promotion": "pending full continuity; no publication of active engine"
     }
   ],
   "course_signature_evidence": [],
@@ -2376,7 +2429,7 @@
       "latest_archive_sha256": "1efee249f3aac536372586fe03afdb1484aada25b0e158b7d504172403a6c953"
     }
   },
-  "updated_at": "2026-12-01T03:31:06.215325+00:00",
+  "updated_at": "2026-12-01T03:49:15.073620+00:00",
   "source_registry_location": {
     "commit": "ee8eb680949bb024711566c86ade40de8ecd4e34",
     "branch": "coordination/sic-f2-f5-20261130",
@@ -2531,9 +2584,9 @@
   },
   "ongoing_phase03": {
     "schema": "sic-phase03-checkpoint-v1",
-    "updated_at": "2026-12-01T03:31:06.215325+00:00",
+    "updated_at": "2026-12-01T03:45:37.909214+00:00",
     "base": "e6308bba902a7e92f17cad33d83f6de86627a3df",
-    "status": "union_frozen_native_campaign_running",
+    "status": "union_native_complete_continuity_running",
     "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration",
     "prepared_gate_json_fix": {
       "isolated_commit": "714ea005a47231a4262260adb3c734dc4cf2eeb2",
@@ -2566,10 +2619,7 @@
       }
     },
     "must_preserve": "all baseline victories from frozen41case phase02 corpus, including newly observed F2 and F3 wins",
-    "native_campaign_running": {
-      "session": 49933,
-      "process_file": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/candidate-campaign-process.json"
-    },
+    "native_campaign_running": null,
     "next_actions": [
       "Verify live process and preserve each finished receipt",
       "Complete41candidate episodes and compare existing657receipts under their own seal",
@@ -2617,6 +2667,56 @@
       "recoveryRegressionPassed": 19,
       "referenceReusedNotRerun": "657157bb5349f34ae63247e64c3a6e03c6d838be",
       "referenceManifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6"
+    },
+    "union_summary": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-source-paired-summary.json",
+      "sha256": "4ff553c554e479c452dcf30cf47055a200dc4b88865b53b33cb5bc0036adb48f",
+      "bytes": 633115
+    },
+    "union_counts": {
+      "reference": {
+        "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "uniqueReceiptCount": 41,
+        "verifiedReceipts": 41,
+        "qualified": 41,
+        "unqualified": 0,
+        "autonomousVictories": 18,
+        "boundedNonWins": 23,
+        "ceilings": 23,
+        "strictPairs": 11,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      },
+      "candidate": {
+        "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+        "uniqueReceiptCount": 41,
+        "verifiedReceipts": 41,
+        "qualified": 41,
+        "unqualified": 0,
+        "autonomousVictories": 20,
+        "boundedNonWins": 21,
+        "ceilings": 19,
+        "strictPairs": 14,
+        "completeSignatureChains": 0,
+        "independentWholeCourseTransfers": 0
+      }
+    },
+    "union_comparison": {
+      "qualified": 41,
+      "gains": [
+        "f4-local-pairs-compatible",
+        "f4-resource-first-public-refusal"
+      ],
+      "losses": [],
+      "incidents": 0,
+      "failedMandatory": [],
+      "unverifiedMandatory": []
+    },
+    "continuity": {
+      "status": "running",
+      "session": 97841,
+      "process_file": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/process.json",
+      "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/gate.log"
     }
   },
   "public_engine_panels": [
@@ -6407,6 +6507,2346 @@
         "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6/cargo-on-exit"
       ],
       "firstUnprovedTransferLink": "Autonomous winning trajectory with a complete surviving target signature chain"
+    },
+    {
+      "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "role": "local_candidate_not_promoted",
+      "campaigns": [
+        {
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "comparison": {
+            "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-source-paired-summary.json",
+            "sha256": "4ff553c554e479c452dcf30cf47055a200dc4b88865b53b33cb5bc0036adb48f",
+            "readerSha256": "c679482f0d87e54d85c042c2006efd15be0194bec225641f4c6d9fb2f9c27c0b"
+          }
+        }
+      ],
+      "distinctFrozenPhysicalMaps": 41,
+      "declaredDesignIds": 17,
+      "declaredCompositionFamilies": 13,
+      "autonomousEpisodes": 41,
+      "qualifiedEpisodes": 41,
+      "autonomousVictories": 20,
+      "localReplayedStrictPairs": 14,
+      "localCompleteSignatureChains": 0,
+      "coordinationNewF5CreditsGranted": 0,
+      "independentWholeCourseTransfers": 0,
+      "historicalKeysReattestedLocally": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1"
+      ],
+      "locallyNovelPairCandidatesPendingF5": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2"
+      ],
+      "archivedTenKeysReattestedLocally": [
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+        "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1"
+      ],
+      "archivedTenKeysNotSeenInTheseReplays": [],
+      "absenceMeaning": "Absence from this panel is not a functional regression, an impossibility proof or deletion of historical evidence.",
+      "pairs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 6,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "723616ce3d92ffd02085f46f4975906a3ebcf3125779870ddc53deda25899a13",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  1,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "723616ce3d92ffd02085f46f4975906a3ebcf3125779870ddc53deda25899a13",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  1,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-resource-first-public-refusal",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "e9b2c0e552e3bad5f019a129a9bdc5a85487cb0a9b0f3e0d0d3d708da289a894",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  9,
+                  40,
+                  53
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "723616ce3d92ffd02085f46f4975906a3ebcf3125779870ddc53deda25899a13",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  4,
+                  6
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-resource-first-public-refusal",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "e9b2c0e552e3bad5f019a129a9bdc5a85487cb0a9b0f3e0d0d3d708da289a894",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  56,
+                  61,
+                  65
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/1/14",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS23",
+          "level": 1,
+          "pair": 14,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-23",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-23.candidate.json",
+              "receiptHash": "5197ca8be1a29bc879dd5de0d9a7a2aef33922541aedbea407644d1f5eea73ce",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-23/candidate",
+                "states": [
+                  0,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-23-elbow.candidate.json",
+              "receiptHash": "20e550cd9094aa7ad0d0dad741aab5297500c969c8b41bc3fd6046f7d6f48463",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/candidate",
+                "states": [
+                  0,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/5/2",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS23",
+          "level": 5,
+          "pair": 2,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-23",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-23.candidate.json",
+              "receiptHash": "5197ca8be1a29bc879dd5de0d9a7a2aef33922541aedbea407644d1f5eea73ce",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-23/candidate",
+                "states": [
+                  0,
+                  7,
+                  10
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-23-elbow.candidate.json",
+              "receiptHash": "20e550cd9094aa7ad0d0dad741aab5297500c969c8b41bc3fd6046f7d6f48463",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/candidate",
+                "states": [
+                  0,
+                  7,
+                  11
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/8/5",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS23",
+          "level": 8,
+          "pair": 5,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-23",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-23.candidate.json",
+              "receiptHash": "5197ca8be1a29bc879dd5de0d9a7a2aef33922541aedbea407644d1f5eea73ce",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-23/candidate",
+                "states": [
+                  0,
+                  7,
+                  16
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-23-elbow",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-23-elbow.candidate.json",
+              "receiptHash": "20e550cd9094aa7ad0d0dad741aab5297500c969c8b41bc3fd6046f7d6f48463",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-23-elbow/candidate",
+                "states": [
+                  0,
+                  7,
+                  19
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/15",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS24",
+          "level": 1,
+          "pair": 15,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-24",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-24.candidate.json",
+              "receiptHash": "251752937840f14bcc6b6f8a749bf903ace29925ac2317b2bd78d1345d53057e",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-24/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-24-elbow",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-24-elbow.candidate.json",
+              "receiptHash": "82b5e4ab481312d59622dbfd2f6c2a64276805592e2b177b1a8d9a8f941236a6",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-24-elbow/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS24/1/16",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS24",
+          "level": 1,
+          "pair": 16,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-24",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-24.candidate.json",
+              "receiptHash": "251752937840f14bcc6b6f8a749bf903ace29925ac2317b2bd78d1345d53057e",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-24/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-24-elbow",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-24-elbow.candidate.json",
+              "receiptHash": "82b5e4ab481312d59622dbfd2f6c2a64276805592e2b177b1a8d9a8f941236a6",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-24-elbow/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/14",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS25",
+          "level": 1,
+          "pair": 14,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-25",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-25.candidate.json",
+              "receiptHash": "96cadc8b93bf377add2fa904f22525cacf07ea1d5c625f0e3c768978c32fc070",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-25/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/1/15",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS25",
+          "level": 1,
+          "pair": 15,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-25",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-25.candidate.json",
+              "receiptHash": "96cadc8b93bf377add2fa904f22525cacf07ea1d5c625f0e3c768978c32fc070",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-25/candidate",
+                "states": [
+                  4,
+                  6,
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS25/4/1",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS25",
+          "level": 4,
+          "pair": 1,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "quartet-handoff-25",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-25.candidate.json",
+              "receiptHash": "96cadc8b93bf377add2fa904f22525cacf07ea1d5c625f0e3c768978c32fc070",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "quartet-handoff-25/candidate",
+                "states": [
+                  4,
+                  10,
+                  11
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/2/16",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS19",
+          "level": 2,
+          "pair": 16,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "dual-circuit-visible-gate",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/dual-circuit-visible-gate.candidate.json",
+              "receiptHash": "bcdbd50addf90264eae3954f9eb95c625a50e469b12a44e0d62f424c20c4fdb8",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "dual-circuit-visible-gate/candidate",
+                "states": [
+                  6,
+                  8,
+                  10
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS19/3/6",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS19",
+          "level": 3,
+          "pair": 6,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "dual-circuit-visible-gate",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/dual-circuit-visible-gate.candidate.json",
+              "receiptHash": "bcdbd50addf90264eae3954f9eb95c625a50e469b12a44e0d62f424c20c4fdb8",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "dual-circuit-visible-gate/candidate",
+                "states": [
+                  0,
+                  4,
+                  8
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "game": "SS23",
+          "level": 4,
+          "pair": 2,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f3-actor-chain-1-s0-identity",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f3-actor-chain-1-s0-identity.candidate.json",
+              "receiptHash": "26d92e46b05c6b39013a2374a78b11ba57289539a616c6fa884585cdde790c48",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f3-actor-chain-1-s0-identity/candidate",
+                "states": [
+                  0,
+                  8,
+                  14
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "completeSignatureChains": [],
+      "episodes": [
+        {
+          "episodeId": "bc20ddfd-4f58-408d-8896-0aa7a01b7230",
+          "operations": 18,
+          "activeMs": 4745.364815000001,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-local-pairs-compatible.candidate.json",
+          "receiptHash": "723616ce3d92ffd02085f46f4975906a3ebcf3125779870ddc53deda25899a13",
+          "fixture": "f4-local-pairs-compatible",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    1,
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-local-pairs-compatible/candidate",
+                  "states": [
+                    0,
+                    4,
+                    6
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "fb56176b-28ae-45b9-80bd-355234b1774f",
+          "operations": 69,
+          "activeMs": 15490.048527,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-resource-first-public-refusal.candidate.json",
+          "receiptHash": "e9b2c0e552e3bad5f019a129a9bdc5a85487cb0a9b0f3e0d0d3d708da289a894",
+          "fixture": "f4-resource-first-public-refusal",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS10",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "f4-resource-first-public-refusal/candidate",
+                  "states": [
+                    9,
+                    40,
+                    53
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS10",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f4-resource-first-public-refusal/candidate",
+                  "states": [
+                    56,
+                    61,
+                    65
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "378eeeb2-51d7-4530-b8a2-d74261f86d60",
+          "operations": 96,
+          "activeMs": 22605.372867000002,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-three-circuit-hydraulic-handoff-v2.candidate.json",
+          "receiptHash": "e87890e67d69e0ef254474e217b52738ad11cb604fce1b50c8212f754eea26d7",
+          "fixture": "f4-three-circuit-hydraulic-handoff-v2",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "7da8b47b-5ba0-4971-8e62-52b288dabfd9",
+          "operations": 96,
+          "activeMs": 23094.680849999997,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-local-pairs-incompatible.candidate.json",
+          "receiptHash": "c65bffc8fb16568bc6f799995715d13b6b8cbd1fe3497a176c27baccb4782f92",
+          "fixture": "f4-local-pairs-incompatible",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "ecaefc6a-adcd-4d65-b356-3d3ffb80c3b0",
+          "operations": 16,
+          "activeMs": 3724.2646549999918,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-23.candidate.json",
+          "receiptHash": "5197ca8be1a29bc879dd5de0d9a7a2aef33922541aedbea407644d1f5eea73ce",
+          "fixture": "quartet-handoff-23",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS23",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "quartet-handoff-23/candidate",
+                  "states": [
+                    0,
+                    6,
+                    7
+                  ]
+                },
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS23",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "quartet-handoff-23/candidate",
+                  "states": [
+                    0,
+                    7,
+                    10
+                  ]
+                },
+                null,
+                null,
+                null,
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS23",
+              "level": 8,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "quartet-handoff-23/candidate",
+                  "states": [
+                    0,
+                    7,
+                    16
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "fba47741-f632-4e48-9837-df63c3447b2e",
+          "operations": 15,
+          "activeMs": 3747.3695089999965,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-24.candidate.json",
+          "receiptHash": "251752937840f14bcc6b6f8a749bf903ace29925ac2317b2bd78d1345d53057e",
+          "fixture": "quartet-handoff-24",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS24",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "quartet-handoff-24/candidate",
+                  "states": [
+                    4,
+                    6,
+                    7
+                  ]
+                },
+                {
+                  "id": "quartet-handoff-24/candidate",
+                  "states": [
+                    4,
+                    6,
+                    7
+                  ]
+                },
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "22ade6f2-cc92-40c6-a520-a6d7ec3fa208",
+          "operations": 15,
+          "activeMs": 3649.883651000011,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-25.candidate.json",
+          "receiptHash": "96cadc8b93bf377add2fa904f22525cacf07ea1d5c625f0e3c768978c32fc070",
+          "fixture": "quartet-handoff-25",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS25",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "quartet-handoff-25/candidate",
+                  "states": [
+                    4,
+                    6,
+                    7
+                  ]
+                },
+                {
+                  "id": "quartet-handoff-25/candidate",
+                  "states": [
+                    4,
+                    6,
+                    7
+                  ]
+                },
+                null,
+                null,
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS25",
+              "level": 4,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                {
+                  "id": "quartet-handoff-25/candidate",
+                  "states": [
+                    4,
+                    10,
+                    11
+                  ]
+                },
+                null,
+                null,
+                null,
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "e68419d3-62e1-46d0-bd73-faf9f77aec82",
+          "operations": 19,
+          "activeMs": 4540.64039700001,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-23-elbow.candidate.json",
+          "receiptHash": "20e550cd9094aa7ad0d0dad741aab5297500c969c8b41bc3fd6046f7d6f48463",
+          "fixture": "quartet-handoff-23-elbow",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS23",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "quartet-handoff-23-elbow/candidate",
+                  "states": [
+                    0,
+                    6,
+                    7
+                  ]
+                },
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS23",
+              "level": 5,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "quartet-handoff-23-elbow/candidate",
+                  "states": [
+                    0,
+                    7,
+                    11
+                  ]
+                },
+                null,
+                null,
+                null,
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS23",
+              "level": 8,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "quartet-handoff-23-elbow/candidate",
+                  "states": [
+                    0,
+                    7,
+                    19
+                  ]
+                }
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "70bb75dc-51ca-4f33-8c81-8e400e0327f6",
+          "operations": 18,
+          "activeMs": 4361.169477999996,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/quartet-handoff-24-elbow.candidate.json",
+          "receiptHash": "82b5e4ab481312d59622dbfd2f6c2a64276805592e2b177b1a8d9a8f941236a6",
+          "fixture": "quartet-handoff-24-elbow",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS24",
+              "level": 1,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "quartet-handoff-24-elbow/candidate",
+                  "states": [
+                    4,
+                    6,
+                    7
+                  ]
+                },
+                {
+                  "id": "quartet-handoff-24-elbow/candidate",
+                  "states": [
+                    4,
+                    6,
+                    7
+                  ]
+                },
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "e7fbdd65-2fad-4bf0-b3ee-56e3ec683340",
+          "operations": 9,
+          "activeMs": 2323.5139289999934,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/cargo-on-exit.candidate.json",
+          "receiptHash": "adf50993191150687b44245a4448e8b2ca0ef487cce015129a95424b4a116598",
+          "fixture": "cargo-on-exit",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "cdb23a0f-f857-416b-8e8e-2a0f3e15caa9",
+          "operations": 11,
+          "activeMs": 3165.206661000004,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/dual-circuit-visible-gate.candidate.json",
+          "receiptHash": "bcdbd50addf90264eae3954f9eb95c625a50e469b12a44e0d62f424c20c4fdb8",
+          "fixture": "dual-circuit-visible-gate",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS19",
+              "level": 2,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "dual-circuit-visible-gate/candidate",
+                  "states": [
+                    6,
+                    8,
+                    10
+                  ]
+                },
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            },
+            {
+              "game": "SS19",
+              "level": 3,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                {
+                  "id": "dual-circuit-visible-gate/candidate",
+                  "states": [
+                    0,
+                    4,
+                    8
+                  ]
+                },
+                null,
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "67fb8f17-362c-4ccc-a52c-c1a0bb30c3bb",
+          "operations": 19,
+          "activeMs": 4932.866743999999,
+          "undo": 1,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "no_admissible_prefix",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: no_admissible_prefix. Its acquired evidence is retained for inspection.",
+            "nativeReason": "no_admissible_prefix",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-02-T0-B.candidate.json",
+          "receiptHash": "9310c2321ee76382593f42df43f10284ddf07a939b2243656d4b7ffbfd374e70",
+          "fixture": "F2-02-T0-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "documented_native_abstention",
+            "nativeStopReason": "no_admissible_prefix",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "62d36788-d613-4428-a1dc-3f9c657dc6d4",
+          "operations": 96,
+          "activeMs": 27914.124908000013,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-02-T0-A.candidate.json",
+          "receiptHash": "a08a421583d9d3d241c1c2703bd359ff3ee06e6f9fe38b137385ee891378e888",
+          "fixture": "F2-02-T0-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "5d767c25-dc67-4ea1-b3fb-c9f380d18653",
+          "operations": 96,
+          "activeMs": 26662.344645000005,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-03-T0-B.candidate.json",
+          "receiptHash": "59b34954b0d80e7622d4d4fd5cc86049c0de89e5a9990318370ba166e8dded03",
+          "fixture": "F2-03-T0-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "cbb54711-e3d6-4d3c-b5db-49b1f34634df",
+          "operations": 22,
+          "activeMs": 4829.438280000002,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/epistemic-same-glyph-receiver:0:identity:0.candidate.json",
+          "receiptHash": "c45663a3b969e4f5cada018f61e06eb3cf89e8948c88bac0721747690f91a4dd",
+          "fixture": "epistemic-same-glyph-receiver:0:identity:0",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "588e12f0-ec88-423d-ac55-a0f951057f1b",
+          "operations": 96,
+          "activeMs": 28988.09998900001,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/epistemic-same-glyph-receiver:0:identity:1.candidate.json",
+          "receiptHash": "e3492147801cc8946cf7d40efe9cd22d14d6d4d9dec1653ee857779ea4b708be",
+          "fixture": "epistemic-same-glyph-receiver:0:identity:1",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "aa18e5c0-2e7a-4208-ac3f-5db05f4d3e6e",
+          "operations": 13,
+          "activeMs": 3631.5613859999867,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f3-goal-control-0-s0-identity.candidate.json",
+          "receiptHash": "06ca4dbeddfc38fb3327e13068b2b2baec5570627a967f3ba22934729f3350f0",
+          "fixture": "f3-goal-control-0-s0-identity",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "7d6a2934-9c47-4aee-80e0-85c5cab0178a",
+          "operations": 65,
+          "activeMs": 17770.550049000012,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f3-goal-control-1-s0-identity.candidate.json",
+          "receiptHash": "7f10fd78efc3e5a37366ab3f45dbd970984a5c06a8408cc52009f90eb712d0bd",
+          "fixture": "f3-goal-control-1-s0-identity",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "78ff686e-a3ef-47db-8ecd-99abd65ea6e4",
+          "operations": 96,
+          "activeMs": 24177.905962999997,
+          "undo": 0,
+          "reset": 2,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "operation_budget",
+            "nativeStatus": "paused",
+            "nativeMessage": "Paused. The current V6 prefix, pending command and acquired evidence are retained.",
+            "nativeReason": "sic_observed_motion_cycle",
+            "lastNativeKind": "boundary"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-01-T0-A.candidate.json",
+          "receiptHash": "41c859279e62235cdba2b8ddd4498cba7bebcf38c80d8e050dc6b5c7de9dfe03",
+          "fixture": "F2-01-T0-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "f67dd22a-a554-4708-8849-e9090c5e17a3",
+          "operations": 96,
+          "activeMs": 31024.968101000006,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-01-T0-B.candidate.json",
+          "receiptHash": "8f1645ad24d7041edb7ae419c38ad79792d16b23872df1d0dfbe4d960eb49af1",
+          "fixture": "F2-01-T0-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "ede8a1a7-22b9-4eb1-8adc-bca39bc8a4b1",
+          "operations": 96,
+          "activeMs": 26794.670853000018,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-03-T0-A.candidate.json",
+          "receiptHash": "05c6765324a2632b199d45c07affc0d712179b3fb8c986d37faf151525da2839",
+          "fixture": "F2-03-T0-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "7727c3b5-a37c-45f0-aa7f-b2569ef1e1cc",
+          "operations": 96,
+          "activeMs": 35546.236294,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-04-T0-A.candidate.json",
+          "receiptHash": "6575b960576ef3f1b516887fa004aea53a873e3378c8b73dc9e4490b13d0f1a0",
+          "fixture": "F2-04-T0-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "1d987c23-9b21-4f94-b16e-8ad6c1dd4b24",
+          "operations": 32,
+          "activeMs": 10425.60703699995,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-04-T0-B.candidate.json",
+          "receiptHash": "e85e47bd8c807de32b5c730a1c526a1d6a800e5fce6ec00ab58adea12b325a97",
+          "fixture": "F2-04-T0-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "fed2cd35-6845-4790-9900-70eb1aa3784a",
+          "operations": 96,
+          "activeMs": 26997.379159000004,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-05-T0-A.candidate.json",
+          "receiptHash": "8dcdc8f46799e5ebfddc337e1e9dce308fad933de780685575d9ea86392c27f7",
+          "fixture": "F2-05-T0-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "276caadb-0025-4196-93d6-3b6e025d8e31",
+          "operations": 12,
+          "activeMs": 3184.999145000009,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-05-T0-B.candidate.json",
+          "receiptHash": "99db628ac1bdf207ba4b596a3d75691c82518e8a1d1b9beaffeb3ceda23caef3",
+          "fixture": "F2-05-T0-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "97abd630-c5ba-446a-b728-90cf54dc6c75",
+          "operations": 96,
+          "activeMs": 24313.307059999963,
+          "undo": 0,
+          "reset": 2,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "operation_budget",
+            "nativeStatus": "paused",
+            "nativeMessage": "Paused. The current V6 prefix, pending command and acquired evidence are retained.",
+            "nativeReason": "sic_observed_motion_cycle",
+            "lastNativeKind": "boundary"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-01-T1-A.candidate.json",
+          "receiptHash": "e585078610da9c8ab41cffc3d6ed4a12cbab4248ee4379f81a967153850d8a84",
+          "fixture": "F2-01-T1-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "operation_ceiling",
+            "nativeStopReason": "operation_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "148f2334-01f1-4bf2-9a84-57328a9d9948",
+          "operations": 96,
+          "activeMs": 30783.36142599996,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-01-T1-B.candidate.json",
+          "receiptHash": "3aba4e0ec12516c2933686bde97669287031655fb9f7384c66b2911ccfdd4cbe",
+          "fixture": "F2-01-T1-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "a3b79112-a1ee-4197-9012-b2454a81990a",
+          "operations": 96,
+          "activeMs": 29190.024692999956,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-02-T1-A.candidate.json",
+          "receiptHash": "4ae7b93923ce33ec85767aea572c5615086f490f579fe5dd5b664eb6741e32fc",
+          "fixture": "F2-02-T1-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "2fe09c88-5d63-4585-aa38-96232e1f116d",
+          "operations": 19,
+          "activeMs": 4862.454018000048,
+          "undo": 1,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "no_admissible_prefix",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: no_admissible_prefix. Its acquired evidence is retained for inspection.",
+            "nativeReason": "no_admissible_prefix",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-02-T1-B.candidate.json",
+          "receiptHash": "06d6149a94bc4f721076214b1c681a75a9c52e395821ea90c4bf282ec7647b37",
+          "fixture": "F2-02-T1-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "documented_native_abstention",
+            "nativeStopReason": "no_admissible_prefix",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "648cbcc2-5a0b-4af9-8257-0323a58566f6",
+          "operations": 96,
+          "activeMs": 26497.76052599994,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-03-T1-A.candidate.json",
+          "receiptHash": "ccf2dc3f40e6997b82e2affbb8530eb4c5c738300fe7403aac21f8dfff0fb03c",
+          "fixture": "F2-03-T1-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "26a32fe4-31b8-40f3-b704-b7055988f987",
+          "operations": 96,
+          "activeMs": 26446.304162999964,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-03-T1-B.candidate.json",
+          "receiptHash": "c3048feb2d0f65d67aaa7fa7209216d396b2d36329fbfed8b93f9ed99710beb3",
+          "fixture": "F2-03-T1-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "f6a4a5c9-c833-478f-8523-01437fbdcf50",
+          "operations": 96,
+          "activeMs": 35808.91515799996,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-04-T1-A.candidate.json",
+          "receiptHash": "621cb16747a70e1ab074717df55921f88e92fc5a33ff21107cad43d9f4029022",
+          "fixture": "F2-04-T1-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "5fc15288-c899-416d-87a1-c31e99e07d2d",
+          "operations": 32,
+          "activeMs": 10901.62607499992,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-04-T1-B.candidate.json",
+          "receiptHash": "6bf8fd42ca77aabbc1b00c31cda916b43844bb96c3eda89c4051382cfcf91513",
+          "fixture": "F2-04-T1-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "918d6edd-4b8f-4cc5-8752-c3901e35e3d2",
+          "operations": 96,
+          "activeMs": 27357.162731999997,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-05-T1-A.candidate.json",
+          "receiptHash": "fe5fa5fda3b42bf46c88836a9652ee489f7ab6ec89640a1cb6cbc898687bbed8",
+          "fixture": "F2-05-T1-A",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "1ae5141f-e0b4-4faf-ae44-0c5773078698",
+          "operations": 12,
+          "activeMs": 2926.4632710000733,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/F2-05-T1-B.candidate.json",
+          "receiptHash": "f2386c7733de01a18f910a6de0bb045cc511353f52cfccd5c58cbe569191df83",
+          "fixture": "F2-05-T1-B",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "c6e93eb4-a533-4c4b-b52f-e701b2a2ca53",
+          "operations": 96,
+          "activeMs": 23199.622967000003,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f3-cargo-ray-0-s0-identity.candidate.json",
+          "receiptHash": "0294cf1b8ba5f14d345ab5df73e8668d18e2a5be7c55fb0663385c0f07aa0c0f",
+          "fixture": "f3-cargo-ray-0-s0-identity",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "36f2b386-48b6-4a6a-b3a2-3d842bdd3921",
+          "operations": 96,
+          "activeMs": 25624.463982000016,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": false,
+          "nativeStop": {
+            "hostReason": "session_action_budget",
+            "nativeStatus": "stopped",
+            "nativeMessage": "V6 stopped: session_action_budget. Its acquired evidence is retained for inspection.",
+            "nativeReason": "session_action_budget",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "NOT_FINISHED",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f3-cargo-ray-1-s0-identity.candidate.json",
+          "receiptHash": "77780df492997d627e96ae055e80cbe660fd5c7b83bcdcf12baf44bb91632302",
+          "fixture": "f3-cargo-ray-1-s0-identity",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "non_win",
+            "qualified": true,
+            "reason": "native_budget_ceiling",
+            "nativeStopReason": "session_action_budget",
+            "scientificCensoring": true,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "d18d044c-3634-45ca-8f3c-dda08df22501",
+          "operations": 24,
+          "activeMs": 5496.134239999927,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f3-actor-chain-0-s0-identity.candidate.json",
+          "receiptHash": "60d22b27bd607fbfef4b03075c095857d28d4b191e32118b1f5861c27d9fd9ce",
+          "fixture": "f3-actor-chain-0-s0-identity",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "d970ee43-7750-4e34-88c2-74b5d0a279d4",
+          "operations": 28,
+          "activeMs": 6535.258694999968,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f3-actor-chain-1-s0-identity.candidate.json",
+          "receiptHash": "26d92e46b05c6b39013a2374a78b11ba57289539a616c6fa884585cdde790c48",
+          "fixture": "f3-actor-chain-1-s0-identity",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": [
+            {
+              "game": "SS23",
+              "level": 4,
+              "winningTrajectoryRequired": true,
+              "adjacent": [
+                null,
+                {
+                  "id": "f3-actor-chain-1-s0-identity/candidate",
+                  "states": [
+                    0,
+                    8,
+                    14
+                  ]
+                },
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "complete": null,
+              "officialTransferAttested": false,
+              "reason": "The static inventory leaves exhaustive requirements open; no official level was executed."
+            }
+          ]
+        },
+        {
+          "episodeId": "aadce334-1444-41a7-a6e3-d19010f0067d",
+          "operations": 39,
+          "activeMs": 7746.370449000038,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/epistemic-reaction-refutes-generalization:0:identity:0.candidate.json",
+          "receiptHash": "8c328082aad418c9994c394446b126352bd0d037da0417c445ad15898b1753d1",
+          "fixture": "epistemic-reaction-refutes-generalization:0:identity:0",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        },
+        {
+          "episodeId": "e05b183a-de9a-4075-8016-e888e395fb4d",
+          "operations": 39,
+          "activeMs": 8666.314250000054,
+          "undo": 0,
+          "reset": 0,
+          "qualified": true,
+          "nativeWin": true,
+          "nativeStop": {
+            "hostReason": "target_levels_completed",
+            "nativeStatus": "stopped",
+            "nativeMessage": "The game reports WIN.",
+            "nativeReason": "target_levels_completed",
+            "lastNativeKind": "stopped"
+          },
+          "finalState": "WIN",
+          "sourceAttestation": "Receipt bytes and causal/source bindings rechecked; Git objects and physics inherit the hashed source-paired comparison.",
+          "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/epistemic-reaction-refutes-generalization:0:identity:1.candidate.json",
+          "receiptHash": "ecc7dddf84e41c02f62b945155b5a8a2809c7ada351f973fc0200776761b2f85",
+          "fixture": "epistemic-reaction-refutes-generalization:0:identity:1",
+          "manifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "outcome": {
+            "kind": "win",
+            "qualified": true,
+            "reason": "native_win_within_budget",
+            "nativeStopReason": "target_levels_completed",
+            "scientificCensoring": false,
+            "impossibilityEstablished": false
+          },
+          "staticMatches": []
+        }
+      ],
+      "gains": [
+        "f4-local-pairs-compatible",
+        "f4-resource-first-public-refusal"
+      ],
+      "losses": [],
+      "failedMandatoryControls": [],
+      "unverifiedMandatoryControls": [],
+      "firstUnprovedTransferLink": "autonomous_win_within_the_common_budget",
+      "budget": {
+        "operationsMax": 96,
+        "activeTimeMsMax": 85000
+      },
+      "sourceRegistrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "projection": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/union-registry-projection.json",
+        "sha256": "76fed21da99973fbeecb889a9ec0c8fcd8676aa356a85ad7d9f53cf74d96e16d"
+      },
+      "counts": {
+        "autonomousVictories": 20,
+        "localStrictPairs": 14,
+        "localCompleteSignatureChains": 0,
+        "independentWholeCourseTransfersCredited": 0
+      },
+      "recoveryOperations": {
+        "undo": 2,
+        "reset": 4
+      }
     }
   ],
   "local_pair_candidates_pending_F5": [
@@ -6414,5 +8854,154 @@
     "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
     "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
     "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2"
+  ],
+  "local_pair_proof_additions": [
+    {
+      "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "source": {
+        "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/union-registry-projection.json",
+        "sha256": "76fed21da99973fbeecb889a9ec0c8fcd8676aa356a85ad7d9f53cf74d96e16d"
+      },
+      "proofs": [
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/6",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "game": "SS10",
+          "level": 1,
+          "pair": 6,
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "alsoPresentOnPublishedReference": false,
+          "historicalCreditGranted": false,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "723616ce3d92ffd02085f46f4975906a3ebcf3125779870ddc53deda25899a13",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  1,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/1/7",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "game": "SS10",
+          "level": 1,
+          "pair": 7,
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "alsoPresentOnPublishedReference": false,
+          "historicalCreditGranted": false,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "723616ce3d92ffd02085f46f4975906a3ebcf3125779870ddc53deda25899a13",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  1,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-resource-first-public-refusal",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "e9b2c0e552e3bad5f019a129a9bdc5a85487cb0a9b0f3e0d0d3d708da289a894",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  9,
+                  40,
+                  53
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS10/5/2",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "game": "SS10",
+          "level": 5,
+          "pair": 2,
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "alsoPresentOnPublishedReference": false,
+          "historicalCreditGranted": false,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-local-pairs-compatible",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-local-pairs-compatible.candidate.json",
+              "receiptHash": "723616ce3d92ffd02085f46f4975906a3ebcf3125779870ddc53deda25899a13",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-local-pairs-compatible/candidate",
+                "states": [
+                  0,
+                  4,
+                  6
+                ]
+              }
+            },
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f4-resource-first-public-refusal",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f4-resource-first-public-refusal.candidate.json",
+              "receiptHash": "e9b2c0e552e3bad5f019a129a9bdc5a85487cb0a9b0f3e0d0d3d708da289a894",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f4-resource-first-public-refusal/candidate",
+                "states": [
+                  56,
+                  61,
+                  65
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263/SS23/4/2",
+          "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+          "game": "SS23",
+          "level": 4,
+          "pair": 2,
+          "registrySha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+          "alsoPresentOnPublishedReference": true,
+          "historicalCreditGranted": false,
+          "proofs": [
+            {
+              "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+              "fixture": "f3-actor-chain-1-s0-identity",
+              "receipt": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-receipts/f3-actor-chain-1-s0-identity.candidate.json",
+              "receiptHash": "26d92e46b05c6b39013a2374a78b11ba57289539a616c6fa884585cdde790c48",
+              "originalManifestSha256": "66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf",
+              "witness": {
+                "id": "f3-actor-chain-1-s0-identity/candidate",
+                "states": [
+                  0,
+                  8,
+                  14
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

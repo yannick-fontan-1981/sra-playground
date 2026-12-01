@@ -1,0 +1,10 @@
+{
+  "schema": "sic-public-delivery-v1",
+  "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/SIC-reprise-jalon-03-union-public.tar.xz",
+  "bytes": 1890224,
+  "sha256": "3f429b06a2abc5aebc989bea4029b2d794c9f80ab5bd0c864ff8901b499622fb",
+  "files": 182,
+  "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+  "officialLevelsIncluded": false,
+  "privateReserveIncluded": false
+}

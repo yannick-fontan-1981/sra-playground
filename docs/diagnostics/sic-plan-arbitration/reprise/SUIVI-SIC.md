@@ -2,7 +2,7 @@
 
 Branche de sauvegarde : `coordination/sic-reprise-20261130`.
 
-**Dernier jalon : union figée `0698339c…`, 56 contrats validés, campagne de 41 cartes en cours.** Undo a été exécuté et a restauré le plateau dans un épisode F2, sans nouvelle victoire. Aucun candidat n’est promu ; la couverture complète n’est pas atteinte.
+**Dernier jalon : union `0698339c…` vérifiée sur les 41 cartes : 20 victoires contre 18, deux gains, aucune perte et aucun incident.** Les 20 contrôles obligatoires sont conservés. Le contrôle historique de continuité est en cours ; aucun candidat n’est encore promu et la couverture complète n’est pas atteinte.
 
 Ce document est mis à jour à chaque jalon, avec le registre et les preuves publiques nécessaires à la reprise. La demande de sauvegarde GitHub autorise les commits et cette branche de suivi. La fusion sur main et la publication du Site restent soumises à une instruction distincte.
 
@@ -19,11 +19,25 @@ Ce document est mis à jour à chaque jalon, avec le registre et les preuves pub
 - SIC reçoit les pixels et observations publics, les commandes disponibles et l'objectif. Les cartes, scénarios d'auteur, signatures et verdicts attendus restent dans l'évaluateur.
 - La réserve F5 reste privée. Son verdict indépendant est **non exécuté**. Les preuves publiques ne sont pas renommées en preuves aveugles.
 
-## Union en cours et récupération mesurée
+## Union vérifiée et récupération mesurée
 
 Le candidat exact est `0698339ca2dcdfc4f56393d96ed48c52a04379ca`. Il réunit la correction JSON, la continuation des expériences admissibles et Undo après un retour terminal réversible. **37 contrats ciblés et 19 contrôles de récupération passent**. Les octets importés ont été confrontés aux objets Git : 779 fichiers chargés pour le candidat, 778 pour la référence.
 
-Le manifeste `66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf` sélectionne les mêmes41cartes, avec20contrôles obligatoires : les18victoires657 et les2gainsF4. Seuls les41épisodes candidats sont nouveaux. Les41reçus657 déjà acquis restent sous leur propre manifeste et seront vérifiés par le comparateur de campagnes figées. Budget et horloge sont inchangés. Le journal du processus et les reçus achevés décident de la reprise ; ne jamais écraser un reçu.
+Le manifeste `66df308393a7a51ed14919f2d447415bfd853dc9aafd703df350a1a576bf5acf` a sélectionné les mêmes 41 cartes, avec 20 contrôles obligatoires : les 18 victoires 657 et les 2 gains F4. Les 41 épisodes candidats sont terminés et qualifiés. Les 41 reçus 657 antérieurs ont été vérifiés sous leur propre sceau : **82 reçus uniques, 41 comparaisons qualifiées, deux gains, zéro perte, zéro incident et aucun contrôle obligatoire non vérifié**. Budget et horloge sont identiques. Le comparateur ne relance pas les références et ne rebaptise pas leurs reçus.
+
+| Mesure sur les mêmes 41 cartes | Référence 657157bb | Union 0698339c |
+|---|---:|---:|
+| Reçus qualifiés | 41 | 41 |
+| Victoires autonomes | 18 | 20 |
+| Paires strictes locales, dédupliquées sur ce SHA | 11 | 14 |
+| Chaînes autonomes complètes | 0 | 0 |
+| Preuves indépendantes de transfert entier | 0 | 0 |
+
+Les deux gains restent les arènes F4 compatible et ressource, en 18 et 69 opérations. Le parcours à trois circuits ne gagne pas dans les 96 opérations : la première commande différente de l’union à 84 avance un contact de cinq opérations, sans atteindre un état public nouveau. Le premier manque reste une composition de relève de charge, passage et libération.
+
+Le budget commun reste 96 opérations / 85 secondes actives. Le contrôle historique complet démarre ensuite avec ses plafonds propres, une garde bloquant les niveaux SS10–SS25 et aucun accès à la réserve F5.
+
+[Comparaison vérifiée des 41 cartes](phase03-union-summary.json) — [projection du registre](phase03-union-registry-projection.json) — [archive publique du jalon](SIC-reprise-jalon-03-union-public.tar.xz) — [objets Git exacts de l’union](sic-union-0698339c.bundle). Les bundles doivent être importés dans l’ordre e630 → bac9 → 0698.
 
 Dans la comparaison isolée Undo, `e6308bba…` termine après40opérations avec Reset21 ; `4c74f2e2…` choisit Undo21 et restaure exactement l’observation précédant le geste fatal. Il s’arrête ensuite avec `no_admissible_prefix`. **Une récupération effective est attestée, zéro victoire nouvelle.** Le contrat natif prouve la conservation de la réfutation ; le reçu compact prouve la restauration et l’absence de répétition fatale, sans exposer le motif interne précis du dernier refus.
 
@@ -37,7 +51,7 @@ Le moteur `bac9ee9a68ba0f753b0948b81c59af0e5c065a1f` a été comparé à `e6308b
 
 [Résumé des 24 épisodes](phase03-json-summary.json) — [archive de reprise de ce jalon](SIC-reprise-jalon-03-json-public.tar.xz) — [empreintes et objet Git exact](delivery-phase03-json.json). Le SHA e6308bba du bundle précédent est le prérequis du nouveau bundle.
 
-La mesure isolée Undo est terminée. L’union figée est en cours de rejeu, avant le contrôle de continuité complet protégé.
+La mesure isolée Undo est terminée. L’union figée est mesurée ; le contrôle de continuité complet protégé est en cours.
 
 ## Résultat vérifié du corpus figé
 
@@ -83,7 +97,7 @@ Le correctif `cursor-role-memory.ts` a été reproduit sur les neuf mêmes contr
 
 Les réceptions aux pixels identiques, destinations également commandes et réfutations préservant les autres acquis ont maintenant des reçus autonomes. Les incidents du candidat doivent être corrigés avant de conclure à ses effets sur ces cas.
 
-## Régression bloquante et corrections en préparation
+## Régression de sérialisation corrigée et contrôles restants
 
 Le candidat échoue sur une valeur `undefined` persistée dans une attente de porte occultée : le sérialiseur natif exige des valeurs JSON explicites. **Dix cartes gagnées par la référence** rencontrent cet incident, dont le témoin obligatoire `cargo-on-exit`. L'absence de pertes dans le seul sous-ensemble des comparaisons qualifiées ne constitue donc pas une absence de régression.
 
@@ -110,7 +124,7 @@ L'archive contient les reçus complets, les manifestes figés, les scripts publi
 2. Récupérer cette branche avec un checkout sparse. Conserver la liste d'accès public fournie dans l'archive. Ne pas matérialiser les fichiers de niveaux SS10–SS25 ; les cinq fichiers `core.ts` autorisés sont suffisants pour les arènes publiques.
 3. Extraire l'archive dans un répertoire de travail. Importer le bundle Git après avoir récupéré son prérequis publié : il contient le moteur exact e6308bba et le harnais. Les dépendances suivent `package-lock.json`.
 4. La campagne phase02 est **terminée** : ses processus indiquent `completed` ou `receipt_saved`. Vérifier les reçus existants avant toute relance. Un journal interrompu ne vaut pas reçu de victoire ; aucun reçu terminé ne doit être écrasé.
-5. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. La mesure isolée Undo est terminée ; reprendre la campagne union0698339c après vérification des processus réels et des reçus déjà écrits. Tout nouveau contrôle gagnant est à préserver.
+5. La correction JSON est déjà mesurée sur `bac9ee9a…` : conserver ses 24 reçus. La mesure isolée Undo est terminée ; la campagne union0698339c est terminée et vérifiée. Contrôler le processus de continuité avant toute relance. Tout nouveau contrôle gagnant est à préserver.
 6. Recalculer les panneaux à partir des reçus du SHA effectivement exécuté. Un témoin d'auteur, une victoire autonome, une paire locale, une chaîne complète et un transfert indépendant restent cinq mesures séparées.
 7. Mettre à jour ce document, le registre et l'archive après chaque jalon, committer et pousser sur cette branche de sauvegarde.
 

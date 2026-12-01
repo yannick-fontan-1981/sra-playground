@@ -1,8 +1,8 @@
 {
   "schema": "sic-reprise-root-checkpoint-v3",
-  "updated_at": "2026-12-01T03:31:06.215325+00:00",
+  "updated_at": "2026-12-01T03:45:37.909214+00:00",
   "canonical_registry": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
-  "registry_sha256": "fa2746c3d906c6e712fbf33b7d3eab72991f20c083c0c7cb382faba85519a972",
+  "registry_sha256": "57f2fd450f1aebf1a9416f90385202bbaed0a7c04bf7850979964c90b699f1d1",
   "phase02_status": "complete",
   "phase02_manifest": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
@@ -16,17 +16,17 @@
   },
   "phase03_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/CHECKPOINT.json",
   "native_processes_running": true,
-  "next_action": "Poll session49933; verify process file and receipts before any restart",
+  "next_action": "Poll continuity session97841; public41case candidate campaign is complete and must not be rerun",
   "publication": {
     "authorized_checkpoint_branch": "coordination/sic-reprise-20261130",
     "push_status": "previous_checkpoint_verified",
     "main_merge": false,
     "site_deployment": false,
-    "last_confirmed_remote_commit": "b0861524ab0b0061b8b452774064b86cab5a2489"
+    "last_confirmed_remote_commit": "5e1fb637bccd95da898f81f1203eff214582f0d6"
   },
   "official_levels_read": 0,
   "private_reserve_read": false,
-  "phase03_status": "union_frozen_native_campaign_running",
+  "phase03_status": "union_native_complete_continuity_running",
   "phase03_json_summary": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/json-summary.json",
     "sha256": "e3ae9930326d1c524b8bef7c9fa471bed4dde92559b4535a7acaa48d039c5fc1",
@@ -64,5 +64,48 @@
       "restoredPublicHash": "7f750e76e3b22715ac8d1c5e8db311acb5b9b97334fbae8a73088120afafe4cd",
       "firstMissingLink": "An admissible useful plan after restoration; the compact arena receipt does not expose the precise internal reason of the final refusal."
     }
+  },
+  "phase03_union_summary": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/integration/local-evidence/union-source-paired-summary.json",
+    "sha256": "4ff553c554e479c452dcf30cf47055a200dc4b88865b53b33cb5bc0036adb48f",
+    "bytes": 633115
+  },
+  "phase03_union_counts": {
+    "reference": {
+      "engine": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "uniqueReceiptCount": 41,
+      "verifiedReceipts": 41,
+      "qualified": 41,
+      "unqualified": 0,
+      "autonomousVictories": 18,
+      "boundedNonWins": 23,
+      "ceilings": 23,
+      "strictPairs": 11,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    },
+    "candidate": {
+      "engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
+      "uniqueReceiptCount": 41,
+      "verifiedReceipts": 41,
+      "qualified": 41,
+      "unqualified": 0,
+      "autonomousVictories": 20,
+      "boundedNonWins": 21,
+      "ceilings": 19,
+      "strictPairs": 14,
+      "completeSignatureChains": 0,
+      "independentWholeCourseTransfers": 0
+    }
+  },
+  "continuity": {
+    "status": "running",
+    "session": 97841,
+    "process_file": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/process.json",
+    "log": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/continuity/gate.log"
+  },
+  "phase03_union_projection": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/union-registry-projection.json",
+    "sha256": "76fed21da99973fbeecb889a9ec0c8fcd8676aa356a85ad7d9f53cf74d96e16d"
   }
 }
