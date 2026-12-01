@@ -1047,7 +1047,8 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   let pigments: ReturnType<typeof gatePigments> | undefined;
   const platforms={...shape.platformSites,...history.pressurePlatforms,...inactivePressurePlatforms(rows,shape,history)};
   const platformPigments=Object.values(platforms);
-  const aura=shape.dottedAura?selectedAura(rows,shape,undefined,history.goals):undefined;
+  const conversionObserved=!!history.supportConversion||!!history.gateLoadTransformations?.some(proof=>proof.kind==='qualified_support');
+  const aura=shape.dottedAura?selectedAura(rows,shape,undefined,conversionObserved?history.goals:[]):undefined;
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), raw=readTile(rows,x,y,pitch);
     const marked=history.plates.includes(cell)||history.supports[cell]||history.gateGlyphs?.[cell]
