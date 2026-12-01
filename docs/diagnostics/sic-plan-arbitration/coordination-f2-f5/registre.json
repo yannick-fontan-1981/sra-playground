@@ -1,0 +1,1343 @@
+{
+  "schema_version": "sic-coordination-registry/v1",
+  "registry_id": "SIC-COORD-F2-F5-20261130",
+  "protocol_id": "SIC-COORD-F2-F5-20261130-v1",
+  "created_at": "2026-11-30T23:58:24Z",
+  "user_facing_date": "2026-11-30",
+  "coordinator": "F1-coordination",
+  "repository": "yannick-fontan-1981/sra-playground",
+  "registry_branch": "coordination/sic-f2-f5-20261130",
+  "registry_path": "docs/diagnostics/sic-plan-arbitration/coordination-f2-f5/registre.json",
+  "protocol_path": "docs/diagnostics/sic-plan-arbitration/coordination-f2-f5/fiche-commune.md",
+  "baseline": {
+    "published_reference_sha": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+    "published_status": "supplied_by_user_git_commit_verified_site_not_rechecked",
+    "source_manifest_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+    "source_manifest_name": "cycle-30-matrice-sources-ss10-ss25.json",
+    "static_source_hash_status": "read_from_published_audit_source_manifest_not_recomputed_here",
+    "source_audit_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+    "scope": "archive_signatures_with_same_observed_roster",
+    "cumulative": {
+      "strict_pairs": 22,
+      "pair_denominator": 831,
+      "signature_complete_witness_count": 0,
+      "level_denominator": 128,
+      "whole_course_transfer_receipt_count": 0,
+      "whole_course_status": "no_full_transfer_receipt_supplied",
+      "synthetic_profiles": 62,
+      "loose_matches_for_diagnostic_only": 42
+    },
+    "by_actor_count": {
+      "2": {
+        "levels": 48,
+        "pairs": 287,
+        "loose": 13,
+        "sameRoster": 8,
+        "complete": 0
+      },
+      "3": {
+        "levels": 40,
+        "pairs": 299,
+        "loose": 14,
+        "sameRoster": 2,
+        "complete": 0
+      },
+      "4": {
+        "levels": 40,
+        "pairs": 245,
+        "loose": 15,
+        "sameRoster": 12,
+        "complete": 0
+      }
+    },
+    "by_game": {
+      "SS10": {
+        "levels": 8,
+        "pairs": 36,
+        "loose": 5,
+        "sameRoster": 5,
+        "complete": 0
+      },
+      "SS11": {
+        "levels": 8,
+        "pairs": 37,
+        "loose": 1,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS12": {
+        "levels": 8,
+        "pairs": 27,
+        "loose": 3,
+        "sameRoster": 3,
+        "complete": 0
+      },
+      "SS13": {
+        "levels": 8,
+        "pairs": 66,
+        "loose": 2,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS14": {
+        "levels": 8,
+        "pairs": 73,
+        "loose": 2,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS15": {
+        "levels": 8,
+        "pairs": 48,
+        "loose": 0,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS16": {
+        "levels": 8,
+        "pairs": 73,
+        "loose": 5,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS17": {
+        "levels": 8,
+        "pairs": 67,
+        "loose": 4,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS18": {
+        "levels": 8,
+        "pairs": 43,
+        "loose": 0,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS19": {
+        "levels": 8,
+        "pairs": 62,
+        "loose": 5,
+        "sameRoster": 2,
+        "complete": 0
+      },
+      "SS20": {
+        "levels": 8,
+        "pairs": 54,
+        "loose": 0,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS21": {
+        "levels": 8,
+        "pairs": 47,
+        "loose": 1,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS22": {
+        "levels": 8,
+        "pairs": 44,
+        "loose": 2,
+        "sameRoster": 0,
+        "complete": 0
+      },
+      "SS23": {
+        "levels": 8,
+        "pairs": 51,
+        "loose": 3,
+        "sameRoster": 3,
+        "complete": 0
+      },
+      "SS24": {
+        "levels": 8,
+        "pairs": 56,
+        "loose": 4,
+        "sameRoster": 4,
+        "complete": 0
+      },
+      "SS25": {
+        "levels": 8,
+        "pairs": 47,
+        "loose": 5,
+        "sameRoster": 5,
+        "complete": 0
+      }
+    },
+    "archived_active_snapshot": {
+      "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+      "synthetic_profiles": 7,
+      "strict_pairs": 10,
+      "signature_complete_witness_count": 0,
+      "budget_strata": [
+        {
+          "operations_max": 96,
+          "active_time_ms_max": 85000,
+          "synthetic_profiles": 5
+        },
+        {
+          "operations_max": 80,
+          "active_time_ms_max": 70000,
+          "synthetic_profiles": 2
+        }
+      ],
+      "status": "reported_in_published_cycle_51_not_replayed_here"
+    },
+    "published_vs_tested": {
+      "direct_parent": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+      "changed_paths": [
+        "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "docs/diagnostics/sic-plan-arbitration/cycle-51-passage-transmis.md",
+        "docs/diagnostics/sic-plan-arbitration/cycle-51-recu-passage-transmis.json",
+        "scripts/audit-sic-transfer-frontier.mjs",
+        "scripts/measure-sic-quartet-cargo-handoff.mjs"
+      ],
+      "src_paths_changed_in_compare": false,
+      "exact_full_executable_identity_attested": false,
+      "replay_credit": false
+    }
+  },
+  "scope": {
+    "official_games_sealed": [
+      "SS10",
+      "SS11",
+      "SS12",
+      "SS13",
+      "SS14",
+      "SS15",
+      "SS16",
+      "SS17",
+      "SS18",
+      "SS19",
+      "SS20",
+      "SS21",
+      "SS22",
+      "SS23",
+      "SS24",
+      "SS25"
+    ],
+    "official_levels_sealed": 128,
+    "official_target_executions_in_source_audit": 0,
+    "official_target_executions_in_this_coordination": 0,
+    "official_test_opening_authorized": false,
+    "allowed": [
+      "authorized_static_registry",
+      "rule_kernels_on_own_synthetic_maps",
+      "public_observations_commands_objective_for_SIC"
+    ],
+    "private_reserve_in_shared_registry": false
+  },
+  "current_active_engine": {
+    "sha": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+    "basis": "user_designated_reference",
+    "measurement_status": "not_replayed_by_this_coordination",
+    "snapshot": {
+      "synthetic_episodes_replayed": 0,
+      "synthetic_wins": null,
+      "strict_pairs": null,
+      "pair_denominator": 831,
+      "signature_complete_witness_count": null,
+      "level_denominator": 128,
+      "whole_course_transfer_receipt_count": 0,
+      "complete_replay_cohort": false
+    },
+    "validated_receipt_ids": []
+  },
+  "budget_profile": {
+    "id": "COMMON-96-85-v1",
+    "operations_max": 96,
+    "active_time_ms_max": 85000,
+    "scope": "entire_synthetic_episode_including_recoveries_and_acquisition",
+    "operation_count": "submitted_ordinary_commands_plus_undo_plus_reset",
+    "counts_blocked_no_effect_select_wait": true,
+    "macro_count": "each_submitted_command",
+    "undo_reset_refund": false,
+    "worker_count_per_episode": 1,
+    "clock": "monotonic_from_first_public_observation_to_terminal_return_or_stop",
+    "includes": [
+      "perception",
+      "reasoning",
+      "search",
+      "inference_if_any",
+      "guards",
+      "world_commands",
+      "recovery",
+      "return_processing",
+      "mechanism_waits"
+    ],
+    "excluded_before_episode": [
+      "installation",
+      "compilation",
+      "runner_queue"
+    ],
+    "case_dependent_precomputation_outside_clock": false,
+    "deterministic_repetitions_default": 1,
+    "stochastic_repetitions_minimum_if_applicable": 3,
+    "before_after_same_budget_required": true,
+    "exceptions": []
+  },
+  "credit_policy": {
+    "pair_key": [
+      "source_sha256",
+      "game",
+      "level",
+      "pair"
+    ],
+    "numbering": "original_static_registry_one_based_pair_number",
+    "roster_rule": "same_exact_observed_roles_not_only_same_cardinality",
+    "historical_total": "unique_keys_with_at_least_one_still_valid_historical_evidence",
+    "active_total": "unique_keys_with_valid_evidence_for_exact_active_engine_sha",
+    "not_measured_value": null,
+    "source_matcher": "scripts/sic-ordered-checkpoints.mjs",
+    "pair_matcher": "adjacentWitness",
+    "course_signature_matcher": "completeWitness",
+    "signature_complete_witness_implies_whole_course_transfer": false,
+    "whole_course_transfer_implies_official_win": false,
+    "new_credit_requires_independent_F5_receipt": true,
+    "coexistence_requires_integrated_sha_joint_replay": true,
+    "proposal_without_receipt_has_credit": false,
+    "absence_of_signature_in_shorter_run_implies_functional_regression": false,
+    "qualification_reference": "active_engine_sha_frozen_before_comparison",
+    "active_sha_changes_require_requalification_before_promotion": true
+  },
+  "pair_records": [
+    {
+      "key": "SS10/1/3",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS10",
+      "level": 1,
+      "pair": 3,
+      "observed_roster": [
+        "thief",
+        "warrior"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "97c886b1/gate-gate-platform-reuse",
+          "states": [
+            0,
+            18,
+            24
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS10/2/2",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS10",
+      "level": 2,
+      "pair": 2,
+      "observed_roster": [
+        "thief",
+        "warrior"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "97c886b1/gate-gate-platform-reuse",
+          "states": [
+            0,
+            18,
+            24
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS10/4/2",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS10",
+      "level": 4,
+      "pair": 2,
+      "observed_roster": [
+        "thief",
+        "warrior"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "e130b48d/combined-shared-door-same",
+          "states": [
+            0,
+            10,
+            13
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS10/7/2",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS10",
+      "level": 7,
+      "pair": 2,
+      "observed_roster": [
+        "thief",
+        "warrior"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "e130b48d/combined-shared-door-distinct",
+          "states": [
+            0,
+            25,
+            28
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS10/7/3",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS10",
+      "level": 7,
+      "pair": 3,
+      "observed_roster": [
+        "thief",
+        "warrior"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "e130b48d/combined-shared-door-same",
+          "states": [
+            13,
+            29,
+            36
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS12/1/2",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS12",
+      "level": 1,
+      "pair": 2,
+      "observed_roster": [
+        "bard",
+        "warrior"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "e130b48d/combined-shared-piston-distinct",
+          "states": [
+            13,
+            17,
+            18
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS12/1/6",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS12",
+      "level": 1,
+      "pair": 6,
+      "observed_roster": [
+        "bard",
+        "warrior"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "e130b48d/combined-shared-piston-distinct",
+          "states": [
+            26,
+            28,
+            29
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS12/8/2",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS12",
+      "level": 8,
+      "pair": 2,
+      "observed_roster": [
+        "bard",
+        "warrior"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "e130b48d/combined-shared-piston-distinct",
+          "states": [
+            17,
+            42,
+            43
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS19/2/16",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS19",
+      "level": 2,
+      "pair": 16,
+      "observed_roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "86df2669/dual-circuit-visible-gate",
+          "states": [
+            6,
+            8,
+            10
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/dual-circuit-visible-gate",
+          "states": [
+            6,
+            8,
+            10
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS19/3/6",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS19",
+      "level": 3,
+      "pair": 6,
+      "observed_roster": [
+        "bard",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "86df2669/dual-circuit-visible-gate",
+          "states": [
+            0,
+            4,
+            8
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/dual-circuit-visible-gate",
+          "states": [
+            0,
+            4,
+            8
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS23/1/14",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS23",
+      "level": 1,
+      "pair": 14,
+      "observed_roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-23",
+          "states": [
+            0,
+            6,
+            7
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-23",
+          "states": [
+            0,
+            6,
+            7
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS23/5/2",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS23",
+      "level": 5,
+      "pair": 2,
+      "observed_roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-23",
+          "states": [
+            0,
+            7,
+            10
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-23",
+          "states": [
+            0,
+            7,
+            10
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS23/8/5",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS23",
+      "level": 8,
+      "pair": 5,
+      "observed_roster": [
+        "bard",
+        "merchant",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-23",
+          "states": [
+            0,
+            7,
+            16
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-23",
+          "states": [
+            0,
+            7,
+            16
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS24/1/2",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS24",
+      "level": 1,
+      "pair": 2,
+      "observed_roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "58446cc6/quartet-handoff-24",
+          "states": [
+            7,
+            10,
+            22
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS24/1/15",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS24",
+      "level": 1,
+      "pair": 15,
+      "observed_roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "58446cc6/quartet-handoff-24",
+          "states": [
+            4,
+            6,
+            7
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-24",
+          "states": [
+            4,
+            6,
+            7
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS24/1/16",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS24",
+      "level": 1,
+      "pair": 16,
+      "observed_roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "58446cc6/quartet-handoff-24",
+          "states": [
+            4,
+            6,
+            7
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-24",
+          "states": [
+            4,
+            6,
+            7
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS24/4/6",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS24",
+      "level": 4,
+      "pair": 6,
+      "observed_roster": [
+        "bard",
+        "merchant",
+        "thief",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "58446cc6/quartet-handoff-24",
+          "states": [
+            0,
+            12,
+            21
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS25/1/2",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS25",
+      "level": 1,
+      "pair": 2,
+      "observed_roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "58446cc6/quartet-handoff-25",
+          "states": [
+            7,
+            10,
+            22
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS25/1/14",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS25",
+      "level": 1,
+      "pair": 14,
+      "observed_roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "58446cc6/quartet-handoff-25",
+          "states": [
+            4,
+            6,
+            7
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-25",
+          "states": [
+            4,
+            6,
+            7
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS25/1/15",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS25",
+      "level": 1,
+      "pair": 15,
+      "observed_roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "58446cc6/quartet-handoff-25",
+          "states": [
+            4,
+            6,
+            7
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-25",
+          "states": [
+            4,
+            6,
+            7
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS25/4/1",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS25",
+      "level": 4,
+      "pair": 1,
+      "observed_roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-25",
+          "states": [
+            4,
+            10,
+            11
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": {
+        "engine_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "witness": {
+          "id": "0210bdb3/quartet-handoff-25",
+          "states": [
+            4,
+            10,
+            11
+          ]
+        },
+        "status": "reported_in_cycle_51_active_panel",
+        "independently_replayed_by_this_coordination": false
+      },
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    },
+    {
+      "key": "SS25/8/1",
+      "source_sha256": "ed8452cee2deb813aa423274ca2935d67dd2315579844c99fcec815d9d612263",
+      "game": "SS25",
+      "level": 8,
+      "pair": 1,
+      "observed_roster": [
+        "bard",
+        "thief",
+        "warrior",
+        "wizard"
+      ],
+      "historical_credit": {
+        "status": "imported_cycle_51_report",
+        "source_path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+        "source_revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+        "witness": {
+          "id": "58446cc6/quartet-handoff-25",
+          "states": [
+            4,
+            7,
+            71
+          ]
+        },
+        "independently_replayed_by_this_coordination": false
+      },
+      "archived_active_evidence": null,
+      "current_active_evidence": [],
+      "contributors": [
+        "cycle-51-import"
+      ],
+      "invalidations": []
+    }
+  ],
+  "priorities": [
+    {
+      "id": "F2-MAINTIEN-RELEVE-01",
+      "owner": "F2",
+      "status": "assigned_proposal",
+      "composition": "maintien puis releve confirmee puis liberation, avec invalidation si la releve est trompeuse",
+      "first_changed_decision": "autoriser le porteur initial a quitter sa condition",
+      "static_priority_groups": [
+        {
+          "roster": [
+            "bard",
+            "warrior",
+            "wizard"
+          ],
+          "pressure": true,
+          "material": true,
+          "rotation": false,
+          "rolesMoved": 2,
+          "unmatched_pairs": 24
+        },
+        {
+          "roster": [
+            "thief",
+            "wizard"
+          ],
+          "pressure": true,
+          "material": true,
+          "rotation": false,
+          "rolesMoved": 2,
+          "unmatched_pairs": 22
+        }
+      ],
+      "promised_pair_gains": null,
+      "credited_pair_gains": 0
+    },
+    {
+      "id": "F3-FONCTIONS-01",
+      "owner": "F3",
+      "status": "assigned_proposal",
+      "composition": "deux fonctions d'un objet apprises depuis les pixels et revision ciblee apres contradiction",
+      "first_changed_decision": "choisir une experience discriminante avant un deplacement engageant",
+      "static_priority_groups": [
+        {
+          "roster": [
+            "bard",
+            "thief"
+          ],
+          "pressure": false,
+          "material": true,
+          "rotation": false,
+          "rolesMoved": 2,
+          "unmatched_pairs": 19
+        },
+        {
+          "roster": [
+            "merchant",
+            "thief",
+            "warrior"
+          ],
+          "pressure": false,
+          "material": true,
+          "rotation": false,
+          "rolesMoved": 2,
+          "unmatched_pairs": 19
+        }
+      ],
+      "static_registry_proves_overlapping_object_functions": false,
+      "promised_pair_gains": null,
+      "credited_pair_gains": 0
+    },
+    {
+      "id": "F4-PARCOURS-01",
+      "owner": "F4",
+      "status": "assigned_proposal",
+      "composition": "passage acquis puis usage partenaire puis contradiction puis revision et but terminal",
+      "first_changed_decision": "choisir un nouveau sous-but sans perdre les acquis encore valides",
+      "proposed_anchor": "quartet-handoff-23-elbow",
+      "target_official_game": null,
+      "target_official_level": null,
+      "reported_anchor_result": {
+        "reference_sha": "df8a2916b4ddf2667bd13c10600a7a3cb2831d4b",
+        "candidate_sha": "0210bdb34ff6f7273a72f8c110a31f47752c2bea",
+        "reference_won": false,
+        "reference_operations": 96,
+        "candidate_won": true,
+        "candidate_operations": 19,
+        "operations_max": 96,
+        "active_time_ms_max": 85000,
+        "independently_replayed_here": false
+      },
+      "first_missing_proof": "recu au SHA actif d'une chaine cible complete dans une seule trajectoire, puis obligations perceptives et causales du transfert fort",
+      "longest_attested_target_prefix": null,
+      "closest_official_course_ranking_proven": false,
+      "credited_whole_course_transfers": 0
+    },
+    {
+      "id": "F5-VALIDATION-01",
+      "owner": "F5",
+      "status": "assigned_proposal",
+      "task": "sceller avant lecture des candidats puis rejouer independamment les versions et les temoins historiques autorises",
+      "public_seal_receipt": null,
+      "reserve_created_by_this_coordination": false,
+      "private_cases_seeds_solutions_or_traces_included": false
+    }
+  ],
+  "submissions": [],
+  "public_F5_seals": [],
+  "F5_receipts": [],
+  "integration_replays": [],
+  "course_signature_evidence": [],
+  "whole_course_transfer_receipts": [],
+  "decisions": [
+    {
+      "id": "D0001",
+      "type": "baseline_import",
+      "evidence": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+      "outcome": "22 unique historical strict pairs imported; 10 at archived tested SHA; no new execution or credit",
+      "new_pair_credit": 0,
+      "new_course_credit": 0
+    },
+    {
+      "id": "D0002",
+      "type": "initial_work_assignment",
+      "work_items": [
+        "F2-MAINTIEN-RELEVE-01",
+        "F3-FONCTIONS-01",
+        "F4-PARCOURS-01",
+        "F5-VALIDATION-01"
+      ],
+      "outcome": "prioritize three actors, separate temporal maintenance and perceptual discovery, require integrated replay for coexistence",
+      "new_pair_credit": 0,
+      "new_course_credit": 0
+    }
+  ],
+  "provenance": [
+    {
+      "path": "AGENTS.md",
+      "gitBlobSha": "b346b5d488d970351a1a768c2017def6b504510b",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/657157bb5349f34ae63247e64c3a6e03c6d838be/AGENTS.md",
+      "sha256": "2660bba451770a23d5157742616d71fa4c297ba2d19d9497ff5404fd32b93487",
+      "revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "read_and_integrity_checked": true,
+      "reexecuted_here": false
+    },
+    {
+      "path": "docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+      "gitBlobSha": "da8deae5fd48f7b194e7dca906017fbd3e1df10e",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/657157bb5349f34ae63247e64c3a6e03c6d838be/docs/diagnostics/sic-plan-arbitration/cycle-51-frontiere-transfert.json",
+      "sha256": "c9b46eb45ddc5465d098a9b8190b1e90eae63527d1b737069a3d8c017024236a",
+      "revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "read_and_integrity_checked": true,
+      "reexecuted_here": false
+    },
+    {
+      "path": "docs/diagnostics/sic-plan-arbitration/cycle-51-passage-transmis.md",
+      "gitBlobSha": "c189127c20b801da5578953f49e137ae2f53498f",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/657157bb5349f34ae63247e64c3a6e03c6d838be/docs/diagnostics/sic-plan-arbitration/cycle-51-passage-transmis.md",
+      "sha256": "9187dd244c8d21f6430865b1fa8491a88340d30b0f2464ecaf37257db8750850",
+      "revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "read_and_integrity_checked": true,
+      "reexecuted_here": false
+    },
+    {
+      "path": "scripts/audit-sic-transfer-frontier.mjs",
+      "gitBlobSha": "70904197c17fff82eb7aa2d2f43d5ca84219064d",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/657157bb5349f34ae63247e64c3a6e03c6d838be/scripts/audit-sic-transfer-frontier.mjs",
+      "sha256": "9d380e920508c3431141bbf2f9e4963a1d6943d59efa4bc6101ff473fe6bd1d5",
+      "revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "read_and_integrity_checked": true,
+      "reexecuted_here": false
+    },
+    {
+      "path": "scripts/sic-ordered-checkpoints.mjs",
+      "gitBlobSha": "2da01dfab295da5f162859426bec0aa48d9488b2",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/657157bb5349f34ae63247e64c3a6e03c6d838be/scripts/sic-ordered-checkpoints.mjs",
+      "sha256": "713d91341be508f278f5dfa0f807eb1adc96ef7ad2ea49d5583819a6b34dabcc",
+      "revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "read_and_integrity_checked": true,
+      "reexecuted_here": false
+    },
+    {
+      "path": "docs/diagnostics/sic-plan-arbitration/cycle-51-recu-passage-transmis.json",
+      "gitBlobSha": "134fac3430c4722cc3f162a4625b192ada66e577",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/657157bb5349f34ae63247e64c3a6e03c6d838be/docs/diagnostics/sic-plan-arbitration/cycle-51-recu-passage-transmis.json",
+      "sha256": "89069e5ab7037970fcdf8232867ffb7cada4ae422792b6577d092a4c91ca58b4",
+      "revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "read_and_integrity_checked": true,
+      "reexecuted_here": false
+    },
+    {
+      "path": "scripts/sic-public-world-replay.mjs",
+      "gitBlobSha": "73046c2f4af0c664e336b7461f6dba2a23d035ed",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/657157bb5349f34ae63247e64c3a6e03c6d838be/scripts/sic-public-world-replay.mjs",
+      "sha256": "987184d1f83626a1f4d5941d80de337b7c275a18f3dd75c8a7723e363cee86e2",
+      "revision": "657157bb5349f34ae63247e64c3a6e03c6d838be",
+      "read_and_integrity_checked": true,
+      "reexecuted_here": false
+    }
+  ],
+  "initialization_verification": {
+    "source_files_read_and_git_blob_hashes_verified": true,
+    "historical_pair_count": 22,
+    "historical_pair_keys_unique": true,
+    "archived_active_pair_count": 10,
+    "archived_active_keys_subset_of_historical": true,
+    "unmatched_pairs_from_groups": 809,
+    "engine_replay_executed": false,
+    "F5_independent_replay_received": false,
+    "site_version_checked": false
+  }
+}
