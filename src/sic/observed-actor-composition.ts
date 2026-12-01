@@ -46,6 +46,7 @@ type PressurePlatformMark = {medium:number;accent:number;frame:number;active:boo
 type PassageProgress = { passenger:number; safe:Cell; passage:Cell; cargo:Cell; imprint:string; actor:number; actorCell:Cell;
   before:string; after:string };
 type PlatformPassage = {actor:number; witness:WeightedCrossing; before:string; after:string};
+type PendingSurface = {cargo:Cell; landing:Cell; stance:Cell; cargoGlyph:string; mediumGlyph:string};
 type WeightedCrossing = { gate:Cell; controls:{cell:Cell;imprint:string}[];
   platform?:PressurePlatformMark; holders?:{cell:Cell;ink:number}[] };
 type Direction = { action: string; axis: Point; evidence: string };
@@ -122,7 +123,7 @@ type SupportConversion = {actor:number; medium:number; material:string; glyph:st
 type MirrorHoldTrial = {control:Cell;source:Cell;landing:Cell;glyph:string;arms:Point[];opening:Cell;attempt:string;
   platform?:PressurePlatformMark};
 type History = {
-  openedPassage?: {holder:number; control:Cell; opening:Cell; accent:number; platform?:PressurePlatformMark; evidence:[string,string]; cleared?:{contact:Cell;landing:Cell;glyph:string;evidence:string}};
+  openedPassage?: {holder:number; control:Cell; opening:Cell; accent:number; platform?:PressurePlatformMark; evidence:[string,string]; surface?:PendingSurface; cleared?:{contact:Cell;landing:Cell;glyph:string;evidence:string}};
   mirrorHold?:{actor:number;witness:WeightedCrossing;references:[string,string]};
   mirrorHoldRefuted?:string[];
   supportConversion?: SupportConversion;
@@ -818,7 +819,7 @@ function spotGateFramedRoster(o: NativeObservation, rows: NativeRows): Shape | u
   return proposals.length===1?proposals[0]:undefined;
 }
 
-function spotPlatformFramedRoster(o:NativeObservation,rows:NativeRows):Shape|undefined {
+function spotOccupiedControlRoster(o:NativeObservation,rows:NativeRows):Shape|undefined {
   if(!o.available_action_refs.includes('ACTION6')||o.available_action_refs.length<5)return;
   const pitch=3, mask=[1,3,4,5,7], backing=backingColor(rows);
   const proposals:Shape[]=[];
@@ -829,13 +830,14 @@ function spotPlatformFramedRoster(o:NativeObservation,rows:NativeRows):Shape|und
     const ordinary=tiles.flatMap(pixels=>{const body=motif(pixels,mask);return body&&body.floor!==backing?[body]:[];});
     for(const floor of new Set(ordinary.map(body=>body.floor))){
       const shape:Shape={pitch,phase,mask,inks:[],floor,backing};
-      const candidates=inactivePressurePlatforms(rows,shape);
-      const sites=Object.entries(candidates).filter(([,mark])=>tiles.some(tile=>
-        motif(tile,mask,floor)&&occupiedControl(tile,mask,pitch,floor,[mark])));
-      if(sites.length!==1)continue;
+      const embedded=Object.entries(inactivePressurePlatforms(rows,shape));
+      const marks=[...gatePigments(rows,pitch,phase,floor),...embedded.map(([,mark])=>mark)];
+      const bound=marks.filter(mark=>tiles.some(tile=>motif(tile,mask,floor)&&occupiedControl(tile,mask,pitch,floor,[mark])));
+      if(bound.length!==1)continue;
+      const sites=embedded.filter(([,mark])=>mark===bound[0]);
       const marked=tiles.flatMap(tile=>{
         const body=motif(tile,mask,floor);
-        return body&&occupiedControl(tile,mask,pitch,floor,[sites[0]![1]])?[body]:[];
+        return body&&occupiedControl(tile,mask,pitch,floor,bound)?[body]:[];
       });
       if(marked.length!==1)continue;
       const bodies=[...ordinary.filter(body=>body.floor===floor),...marked];
@@ -2838,7 +2840,11 @@ function rememberOpenedPassage(h:History,before:Scene,after:Scene,b:NativeObserv
   const {opening,platform}=options[0]!;
   if(!passageMarks(before).some(mark=>mark.opening===opening&&mark.accent===accent&&!mark.open
       &&mark.platform?.frame===platform?.frame&&mark.platform?.medium===platform?.medium))return;
-  h.openedPassage={holder:before.active.ink,control,opening,accent,evidence:[b.observation_ref,a.observation_ref],...(platform?{platform}:{})};
+  const candidate=h.shape&&surfaceDependency(after,h.shape,control,opening);
+  const surface=candidate&&{...candidate,cargoGlyph:tileKey(after.tiles.get(candidate.cargo)),
+    mediumGlyph:tileKey(after.tiles.get(candidate.landing))};
+  h.openedPassage={holder:before.active.ink,control,opening,accent,evidence:[b.observation_ref,a.observation_ref],
+    ...(platform?{platform}:{}),...(surface?{surface}:{})};
 }
 
 function prepareReleasedObstruction(scene:Scene,h:History,o:NativeObservation,remaining:number,
@@ -4136,7 +4142,7 @@ function supportConversionReturn(h:History,before:Scene,after:Scene,command:Nati
     ||!surface||!alternatingBody(surface)||after.actors.some(part=>part.cell===landing))return;
   if(JSON.stringify(loadCells(before).filter(cell=>cell!==cargo))!==JSON.stringify(loadCells(after))
     ||before.actors.some(part=>part.ink!==actor.ink&&!after.actors.some(real=>real.ink===part.ink&&real.cell===part.cell)))return;
-  return {site:landing,proof:{actor:actor.ink,medium:base.pixels[0]!,material:cargoLoadContext(h,b,load!),
+  return {site:landing,cargo,proof:{actor:actor.ink,medium:base.pixels[0]!,material:cargoLoadContext(h,b,load!),
     glyph:tileKey(surface),evidence:[b.observation_ref,a.observation_ref] as [string,string],epoch:a.level_epoch}};
 }
 
@@ -6471,11 +6477,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         }
       }
       shape??=spotGateFramedRoster(o,rows);
-      if(!shape){
-        const framed=spotPlatformFramedRoster(o,rows);
-        const scene=framed&&decode(rows,framed,h);
-        // A cold platform reading takes ownership only for a supported local experiment.
-        if(framed&&scene&&testOccupiedRelease(scene,{...h,shape:framed},o))shape=framed;
+      if(!h.shape){
+        const framed=spotOccupiedControlRoster(o,rows);
+        const expands=framed&&(!shape||framed.inks.length>shape.inks.length&&framed.pitch===shape.pitch
+          &&framed.floor===shape.floor&&framed.phase.join(',')===shape.phase.join(',')&&framed.mask.join(',')===shape.mask.join(',')
+          &&shape.inks.every(ink=>framed.inks.includes(ink)));
+        const measured=expands&&decode(rows,framed,h);
+        // Keep the cold binding only for an experiment justified by the actual occupied glyph.
+        if(framed&&measured&&testOccupiedRelease(measured,{...h,shape:framed},o))shape=framed;
       }
       if(!shape&&!h.transfer){
         const solo=spotSoloDestination(o,rows);
@@ -7305,10 +7314,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         else h.mirrorHoldRefuted=[...new Set([...(h.mirrorHoldRefuted??[]).slice(-23),step.mirrorHoldTrial.attempt])];
       }
       const prepared=supportConversionReturn(h,before,after,action,b,a);
-      if(step.surfaceProbe){
-        if(step.contact&&prepared?.site===step.surfaceProbe.landing&&h.openedPassage){
-          h.openedPassage.cleared={contact:step.contact,landing:prepared.site,glyph:prepared.proof.glyph,evidence:a.observation_ref};
-        }else h.guarded.push(step.surfaceProbe.attempt);
+      if(step.surfaceProbe&&prepared?.site!==step.surfaceProbe.landing)h.guarded.push(step.surfaceProbe.attempt);
+      const opened=h.openedPassage, question=opened?.surface;
+      if(opened&&question&&prepared?.site===question.landing&&prepared.cargo===question.cargo
+        &&before.active.cell===question.stance&&tileKey(before.tiles.get(question.cargo))===question.cargoGlyph
+        &&tileKey(before.tiles.get(question.landing))===question.mediumGlyph
+        &&!pressureHeld(before,opened.control)&&!pressureHeld(after,opened.control)
+        &&weightedCrossingStillHeld(after,{gate:opened.opening,controls:[],...(opened.platform?{platform:opened.platform}:{})},after.active.ink)){
+        opened.cleared={contact:prepared.cargo,landing:prepared.site,glyph:prepared.proof.glyph,evidence:a.observation_ref};
       }
       if(prepared){
         h.supportConversion=prepared.proof;
