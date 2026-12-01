@@ -1885,6 +1885,14 @@ function occupiedGateRisk(scene:Scene,h:History,step:Step):'closing'|'unmeasured
   if(!to)return false;
   const positions=scene.actors.map(actor=>({cell:actor.ink===step.actor?to:actor.cell}));
   let loads=step.loads?.to??loadCells(scene);
+  const reflectorHold=h.mirrorHold?.witness;
+  if(!step.loads&&reflectorHold&&step.weightedCrossing?.gate===reflectorHold.gate
+    &&weightedCrossingStillHeld(scene,reflectorHold,scene.active.ink)){
+    // A reflector can supply pressure without being an ordinary cargo tile.
+    // Include its measured role before projecting any rear pull.
+    loads=[...new Set([...loads,...reflectorHold.controls.filter(control=>scene.tiles.get(control.cell)?.mirror)
+      .map(control=>control.cell)])];
+  }
   if(!step.loads&&h.roles[step.actor]?.pull){
     const motor=observedDirections(h,step.actor).find(dir=>dir.action===step.action.action_ref);
     if(motor){
