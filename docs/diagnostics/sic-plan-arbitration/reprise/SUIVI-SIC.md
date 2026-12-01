@@ -47,15 +47,19 @@ Le rejeu physique commun de l’arène F4 ressource confirme le maintien14–39,
 
 Le gate complet a été lancé sur U avec les dépendances autorisées et la garde des niveaux scellés. **WA30 et SS01–SS05 passent : 49 niveaux validés dans ces six cohortes.** SS06 gagne son niveau1 en42commandes puis ne gagne pas son niveau2 dans le plafond historique de125commandes. Le gate s’arrête avec `SS06 incomplete campaign` ; les cohortes suivantes ne sont pas exécutées. Les sept fichiers de reçus et le journal sont conservés.
 
-Le lanceur a vérifié le SHA et les sources avant le gate, mais ce collecteur ancien ne joint pas de reçu des octets chargés. Le comparatif ciblé657/U sera donc refait avec une attestation externe des chargements, en conservant le premier reçu.
+Le lanceur a vérifié le SHA et les sources avant le gate, mais ce collecteur ancien ne joint pas de reçu des octets chargés. Le comparatif ciblé 657/U a donc été refait avec une attestation externe des chargements, en conservant le premier reçu : 801 fichiers chargés vérifiés pour 657, 802 pour U, zéro erreur. Les octets et chemins sont reliés aux objets Git.
 
-Ce résultat bloque la promotion. Le comparatif exact sur657, chronologique depuis le niveau1 et au même plafond historique, est en préparation pour attribuer l’échec et isoler la première divergence. Un plafond ne prouve pas l’impossibilité du niveau.
+Ce résultat bloque la promotion. Le comparatif exact sur 657 et U est terminé : **mêmes 167 commandes, mêmes retours, mêmes stratégies et trois resets dans les deux bras**. La référence échoue elle aussi au niveau 2 à 125 commandes. Aucune régression introduite par U n’est mesurée sur ce contrôle ; la lacune du gate est antérieure. Un plafond ne prouve pas l’impossibilité du niveau.
 
 La reconstruction F2 de U confirme19/19 retours publics, une mémoire de polarité encore vide et aucune offre après Undo19. Le service à éprouver doit déplacer l’occupant du passage vers un sol reconnu tout en gardant le détenteur ; il ne peut pas supposer une destination ou une loi depuis la carte de l’évaluateur.
 
 Le diagnostic physique du trois-circuits distingue également deux manques. Le préfixe strict SS10/N7 ne franchit pas sa première signature : pierre déplacée avec les deux acteurs revenus à leurs départs. Cela ne signifie pas absence de préparation : le pont est activé à13, l’arrivée à34, puis le chargement à77. L’arrivée est abandonnée à62 sans relève, la deuxième pierre reste immobile. Le prochain travail fonctionnel porte sur cette relève et son effet matériel, sans imposer un retour d’auteur uniquement pour augmenter le compteur de signatures.
 
 [Journal du contrôle](continuity-gate.log) — [état du processus terminé](continuity-process.json) — [diagnostic du parcours](union-three-circuit-prefix-diagnostic.json). La phase04 travaille dans des copies isolées ; aucune proposition de composant ne reçoit de crédit d’arène.
+
+[Comparaison SS06 attestée](ss06-attested-comparison.json) — [preuves du premier gate](SIC-reprise-continuity-failure-public.tar.xz). Les niveaux SS06 3–8 restent non exécutés dans ce comparatif.
+
+Un premier prototype de charge, `91a993c0…`, est sauvegardé séparément. Ses dix contrats de primitive passent et il reproduit le préfixe U sur 95/95 commandes. Dans un essai de composant depuis le départ, il crée des déplacements matériels aux opérations 74 et 91 mais ne gagne pas en 96 opérations. Il ne remplace pas le candidat U mesuré et ne reçoit aucun crédit autonome natif. [Bundle de ce prototype](sic-load-prototype-91a993c0.bundle).
 
 ## Dernière mesure : correction JSON isolée
 
@@ -65,7 +69,7 @@ Le moteur `bac9ee9a68ba0f753b0948b81c59af0e5c065a1f` a été comparé à `e6308b
 
 [Résumé des 24 épisodes](phase03-json-summary.json) — [archive de reprise de ce jalon](SIC-reprise-jalon-03-json-public.tar.xz) — [empreintes et objet Git exact](delivery-phase03-json.json). Le SHA e6308bba du bundle précédent est le prérequis du nouveau bundle.
 
-La mesure isolée Undo est terminée. L’union figée est mesurée ; le contrôle de continuité protégé a échoué sur SS06 niveau2 et la référence exacte est en cours de préparation.
+La mesure isolée Undo est terminée. L’union figée est mesurée ; le contrôle de continuité protégé a échoué sur SS06 niveau2 et la référence exacte reproduit le même échec, sans divergence.
 
 ## Résultat vérifié du corpus figé
 

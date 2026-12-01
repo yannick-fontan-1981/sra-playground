@@ -1,6 +1,6 @@
 {
   "schema": "sic-phase04-checkpoint-v1",
-  "updated_at": "2026-12-01T04:02:55.993143+00:00",
+  "updated_at": "2026-12-01T04:18:19.783586+00:00",
   "base_engine": "0698339ca2dcdfc4f56393d96ed48c52a04379ca",
   "integration": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/integration",
   "status": "public_components_under_development_no_new_native96_85_campaign",
@@ -11,15 +11,39 @@
   },
   "load_composition": {
     "checkout": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/load-composition",
-    "first_missing_service": "Compose only actor/context-acquired load transitions; no current canUndo to future-terminal-guarantee inference."
+    "first_missing_service": "Compose only actor/context-acquired load transitions; no current canUndo to future-terminal-guarantee inference.",
+    "component_progress": {
+      "nativeCredit": 0,
+      "first60commandsUnchanged": true,
+      "newPhysicalEffectsAt": [
+        74,
+        91
+      ],
+      "componentWin": false,
+      "componentOperations": 96,
+      "next": "Retain preparation before returning acquired pusher to its terminal goal"
+    },
+    "prototype_commit": "91a993c01eef3c33a1fb9ea782d7019cf246f5ba",
+    "bundle": "/workspace/scratch/6056ad76b8ab/sic-reprise/sic-load-prototype-91a993c0.bundle",
+    "status": "unpromoted_component_prototype_continuation_working"
   },
   "historical_failure": {
     "game": "SS06",
     "level": 2,
     "candidate_operations": 125,
     "candidate_won": false,
-    "baseline_reproduction": "assigned; not yet executed",
-    "diagnostic_dir": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic"
+    "baseline_reproduction": "complete_attested_identical657andU",
+    "diagnostic_dir": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic",
+    "process_session": 73015,
+    "run_directory": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic/run-01",
+    "comparison": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic/ss06-attested-comparison.json",
+      "sha256": "d2c08b1fbcff3f75eda22aeba3a8075af8bdb6d668e2c6d172af0a76a4b4ae24",
+      "bytes": 10701
+    },
+    "new_regression": false,
+    "first_divergence": null,
+    "process_status": "completed"
   },
   "constraints": {
     "public_mandatory_wins": 20,

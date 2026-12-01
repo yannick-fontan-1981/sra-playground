@@ -1,8 +1,8 @@
 {
   "schema": "sic-reprise-root-checkpoint-v3",
-  "updated_at": "2026-12-01T04:02:55.993143+00:00",
+  "updated_at": "2026-12-01T04:18:19.783586+00:00",
   "canonical_registry": "/workspace/scratch/6056ad76b8ab/sic-reprise/coordination/registre.json",
-  "registry_sha256": "f17edad96191923a6181d00b18c0ba94ac761012873b8c8ffd67a4a6df783d7e",
+  "registry_sha256": "9b5d7ae5f03389d5c2899c078d306f9bed72dc1c8a08e7e2fc4693de8d969238",
   "phase02_status": "complete",
   "phase02_manifest": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/integration/local-evidence/phase02-manifest.json",
@@ -16,13 +16,13 @@
   },
   "phase03_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/CHECKPOINT.json",
   "native_processes_running": false,
-  "next_action": "Inspect phase03/ss06-diagnostic for reference process before any rerun; SS06baseline comparison assigned. PublicU41campaign and failedgate are completed.",
+  "next_action": "Read phase04component checkpoints and integrate qualified patches on isolatedcommoncheckout; alloldnativeprocesses completed. Diagnose sharedSS06 failure without newlossattribution.",
   "publication": {
     "authorized_checkpoint_branch": "coordination/sic-reprise-20261130",
     "push_status": "previous_checkpoint_verified",
     "main_merge": false,
     "site_deployment": false,
-    "last_confirmed_remote_commit": "a13eff16ef42729dc59dbd505f00a51a234eb176"
+    "last_confirmed_remote_commit": "968fd608a17ca5efce184b8be80a7d150d0eeb73"
   },
   "official_levels_read": 0,
   "private_reserve_read": false,
@@ -114,13 +114,24 @@
     "passed_levels_before_failure": 49,
     "failure": "SS06 level2 non_win at125historicalcommands afterlevel1WIN42",
     "later_cohorts": "not_executed_by_this_stopped_gate",
-    "baseline_comparison": "pending_exact657replay",
+    "baseline_comparison": "qualified_attested_identical167commands3resets",
     "promotion": "blocked",
-    "provenance": "Launcher verified HEAD and clean src/scripts; no gate-specific loaded-byte attestation. PairedSS06rerunwithattestationrequired."
+    "new_U_regression": false,
+    "paired_summary": {
+      "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic/ss06-attested-comparison.json",
+      "sha256": "d2c08b1fbcff3f75eda22aeba3a8075af8bdb6d668e2c6d172af0a76a4b4ae24",
+      "bytes": 10701
+    }
   },
   "phase03_union_projection": {
     "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase02/runner/local-evidence/union-registry-projection.json",
     "sha256": "76fed21da99973fbeecb889a9ec0c8fcd8676aa356a85ad7d9f53cf74d96e16d"
   },
-  "phase04_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/CHECKPOINT.json"
+  "phase04_checkpoint": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase04/CHECKPOINT.json",
+  "historical_ss06_session": 73015,
+  "historical_ss06_comparison": {
+    "path": "/workspace/scratch/6056ad76b8ab/sic-reprise/phase03/ss06-diagnostic/ss06-attested-comparison.json",
+    "sha256": "d2c08b1fbcff3f75eda22aeba3a8075af8bdb6d668e2c6d172af0a76a4b4ae24",
+    "bytes": 10701
+  }
 }
