@@ -28,7 +28,7 @@ import { emptyGateLaws, observeGateLaws, projectGateStates, gateExpectations, ve
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import { compatibleConditions, discriminatingConditionProbe, plannedConditionProbe, type ObservedCondition } from './condition-composition.ts';
 import { frontierPlan, rememberFrontier, type FrontierMap } from './causal-frontier.ts';
-import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest,
+import { emptyBattery, inputKey, observeBatteryRecovery, planElementTest, recordBatteryEdge, recordElementTest, recordInterruptedTest, suspendElementReference,
   type BatteryDecision, type BatteryMemory, type TestInput } from './element-test-battery.ts';
 import { composeObservedLoads,inquireGateLoadRelease,type LoadConditionInquiry } from './observed-load-composition.ts';
 import { observedLoadTransition,type LoadEffectWitness,type LoadPlacement,type LoadTransitionWorld,type LoadMotor } from './observed-load-transition.ts';
@@ -54,8 +54,9 @@ type Role = { moved: boolean; contact: boolean; capacity: number; effects: Recor
   exchange?: {actor?:string; cargo?:string; bent?:string}; verifiedPush?:string;
   parallel?: {radius:number; evidence:string}; };
 type SupportLaw = { medium: string; pattern: string[]; evidence: string };
+type MaterialBody = {pattern:string[];evidence:string[]};
 type RoleTransfer = { loadControlContour?:{appearance:string;evidence:string}; interface: string; motif: string; roles: Record<string, Role>; directions: Direction[];
-  verifiedRoster?: {colors:string[]; observation:string; boundary:string}; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; goalColor?: string };
+  verifiedRoster?: {colors:string[]; observation:string; boundary:string}; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; materialBodies?:MaterialBody[]; goalColor?: string };
 type DetachedReflector = {
   cell: Cell;
   appearance: string;
@@ -204,6 +205,7 @@ type History = {
     observedPhase?:{reference:string;witnesses?:Record<number,PhaseWitness>}};
   relayPurpose?:string;
   materialLoss?:{evidence:string;choice:string;test?:string;route?:string};
+  linkedConversion?:{control:Cell;source:Cell;support:Cell;displayOnly:Cell[];evidence:string[]};
   terminalMovement?:{evidence:string;route?:string;choice?:string};
   rejectedLossChoices?:string[];
   rejectedLossRoutes?:Record<string,string>;
@@ -212,6 +214,7 @@ type History = {
   selectedObjectTrial?: {at:string;actor:number;test:string;target?:Cell};
   pendingExperiment?:{at:string;frame:string;objective:string;commands:string;origin:string;offer:Offer};
   pendingPassageExit?:{at:string;frame:string;exit:PassageExit};
+  completedPassageExits?:Record<string,{before:string;after:string}>;
   accessTrials?:Record<Cell,{actor:number; cleared:Cell; reference:string; holder?:GateHolder; phase?:string[]}>;
   pendingGate?:PendingGate;
   cargoDestinationTrials?:Record<string,string>;
@@ -248,6 +251,7 @@ type CrossingPrediction = {
 type PassageExit = {
   condition:OccupiedGateCondition; actor:number; from:Cell; to:Cell; tile:string;
   roster:{ink:number;cell:Cell}[]; loads:Cell[]; evidence:string[];
+  displacedReference?:{anchor:string;observation:string};
 };
 type Step = { cargoExchangeTrial?: { site: Cell; glyph: string; axis: Point; receiver?: number }; cargoHandoff?: true; pixelTrial?: PixelTrial; crossing?:CrossingPrediction; pixelSupport?: {site:Cell; glyph:string}; loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string}; weightedCrossing?:WeightedCrossing; advancePassageLoad?:{cargo:Cell}; weightedArrival?:WeightedArrival; detachedQuestion?: DetachedQuestion; detachedPayloadSelect?: DetachedRoute; detachedFinishSelection?: {route:RelayStep[]}; action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   passageExit?:PassageExit;
@@ -1240,7 +1244,22 @@ function verifiedExtendedPush(before: Scene,after: Scene,first:Cell,axis:Point){
   return count>1;
 }
 
-function learnProbedCargo(h: History, before: Scene, after: Scene, step: Step, evidence: NativeObservation) {
+function rememberMaterialBody(h:History,tile:Tile|undefined,observation:NativeObservation,evidence:string) {
+  if(!h.transfer||!tile?.object||tile.mirror||tile.gate||tile.preview)return;
+  const pattern=tile.pixels.map(ink=>color(observation,ink)),key=JSON.stringify(pattern);
+  const bodies=h.transfer.materialBodies??=[];
+  const known=bodies.find(body=>JSON.stringify(body.pattern)===key);
+  if(known){if(!known.evidence.includes(evidence))known.evidence=[...known.evidence.slice(-7),evidence];}
+  else bodies.push({pattern,evidence:[evidence]});
+}
+
+function acquiredMaterialBody(h:History,tile:Tile|undefined,observation:NativeObservation) {
+  return tile?.object&&!tile.mirror&&!tile.gate&&h.transfer?.materialBodies?.find(body=>
+    body.pattern.length===tile.pixels.length&&tile.pixels.every((ink,index)=>color(observation,ink)===body.pattern[index]));
+}
+
+function learnProbedCargo(h: History, before: Scene, after: Scene, step: Step, evidence: NativeObservation,
+  initial:NativeObservation=evidence) {
   const { active } = before, moved = after.active;
   if (!step.contact || active.ink !== moved.ink || active.cell === moved.cell) return;
   const direction = observedDirections(h, active.ink).find(dir => dir.action === step.action.action_ref);
@@ -1257,6 +1276,7 @@ function learnProbedCargo(h: History, before: Scene, after: Scene, step: Step, e
       delete h.relay;
       h.relayChecked=[];
     }
+    rememberMaterialBody(h,cargo,initial,evidence.observation_ref);
     return;
   }
   if (moved.cell !== step.contact) return;
@@ -1266,6 +1286,8 @@ function learnProbedCargo(h: History, before: Scene, after: Scene, step: Step, e
     count++;
   }
   if (!count) return;
+  for(let cell=step.contact;before.tiles.get(cell)?.object;cell=next(cell,direction.axis))
+    rememberMaterialBody(h,before.tiles.get(cell),initial,evidence.observation_ref);
   const changed=!role.verifiedPush || count>role.capacity;
   role.contact=true;
   role.verifiedPush=evidence.observation_ref;
@@ -1907,7 +1929,9 @@ function occupiedPassageExit(scene:Scene,h:History,o:NativeObservation,remaining
         exits.push({condition,actor:actor.ink,from:actor.cell,to:path.cell,tile:tileKey(tile),roster,
           loads:loadCells(scene),evidence:[o.observation_ref,...condition.evidence,
             ...observedDirections(h,actor.ink).filter(dir=>dir.action===step.action.action_ref).map(dir=>dir.evidence),
-            ...(h.selections[actor.ink]?[h.selections[actor.ink]!]:[])]});
+            ...(h.selections[actor.ink]?[h.selections[actor.ink]!]:[])],
+          ...(h.battery?.pending?.anchor===batteryState(o)
+            ?{displacedReference:{anchor:batteryState(o),observation:o.observation_ref}}:{})});
       }
     }
   }
@@ -1923,6 +1947,29 @@ function occupiedPassageExit(scene:Scene,h:History,o:NativeObservation,remaining
     return {ink:actor.ink,steps,kind:'exit_occupied_passage_preserving_condition',score:900,
       evidence:exit.evidence,target:exit.to};
   }
+}
+
+function acquirePassageExitProgress(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation) {
+  const exit=step.passageExit;
+  if(!exit||step.select!==undefined||a.state!=='NOT_FINISHED'||b.level_epoch!==a.level_epoch
+    ||b.levels_completed!==a.levels_completed||before.active.ink!==exit.actor||after.active.ink!==exit.actor
+    ||!passageExitBound(before,h,exit)||!passageExitBound(after,h,exit,true))return;
+  const {condition}=exit;
+  // Observation references are evidence, not novelty. Repeating the same exit
+  // under unchanged premises must not erase future real motion cycles.
+  const key=JSON.stringify([exit.actor,exit.from,exit.to,exit.tile,exit.roster,exit.loads,
+    condition.gate,condition.control,condition.accent,condition.held,condition.status]);
+  const completed=h.completedPassageExits??={};
+  if(!completed[key]) {
+    completed[key]={before:b.observation_ref,after:a.observation_ref};
+    // Begin the next motion history at the witnessed satisfaction, rather than
+    // treating the required preparation as another turn of its previous loop.
+    h.motion={last:a.observation_ref,visits:[after.actors.map(part=>[part.ink,part.cell])
+      .sort((x,y)=>Number(x[0])-Number(y[0])).join('|')]};
+  }
+  if(exit.displacedReference&&h.battery)
+    suspendElementReference(h.battery,exit.displacedReference.anchor,a.observation_ref,
+      'verified_preparation_changed_reference');
 }
 
 function selectionPreparationRisk(scene:Scene,h:History,offer:Offer) {
@@ -3752,6 +3799,69 @@ function observedTrialSupport(h:History,step:Step,before:Scene,after:Scene){
   if(candidates.length===1&&supportOpensObjective(after,h,[candidates[0]![0]],candidates[0]![0]))return candidates[0]![0];
 }
 
+/** A material conversion and the disappearance of its display are different
+ * events. A rectangular mark is not exempt merely because it vanishes: bind it
+ * to the same visible preview pigment and reflected locus, require its exact
+ * substrate to return, and preserve every acquired body and independent actor.
+ * This does not acquire a trigger or a transferable piston law. */
+function observedLinkedMaterialConversion(h:History,step:Step,before:Scene,after:Scene,
+  b:NativeObservation,a:NativeObservation) {
+  const source=step.clearLinkedObstruction,control=step.from,law=source&&h.arrivalGateLaws?.laws[source];
+  const body=source&&acquiredMaterialBody(h,before.tiles.get(source),b);
+  if(!source||!body||!h.transfer?.support||!law||!law.evidence.length||h.arrivalGateLaws?.refuted[source]
+    ||law.control!==control||law.closedWhenPressed||a.state!=='NOT_FINISHED'||b.level_epoch!==a.level_epoch
+    ||after.active.ink!==step.actor||after.active.cell!==step.to
+    ||!pressureHeld(before,control)||pressureHeld(after,control)
+    ||before.plates.some(cell=>cell!==control&&pressureHeld(before,cell)!==pressureHeld(after,cell))
+    ||before.actors.length!==after.actors.length||before.actors.some(actor=>!after.actors.some(peer=>
+      peer.ink===actor.ink&&peer.cell===(actor.ink===step.actor?step.to:actor.cell)))
+    ||before.actors.some(actor=>before.goals.includes(actor.cell)&&!after.actors.some(peer=>peer.ink===actor.ink&&peer.cell===actor.cell)))return;
+  const gate=after.tiles.get(source)?.gate;
+  if(!gate||gate.open||gate.accent!==law.accent||h.switches[control]!==law.accent
+    ||h.gates[source]?.open!==true||!walks(after,h,after.active).has(control))return;
+  const mirrors=[...before.tiles].filter(([,tile])=>tile.mirror);
+  if(mirrors.some(([cell,tile])=>tileKey(tile)!==tileKey(after.tiles.get(cell))))return;
+  const pairs=alignments(before,h);
+  if(!pairs?.some(pair=>pair.mirror===pair.placement&&before.actors.some(actor=>actor.cell===pair.stance)
+    &&rays(pair.mirror,pair.stance,pair.destination,before.tiles.get(pair.mirror)!.mirror!)?.includes(source)))return;
+  const supports=[...after.tiles.keys()].filter(cell=>isKnownMedium(before.tiles.get(cell),h,b)
+    &&!matchesSupport(before,h,b,cell)&&matchesSupport(after,h,a,cell));
+  if(supports.length!==1||distance(source,supports[0]!)!==1)return;
+  const previous=loadCells(before),current=loadCells(after),displayOnly:Cell[]=[];
+  if(current.some(cell=>!previous.includes(cell)))return;
+  // A compatible, visibly projected actor already supplies the display mark;
+  // an arbitrary pigment shared by two unclassified objects does not.
+  const previewInks=new Set([...before.tiles].flatMap(([cell,tile])=>{
+    if(!tile.preview||tile.object||!before.goals.includes(cell)||before.actors.some(actor=>actor.cell===cell))return [];
+    const ink=tile.pixels[h.shape!.mask[0]!]!;
+    return h.shape!.mask.every(index=>tile.pixels[index]===ink)?[ink]:[];
+  }));
+  if(h.projectionInk!==undefined)previewInks.add(h.projectionInk);
+  for(const cell of previous) {
+    if(cell===source)continue;
+    const original=before.tiles.get(cell)!,returned=after.tiles.get(cell);
+    if(current.includes(cell)&&tileKey(original)===tileKey(returned))continue;
+    if(acquiredMaterialBody(h,original,b)||previewInks.size!==1||!returned?.uniform||current.includes(cell))return;
+    const ink=[...previewInks][0]!,pitch=h.shape!.pitch;
+    const edge=original.pixels.filter((_,index)=>index%pitch===0||index%pitch===pitch-1||index<pitch||index>=pitch*(pitch-1));
+    if(edge.some(value=>value!==ink)||original.pixels.every(value=>value===ink)
+      ||!original.pixels.every((value,index)=>value===ink||value===returned.pixels[index]))return;
+    const projected=mirrors.filter(([mirror,tile])=>{
+      const [x,y]=point(source),[u,v]=point(mirror);
+      return [[tile.mirror![0]!,tile.mirror![1]!],[tile.mirror![1]!,tile.mirror![0]!]].some(([into,out])=>{
+        const length=(x-u)*into![0]+(y-v)*into![1];
+        return length>0&&x===u+into![0]*length&&y===v+into![1]*length
+          &&cell===key([u+out![0]*length,v+out![1]*length]);
+      });
+    });
+    if(projected.length!==1)return;
+    displayOnly.push(cell);
+  }
+  if(previous.length-current.length!==1+displayOnly.length)return;
+  return {control,source,support:supports[0]!,displayOnly,
+    evidence:[...body.evidence,h.transfer.support.evidence,...law.evidence,b.observation_ref,a.observation_ref]};
+}
+
 function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,trialSupport?:Cell){
   if(!h.transfer?.support)return false;
   const expected=step.transport&&h.transport
@@ -3765,6 +3875,8 @@ function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:Na
       &&!matchesSupport(before,h,b,cell)&&matchesSupport(after,h,a,cell);
   });
   if(!unexpected.length)return false;
+  const linkedConversion=observedLinkedMaterialConversion(h,step,before,after,b,a);
+  if(linkedConversion&&unexpected.length===1&&unexpected[0]===linkedConversion.support)return false;
   const revisionPiston=observedRevisionPiston(h,step,before,after,b,a);
   if(revisionPiston&&unexpected.length===1&&unexpected[0]===revisionPiston.support)return false;
   const phase=step.hydraulicTrial&&measuredPistonLoad(before,after,h,b,a,step.hydraulicTrial);
@@ -5702,6 +5814,7 @@ function restoreRoles(h: History, shape: Shape, o: NativeObservation) {
     roles:compatible?{...previous.roles,...roles}:roles,directions:h.directions,
     ...(compatible&&previous.verifiedRoster?{verifiedRoster:previous.verifiedRoster}:{}),
     ...(compatible&&previous.loadControlContour?{loadControlContour:previous.loadControlContour}:{}),
+    ...(compatible&&previous.materialBodies?{materialBodies:previous.materialBodies}:{}),
     ...(rememberedTrigger?{trigger:rememberedTrigger,...(previous?.triggerEvidence?{triggerEvidence:previous.triggerEvidence}:{})}:{}),
     ...(previous?.gateReaction?{gateReaction:previous.gateReaction}:{}),...(previous?.support?{support:previous.support}:{}),
     ...(compatible&&previous.goalColor?{goalColor:previous.goalColor}:{}),
@@ -6148,6 +6261,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a,observedTrialSupport(h,step,prior,scene)))
         return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
+      if(prior&&scene&&observedLinkedMaterialConversion(h,step,prior,scene,b,a))
+        return {matched:true,seal_prefix:true,reason:'linked_obstruction_conversion_verified'};
       if(step.arrivalGates&&!boundary){
         const agreement=scene&&verifyGateExpectations(gateObservation(scene,h),step.arrivalGates,'after');
         if(agreement!==true)return {matched:agreement===false?false:null,seal_prefix:true,
@@ -6490,6 +6605,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           ...(failedRoute?{route:failedRoute}:{})};
         return {events:[]};
       }
+      const linkedConversion=observedLinkedMaterialConversion(h,step,before,after,b,a);
+      if(linkedConversion){
+        h.linkedConversion=linkedConversion;
+        h.supports[linkedConversion.support]=tileKey(after.tiles.get(linkedConversion.support));
+      }
       retainPendingExperiment(h,pendingExperiment,before,after,b,a,p,index);
       if(handoff){
         recordRepeatedTransition(h,b,a,action);
@@ -6514,6 +6634,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(p.offer.kind==='test_gate_response_after_repeated_route'&&step.select===after.active.ink&&h.revisionCause)
         h.revisionCause={...h.revisionCause,signature:a.frame_hash};
       keepMotionEvidence(h,b,a,before,after);
+      acquirePassageExitProgress(h,step,before,after,b,a);
       const actor=before.active, observed=after.active;
       const measurement=p.offer.measureGate&&pendingGate;
       if(measurement&&observed.ink===(step.select??step.actor)
@@ -6708,7 +6829,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         h.guarded.push(p.offer.test);
         const motion=observedDirections(h,actor.ink).find(dir=>dir.action===step.action.action_ref)?.axis;
         (h.objectTrialClasses??={})[objectTrialClass(before,step,motion)]=a.observation_ref;
-        const pushed=learnProbedCargo(h,before,after,step,a);
+        const pushed=learnProbedCargo(h,before,after,step,a,b);
         if(pushed===1&&p.offer.testsAccessTo)recordAccessTrial(h,before,after,p.offer.testsAccessTo,a.observation_ref);
       }else if(p.offer.test && step.contact && p.offer.target) {
         const delta=tileKey(before.tiles.get(step.contact))!==tileKey(after.tiles.get(step.contact));
@@ -6727,12 +6848,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           if(p.offer.kind!=='test_extended_chain_capacity'||verifiedExtendedPush(before,after,cargo,dir.axis))
             role.capacity=Math.max(role.capacity,count);
           role.effects[action.action_ref]=a.observation_ref;
-          if(canPlanOnFixedGround(before,h))learnProbedCargo(h,before,after,{...step,contact:cargo},a);
+          if(canPlanOnFixedGround(before,h))learnProbedCargo(h,before,after,{...step,contact:cargo},a,b);
           const trail=next(cargo,dir.axis);
           if(after.tiles.get(trail)?.object)h.lastPush={ink:actor.ink,direction:action.action_ref,object:trail};
           const prior=before.tiles.get(cursor), outcome=after.tiles.get(cursor);
           if(prior&&!prior.passable&&outcome&&!outcome.object&&!outcome.uniform){
             h.supports[cursor]=tileKey(outcome);
+            rememberMaterialBody(h,before.tiles.get(next(cursor,[-dir.axis[0],-dir.axis[1]])),b,a.observation_ref);
             if(prior.uniform&&!prior.gate&&!outcome.preview&&h.transfer&&!h.transfer.support)
               h.transfer.support={medium:color(b,prior.pixels[0]!),pattern:outcome.pixels.map(ink=>color(a,ink)),evidence:a.observation_ref};
           }

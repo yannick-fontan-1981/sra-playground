@@ -25,6 +25,7 @@ export type BatteryMemory = {
   pending?: { anchor: string; inverse?: NativeCommand; at: string; recovery: string; inverseTarget?: string; condition?: Comparison['condition']; resumeInput?: string };
   awaitingUndo?: true;
   lastRecovery?: { method:RecoveryMethod; anchor:string; reference:string; restored:boolean };
+  suspendedReferences?: Record<string,{reference:string;reason:string}>;
 };
 export type BatteryDecision = {
   phase: 'measure' | 'return';
@@ -145,6 +146,17 @@ export function observeBatteryRecovery(m: BatteryMemory, method:RecoveryMethod, 
   m.pending = {anchor:p.anchor,at:state,...(p.resumeInput ? {resumeInput:p.resumeInput} : {}),recovery:restored ? 'reference_restored'
     : method==='level_reset' ? 'reset_observed_replay_to_reference_still_needed'
       : method==='undo' ? 'undo_did_not_restore_reference' : 'physical_return_did_not_restore_reference'};
+}
+
+/** A verified preparation may make returning to an old comparison reference
+ * incompatible with the result just acquired. Keep its rows and observations;
+ * only stop demanding that reference as the next action. No input is marked
+ * tested, refuted or impossible by this suspension. */
+export function suspendElementReference(m:BatteryMemory,anchor:string,reference:string,reason:string):boolean {
+  if(m.pending?.anchor!==anchor)return false;
+  (m.suspendedReferences??={})[anchor]={reference,reason};
+  delete m.pending;
+  return true;
 }
 
 function batteryRow(m:BatteryMemory, state:string, elements:string[], inputs:TestInput[]):Row {
