@@ -1018,7 +1018,7 @@ function layeredPressureMarks(tiles: ReadonlyMap<Cell,Tile>, actors: readonly Ac
   return candidates.length===1?candidates[0]:undefined;
 }
 
-function selectedAura(rows: NativeRows, {pitch,phase,mask,inks,floor}: Shape, active?: Actor) {
+function selectedAura(rows: NativeRows, {pitch,phase,mask,inks,floor}: Shape, active?: Actor, knownSites:readonly Cell[] = []) {
   const candidates:Point[]=[];
   const center=(pitch-1)/2;
   if(active&&active.marker!==null){
@@ -1027,8 +1027,9 @@ function selectedAura(rows: NativeRows, {pitch,phase,mask,inks,floor}: Shape, ac
   }
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch)for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const body=motif(readTile(rows,x,y,pitch),mask);
-    if(body&&body.marker!==null&&body.marker!==Math.floor(pitch*pitch/2)&&body.floor===floor&&inks.includes(body.ink))
-      candidates.push([x+center,y+center]);
+    const at=key([(x-phase[0])/pitch,(y-phase[1])/pitch]);
+    if(body&&body.marker!==null&&body.marker!==Math.floor(pitch*pitch/2)&&inks.includes(body.ink)
+      &&(body.floor===floor||knownSites.includes(at)))candidates.push([x+center,y+center]);
   }
   return candidates.length===1?measureDottedAura(rows,candidates[0]!,pitch,phase):undefined;
 }
@@ -1042,7 +1043,7 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   let pigments: ReturnType<typeof gatePigments> | undefined;
   const platforms={...shape.platformSites,...history.pressurePlatforms,...inactivePressurePlatforms(rows,shape,history)};
   const platformPigments=Object.values(platforms);
-  const aura=shape.dottedAura?selectedAura(rows,shape):undefined;
+  const aura=shape.dottedAura?selectedAura(rows,shape,undefined,history.goals):undefined;
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), raw=readTile(rows,x,y,pitch);
     const marked=history.plates.includes(cell)||history.supports[cell]||history.gateGlyphs?.[cell]
@@ -2927,7 +2928,13 @@ function rendezvousBeyondClearedSite(scene:Scene,h:History,o:NativeObservation,r
   const far=floorComponent(floor,encode(scene.goals[0]!));
   if(!scene.goals.every(goal=>far.has(encode(goal))))return;
   const pending=scene.actors.filter(actor=>!far.has(encode(actor.cell)));
-  if(!pending.length||!pending.some(actor=>actor.cell===cleared.contact||actor.cell===support)
+  if(!pending.length){
+    const finish=arrangeActors(scene,h,far);
+    if(!finish||finish.steps.length>remaining)return;
+    return {...finish,score:1030,steps:finish.steps.map(step=>({...step,weightedCrossing:crossing})),
+      evidence:[...proof.evidence,cleared.evidence,...finish.evidence??[],o.observation_ref]};
+  }
+  if(!pending.some(actor=>actor.cell===cleared.contact||actor.cell===support)
     &&!scene.actors.some(actor=>far.has(encode(actor.cell))))return;
   const staging=new Set([...far].map(decodeCell).filter(cell=>!scene.goals.includes(cell)&&cell!==proof.opening));
   const choices:{actor:Actor; route:Step[]; site:Cell}[]=[];
@@ -2960,13 +2967,13 @@ function composeAfterRelease(scene:Scene,h:History,o:NativeObservation,remaining
     ...(proof.platform?{platform:proof.platform}:{})};
   const visible=scene.tiles.get(proof.opening)?.gate;
   if(visible&&visible.accent!==proof.accent||!weightedCrossingStillHeld(scene,crossing,scene.active.ink))return;
+  const rendezvous=rendezvousBeyondClearedSite(scene,h,o,remaining,proof,crossing);
+  if(rendezvous)return rendezvous;
   const floor=new Set([...scene.tiles].flatMap(([cell,tile])=>cell!==proof.opening&&cell!==proof.control
     &&(tile.passable||portable(tile)||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell))?[encode(cell)]:[]));
   // Only consume the release for a passage separating a live actor and the destinations.
   if(!scene.actors.some(actor=>actor.cell===proof.opening||scene.goals.every(goal=>
     !floorComponent(floor,encode(actor.cell)).has(encode(goal)))))return;
-  const rendezvous=rendezvousBeyondClearedSite(scene,h,o,remaining,proof,crossing);
-  if(rendezvous)return rendezvous;
   const preparation=prepareReleasedObstruction(scene,h,o,remaining,proof,crossing);
   if(preparation)return preparation;
   const forbidden=new Set([proof.control]);
@@ -3183,7 +3190,7 @@ function untestedDestinationBinding(scene:Scene,h:History):Record<number,Cell>|u
   if(bound&&!h.arrangements?.[arrangementKey(scene.actors.map(actor=>({ink:actor.ink,cell:bound[actor.ink]!})))])return bound;
 }
 
-function arrangeActors(scene:Scene,h:History):Offer|undefined{
+function arrangeActors(scene:Scene,h:History,region?:ReadonlySet<number>):Offer|undefined{
   const candidates=scene.destinationGroups.filter(group=>group.length>0&&group.length<=scene.actors.length);
   if(scene.actors.length<2||!candidates.length||scene.actors.some(actor=>!observedDirections(h,actor.ink).length))return;
   const goals=new Set(candidates.flat()), occupants=new Set(scene.actors.map(actor=>actor.cell));
@@ -3191,6 +3198,7 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
   const gatesAt=(positions:readonly {cell:Cell}[])=>projectGateStates(gateView,h.arrivalGateLaws,
     projectedPressure(scene,h,positions,loads));
   const floor=(cell:Cell,gates?:Record<Cell,boolean|undefined>)=>{
+    if(region&&!region.has(encode(cell)))return false;
     const tile=scene.tiles.get(cell);
     if(gateView.gates[cell])return !!tile&&!portable(tile)&&(gates?gates[cell]===true
       :gateView.gates[cell].open===true||!!h.arrivalGateLaws?.laws[cell]);
@@ -6517,7 +6525,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(Number.isInteger(ink)&&ink>=0)h.goalInk=ink;
       }
       let scene=decode(rows,shape,h);
-      if(shape.pitch===3&&shape.inks.length>1&&!shape.dottedAura&&selectedAura(rows,shape,scene?.active)){
+      if(shape.pitch===3&&shape.inks.length>1&&!shape.dottedAura&&selectedAura(rows,shape,scene?.active,h.goals)){
         const layered:Shape={...shape,dottedAura:true};
         const layeredScene=decode(rows,layered,h);
         if(layeredScene){
