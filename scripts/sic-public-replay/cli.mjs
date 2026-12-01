@@ -55,6 +55,8 @@ export async function sealPublicCampaign(configPath, output) {
   assert.ok(Number.isSafeInteger(budget.activeTimeMs) && budget.activeTimeMs > 0);
   const catalog = await publicCaseCatalog(config), ids = config.caseIds ?? DEFAULT_CASE_IDS;
   assert.equal(new Set(ids).size, ids.length, 'Duplicated case selector');
+  const mandatoryIds = new Set(config.mandatoryCaseIds ?? []);
+  assert.ok([...mandatoryIds].every(id => ids.includes(id)), 'Mandatory control must be selected before replay');
   const selected = ids.map(id => { const fixture = catalog.find(row => row.id === id); assert.ok(fixture, 'Unknown case: ' + id); return fixture; });
   assert.equal(new Set(selected.map(physicalMapIdentity)).size, selected.length,
     'Select one autonomous episode per physical map; author traces are not additional maps');
@@ -66,7 +68,10 @@ export async function sealPublicCampaign(configPath, output) {
       differences: prepared.manifest.differences, files: Object.keys(prepared.manifest.files).length };
   }
   const cases = [];
-  for (const fixture of selected) cases.push(await qualifyPublicCase(fixture, budget));
+  for (const fixture of selected) cases.push(await qualifyPublicCase(mandatoryIds.has(fixture.id)
+    ? { ...fixture, mandatoryControl: true,
+      mandatoryControlReason: 'Previously won public control, designated before this comparison' }
+    : fixture, budget));
   const bytes = await readFile(join(root, archive));
   const manifest = { schema: 'sic-public-campaign-v1', campaign: config.campaign ?? 'SIC-phase02-public',
     frozenAt: new Date().toISOString(), engines, checkoutReference,

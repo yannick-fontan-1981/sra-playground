@@ -11,7 +11,9 @@ export type GateLawMemory = {
   refuted:Record<string, {law:ObservedGateLaw; reference:string}>;
 };
 export type GateExpectation = {
-  gate:string; accent:number; before:boolean|undefined; after:boolean|undefined;
+  // This contract is persisted inside a native Step. Unknown values must be
+  // explicit JSON nulls; undefined is permitted only in transient projections.
+  gate:string; accent:number; before:boolean|null; after:boolean|null;
 };
 
 export function emptyGateLaws():GateLawMemory {
@@ -79,7 +81,7 @@ export function projectGateStates(view:GateObservation, memory:GateLawMemory|und
 export function gateExpectations(view:GateObservation, before:Record<string,boolean|undefined>,
   after:Record<string,boolean|undefined>):GateExpectation[] {
   return Object.entries(view.gates).map(([gate, mark]) => ({gate, accent:mark.accent,
-    before:before[gate], after:after[gate]}));
+    before:before[gate]??null, after:after[gate]??null}));
 }
 
 /** Unknown/occluded feedback is not a confirmation and must end the prefix. */
@@ -89,7 +91,7 @@ export function verifyGateExpectations(view:GateObservation, expected:readonly G
   for (const item of expected) {
     const actual = view.gates[item.gate];
     if (actual && actual.accent !== item.accent) return false;
-    if (item[side] === undefined || actual?.open === undefined) { known = false; continue; }
+    if (item[side] === null || actual?.open === undefined) { known = false; continue; }
     if (actual.open !== item[side]) return false;
   }
   return known ? true : null;

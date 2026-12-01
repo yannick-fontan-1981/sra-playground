@@ -1,0 +1,62 @@
+{
+  "schema": "sic-gate-json-validation-v1",
+  "codeCommit": "714ea005a47231a4262260adb3c734dc4cf2eeb2",
+  "previousGateModuleCommit": "0135e9ee88788785d13d0e9fde1af217fc0a7dde",
+  "nativeFailureEngine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+  "nativeFailureReceipt": "cargo-on-exit.candidate.json",
+  "commands": {
+    "contracts": "node --test tests/sic-observed-gate-contract.test.ts tests/sic-arrival-maintenance.test.ts",
+    "typecheck": "./node_modules/.bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --verbatimModuleSyntax --isolatedModules --strict --noUncheckedIndexedAccess --noFallthroughCasesInSwitch --skipLibCheck src/sic/observed-actor-composition.ts src/sic/observed-gate-contract.ts",
+    "prefixProbe": "node scripts/probe-sic-gate-persistence.mjs --manifest ../integration/local-evidence/phase02-manifest.json --receipt ../integration/local-evidence/phase02-receipts/cargo-on-exit.candidate.json --kernel-root ../../f2 --output local-evidence/maintenance/cargo-persistence-candidate.json",
+    "negativeControl": "node scripts/probe-sic-gate-persistence.mjs --manifest ../integration/local-evidence/phase02-manifest.json --receipt ../integration/local-evidence/phase02-receipts/cargo-on-exit.candidate.json --kernel-root ../../f2 --gate-reference 0135e9ee88788785d13d0e9fde1af217fc0a7dde --output local-evidence/maintenance/cargo-persistence-reference.json"
+  },
+  "results": {
+    "contracts": {
+      "passed": 12,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "targetedTypecheck": {
+      "exitCode": 0
+    },
+    "referencePrefixMatched": 8,
+    "candidatePrefixMatched": 8,
+    "referenceError": {
+      "afterOperation": 8,
+      "message": "Native state requires explicit JSON values"
+    },
+    "candidateComponent": {
+      "operations": 9,
+      "state": "WIN",
+      "persistenceError": null
+    }
+  },
+  "sourceHashes": {
+    "src/sic/observed-gate-contract.ts": "aa1c5def631f21464522af29fd68ac7de98c56f377cf86adaf398032edff7248",
+    "tests/sic-observed-gate-contract.test.ts": "10bfd46a77cac6321676ac184017353e70d482820e2cc81ce513f42eaffb8be7",
+    "scripts/probe-sic-gate-persistence.mjs": "259edf88e7a5f025b6abc81865dc0c4ccab29f86045a5f16024e4b08bba72af6"
+  },
+  "evidence": [
+    {
+      "path": "docs/diagnostics/sic-plan-arbitration/phase03-gate-json/cargo-persistence-reference.json",
+      "sha256": "29a965a7f3a77873501a63cc351e5ec9d0b5c9fb8d9b4a47cd18f87b551f4426"
+    },
+    {
+      "path": "docs/diagnostics/sic-plan-arbitration/phase03-gate-json/cargo-persistence-candidate.json",
+      "sha256": "4d0703a0fffb8a07f2c08f044d35c6a6996e1485066510a403943ef317ca4b05"
+    }
+  ],
+  "scope": {
+    "nativeTimedEpisode": false,
+    "officialLevelsRead": 0,
+    "privateReserveRead": false,
+    "newNativeWins": 0,
+    "newStrictPairs": 0,
+    "newFullTransfers": 0
+  },
+  "unexecuted": [
+    "npm run test:sic-continuity: existing missing SS08 level-definition dependency; no sealed files fetched",
+    "Equal-budget native replay on the new frozen integration SHA"
+  ],
+  "next": "Run provenance-attested native cargo and the four baseline-winning F2 controls, then re-evaluate all JSON-interrupted episodes at the same 96/85000 budget."
+}

@@ -1,0 +1,248 @@
+{
+  "schema": "sic-gate-persistence-prefix-probe-v1",
+  "scope": "Component development probe using the real native serializer; not a native timed episode or transfer receipt.",
+  "fixture": "cargo-on-exit",
+  "receivedEngine": "e6308bba902a7e92f17cad33d83f6de86627a3df",
+  "receivedStopReason": "native_error",
+  "manifestSha256": "b772dfa94826c59bca5cfb6da25e3966728cd558d4e660408c8cca91e0785da6",
+  "receiptSha256": "83cbf534284ae7ded77d9803ee38c5be03d4a9a48260699f4b4e4fb9d119cc47",
+  "worldHash": "6ef8466fe280278c4e66353d82bf04368c1cd2c2e8c2777c5d8c4b00a7e05f4e",
+  "kernelSha256": "ce548df7e1cc246f44ac3afa239321bb86129aa3f347673430fc4ad618c44de7",
+  "source": {
+    "actorComponentSha256": "850249c585e1fd3d1d638f032fff426dc287af28fee918f038f73b78dd11f52f",
+    "gateModuleSha256": "aa1c5def631f21464522af29fd68ac7de98c56f377cf86adaf398032edff7248",
+    "gateModuleReference": "worktree"
+  },
+  "publicPrefixMatched": 8,
+  "operations": 9,
+  "publicState": "WIN",
+  "error": null,
+  "comparisons": [
+    {
+      "operation": 1,
+      "command": {
+        "action_ref": "ACTION1",
+        "data": {}
+      },
+      "strategy": "calibrate_actor_action",
+      "receivedPrefixMatched": true,
+      "before": "d74bc51fa4d7d3828a38631f145e50bedd9d0c16cfa1fca95464a0c0f8b6fb7f",
+      "after": "d74bc51fa4d7d3828a38631f145e50bedd9d0c16cfa1fca95464a0c0f8b6fb7f",
+      "publicState": "NOT_FINISHED",
+      "result": {
+        "matched": false,
+        "seal_prefix": true,
+        "reason": "actor_outcome_contradicted"
+      }
+    },
+    {
+      "operation": 2,
+      "command": {
+        "action_ref": "ACTION2",
+        "data": {}
+      },
+      "strategy": "calibrate_actor_action",
+      "receivedPrefixMatched": true,
+      "before": "d74bc51fa4d7d3828a38631f145e50bedd9d0c16cfa1fca95464a0c0f8b6fb7f",
+      "after": "a1224ce1a0c9ec2202f30490048261f5690ebbec5093b648966181889f90a28c",
+      "publicState": "NOT_FINISHED",
+      "result": {
+        "matched": true,
+        "seal_prefix": true,
+        "reason": "actor_outcome_observed"
+      }
+    },
+    {
+      "operation": 3,
+      "command": {
+        "action_ref": "ACTION3",
+        "data": {}
+      },
+      "strategy": "calibrate_actor_action",
+      "receivedPrefixMatched": true,
+      "before": "a1224ce1a0c9ec2202f30490048261f5690ebbec5093b648966181889f90a28c",
+      "after": "b9890271f5c5d76eaaa46bd4c16c5dece64301956fe8fddd6a608970519e66b3",
+      "publicState": "NOT_FINISHED",
+      "result": {
+        "matched": true,
+        "seal_prefix": true,
+        "reason": "actor_outcome_observed"
+      }
+    },
+    {
+      "operation": 4,
+      "command": {
+        "action_ref": "ACTION4",
+        "data": {}
+      },
+      "strategy": "calibrate_actor_action",
+      "receivedPrefixMatched": true,
+      "before": "b9890271f5c5d76eaaa46bd4c16c5dece64301956fe8fddd6a608970519e66b3",
+      "after": "fdd90c0be84a84819a1b8638cc54aa8fc4fb80e5b35fd5826647e28d600b8ec4",
+      "publicState": "NOT_FINISHED",
+      "result": {
+        "matched": true,
+        "seal_prefix": true,
+        "reason": "actor_outcome_observed"
+      }
+    },
+    {
+      "operation": 5,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 18,
+          "y": 21
+        }
+      },
+      "strategy": "consume_arrival_held_by_observed_load",
+      "receivedPrefixMatched": true,
+      "before": "fdd90c0be84a84819a1b8638cc54aa8fc4fb80e5b35fd5826647e28d600b8ec4",
+      "after": "4b9a8f2fe5e7a540e850b95a556390f3efb59c082361c7ad252f2315e5d0602a",
+      "publicState": "NOT_FINISHED",
+      "result": {
+        "matched": true,
+        "seal_prefix": true,
+        "reason": "actor_outcome_observed"
+      }
+    },
+    {
+      "operation": 6,
+      "command": {
+        "action_ref": "ACTION4",
+        "data": {}
+      },
+      "strategy": "consume_arrival_held_by_observed_load",
+      "receivedPrefixMatched": true,
+      "before": "4b9a8f2fe5e7a540e850b95a556390f3efb59c082361c7ad252f2315e5d0602a",
+      "after": "4127a46ad4a4030dcdbcddf36594c5ce16c58916765bd20a0f6512d91ceb8dc9",
+      "publicState": "NOT_FINISHED",
+      "result": {
+        "matched": false,
+        "seal_prefix": true,
+        "reason": "load_no_longer_holds_arrival"
+      }
+    },
+    {
+      "operation": 7,
+      "command": {
+        "action_ref": "ACTION4",
+        "data": {}
+      },
+      "strategy": "test_complete_destination_arrangement",
+      "receivedPrefixMatched": true,
+      "before": "4127a46ad4a4030dcdbcddf36594c5ce16c58916765bd20a0f6512d91ceb8dc9",
+      "after": "b96d50d9ee834c5a285382b3157358c040fb6fd144bd89f7ddb81f9e317b22a7",
+      "publicState": "NOT_FINISHED",
+      "result": {
+        "matched": true,
+        "seal_prefix": true,
+        "reason": "actor_outcome_observed"
+      }
+    },
+    {
+      "operation": 8,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 9,
+          "y": 9
+        }
+      },
+      "strategy": "test_complete_destination_arrangement",
+      "receivedPrefixMatched": true,
+      "before": "b96d50d9ee834c5a285382b3157358c040fb6fd144bd89f7ddb81f9e317b22a7",
+      "after": "d7cace65f94f48504ec6bcee920bb6b8be5a8ce195fd871ca474fe56a4eda5bf",
+      "publicState": "NOT_FINISHED",
+      "result": {
+        "matched": true,
+        "seal_prefix": true,
+        "reason": "actor_outcome_observed"
+      }
+    },
+    {
+      "operation": 9,
+      "command": {
+        "action_ref": "ACTION2",
+        "data": {}
+      },
+      "strategy": "test_complete_destination_arrangement",
+      "receivedPrefixMatched": false,
+      "before": "d7cace65f94f48504ec6bcee920bb6b8be5a8ce195fd871ca474fe56a4eda5bf",
+      "after": "9143a9230670d423d56077588b7059f98c22571f99a009b30c4f9fcfa0bd55ff",
+      "publicState": "WIN",
+      "result": {
+        "matched": true,
+        "seal_prefix": true,
+        "reason": "official_boundary"
+      }
+    }
+  ],
+  "persistence": [
+    {
+      "afterOperation": 1,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 2,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 3,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 4,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 5,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 6,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 7,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 8,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 8,
+      "component": "gate-probe-proposal",
+      "fragments": 0,
+      "roundtrip": true
+    },
+    {
+      "afterOperation": 9,
+      "component": "gate-probe-family",
+      "fragments": 0,
+      "roundtrip": true
+    }
+  ],
+  "credits": {
+    "nativeSyntheticWins": 0,
+    "strictPairs": 0,
+    "fullCourseTransfers": 0
+  }
+}

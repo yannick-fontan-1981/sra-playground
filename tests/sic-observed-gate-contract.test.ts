@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { emptyGateLaws, observeGateLaws, projectGateStates, gateExpectations, verifyGateExpectations,
   type GateObservation } from '../src/sic/observed-gate-contract.ts';
+import { splitNativeState, hydrateNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
 
 const view=(held:boolean,open:boolean|undefined):GateObservation=>({
   controls:{pad:{accent:37,held}},gates:{passage:{accent:37,open}},
@@ -63,4 +64,20 @@ test('a remote contradiction fails even if the moving actor reaches its predicte
   assert.equal(verifyGateExpectations(view(true,true),expected,'before'),true);
   assert.equal(verifyGateExpectations(view(true,false),expected,'after'),false);
   assert.equal(verifyGateExpectations(view(true,undefined),expected,'after'),null);
+});
+
+test('occluded gate expectations survive the actual native JSON persistence boundary',()=>{
+  assert.throws(()=>splitNativeState({steps:[{arrivalGates:[{gate:'passage',accent:37,before:true,after:undefined}]}]},
+    'gate-contract-regression'),/Native state requires explicit JSON values/,
+  'A plain JSON.stringify check would silently omit the undefined property and miss this regression');
+  for(const [before,after] of [[true,undefined],[undefined,false],[undefined,undefined]] as const){
+    const expectations=gateExpectations(view(true,undefined),{passage:before},{passage:after});
+    assert.deepEqual(expectations,[{gate:'passage',accent:37,before:before??null,after:after??null}]);
+    const plan={steps:[{arrivalGates:expectations}]};
+    const split=splitNativeState(plan,'gate-contract-regression');
+    const fragments=new Map(split.fragments.map(fragment=>[fragment.id,fragment.value]));
+    assert.deepEqual(hydrateNativeState(split.root,id=>fragments.get(id)),plan);
+    assert.equal(verifyGateExpectations(view(true,undefined),expectations,'before'),null);
+    assert.equal(verifyGateExpectations(view(true,undefined),expectations,'after'),null);
+  }
 });
