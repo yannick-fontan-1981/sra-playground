@@ -1,7 +1,9 @@
-import type { NativeBox, NativeFamily, NativeObservation, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { sicNeedId } from './need-identity.ts';
+import { measureContactDiscoveries, type ContactDiscoveries, type DiscoveryTrial } from './contact-discoveries.ts';
+import { maximumCommittedActions } from './plan-step.ts';
 
 export const frameContactTrialId = 'sic_test_opening_sprite_contact';
 const aim = 'Test contact between the suspected active actor and the adjacent marked object';
@@ -64,14 +66,50 @@ function outcome(trial: FrameContactTrial, before: NativeRows, after: NativeRows
   return same(actorBefore, actorAfter) && same(targetBefore, targetAfter) ? 'actor_and_target_patterns_stayed_in_place' : 'other_visible_contact_return';
 }
 
-export function createFrameContactTrial(): NativeFamily<NativeProposal & { frameContactTrial: FrameContactTrial }> {
+type FollowUp = Pick<ContactDiscoveries, 'currentActor' | 'actorMarks'> & { readonly frameHash: string; readonly choice: DiscoveryTrial; readonly highlight: number };
+type FollowUpProposal = NativeProposal & { discoveryFollowUp: FollowUp };
+type ContactProposal = (NativeProposal & { frameContactTrial: FrameContactTrial }) | FollowUpProposal;
+const isFollowUp = (proposal: ContactProposal): proposal is FollowUpProposal => Object.hasOwn(proposal, 'discoveryFollowUp');
+
+function hasActor(followUp: FollowUp, rows: NativeRows, at: NativeBox): boolean {
+  const pixels = cropReturn(rows, at, 1).flat();
+  const expected = followUp.actorMarks.map(mark => mark.color).sort((a, b) => a - b);
+  const actual = followUp.actorMarks.map(mark => pixels[mark.index]).sort((a, b) => (a ?? -1) - (b ?? -1));
+  return expected.every((color, index) => actual[index] === color);
+}
+
+export function createFrameContactTrial(): NativeFamily<ContactProposal> {
+  let followUp: FollowUp | null = null;
   return {
     id: frameContactTrialId,
     propose(observation: NativeObservation, rows, _inputs, remaining) {
-      if (observation.revision !== 1 || remaining < 1 || !observation.palette) return null;
-      const trial = findFrameContactTrial(rows, observation.palette, observation.available_action_refs);
-      if (!trial) return null;
+      if (remaining < 1 || !observation.palette) return null;
+      const next = followUp?.frameHash === observation.frame_hash && followUp.choice.steps.length <= Math.min(remaining, maximumCommittedActions)
+        && followUp.choice.steps.every(step => observation.available_action_refs.includes(step.action)) ? followUp : null;
+      const trial = !next && observation.revision === 1 ? findFrameContactTrial(rows, observation.palette, observation.available_action_refs) : null;
+      if (!trial && !next) return null;
       const ref = observation.observation_ref;
+      if (next) {
+        const choice = next.choice;
+        const data: NativeCommand['data'] = choice.point ? { x: choice.point[0], y: choice.point[1] } : {};
+        const actions = choice.steps.map(step => ({ action_ref: step.action, data }));
+        const objective = { kind: choice.kind, scope: ref.split(':revision:', 1)[0]!,
+          subjects: [next.currentActor.join(','), choice.target.join(',')], parentObjective: 'G_official_completion',
+          satisfactionContract: 'observe_the_result_of_the_ranked_discovery_trial' };
+        const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence: [ref] };
+        const id = `discovery:${need.id}`;
+        return { status: 'proposed', kind: frameContactTrialId, discoveryFollowUp: next, needId: need.id, actions,
+          steps: actions.map((action, i) => ({ action, expected_after: i < actions.length - 1 ? { position: choice.steps[i]!.position.slice(0, 2) } : null })),
+          binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+          question: { reason: choice.objective, hypothesis_refs: [ref] }, route_refs: [ref],
+          sicLocalDecision: { strategy: 'P05', objective: { id, label: choice.objective, parent: 'G_official_completion' }, need },
+          sicSituationCard: { strategy: 'P05', mode: 'exploration', situation: choice.objective, need: choice.question,
+            evidence: [ref], agenda: [], members: [next.currentActor, choice.target] },
+          compositions: [{ id, observed: false, open_question: choice.question, relations: ['contributes_to:G_official_completion'] }],
+          bundle_template: { operation_key: 'OP18', composition_ref: id, objective_ref: 'G_official_completion', purpose: choice.objective,
+            preconditions: {}, preserve_refs: [], evidence: [ref], actions, outcome_guard: { path: ['value'], contains: id } } };
+      }
+      if (!trial) return null;
       const action = { action_ref: trial.actionRef, data: {} };
       const objective = { kind: 'measure_adjacent_sprite_contact', scope: ref.split(':revision:', 1)[0]!,
         subjects: ['suspected_active_actor', 'adjacent_marked_object'], parentObjective: 'G_official_completion',
@@ -87,19 +125,47 @@ export function createFrameContactTrial(): NativeFamily<NativeProposal & { frame
         bundle_template: { operation_key: 'OP18', composition_ref: id, objective_ref: 'G_official_completion', purpose: aim,
           preconditions: {}, preserve_refs: [], evidence: [ref], actions: [action], outcome_guard: { path: ['value'], contains: id } } };
     },
-    before(proposal, index, _packet, observation) {
+    before(proposal, index, packet, observation) {
+      if (isFollowUp(proposal)) {
+        const next = proposal.discoveryFollowUp;
+        const from = index === 0 ? next.currentActor : next.choice.steps[index - 1]?.position;
+        const admitted = Boolean(from && proposal.binding?.level_epoch === observation.level_epoch
+          && (index > 0 || proposal.binding?.observation_ref === observation.observation_ref)
+          && hasActor(next, packet.frame_rows, from));
+        return { admitted, reason: admitted ? 'actor_observed_on_ranked_trial_route' : 'trial_route_actor_changed' };
+      }
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'bright_actor_and_adjacent_mark_bound_on_current_frame' : 'opening_contact_observation_changed' };
     },
-    after(proposal, _index, before, after, rows, next) {
+    after(proposal, index, before, after, rows, next) {
+      if (isFollowUp(proposal)) {
+        const state = proposal.discoveryFollowUp;
+        if (before.level_epoch !== after.level_epoch) return { matched: null, seal_prefix: true, reason: 'official_boundary' };
+        const last = index === state.choice.steps.length - 1;
+        const destination = state.choice.steps[index]!.position;
+        const reached = state.choice.kind === 'test_control_transfer'
+          ? cropReturn(next, destination, 1).flat().includes(state.highlight)
+            && !hasActor(state, next, state.currentActor)
+          : hasActor(state, next, destination);
+        return { matched: last ? null : reached, seal_prefix: last || !reached,
+          reason: last ? state.choice.kind === 'test_control_transfer' ? reached ? 'control_highlight_transferred' : 'control_transfer_unresolved'
+            : reached ? 'actor_observed_on_trial_cell' : 'trial_cell_not_occupied_by_actor'
+            : reached ? 'actor_reached_projected_cell' : 'projected_floor_route_diverged' };
+      }
       const reason = before.level_epoch === after.level_epoch ? outcome(proposal.frameContactTrial, rows, next) : 'official_boundary';
       return { matched: null, seal_prefix: true, reason };
     },
-    record(before, after, _command, rows, next, proposal) {
+    record(before, after, _command, rows, next, proposal, _index, frames) {
+      if (isFollowUp(proposal)) { followUp = null; return { events: [] }; }
       const result = before.level_epoch === after.level_epoch ? outcome(proposal.frameContactTrial, rows, next) : 'official_boundary';
+      const discoveries = before.level_epoch === after.level_epoch && after.palette ? measureContactDiscoveries(rows, next, frames,
+        after.palette, after.available_action_refs, proposal.frameContactTrial) : null;
+      const choice = discoveries?.trials[0];
+      followUp = discoveries && choice ? { frameHash: after.frame_hash, choice, currentActor: discoveries.currentActor,
+        actorMarks: discoveries.actorMarks, highlight: proposal.frameContactTrial.highlight } : null;
       return { events: [{ kind: 'observed_opening_sprite_contact', before: before.observation_ref, after: after.observation_ref, result }] };
     },
-    state: () => ({}),
-    restore() {},
+    state: () => ({ followUp }),
+    restore(value) { followUp = (value.followUp as FollowUp | undefined) ?? null; },
   };
 }

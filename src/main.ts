@@ -12,6 +12,7 @@ import { bindSrcStrategyEditor } from './sic/src-strategy-editor.ts';
 import { bindRecoverySettings, renderActionCoverage } from './sic/recovery-settings.ts';
 import { as66Contradiction, type ContradictionReview } from './sic/contradiction-review.ts';
 import { readControlEffectShadow } from './sic/shadow.ts';
+import { measureContactDiscoveries } from './sic/contact-discoveries.ts';
 import { observeSpace, type SpaceReturn } from './sic/space-return.ts';
 import { compareStckRank, type StckRankTrial } from './sic/stck-stack.ts';
 import { matchObservedRotation, observeDirectionalReturn, samplePublicAnimation, type DirectionalReturn } from './sic/directional-return.ts';
@@ -1808,8 +1809,7 @@ app.innerHTML = `
             <button type="button" id="sic-perceptions-tab" role="tab" aria-selected="true" aria-controls="sic-perceptions">Perceptions</button>
             <button type="button" id="sic-information-tab" role="tab" aria-selected="false" aria-controls="sic-information" tabindex="-1">Information</button>
             <button type="button" id="sic-strategies-tab" role="tab" aria-selected="false" aria-controls="sic-strategies" tabindex="-1">Strategies</button>
-            <button type="button" id="sic-objectives-tab" role="tab" aria-selected="false" aria-controls="sic-objectives" tabindex="-1">Objectives</button>
-            <button type="button" id="sic-plans-tab" role="tab" aria-selected="false" aria-controls="sic-plans" tabindex="-1">Action plans</button>
+            <button type="button" id="sic-objectives-tab" role="tab" aria-selected="false" aria-controls="sic-objectives" tabindex="-1" lang="fr">Décision en cours</button>
           </div>
           <div id="sic-perceptions" role="tabpanel" aria-labelledby="sic-perceptions-tab" tabindex="0">
             <div class="sic-card">
@@ -1973,24 +1973,14 @@ app.innerHTML = `
           </div>
           <div id="sic-objectives" role="tabpanel" aria-labelledby="sic-objectives-tab" tabindex="0" hidden>
             <section class="sic-card">
-              <h4>What to achieve</h4><p data-sic-objective-progress></p>
+              <h4 lang="fr">Décision en cours</h4><p data-sic-objective-progress></p>
+              <dl><dt>Action préparée</dt><dd data-sic-plan-next>No pending action to show.</dd></dl>
               <button type="button" class="secondary-button" data-sic-prepare>Prepare next action</button>
-              <div class="sic-tabs sic-subtabs" role="tablist" aria-label="Objectives by time" data-sic-tabs>
-                <button type="button" id="sic-past-tab" role="tab" aria-selected="false" aria-controls="sic-past" tabindex="-1">Past</button>
-                <button type="button" id="sic-present-tab" role="tab" aria-selected="true" aria-controls="sic-present">Present</button>
-                <button type="button" id="sic-future-tab" role="tab" aria-selected="false" aria-controls="sic-future" tabindex="-1">Future</button>
-              </div>
-              <div id="sic-past" role="tabpanel" aria-labelledby="sic-past-tab" tabindex="0" hidden></div>
-              <div id="sic-present" role="tabpanel" aria-labelledby="sic-present-tab" tabindex="0"></div>
-              <div id="sic-future" role="tabpanel" aria-labelledby="sic-future-tab" tabindex="0" hidden></div>
-              <div id="sic-objective-evidence"></div>
-            </section>
-          </div>
-          <div id="sic-plans" role="tabpanel" aria-labelledby="sic-plans-tab" tabindex="0" hidden>
-            <section class="sic-card"><h4>What to do next</h4>
-              <dl><dt>Next action from V6</dt><dd data-sic-plan-next>No pending action to show.</dd></dl>
-              <button type="button" class="secondary-button" data-sic-prepare>Prepare next action</button>
-              <div data-sic-plan-body></div>
+              <div id="sic-present"></div>
+              <div data-sic-contact-discoveries></div>
+              <details><summary>Plan et vérifications</summary><div data-sic-plan-body></div></details>
+              <details><summary>Historique des décisions</summary><div id="sic-past"></div><div id="sic-objective-evidence"></div></details>
+              <details><summary>Objectifs de niveau</summary><div id="sic-future"></div></details>
             </section>
           </div>
         </section>
@@ -2175,7 +2165,10 @@ function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: st
     const witness = !boundary && before.gameCode === 'LS20'
       ? ls20ReviewEvidence.rotations.find(item => item.level === before.level) : undefined;
     const rotation = witness ? matchObservedRotation(entry, before.frame, next.frame, witness) : undefined;
-    return [...history.filter(item => item.sessionId === sessionId).slice(-95), { ...entry, rotation }];
+    const discoveries = !boundary && native?.frameContact && next.palette ? measureContactDiscoveries(before.frame, next.frame,
+      next.frames, next.palette, next.availableActionIds.map(id => `ACTION${id}`), native.frameContact) : null;
+    return [...history.filter(item => item.sessionId === sessionId).slice(-95),
+      { ...entry, rotation, ...(discoveries ? { contactDiscoveries: discoveries } : {}) }];
   } catch {
     return history;
   }

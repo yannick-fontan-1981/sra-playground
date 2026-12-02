@@ -8,6 +8,7 @@ import stckCardComparisons from './stck-card-comparison.json';
 import stckTowerEffects from './stck-tower-effects.json';
 import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } from './directional-return.ts';
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
+import type { DiscoveryTrial } from './contact-discoveries.ts';
 import ls20Directions from './ls20-direction-review.json';
 import ls20ShapeExit from './ls20-review-evidence.json';
 import { captureDecisionSprites, type NativeResolution } from './native-resolution.ts';
@@ -1056,6 +1057,7 @@ function renderDiscoveryPerspectives(panel: HTMLElement, view: ShadowView | null
   const progress = board ? `Public progress: ${board.levelsCompleted} completed · current level ${board.level} of ${board.levelCount}.` : 'Waiting for the board.';
   renderObjectives(panel, progress, board, native?.pending ? native : lastPlan, objectives, timeline, view?.openNeed,
     { reviews: view?.victoryReviews ?? [], returns, palette });
+  renderContactDiscoveries(panel, returns, board, palette, native?.pending ? native.question : null);
   const objectiveTimeline = panel.querySelector('#sic-objective-evidence')!;
   const expanded = new Map([...objectiveTimeline.querySelectorAll<HTMLDetailsElement>('details[data-strategy-choice]')]
     .map(details => [details.dataset.strategyChoice, details.open] as const));
@@ -1068,7 +1070,6 @@ function renderDiscoveryPerspectives(panel: HTMLElement, view: ShadowView | null
       : 'No current native condition retained.',
   ]);
   const plan = panel.querySelector('[data-sic-plan-body]')!;
-  if (board && native?.pending && native.frameContact) renderFrameContactTrial(plan, native.frameContact, board.frame, palette);
   const objective = describePlanObjective(planSource);
   if (objective) {
     const line = document.createElement('p');
@@ -1212,6 +1213,63 @@ function renderFrameContactTrial(container: Element, trial: NonNullable<NativeRe
   detail.append(heading, renderFrames([['Suspected active actor', cropReturn(frame, trial.actor, 1)],
     ['Nearest marked object', cropReturn(frame, trial.target, 1)]], palette), facts, alternatives);
   container.append(detail);
+}
+
+function renderContactDiscoveries(panel: HTMLElement, returns: readonly DirectionalReturn[], board: GameObservation | null,
+  palette: readonly string[], preparedQuestion: string | null): void {
+  const section = panel.querySelector<HTMLElement>('[data-sic-contact-discoveries]')!;
+  const present = panel.querySelector<HTMLElement>('#sic-present')!;
+  const latest = returns.at(-1);
+  const source = [...returns].reverse().find(item => item.toLevel === board?.level && item.contactDiscoveries);
+  const open = new Set(Array.from(section.querySelectorAll<HTMLDetailsElement>('details[open][data-sic-contact-proof]'), item => item.dataset.sicContactProof));
+  section.replaceChildren();
+  present.hidden = false;
+  if (!source?.contactDiscoveries) return;
+
+  const heading = document.createElement('h4');
+  heading.textContent = `Retour de ${commands[source.command]} · action ${source.sequence}`;
+  const findings = document.createElement('ul');
+  findings.className = 'sic-discovery-list';
+  source.contactDiscoveries.findings.forEach((finding, index) => {
+    const row = document.createElement('li');
+    const observation = document.createElement('p'), hypothesis = document.createElement('p');
+    observation.textContent = `Observé · ${finding.observation}`;
+    hypothesis.textContent = `Hypothèse · ${finding.hypothesis}`;
+    const details = document.createElement('details'), label = document.createElement('summary');
+    details.dataset.sicContactProof = `${source.sequence}:${index}`;
+    details.open = open.has(details.dataset.sicContactProof);
+    label.textContent = 'Voir les images de preuve';
+    details.append(label, renderFrames(finding.evidence.map(image => [image.label, image.pixels]), palette));
+    row.append(observation, hypothesis, details);
+    findings.append(row);
+  });
+  section.append(heading, findings);
+  const [choice, ...alternatives] = source.contactDiscoveries.trials;
+  if (!choice || latest !== source) return;
+  present.hidden = !preparedQuestion || choice.objective === preparedQuestion;
+  const title = document.createElement('h4');
+  title.textContent = 'Prochain objectif';
+  const objective = document.createElement('strong');
+  objective.textContent = choice.objective;
+  const question = document.createElement('p');
+  question.textContent = choice.question;
+  const criterion = (trial: DiscoveryTrial) => [trial.unlocksAccess ? 'Accès potentiel à une zone séparée' : null,
+    { recorded_change: 'Changement vu dans l’animation', similar_sprite: 'Silhouette comparable', visible_surface: 'Surface visible à tester' }[trial.evidence],
+    `${trial.steps.length} ${trial.steps.length === 1 ? 'commande estimée' : 'commandes estimées'}`].filter(Boolean).join(' · ');
+  const why = document.createElement('p');
+  why.textContent = `Pourquoi cet essai passe en premier · ${criterion(choice)}. Critères dans l’ordre : gain d’accès, preuve disponible, nombre de commandes.`;
+  const path = document.createElement('p');
+  path.textContent = `Chemin estimé · ${choice.steps.map(step => commands[Number(step.action.slice('ACTION'.length))]).join(' → ')}`;
+  const others = document.createElement('details'), otherTitle = document.createElement('summary'), list = document.createElement('ol');
+  otherTitle.textContent = 'Autres essais classés';
+  for (const trial of alternatives) {
+    const row = document.createElement('li');
+    row.textContent = `${trial.objective} · ${criterion(trial)}`;
+    list.append(row);
+  }
+  others.append(otherTitle, list);
+  section.prepend(title, objective, question, ...(board ? [renderFrames([['Cible de l’essai', cropReturn(board.frame, choice.target, 1)]], palette)] : []),
+    why, path, ...(alternatives.length ? [others] : []));
 }
 
 function renderObjectives(panel: HTMLElement, progress: string, board: GameObservation | null,
@@ -1829,6 +1887,8 @@ function perspectiveJump(panel: HTMLElement, tab: 'strategies' | 'objectives', s
     const target = panel.querySelector<HTMLElement>(selector);
     if (!target) return;
     selectPerspective(panel, panel.querySelector<HTMLButtonElement>(`#sic-${tab}-tab`)!);
+    const parent = target.parentElement?.closest('details');
+    if (parent) parent.open = true;
     if (target instanceof HTMLDetailsElement) target.open = true;
     (target.querySelector('summary') ?? target).focus();
     target.scrollIntoView({ block: 'nearest' });

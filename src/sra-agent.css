@@ -126,6 +126,10 @@
 .sic-role-sprites>li{min-width:0;padding:8px;border:1px solid var(--control-border)}
 .sic-role-sprites .sic-sprites{margin:0}
 .sic-role-sprites>li p{margin:5px 0 0}
+.sic-discovery-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.sic-discovery-list>li{padding:8px 10px;border:1px solid var(--control-border)}
+.sic-discovery-list>li p{margin:0 0 5px}
+[data-sic-contact-discoveries]>details{margin:6px 0}
 [data-sic-space-frames] canvas{height:64px}
 .sic-animation-player{margin:10px 0}
 .sic-animation-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
