@@ -265,9 +265,9 @@ app.innerHTML = `
                 <button type="button" class="utility-button" data-hero-slot="1" data-ss09-hero="merchant" aria-pressed="false">Marchand · 1</button>
                 <button type="button" class="utility-button" data-hero-slot="2" data-ss09-hero="bard" aria-pressed="false">Barde · 2</button>
               </div>
-              <div id="ss10-role-controls" class="utility-controls native-hero-controls" role="group" aria-label="Sélection du personnage" lang="fr" hidden>
-                <button type="button" class="utility-button" data-hero-slot="1" data-ss10-hero="warrior" aria-pressed="false">Acteur rouge · 1</button>
-                <button type="button" class="utility-button" data-hero-slot="2" data-ss10-hero="thief" aria-pressed="false">Acteur vert · 2</button>
+              <div id="ss10-role-controls" class="utility-controls native-hero-controls" role="group" aria-label="Select an actor" hidden>
+                <button type="button" class="utility-button" data-hero-slot="1" data-ss10-hero="warrior" aria-pressed="false">Red actor · 1</button>
+                <button type="button" class="utility-button" data-hero-slot="2" data-ss10-hero="thief" aria-pressed="false">Green actor · 2</button>
               </div>
               <div id="ss11-role-controls" class="utility-controls native-hero-controls" role="group" aria-label="Sélection du personnage" lang="fr" hidden>
                 <button type="button" class="utility-button" data-hero-slot="1" data-ss11-hero="warrior" aria-pressed="false">Guerrier · 1</button>
@@ -655,49 +655,49 @@ app.innerHTML = `
                   </div>
                 </details>
               </div>
-              <div id="ss10-room-help" lang="fr" hidden>
+              <div id="ss10-room-help" hidden>
                 <p id="ss10-objective" class="native-game-level-info"></p>
                 <p class="native-game-level-info"><span id="ss10-source-label"></span> <a id="ss10-source-link" target="_blank" rel="noopener noreferrer" hidden></a></p>
                 <details id="ss10-tutorial" class="native-game-tutorial" open hidden>
-                  <summary>Niveau 1 · L’atelier du contrepoids</summary>
+                  <summary>Level 1 · The Counterweight Workshop</summary>
                   <div class="native-game-tutorial-content">
                     <p id="ss10-lesson-next" aria-live="polite"></p>
                     <ul>
-                      <li data-ss10-lesson="move">Marcher avec le personnage sélectionné.</li>
-                      <li data-ss10-lesson="select">Sélectionner l’autre personnage.</li>
-                      <li data-ss10-lesson="warrior-push">Pousser une pièce avec l’acteur rouge.</li>
-                      <li data-ss10-lesson="chain">Pousser une file entière.</li>
-                      <li data-ss10-lesson="thief-pull">Tirer une pièce avec l’acteur vert.</li>
-                      <li data-ss10-lesson="single-pull">Séparer deux pièces en tirant la plus proche.</li>
-                      <li data-ss10-lesson="release">Lâcher une pièce en changeant de direction.</li>
-                      <li data-ss10-lesson="mirror-motion">Déplacer un miroir.</li>
-                      <li data-ss10-lesson="platform">Construire un appui dans l’eau.</li>
-                      <li data-ss10-lesson="mirror">Transporter un occupant par reflet.</li>
-                      <li data-ss10-lesson="gate">Commander une porte ou une presse.</li>
-                      <li data-ss10-lesson="goals">Occuper les deux destinations.</li>
+                      <li data-ss10-lesson="move">Move the selected actor.</li>
+                      <li data-ss10-lesson="select">Select the other actor.</li>
+                      <li data-ss10-lesson="warrior-push">Push a piece with the red actor.</li>
+                      <li data-ss10-lesson="chain">Push a whole row of pieces.</li>
+                      <li data-ss10-lesson="thief-pull">Pull a piece with the green actor.</li>
+                      <li data-ss10-lesson="single-pull">Separate two pieces by pulling the nearer one.</li>
+                      <li data-ss10-lesson="release">Release a piece by changing direction.</li>
+                      <li data-ss10-lesson="mirror-motion">Move a mirror.</li>
+                      <li data-ss10-lesson="platform">Build a foothold in water.</li>
+                      <li data-ss10-lesson="mirror">Move an occupant through a mirror.</li>
+                      <li data-ss10-lesson="gate">Operate a gate or a press.</li>
+                      <li data-ss10-lesson="goals">Occupy both destinations.</li>
                     </ul>
                     <p id="ss10-lesson-progress"></p>
                   </div>
                 </details>
                 <details class="native-game-tutorial" open>
-                  <summary>Poussée, traction et reflets</summary>
+                  <summary>Pushing, pulling and mirrors</summary>
                   <div class="native-game-tutorial-content">
-                    <p>L’acteur rouge pousse toute la file devant lui si son extrémité est libre. L’acteur vert tire une seule pièce derrière lui en avançant. Un pas de côté lui permet de la lâcher.</p>
-                    <p>Une caisse plongée dans l’eau devient un appui fixe, marqué d’un X cyan. Les appuis restent en place pendant les poussées, les tractions et les reflets.</p>
-                    <p>Espace, X et Reflet activent les miroirs. Le plus proche traverse. À distance égale, les occupants échangent leur place. Le + gris clair annonce l’arrivée d’un héros et le contour carré celle d’une caisse. Le socle d’un miroir responsable d’un refus clignote en rouge.</p>
+                    <p>The red actor pushes the entire row if the far end is free. The green actor pulls one piece from behind and can release it by stepping sideways.</p>
+                    <p>A crate pushed into water becomes a fixed foothold marked with a cyan X. Footholds stay in place during pushes, pulls and reflections.</p>
+                    <p>Space, X and Reflect activate mirrors. The nearer occupant crosses. Occupants at equal distances swap places. A light gray cross marks an actor’s destination and an outline marks a crate’s destination. A mirror that blocks a reflection flashes red.</p>
                   </div>
                 </details>
                 <details id="ss10-piston-help" class="native-game-tutorial" open hidden>
-                  <summary>La porte qui pousse</summary>
+                  <summary>The gate that pushes</summary>
                   <div class="native-game-tutorial-content">
-                    <p>Les boutons reliés doivent être occupés ensemble. Une presse qui se ferme pousse la file dans le sens de son repère. Z annule toute la cascade.</p>
+                    <p>Linked switches work when occupied together. A closing press pushes the row in the direction of its marker. Z undoes the entire sequence.</p>
                   </div>
                 </details>
                 <details id="ss10-platform-help" class="native-game-tutorial" open hidden>
-                  <summary>Les portes-plateformes dans l’eau</summary>
+                  <summary>Retractable platforms in water</summary>
                   <div class="native-game-tutorial-content">
-                    <p class="duo-platform-legend"><span><i aria-hidden="true"></i> Déployée</span><span><i class="is-retracted" aria-hidden="true"></i> Retirée</span></p>
-                    <p>Le repère central indique le circuit. Une plateforme qui se retire laisse les appuis permanents en place.</p>
+                    <p class="duo-platform-legend"><span><i aria-hidden="true"></i> Extended</span><span><i class="is-retracted" aria-hidden="true"></i> Retracted</span></p>
+                    <p>The center marker identifies the circuit. Retracting a platform leaves permanent footholds in place.</p>
                   </div>
                 </details>
               </div>
@@ -1809,7 +1809,7 @@ app.innerHTML = `
             <button type="button" id="sic-perceptions-tab" role="tab" aria-selected="true" aria-controls="sic-perceptions">Perceptions</button>
             <button type="button" id="sic-information-tab" role="tab" aria-selected="false" aria-controls="sic-information" tabindex="-1">Information</button>
             <button type="button" id="sic-strategies-tab" role="tab" aria-selected="false" aria-controls="sic-strategies" tabindex="-1">Strategies</button>
-            <button type="button" id="sic-objectives-tab" role="tab" aria-selected="false" aria-controls="sic-objectives" tabindex="-1" lang="fr">Décision en cours</button>
+            <button type="button" id="sic-objectives-tab" role="tab" aria-selected="false" aria-controls="sic-objectives" tabindex="-1">Current decision</button>
           </div>
           <div id="sic-perceptions" role="tabpanel" aria-labelledby="sic-perceptions-tab" tabindex="0">
             <div class="sic-card">
@@ -1824,6 +1824,7 @@ app.innerHTML = `
               <p data-sic-perception-scope></p>
               <div data-sic-board-preview></div>
             </div>
+            <section class="sic-card" data-sic-contact-evidence hidden></section>
             <section class="sic-observations" data-sic-latest-direction hidden>
               <h4>Compare command returns</h4>
               <label>Return <select data-sic-direction-select></select></label>
@@ -1973,14 +1974,23 @@ app.innerHTML = `
           </div>
           <div id="sic-objectives" role="tabpanel" aria-labelledby="sic-objectives-tab" tabindex="0" hidden>
             <section class="sic-card">
-              <h4 lang="fr">Décision en cours</h4><p data-sic-objective-progress></p>
-              <dl><dt>Action préparée</dt><dd data-sic-plan-next>No pending action to show.</dd></dl>
-              <button type="button" class="secondary-button" data-sic-prepare>Prepare next action</button>
-              <div id="sic-present"></div>
-              <div data-sic-contact-discoveries></div>
-              <details><summary>Plan et vérifications</summary><div data-sic-plan-body></div></details>
-              <details><summary>Historique des décisions</summary><div id="sic-past"></div><div id="sic-objective-evidence"></div></details>
-              <details><summary>Objectifs de niveau</summary><div id="sic-future"></div></details>
+              <h4>Current decision</h4><p data-sic-objective-progress></p>
+              <div class="sic-tabs sic-subtabs" role="tablist" aria-label="Decision timeline" data-sic-tabs>
+                <button type="button" id="sic-past-tab" role="tab" aria-selected="false" aria-controls="sic-past-pane" tabindex="-1">Past</button>
+                <button type="button" id="sic-present-tab" role="tab" aria-selected="true" aria-controls="sic-present-pane">Present</button>
+                <button type="button" id="sic-future-tab" role="tab" aria-selected="false" aria-controls="sic-future-pane" tabindex="-1">Future</button>
+              </div>
+              <div id="sic-past-pane" role="tabpanel" aria-labelledby="sic-past-tab" tabindex="0" hidden>
+                <div id="sic-past"></div><div id="sic-objective-evidence"></div>
+              </div>
+              <div id="sic-present-pane" role="tabpanel" aria-labelledby="sic-present-tab" tabindex="0">
+                <dl><dt>Prepared action</dt><dd data-sic-plan-next>No pending action to show.</dd></dl>
+                <button type="button" class="secondary-button" data-sic-prepare>Prepare next action</button>
+                <div id="sic-present"></div>
+                <div data-sic-contact-discoveries></div>
+                <details><summary>Plan and checks</summary><div data-sic-plan-body></div></details>
+              </div>
+              <div id="sic-future-pane" role="tabpanel" aria-labelledby="sic-future-tab" tabindex="0"><div id="sic-future"></div></div>
             </section>
           </div>
         </section>
@@ -2049,8 +2059,8 @@ const multiHeroRoomHelp = {
   SS09: { roles: [{ kind: 'merchant', label: 'Marchand' }, { kind: 'bard', label: 'Barde' }], directions: 'Flèches pour marcher, pousser ou chanter.', rooms: SS09_LEVEL_INFO,
     heroes: visibleChorusHeroes, lessons: ss09Lessons, total: chorusLessonIds.length,
     prompt: () => chorusPrompt(ss09Lessons), tutorialLevel: SS09_TUTORIAL_LEVEL },
-  SS10: { roles: [{ kind: 'warrior', label: 'acteur rouge' }, { kind: 'thief', label: 'acteur vert' }],
-    directions: 'Flèches pour marcher, pousser ou tirer.', rooms: SS10_LEVEL_INFO,
+  SS10: { roles: [{ kind: 'warrior', label: 'red actor' }, { kind: 'thief', label: 'green actor' }],
+    directions: 'Use the arrow keys to move, push or pull.', rooms: SS10_LEVEL_INFO,
     heroes: visibleWarehouseHeroes, lessons: ss10Lessons, total: warehouseLessonIds.length,
     prompt: () => warehousePrompt(ss10Lessons), tutorialLevel: 1 },
   SS11: { roles: [{ kind: 'warrior', label: 'Guerrier' }, { kind: 'wizard', label: 'Magicien' }],
@@ -2485,7 +2495,7 @@ function updateMultiHeroRoomHelp(game: MultiHeroGameCode, current: GameObservati
   if (!info || !current) return;
   const objective = solo
     ? 'Amène le Guerrier rouge sur l’unique contour jaune.'
-    : game === 'SS10' ? 'Amène les deux acteurs sur les contours jaunes en même temps.'
+    : game === 'SS10' ? 'Place both actors on the yellow outlined cells at the same time.'
     : fourth ? `Amène le ${first.label}, le ${second.label}, le ${third!.label} et le ${fourth.label} sur les quatre contours jaunes en même temps.`
     : third ? `Amène le ${first.label}, le ${second.label} et le ${third.label} sur les trois contours jaunes en même temps.`
     : `Amène le ${first.label} et le ${second.label} sur les deux contours jaunes en même temps.`;
@@ -2497,17 +2507,20 @@ function updateMultiHeroRoomHelp(game: MultiHeroGameCode, current: GameObservati
     button.disabled = !canPlay || solo || !current.availableActionIds.includes(6);
     button.setAttribute('aria-pressed', String(button.getAttribute(roleAttribute) === selected));
   }
-  canvas.setAttribute('aria-label', `Plateau ${game}`);
-  element('#keyboard-help').textContent = `${directions} Espace ou X pour les reflets. Z pour annuler. R pour recommencer.`
-    + (game === 'SS10' ? ' Clique sur un acteur ou utilise Tab, 1 pour l’acteur rouge, 2 pour l’acteur vert. Maj+Tab quitte la grille.'
-      : solo ? '' : ` Clique sur un héros ou utilise Tab, 1 pour le ${first.label}, 2 pour le ${second.label}`
+  canvas.setAttribute('aria-label', game === 'SS10' ? `${game} game board` : `Plateau ${game}`);
+  element('#keyboard-help').textContent = game === 'SS10'
+    ? `${directions} Space or X activates mirrors. Z undoes a move and R resets the level. Click an actor or use Tab to switch. Press 1 for red, 2 for green, or Shift+Tab to leave the board.`
+    : `${directions} Espace ou X pour les reflets. Z pour annuler. R pour recommencer.`
+      + (solo ? '' : ` Clique sur un héros ou utilise Tab, 1 pour le ${first.label}, 2 pour le ${second.label}`
       + (third ? `, 3 pour le ${third.label}` : '') + (fourth ? `, 4 pour le ${fourth.label}` : '') + '. Maj+Tab quitte la grille.');
   element(`#${id}-source-label`).textContent = info.label;
   const link = element<HTMLAnchorElement>(`#${id}-source-link`);
   link.hidden = !info.url;
   if (info.url) {
     link.href = info.url;
-    link.textContent = 'puzzle' in info && info.puzzle ? `Voir l’énigme ${info.puzzle} de référence ↗` : 'Voir la source ↗';
+    const puzzle = 'puzzle' in info ? info.puzzle : undefined;
+    link.textContent = game === 'SS10' ? puzzle ? `View reference puzzle ${puzzle} ↗` : 'View source ↗'
+      : puzzle ? `Voir l’énigme ${puzzle} de référence ↗` : 'Voir la source ↗';
   }
   element(`#${id}-piston-help`).hidden = !info.piston;
   const hasPlatform = 'platform' in info && info.platform;
@@ -2537,7 +2550,7 @@ function updateMultiHeroRoomHelp(game: MultiHeroGameCode, current: GameObservati
   for (const item of tutorial.querySelectorAll<HTMLElement>(`[${lessonAttribute}]`)) {
     item.classList.toggle('done', learned.has(item.getAttribute(lessonAttribute) ?? ''));
   }
-  element(`#${id}-lesson-progress`).textContent = `${learned.size} / ${total} découvertes`;
+  element(`#${id}-lesson-progress`).textContent = `${learned.size} / ${total} ${game === 'SS10' ? 'discoveries' : 'découvertes'}`;
   const hint = element(`#${id}-lesson-next`);
   const text = prompt();
   if (hint.textContent !== text) hint.textContent = text;
@@ -2917,9 +2930,10 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
   element('#restart-button').title = inFrench ? 'Repartir du niveau 1' : 'Start this game again from level 1';
   const primaryAction = element<HTMLButtonElement>('#space-button');
   primaryAction.hidden = directional;
-  primaryAction.title = reflection ? 'Reflet (Espace ou X)' : 'Space';
+  const reflectLabel = game.code === 'SS10' ? 'Reflect' : 'Reflet';
+  primaryAction.title = reflection ? game.code === 'SS10' ? 'Reflect (Space or X)' : 'Reflet (Espace ou X)' : 'Space';
   primaryAction.setAttribute('aria-label', reflection ? primaryAction.title : 'Primary action (Space)');
-  element('#space-button span').textContent = reflection ? 'Reflet' : 'Space';
+  element('#space-button span').textContent = reflection ? reflectLabel : 'Space';
   selectedGame = game;
   manualReturns = [];
   manualSequence = 0;

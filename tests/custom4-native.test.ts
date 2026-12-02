@@ -46,7 +46,7 @@ import ss09Failures from '../experiments/sinking-star-ss09/tests/failures.json' 
 import { createSs10Backend } from '../src/games/sinking-star-ss10.ts';
 import { proposeFrameRoles } from '../src/sic/frame-role-hypotheses.ts';
 import { findFrameContactTrial } from '../src/sic/frame-contact-trial.ts';
-import { measureContactDiscoveries } from '../src/sic/contact-discoveries.ts';
+import { findVisibleDestinations, measureContactDiscoveries } from '../src/sic/contact-discoveries.ts';
 import { DuoPuzzleSession as WarehouseDuoSession, compileLevel as compileWarehouseLevel } from '../experiments/sinking-star-ss10/src/core.ts';
 import { SS10_LEVELS } from '../experiments/sinking-star-ss10/src/levels.ts';
 import { heroSelection as warehouseHeroSelection, lessonIds as warehouseLessonIds, observeLesson as observeWarehouseLesson, visibleHeroes as visibleWarehouseHeroes, type WarehouseLesson } from '../experiments/sinking-star-ss10/src/tutorial.ts';
@@ -1214,6 +1214,7 @@ test('SS10 ranks the transformed foothold using the opening contact animation', 
   const game = createGameDispatcher(async () => { throw new Error('Unexpected Python'); });
   const before = await game.dispatch({ type: 'load', code: 'SS10' });
   const keys = before.availableActionIds.map(id => `ACTION${id}`);
+  assert.deepEqual(findVisibleDestinations(before.frame, before.palette!, before.enginePerceptions?.grid).map(goal => goal.label), ['yellow outlined cells']);
   const contact = findFrameContactTrial(before.frame, before.palette!, keys)!;
   const after = await game.dispatch({ type: 'action', actionId: 1 });
   const discovery = measureContactDiscoveries(before.frame, after.frame, after.frames, after.palette!, keys, contact)!;
@@ -1223,8 +1224,10 @@ test('SS10 ranks the transformed foothold using the opening contact animation', 
   assert.deepEqual(first.target, [20, 23, 22, 25]);
   assert.deepEqual(first.steps.map(step => step.action), ['ACTION1', 'ACTION1', 'ACTION1', 'ACTION4', 'ACTION4', 'ACTION4']);
   assert.equal(second?.kind, 'test_control_transfer');
-  assert.ok(discovery.findings.some(finding => finding.evidence.some(frame => frame.label === 'Animation · image 4')));
-  assert.ok(discovery.findings.some(finding => finding.observation.includes('17 et 18')));
+  assert.ok(discovery.findings.some(finding => finding.evidence.some(frame => frame.label === 'Animation frame 4')));
+  assert.deepEqual(discovery.destinations.map(goal => [goal.label, goal.distances]), [['yellow outlined cells', [17, 18]]]);
+  assert.ok(discovery.mechanisms.some(link => link.from === 'pink pressure-switch candidate'
+    && link.to === 'pink pusher candidate' && link.status === 'Hypothesis'));
   const staticOnly = measureContactDiscoveries(before.frame, after.frame, [after.frame], after.palette!, keys, contact)!;
   assert.ok(!staticOnly.trials.some(trial => trial.kind === 'test_crossing'));
 });

@@ -1,4 +1,5 @@
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { GameEnginePerceptions } from '../runtime/browser-games.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
 
@@ -16,6 +17,24 @@ export interface ContactFinding {
   readonly evidence: readonly { label: string; pixels: NativeRows }[];
 }
 
+export interface ContactMechanism {
+  readonly from: string;
+  readonly to: string;
+  readonly relation: string;
+  readonly status: 'Observed' | 'Hypothesis';
+  readonly proof: number;
+}
+
+interface VisibleDestination {
+  readonly label: string;
+  readonly distances: readonly number[];
+  readonly boxes: readonly NativeBox[];
+}
+
+interface CandidateDestination extends VisibleDestination {
+  readonly proof: number;
+}
+
 interface TrialStep { readonly action: string; readonly position: NativeBox }
 export interface DiscoveryTrial {
   readonly kind: 'test_crossing' | 'test_control_transfer' | 'test_surface' | 'test_mark';
@@ -30,13 +49,64 @@ export interface DiscoveryTrial {
 
 export interface ContactDiscoveries {
   readonly findings: readonly ContactFinding[];
+  readonly mechanisms: readonly ContactMechanism[];
+  readonly destinations: readonly CandidateDestination[];
   readonly trials: readonly DiscoveryTrial[];
   readonly currentActor: NativeBox;
   readonly actorMarks: readonly { index: number; color: number }[];
 }
 
 type Contact = { readonly actor: NativeBox; readonly target: NativeBox; readonly highlight: number; readonly floor?: number };
-type Tile = { point: NativePoint; box: NativeBox; previous: number[]; current: number[] };
+type VisibleTile = { point: NativePoint; box: NativeBox; current: number[] };
+type Tile = VisibleTile & { previous: number[] };
+
+function colorName(color: number, palette: readonly string[]): string {
+  const sample = palette[color];
+  if (!sample || !/^#[\da-f]{6}$/i.test(sample)) return `color ${color}`;
+  const anchors = {
+    black: '#000000', white: '#ffffff', 'dark gray': '#333333', gray: '#777777', 'light gray': '#cccccc',
+    red: '#ef4141', pink: '#f5a9c8', brown: '#8b5a2b', orange: '#ffa033', yellow: '#ffe14a',
+    green: '#50b848', cyan: '#43d9eb', blue: '#2765d3', purple: '#9e6bdb', magenta: '#e03bca',
+  };
+  const rgb = (hex: string) => [1, 3, 5].map(index => Number.parseInt(hex.slice(index, index + 2), 16));
+  const value = rgb(sample);
+  const difference = (hex: string) => rgb(hex).reduce((sum, channel, i) => sum + (channel - value[i]!) ** 2, 0);
+  return Object.entries(anchors).sort(([, a], [, b]) => difference(a) - difference(b))[0]![0];
+}
+
+function dominantColor(pixels: readonly number[], omit: readonly number[] = []): number | undefined {
+  return [...new Set(pixels)].filter(color => !omit.includes(color)).sort((a, b) => quantity(pixels, b) - quantity(pixels, a))[0];
+}
+
+function outlinedDestinations(tiles: Iterable<VisibleTile>, floor: number, actor: NativePoint, palette: readonly string[]): VisibleDestination[] {
+  const pairs = new Map<string, VisibleTile[]>();
+  for (const tile of tiles) {
+    const paint = tile.current[0];
+    const interior = Math.floor(tile.current.length / 2);
+    if (paint === undefined || paint === floor || tile.current[interior] !== floor || quantity(tile.current, paint) !== tile.current.length - 1) continue;
+    const fingerprint = tile.current.join(',');
+    pairs.set(fingerprint, [...(pairs.get(fingerprint) ?? []), tile]);
+  }
+  return [...pairs.values()].filter(matches => matches.length === 2).map(matches => ({
+    label: `${colorName(matches[0]!.current[0]!, palette)} outlined cells`,
+    distances: matches.map(({ point }) => Math.abs(point[0] - actor[0]) + Math.abs(point[1] - actor[1])),
+    boxes: matches.map(tile => tile.box),
+  }));
+}
+
+export function findVisibleDestinations(frame: NativeRows, palette: readonly string[], grid: GameEnginePerceptions['grid']): VisibleDestination[] {
+  const roles = proposeFrameRoles(frame, palette, grid);
+  if (!grid || !roles?.floor || !roles.cursor) return [];
+  const { columns, rows, cellWidthPx: w, cellHeightPx: h, originXPx: x, originYPx: y } = grid;
+  const [left, top] = roles.cursor.motif.position;
+  const tiles: VisibleTile[] = [];
+  for (let row = 0; row < rows; row++) for (let col = 0; col < columns; col++) {
+    const l = x + col * w, t = y + row * h;
+    const box: NativeBox = [l, t, l + w - 1, t + h - 1];
+    tiles.push({ point: [col, row], box, current: cropReturn(frame, box, 1).flat() });
+  }
+  return outlinedDestinations(tiles, roles.floor.color, [(left - x) / w, (top - y) / h], palette);
+}
 
 /** Measure a settled directional return and its ordered public images. */
 export function measureContactDiscoveries(before: NativeRows, after: NativeRows, frames: readonly NativeRows[], palette: readonly string[],
@@ -60,10 +130,20 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     .filter(({ tile, action }) => tile && allowed.includes(action));
   const position = ([l, t]: NativeBox): NativePoint => [(l - x) / w, (t - y) / h];
   const source = position(contact.actor), actor = position(contact.target);
-  const findings: ContactFinding[] = [{ observation: 'Le sprite au repère clair répond à la direction et occupe la case marquée.',
-    hypothesis: 'Le repère clair signale le contrôle. L’occupation pourrait déclencher cette case.',
-    evidence: [{ label: 'Acteur avant', pixels: cropReturn(before, contact.actor, 1) },
-      { label: 'Cible avant', pixels: cropReturn(before, contact.target, 1) }, { label: 'Cible après', pixels: cropReturn(after, contact.target, 1) }] }];
+  const named = (color: number | undefined, noun: string) => color === undefined ? noun : `${colorName(color, palette)} ${noun}`;
+  const actorName = named(dominantColor(pixels(before, contact.actor), [floor, contact.highlight]), 'actor');
+  const switchColor = dominantColor(pixels(before, contact.target), [floor]);
+  const occupiedMark = named(switchColor, 'mark');
+  const switchName = named(switchColor, 'pressure-switch candidate');
+  const findings: ContactFinding[] = [{ observation: `The ${actorName} responded to the direction and occupied the ${occupiedMark}.`,
+    hypothesis: 'The bright highlight may indicate control. Occupying the mark may activate a linked effect.',
+    evidence: [{ label: 'Actor before', pixels: cropReturn(before, contact.actor, 1) },
+      { label: 'Target before', pixels: cropReturn(before, contact.target, 1) }, { label: 'Target after', pixels: cropReturn(after, contact.target, 1) }] }];
+  const mechanisms: ContactMechanism[] = [
+    { from: 'Selection highlight', to: actorName, relation: 'May indicate which sprite receives directional control.', status: 'Hypothesis', proof: 0 },
+    { from: actorName, to: occupiedMark, relation: 'The actor can occupy the marked cell after the direction command.', status: 'Observed', proof: 0 },
+  ];
+  const destinations: CandidateDestination[] = [];
   const changed = [...tiles.values()].filter(tile => !same(tile.previous, tile.current) && key(tile.point) !== key(source) && key(tile.point) !== key(actor));
   const transfers = changed.flatMap(origin => {
     const colors = [...new Set(origin.previous)].filter(color => color !== floor && color !== roles?.wall?.color && quantity(origin.previous, color) > origin.previous.length / 2);
@@ -81,15 +161,25 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
   for (const { origin, destination, color, intermediate } of transfers) {
     const [l, t, r, b] = origin.box, [dl, dt, dr, db] = destination.box;
     const box: NativeBox = [Math.min(l, dl), Math.min(t, dt), Math.max(r, dr), Math.max(b, db)];
-    const evidence = [{ label: 'Avant', pixels: cropReturn(before, box, 1) },
-      ...intermediate.slice(0, 3).map(index => ({ label: `Animation · image ${index + 1}`, pixels: cropReturn(frames[index]!, box, 1) })),
-      { label: `État final · image ${Math.max(1, frames.length)}`, pixels: cropReturn(after, box, 1) }];
-    findings.push({ observation: `À distance de l’acteur, le motif de couleur ${color} passe dans la case voisine. Un motif apparaît derrière lui.`,
-      hypothesis: 'La case occupée pourrait commander le motif distant, qui agirait comme un poussoir.', evidence });
+    const evidence = [{ label: 'Before', pixels: cropReturn(before, box, 1) },
+      ...intermediate.slice(0, 3).map(index => ({ label: `Animation frame ${index + 1}`, pixels: cropReturn(frames[index]!, box, 1) })),
+      { label: `Settled frame ${Math.max(1, frames.length)}`, pixels: cropReturn(after, box, 1) }];
+    const pusher = named(dominantColor(origin.current, [...new Set(origin.previous)]), 'pusher candidate');
+    const piece = named(color, 'piece');
+    const surface = named(dominantColor(destination.previous), 'surface');
+    const transferProof = findings.length;
+    findings.push({ observation: `Away from the actor, the ${piece} moves into a neighboring cell. A pattern appears behind it.`,
+      hypothesis: 'The occupied mark may activate the distant pattern, which may act as a pusher.', evidence });
+    mechanisms.push({ from: switchName, to: pusher, relation: 'Occupying the switch candidate may activate the distant pusher.', status: 'Hypothesis', proof: transferProof },
+      { from: pusher, to: piece, relation: 'The animation shows both changes together. The new pattern may push the piece.', status: 'Hypothesis', proof: transferProof },
+      { from: piece, to: surface, relation: 'The piece moves onto the neighboring surface.', status: 'Observed', proof: transferProof });
     if (destination.current.some(pixel => !destination.previous.includes(pixel) && !origin.previous.includes(pixel))) {
       transformed.push(destination);
-      findings.push({ observation: 'Le motif déplacé change d’apparence sur la surface d’arrivée.',
-        hypothesis: 'La transformation pourrait lui donner une nouvelle fonction, par exemple celle d’un appui.', evidence: evidence.slice(-2) });
+      const proof = findings.length;
+      findings.push({ observation: 'The moved piece changes appearance on the destination surface.',
+        hypothesis: 'The transformed piece may serve a new function, such as providing a foothold.', evidence: evidence.slice(-2) });
+      mechanisms.push({ from: surface, to: 'transformed piece', relation: 'The appearance changes on arrival. The surface may cause the transformation.', status: 'Hypothesis', proof },
+        { from: 'Transformed piece', to: 'actor foothold', relation: 'The actor may be able to stand on the changed cell.', status: 'Hypothesis', proof });
     }
   }
 
@@ -112,8 +202,12 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     if (!steps) continue;
     const unlocksAccess = neighbours(tile.point).some(({ tile: adjacent }) => adjacent && !reach.has(key(adjacent.point))
       && adjacent.current.every(color => color === floor));
-    trials.push({ kind: 'test_crossing', objective: 'Vérifier si la pièce transformée sert d’appui',
-      question: 'L’acteur peut-il se tenir sur la case transformée ? Cela donnerait un point d’appui vers la zone au-delà.',
+    const support = mechanisms.find(item => item.to === 'actor foothold');
+    if (unlocksAccess && support) mechanisms.push({ from: 'Actor foothold', to: 'separate area',
+      relation: 'Standing on the transformed cell could connect the current floor to a separate area. Test the onward move.',
+      status: 'Hypothesis', proof: support.proof });
+    trials.push({ kind: 'test_crossing', objective: 'Test whether the transformed piece provides a foothold',
+      question: 'Can the actor stand on the transformed cell? It could provide access to the area beyond.',
       unlocksAccess, evidence: 'recorded_change', steps, target: tile.box });
   }
   if (allowed.includes('ACTION6')) {
@@ -121,8 +215,8 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
       const tile = tiles.get(key(position([motif.position[0], motif.position[1], 0, 0])));
       if (!tile || !same(tile.previous, tile.current)) continue;
       const point: NativePoint = [tile.box[0] + Math.floor(w / 2), tile.box[1] + Math.floor(h / 2)];
-      trials.push({ kind: 'test_control_transfer', objective: 'Vérifier si le sprite semblable peut être sélectionné',
-        question: 'Le repère de contrôle se transfère-t-il à ce sprite ? Cela permettrait de tester d’autres capacités.',
+      trials.push({ kind: 'test_control_transfer', objective: 'Test whether the similar sprite can be selected',
+        question: 'Does the control highlight transfer to this sprite? That would make its abilities testable.',
         unlocksAccess: false, evidence: 'similar_sprite', steps: [{ action: 'ACTION6', position: tile.box }], target: tile.box, point });
     }
   }
@@ -132,8 +226,8 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     if (color === undefined || color === floor || !tile.current.every(pixel => pixel === color)) continue;
     const steps = approach(tile);
     if (!steps || (surfaceTrials.get(color)?.steps.length ?? Infinity) <= steps.length) continue;
-    surfaceTrials.set(color, { kind: 'test_surface', objective: `Vérifier si la surface de couleur ${color} est traversable`,
-      question: 'L’acteur entre-t-il sur cette surface, reste-t-il en place ou déclenche-t-il un effet ?',
+    surfaceTrials.set(color, { kind: 'test_surface', objective: `Test whether the ${colorName(color, palette)} surface is traversable`,
+      question: 'Does the actor enter the surface, stay in place, or trigger an effect?',
       unlocksAccess: false, evidence: 'visible_surface', steps, target: tile.box });
   }
   trials.push(...surfaceTrials.values());
@@ -142,8 +236,8 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     const steps = approach(origin);
     if (!steps || knownTargets.has(key(origin.point))) continue;
     knownTargets.add(key(origin.point));
-    trials.push({ kind: 'test_mark', objective: 'Vérifier l’effet du contact avec le motif apparu derrière la pièce',
-      question: 'Le motif bloque-t-il le passage ou réagit-il quand l’acteur s’en approche ?',
+    trials.push({ kind: 'test_mark', objective: 'Test contact with the pattern that appeared behind the piece',
+      question: 'Does the pattern block entry or react when the actor approaches?',
       unlocksAccess: false, evidence: 'visible_surface', steps, target: origin.box });
   }
   const evidenceRank = { recorded_change: 2, similar_sprite: 1, visible_surface: 0 };
@@ -155,25 +249,20 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     const constrained = [...tiles.values()].filter(tile => same(tile.current, origin.previous)
       && neighbours(tile.point).some(({ tile: adjacent }) => adjacent?.current.every(color => color === wall)));
     if (constrained.length < 2) continue;
-    findings.push({ observation: `${constrained.length} motifs de même forme que la pièce déplacée longent la surface supposée bloquante.`,
-      hypothesis: 'Si cette surface bloque et que la poussée est la seule capacité, leur sortie peut être contrainte. Tester la traction ou un déclencheur à distance.',
-      evidence: constrained.map(tile => ({ label: `Motif près de la bordure (${tile.point.join(', ')})`, pixels: cropReturn(after, tile.box, 1) })) });
+    const proof = findings.length;
+    findings.push({ observation: `${constrained.length} pieces of the same shape border the suspected obstacle.`,
+      hypothesis: 'If the surface is a wall, pushing alone may leave the pieces stuck. Pulling and remote activation are candidates to test.',
+      evidence: constrained.map(tile => ({ label: `Piece near border (${tile.point.join(', ')})`, pixels: cropReturn(after, tile.box, 1) })) });
+    mechanisms.push({ from: named(wall, 'suspected wall'), to: 'pieces near the border',
+      relation: 'The boundary may constrain pushes. A pull or remote trigger could release the pieces.', status: 'Hypothesis', proof });
   }
 
-  const markedPairs = new Map<string, Tile[]>();
-  for (const tile of tiles.values()) {
-    const paint = tile.current[0];
-    const interior = Math.floor(tile.current.length / 2);
-    if (paint === floor || tile.current[interior] !== floor || quantity(tile.current, paint!) !== tile.current.length - 1) continue;
-    const fingerprint = tile.current.join(',');
-    markedPairs.set(fingerprint, [...(markedPairs.get(fingerprint) ?? []), tile]);
+  for (const destination of outlinedDestinations(tiles.values(), floor, actor, palette)) {
+    const { label, distances, boxes } = destination;
+    destinations.push({ ...destination, proof: findings.length });
+    findings.push({ observation: `Two matching ${label} are ${distances.join(' and ')} cells away by grid distance.`,
+      hypothesis: 'Possible level destinations. Verify access and whether occupation advances the game.',
+      evidence: boxes.map(box => ({ label: `Outline (${position(box).join(', ')})`, pixels: cropReturn(after, box, 1) })) });
   }
-  for (const matches of markedPairs.values()) {
-    if (matches.length !== 2 || matches.some(tile => reach.has(key(tile.point)))) continue;
-    const distances = matches.map(({ point }) => Math.abs(point[0] - actor[0]) + Math.abs(point[1] - actor[1]));
-    findings.push({ observation: `Deux contours identiques se trouvent à ${distances.join(' et ')} cases en distance de grille.`,
-      hypothesis: 'Destinations possibles du niveau. Il reste à établir un accès et un lien avec la progression officielle.',
-      evidence: matches.map(tile => ({ label: `Contour (${tile.point.join(', ')})`, pixels: cropReturn(after, tile.box, 1) })) });
-  }
-  return { findings, trials, currentActor: contact.target, actorMarks };
+  return { findings, mechanisms, destinations, trials, currentActor: contact.target, actorMarks };
 }

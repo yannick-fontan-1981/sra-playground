@@ -130,6 +130,10 @@
 .sic-discovery-list>li{padding:8px 10px;border:1px solid var(--control-border)}
 .sic-discovery-list>li p{margin:0 0 5px}
 [data-sic-contact-discoveries]>details{margin:6px 0}
+.sic-plan-journey{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:6px 0;padding:0}
+.sic-plan-journey li{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--control-border);border-radius:6px;color:var(--subtle);font-size:18px}
+.sic-plan-journey li[data-step-status="Done"]{color:var(--ink);background:var(--surface-raised,#232321)}
+.sic-plan-journey li[aria-current="step"]{color:var(--ink);border:2px solid currentColor}
 [data-sic-space-frames] canvas{height:64px}
 .sic-animation-player{margin:10px 0}
 .sic-animation-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
