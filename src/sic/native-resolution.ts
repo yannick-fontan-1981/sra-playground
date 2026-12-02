@@ -170,6 +170,8 @@ export interface NativeResolution {
   readonly family: string | null;
   readonly proposalKind: string | null;
   readonly question: string | null;
+  readonly frameContact?: { readonly actor: NativeBox; readonly target: NativeBox; readonly highlight: number;
+    readonly targetColors: readonly number[]; readonly distance: number; readonly action: string; readonly alternatives: readonly string[] };
   readonly objective: string | null;
   readonly objectiveSource: 'native' | 'question' | 'unpublished' | null;
   readonly strategyObjective?: StrategyObjective;
@@ -474,6 +476,14 @@ export function readNativeResolution(agent: {
   const subjects: NativeResolution['subjects'][number][] = [];
   const bounds = (value: unknown): NativeBox | null => Array.isArray(value) && value.length === 4
     && value.every(Number.isSafeInteger) ? [value[0], value[1], value[2], value[3]] : null;
+  const contact = record(proposal?.frameContactTrial);
+  const contactActor = bounds(contact?.actor), contactTarget = bounds(contact?.target);
+  const contactAction = actions[label(contact?.actionRef) ?? ''];
+  const highlight = natural(contact?.highlight), distance = natural(contact?.distance);
+  const frameContact = contactActor && contactTarget && contactAction && highlight !== null && distance !== null
+    && Array.isArray(contact?.targetColors) && contact.targetColors.every(Number.isSafeInteger)
+    && Array.isArray(contact.alternatives) && contact.alternatives.every(value => typeof value === 'string')
+    ? { actor: contactActor, target: contactTarget, highlight, distance, action: contactAction, targetColors: contact.targetColors, alternatives: contact.alternatives } : undefined;
   if (Array.isArray(pair?.sites)) for (const [index, site] of pair.sites.slice(0, 2).entries()) {
     const box = bounds(site);
     if (box) subjects.push({ label: `Pattern compared by the engine ${index + 1}`, box });
@@ -1715,7 +1725,7 @@ export function readNativeResolution(agent: {
     return id ? [{ id, role: label(value?.role), observed: typeof value?.observed === 'boolean' ? value.observed : null }] : [];
   }) : [];
   return { family, pending: pending && !!proposal,
-    proposalKind: label(proposal?.kind), question,
+    proposalKind: label(proposal?.kind), question, ...(frameContact ? { frameContact } : {}),
     objective: nativeObjective ?? (objectiveSource === 'question' ? question : null), objectiveSource,
     strategyObjective,
     situationCard,

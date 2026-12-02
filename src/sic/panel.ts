@@ -1,6 +1,7 @@
 import type { AgentAction } from '../runtime/contracts.ts';
 import type { NativeClickReturn } from '../logos-engine/v6-native-click-return.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { SpaceReturn } from './space-return.ts';
 import type { StckRankTrial } from './stck-stack.ts';
 import stckCardComparisons from './stck-card-comparison.json';
@@ -1067,6 +1068,7 @@ function renderDiscoveryPerspectives(panel: HTMLElement, view: ShadowView | null
       : 'No current native condition retained.',
   ]);
   const plan = panel.querySelector('[data-sic-plan-body]')!;
+  if (board && native?.pending && native.frameContact) renderFrameContactTrial(plan, native.frameContact, board.frame, palette);
   const objective = describePlanObjective(planSource);
   if (objective) {
     const line = document.createElement('p');
@@ -1188,9 +1190,33 @@ function renderDiscoveryPerspectives(panel: HTMLElement, view: ShadowView | null
   }
 }
 
+function renderFrameContactTrial(container: Element, trial: NonNullable<NativeResolution['frameContact']>,
+  frame: NativeRows, palette: readonly string[]): void {
+  const detail = document.createElement('section');
+  detail.className = 'sic-card';
+  detail.dataset.sicFrameContact = '';
+  const heading = document.createElement('h4');
+  heading.textContent = 'Contact experiment';
+  const facts = document.createElement('ol');
+  for (const text of [
+    `Suspected active actor. Its highlight (color ${trial.highlight}, ${palette[trial.highlight] ?? 'unknown'}) is the brightest among similar silhouettes.`,
+    `Nearest marked object. It is ${trial.distance} cell away in the ${trial.action} direction (color ${trial.targetColors.join(', ')}).`,
+    `Prepared action · ${trial.action}. Compare the actor and object positions in the next frame.`,
+  ]) {
+    const item = document.createElement('li');
+    item.textContent = text;
+    facts.append(item);
+  }
+  const alternatives = document.createElement('p');
+  alternatives.textContent = `Possible returns · ${trial.alternatives.join(' · ')}`;
+  detail.append(heading, renderFrames([['Suspected active actor', cropReturn(frame, trial.actor, 1)],
+    ['Nearest marked object', cropReturn(frame, trial.target, 1)]], palette), facts, alternatives);
+  container.append(detail);
+}
+
 function renderObjectives(panel: HTMLElement, progress: string, board: GameObservation | null,
   current: Pick<NativeResolution, 'objective' | 'objectiveSource' | 'question' | 'recoveryDecision' | 'frontierStrategy' | 'viewStrategy' | 'informationStrategy'>
-    & Partial<Pick<NativeResolution, 'context' | 'strategyObjective'>> | null | undefined,
+    & Partial<Pick<NativeResolution, 'context' | 'strategyObjective' | 'frameContact' | 'pending'>> | null | undefined,
   entries: readonly PursuedObjective[], timeline: ReturnType<typeof strategyTimeline>, openNeed: ShadowView['openNeed'],
   evidence: { reviews: NonNullable<ShadowView['victoryReviews']>; returns: readonly DirectionalReturn[]; palette: readonly string[] }): void {
   const paragraph = (value: string) => { const p = document.createElement('p'); p.textContent = value; return p; };
@@ -1207,6 +1233,7 @@ function renderObjectives(panel: HTMLElement, progress: string, board: GameObser
   if (!openNeed && current?.objectiveSource === 'native' && current.question) {
     active.append(paragraph(`Immediate aim: ${nativeLabel(current.question).replace(/[.!?]$/, '')}.`));
   }
+  if (board && current?.pending && current.frameContact) renderFrameContactTrial(active, current.frameContact, board.frame, evidence.palette);
   if (!openNeed && current?.strategyObjective) {
     active.append(paragraph(`Strategy that set this objective: ${nativeLabel(current.recoveryDecision?.strategy ?? current.frontierStrategy?.title
       ?? current.viewStrategy?.title ?? current.informationStrategy?.title ?? current.strategyObjective.strategy)}.`));

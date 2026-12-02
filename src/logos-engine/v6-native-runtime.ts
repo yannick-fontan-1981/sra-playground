@@ -105,6 +105,7 @@ import { animationContactId, createSicAnimationContact, currentRegulatedTrial, l
 import { coordinateObservedMotionId, createSicReflectedPlacement } from '../sic/reflected-placement.ts';
 import { createSicMaterialAssembly, learnMaterialAssemblyId } from '../sic/material-assembly.ts';
 import { createSicVerifyCoupledRoute } from '../sic/coupled-motion.ts';
+import { createFrameContactTrial } from '../sic/frame-contact-trial.ts';
 import { createSicVerifyConnectedRoute, learnConnectedRouteId } from '../sic/material-route.ts';
 import { createSicVerifyInventoryTransfer, learnInventoryTransferId } from '../sic/inventory-access.ts';
 import { createSicVerifyRemoteReplay, learnRemoteReplayId } from '../sic/replay-access.ts';
@@ -2920,7 +2921,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(manifest)));
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
     return new NativeV6Runtime({ sourceDigest, groups, families: [
-      createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery), createCursorRoleMemory(), createObservedActorComposition(),
+      createFrameContactTrial(), createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery), createCursorRoleMemory(), createObservedActorComposition(),
       createSicFieldRepair(symmetry), createSicVerifyContactOrder(policy, recovery), createSicVerifyContactOrder(policy, recovery, learnContactOrderId), createSicSupportTransfer(support), createSicLearnSupportMoves(), createSicLearnSupportMoves(learnObservedSupportsId),
       createSicVerifyParallelSymbolPrefixes(), createSicPeriodicProfileAlignment(),
       createSicLearnGridAccess(), createSicMoveMaskedPieces(learnSelectedAccessId), createSicTranslateCoupledPieces(learnContactAccessId),

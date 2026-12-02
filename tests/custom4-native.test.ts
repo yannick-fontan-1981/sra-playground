@@ -45,6 +45,7 @@ import ss09Witnesses from '../experiments/sinking-star-ss09/tests/witnesses.json
 import ss09Failures from '../experiments/sinking-star-ss09/tests/failures.json' with { type: 'json' };
 import { createSs10Backend } from '../src/games/sinking-star-ss10.ts';
 import { proposeFrameRoles } from '../src/sic/frame-role-hypotheses.ts';
+import { findFrameContactTrial } from '../src/sic/frame-contact-trial.ts';
 import { DuoPuzzleSession as WarehouseDuoSession, compileLevel as compileWarehouseLevel } from '../experiments/sinking-star-ss10/src/core.ts';
 import { SS10_LEVELS } from '../experiments/sinking-star-ss10/src/levels.ts';
 import { heroSelection as warehouseHeroSelection, lessonIds as warehouseLessonIds, observeLesson as observeWarehouseLesson, visibleHeroes as visibleWarehouseHeroes, type WarehouseLesson } from '../experiments/sinking-star-ss10/src/tutorial.ts';
@@ -1195,6 +1196,12 @@ test('SS10 proposes roles on the opening frame and follows the visual selection 
   assert.ok(frame?.selectable.some(motif => motif.position.join() === '11,44'));
   assert.deepEqual(frame?.cursor?.motif.position, [11, 35]);
   assert.equal(frame?.cursor?.highlight, 0);
+  const trial = findFrameContactTrial(opening.frame, opening.palette!, ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4']);
+  assert.equal(trial?.actionRef, 'ACTION1');
+  assert.deepEqual(trial?.actor, [11, 35, 13, 37]);
+  assert.deepEqual(trial?.target, [11, 32, 13, 34]);
+  assert.deepEqual(trial?.targetColors, [7]);
+  assert.equal(findFrameContactTrial(opening.frame, opening.palette!, ['ACTION2', 'ACTION3']), null);
 
   const selected = await dispatcher.dispatch({ type: 'action', actionId: 6, data: { x: 12, y: 45 } });
   const next = proposeFrameRoles(selected.frame, selected.palette!, selected.enginePerceptions?.grid);

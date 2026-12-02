@@ -1778,6 +1778,7 @@ app.innerHTML = `
               <div class="agent-run-controls">
                 <button id="agent-run" type="button" class="primary-button">Run to next level</button>
                 <button id="agent-batch" type="button" class="secondary-button">Run 16 actions</button>
+                <button id="agent-prepare" type="button" class="secondary-button" data-sic-prepare>Prepare next action</button>
                 <button id="agent-step" type="button" class="secondary-button">One action</button>
                 <button id="agent-reset-level" type="button" class="secondary-button" hidden>Reset level</button>
                 <button id="agent-pause" type="button" class="secondary-button agent-pause-wide" disabled>Pause</button>
@@ -1973,6 +1974,7 @@ app.innerHTML = `
           <div id="sic-objectives" role="tabpanel" aria-labelledby="sic-objectives-tab" tabindex="0" hidden>
             <section class="sic-card">
               <h4>What to achieve</h4><p data-sic-objective-progress></p>
+              <button type="button" class="secondary-button" data-sic-prepare>Prepare next action</button>
               <div class="sic-tabs sic-subtabs" role="tablist" aria-label="Objectives by time" data-sic-tabs>
                 <button type="button" id="sic-past-tab" role="tab" aria-selected="false" aria-controls="sic-past" tabindex="-1">Past</button>
                 <button type="button" id="sic-present-tab" role="tab" aria-selected="true" aria-controls="sic-present">Present</button>
@@ -1987,6 +1989,7 @@ app.innerHTML = `
           <div id="sic-plans" role="tabpanel" aria-labelledby="sic-plans-tab" tabindex="0" hidden>
             <section class="sic-card"><h4>What to do next</h4>
               <dl><dt>Next action from V6</dt><dd data-sic-plan-next>No pending action to show.</dd></dl>
+              <button type="button" class="secondary-button" data-sic-prepare>Prepare next action</button>
               <div data-sic-plan-body></div>
             </section>
           </div>
@@ -2351,6 +2354,10 @@ function updateAgentInterface(): void {
   const planning = element<HTMLSelectElement>('#agent-planning');
   planning.disabled = Boolean(state?.busy) || busy || loading;
   const reviewing = Boolean(contradictionReview);
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-sic-prepare]')) {
+    button.disabled = reviewing || !ready() || terminal || !grounded || needsRestart || Boolean(state?.busy || state?.pendingAction)
+      || (mode === 'agent' && !(state?.canStep ?? true));
+  }
   element<HTMLButtonElement>('#agent-step').disabled = reviewing || !available || !(state?.canStep ?? true);
   element<HTMLButtonElement>('#agent-run').disabled = reviewing || !available || !(state?.canRun ?? true);
   element<HTMLButtonElement>('#agent-batch').disabled = reviewing || !available || !(state?.canRun ?? true);
@@ -2975,6 +2982,13 @@ element('#manual-tab').addEventListener('click', () => setMode('manual'));
 element('#agent-tab').addEventListener('click', () => setMode('agent'));
 element('#return-manual').addEventListener('click', () => { setMode('manual'); focusCanvas(); });
 element('#agent-step').addEventListener('click', () => { if (!contradictionReview) void agent.step(); });
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-sic-prepare]')) {
+  button.addEventListener('click', () => {
+    if (contradictionReview) return;
+    setMode('agent');
+    void agent.prepare();
+  });
+}
 element('#agent-planning').addEventListener('change', () => {
   agent.invalidate('Planning selection changed. Start a new reasoning session on the current board.');
 });

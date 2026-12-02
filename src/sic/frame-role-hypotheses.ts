@@ -1,5 +1,6 @@
 import type { GameEnginePerceptions } from '../runtime/browser-games.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 
 interface Motif {
   readonly position: NativePoint;
@@ -9,6 +10,26 @@ interface Motif {
 }
 
 interface ColorEvidence { readonly color: number; readonly count: number }
+
+/** Measure the pitch shared by large interior surfaces with aligned edges. */
+export function inferFrameRoleGrid(frame: NativeRows): GameEnginePerceptions['grid'] {
+  const width = frame[0]?.length ?? 0, height = frame.length;
+  if (!width || !height) return;
+  const surfaces = geometricComponents(frame).filter(({ bbox: [l, t, r, b], area }) =>
+    l > 0 && t > 0 && r < width - 1 && b < height - 1 && area * 20 >= width * height);
+  if (surfaces.length < 2 || new Set(surfaces.map(surface => surface.color)).size < 2) return;
+  const [left, top] = surfaces[0]!.bbox;
+  const offsets = surfaces.flatMap(({ bbox: [l, t, r, b] }) => [r - l + 1, b - t + 1, Math.abs(l - left), Math.abs(t - top)]);
+  function gcd(a: number, b: number): number {
+    return b === 0 ? a : gcd(b, a % b);
+  }
+  const pitch = offsets.reduce(gcd, 0);
+  if (pitch < 2) return;
+  const x = left % pitch, y = top % pitch;
+  if ((width - 2 * x) % pitch || (height - 2 * y) % pitch) return;
+  return { originXPx: x, originYPx: y, columns: (width - 2 * x) / pitch, rows: (height - 2 * y) / pitch,
+    cellWidthPx: pitch, cellHeightPx: pitch };
+}
 
 export interface FrameRoleHypotheses {
   readonly floor: ColorEvidence | undefined;

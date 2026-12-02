@@ -215,6 +215,7 @@ export class BrowserV6Agent {
   }
 
   step(): Promise<void> { return this.start(1); }
+  prepare(): Promise<void> { return this.start(0); }
   run(maxActions = 16): Promise<void> {
     if (!Number.isSafeInteger(maxActions) || maxActions < 1 || maxActions > V6_MAX_RUN_ACTIONS) return Promise.reject(new RangeError(`A V6 run contains 1–${V6_MAX_RUN_ACTIONS} actions.`));
     return this.start(maxActions);
@@ -329,11 +330,12 @@ export class BrowserV6Agent {
     let applied = 0;
     try {
       if (!await this.initialize(epoch)) return;
-      while (applied < maxActions && !this.stopRequested && this.stillCurrent(epoch)) {
+      while ((maxActions === 0 || applied < maxActions) && !this.stopRequested && this.stillCurrent(epoch)) {
         const expected = this.observed;
         const sessionId = this.sessionId;
         if (!expected || !sessionId || !this.pending) throw new V6AgentError('invalid', 'The native V6 transfer has no current state.');
         if (this.pending.kind === 'stopped') {
+          if (maxActions === 0) { this.state('paused', 'No next action is ready for inspection.'); return; }
           if (this.canRecoverLevel(this.pending.reason)) {
             if (await this.acquireRecovery(epoch)) continue;
             break;
@@ -353,6 +355,7 @@ export class BrowserV6Agent {
         if (!this.stillCurrent(epoch)) return;
         if (this.stopRequested) break;
         this.assertFresh(expected, epoch);
+        if (maxActions === 0) { this.state('paused', 'Next action prepared. Inspect its objective and plan, then choose One action to apply it.'); return; }
         this.phase = 'acting'; this.state('acting', action.id === 6 ? `Applying ACTION6 at (${action.data.x}, ${action.data.y})…` : `Applying ACTION${action.id} to the native game…`);
         if (this.stopRequested) break;
         // Last freshness check and native dispatch share a synchronous turn.
