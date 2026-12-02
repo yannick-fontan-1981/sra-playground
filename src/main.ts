@@ -1814,6 +1814,8 @@ app.innerHTML = `
             <div class="sic-card">
               <h4>Current board</h4>
               <dl>
+                <dt data-sic-frame-size-label hidden>Frame size</dt><dd data-sic-frame-size hidden></dd>
+                <dt data-sic-grid-label hidden>Grid geometry · game engine</dt><dd data-sic-grid hidden></dd>
                 <dt>Available commands</dt><dd data-sic-commands>Waiting for the board.</dd>
                 <dt>Next action from V6</dt><dd data-sic-next>No pending action to show.</dd>
                 <dt>Latest V6 check</dt><dd data-sic-return>No checked return for this board.</dd>

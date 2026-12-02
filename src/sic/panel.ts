@@ -872,12 +872,22 @@ function renderGameInformation(panel: HTMLElement, stck: boolean, ranks: readonl
   model.append(observations);
 }
 
-function renderBoardAndDirection(panel: HTMLElement, board: NativeRows | null, palette: readonly string[],
+function renderBoardAndDirection(panel: HTMLElement, observation: GameObservation | null, palette: readonly string[],
   needsRestart: boolean, returns: readonly DirectionalReturn[]): void {
+  const board = observation?.frame;
+  const grid = observation?.enginePerceptions?.grid;
+  const size = panel.querySelector<HTMLElement>('[data-sic-frame-size]')!;
+  const geometry = panel.querySelector<HTMLElement>('[data-sic-grid]')!;
+  panel.querySelector<HTMLElement>('[data-sic-frame-size-label]')!.hidden = size.hidden = !board?.[0]?.length;
+  panel.querySelector<HTMLElement>('[data-sic-grid-label]')!.hidden = geometry.hidden = !grid;
+  size.textContent = board?.[0]?.length ? `${board[0].length} × ${board.length} px` : '';
+  geometry.textContent = grid
+    ? `${grid.columns} × ${grid.rows} cells · ${grid.cellWidthPx} × ${grid.cellHeightPx} px per cell · Origin (${grid.originXPx}, ${grid.originYPx})`
+    : '';
   panel.querySelector('[data-sic-perception-scope]')!.textContent = needsRestart
     ? 'To collect agent returns, restart the native agent at level 1. You can inspect manual returns at this level.'
     : board ? 'Public board. Command meanings are verified separately.' : '';
-  panel.querySelector('[data-sic-board-preview]')!.replaceChildren(renderFrames([['Settled board', board]], palette));
+  panel.querySelector('[data-sic-board-preview]')!.replaceChildren(renderFrames([['Settled board', board ?? null]], palette));
   const section = panel.querySelector<HTMLElement>('[data-sic-latest-direction]')!;
   const effect = panel.querySelector<HTMLElement>('[data-sic-direction-effect]')!;
   section.hidden = effect.hidden = returns.length === 0;
@@ -2061,7 +2071,7 @@ export function renderSicPanel(panel: HTMLElement, view: ShadowView | null, pale
   renderClickComparisons(panel, view?.clickEvidence ?? null, palette);
   renderSpaceReturns(panel, space, palette, view?.gameCode === 'STCK');
   const groups = summarizeDirections(returns);
-  renderBoardAndDirection(panel, board?.frame ?? null, palette, needsRestart, returns);
+  renderBoardAndDirection(panel, board, palette, needsRestart, returns);
   renderDiscoveryPerspectives(panel, view, board, mode, returns, groups, palette, objectives);
   renderGameInformation(panel, view?.gameCode === 'STCK', ranks, view, groups, returns);
   renderMechanisms(panel, groups, returns, palette);

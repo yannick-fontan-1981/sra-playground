@@ -30,8 +30,13 @@ export interface Observation {
   gameCode:string;frame:number[][];frames:number[][][];frameDurationsMs?:number[];
   state:'NOT_FINISHED'|'WIN'|'GAME_OVER';availableActionIds:number[];canUndo:boolean;canSelectLevel:boolean;
   level:number;levelCount:number;levelsCompleted:number;defaultFps:number;palette:string[];
+  enginePerceptions:typeof enginePerceptions;
 }
 export const GRID=Object.freeze({cells:20,cellPx:3,originPx:2,canvasPx:64});
+const enginePerceptions=Object.freeze({grid:Object.freeze({
+  columns:GRID.cells,rows:GRID.cells,cellWidthPx:GRID.cellPx,cellHeightPx:GRID.cellPx,
+  originXPx:GRID.originPx,originYPx:GRID.originPx,
+})});
 export const PALETTE:readonly string[]=Object.freeze(['#ffffff','#cccccc','#999999','#777777','#333333','#000000','#e03bca','#f5a9c8','#ef4141','#2765d3','#43d9eb','#ffe14a','#f59e29','#8b5a2b','#50b848','#9e6bdb']);
 export const VECTORS:Readonly<Record<Direction,Point>>=Object.freeze({N:{x:0,y:-1},S:{x:0,y:1},W:{x:-1,y:0},E:{x:1,y:0}});
 const directionIds:Readonly<Record<number,Direction>>={1:'N',2:'S',3:'W',4:'E'};
@@ -39,11 +44,14 @@ const mirrorDigits:Readonly<Record<string,MirrorFacing>>={'1':'NE','2':'SE','3':
 export const equal=(a:Point,b:Point):boolean=>a.x===b.x&&a.y===b.y;
 export const contains=(ps:readonly Point[],p:Point):boolean=>ps.some(q=>equal(q,p));
 export const offset=(p:Point,d:Direction):Point=>({x:p.x+VECTORS[d].x,y:p.y+VECTORS[d].y});
-export const inside=(p:Point):boolean=>Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.y>=0&&p.x<20&&p.y<20;
-export const terrainAt=(w:World,p:Point):string=>inside(p)?w.terrain[p.y*20+p.x]!:'#';
+export const inside=(p:Point):boolean=>Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.y>=0&&p.x<GRID.cells&&p.y<GRID.cells;
+export const terrainAt=(w:World,p:Point):string=>inside(p)?w.terrain[p.y*GRID.cells+p.x]!:'#';
 export const supported=(w:World,s:State,p:Point):boolean=>terrainAt(w,p)==='.'||contains(s.supports,p)||w.platforms.some((a,i)=>equal(a.at,p)&&platformActive(w,s,i));
-export const cellToPixel=(p:Point):Point=>({x:2+p.x*3,y:2+p.y*3});
-export const pixelToCell=(x:number,y:number):Point|null=>Number.isInteger(x)&&Number.isInteger(y)&&x>=2&&x<62&&y>=2&&y<62?{x:Math.floor((x-2)/3),y:Math.floor((y-2)/3)}:null;
+const gridEndPx=GRID.originPx+GRID.cells*GRID.cellPx;
+export const cellToPixel=(p:Point):Point=>({x:GRID.originPx+p.x*GRID.cellPx,y:GRID.originPx+p.y*GRID.cellPx});
+export const pixelToCell=(x:number,y:number):Point|null=>Number.isInteger(x)&&Number.isInteger(y)
+  &&x>=GRID.originPx&&x<gridEndPx&&y>=GRID.originPx&&y<gridEndPx
+  ?{x:Math.floor((x-GRID.originPx)/GRID.cellPx),y:Math.floor((y-GRID.originPx)/GRID.cellPx)}:null;
 const heroAt=(s:State,p:Point):boolean=>s.heroes.some(h=>!h.dead&&equal(h.at,p));
 const weighted=(s:State,p:Point):boolean=>heroAt(s,p)||contains(s.stones,p)||contains(s.monsters,p)||s.mirrors.some(m=>equal(m.at,p));
 export const doorsOpen=(w:World,s:State):boolean=>w.buttons.length>0&&w.buttons.every(p=>weighted(s,p));
@@ -332,8 +340,8 @@ function mirrorSprite(f:MirrorFacing):Sprite {
   }return spr;
 }
 function renderScene(w:World,s:State,stones:readonly Point[]=s.stones,monsters:readonly Point[]=s.monsters,heroes:readonly Hero[]=s.heroes,mirrors:readonly MirrorSpec[]=s.mirrors,preview=false):number[][] {
-  const f=Array.from({length:64},()=>Array<number>(64).fill(4));
-  for(let y=0;y<20;y++)for(let x=0;x<20;x++){const t=terrainAt(w,{x,y}),c=t==='#'?4:t==='~'?9:3;stamp(f,{x,y},[[c,c,c],[c,c,c],[c,c,c]]);}
+  const f=Array.from({length:GRID.canvasPx},()=>Array<number>(GRID.canvasPx).fill(4));
+  for(let y=0;y<GRID.cells;y++)for(let x=0;x<GRID.cells;x++){const t=terrainAt(w,{x,y}),c=t==='#'?4:t==='~'?9:3;stamp(f,{x,y},[[c,c,c],[c,c,c],[c,c,c]]);}
   w.platforms.forEach((p,i)=>stamp(f,p.at,platformSprite(platformActive(w,s,i),circuitColor(w,p.circuit))));
   for(const p of s.supports)stamp(f,p,supportSprite);
   for(const p of w.buttons){stamp(f,p,cross(7));const c=w.circuits.find(c=>contains(c.buttons,p));if(c)stamp(f,p,[[null,null,null],[null,circuitColor(w,c.id),null],[null,null,null]]);}
@@ -426,7 +434,7 @@ export class DuoPuzzleSession {
     this.worlds=worlds;this.gameCode=gameCode;this.state=starts[0]!;
   }
   observe():Observation {
-    const frame=renderWorld(this.worlds[this.index]!,this.state);return {gameCode:this.gameCode,frame,frames:[frame],state:this.completed.size===this.worlds.length?'WIN':this.state.dead?'GAME_OVER':'NOT_FINISHED',availableActionIds:[1,2,3,4,5,6],canUndo:this.history.length>0,canSelectLevel:true,level:this.index+1,levelCount:this.worlds.length,levelsCompleted:this.completed.size,defaultFps:10,palette:[...PALETTE]};
+    const frame=renderWorld(this.worlds[this.index]!,this.state);return {gameCode:this.gameCode,frame,frames:[frame],state:this.completed.size===this.worlds.length?'WIN':this.state.dead?'GAME_OVER':'NOT_FINISHED',availableActionIds:[1,2,3,4,5,6],canUndo:this.history.length>0,canSelectLevel:true,level:this.index+1,levelCount:this.worlds.length,levelsCompleted:this.completed.size,defaultFps:10,palette:[...PALETTE],enginePerceptions};
   }
   action(actionId:number,data?:Point):Observation {
     const world=this.worlds[this.index]!,before=this.state,detail=stepDetailed(world,before,actionId,data),next=detail.state;

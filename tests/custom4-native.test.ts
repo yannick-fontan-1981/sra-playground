@@ -1192,6 +1192,9 @@ test('SS10 matches the laboratory in all eight rooms and records twelve tutorial
   let current = await dispatcher.dispatch({ type: 'load', code: ' ss10 ' });
   assert.deepEqual(current, await backend.dispatch({ type: 'load', code: 'SS10' }));
   assert.deepEqual(current, reference.observe());
+  assert.deepEqual(current.enginePerceptions, { grid: {
+    columns: 20, rows: 20, cellWidthPx: 3, cellHeightPx: 3, originXPx: 2, originYPx: 2,
+  } });
   const publicKeys = Object.keys(current);
   const pressWorld = compileWarehouseLevel(SS10_LEVELS[6]!);
   assert.deepEqual(Object.fromEntries(pressWorld.circuits.map(({ id, color }) => [id, color])), { presse: 0, pont: 14, sortie: 15 });
