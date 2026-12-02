@@ -1,8 +1,8 @@
-name: SIC active transfer on SS09 to SS25
+name: SIC causal composition transfer on SS10 to SS25
 
 on:
   push:
-    branches: [experiment/sic-ss08-recursive-access]
+    branches: [audit/sic-ss10-ss25-adec3f50]
     paths:
       - .github/workflows/sic-transfer-cohort.yml
       - src/sic/lit-route*.ts
@@ -22,11 +22,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: [SS09, SS10, SS11, SS12, SS13, SS14, SS15, SS16, SS17, SS18, SS19, SS20, SS21, SS22, SS23, SS24, SS25]
+        game: [SS10, SS11, SS12, SS13, SS14, SS15, SS16, SS17, SS18, SS19, SS20, SS21, SS22, SS23, SS24, SS25]
     env:
       GAME: ${{ matrix.game }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -45,6 +47,8 @@ jobs:
           const {GAME: game, RUNNER_TEMP, GITHUB_SHA: sha} = process.env;
           const row = JSON.parse(readFileSync(RUNNER_TEMP + '/run.jsonl', 'utf8').trim());
           assert.equal(git('HEAD'), sha);
+          assert.equal(git('HEAD:src'), 'cb71e16fef40cb89dbb987b74c6766bb9e641e47');
+          assert.equal(git('HEAD^'), 'adec3f501c85717919cd1dd833c60e3bc7538cc2');
           assert.equal(row.code, game);
           assert.equal(row.mode, 'sic');
           assert.equal(row.target, 8);
@@ -56,7 +60,9 @@ jobs:
           assert.ok(row.levelStats.every(level => level.budget.actions === 160 && level.budget.activeTimeMs === 180000));
           assert.equal(row.levels, row.levelStats.filter(level => level.won).length);
           writeFileSync('transfer/' + game + '.json', JSON.stringify({ game, sha, tree: git('HEAD:src'),
-            target: row.target, won: row.levels, actions: row.actions, reason: row.reason, trace: row.trace }) + '\n');
+            target: row.target, won: row.levels, actions: row.actions, reason: row.reason, trace: row.trace,
+            recoveries: row.recoveries, replayMs: row.levelStats.reduce((total, level) => total + level.ms, 0),
+            levels: row.levelStats.map(({level, won, actions, activeMs, prefixHash}) => ({level, won, actions, activeMs, prefixHash})) }) + '\n');
           NODE
       - uses: actions/upload-artifact@v4
         with:
@@ -77,17 +83,17 @@ jobs:
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-          const files = Array.from({length: 17}, (_, i) => 'SS' + String(i + 9).padStart(2, '0') + '.json');
+          const files = Array.from({length: 16}, (_, i) => 'SS' + String(i + 10).padStart(2, '0') + '.json');
           assert.deepEqual(readdirSync('transfer').sort(), files);
           const games = files.map(file => JSON.parse(readFileSync('transfer/' + file, 'utf8')));
           assert.ok(games.every((row,i) => row.game + '.json' === files[i] && row.sha === process.env.GITHUB_SHA
             && row.tree === games[0].tree && row.target === 8));
-          const report = { games, won: games.reduce((total, row) => total + row.won, 0), levels: 136 };
+          const report = { games, won: games.reduce((total, row) => total + row.won, 0), levels: 128 };
           writeFileSync('sic-transfer.json', JSON.stringify(report) + '\n');
           writeFileSync(process.env.GITHUB_STEP_SUMMARY, report.won + ' / ' + report.levels + ' levels\n');
           NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: sic-transfer-ss09-ss25
+          name: sic-transfer-ss10-ss25
           path: sic-transfer.json
           if-no-files-found: error
