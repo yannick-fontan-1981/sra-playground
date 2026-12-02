@@ -122,6 +122,10 @@
 .sic-observations dd{margin:0;overflow-wrap:anywhere}
 .sic-context-contrast{border-top:1px solid var(--line);padding-top:8px}
 .sic-sprites{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:8px 0}
+.sic-role-sprites{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;padding:0;margin:8px 0 0}
+.sic-role-sprites>li{min-width:0;padding:8px;border:1px solid var(--control-border)}
+.sic-role-sprites .sic-sprites{margin:0}
+.sic-role-sprites>li p{margin:5px 0 0}
 [data-sic-space-frames] canvas{height:64px}
 .sic-animation-player{margin:10px 0}
 .sic-animation-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}

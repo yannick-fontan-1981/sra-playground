@@ -265,8 +265,8 @@ app.innerHTML = `
                 <button type="button" class="utility-button" data-hero-slot="2" data-ss09-hero="bard" aria-pressed="false">Barde · 2</button>
               </div>
               <div id="ss10-role-controls" class="utility-controls native-hero-controls" role="group" aria-label="Sélection du personnage" lang="fr" hidden>
-                <button type="button" class="utility-button" data-hero-slot="1" data-ss10-hero="warrior" aria-pressed="false">Guerrier · 1</button>
-                <button type="button" class="utility-button" data-hero-slot="2" data-ss10-hero="thief" aria-pressed="false">Voleur · 2</button>
+                <button type="button" class="utility-button" data-hero-slot="1" data-ss10-hero="warrior" aria-pressed="false">Acteur rouge · 1</button>
+                <button type="button" class="utility-button" data-hero-slot="2" data-ss10-hero="thief" aria-pressed="false">Acteur vert · 2</button>
               </div>
               <div id="ss11-role-controls" class="utility-controls native-hero-controls" role="group" aria-label="Sélection du personnage" lang="fr" hidden>
                 <button type="button" class="utility-button" data-hero-slot="1" data-ss11-hero="warrior" aria-pressed="false">Guerrier · 1</button>
@@ -664,9 +664,9 @@ app.innerHTML = `
                     <ul>
                       <li data-ss10-lesson="move">Marcher avec le personnage sélectionné.</li>
                       <li data-ss10-lesson="select">Sélectionner l’autre personnage.</li>
-                      <li data-ss10-lesson="warrior-push">Pousser une pièce avec le Guerrier.</li>
+                      <li data-ss10-lesson="warrior-push">Pousser une pièce avec l’acteur rouge.</li>
                       <li data-ss10-lesson="chain">Pousser une file entière.</li>
-                      <li data-ss10-lesson="thief-pull">Tirer une pièce avec le Voleur.</li>
+                      <li data-ss10-lesson="thief-pull">Tirer une pièce avec l’acteur vert.</li>
                       <li data-ss10-lesson="single-pull">Séparer deux pièces en tirant la plus proche.</li>
                       <li data-ss10-lesson="release">Lâcher une pièce en changeant de direction.</li>
                       <li data-ss10-lesson="mirror-motion">Déplacer un miroir.</li>
@@ -681,7 +681,7 @@ app.innerHTML = `
                 <details class="native-game-tutorial" open>
                   <summary>Poussée, traction et reflets</summary>
                   <div class="native-game-tutorial-content">
-                    <p>Le Guerrier pousse toute la file devant lui si son extrémité est libre. Le Voleur tire une seule pièce derrière lui en avançant. Un pas de côté lui permet de la lâcher.</p>
+                    <p>L’acteur rouge pousse toute la file devant lui si son extrémité est libre. L’acteur vert tire une seule pièce derrière lui en avançant. Un pas de côté lui permet de la lâcher.</p>
                     <p>Une caisse plongée dans l’eau devient un appui fixe, marqué d’un X cyan. Les appuis restent en place pendant les poussées, les tractions et les reflets.</p>
                     <p>Espace, X et Reflet activent les miroirs. Le plus proche traverse. À distance égale, les occupants échangent leur place. Le + gris clair annonce l’arrivée d’un héros et le contour carré celle d’une caisse. Le socle d’un miroir responsable d’un refus clignote en rouge.</p>
                   </div>
@@ -1855,6 +1855,11 @@ app.innerHTML = `
               <div data-sic-mechanism-review></div>
             </div>
             <div id="sic-roles" role="tabpanel" aria-labelledby="sic-roles-tab" tabindex="0" hidden>
+              <section class="sic-card" data-sic-frame-roles hidden>
+                <h4>Roles to assign</h4>
+                <p>Candidates from the current frame. Command returns are needed to verify roles and capabilities.</p>
+                <ul class="sic-role-sprites" data-sic-role-sprites></ul>
+              </section>
               <section class="sic-card" data-sic-roles></section>
               <div data-sic-role-review></div>
             </div>
@@ -2051,7 +2056,7 @@ const multiHeroRoomHelp = {
   SS09: { roles: [{ kind: 'merchant', label: 'Marchand' }, { kind: 'bard', label: 'Barde' }], directions: 'Flèches pour marcher, pousser ou chanter.', rooms: SS09_LEVEL_INFO,
     heroes: visibleChorusHeroes, lessons: ss09Lessons, total: chorusLessonIds.length,
     prompt: () => chorusPrompt(ss09Lessons), tutorialLevel: SS09_TUTORIAL_LEVEL },
-  SS10: { roles: [{ kind: 'warrior', label: 'Guerrier' }, { kind: 'thief', label: 'Voleur' }],
+  SS10: { roles: [{ kind: 'warrior', label: 'acteur rouge' }, { kind: 'thief', label: 'acteur vert' }],
     directions: 'Flèches pour marcher, pousser ou tirer.', rooms: SS10_LEVEL_INFO,
     heroes: visibleWarehouseHeroes, lessons: ss10Lessons, total: warehouseLessonIds.length,
     prompt: () => warehousePrompt(ss10Lessons), tutorialLevel: 1 },
@@ -2480,6 +2485,7 @@ function updateMultiHeroRoomHelp(game: MultiHeroGameCode, current: GameObservati
   if (!info || !current) return;
   const objective = solo
     ? 'Amène le Guerrier rouge sur l’unique contour jaune.'
+    : game === 'SS10' ? 'Amène les deux acteurs sur les contours jaunes en même temps.'
     : fourth ? `Amène le ${first.label}, le ${second.label}, le ${third!.label} et le ${fourth.label} sur les quatre contours jaunes en même temps.`
     : third ? `Amène le ${first.label}, le ${second.label} et le ${third.label} sur les trois contours jaunes en même temps.`
     : `Amène le ${first.label} et le ${second.label} sur les deux contours jaunes en même temps.`;
@@ -2493,7 +2499,8 @@ function updateMultiHeroRoomHelp(game: MultiHeroGameCode, current: GameObservati
   }
   canvas.setAttribute('aria-label', `Plateau ${game}`);
   element('#keyboard-help').textContent = `${directions} Espace ou X pour les reflets. Z pour annuler. R pour recommencer.`
-    + (solo ? '' : ` Clique sur un héros ou utilise Tab, 1 pour le ${first.label}, 2 pour le ${second.label}`
+    + (game === 'SS10' ? ' Clique sur un acteur ou utilise Tab, 1 pour l’acteur rouge, 2 pour l’acteur vert. Maj+Tab quitte la grille.'
+      : solo ? '' : ` Clique sur un héros ou utilise Tab, 1 pour le ${first.label}, 2 pour le ${second.label}`
       + (third ? `, 3 pour le ${third.label}` : '') + (fourth ? `, 4 pour le ${fourth.label}` : '') + '. Maj+Tab quitte la grille.');
   element(`#${id}-source-label`).textContent = info.label;
   const link = element<HTMLAnchorElement>(`#${id}-source-link`);

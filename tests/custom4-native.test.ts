@@ -44,6 +44,7 @@ import { heroSelection as chorusHeroSelection, lessonIds as chorusLessonIds, obs
 import ss09Witnesses from '../experiments/sinking-star-ss09/tests/witnesses.json' with { type: 'json' };
 import ss09Failures from '../experiments/sinking-star-ss09/tests/failures.json' with { type: 'json' };
 import { createSs10Backend } from '../src/games/sinking-star-ss10.ts';
+import { proposeFrameRoles } from '../src/sic/frame-role-hypotheses.ts';
 import { DuoPuzzleSession as WarehouseDuoSession, compileLevel as compileWarehouseLevel } from '../experiments/sinking-star-ss10/src/core.ts';
 import { SS10_LEVELS } from '../experiments/sinking-star-ss10/src/levels.ts';
 import { heroSelection as warehouseHeroSelection, lessonIds as warehouseLessonIds, observeLesson as observeWarehouseLesson, visibleHeroes as visibleWarehouseHeroes, type WarehouseLesson } from '../experiments/sinking-star-ss10/src/tutorial.ts';
@@ -1183,6 +1184,23 @@ for (const [index, { level, actions }] of ss09Failures.entries()) {
     assert.deepEqual(await dispatcher.dispatch({ type: 'reset' }), initial);
   });
 }
+
+test('SS10 proposes roles on the opening frame and follows the visual selection highlight', async () => {
+  const dispatcher = createGameDispatcher(async () => { throw new Error('Unexpected Python'); });
+  const opening = await dispatcher.dispatch({ type: 'load', code: 'SS10' });
+  const frame = proposeFrameRoles(opening.frame, opening.palette!, opening.enginePerceptions?.grid);
+  assert.equal(frame?.floor?.color, 3);
+  assert.equal(frame?.wall?.color, 4);
+  assert.equal(frame?.objects.length, 6);
+  assert.ok(frame?.selectable.some(motif => motif.position.join() === '11,44'));
+  assert.deepEqual(frame?.cursor?.motif.position, [11, 35]);
+  assert.equal(frame?.cursor?.highlight, 0);
+
+  const selected = await dispatcher.dispatch({ type: 'action', actionId: 6, data: { x: 12, y: 45 } });
+  const next = proposeFrameRoles(selected.frame, selected.palette!, selected.enginePerceptions?.grid);
+  assert.deepEqual(next?.cursor?.motif.position, [11, 44]);
+  assert.equal(next?.cursor?.highlight, 0);
+});
 
 test('SS10 matches the laboratory in all eight rooms and records twelve tutorial discoveries', async () => {
   const backend = createSs10Backend();

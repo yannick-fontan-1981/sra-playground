@@ -1163,7 +1163,7 @@ records.push({code:'SS09',id:'ss09-c4000001',name:'Le Chœur des Miroirs',group:
   description:'Pair the Merchant’s push with the Bard’s song to move crates, monsters and supports, then cross with mirrors.',
   sourcePath:'experiments/sinking-star-ss09/src/levels.ts',availability:'playable'});
 records.push({code:'SS10',id:'ss10-c4000001',name:'L’Entrepôt Réversible',group:'custom_4',family:'sinking_star_duo',levels:8,
-  description:'Push chains of crates with the Warrior, pull them with the Thief, and build crossings with permanent supports.',
+  description:'Switch between two actors with distinct abilities to move crates and build crossings with permanent supports.',
   sourcePath:'experiments/sinking-star-ss10/src/levels.ts',availability:'playable'});
 
 records.push({code:'SS11',id:'ss11-c4000001',name:'La Forge des Reflets',group:'custom_4',family:'sinking_star_duo',levels:8,

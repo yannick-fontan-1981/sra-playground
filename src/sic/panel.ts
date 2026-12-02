@@ -6,6 +6,7 @@ import type { StckRankTrial } from './stck-stack.ts';
 import stckCardComparisons from './stck-card-comparison.json';
 import stckTowerEffects from './stck-tower-effects.json';
 import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } from './directional-return.ts';
+import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import ls20Directions from './ls20-direction-review.json';
 import ls20ShapeExit from './ls20-review-evidence.json';
 import { captureDecisionSprites, type NativeResolution } from './native-resolution.ts';
@@ -307,6 +308,41 @@ function renderMechanisms(panel: HTMLElement, groups: ReturnType<typeof summariz
   }
 }
 
+function renderFrameRoleHypotheses(panel: HTMLElement, board: GameObservation | null, palette: readonly string[]): void {
+  const section = panel.querySelector<HTMLElement>('[data-sic-frame-roles]')!;
+  const grid = board?.enginePerceptions?.grid;
+  const roles = board && grid ? proposeFrameRoles(board.frame, palette, grid) : null;
+  section.hidden = !roles;
+  const list = section.querySelector<HTMLElement>('[data-sic-role-sprites]')!;
+  list.replaceChildren();
+  if (!roles || !grid) return;
+
+  function addSprite(label: string, pixels: NativeRows, evidence: string): void {
+    const item = document.createElement('li');
+    const note = document.createElement('p');
+    note.textContent = evidence;
+    item.append(renderFrames([[label, pixels]], palette), note);
+    list.append(item);
+  }
+
+  const swatch = (color: number) => Array.from({ length: grid.cellHeightPx }, () => Array<number>(grid.cellWidthPx).fill(color));
+  if (roles.floor) addSprite('Floor candidate', swatch(roles.floor.color),
+    `Color ${roles.floor.color} appears in plain cells and under ${roles.floor.count} marked cells.`);
+  if (roles.wall) addSprite('Wall candidate', swatch(roles.wall.color),
+    `Color ${roles.wall.color} fills ${roles.wall.count} cells along the grid border.`);
+  for (const motif of roles.objects) {
+    const location = `First seen at pixel (${motif.position.join(', ')}).`;
+    if (roles.cursor?.motif === motif) {
+      addSprite('Active cursor candidate', motif.pixels,
+        `Brightest highlight among similar silhouettes (color ${roles.cursor.highlight}). ${location}`);
+    } else if (roles.selectable.includes(motif)) {
+      addSprite('Selectable actor candidate', motif.pixels, `Same silhouette as another distinct mark. ${location}`);
+    } else {
+      addSprite('Object candidate', motif.pixels, `${motif.count} matching marked ${motif.count === 1 ? 'cell' : 'cells'}. ${location}`);
+    }
+  }
+}
+
 function renderRoles(panel: HTMLElement, returns: readonly DirectionalReturn[], palette: readonly string[], level: number | undefined): void {
   const container = panel.querySelector<HTMLElement>('[data-sic-roles]')!;
   const title = document.createElement('h4');
@@ -315,7 +351,7 @@ function renderRoles(panel: HTMLElement, returns: readonly DirectionalReturn[], 
   const latest = [...local].reverse().find(item => item.translation || item.stationary);
   const note = document.createElement('p');
   note.textContent = latest ? 'These roles describe what the sprites did in the observed return. Their game-specific meaning is still open.'
-    : 'No role assigned yet. Roles start from the observed behavior of sprites.';
+    : 'No role verified by a command return on this level yet.';
   container.replaceChildren(title, note);
   const rotation = [...local].reverse().find(item => item.rotation);
   if (rotation?.rotation) {
@@ -2075,6 +2111,7 @@ export function renderSicPanel(panel: HTMLElement, view: ShadowView | null, pale
   renderDiscoveryPerspectives(panel, view, board, mode, returns, groups, palette, objectives);
   renderGameInformation(panel, view?.gameCode === 'STCK', ranks, view, groups, returns);
   renderMechanisms(panel, groups, returns, palette);
+  renderFrameRoleHypotheses(panel, board, palette);
   renderRoles(panel, returns, palette, board?.level);
   renderOfflineReview(panel, view?.gameCode === 'LS20' ? view.frame.scope.level : null, palette);
   renderCardComparisons(panel, palette, view?.gameCode === 'STCK');

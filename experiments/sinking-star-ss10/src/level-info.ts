@@ -12,7 +12,7 @@ export const LEVEL_INFO=[
     "label": "Adaptation de Heroes of Hauling 16 · laisser les poids derrière soi",
     "url": "https://sinkingstarwalkthrough.com/fr/heroes-of-hauling-solutions/#%C3%A9nigme-16",
     "puzzle": 16,
-    "objective": "Extraire les caisses avec le Voleur, puis les caler sur les deux boutons avec le Guerrier."
+    "objective": "Extraire les caisses avec l’acteur vert, puis les caler sur les deux boutons avec l’acteur rouge."
   },
   {
     "piston": false,
@@ -28,7 +28,7 @@ export const LEVEL_INFO=[
     "label": "Adaptation de Heroes and Mirrors 4 · tirer le miroir puis quitter son axe",
     "url": "https://sinkingstarwalkthrough.com/fr/heroes-and-mirrors-solutions/#%C3%A9nigme-4",
     "puzzle": 4,
-    "objective": "Sortir le miroir de sa niche, refléter le monstre proche pour dégager la traversée, puis laisser le Guerrier verrouiller la porte ouverte."
+    "objective": "Sortir le miroir de sa niche, refléter le monstre proche pour dégager la traversée, puis laisser l’acteur rouge verrouiller la porte ouverte."
   },
   {
     "piston": true,
@@ -52,7 +52,7 @@ export const LEVEL_INFO=[
     "label": "Adaptation de Heroes and Light 2 · alimenter une presse latérale en plusieurs charges",
     "url": "https://sinkingstarwalkthrough.com/fr/heroes-and-light-solutions/#%C3%A9nigme-2",
     "puzzle": 2,
-    "objective": "Alimenter une presse à distance, faire avancer trois caisses jusqu’au bouton du pont, récupérer une caisse sans fermer le pont, puis reprendre la main avec le Guerrier."
+    "objective": "Alimenter une presse à distance, faire avancer trois caisses jusqu’au bouton du pont, récupérer une caisse sans fermer le pont, puis reprendre la main avec l’acteur rouge."
   },
   {
     "piston": false,

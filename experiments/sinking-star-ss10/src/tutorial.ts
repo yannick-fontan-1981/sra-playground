@@ -114,15 +114,15 @@ export function observeLesson(learned:Set<WarehouseLesson>,before:LessonObservat
 
 const hints:Record<WarehouseLesson,string>={
   move:'Déplace le personnage portant le point blanc avec les flèches. Les autres restent en place : observe aussi leurs appuis et les monstres voisins.',
-  select:'Clique sur l’autre personnage, utilise Tab dans la grille ou les boutons Guerrier et Voleur. La sélection ne fait avancer ni les portes ni les monstres.',
-  'warrior-push':'Le Guerrier rouge pousse devant lui avec une flèche. Place-toi derrière la caisse ou le miroir : toute la file avance si son extrémité est libre.',
-  chain:'Deux pièces alignées peuvent avancer ensemble avec le Guerrier. Prévois la dernière case : une caisse dans l’eau devient un appui fixe.',
-  'single-pull':'Le Voleur ne tire que la pièce adjacente derrière lui. S’il y en a deux en file, la plus éloignée reste à sa place : observe leur séparation.',
-  release:'Après avoir tiré, pars de côté pour laisser la caisse en place. Le Guerrier pourra reprendre cette caisse depuis une autre direction.',
-  'thief-pull':'Le Voleur vert tire la pièce juste derrière lui quand il avance vers une case libre. Il ne pousse jamais. Place-toi devant la caisse puis éloigne-toi ; un pas de côté permet de la lâcher.',
-  'mirror-motion':'Pousse un miroir avec le Guerrier ou tire-le avec le Voleur. Son orientation ne change pas, mais ses arrivées changent : observe les marques gris clair.',
+  select:'Clique sur l’autre acteur, utilise Tab dans la grille ou les boutons de sélection. La sélection ne fait avancer ni les portes ni les monstres.',
+  'warrior-push':'L’acteur rouge pousse devant lui avec une flèche. Place-toi derrière la caisse ou le miroir : toute la file avance si son extrémité est libre.',
+  chain:'Deux pièces alignées peuvent avancer ensemble avec l’acteur rouge. Prévois la dernière case : une caisse dans l’eau devient un appui fixe.',
+  'single-pull':'L’acteur vert tire la pièce adjacente derrière lui. Si deux pièces sont en file, la plus éloignée reste à sa place.',
+  release:'Après avoir tiré, pars de côté pour laisser la caisse en place. L’acteur rouge pourra reprendre cette caisse depuis une autre direction.',
+  'thief-pull':'L’acteur vert tire la pièce juste derrière lui quand il avance vers une case libre. Place-toi devant la caisse puis éloigne-toi. Un pas de côté permet de la lâcher.',
+  'mirror-motion':'Pousse un miroir avec l’acteur rouge ou tire-le avec l’acteur vert. Son orientation reste fixe. Observe les nouvelles arrivées signalées en gris clair.',
   platform:'Une caisse envoyée dans l’eau devient un appui marron avec X cyan. Ce détour peut donner accès au côté nécessaire pour tirer ou pousser une autre pièce.',
-  mirror:'Le plus proche du miroir traverse ; à la même distance, les deux occupants échangent leurs places. Le + gris clair annonce un héros, le contour carré une caisse. Espace active tous les miroirs sans déclencher la traction du Voleur.',
+  mirror:'Le plus proche du miroir traverse. À la même distance, les deux occupants échangent leurs places. Le + gris clair annonce un acteur, le contour carré une caisse. Espace active tous les miroirs sans déclencher la traction de l’acteur vert.',
   gate:'Un + rose réagit au poids d’un héros ou d’un objet. Observe la porte liée : elle peut libérer le passage ou pousser en se fermant. Attention : tirer un objet hors du bouton peut relancer la presse.',
   goals:'Place les deux personnages sur les deux contours jaunes en même temps. Le premier arrivé reste sélectionnable et peut encore aider son partenaire.',
 };
@@ -142,10 +142,10 @@ export function actionFeedback(before: LessonObservation, next: LessonObservatio
   return next.state==='GAME_OVER'?'Un personnage a été perdu. Z annule toute la séquence ; R recommence la salle.'
     :next.levelsCompleted>before.levelsCompleted?'Les deux destinations sont occupées. Salle terminée !'
     :action===6?'Personnage sélectionné. Le décor et les monstres n’avancent pas.'
-    :reflected(before,next,action)?'Reflet effectué : priorité au plus proche, échange à distance égale. Le Voleur ne tire rien pendant ce départ.'
+    :reflected(before,next,action)?'Reflet effectué : priorité au plus proche, échange à distance égale. L’acteur vert ne tire rien pendant ce départ.'
     :action===5?'Reflet bloqué ou aucun occupant devant les faces blanches. Un miroir qui gêne le trajet clignote en rouge.'
-    :pulled(before,next,action)?'Une pièce tirée dans la case quittée par le Voleur. Un pas de côté permet de la lâcher.'
-    :pushLength(before,next,action)>1?'Toute la file avance d’une case sous la poussée du Guerrier.'
-    :pushLength(before,next,action)===1?'Une pièce poussée d’une case par le Guerrier.'
-    :!changed?selected?.kind==='thief'?'Le Voleur ne pousse pas. Libère sa case d’arrivée ou approche la pièce par l’autre côté.':'Ce déplacement est bloqué. Change de côté ou de personnage.':'';
+    :pulled(before,next,action)?'Une pièce tirée dans la case quittée par l’acteur vert. Un pas de côté permet de la lâcher.'
+    :pushLength(before,next,action)>1?'Toute la file avance d’une case sous la poussée de l’acteur rouge.'
+    :pushLength(before,next,action)===1?'Une pièce poussée d’une case par l’acteur rouge.'
+    :!changed?selected?.kind==='thief'?'Libère la case d’arrivée de l’acteur vert ou approche la pièce par l’autre côté.':'Ce déplacement est bloqué. Change de côté ou d’acteur.':'';
 }
