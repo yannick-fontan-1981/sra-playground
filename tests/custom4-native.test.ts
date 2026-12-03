@@ -1208,6 +1208,11 @@ test('SS10 proposes roles on the opening frame and follows the visual selection 
   assert.deepEqual(trial?.targetColors, [7]);
   assert.equal(findFrameContactTrial(opening.frame, opening.palette!, ['ACTION2', 'ACTION3']), null);
 
+  const mirrorOpening = await createGameDispatcher(async () => { throw new Error('Unexpected Python'); })
+    .dispatch({ type: 'load', code: 'SS01' });
+  assert.equal(findFrameContactTrial(mirrorOpening.frame, mirrorOpening.palette!,
+    mirrorOpening.availableActionIds.map(id => `ACTION${id}`)), null);
+
   const selected = await dispatcher.dispatch({ type: 'action', actionId: 6, data: { x: 12, y: 45 } });
   const next = proposeFrameRoles(selected.frame, selected.palette!, selected.enginePerceptions?.grid);
   assert.deepEqual(next?.cursor?.motif.position, [11, 44]);

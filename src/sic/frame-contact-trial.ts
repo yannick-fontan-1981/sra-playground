@@ -38,6 +38,14 @@ export function findFrameContactTrial(rows: NativeRows, palette: readonly string
   const roles = grid && proposeFrameRoles(rows, palette, grid);
   if (!grid || !roles || !roles.cursor || !roles.floor) return null;
   const { floor, cursor } = roles;
+  const silhouette = (pixels: NativeRows) => pixels.flat().map(color => color !== floor.color);
+  const activeSilhouette = silhouette(cursor.motif.pixels);
+  const activeBody = [...cursor.motif.colors].filter(color => color !== floor.color && color !== cursor.highlight);
+  // A highlight over the same body colors can be another appearance of the same sprite.
+  // Require evidence of a distinct similar actor before trying this opening on its behalf.
+  if (!activeBody.length || !roles.selectable.some(motif => motif !== cursor.motif
+    && activeBody.every(color => !motif.colors.has(color))
+    && silhouette(motif.pixels).every((ink, index) => ink === activeSilhouette[index]))) return null;
   const [x, y] = cursor.motif.position;
   const actor: NativeBox = [x, y, x + grid.cellWidthPx - 1, y + grid.cellHeightPx - 1];
   const neighbours = directions.flatMap(({ action_ref, dx, dy }) => {
