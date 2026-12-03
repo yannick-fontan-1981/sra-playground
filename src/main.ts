@@ -13,6 +13,7 @@ import { bindRecoverySettings, renderActionCoverage } from './sic/recovery-setti
 import { as66Contradiction, type ContradictionReview } from './sic/contradiction-review.ts';
 import { readControlEffectShadow } from './sic/shadow.ts';
 import { measureContactDiscoveries } from './sic/contact-discoveries.ts';
+import { rememberBoardSprites, rememberRoleExperiment } from './sic/sprite-role-ledger.ts';
 import { observeSpace, type SpaceReturn } from './sic/space-return.ts';
 import { compareStckRank, type StckRankTrial } from './sic/stck-stack.ts';
 import { matchObservedRotation, observeDirectionalReturn, samplePublicAnimation, type DirectionalReturn } from './sic/directional-return.ts';
@@ -1859,8 +1860,12 @@ app.innerHTML = `
             <div id="sic-roles" role="tabpanel" aria-labelledby="sic-roles-tab" tabindex="0" hidden>
               <section class="sic-card" data-sic-frame-roles hidden>
                 <h4>Roles to assign</h4>
-                <p>Candidates from the current frame. Command returns are needed to verify roles and capabilities.</p>
+                <p>Sprites seen across levels of this game. An observed experiment can assign a role.</p>
                 <ul class="sic-role-sprites" data-sic-role-sprites></ul>
+              </section>
+              <section class="sic-card" data-sic-assigned-roles hidden>
+                <h4>Assigned roles</h4>
+                <ul class="sic-role-sprites" data-sic-assigned-sprites></ul>
               </section>
               <section class="sic-card" data-sic-roles></section>
               <div data-sic-role-review></div>
@@ -2159,6 +2164,8 @@ let lastSicMode: 'manual' | 'agent' | null = null;
 function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: string, sequence: number, command: number,
   before: GameObservation, next: GameObservation, native?: NativeResolution | null): readonly DirectionalReturn[] {
   try {
+    rememberBoardSprites(before);
+    rememberBoardSprites(next);
     const restart = before.gameCode === 'LS20' && before.level === next.level
       ? observeLs20Restart(before.frame, next.frame, next.frames) : undefined;
     const boundary = before.level !== next.level || before.state !== next.state || Boolean(restart);
@@ -2178,7 +2185,8 @@ function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: st
     const discoveries = !boundary && native?.frameContact && next.palette ? measureContactDiscoveries(before.frame, next.frame,
       next.frames, next.palette, next.availableActionIds.map(id => `ACTION${id}`), native.frameContact) : null;
     return [...history.filter(item => item.sessionId === sessionId).slice(-95),
-      { ...entry, rotation, ...(discoveries ? { contactDiscoveries: discoveries } : {}) }];
+      { ...entry, rotation, ...(discoveries ? { contactDiscoveries: discoveries } : {}),
+        explorationTrial: native?.explorationTrial, explorationStep: native?.nextIndex ?? undefined }];
   } catch {
     return history;
   }
@@ -2276,6 +2284,7 @@ function projectAgentReturn({ sessionId, sequence, action, before, next, decisio
   const receipt = agentReturns.at(-1);
   if (receipt?.sessionId === sessionId && receipt.sequence === sequence) {
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
+    rememberRoleExperiment(before, next, sequence, action.id, decision, outcome ?? null);
     if (outcome) agentReturns = [...agentReturns.slice(0, -1), { ...receipt, nativeCheck: outcome }];
     const entries = objectiveLedger?.sessionId === sessionId ? objectiveLedger.entries : [];
     objectiveLedger = { sessionId, entries: recordPursuedObjective(entries, receipt) };

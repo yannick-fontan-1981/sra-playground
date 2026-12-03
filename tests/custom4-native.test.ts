@@ -45,7 +45,11 @@ import ss09Witnesses from '../experiments/sinking-star-ss09/tests/witnesses.json
 import ss09Failures from '../experiments/sinking-star-ss09/tests/failures.json' with { type: 'json' };
 import { createSs10Backend } from '../src/games/sinking-star-ss10.ts';
 import { proposeFrameRoles } from '../src/sic/frame-role-hypotheses.ts';
-import { findFrameContactTrial } from '../src/sic/frame-contact-trial.ts';
+import { createFrameContactTrial, findFrameContactTrial } from '../src/sic/frame-contact-trial.ts';
+import { readSpriteRoles, rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-role-ledger.ts';
+import type { NativeObservation, NativePublicObservation } from '../src/logos-engine/v6-native-types.ts';
+import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
+import { measureNativeObservation, ObservedInputDomain, type LocusWitness } from '../src/logos-engine/v6-native-observer.ts';
 import { findVisibleDestinations, measureContactDiscoveries } from '../src/sic/contact-discoveries.ts';
 import { DuoPuzzleSession as WarehouseDuoSession, compileLevel as compileWarehouseLevel } from '../experiments/sinking-star-ss10/src/core.ts';
 import { SS10_LEVELS } from '../experiments/sinking-star-ss10/src/levels.ts';
@@ -1230,6 +1234,60 @@ test('SS10 ranks the transformed foothold using the opening contact animation', 
     && link.to === 'pink pusher candidate' && link.status === 'Hypothesis'));
   const staticOnly = measureContactDiscoveries(before.frame, after.frame, [after.frame], after.palette!, keys, contact)!;
   assert.ok(!staticOnly.trials.some(trial => trial.kind === 'test_crossing'));
+});
+
+test('SS10 executes and removes agenda objectives while retaining overlapped and cross-level sprites', async () => {
+  const game = createGameDispatcher(async () => { throw new Error('Unexpected Python'); });
+  const family = createFrameContactTrial();
+  let current = await game.dispatch({ type: 'load', code: 'SS10' }), revision = 1;
+  const testGame = 'SS10-role-ledger-test';
+  const recordBoard = () => rememberBoardSprites({ ...current, gameCode: testGame });
+  const packet = (): NativePublicObservation => ({ frame_rows: current.frame, frame_packet: current.frames, level: current.level,
+    levels_completed: current.levelsCompleted, state: current.state, step_index: revision - 1, palette: current.palette,
+    available_action_refs: current.availableActionIds.map(id => `ACTION${id}`), frame_hash: String(revision) });
+  const observation = (): Promise<NativeObservation> => measureNativeObservation(packet(), revision, 'test');
+  recordBoard();
+  const original = new Set(readSpriteRoles(testGame).map(sprite => sprite.key));
+  const findings: string[] = [];
+  const triedIds = new Set<string>();
+  for (let experiment = 0; experiment < 10; experiment++) {
+    const proposal = await family.propose(await observation(), current.frame, [], 16);
+    if (!proposal) break;
+    assert.doesNotThrow(() => retainNativeJson(proposal));
+    const follow = proposal.discoveryFollowUp as { id: string; currentActor: import('../src/logos-engine/v6-native-types.ts').NativeBox;
+      choice: { target: import('../src/logos-engine/v6-native-types.ts').NativeBox; objective: string;
+        steps: { action: string; position: import('../src/logos-engine/v6-native-types.ts').NativeBox }[] } } | undefined;
+    if (follow) { assert.ok(!triedIds.has(follow.id)); triedIds.add(follow.id); }
+    for (const [index, action] of proposal.actions.entries()) {
+      const before = current, observedBefore = await observation(), currentPacket = packet();
+      assert.equal((await family.before(proposal, index, currentPacket, observedBefore)).admitted, true);
+      assert.equal(await ObservedInputDomain.pointGuard(currentPacket, action, proposal.steps![index] as { point_binding?: LocusWitness }), true);
+      const command = Number(action.action_ref.slice(6));
+      current = await game.dispatch({ type: 'action', actionId: command, ...(command === 6 ? { data: { x: action.data.x!, y: action.data.y! } } : {}) });
+      revision++;
+      const observedAfter = await observation(), outcome = await family.after(proposal, index, observedBefore, observedAfter, before.frame, current.frame, current.frames);
+      await family.record(observedBefore, observedAfter, action, before.frame, current.frame, proposal, index, current.frames);
+      assert.doesNotThrow(() => retainNativeJson(family.state()));
+      recordBoard();
+      rememberRoleExperiment({ ...before, gameCode: testGame }, { ...current, gameCode: testGame }, revision - 1, command,
+        { nextIndex: index, frameContact: proposal.frameContactTrial as import('../src/sic/native-resolution.ts').NativeResolution['frameContact'],
+          explorationTrial: follow ? { id: follow.id, label: follow.choice.objective, start: follow.currentActor, target: follow.choice.target, steps: follow.choice.steps } : undefined }, outcome);
+      if (!outcome.seal_prefix) continue;
+      findings.push(outcome.reason);
+      break;
+    }
+  }
+  assert.equal(triedIds.size, 8);
+  for (const expected of ['actor_observed_on_trial_cell', 'mark_entered_without_other_cell_changes', 'mark_entered_and_other_cells_changed',
+    'control_highlight_transferred', 'crate_followed_retreating_actor']) {
+    assert.ok(findings.includes(expected));
+  }
+  assert.ok(readSpriteRoles(testGame).some(sprite => sprite.roles.some(role => role.name === 'Floor · verified foothold' && role.action === 7)));
+  assert.ok(readSpriteRoles(testGame).some(sprite => sprite.overlay === 'Composite · actor over a marked cell'));
+  current = await game.dispatch({ type: 'selectLevel', level: 2 });
+  recordBoard();
+  assert.ok(readSpriteRoles(testGame).some(sprite => sprite.levels.includes(2)));
+  assert.ok([...original].every(key => readSpriteRoles(testGame).some(sprite => sprite.key === key)));
 });
 
 test('SS10 matches the laboratory in all eight rooms and records twelve tutorial discoveries', async () => {

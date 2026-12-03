@@ -37,7 +37,7 @@ interface CandidateDestination extends VisibleDestination {
 
 interface TrialStep { readonly action: string; readonly position: NativeBox }
 export interface DiscoveryTrial {
-  readonly kind: 'test_crossing' | 'test_control_transfer' | 'test_surface' | 'test_mark';
+  readonly kind: 'test_crossing' | 'test_control_transfer' | 'test_surface' | 'test_mark' | 'test_push' | 'test_pull';
   readonly objective: string;
   readonly question: string;
   readonly unlocksAccess: boolean;
@@ -45,6 +45,18 @@ export interface DiscoveryTrial {
   readonly steps: readonly TrialStep[];
   readonly target: NativeBox;
   readonly point?: NativePoint;
+  readonly object?: NativeBox;
+  readonly objectDestination?: NativeBox;
+}
+
+export interface ExplorationObjective {
+  readonly id: string;
+  readonly kind: DiscoveryTrial['kind'];
+  readonly label: string;
+  readonly reason: string;
+  readonly target: NativeBox;
+  readonly pattern: readonly number[];
+  readonly openVariant?: true;
 }
 
 export interface ContactDiscoveries {
@@ -52,6 +64,9 @@ export interface ContactDiscoveries {
   readonly mechanisms: readonly ContactMechanism[];
   readonly destinations: readonly CandidateDestination[];
   readonly trials: readonly DiscoveryTrial[];
+  readonly agenda: readonly ExplorationObjective[];
+  readonly grid: NonNullable<GameEnginePerceptions['grid']>;
+  readonly floor: number;
   readonly currentActor: NativeBox;
   readonly actorMarks: readonly { index: number; color: number }[];
 }
@@ -197,6 +212,12 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     }).sort((a, b) => a.length - b.length)[0];
   }
   const trials: DiscoveryTrial[] = [];
+  const agenda: ExplorationObjective[] = [];
+  const objective = (kind: ExplorationObjective['kind'], label: string, reason: string, tile: VisibleTile, openVariant?: true) => {
+    const id = `${kind}:${tile.current.join(',')}`;
+    if (!agenda.some(item => item.id === id)) agenda.push({ id, kind, label, reason, target: tile.box, pattern: tile.current,
+      ...(openVariant ? { openVariant } : {}) });
+  };
   for (const tile of transformed) {
     const steps = approach(tile);
     if (!steps) continue;
@@ -233,6 +254,8 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
   trials.push(...surfaceTrials.values());
   const knownTargets = new Set([key(actor), ...trials.map(trial => key(position(trial.target)))]);
   for (const { origin } of transfers) {
+    const pusher = named(dominantColor(origin.current, [...new Set(origin.previous)]), 'pusher');
+    objective('test_mark', `Test entry onto the open ${pusher}`, 'Approach the actuator in its open appearance and test whether entry produces another effect.', origin, true);
     const steps = approach(origin);
     if (!steps || knownTargets.has(key(origin.point))) continue;
     knownTargets.add(key(origin.point));
@@ -244,11 +267,26 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
   trials.sort((a, b) => Number(b.unlocksAccess) - Number(a.unlocksAccess)
     || evidenceRank[b.evidence] - evidenceRank[a.evidence] || a.steps.length - b.steps.length);
 
+  for (const motif of roles?.objects ?? []) {
+    const tile = tiles.get(key(position([motif.position[0], motif.position[1], 0, 0])));
+    if (!tile || !same(tile.previous, tile.current) || new Set(tile.current.map(color => colorName(color, palette))).size < 2) continue;
+    const colors = new Set(tile.current.map(color => colorName(color, palette)));
+    if (colors.has('black') && colors.has('white')) objective('test_mark', 'Test contact with the black-and-white sprite',
+      'Observe whether the actor overlaps it, pushes it, triggers a change, or is blocked.', tile);
+  }
+  for (const trial of trials) {
+    const target = tiles.get(key(position(trial.target)));
+    if (!target || trial.kind === 'test_mark') continue;
+    objective(trial.kind, trial.objective, trial.question, target);
+  }
+
   const wall = roles?.wall?.color;
   for (const { origin } of transfers) {
     const constrained = [...tiles.values()].filter(tile => same(tile.current, origin.previous)
       && neighbours(tile.point).some(({ tile: adjacent }) => adjacent?.current.every(color => color === wall)));
     if (constrained.length < 2) continue;
+    objective('test_push', 'Test whether the crates can be pushed', 'Approach a matching piece with room on its far side and check whether it moves.', constrained[0]!);
+    objective('test_pull', 'Test whether an actor can pull a crate', 'Step away from an adjacent crate into free floor and check whether the crate follows.', constrained[0]!);
     const proof = findings.length;
     findings.push({ observation: `${constrained.length} pieces of the same shape border the suspected obstacle.`,
       hypothesis: 'If the surface is a wall, pushing alone may leave the pieces stuck. Pulling and remote activation are candidates to test.',
@@ -264,5 +302,9 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
       hypothesis: 'Possible level destinations. Verify access and whether occupation advances the game.',
       evidence: boxes.map(box => ({ label: `Outline (${position(box).join(', ')})`, pixels: cropReturn(after, box, 1) })) });
   }
-  return { findings, mechanisms, destinations, trials, currentActor: contact.target, actorMarks };
+  const priority: Readonly<Record<ExplorationObjective['kind'], number>> = {
+    test_crossing: 0, test_mark: 1, test_surface: 2, test_control_transfer: 3, test_push: 4, test_pull: 5,
+  };
+  agenda.sort((a, b) => priority[a.kind] - priority[b.kind]);
+  return { findings, mechanisms, destinations, trials, agenda, grid, floor, currentActor: contact.target, actorMarks };
 }

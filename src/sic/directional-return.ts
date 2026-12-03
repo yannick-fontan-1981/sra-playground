@@ -12,6 +12,8 @@ export interface DirectionalReturn {
   readonly toLevel: number;
   readonly frameCount?: number;
   readonly contactDiscoveries?: ContactDiscoveries;
+  readonly explorationTrial?: NativeResolution['explorationTrial'];
+  readonly explorationStep?: number;
   readonly decision?: DecisionSprites;
   readonly nativeCheck?: NonNullable<NativeResolution['outcome']>;
   readonly restart?: RestartWitness;

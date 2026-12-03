@@ -1,6 +1,6 @@
 import type { AgentAction } from '../runtime/contracts.ts';
 import type { NativeClickReturn } from '../logos-engine/v6-native-click-return.ts';
-import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { SpaceReturn } from './space-return.ts';
 import type { StckRankTrial } from './stck-stack.ts';
@@ -9,6 +9,7 @@ import stckTowerEffects from './stck-tower-effects.json';
 import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } from './directional-return.ts';
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, type DiscoveryTrial } from './contact-discoveries.ts';
+import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
 import ls20ShapeExit from './ls20-review-evidence.json';
 import { captureDecisionSprites, type NativeResolution } from './native-resolution.ts';
@@ -131,11 +132,33 @@ function actionLabel(action: AgentAction): string {
 }
 
 function selectPerspective(panel: HTMLElement, selected: HTMLButtonElement): void {
+  selected.removeAttribute('data-sic-unread');
+  selected.removeAttribute('aria-description');
   for (const tab of selected.closest('[data-sic-tabs]')!.querySelectorAll<HTMLButtonElement>('[role="tab"]')) {
     const active = tab === selected;
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
     panel.querySelector<HTMLElement>(`#${tab.getAttribute('aria-controls')}`)!.hidden = !active;
+  }
+}
+
+const discoveryBadgeState = new WeakMap<HTMLElement, { game: string; roles: number; evidence: string }>();
+
+function markDiscoveryTabs(panel: HTMLElement, board: GameObservation | null, returns: readonly DirectionalReturn[]): void {
+  if (!board) return;
+  const roles = readSpriteRoles(board.gameCode).reduce((count, sprite) => count + sprite.roles.length, 0);
+  const newest = [...returns].reverse().find(item => item.contactDiscoveries || explorationOutcome(item.nativeCheck?.reason));
+  const evidence = newest ? `${newest.sessionId}:${newest.sequence}` : '';
+  const previous = discoveryBadgeState.get(panel);
+  discoveryBadgeState.set(panel, { game: board.gameCode, roles, evidence });
+  if (previous?.game !== board.gameCode) {
+    for (const item of panel.querySelectorAll('[data-sic-unread]')) { item.removeAttribute('data-sic-unread'); item.removeAttribute('aria-description'); }
+    return;
+  }
+  if (roles <= previous.roles && (!evidence || evidence === previous.evidence)) return;
+  for (const item of panel.querySelectorAll<HTMLElement>('[role="tab"]')) {
+    item.dataset.sicUnread = '';
+    item.setAttribute('aria-description', 'New findings');
   }
 }
 
@@ -329,41 +352,51 @@ function renderMechanisms(panel: HTMLElement, groups: ReturnType<typeof summariz
 
 function renderFrameRoleHypotheses(panel: HTMLElement, board: GameObservation | null, palette: readonly string[]): void {
   const section = panel.querySelector<HTMLElement>('[data-sic-frame-roles]')!;
+  const assignedSection = panel.querySelector<HTMLElement>('[data-sic-assigned-roles]')!;
   const grid = board?.enginePerceptions?.grid;
   const roles = board && grid ? proposeFrameRoles(board.frame, palette, grid) : null;
-  section.hidden = !roles;
   const list = section.querySelector<HTMLElement>('[data-sic-role-sprites]')!;
+  const assigned = assignedSection.querySelector<HTMLElement>('[data-sic-assigned-sprites]')!;
+  const opened = new Set([...assigned.querySelectorAll<HTMLDetailsElement>('details[open]')].map(item => item.dataset.roleProof));
   list.replaceChildren();
-  if (!roles || !grid) return;
-
-  function addSprite(label: string, pixels: NativeRows, evidence: string): void {
-    const item = document.createElement('li');
-    const note = document.createElement('p');
-    note.textContent = evidence;
-    item.append(renderFrames([[label, pixels]], palette), note);
-    list.append(item);
+  assigned.replaceChildren();
+  section.hidden = assignedSection.hidden = true;
+  if (!board) return;
+  rememberBoardSprites(board);
+  const sprites = readSpriteRoles(board.gameCode);
+  section.hidden = !sprites.length;
+  assignedSection.hidden = !sprites.length;
+  const fingerprint = (pixels: NativeRows) => pixels.map(row => row.join(',')).join('/');
+  const hypotheses = new Map<string, string>();
+  if (roles && grid) {
+    const swatch = (color: number) => Array.from({ length: grid.cellHeightPx }, () => Array<number>(grid.cellWidthPx).fill(color));
+    if (roles.floor) hypotheses.set(fingerprint(swatch(roles.floor.color)), 'Floor candidate');
+    if (roles.wall) hypotheses.set(fingerprint(swatch(roles.wall.color)), 'Wall candidate');
+    for (const motif of roles.objects) hypotheses.set(fingerprint(motif.pixels), roles.cursor?.motif === motif ? 'Active cursor candidate'
+      : roles.selectable.includes(motif) ? 'Selectable actor candidate' : 'Object candidate');
   }
-
-  const swatch = (color: number) => Array.from({ length: grid.cellHeightPx }, () => Array<number>(grid.cellWidthPx).fill(color));
-  if (roles.floor) addSprite('Floor candidate', swatch(roles.floor.color),
-    `Color ${roles.floor.color} appears in plain cells and under ${roles.floor.count} marked cells.`);
-  if (roles.wall) addSprite('Wall candidate', swatch(roles.wall.color),
-    `Color ${roles.wall.color} fills ${roles.wall.count} cells along the grid border.`);
-  for (const motif of roles.objects) {
-    const location = `First seen at pixel (${motif.position.join(', ')}).`;
-    if (roles.cursor?.motif === motif) {
-      addSprite('Active cursor candidate', motif.pixels,
-        `Brightest highlight among similar silhouettes (color ${roles.cursor.highlight}). ${location}`);
-    } else if (roles.selectable.includes(motif)) {
-      addSprite('Selectable actor candidate', motif.pixels, `Same silhouette as another distinct mark. ${location}`);
-    } else {
-      addSprite('Object candidate', motif.pixels, `${motif.count} matching marked ${motif.count === 1 ? 'cell' : 'cells'}. ${location}`);
+  for (const sprite of sprites) {
+    const item = document.createElement('li'), levels = document.createElement('p');
+    const role = sprite.roles[0]?.name;
+    levels.textContent = `Seen on ${sprite.levels.length === 1 ? 'level' : 'levels'} ${sprite.levels.join(', ')}`;
+    item.append(renderFrames([[role ?? sprite.overlay ?? hypotheses.get(sprite.key) ?? 'Recorded sprite', sprite.pixels]], palette), levels);
+    for (const proof of sprite.roles) {
+      const details = document.createElement('details'), summary = document.createElement('summary');
+      details.dataset.roleProof = `${sprite.key}:${proof.level}:${proof.action}`;
+      details.open = opened.has(details.dataset.roleProof);
+      summary.textContent = `${proof.name} · level ${proof.level}, action ${proof.action} (${proof.command})`;
+      details.append(summary, renderFrames([['Before', proof.before], ['After', proof.after]], palette));
+      item.append(details);
     }
+    (role ? assigned : list).append(item);
   }
+  if (!assigned.children.length) assigned.append(Object.assign(document.createElement('li'), { textContent: 'Run an experiment to verify a role.' }));
 }
 
 function renderRoles(panel: HTMLElement, returns: readonly DirectionalReturn[], palette: readonly string[], level: number | undefined): void {
   const container = panel.querySelector<HTMLElement>('[data-sic-roles]')!;
+  container.hidden = !panel.querySelector<HTMLElement>('[data-sic-frame-roles]')!.hidden;
+  if (container.hidden) return;
   const title = document.createElement('h4');
   title.textContent = 'Roles under discovery';
   const local = returns.filter(item => item.fromLevel === level && item.toLevel === level);
@@ -1308,15 +1341,18 @@ function renderContactDecision(panel: HTMLElement, returns: readonly Directional
   section.replaceChildren();
   present.hidden = false;
   if (!source?.contactDiscoveries) return;
-  const [choice, ...alternatives] = source.contactDiscoveries.trials;
-  if (!choice) return;
-  const relevant = returns.filter(item => item.sequence > source.sequence && item.sequence <= source.sequence + choice.steps.length);
-  const checked = new Set(['actor_reached_projected_cell', 'actor_observed_on_trial_cell', 'control_highlight_transferred']);
-  const progress = relevant.filter(item => item.nativeCheck?.reason && checked.has(item.nativeCheck.reason)).length;
-  const isPrepared = Boolean(native?.pending && native.question === choice.objective);
-  const completed = progress === choice.steps.length;
-  const isCurrent = returns.at(-1) === source || isPrepared || (completed && returns.at(-1) === relevant.at(-1));
-  if (!isCurrent) return;
+  const [first, ...alternatives] = source.contactDiscoveries.trials;
+  if (!first) return;
+  const latest = returns.at(-1);
+  const activeTrial = native?.pending ? native.explorationTrial : undefined;
+  const shown = activeTrial ?? latest?.explorationTrial;
+  if (!shown && latest !== source) return;
+  const objectiveSeed = source.contactDiscoveries.agenda.find(item => item.id === shown?.id);
+  const choice = shown ? { ...first, objective: shown.label, question: objectiveSeed?.reason ?? first.question,
+    target: shown.target, steps: shown.steps } : first;
+  const isPrepared = Boolean(activeTrial);
+  const completed = !isPrepared && Boolean(shown && latest?.nativeCheck && latest.explorationStep === choice.steps.length - 1);
+  const progress = completed ? choice.steps.length : isPrepared ? native?.nextIndex ?? 0 : 0;
   present.hidden = !native?.pending || isPrepared;
   const title = document.createElement('h4');
   title.textContent = completed ? 'Trial completed' : isPrepared ? 'Current objective' : 'Next objective';
@@ -1328,7 +1364,9 @@ function renderContactDecision(panel: HTMLElement, returns: readonly Directional
     { recorded_change: 'Change observed in the animation', similar_sprite: 'Matching silhouette', visible_surface: 'Visible surface to test' }[trial.evidence],
     `${trial.steps.length} estimated ${trial.steps.length === 1 ? 'command' : 'commands'}`].filter(Boolean).join(' · ');
   const why = document.createElement('p');
-  why.textContent = `Why this trial ranks first · ${criterion(choice)}. Ranking order: access gained, strength of evidence, then number of commands.`;
+  why.textContent = objectiveSeed && objectiveSeed.kind !== 'test_crossing'
+    ? 'Selection rule · first pending objective with a route from the current actor. Objectives without a route stay in Future.'
+    : `Why this trial ranks first · ${criterion(choice)}. Ranking order: access gained, strength of evidence, then number of commands.`;
   const path = document.createElement('p');
   path.textContent = isPrepared ? `Continuing plan · ${progress} of ${choice.steps.length} steps verified`
     : completed ? `Plan completed · ${progress} steps verified` : 'Projected route';
@@ -1356,15 +1394,69 @@ function renderContactDecision(panel: HTMLElement, returns: readonly Directional
   }
   others.append(otherTitle, list);
   const result = document.createElement('p');
-  result.textContent = choice.kind === 'test_control_transfer' ? 'The selection highlight transferred to the other sprite.' : 'The actor was observed on the target cell.';
+  result.textContent = explorationOutcome(latest?.nativeCheck?.reason) ?? 'The trial recorded a response.';
   section.append(title, objective, completed ? result : question,
     ...(board && !completed ? [renderFrames([['Trial target', cropReturn(board.frame, choice.target, 1)]], palette)] : []),
-    path, journey, why, contactEvidenceLink(panel, source, `View ${commands[source.command]} return and animation`), ...(alternatives.length ? [others] : []));
+    path, journey, ...(board ? [renderProjectedRoute(board.frame, palette, shown?.start ?? source.contactDiscoveries.currentActor, choice.steps, progress)] : []),
+    why, contactEvidenceLink(panel, source, `View ${commands[source.command]} return and animation`), ...(!shown && alternatives.length ? [others] : []));
+}
+
+function renderProjectedRoute(frame: NativeRows, palette: readonly string[], start: NativeBox, steps: DiscoveryTrial['steps'], progress: number): HTMLElement {
+  const figure = document.createElement('figure'), canvas = document.createElement('canvas'), caption = document.createElement('figcaption');
+  figure.className = 'sic-projected-route';
+  const scale = 4;
+  canvas.width = (frame[0]?.length ?? 1) * scale;
+  canvas.height = frame.length * scale;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'Board with dashed arrows showing the remaining route');
+  caption.textContent = 'Board route · dashed arrows are projected';
+  figure.append(canvas, caption);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return figure;
+  frame.forEach((row, y) => row.forEach((color, x) => {
+    ctx.fillStyle = palette[color] ?? '#000';
+    ctx.fillRect(x * scale, y * scale, scale, scale);
+  }));
+  const center = ([l, t, r, b]: NativeBox): NativePoint => [(l + r + 1) * scale / 2, (t + b + 1) * scale / 2];
+  let from = center(start);
+  for (const [index, step] of steps.entries()) {
+    const to = center(step.position), dx = to[0] - from[0], dy = to[1] - from[1], length = Math.hypot(dx, dy);
+    if (!length) continue;
+    const ux = dx / length, uy = dy / length, tip = [to[0] - 2 * ux, to[1] - 2 * uy] as const;
+    ctx.strokeStyle = index === progress ? '#ffe14a' : index < progress ? '#b3b3b3' : '#ffffff';
+    ctx.lineWidth = index === progress ? 2.2 : 1.5;
+    ctx.shadowColor = '#000'; ctx.shadowBlur = 2;
+    ctx.setLineDash(index < progress ? [] : [3, 2]);
+    ctx.beginPath(); ctx.moveTo(from[0] + ux * 2, from[1] + uy * 2); ctx.lineTo(...tip); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(tip[0] - ux * 4 + uy * 2, tip[1] - uy * 4 - ux * 2); ctx.lineTo(...tip);
+    ctx.lineTo(tip[0] - ux * 4 - uy * 2, tip[1] - uy * 4 + ux * 2); ctx.stroke();
+    from = to;
+  }
+  return figure;
+}
+
+function explorationOutcome(reason: string | null | undefined): string | null {
+  switch (reason) {
+    case 'actor_observed_on_trial_cell': return 'The actor was observed on the target cell.';
+    case 'trial_cell_not_occupied_by_actor': return 'The actor did not occupy the target in this trial.';
+    case 'control_highlight_transferred': return 'The selection highlight transferred to the other sprite.';
+    case 'control_transfer_unresolved': return 'No transfer of the selection highlight was observed.';
+    case 'mark_entered_and_other_cells_changed': return 'The actor entered the mark and other cells changed.';
+    case 'contact_changed_other_cells_without_entry': return 'Other cells changed while the actor stayed outside the mark.';
+    case 'mark_entered_without_other_cell_changes': return 'The actor entered the mark. No other cell changed in the settled return.';
+    case 'mark_not_entered_and_no_other_cell_changed': return 'The actor stayed outside the mark and no other cell changed.';
+    case 'crate_displaced_by_contact': return 'The crate moved to the projected cell after contact.';
+    case 'crate_followed_retreating_actor': return 'The crate followed the retreating actor.';
+    case 'no_crate_displacement_observed': return 'The crate did not move to the projected cell.';
+    case 'projected_floor_route_diverged': return 'The approach changed before the test could be completed.';
+    default: return null;
+  }
 }
 
 function renderObjectives(panel: HTMLElement, progress: string, board: GameObservation | null,
   current: Pick<NativeResolution, 'objective' | 'objectiveSource' | 'question' | 'recoveryDecision' | 'frontierStrategy' | 'viewStrategy' | 'informationStrategy'>
-    & Partial<Pick<NativeResolution, 'context' | 'strategyObjective' | 'frameContact' | 'pending'>> | null | undefined,
+    & Partial<Pick<NativeResolution, 'context' | 'strategyObjective' | 'frameContact' | 'pending' | 'explorationTrial'>> | null | undefined,
   entries: readonly PursuedObjective[], timeline: ReturnType<typeof strategyTimeline>, openNeed: ShadowView['openNeed'],
   evidence: { reviews: NonNullable<ShadowView['victoryReviews']>; returns: readonly DirectionalReturn[]; palette: readonly string[] }): void {
   const paragraph = (value: string) => { const p = document.createElement('p'); p.textContent = value; return p; };
@@ -1428,6 +1520,28 @@ function renderObjectives(panel: HTMLElement, progress: string, board: GameObser
   const future = panel.querySelector('#sic-future')!;
   future.replaceChildren();
   const contact = latestContactReturn(evidence.returns, board?.level);
+  if (contact?.contactDiscoveries?.agenda.length) {
+    const title = document.createElement('h4'), list = document.createElement('ol'), tested = document.createElement('ol');
+    title.textContent = 'Exploration agenda';
+    for (const objective of contact.contactDiscoveries.agenda) {
+      const trial = [...evidence.returns].reverse().find(item => item.explorationTrial?.id === objective.id
+        && item.sequence > contact.sequence && explorationOutcome(item.nativeCheck?.reason));
+      const outcome = explorationOutcome(trial?.nativeCheck?.reason);
+      const needsNewApproach = trial?.nativeCheck?.reason === 'projected_floor_route_diverged';
+      const row = document.createElement('li');
+      const isCurrent = current?.pending && current.explorationTrial?.id === objective.id;
+      row.append(Object.assign(document.createElement('strong'), { textContent: objective.label }));
+      if (outcome && !needsNewApproach) {
+        row.append(paragraph(`Tested · action ${trial?.sequence} · ${outcome}`));
+        tested.append(row);
+      } else {
+        row.append(paragraph(`${isCurrent ? 'In progress' : needsNewApproach ? 'Waiting for another approach' : 'Pending'} · ${objective.reason}`));
+        list.append(row);
+      }
+    }
+    future.append(title, list.children.length ? list : paragraph('No pending exploration objectives on this level.'));
+    if (tested.children.length) past.prepend(Object.assign(document.createElement('h4'), { textContent: 'Exploration results' }), tested);
+  }
   const candidates = contact?.contactDiscoveries?.destinations ?? (board
     ? findVisibleDestinations(board.frame, evidence.palette, board.enginePerceptions?.grid) : []);
   for (const destination of candidates) {
@@ -2310,6 +2424,7 @@ export function renderSicPanel(panel: HTMLElement, view: ShadowView | null, pale
   renderMechanisms(panel, groups, returns, palette, board?.level);
   renderFrameRoleHypotheses(panel, board, palette);
   renderRoles(panel, returns, palette, board?.level);
+  markDiscoveryTabs(panel, board, returns);
   renderOfflineReview(panel, view?.gameCode === 'LS20' ? view.frame.scope.level : null, palette);
   renderCardComparisons(panel, palette, view?.gameCode === 'STCK');
   renderTowerEffects(panel, palette, view?.gameCode === 'STCK');
