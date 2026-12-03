@@ -2,6 +2,7 @@ import { cropReturn, measureChangedRegions, previewChangedRegions } from '../log
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { DecisionSprites, NativeResolution } from './native-resolution.ts';
 import type { RestartWitness } from './recovery.ts';
+import type { ContactDiscoveries } from './contact-discoveries.ts';
 
 export interface DirectionalReturn {
   readonly sessionId: string;
@@ -10,6 +11,9 @@ export interface DirectionalReturn {
   readonly fromLevel: number;
   readonly toLevel: number;
   readonly frameCount?: number;
+  readonly contactDiscoveries?: ContactDiscoveries;
+  readonly explorationTrial?: NativeResolution['explorationTrial'];
+  readonly explorationStep?: number;
   readonly decision?: DecisionSprites;
   readonly nativeCheck?: NonNullable<NativeResolution['outcome']>;
   readonly restart?: RestartWitness;

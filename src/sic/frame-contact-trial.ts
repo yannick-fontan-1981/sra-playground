@@ -1,0 +1,212 @@
+import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
+import { sicNeedId } from './need-identity.ts';
+import { measureContactDiscoveries, type DiscoveryTrial } from './contact-discoveries.ts';
+import { actorMatches, planContactExploration, relocateActor, tilePixels, type ExplorationScene } from './contact-exploration.ts';
+import { maximumCommittedActions } from './plan-step.ts';
+
+export const frameContactTrialId = 'sic_test_opening_sprite_contact';
+const aim = 'Test contact between the suspected active actor and the adjacent marked object';
+const directions = [
+  { action_ref: 'ACTION1', dx: 0, dy: -1 }, { action_ref: 'ACTION2', dx: 0, dy: 1 },
+  { action_ref: 'ACTION3', dx: -1, dy: 0 }, { action_ref: 'ACTION4', dx: 1, dy: 0 },
+] as const;
+const alternatives = ['Actor overlaps the object', 'Actor pushes the object into the next cell', 'Actor stays in place', 'Another visible effect'] as const;
+
+export interface FrameContactTrial {
+  readonly actor: NativeBox;
+  readonly target: NativeBox;
+  readonly highlight: number;
+  readonly targetColors: readonly number[];
+  readonly distance: number;
+  readonly alternatives: typeof alternatives;
+  readonly actionRef: typeof directions[number]['action_ref'];
+  readonly floor: number;
+  readonly dx: number;
+  readonly dy: number;
+}
+
+function shifted([l, t, r, b]: NativeBox, dx: number, dy: number): NativeBox { return [l + dx, t + dy, r + dx, b + dy]; }
+function fits(rows: NativeRows, [l, t, r, b]: NativeBox): boolean {
+  return l >= 0 && t >= 0 && b < rows.length && r < (rows[0]?.length ?? 0);
+}
+
+export function findFrameContactTrial(rows: NativeRows, palette: readonly string[], allowed: readonly string[]): FrameContactTrial | null {
+  const grid = inferFrameRoleGrid(rows);
+  const roles = grid && proposeFrameRoles(rows, palette, grid);
+  if (!grid || !roles || !roles.cursor || !roles.floor) return null;
+  const { floor, cursor } = roles;
+  const silhouette = (pixels: NativeRows) => pixels.flat().map(color => color !== floor.color);
+  const activeSilhouette = silhouette(cursor.motif.pixels);
+  const activeBody = [...cursor.motif.colors].filter(color => color !== floor.color && color !== cursor.highlight);
+  // A highlight over the same body colors can be another appearance of the same sprite.
+  // Require evidence of a distinct similar actor before trying this opening on its behalf.
+  if (!activeBody.length || !roles.selectable.some(motif => motif !== cursor.motif
+    && activeBody.every(color => !motif.colors.has(color))
+    && silhouette(motif.pixels).every((ink, index) => ink === activeSilhouette[index]))) return null;
+  const [x, y] = cursor.motif.position;
+  const actor: NativeBox = [x, y, x + grid.cellWidthPx - 1, y + grid.cellHeightPx - 1];
+  const neighbours = directions.flatMap(({ action_ref, dx, dy }) => {
+    const moveX = dx * grid.cellWidthPx, moveY = dy * grid.cellHeightPx;
+    const target = shifted(actor, moveX, moveY);
+    if (!fits(rows, target)) return [];
+    const pixels = cropReturn(rows, target, 1).flat();
+    const colors = [...new Set(pixels.filter(color => color !== floor.color))];
+    if (!pixels.includes(floor.color) || !colors.length || colors.every(color => color === roles.wall?.color)) return [];
+    return [{ actor, target, highlight: cursor.highlight, targetColors: colors, distance: 1, alternatives,
+      actionRef: action_ref, floor: floor.color, dx: moveX, dy: moveY }];
+  });
+  const [candidate] = neighbours;
+  return candidate && neighbours.length === 1 && allowed.includes(candidate.actionRef) ? candidate : null;
+}
+
+function outcome(trial: FrameContactTrial, before: NativeRows, after: NativeRows): string {
+  const sample = (rows: NativeRows, box: NativeBox) => cropReturn(rows, box, 1).flat();
+  const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((color, i) => color === b[i]);
+  const actorBefore = sample(before, trial.actor), actorAfter = sample(after, trial.actor);
+  const targetBefore = sample(before, trial.target), targetAfter = sample(after, trial.target);
+  const beyond = shifted(trial.target, trial.dx, trial.dy);
+  const moved = fits(after, trial.target) && actorBefore.filter(color => color !== trial.floor).every(color => targetAfter.includes(color));
+  if (moved && !same(actorBefore, actorAfter)) {
+    if (fits(after, beyond) && !same(targetBefore, sample(before, beyond)) && same(targetBefore, sample(after, beyond))) return 'target_pattern_displaced_one_cell';
+    return 'actor_pattern_at_target_cell';
+  }
+  return same(actorBefore, actorAfter) && same(targetBefore, targetAfter) ? 'actor_and_target_patterns_stayed_in_place' : 'other_visible_contact_return';
+}
+
+type FollowUp = Pick<ExplorationScene, 'currentActor' | 'actorMarks' | 'highlight'> & { readonly choice: DiscoveryTrial; readonly id: string };
+type FollowUpProposal = NativeProposal & { discoveryFollowUp: FollowUp };
+type ContactProposal = (NativeProposal & { frameContactTrial: FrameContactTrial }) | FollowUpProposal;
+const isFollowUp = (proposal: ContactProposal): proposal is FollowUpProposal => Object.hasOwn(proposal, 'discoveryFollowUp');
+
+function assessFollowUp(state: FollowUp, index: number, first: NativeRows, second: NativeRows): { matched: boolean | null; seal_prefix: boolean; reason: string } {
+  const last = index === state.choice.steps.length - 1;
+  const destination = state.choice.steps[index]!.position;
+  const reached = actorMatches(state, second, destination);
+  if (!last) return { matched: reached, seal_prefix: !reached, reason: reached ? 'actor_reached_projected_cell' : 'projected_floor_route_diverged' };
+  const { kind, object, objectDestination } = state.choice;
+  let reason = reached ? 'actor_observed_on_trial_cell' : 'trial_cell_not_occupied_by_actor';
+  if (kind === 'test_control_transfer') {
+    reason = tilePixels(second, destination).includes(state.highlight) && !actorMatches(state, second, state.currentActor)
+      ? 'control_highlight_transferred' : 'control_transfer_unresolved';
+  } else if (object && objectDestination) {
+    const pattern = tilePixels(first, object).join(',');
+    const moved = tilePixels(first, objectDestination).join(',') !== pattern && tilePixels(second, objectDestination).join(',') === pattern;
+    reason = moved ? kind === 'test_pull' ? 'crate_followed_retreating_actor' : 'crate_displaced_by_contact' : 'no_crate_displacement_observed';
+  } else if (kind === 'test_mark') {
+    const from = index ? state.choice.steps[index - 1]!.position : state.currentActor;
+    const changedElsewhere = measureChangedRegions(first, second, [from, destination]).totalPixels > 0;
+    reason = changedElsewhere ? reached ? 'mark_entered_and_other_cells_changed' : 'contact_changed_other_cells_without_entry'
+      : reached ? 'mark_entered_without_other_cell_changes' : 'mark_not_entered_and_no_other_cell_changed';
+  }
+  return { matched: null, seal_prefix: true, reason };
+}
+
+export function createFrameContactTrial(): NativeFamily<ContactProposal> {
+  let exploration: ExplorationScene | null = null;
+  return {
+    id: frameContactTrialId,
+    async propose(observation: NativeObservation, rows, _inputs, remaining) {
+      if (remaining < 1 || !observation.palette) return null;
+      const scene = exploration?.epoch === observation.level_epoch ? exploration : null;
+      const actor = scene && relocateActor(scene, rows);
+      const candidate = actor && scene ? planContactExploration({ ...scene, currentActor: actor,
+        attempted: [...scene.attempted, ...(scene.deferred ?? []).filter(item => item.frameHash === observation.frame_hash).map(item => item.id)] }, rows, observation.available_action_refs,
+        Math.min(remaining, maximumCommittedActions)) : null;
+      const next = candidate && scene && actor ? { id: candidate.objective.id, choice: candidate.choice, currentActor: actor,
+        actorMarks: scene.actorMarks, highlight: scene.highlight } : null;
+      const trial = !next && observation.revision === 1 ? findFrameContactTrial(rows, observation.palette, observation.available_action_refs) : null;
+      if (!trial && !next) return null;
+      const ref = observation.observation_ref;
+      if (next) {
+        const choice = next.choice;
+        const pointBinding = choice.point ? await ObservedInputDomain.makeLocusWitness(observation, rows, choice.point,
+          { reason: choice.question, evidence: [ref] }) : null;
+        const data: NativeCommand['data'] = choice.point ? { x: choice.point[0], y: choice.point[1] } : {};
+        const actions = choice.steps.map(step => ({ action_ref: step.action, data }));
+        const objective = { kind: choice.kind, scope: ref.split(':revision:', 1)[0]!,
+          subjects: [next.currentActor.join(','), choice.target.join(',')], parentObjective: 'G_official_completion',
+          satisfactionContract: 'observe_the_result_of_the_ranked_discovery_trial' };
+        const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence: [ref] };
+        const id = `discovery:${need.id}`;
+        return { status: 'proposed', kind: frameContactTrialId, discoveryFollowUp: next, needId: need.id, actions,
+          steps: actions.map((action, i) => ({ action, expected_after: i < actions.length - 1 ? { position: choice.steps[i]!.position.slice(0, 2) } : null,
+            ...(pointBinding ? { point_binding: pointBinding } : {}) })),
+          binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+          question: { reason: choice.objective, hypothesis_refs: [ref] }, route_refs: [ref],
+          sicLocalDecision: { strategy: 'P05', objective: { id, label: choice.objective, parent: 'G_official_completion' }, need },
+          sicSituationCard: { strategy: 'P05', mode: 'exploration', situation: choice.objective, need: choice.question,
+            evidence: [ref], agenda: [], members: [next.currentActor, choice.target] },
+          compositions: [{ id, observed: false, open_question: choice.question, relations: ['contributes_to:G_official_completion'] }],
+          bundle_template: { operation_key: 'OP18', composition_ref: id, objective_ref: 'G_official_completion', purpose: choice.objective,
+            preconditions: {}, preserve_refs: [], evidence: [ref], actions, outcome_guard: { path: ['value'], contains: id } } };
+      }
+      if (!trial) return null;
+      const action = { action_ref: trial.actionRef, data: {} };
+      const objective = { kind: 'measure_adjacent_sprite_contact', scope: ref.split(':revision:', 1)[0]!,
+        subjects: ['suspected_active_actor', 'adjacent_marked_object'], parentObjective: 'G_official_completion',
+        satisfactionContract: 'observe_the_effect_of_one_directional_contact_probe' };
+      const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence: [ref] };
+      const id = `opening-contact:${need.id}`;
+      return { status: 'proposed', kind: frameContactTrialId, frameContactTrial: trial, needId: need.id, actions: [action],
+        steps: [{ action, expected_after: null }], binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+        question: { reason: aim, hypothesis_refs: [ref] }, route_refs: [ref],
+        sicLocalDecision: { strategy: 'P05', objective: { id, label: aim, parent: 'G_official_completion' }, need },
+        sicSituationCard: { strategy: 'P05', mode: 'exploration', situation: aim, need: aim, evidence: [ref], agenda: [], members: [trial.actor, trial.target] },
+        compositions: [{ id, observed: false, open_question: aim, relations: ['contributes_to:G_official_completion'] }],
+        bundle_template: { operation_key: 'OP18', composition_ref: id, objective_ref: 'G_official_completion', purpose: aim,
+          preconditions: {}, preserve_refs: [], evidence: [ref], actions: [action], outcome_guard: { path: ['value'], contains: id } } };
+    },
+    before(proposal, index, packet, observation) {
+      if (isFollowUp(proposal)) {
+        const next = proposal.discoveryFollowUp;
+        const from = index === 0 ? next.currentActor : next.choice.steps[index - 1]?.position;
+        const admitted = Boolean(from && proposal.binding?.level_epoch === observation.level_epoch
+          && (index > 0 || proposal.binding?.observation_ref === observation.observation_ref)
+          && actorMatches(next, packet.frame_rows, from));
+        return { admitted, reason: admitted ? 'actor_observed_on_ranked_trial_route' : 'trial_route_actor_changed' };
+      }
+      const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
+      return { admitted, reason: admitted ? 'bright_actor_and_adjacent_mark_bound_on_current_frame' : 'opening_contact_observation_changed' };
+    },
+    after(proposal, index, before, after, rows, next) {
+      if (isFollowUp(proposal)) {
+        if (before.level_epoch !== after.level_epoch) return { matched: null, seal_prefix: true, reason: 'official_boundary' };
+        return assessFollowUp(proposal.discoveryFollowUp, index, rows, next);
+      }
+      const reason = before.level_epoch === after.level_epoch ? outcome(proposal.frameContactTrial, rows, next) : 'official_boundary';
+      return { matched: null, seal_prefix: true, reason };
+    },
+    record(before, after, _command, rows, next, proposal, index, frames) {
+      if (isFollowUp(proposal)) {
+        if (!exploration || before.level_epoch !== after.level_epoch) return { events: [] };
+        const follow = proposal.discoveryFollowUp, result = assessFollowUp(follow, index, rows, next);
+        const destination = follow.choice.steps[index]!.position;
+        const switched = result.reason === 'control_highlight_transferred';
+        const actorMarks = switched ? tilePixels(next, destination).flatMap((color, at) => color === exploration!.floor ? [] : [{index: at, color}])
+          : exploration.actorMarks;
+        const currentActor = switched ? destination : relocateActor({ ...exploration, currentActor: destination }, next) ?? exploration.currentActor;
+        const footholds = follow.choice.kind === 'test_crossing' && result.reason === 'actor_observed_on_trial_cell'
+          ? [...exploration.footholds, destination] : exploration.footholds;
+        const needsNewApproach = result.reason === 'projected_floor_route_diverged';
+        exploration = { ...exploration, currentActor, actorMarks, footholds,
+          attempted: result.seal_prefix && !needsNewApproach ? [...exploration.attempted, follow.id] : exploration.attempted,
+          deferred: needsNewApproach ? [...(exploration.deferred ?? []).filter(item => item.id !== follow.id),
+            { id: follow.id, frameHash: after.frame_hash }] : exploration.deferred ?? [] };
+        return { events: result.seal_prefix ? [{ kind: 'observed_exploration_trial', objective: follow.id, result: result.reason,
+          before: before.observation_ref, after: after.observation_ref }] : [] };
+      }
+      const result = before.level_epoch === after.level_epoch ? outcome(proposal.frameContactTrial, rows, next) : 'official_boundary';
+      const discoveries = before.level_epoch === after.level_epoch && after.palette ? measureContactDiscoveries(rows, next, frames,
+        after.palette, after.available_action_refs, proposal.frameContactTrial) : null;
+      exploration = discoveries ? { agenda: discoveries.agenda, grid: discoveries.grid, floor: discoveries.floor,
+        currentActor: discoveries.currentActor, actorMarks: discoveries.actorMarks, highlight: proposal.frameContactTrial.highlight,
+        epoch: after.level_epoch, attempted: [], footholds: [] } : null;
+      return { events: [{ kind: 'observed_opening_sprite_contact', before: before.observation_ref, after: after.observation_ref, result }] };
+    },
+    state: () => ({ exploration }),
+    restore(value) { exploration = (value.exploration as ExplorationScene | undefined) ?? null; },
+  };
+}

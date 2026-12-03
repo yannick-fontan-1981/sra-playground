@@ -113,22 +113,22 @@ export function observeLesson(learned:Set<WarehouseLesson>,before:LessonObservat
 }
 
 const hints:Record<WarehouseLesson,string>={
-  move:'Déplace le personnage portant le point blanc avec les flèches. Les autres restent en place : observe aussi leurs appuis et les monstres voisins.',
-  select:'Clique sur l’autre personnage, utilise Tab dans la grille ou les boutons Guerrier et Voleur. La sélection ne fait avancer ni les portes ni les monstres.',
-  'warrior-push':'Le Guerrier rouge pousse devant lui avec une flèche. Place-toi derrière la caisse ou le miroir : toute la file avance si son extrémité est libre.',
-  chain:'Deux pièces alignées peuvent avancer ensemble avec le Guerrier. Prévois la dernière case : une caisse dans l’eau devient un appui fixe.',
-  'single-pull':'Le Voleur ne tire que la pièce adjacente derrière lui. S’il y en a deux en file, la plus éloignée reste à sa place : observe leur séparation.',
-  release:'Après avoir tiré, pars de côté pour laisser la caisse en place. Le Guerrier pourra reprendre cette caisse depuis une autre direction.',
-  'thief-pull':'Le Voleur vert tire la pièce juste derrière lui quand il avance vers une case libre. Il ne pousse jamais. Place-toi devant la caisse puis éloigne-toi ; un pas de côté permet de la lâcher.',
-  'mirror-motion':'Pousse un miroir avec le Guerrier ou tire-le avec le Voleur. Son orientation ne change pas, mais ses arrivées changent : observe les marques gris clair.',
-  platform:'Une caisse envoyée dans l’eau devient un appui marron avec X cyan. Ce détour peut donner accès au côté nécessaire pour tirer ou pousser une autre pièce.',
-  mirror:'Le plus proche du miroir traverse ; à la même distance, les deux occupants échangent leurs places. Le + gris clair annonce un héros, le contour carré une caisse. Espace active tous les miroirs sans déclencher la traction du Voleur.',
-  gate:'Un + rose réagit au poids d’un héros ou d’un objet. Observe la porte liée : elle peut libérer le passage ou pousser en se fermant. Attention : tirer un objet hors du bouton peut relancer la presse.',
-  goals:'Place les deux personnages sur les deux contours jaunes en même temps. Le premier arrivé reste sélectionnable et peut encore aider son partenaire.',
+  move:'Use the arrow keys to move the actor with the white marker. Watch the footholds and nearby monsters as you move.',
+  select:'Click the other actor, press Tab on the board, or use the selection buttons. Selecting leaves gates and monsters in place.',
+  'warrior-push':'The red actor pushes forward. Move behind a crate or mirror and push. The whole row moves if the far end is free.',
+  chain:'The red actor can push two aligned pieces at once. Check the last cell. A crate pushed into water becomes a fixed foothold.',
+  'single-pull':'The green actor pulls the adjacent piece from behind. When two pieces are aligned, the farther one stays in place.',
+  release:'After pulling, take a step sideways to leave the crate in place. The red actor can then move it from another direction.',
+  'thief-pull':'Stand in front of a crate with the green actor and move into a free cell. The crate follows. Step sideways to release it.',
+  'mirror-motion':'Push a mirror with the red actor or pull it with the green actor. Its orientation stays fixed. Light gray marks show the new destinations.',
+  platform:'A crate pushed into water becomes a brown foothold with a cyan X. Use it to reach the side of another piece you need to push or pull.',
+  mirror:'The nearer occupant crosses. Occupants at equal distances swap places. A light gray cross marks an actor’s destination and an outline marks a crate’s destination. Space activates all mirrors.',
+  gate:'A pink cross reacts to the weight of an actor or object. The linked gate can open a passage or push pieces when closing. Pulling a piece off the switch can actuate the press again.',
+  goals:'Place both actors on the yellow outlines at the same time. The first actor to arrive can still be selected and help the other.',
 };
 export function lessonPrompt(learned: ReadonlySet<WarehouseLesson>): string {
   const next = lessonIds.find(id => !learned.has(id));
-  return next ? hints[next] : 'Les douze découvertes sont acquises. Prépare les positions des deux héros et choisis entre marcher, tirer et partir par reflet.';
+  return next ? hints[next] : 'All twelve discoveries are complete. Position both actors and choose how to move, pull or cross through a mirror.';
 }
 
 export function heroSelection(frame: number[][], kind?: HeroKind): Point | undefined {
@@ -139,13 +139,13 @@ export function heroSelection(frame: number[][], kind?: HeroKind): Point | undef
 export function actionFeedback(before: LessonObservation, next: LessonObservation & { state: string }, action: number): string {
   const selected=visibleHeroes(before.frame).find(h=>h.selected),final=visibleHeroes(actionFrame(before,next)).find(h=>h.kind===selected?.kind);
   const changed=selected&&!sameCell(selected,final);
-  return next.state==='GAME_OVER'?'Un personnage a été perdu. Z annule toute la séquence ; R recommence la salle.'
-    :next.levelsCompleted>before.levelsCompleted?'Les deux destinations sont occupées. Salle terminée !'
-    :action===6?'Personnage sélectionné. Le décor et les monstres n’avancent pas.'
-    :reflected(before,next,action)?'Reflet effectué : priorité au plus proche, échange à distance égale. Le Voleur ne tire rien pendant ce départ.'
-    :action===5?'Reflet bloqué ou aucun occupant devant les faces blanches. Un miroir qui gêne le trajet clignote en rouge.'
-    :pulled(before,next,action)?'Une pièce tirée dans la case quittée par le Voleur. Un pas de côté permet de la lâcher.'
-    :pushLength(before,next,action)>1?'Toute la file avance d’une case sous la poussée du Guerrier.'
-    :pushLength(before,next,action)===1?'Une pièce poussée d’une case par le Guerrier.'
-    :!changed?selected?.kind==='thief'?'Le Voleur ne pousse pas. Libère sa case d’arrivée ou approche la pièce par l’autre côté.':'Ce déplacement est bloqué. Change de côté ou de personnage.':'';
+  return next.state==='GAME_OVER'?'An actor was lost. Press Z to undo the sequence or R to restart the room.'
+    :next.levelsCompleted>before.levelsCompleted?'Both destinations are occupied. Room complete!'
+    :action===6?'Actor selected. The board and monsters stay in place.'
+    :reflected(before,next,action)?'Reflection complete. The nearer occupant crosses. Occupants at equal distances swap places.'
+    :action===5?'The reflection was blocked or no occupant was aligned with the white faces. A mirror blocking the route flashes red.'
+    :pulled(before,next,action)?'A piece moved into the cell the green actor left. Step sideways to release it.'
+    :pushLength(before,next,action)>1?'The red actor pushed the whole row one cell.'
+    :pushLength(before,next,action)===1?'The red actor pushed a piece one cell.'
+    :!changed?selected?.kind==='thief'?'Clear the green actor’s destination or approach the piece from the other side.':'Movement blocked. Try another side or actor.':'';
 }

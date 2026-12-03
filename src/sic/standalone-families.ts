@@ -81,6 +81,7 @@ import { learnReceptionAccessId, receptionAccessId } from './reception-access.ts
 import { verifyMarkerPlacementId } from './marker-coverage.ts';
 import { coordinateObservedMotionId, reflectedPlacementId } from './reflected-placement.ts';
 import { verifyCoupledRouteId } from './coupled-motion.ts';
+import { frameContactTrialId } from './frame-contact-trial.ts';
 import { learnConnectedRouteId, verifyConnectedRouteId } from './material-route.ts';
 import { learnInventoryTransferId, verifyInventoryTransferId } from './inventory-access.ts';
 import { learnRemoteReplayId, verifyRemoteReplayId } from './replay-access.ts';
@@ -119,7 +120,7 @@ import { learnMaterialAssemblyId, materialAssemblyId } from './material-assembly
 
 export const standalonePlanningGroups = [
   { id: observedPressureRecoveryGroup, families: [observedActorCompositionId, publicInputExplorationId, verifyOrderedFeedbackId, receptionAccessId, observedRouteInterventionId, observedCarrierReductionId, markedCompartmentFlowId, verifyContactOrderId, navigateRevealedGridId, legendRecolorId] },
-  { id: observedMechanicsGroup, families: [markedCollectionId, visibleConfigurationCoverageId, markedCompartmentFlowId, animationContactId,
+  { id: observedMechanicsGroup, families: [frameContactTrialId, markedCollectionId, visibleConfigurationCoverageId, markedCompartmentFlowId, animationContactId,
     observedRelayRouteId, observedPrefixQuotasId, observedCarrierReductionId, observedLinePlacementId, observedPolePairId, verifyPreviewPlacementId, learnTransportAccessId,
     learnTurnPostsId, learnDirectionalReceptionId, verifyOrderedFeedbackId,
     verifyInventoryTransferId, learnInventoryTransferId, chartRouteId, framedContactId, coupledGaugeRouteId, reproduceCueId, arrangeTurnPostsId, directionalReceptionId, pairedPassageId,

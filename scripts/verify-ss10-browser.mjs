@@ -102,7 +102,7 @@ try {
   const [width, height, rendering] = await canvas.evaluate(node => [node.width, node.height, getComputedStyle(node).imageRendering]);
   assert.deepEqual([width, height], [64, 64]);
   assert.match(rendering, /^(pixelated|crisp-edges)$/);
-  assert.equal(await page.locator('#space-button').textContent(), 'Reflet');
+  assert.equal(await page.locator('#space-button').textContent(), 'Reflect');
   assert.deepEqual(await page.locator('#game-select optgroup[label="Custom 4 · Sinking Star"] option').evaluateAll(items => items.map(item => item.value)), groups);
   assert.deepEqual(await levels.locator('option').evaluateAll(items => items.map(item => item.value)), eight);
   assert.match(await page.locator('#board-source-credit a').getAttribute('href'), /^https:\/\/store\.steampowered\.com\//);
@@ -200,7 +200,7 @@ try {
     assert.deepEqual(warning.frameDurationsMs, [110, 70, 110, 0]);
     assert.equal(pixelHash(warning.frame, warning.palette), pixelHash(beforeWarning.frame, beforeWarning.palette));
     await assertPaints(warning);
-    assert.match(await page.locator('#game-feedback').textContent(), /clignote en rouge/);
+    assert.match(await page.locator('#game-feedback').textContent(), /flashes red/);
     const changedMirrors = new Set();
     for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
       if (warning.frames[0][y][x] === beforeWarning.frame[y][x]) continue;
@@ -283,8 +283,8 @@ try {
     assert.equal(await tutorial.isVisible(), level === 1);
     if (level === 6) assert.equal(SS10_LEVELS[level - 1].title, 'Le dernier changement de sens');
     if (level === 8) {
-      assert.match(await page.locator('#ss10-source-label').textContent(), /Heroes and Water.*énigme 3/);
-      assert.match(await page.locator('#ss10-objective').textContent(), /cinq appuis/);
+      assert.match(await page.locator('#ss10-source-label').textContent(), /Heroes and Water.*puzzle 3/);
+      assert.match(await page.locator('#ss10-objective').textContent(), /five footholds/);
       for (const [x, y] of finaleSupports) assert.equal(observed.frame[y + 1][x + 1], 9);
     }
   }

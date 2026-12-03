@@ -148,6 +148,24 @@ test('native V6 commands require exact coordinate arguments and never alias acti
   ]) assert.throws(() => nativeV6Action(command));
 });
 
+test('preparation pauses with the next exact ticket both at entry and after a sealed prefix', async () => {
+  const { agent, context, transport } = harness();
+  transport.prefixLength = 1;
+  await agent.prepare();
+  const ticket = transport.ticket!.id;
+  assert.deepEqual(context.actions, []);
+  assert.equal(agent.snapshot.pendingAction?.id, 1);
+  assert.equal(agent.snapshot.phase, 'authorised_not_executed');
+  await agent.step();
+  assert.deepEqual(context.actions, [{ id: 1 }]);
+  assert.equal(transport.operations.find(operation => operation.type === 'advance')?.ticketId, ticket);
+  assert.equal(agent.snapshot.phase, 'sealed_prefix');
+  await agent.prepare();
+  assert.equal(context.actions.length, 1);
+  assert.equal(transport.operations.at(-1)?.type, 'resume');
+  assert.equal(agent.snapshot.pendingAction?.id, 1);
+});
+
 test('sixteen-action batches preserve the coroutine beyond twelve actions and reconcile only at prefix boundaries', async () => {
   const { agent, context, transport, presentationModes } = harness();
   const running = agent.run();

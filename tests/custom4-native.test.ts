@@ -44,6 +44,13 @@ import { heroSelection as chorusHeroSelection, lessonIds as chorusLessonIds, obs
 import ss09Witnesses from '../experiments/sinking-star-ss09/tests/witnesses.json' with { type: 'json' };
 import ss09Failures from '../experiments/sinking-star-ss09/tests/failures.json' with { type: 'json' };
 import { createSs10Backend } from '../src/games/sinking-star-ss10.ts';
+import { proposeFrameRoles } from '../src/sic/frame-role-hypotheses.ts';
+import { createFrameContactTrial, findFrameContactTrial } from '../src/sic/frame-contact-trial.ts';
+import { readSpriteRoles, rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-role-ledger.ts';
+import type { NativeObservation, NativePublicObservation } from '../src/logos-engine/v6-native-types.ts';
+import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
+import { measureNativeObservation, ObservedInputDomain, type LocusWitness } from '../src/logos-engine/v6-native-observer.ts';
+import { findVisibleDestinations, measureContactDiscoveries } from '../src/sic/contact-discoveries.ts';
 import { DuoPuzzleSession as WarehouseDuoSession, compileLevel as compileWarehouseLevel } from '../experiments/sinking-star-ss10/src/core.ts';
 import { SS10_LEVELS } from '../experiments/sinking-star-ss10/src/levels.ts';
 import { heroSelection as warehouseHeroSelection, lessonIds as warehouseLessonIds, observeLesson as observeWarehouseLesson, visibleHeroes as visibleWarehouseHeroes, type WarehouseLesson } from '../experiments/sinking-star-ss10/src/tutorial.ts';
@@ -1184,6 +1191,110 @@ for (const [index, { level, actions }] of ss09Failures.entries()) {
   });
 }
 
+test('SS10 proposes roles on the opening frame and follows the visual selection highlight', async () => {
+  const dispatcher = createGameDispatcher(async () => { throw new Error('Unexpected Python'); });
+  const opening = await dispatcher.dispatch({ type: 'load', code: 'SS10' });
+  const frame = proposeFrameRoles(opening.frame, opening.palette!, opening.enginePerceptions?.grid);
+  assert.equal(frame?.floor?.color, 3);
+  assert.equal(frame?.wall?.color, 4);
+  assert.equal(frame?.objects.length, 6);
+  assert.ok(frame?.selectable.some(motif => motif.position.join() === '11,44'));
+  assert.deepEqual(frame?.cursor?.motif.position, [11, 35]);
+  assert.equal(frame?.cursor?.highlight, 0);
+  const trial = findFrameContactTrial(opening.frame, opening.palette!, ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4']);
+  assert.equal(trial?.actionRef, 'ACTION1');
+  assert.deepEqual(trial?.actor, [11, 35, 13, 37]);
+  assert.deepEqual(trial?.target, [11, 32, 13, 34]);
+  assert.deepEqual(trial?.targetColors, [7]);
+  assert.equal(findFrameContactTrial(opening.frame, opening.palette!, ['ACTION2', 'ACTION3']), null);
+
+  const mirrorOpening = await createGameDispatcher(async () => { throw new Error('Unexpected Python'); })
+    .dispatch({ type: 'load', code: 'SS01' });
+  assert.equal(findFrameContactTrial(mirrorOpening.frame, mirrorOpening.palette!,
+    mirrorOpening.availableActionIds.map(id => `ACTION${id}`)), null);
+
+  const selected = await dispatcher.dispatch({ type: 'action', actionId: 6, data: { x: 12, y: 45 } });
+  const next = proposeFrameRoles(selected.frame, selected.palette!, selected.enginePerceptions?.grid);
+  assert.deepEqual(next?.cursor?.motif.position, [11, 44]);
+  assert.equal(next?.cursor?.highlight, 0);
+});
+
+test('SS10 ranks the transformed foothold using the opening contact animation', async () => {
+  const game = createGameDispatcher(async () => { throw new Error('Unexpected Python'); });
+  const before = await game.dispatch({ type: 'load', code: 'SS10' });
+  const keys = before.availableActionIds.map(id => `ACTION${id}`);
+  assert.deepEqual(findVisibleDestinations(before.frame, before.palette!, before.enginePerceptions?.grid).map(goal => goal.label), ['yellow outlined cells']);
+  const contact = findFrameContactTrial(before.frame, before.palette!, keys)!;
+  const after = await game.dispatch({ type: 'action', actionId: 1 });
+  const discovery = measureContactDiscoveries(before.frame, after.frame, after.frames, after.palette!, keys, contact)!;
+  const [first, second] = discovery.trials;
+  assert.equal(first?.kind, 'test_crossing');
+  assert.equal(first.unlocksAccess, true);
+  assert.deepEqual(first.target, [20, 23, 22, 25]);
+  assert.deepEqual(first.steps.map(step => step.action), ['ACTION1', 'ACTION1', 'ACTION1', 'ACTION4', 'ACTION4', 'ACTION4']);
+  assert.equal(second?.kind, 'test_control_transfer');
+  assert.ok(discovery.findings.some(finding => finding.evidence.some(frame => frame.label === 'Animation frame 4')));
+  assert.deepEqual(discovery.destinations.map(goal => [goal.label, goal.distances]), [['yellow outlined cells', [17, 18]]]);
+  assert.ok(discovery.mechanisms.some(link => link.from === 'pink pressure-switch candidate'
+    && link.to === 'pink pusher candidate' && link.status === 'Hypothesis'));
+  const staticOnly = measureContactDiscoveries(before.frame, after.frame, [after.frame], after.palette!, keys, contact)!;
+  assert.ok(!staticOnly.trials.some(trial => trial.kind === 'test_crossing'));
+});
+
+test('SS10 executes and removes agenda objectives while retaining overlapped and cross-level sprites', async () => {
+  const game = createGameDispatcher(async () => { throw new Error('Unexpected Python'); });
+  const family = createFrameContactTrial();
+  let current = await game.dispatch({ type: 'load', code: 'SS10' }), revision = 1;
+  const testGame = 'SS10-role-ledger-test';
+  const recordBoard = () => rememberBoardSprites({ ...current, gameCode: testGame });
+  const packet = (): NativePublicObservation => ({ frame_rows: current.frame, frame_packet: current.frames, level: current.level,
+    levels_completed: current.levelsCompleted, state: current.state, step_index: revision - 1, palette: current.palette,
+    available_action_refs: current.availableActionIds.map(id => `ACTION${id}`), frame_hash: String(revision) });
+  const observation = (): Promise<NativeObservation> => measureNativeObservation(packet(), revision, 'test');
+  recordBoard();
+  const original = new Set(readSpriteRoles(testGame).map(sprite => sprite.key));
+  const findings: string[] = [];
+  const triedIds = new Set<string>();
+  for (let experiment = 0; experiment < 10; experiment++) {
+    const proposal = await family.propose(await observation(), current.frame, [], 16);
+    if (!proposal) break;
+    assert.doesNotThrow(() => retainNativeJson(proposal));
+    const follow = proposal.discoveryFollowUp as { id: string; currentActor: import('../src/logos-engine/v6-native-types.ts').NativeBox;
+      choice: { target: import('../src/logos-engine/v6-native-types.ts').NativeBox; objective: string;
+        steps: { action: string; position: import('../src/logos-engine/v6-native-types.ts').NativeBox }[] } } | undefined;
+    if (follow) { assert.ok(!triedIds.has(follow.id)); triedIds.add(follow.id); }
+    for (const [index, action] of proposal.actions.entries()) {
+      const before = current, observedBefore = await observation(), currentPacket = packet();
+      assert.equal((await family.before(proposal, index, currentPacket, observedBefore)).admitted, true);
+      assert.equal(await ObservedInputDomain.pointGuard(currentPacket, action, proposal.steps![index] as { point_binding?: LocusWitness }), true);
+      const command = Number(action.action_ref.slice(6));
+      current = await game.dispatch({ type: 'action', actionId: command, ...(command === 6 ? { data: { x: action.data.x!, y: action.data.y! } } : {}) });
+      revision++;
+      const observedAfter = await observation(), outcome = await family.after(proposal, index, observedBefore, observedAfter, before.frame, current.frame, current.frames);
+      await family.record(observedBefore, observedAfter, action, before.frame, current.frame, proposal, index, current.frames);
+      assert.doesNotThrow(() => retainNativeJson(family.state()));
+      recordBoard();
+      rememberRoleExperiment({ ...before, gameCode: testGame }, { ...current, gameCode: testGame }, revision - 1, command,
+        { nextIndex: index, frameContact: proposal.frameContactTrial as import('../src/sic/native-resolution.ts').NativeResolution['frameContact'],
+          explorationTrial: follow ? { id: follow.id, label: follow.choice.objective, start: follow.currentActor, target: follow.choice.target, steps: follow.choice.steps } : undefined }, outcome);
+      if (!outcome.seal_prefix) continue;
+      findings.push(outcome.reason);
+      break;
+    }
+  }
+  assert.equal(triedIds.size, 8);
+  for (const expected of ['actor_observed_on_trial_cell', 'mark_entered_without_other_cell_changes', 'mark_entered_and_other_cells_changed',
+    'control_highlight_transferred', 'crate_followed_retreating_actor']) {
+    assert.ok(findings.includes(expected));
+  }
+  assert.ok(readSpriteRoles(testGame).some(sprite => sprite.roles.some(role => role.name === 'Floor · verified foothold' && role.action === 7)));
+  assert.ok(readSpriteRoles(testGame).some(sprite => sprite.overlay === 'Composite · actor over a marked cell'));
+  current = await game.dispatch({ type: 'selectLevel', level: 2 });
+  recordBoard();
+  assert.ok(readSpriteRoles(testGame).some(sprite => sprite.levels.includes(2)));
+  assert.ok([...original].every(key => readSpriteRoles(testGame).some(sprite => sprite.key === key)));
+});
+
 test('SS10 matches the laboratory in all eight rooms and records twelve tutorial discoveries', async () => {
   const backend = createSs10Backend();
   const dispatcher = createGameDispatcher(async () => { throw new Error('Unexpected Python'); });
@@ -1192,6 +1303,9 @@ test('SS10 matches the laboratory in all eight rooms and records twelve tutorial
   let current = await dispatcher.dispatch({ type: 'load', code: ' ss10 ' });
   assert.deepEqual(current, await backend.dispatch({ type: 'load', code: 'SS10' }));
   assert.deepEqual(current, reference.observe());
+  assert.deepEqual(current.enginePerceptions, { grid: {
+    columns: 20, rows: 20, cellWidthPx: 3, cellHeightPx: 3, originXPx: 2, originYPx: 2,
+  } });
   const publicKeys = Object.keys(current);
   const pressWorld = compileWarehouseLevel(SS10_LEVELS[6]!);
   assert.deepEqual(Object.fromEntries(pressWorld.circuits.map(({ id, color }) => [id, color])), { presse: 0, pont: 14, sortie: 15 });

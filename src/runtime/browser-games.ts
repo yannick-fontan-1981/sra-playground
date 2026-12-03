@@ -1,4 +1,15 @@
 /** Browser-only bridge. Game state and history stay inside a dedicated worker. */
+export interface GameEnginePerceptions {
+  readonly grid?: {
+    readonly columns: number;
+    readonly rows: number;
+    readonly cellWidthPx: number;
+    readonly cellHeightPx: number;
+    readonly originXPx: number;
+    readonly originYPx: number;
+  };
+}
+
 export interface GameObservation {
   gameCode: string;
   frame: number[][];
@@ -13,6 +24,8 @@ export interface GameObservation {
   levelsCompleted: number;
   defaultFps: number;
   palette?: string[];
+  /** Player-facing facts explicitly published by the game engine. */
+  enginePerceptions?: GameEnginePerceptions;
 }
 
 type Request = { type: 'load'; code: string; level?: number }
