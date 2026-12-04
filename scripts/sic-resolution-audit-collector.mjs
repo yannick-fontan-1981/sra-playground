@@ -7,7 +7,7 @@ import { rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-
 import { cropReturn } from '../src/logos-engine/v6-public-return-visuals.ts';
 
 const capped = (text, size = 420) => typeof text === 'string' && text ? text.slice(0, size) : undefined;
-const compactStep = ({ proof, ...step }) => ({ ...step, ...(proof ? { proof: { label: proof.label, action: proof.action } } : {}) });
+const compactStep = ({ proof, contactFindings, ...step }) => ({ ...step, ...(proof ? { proof: { label: proof.label, action: proof.action } } : {}) });
 const historyDetailsLimit = 96;
 const terms = /\b(?:crate|water|mirror|door|gate|button|pressure plate|platform|enemy|key|furnace|carrier|switch|teleport)\b/gi;
 
