@@ -31,7 +31,7 @@ const ratio = (number, count) => count ? number / count : null;
 const normalize = text => text?.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() ?? '';
 const distinct = (why, title) => Boolean(normalize(why) && normalize(why) !== normalize(title));
 const causes = /\b(?:because|evidence|earlier|suggest|reference|observed|shown|showed|only|needs?|keeps?|compare|permits?|allows?|reachable|before|after|leave|opens?|would|predicted|if|blocked|shorter|closer|required|first in a sequence)\b/i;
-const vague = /^(?:the (?:settled board|native check|game increased|game returned)|a command return was recorded)/i;
+const vague = /^(?:the (?:settled board|native check|game increased|game recorded another|game returned)|a command return was recorded|part of the board changed|this action has no comparable)/i;
 const roles = /\b(?:crate|water|mirror|door|gate|button|pressure plate|platform|enemy|key|furnace|carrier|switch|teleport)\b/i;
 const opaque = /\b(?:[a-z]+_[a-z_]+|(?:OP|ACTION|P)\d+|observation_ref|native check matched)\b/i;
 const alternative = /\b(?:compare|either|choose|instead|alternative|only|versus|whether|otherwise|if|failed|blocked|closer|shorter|more|less|best)\b/i;
@@ -85,10 +85,10 @@ function rate(level) {
     if (!row.plan && !row.nativeQuestion && !row.wanted) issue('missingPlan', row);
     if (!row.why) issue(row.nativeQuestion || row.prior.length || (row.wanted && !/^G_/i.test(row.wanted)) ? 'hiddenNative' : 'missingNative', row);
     else if (!distinct(row.why, row.title) || !causes.test(row.why)) issue('restatedAction', row);
-    if (row.prior.length && !row.proof && !/\b(?:action|source|prior|evidence)\b/i.test(row.why ?? '')) issue('implicitEvidence', row);
+    if (row.prior.length && !row.evidence && !row.proof && !/\b(?:action|source|prior|evidence)\b/i.test(row.why ?? '')) issue('implicitEvidence', row);
     if (vague.test(row.result ?? '')) issue('vagueReturn', row);
     if (opaque.test([row.title, row.result].join(' '))) issue('opaque', row);
-    if (row.candidates && !alternative.test(row.why ?? '')) issue('unpublishedAlternatives', row);
+    if (row.candidates && !row.displayedAlternatives && !alternative.test(row.why ?? '')) issue('unpublishedAlternatives', row);
   }
   for (const row of rows) {
     if (!row.completed && row.matched === null && !row.outcome) issue('untranslatedReturn', row);
@@ -97,7 +97,7 @@ function rate(level) {
   const negative = rows.filter(row => row.matched === false);
   for (const row of negative) if (!phaseAt.has(row.sequence)) issue('missingRevision', row);
   const recoveries = audit.recoveries ?? [];
-  for (const row of recoveries) if (!/(?:undid|reset|recover|restor)/i.test(phaseAt.get(row.sequence)?.result ?? '')) issue('missingRevision', row);
+  for (const row of recoveries) if (!/(?:undid|reset|recover|restor)/i.test(phaseAt.get(row.sequence)?.recovery ?? phaseAt.get(row.sequence)?.result ?? '')) issue('missingRevision', row);
   for (const phase of phases) {
     if (phase.count > 1 && phase.latest - phase.action + 1 > phase.count) issue('groupedNonconsecutive', phase);
     if (roles.test([phase.title, phase.rationale, phase.result].join(' ')) &&
@@ -106,7 +106,7 @@ function rate(level) {
     }
   }
   const done = rows.findLast(row => row.completed);
-  if (done && !done.why && vague.test(done.result ?? '')) issue('terminalGap', done);
+  if (done && vague.test(done.result ?? '') && !(done.expected && done.why)) issue('terminalGap', done);
 
   const objectiveClarity = row => {
     const title = row.title ?? '';
@@ -117,7 +117,7 @@ function rate(level) {
   const ranked = use.filter(row => distinct(row.why, row.title));
   const objective = onFive(mean(use.map(objectiveClarity)));
   const rationale = onFive(mean(use.map(row => distinct(row.why, row.title) ? causes.test(row.why) ? 1 : .45 : 0)));
-  const evidence = onFive(mean(use.map(row => row.prior.length && /\b(?:action|source|evidence)\b/i.test(row.why ?? '') ? 1
+  const evidence = onFive(mean(use.map(row => row.evidence || row.prior.length && /\b(?:action|source|evidence)\b/i.test(row.why ?? '') ? 1
     : row.proof && row.why ? .8 : row.proof ? .5 : row.prior.length ? .25 : 0)));
   const test = onFive(mean(use.map(row => row.matched !== null && row.result && !vague.test(row.result) ? 1
     : row.matched !== null && row.why ? .65 : row.matched !== null || row.outcome ? .4 : .1)));
@@ -125,7 +125,7 @@ function rate(level) {
   const continuity = onFive(Math.max(0, .6 * ratio(ranked.length, use.length) + .4 * ratio(phases.filter(phase => phase.rationale).length, Math.max(1, phases.length))
     - .25 * grouping - (problems.terminalGap.count ? .2 : 0)));
   const alternatives = onFive(mean(use.filter(row => row.candidates || row.mode === 'exploration').map(row =>
-    alternative.test(row.why ?? '') ? 1 : alternative.test(row.title ?? '') ? .35 : 0)));
+    row.displayedAlternatives || alternative.test(row.why ?? '') ? 1 : alternative.test(row.title ?? '') ? .35 : 0)));
   const vocabulary = onFive(mean(phases.map(phase => {
     const text = [phase.title, phase.rationale, phase.result].join(' ');
     const grounded = /\b(?:observed|suspected|likely|could|seems|matching|evidence|action \d|confirmed|pattern|marked)\b/i.test(phase.rationale ?? '');
@@ -175,6 +175,7 @@ const summary = {
   publicPlans: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.summary?.decisions ?? 0), 0),
   statedReasons: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.summary?.reasons ?? 0), 0),
   checkedReturns: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.summary?.checks ?? 0), 0),
+  timelineActions: [...results.values()].flatMap(game => game.levelStats ?? []).reduce((n, level) => n + (level.audit?.summary?.timelineCount ?? 0), 0),
   choicePoints: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.choicePoints ?? 0), 0),
   priorChoicePoints: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.priorChoicePoints ?? 0), 0),
   replaySeconds: Math.round(rounds.reduce((n, game) => n + game.elapsedMs, 0) / 1000),

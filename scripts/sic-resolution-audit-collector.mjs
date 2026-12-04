@@ -36,8 +36,7 @@ export function createResolutionAudit() {
     const seed = { sessionId: session, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
       ...(restart ? { restart } : {}),
       ...(detailed && native ? { decision: captureDecisionSprites(native, before.frame, boundary ? null : next.frame) } : {}) };
-    const receipt = detailed ? observeDirectionalReturn(seed, before.frame, next.frame, boundary, previous)
-      : { ...seed, changes: null, stationary: null, translation: null };
+    const receipt = observeDirectionalReturn(seed, before.frame, next.frame, boundary, detailed ? previous : undefined);
     if (detailed) previous = receipt;
     const discoveries = detailed && !boundary && native?.frameContact && next.palette ? measureContactDiscoveries(before.frame, next.frame,
       next.frames, next.palette, next.availableActionIds.map(id => 'ACTION' + id), native.frameContact) : null;
@@ -78,6 +77,9 @@ export function createResolutionAudit() {
       routeSteps: Math.max(native?.steps.length ?? 0, native?.route.length ?? 0),
       outcome: outcome?.reason ?? null, matched: outcome?.matched ?? null, completed: publicAction.completed,
       title: capped(phase?.title, 220), why: capped(phase?.rationale), result: capped(phase?.result),
+      expected: capped(phase?.expected), evidence: phase?.evidence?.length ?? 0,
+      displayedAlternatives: phase?.alternatives?.length ?? 0,
+      measured: !!outcome?.observed || !!receipt.translation || !!receipt.stationary,
       proof: !!phase?.proof, detailed };
     const rows = actions.get(before.level) ?? [];
     rows.push(row);
@@ -95,6 +97,7 @@ export function createResolutionAudit() {
       if (pending.length > historyDetailsLimit) project(pending.shift(), false);
     },
     settled(state) {
+      if (state.status === 'stopped' && state.sessionId === session && state.reason) history.recordStop(session, state.level, state.reason);
       const last = pending.at(-1);
       if (last && !last.acquired && state.sessionId === session && last.sequence === state.sequence
         && state.actions === last.sequence && state.status !== 'error') last.acquired = state;
@@ -113,7 +116,8 @@ export function createResolutionAudit() {
       const phases = visible?.phases.map(compactStep) ?? [];
       const lexicon = [...new Set(phases.flatMap(phase => [phase.title, phase.rationale, phase.result]
         .flatMap(part => part?.match(terms)?.map(word => word.toLowerCase()) ?? [])))].sort();
-      return { summary: visible ? { ...visible, phases } : null, rows, lexicon, recoveries: recovery.get(level) ?? [] };
+      const { timeline, ...compact } = visible ?? {};
+      return { summary: visible ? { ...compact, phases, timelineCount: timeline?.length } : null, rows, lexicon, recoveries: recovery.get(level) ?? [] };
     },
   };
 }
