@@ -835,6 +835,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     let controlledClickRegions: readonly NativeBox[] | undefined;
     this.planning = { execution: { ...this.currentExecution(execution), ...(reasoning ? { reasoningMode: reasoning.mode } : {}),
       ...(motion ? { observedControlledMotion: motion } : {}),
+      readObservedMechanisms: () => this.families.flatMap(family => family.observedMechanisms?.() ?? []),
       ...(retainedCursorRoles?.length ? { retainedCursorRoles } : {}),
       ...(panelFrontier ? { panelFrontier } : {}),
       ...(regulatedTrialRef ? { regulatedTrialRef } : {}),

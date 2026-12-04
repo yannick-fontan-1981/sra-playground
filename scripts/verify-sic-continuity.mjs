@@ -1068,7 +1068,7 @@ export function checkRun(run) {
   assert.equal(tickets.length, run.sic);
   assert.equal(tickets.length, run.issued);
   const campaignLengths = { SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
-  assert.equal(levels.length, code === 'SS10' ? 2 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
+  assert.equal(levels.length, code === 'SS10' ? 3 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
   if (code === 'WA30') {
     assert.equal(run.start, 1, 'WA30 must start at level one');
     assert.equal(run.initialCompleted, 0, 'WA30 must preserve one chronological session');
@@ -1288,7 +1288,7 @@ export function checkRun(run) {
     }
     if (code === 'SS10') {
       assert.ok(issued.every(ticket => ticket.resets === 0));
-      assert.ok(continued >= (row.level === 1 ? 30 : 50), 'SS10 lost its guarded preparation routes');
+      assert.ok(continued >= [30, 50, 28][row.level - 1], 'SS10 lost its guarded preparation routes');
       if (row.level === 2) {
         assert.equal(issued[0]?.pressure?.kind, 'select');
         assert.equal(issued[0]?.pressure?.role, 'pull');
@@ -1298,6 +1298,16 @@ export function checkRun(run) {
         const checks = issued.map(ticket => ticket.outcome?.reason).filter(reason => reason?.startsWith('pressure_'));
         assert.deepEqual(checks, ['pressure_placement_1_1_closed_hypothesis', 'pressure_placement_2_2_open_supported',
           'pressure_contrast_1_1_closed_verified', 'pressure_placement_2_2_open_verified']);
+      }
+      if (row.level === 3) {
+        const entry = issued[0]?.actorPlan?.access;
+        assert.equal(entry?.region, 'upper-right', 'SS10 L3 must start by reserving the crate for the new platform');
+        assert.match(entry?.evidence ?? '', /:epoch:1:revision:44:/);
+        const placement = issued.findIndex(ticket => ticket.outcome?.reason === 'reserved_support_formed');
+        const crossing = issued.findIndex(ticket => ticket.outcome?.reason === 'reserved_access_reached');
+        assert.ok(placement >= 0 && crossing > placement);
+        assert.deepEqual(issued[placement].actorPlan?.access?.footing, entry.footing);
+        assert.deepEqual(issued[crossing].actorPlan?.access?.landing, entry.landing);
       }
     }
     const physical = reference ? measureManipulation(row.level, issued)
@@ -1418,7 +1428,7 @@ function main() {
       ['local-carry', 'SS05', '8', '155'],
       ['actor-composition', 'SS06', '8', '125'],
       ['destination-set', 'SS07', '8', '180'],
-      ['pressure-transfer', 'SS10', '2', '150'],
+      ['pressure-transfer', 'SS10', '3', '150'],
       ['marked-field', 'source:SIGN', '6', '98'],
       ['cargo-transport', 'source:GABA', String(cargoContinuity.length), '128'],
       ['profile-preparation', 'source:LKEY', String(profileContinuity.length), String(Math.max(...profileCeilings))],

@@ -134,6 +134,7 @@ export interface NativeExecution {
   readonly reasoningMode?: import('../sic/reasoning-mode.ts').ReasoningMode;
   readonly observedControlledMotion?: import('../sic/public-input-exploration.ts').ControlledMotion;
   readonly retainedCursorRoles?: ReturnType<typeof import('../sic/cursor-role-memory.ts').currentCursorRoles>;
+  readonly readObservedMechanisms?: () => readonly import('../sic/mechanism-evidence.ts').ObservedMechanism[];
   readonly panelFrontier?: import('../sic/public-input-exploration.ts').PanelFrontier;
   readonly observedQueue?: ReturnType<typeof import('./v6-queued-field-models.ts').acquireQueuedField>;
   readonly regulatedTrialRef?: string;
@@ -199,6 +200,8 @@ export const isSicLevelRecovery = (reason: string | null) =>
 
 export interface NativeFamily<P extends NativeProposal = NativeProposal> {
   readonly id: string;
+  /** Observational effects from the retained family state, with their source references. */
+  observedMechanisms?(): readonly import('../sic/mechanism-evidence.ts').ObservedMechanism[];
   attachPrograms?(registry: NativeProgramRegistry): NativeMaybePromise<void>;
   propose(observation: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[], remaining: number,
     execution?: NativeExecution): NativeMaybePromise<P | null>;
