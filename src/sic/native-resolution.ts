@@ -168,6 +168,7 @@ interface NativeStrategyContext {
 
 export interface ResolutionEvidence {
   readonly purpose?: string;
+  readonly mode?: 'measurement';
   readonly why?: string;
   readonly expected?: string;
   readonly observations: readonly { level: number; action: number }[];
@@ -355,6 +356,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
   const id = label(planReceipt?.id);
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
+    ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),
     alternatives: agenda.filter(item => item.result !== 'selected').map(item => ({
       name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]
