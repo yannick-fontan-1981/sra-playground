@@ -11,6 +11,7 @@ import { planAlignment } from './alignment-exploration.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { bindPressureCircuit, observePressureCircuit, planPressureCircuit, pressureGroupStatus, retainActorWitness,
   type PressureCircuit, type PressureMemory } from './pressure-group-transfer.ts';
+import type { ObservedMechanism } from './mechanism-evidence.ts';
 
 export const frameContactTrialId = 'sic_test_opening_sprite_contact';
 const aim = 'Test contact between the suspected active actor and the adjacent marked object';
@@ -130,6 +131,15 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
   let exploration: ExplorationScene | null = null;
   let pressureMemory: PressureMemory | null = null;
   let pressureCircuit: PressureCircuit | null = null;
+  let mechanisms: readonly ObservedMechanism[] = [];
+  const share = (effect: string, observation: NativeObservation, subject: readonly string[], context: readonly string[],
+    result: readonly string[], consumesSubject?: true) => {
+    if (!exploration) return;
+    const fingerprint = JSON.stringify([effect, subject, context, result, exploration.grid.cellWidthPx, exploration.grid.cellHeightPx]);
+    if (mechanisms.some(w => JSON.stringify([w.effect, w.subject, w.context, w.result, ...w.footprint]) === fingerprint)) return;
+    mechanisms = [...mechanisms, { effect, subject, context, result, epoch: observation.level_epoch, evidence: observation.observation_ref,
+      footprint: [exploration.grid.cellWidthPx, exploration.grid.cellHeightPx], ...(consumesSubject ? { consumesSubject } : {}) }];
+  };
   const circuitFor = (observation: NativeObservation, rows: NativeRows) => pressureCircuit?.epoch === observation.level_epoch
     ? pressureCircuit : pressureMemory && bindPressureCircuit(pressureMemory, observation, rows);
   const pressureReturn = (follow: FollowUp, index: number, before: NativeObservation, after: NativeObservation,
@@ -155,6 +165,9 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
   };
   const family: NativeFamily<ContactProposal> = {
     id: frameContactTrialId,
+    observedMechanisms: () => mechanisms.filter(witness => witness.effect !== 'translate_actor'
+      || mechanisms.some(role => ['push_object', 'pull_object'].includes(role.effect)
+        && witness.subject.join() === role.subject.join())),
     proposeInGroup(group, observation, rows, inputs, remaining) {
       if (group === observedPressureRecoveryGroup
         && (exploration?.epoch !== observation.level_epoch || !exploration.alignment?.traversal) && !circuitFor(observation, rows)) return null;
@@ -258,6 +271,28 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
         }
         if (!exploration) return { events: [] };
         const result = assessFollowUp(follow, index, rows, next, exploration.alignment?.goals);
+        const from = index ? follow.choice.steps[index - 1]!.position : follow.currentActor;
+        const to = follow.choice.steps[index]!.position;
+        const actor = tilePixels(rows, from);
+        const tint = dominantColor(actor, [exploration.floor, exploration.highlight]);
+        const colors = (pixels: readonly number[]) => pixels.map(ink => after.palette?.[ink] ?? String(ink));
+        const crossing = exploration.alignment?.crossing;
+        const subject = tint === undefined ? [] : [...colors([tint]),
+          actor.map(pixel => pixel === tint || pixel === exploration!.highlight ? 1 : 0).join('')];
+        const axis = [(to[0] - from[0]) / exploration.grid.cellWidthPx, (to[1] - from[1]) / exploration.grid.cellHeightPx];
+        if (subject.length && directions.some(dir => dir.action_ref === _command.action_ref && dir.dx === axis[0] && dir.dy === axis[1])
+          && actorMatches(follow, next, to) && !actorMatches(follow, next, from)) {
+          share('translate_actor', after, subject, [_command.action_ref], axis.map(String));
+        }
+        if (subject.length && crossing && follow.choice.object && samePixels(tilePixels(rows, follow.choice.object), crossing.loosePiece)) {
+          if (['crate_displaced_by_contact', 'crate_formed_crossing_foothold'].includes(result.reason) && follow.choice.kind === 'test_push') {
+            share('push_object', after, subject, colors(crossing.loosePiece), []);
+          }
+          if (result.reason === 'crate_followed_retreating_actor') share('pull_object', after, subject, colors(crossing.loosePiece), []);
+          if (result.reason === 'crate_formed_crossing_foothold') {
+            share('replace_surface', after, colors(crossing.loosePiece), colors([crossing.surface]), colors(crossing.transformed), true);
+          }
+        }
         if (pressureMemory && follow.choice.object && samePixels(tilePixels(rows, follow.choice.object), pressureMemory.crate)) {
           const role = result.reason === 'crate_followed_retreating_actor' ? 'pull'
             : ['crate_displaced_by_contact', 'crate_formed_crossing_foothold'].includes(result.reason) && follow.choice.kind === 'test_push' ? 'push' : null;
@@ -322,11 +357,12 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
         } } : {}) } : null;
       return { events: [{ kind: 'observed_opening_sprite_contact', before: before.observation_ref, after: after.observation_ref, result }] };
     },
-    state: () => ({ exploration, pressureMemory, pressureCircuit }),
+    state: () => ({ exploration, pressureMemory, pressureCircuit, mechanisms }),
     restore(value) {
       exploration = (value.exploration as ExplorationScene | undefined) ?? null;
       pressureMemory = (value.pressureMemory as PressureMemory | undefined) ?? null;
       pressureCircuit = (value.pressureCircuit as PressureCircuit | undefined) ?? null;
+      mechanisms = (value.mechanisms as readonly ObservedMechanism[] | undefined) ?? [];
     },
   };
   return family;

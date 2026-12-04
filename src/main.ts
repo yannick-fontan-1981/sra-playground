@@ -2192,6 +2192,7 @@ function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: st
     return [...history.filter(item => item.sessionId === sessionId).slice(-95),
       { ...entry, rotation, ...(discoveries ? { contactDiscoveries: discoveries } : {}),
         explorationTrial: native?.explorationTrial, explorationStep: native?.nextIndex ?? undefined,
+        ...(!boundary && native?.resourceAccess ? { accessProof: captureAccessReturn(native.resourceAccess, before.frame, next.frame) } : {}),
         ...(!boundary && native?.explorationTrial?.pressure ? { pressureProof: {
           before: cropReturn(before.frame, native.explorationTrial.pressure.gate, 1),
           after: cropReturn(next.frame, native.explorationTrial.pressure.gate, 1),
@@ -2200,18 +2201,27 @@ function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: st
     return history;
   }
 }
+function captureAccessReturn(access: NonNullable<NativeResolution['resourceAccess']>, before: GameObservation['frame'], after: GameObservation['frame']) {
+  const [l, t, r, b] = access.footing, [x, y, u, v] = access.landing;
+  return { before: cropReturn(before, [Math.min(l, x), Math.min(t, y), Math.max(r, u), Math.max(b, v)], 1),
+    after: cropReturn(after, [Math.min(l, x), Math.min(t, y), Math.max(r, u), Math.max(b, v)], 1) };
+}
 function canDispatchAgentAction(): boolean {
   return ready() && mode === 'agent'
     && (!usesNativeManualControls(selectedGame.code) || observation?.state === 'NOT_FINISHED');
 }
 
-async function presentAgentRecovery(recover:()=>Promise<GameObservation>){
+async function presentAgentRecovery(recover:()=>Promise<GameObservation>, method: 'undo' | 'reset'){
   const generation=selectionGeneration;
+  const state=agentState;
   busy=true;
   updateInterface();
   try{
     const next=await recover();
     await present(next,generation);
+    if (generation===selectionGeneration && state?.sessionId && state.reason) {
+      resolutionHistory.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason);
+    }
     return next;
   }catch(error){
     if(generation===selectionGeneration){busy=false;updateInterface();}
@@ -2224,9 +2234,9 @@ const agent = new BrowserV6Agent({
   canDispatch: canDispatchAgentAction,
   canResetLevel: () => ready() && mode === 'agent'
     && ['NOT_FINISHED', 'GAME_OVER', 'GAMEOVER'].includes(observation?.state ?? ''),
-  resetLevel:()=>presentAgentRecovery(()=>runtime.reset()),
+  resetLevel:()=>presentAgentRecovery(()=>runtime.reset(),'reset'),
   canUndoAction:()=>ready()&&mode==='agent'&&!!observation?.canUndo,
-  undoAction:()=>presentAgentRecovery(()=>runtime.undo()),
+  undoAction:()=>presentAgentRecovery(()=>runtime.undo(),'undo'),
   recoveryConfiguration: () => {
     const { maxDepth, maxNodes, informationPreference } = recoveryConfiguration();
     const solver = element<HTMLSelectElement>('#agent-planning').value === 'sic-fallback' ? 'sic-fallback' : 'sic';
@@ -2325,6 +2335,7 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
     resolutionHistory.capture({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
       changes: null, stationary: null, translation: null, explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
       ...(outcome ? { nativeCheck: outcome } : {}),
+      ...(plan?.resourceAccess && before.level === next.level ? { accessProof: captureAccessReturn(plan.resourceAccess, before.frame, next.frame) } : {}),
       ...(gate && before.level === next.level ? { pressureProof: { before: cropReturn(before.frame, gate, 1),
         after: cropReturn(next.frame, gate, 1) } } : {}) }, plan);
   } catch { /* A display projection cannot interrupt the agent's run. */ }

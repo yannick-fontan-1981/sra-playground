@@ -17,11 +17,12 @@ export interface Actor { readonly color: number; readonly ink: number; readonly 
 
 type Side = NonNullable<DiscoveryTrial['alignment']>['side'];
 type Phase = NonNullable<DiscoveryTrial['alignment']>['phase'];
-type Direction = typeof contactDirections[number];
+type Direction = { readonly action: string; readonly dx: number; readonly dy: number };
 type Step = DiscoveryTrial['steps'][number];
 const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
 
-export function boardOf(scene: Pick<ExplorationScene, 'grid' | 'currentActor' | 'floor' | 'alignment'>, rows: NativeRows, allowed: readonly string[]) {
+export function boardOf(scene: Pick<ExplorationScene, 'grid' | 'currentActor' | 'floor' | 'alignment'>, rows: NativeRows, allowed: readonly string[],
+  motions: readonly Direction[] = contactDirections) {
   const { columns, rows: height, cellWidthPx: w, cellHeightPx: h, originXPx: x, originYPx: y } = scene.grid;
   const boxes: NativeBox[] = Array.from({ length: columns * height }, (_, i) => {
     const l = x + i % columns * w, t = y + Math.floor(i / columns) * h;
@@ -34,7 +35,7 @@ export function boardOf(scene: Pick<ExplorationScene, 'grid' | 'currentActor' | 
     const col = i % columns + sign * dx, row = Math.floor(i / columns) + sign * dy;
     return row >= 0 && row < height && col >= 0 && col < columns ? row * columns + col : -1;
   };
-  const directions = contactDirections.filter(dir => allowed.includes(dir.action));
+  const directions = motions.filter(dir => allowed.includes(dir.action));
   const goalCells = new Set(scene.alignment?.goals.map(index));
   const locate = (actor: Actor) => {
     const active = index(scene.currentActor);
@@ -71,7 +72,7 @@ export function routes(board: Board, start: number, canEnter: (from: number, to:
   return paths;
 }
 
-function bridgePath(board: Board, start: readonly number[], end: number, dry: ReadonlySet<number>,
+function bridgeRoute(board: Board, start: readonly number[], end: number, dry: ReadonlySet<number>,
   wet: ReadonlySet<number>, capacity: number): number[] | null {
   const queued = [...start], costs = new Map(start.map(i => [i, 0])), before = new Map<number, number>();
   for (const from of queued) for (const dir of board.directions) {
@@ -84,9 +85,44 @@ function bridgePath(board: Board, start: readonly number[], end: number, dry: Re
     queued.push(to);
   }
   if (!costs.has(end)) return null;
-  const missing = [];
-  for (let i = end; before.has(i); i = before.get(i)!) if (wet.has(i)) missing.push(i);
-  return missing.reverse();
+  const route = [];
+  for (let i = end; before.has(i); i = before.get(i)!) route.push(i);
+  return route.reverse();
+}
+
+function bridgePath(board: Board, start: readonly number[], end: number, dry: ReadonlySet<number>, wet: ReadonlySet<number>, capacity: number) {
+  return bridgeRoute(board, start, end, dry, wet, capacity)?.filter(cell => wet.has(cell)) ?? null;
+}
+
+/** Rank a consumed resource by the region it would join and the remaining gap to a visible goal. */
+export function accessBridges(board: Board, sources: readonly number[], goals: readonly number[],
+  dry: ReadonlySet<number>, medium: ReadonlySet<number>, supply: number) {
+  const current = routes(board, sources[0]!, (_from, to) => dry.has(to));
+  if (!goals.length || goals.some(goal => current.has(goal))) return [];
+  const useful = [...medium].flatMap(footing => {
+    const neighbours = board.directions.map(dir => board.move(footing, dir));
+    if (!neighbours.some(cell => current.has(cell))) return [];
+    const joined = routes(board, footing, (_from, to) => dry.has(to));
+    const gained = [...joined.keys()].filter(cell => cell !== footing && !current.has(cell));
+    if (!gained.length) return [];
+    const gap = Math.min(...goals.map(goal => bridgePath(board, gained, goal, dry, medium, supply - 1)?.length ?? Infinity));
+    if (!Number.isFinite(gap)) return [];
+    const closest = (cells: Iterable<number>) => Math.min(...Array.from(cells).flatMap(cell => goals.map(goal => board.distance(cell, goal))));
+    if (closest(gained) >= closest(current.keys()) && gap > 0) return [];
+    const landing = neighbours.filter(cell => gained.includes(cell)).sort((a, b) => closest([a]) - closest([b]))[0]!;
+    return [{ footing, landing, gap, gain: gained.length, placements: [footing] }];
+  });
+  const direct = useful.sort((a, b) => a.gap - b.gap || b.gain - a.gain);
+  const chains = goals.flatMap(goal => {
+    const route = bridgeRoute(board, [...current.keys()], goal, dry, medium, supply);
+    if (!route?.length) return [];
+    const start = route.findIndex(cell => medium.has(cell));
+    const end = route.findIndex((cell, i) => i > start && dry.has(cell));
+    if (start < 0 || end < start + 2) return [];
+    const placements = route.slice(start, end);
+    return [{ footing: placements[0]!, landing: route[end]!, gap: route.slice(end).filter(cell => medium.has(cell)).length, gain: 1, placements }];
+  }).sort((a, b) => a.gap - b.gap || a.placements.length - b.placements.length);
+  return [...direct, ...chains];
 }
 
 export function cargoKey(move: CargoMove): string {

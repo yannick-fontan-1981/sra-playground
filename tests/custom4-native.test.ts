@@ -49,6 +49,8 @@ import { createFrameContactTrial, findFrameContactTrial } from '../src/sic/frame
 import { observedPressureRecoveryGroup } from '../src/sic/public-input-exploration.ts';
 import { bindPressureCircuit, observePressureCircuit, planPressureCircuit, pressureGroupStatus,
   type PressureCircuit, type PressureMemory } from '../src/sic/pressure-group-transfer.ts';
+import { createObservedActorComposition } from '../src/sic/observed-actor-composition.ts';
+import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { readSpriteRoles, rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-role-ledger.ts';
 import type { NativeObservation, NativePublicObservation } from '../src/logos-engine/v6-native-types.ts';
@@ -1429,6 +1431,48 @@ test('SS10 uses the observed push and pull to test vertical alignment and finish
     [157, [0, 1], 'open', 'pressure_placement_2_2_open_verified'],
   ]);
   assert.equal(current.levelsCompleted, 2);
+  const actor = createObservedActorComposition();
+  const execution = { yieldControl: async () => {}, readObservedMechanisms: family.observedMechanisms! };
+  const support = execution.readObservedMechanisms().find(witness => witness.effect === 'replace_surface');
+  assert.match(support?.evidence ?? '', /epoch:1:revision:44:/);
+  let checkedLoss = false;
+  const access: string[] = [];
+  for (let experiment = 0; experiment < 70 && current.level === 3; experiment++) {
+    const proposal = await actor.propose(await observation(), current.frame, [], 16, execution);
+    assert.ok(proposal);
+    if (experiment === 0) {
+      assert.equal(proposal.offer.kind, 'reserve_a_resource_for_reachable_access');
+      assert.equal(proposal.offer.access?.region, 'upper-right');
+      assert.equal(proposal.offer.access?.evidence, support?.evidence);
+    }
+    for (const [index, action] of proposal.actions.entries()) {
+      const previous = current, before = await observation();
+      assert.equal((await actor.before(proposal, index, packet(), before)).admitted, true);
+      assert.equal(await ObservedInputDomain.pointGuard(packet(), action, proposal.steps[index] as { point_binding?: LocusWitness }), true);
+      const command = Number(action.action_ref.slice(6));
+      current = await game.dispatch({ type: 'action', actionId: command, ...(command === 6 ? { data: { x: action.data.x!, y: action.data.y! } } : {}) });
+      revision++;
+      const after = await observation();
+      const settled = await actor.after(proposal, index, before, after, previous.frame, current.frame);
+      if (settled.reason.startsWith('reserved_')) access.push(`${proposal.offer.access?.region}:${settled.reason}`);
+      if (!checkedLoss && settled.reason === 'reserved_support_formed') {
+        const altered = current.frame.map(row => [...row]);
+        const planned = proposal.offer.access!.footing;
+        const read = (rows: readonly (readonly number[])[], box: readonly number[]) =>
+          rows.slice(box[1]!, box[3]! + 1).flatMap(row => row.slice(box[0]!, box[2]! + 1));
+        setTile(altered, [11, 32, 13, 34], read(current.frame, planned));
+        setTile(altered, planned, read(previous.frame, planned));
+        const contrast = await actor.after(proposal, index, before, after, previous.frame, altered);
+        assert.deepEqual(contrast, { matched: false, seal_prefix: true, reason: sicObservedUnplannedMaterialLoss });
+        checkedLoss = true;
+      }
+      await actor.record(before, after, action, previous.frame, current.frame, proposal, index, current.frames, execution);
+      if (settled.seal_prefix) break;
+    }
+  }
+  assert.equal(checkedLoss, true);
+  assert.deepEqual(access.slice(0, 2), ['upper-right:reserved_support_formed', 'upper-right:reserved_access_reached']);
+  assert.equal(current.levelsCompleted, 3);
 });
 
 test('SS10 matches the laboratory in all eight rooms and records twelve tutorial discoveries', async () => {

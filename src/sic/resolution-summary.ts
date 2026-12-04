@@ -1,4 +1,5 @@
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import { sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
@@ -30,10 +31,13 @@ type PublicAction = { readonly sessionId: string; readonly level: number; readon
   readonly command: number; readonly completed: boolean };
 type Landmark = { readonly priority: number; readonly step: ResolutionStep };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number;
-  readonly landmarks: Map<string, Landmark>; first?: Landmark; lastProjected: number };
+  readonly landmarks: Map<string, Landmark>; readonly recoveries: Map<number, string>; first?: Landmark; lastProjected: number };
 
 export function recordedExplorationOutcome(reason: string | null | undefined): string | null {
   switch (reason) {
+    case 'reserved_support_formed': return 'The crate changed into the predicted foothold at the reserved water cell.';
+    case 'reserved_access_reached': return 'The actor used the foothold and reached the platform. The access gain is now observed.';
+    case sicObservedUnplannedMaterialLoss: return 'The return consumed movable material without the planned access or another verified gain.';
     case 'actor_observed_on_trial_cell': return 'The actor was observed on the target cell.';
     case 'trial_cell_not_occupied_by_actor': return 'The actor did not occupy the target in this trial.';
     case 'control_highlight_transferred': return 'The selection highlight transferred to the other sprite.';
@@ -100,6 +104,16 @@ function describePressure(receipt: DirectionalReturn) {
 
 function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null): string | undefined {
   const contact = plan?.frameContact, transfer = plan?.orderedTransfer;
+  const access = plan?.resourceAccess;
+  if (access) {
+    const source = sourceAction(access.evidence);
+    const prior = source ? `At ${source}, a matching crate changed into a foothold in water. ` : '';
+    if (access.phase === 'cross') return 'The reserved foothold has formed. Follow the route to check that the actor can actually reach the other side.';
+    return prior + `Use this crate for the ${access.region} platform. The projected foothold connects the actor's bank to a new walkable region on the route toward the marked destinations. `
+      + (access.phase === 'reserve' ? 'Placing the crate where it opens no route would consume it without advancing that objective. ' : '')
+      + (access.remaining ? `The rest of that route still has ${access.remaining} projected water cell${access.remaining === 1 ? '' : 's'} to bridge.`
+        : 'The projected route beyond this crossing reaches the marked destinations.');
+  }
   if (contact) {
     return `The brightest highlight suggested the active actor. The marked sprite was ${contact.distance} cell away, in the ${contact.action} direction.`;
   }
@@ -143,6 +157,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const transfer = plan?.orderedTransfer;
   const result = check?.reason, lastStep = trial && receipt.explorationStep === trial.steps.length - 1;
   const pressure = describePressure(receipt);
+  const access = plan?.resourceAccess;
   const opening = receipt.contactDiscoveries?.findings[0];
   const why = statedReason(receipt, plan);
   const checkResult = recordedExplorationOutcome(result);
@@ -157,7 +172,10 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const beginsAlignment = trial?.alignment?.phase === 'select' && why?.includes('reposition the sprite');
   const verifiedFoothold = result === 'actor_observed_on_trial_cell' && trial?.id.startsWith('test_crossing:') && !trial.alignment;
   const roleReuse = trial?.pressure?.kind === 'select' && trial.label.startsWith('Hold');
+  const keyAccess = access && `access:${access.phase}:${access.footing.join(',')}`;
   const grade = Math.max(20, won ? 110 : 0, opening ? 100 : 0, pressure?.result ? 104 : 0, roleReuse ? 98 : 0,
+    result === 'reserved_support_formed' || result === 'reserved_access_reached' || result === sicObservedUnplannedMaterialLoss ? 106 : 0,
+    access?.phase === 'reserve' ? 100 : 0,
     milestonePriorities[result ?? ''] ?? 0,
     trial?.alignment?.phase === 'position' && lastStep ? 96 : 0,
     beginsAlignment ? 93 : 0, result === 'crate_followed_retreating_actor' && !trial?.alignment ? 90 : 0,
@@ -167,11 +185,14 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const animation = opening?.evidence;
   const crop = decision?.sprites.find(sprite => sprite.after) ?? receipt.changes?.samples[0];
   const proof = pressure?.result && receipt.pressureProof ? { label: 'Door', ...receipt.pressureProof }
+    : access && receipt.accessProof ? { label: 'Foothold and landing', ...receipt.accessProof }
     : manipulation ? { label: 'Object and actor', ...manipulation }
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
       : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
   const key = won ? 'completion' : opening ? 'opening'
-    : pressure?.key ?? (roleReuse ? 'pressure:learned_roles'
+    : pressure?.key ?? (result === sicObservedUnplannedMaterialLoss ? `loss:${receipt.sequence}`
+    : keyAccess ? result === 'reserved_support_formed' || result === 'reserved_access_reached' ? `${keyAccess}:verified` : keyAccess
+    : roleReuse ? 'pressure:learned_roles'
     : trial?.pressure && result === 'crate_followed_retreating_actor' ? 'pressure:pull'
     : trial?.pressure && result === 'crate_displaced_by_contact' ? 'pressure:push'
     : transfer ? `transfer:${receipt.sequence - (decision?.stepIndex ?? 0)}`
@@ -198,7 +219,7 @@ export class ResolutionHistory {
     if (action.sequence <= this.lastAction) return;
     this.lastAction = action.sequence;
     const level: MutableLevel = this.levels.get(action.level) ?? { actions: 0, decisions: 0, reasons: 0, checks: 0, contradictions: 0,
-      landmarks: new Map(), lastProjected: 0 };
+      landmarks: new Map(), recoveries: new Map(), lastProjected: 0 };
     level.actions++;
     if (action.completed) level.completedAt = action.sequence;
     this.levels.set(action.level, level);
@@ -207,6 +228,13 @@ export class ResolutionHistory {
         title: 'Complete the level', result: 'The game increased the number of completed levels.' };
       level.landmarks.set('completion', { priority: 110, step });
     }
+  }
+
+  recordRecovery(sessionId: string, level: number, sequence: number, method: 'undo' | 'reset', reason: string): void {
+    if (sessionId !== this.session || reason !== sicObservedUnplannedMaterialLoss) return;
+    this.levels.get(level)?.recoveries.set(sequence, method === 'undo'
+      ? 'SIC undid the command to recover the material and try a different approach.'
+      : 'SIC reset the level to recover the material and try a different approach.');
   }
 
   capture(receipt: DirectionalReturn, plan: NativeResolution | null): void {
@@ -238,7 +266,8 @@ export class ResolutionHistory {
     return [...this.levels].map(([level, record]) => {
       const ranked = [...record.landmarks.values()].sort((a, b) => b.priority - a.priority || a.step.action - b.step.action);
       const phases = [...new Map([...(record.first ? [record.first] : []), ...ranked].map(item => [item.step.action, item.step]))
-        .values()].slice(0, maxPhases).sort((a, b) => a.action - b.action);
+        .values()].slice(0, maxPhases).sort((a, b) => a.action - b.action)
+        .map(step => record.recoveries.has(step.action) ? { ...step, result: `${step.result} ${record.recoveries.get(step.action)}` } : step);
       const { actions, decisions, reasons, checks, contradictions, completedAt } = record;
       return { level, actions, decisions, reasons, checks, contradictions, completedAt, phases,
         omitted: Math.max(0, actions - decisions) };

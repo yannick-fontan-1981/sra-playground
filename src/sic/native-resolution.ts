@@ -170,6 +170,8 @@ export interface NativeResolution {
   readonly family: string | null;
   readonly proposalKind: string | null;
   readonly orderedTransfer?: { readonly from: number; readonly to: number; readonly reference: number; readonly remaining: number };
+  readonly resourceAccess?: { readonly source: NativeBox; readonly footing: NativeBox; readonly landing: NativeBox;
+    readonly region: string; readonly evidence: string; readonly remaining: number; readonly phase: 'reserve' | 'commit' | 'cross' };
   readonly explorationTrial?: { readonly id: string; readonly label: string; readonly start: NativeBox; readonly target: NativeBox; readonly objectDestination?: NativeBox;
     readonly object?: NativeBox; readonly highlight?: number;
     readonly question?: string; readonly alignment?: { readonly phase: string; readonly side: string };
@@ -483,6 +485,12 @@ export function readNativeResolution(agent: {
   const bounds = (value: unknown): NativeBox | null => Array.isArray(value) && value.length === 4
     && value.every(Number.isSafeInteger) ? [value[0], value[1], value[2], value[3]] : null;
   const contact = record(proposal?.frameContactTrial);
+  const access = record(record(proposal?.offer)?.access);
+  const accessSource = bounds(access?.source), footing = bounds(access?.footing), landing = bounds(access?.landing);
+  const region = label(access?.region), accessEvidence = label(access?.evidence), accessRemaining = natural(access?.remaining);
+  const resourceAccess = accessSource && footing && landing && region && accessEvidence && accessRemaining !== null
+    ? { source: accessSource, footing, landing, region, evidence: accessEvidence, remaining: accessRemaining,
+      phase: access?.crossing === true ? 'cross' as const : access?.committing === true ? 'commit' as const : 'reserve' as const } : undefined;
   const contactActor = bounds(contact?.actor), contactTarget = bounds(contact?.target);
   const contactAction = actions[label(contact?.actionRef) ?? ''];
   const highlight = natural(contact?.highlight), distance = natural(contact?.distance);
@@ -1759,7 +1767,7 @@ export function readNativeResolution(agent: {
   }) : [];
   return { family, pending: pending && !!proposal,
     proposalKind: label(proposal?.kind), question, ...(frameContact ? { frameContact } : {}), ...(explorationTrial ? { explorationTrial } : {}),
-    ...(orderedTransfer ? { orderedTransfer } : {}),
+    ...(orderedTransfer ? { orderedTransfer } : {}), ...(resourceAccess ? { resourceAccess } : {}),
     objective: nativeObjective ?? (objectiveSource === 'question' ? question : null), objectiveSource,
     strategyObjective,
     situationCard,

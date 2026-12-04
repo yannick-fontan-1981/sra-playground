@@ -358,7 +358,11 @@ async function run(code, games) {
         const pressure = agent.snapshot.proposal?.discoveryFollowUp?.choice?.pressure;
         if (pressure) dispatchedPressure = { kind: pressure.kind, role: pressure.role, roleRefs: pressure.roleRefs, plates: pressure.plates.length };
       }
-      if (executedTickets && plan?.family==='sic_observed_actor_composition') dispatchedActorPlan={strategy:plan.strategy,subjects:plan.need?.subjects??[],evidence:plan.need?.evidence??[]};
+      if (executedTickets && plan?.family==='sic_observed_actor_composition') {
+        const access = agent.snapshot.proposal?.offer?.access;
+        dispatchedActorPlan={strategy:plan.strategy,subjects:plan.need?.subjects??[],evidence:plan.need?.evidence??[],
+          ...(access ? { access: { region: access.region, evidence: access.evidence, footing: access.footing, landing: access.landing } } : {})};
+      }
       const frameSeal=plan?.frameForecast?hash(plan.frameForecast):null;
       const terminalContactSeal=plan?.terminalContactForecast?hash(plan.terminalContactForecast):null;
       const localCapacity=plan?.localCapacityForecast?structuredClone(plan.localCapacityForecast):null;

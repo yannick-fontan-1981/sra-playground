@@ -16,6 +16,7 @@ export interface DirectionalReturn {
   readonly explorationTrial?: NativeResolution['explorationTrial'];
   readonly explorationStep?: number;
   readonly pressureProof?: { readonly before: NativeRows; readonly after: NativeRows };
+  readonly accessProof?: { readonly before: NativeRows; readonly after: NativeRows };
   readonly manipulation?: ObservedActorMotion;
   readonly decision?: DecisionSprites;
   readonly nativeCheck?: NonNullable<NativeResolution['outcome']>;

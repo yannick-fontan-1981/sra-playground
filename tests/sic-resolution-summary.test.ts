@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { DirectionalReturn } from '../src/sic/directional-return.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
+import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
 function receipt(sequence: number, fromLevel: number, reason: string, matched: boolean | null = null): DirectionalReturn {
   return {
@@ -43,4 +44,17 @@ test('summary groups repeated verified footholds and keeps completed levels afte
   assert.equal(pending?.completedAt, undefined);
   history.observe({ sessionId: 'restart', level: 1, sequence: 1, command: 2, completed: false });
   assert.deepEqual(history.within('trial'), []);
+});
+
+test('summary attributes physical Undo and Reset to the action that consumed the reserved material', () => {
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 3, sequence: 20, command: 4, completed: false });
+  history.recordRecovery('trial', 3, 20, 'undo', sicObservedUnplannedMaterialLoss);
+  history.capture(receipt(20, 3, sicObservedUnplannedMaterialLoss, false), null);
+  history.observe({ sessionId: 'trial', level: 3, sequence: 21, command: 4, completed: false });
+  history.capture(receipt(21, 3, sicObservedUnplannedMaterialLoss, false), null);
+  history.recordRecovery('trial', 3, 21, 'reset', sicObservedUnplannedMaterialLoss);
+  const [level] = history.within('trial');
+  assert.match(level!.phases[0]!.result, /consumed movable material.*undid the command/);
+  assert.match(level!.phases[1]!.result, /consumed movable material.*reset the level/);
 });
