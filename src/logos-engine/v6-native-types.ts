@@ -103,6 +103,10 @@ export interface NativeAfterResult {
 
 export interface NativeRecordResult extends NativeRecord {
   readonly events: readonly unknown[];
+  readonly resolutionFinding?: {
+    readonly verdict: 'supported' | 'refuted' | 'undecided';
+    readonly observed: string;
+  };
 }
 
 /** A conditional justification from actual acquired state, never an action ticket. */

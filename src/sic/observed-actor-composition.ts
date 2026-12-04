@@ -1,3 +1,4 @@
+import { colorName } from './contact-discoveries.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
@@ -1639,11 +1640,76 @@ function bindObservedMechanisms(h: History, scene: Scene, o: NativeObservation, 
     h.transfer.roles[tint] = role;
   }
 }
+function appearance(observation: NativeObservation, ink: number): string {
+  const name = observation.palette && colorName(ink, observation.palette);
+  return name && !name.startsWith('color ') ? name + ' piece' : 'selected piece';
+}
+
+function describeActorStep(o: NativeObservation, offer: Offer, step: Step) {
+  const actor = appearance(o, step.select ?? step.actor);
+  if (step.select !== undefined) return {
+    why: 'The next route or experiment uses a different piece. SIC needs to see which piece receives the controls before continuing.',
+    expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
+  };
+  if (offer.kind === 'calibrate_actor_action') return {
+    why: 'The board identifies an active piece. SIC still needs to measure what this command does in the current arrangement.',
+    expected: 'Watch where the ' + actor + ' goes, or whether its selection mark changes while it stays put.',
+  };
+  if (step.expectedActors?.length) return {
+    why: 'The plan predicts that one interaction can move several pieces. That is worth checking before planning their routes separately.',
+    expected: 'Check the landing position of each piece involved in the transfer.',
+  };
+  if (step.loads || step.cargoReceipt || step.reflectorMove) return {
+    why: 'The selected piece is in position to try moving an object the next part of the plan depends on.',
+    expected: 'Compare where the selected piece and the object end up. Check that the object leaves its original position.',
+  };
+  if (step.circuitTrial !== undefined || step.pressureTrial || step.controlTransfer) return {
+    why: 'SIC can reach the marked control and change what occupies it. This tests a possible link with a blocked route.',
+    expected: 'Check which piece holds the mark and whether a passage changes.',
+  };
+  if (offer.kind === 'bring_actor_to_unoccupied_destination' || offer.destinations?.length) return {
+    why: 'A marked destination is still empty. This piece has a route toward a mark using directions that already worked.',
+    expected: 'The ' + actor + ' should take the next step toward the mark while any already positioned pieces stay put.',
+  };
+  if (step.to) return {
+    why: 'A movement SIC has already observed gives this piece a route to the next interaction.',
+    expected: 'The ' + actor + ' should reach the next square on that route.',
+  };
+  if (step.contact && offer.kind === 'test_observed_object_interaction') return {
+    why: 'The object is within reach. Its response to contact at this position is still open.',
+    expected: 'Look for entry into the marked square, movement of the object, or another visible change.',
+  };
+  return undefined;
+}
+
+function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, current: Scene, matched: boolean): string {
+  const actor = prior.actors.find(piece => piece.ink === step.actor);
+  const after = current.actors.find(piece => piece.ink === step.actor);
+  if (step.select !== undefined) return current.active.ink === step.select
+    ? 'The selection mark identified the ' + appearance(o, step.select) + ' after the click.'
+    : 'The selection mark did not identify the intended piece.';
+  if (!actor || !after) return 'The original piece could not be tracked across the two boards.';
+  const [x,y] = point(actor.cell), [nextX,nextY] = point(after.cell);
+  const distance = Math.abs(nextX-x) + Math.abs(nextY-y);
+  const direction = nextX === x ? (nextY > y ? 'down' : 'up') : nextY === y ? (nextX > x ? 'right' : 'left') : null;
+  const name = 'The ' + appearance(o, step.actor);
+  const movement = !distance ? name + ' stayed on its square.'
+    : direction ? name + ' moved ' + distance + (distance === 1 ? ' square ' : ' squares ') + direction + '.'
+      : name + ' changed position.';
+  if (step.expectedActors?.length && matched) return 'Each piece in the projected transfer reached its expected square.';
+  if ((step.loads || step.cargoReceipt || step.reflectorMove) && matched) return movement + ' The object reached its expected position.';
+  if (step.to && after.cell !== step.to) return movement + ' The piece did not reach the predicted square.';
+  if (!distance && actor.marker !== after.marker) return movement + ' Its selection mark changed.';
+  return movement;
+}
+
 function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[]) {
   const actions=steps.map(step=>step.action), reason=offer.access
     ? offer.access.crossing ? `Cross to the ${offer.access.region} platform`
-      : offer.access.committing ? `Build the crossing to the ${offer.access.region} platform` : `Reserve the crate for the ${offer.access.region} platform`
-    : offer.kind.replaceAll('_',' ');
+      : offer.access.committing ? `Build the crossing to the ${offer.access.region} platform` : `Reserve a movable object for the ${offer.access.region} platform`
+    : offer.kind === 'calibrate_actor_action' ? 'Learn what this control does to the selected piece'
+      : offer.kind === 'bring_actor_to_unoccupied_destination' ? 'Move a piece toward an empty marked destination'
+        : offer.kind.replaceAll('_',' ');
   const objectTest=offer.kind==='test_observed_object_interaction'&&offer.target!==undefined;
   const goal={kind:offer.kind,scope:o.observation_ref.split(':revision:',1)[0]!,
     subjects:offer.destinations?.map(cell=>'destination@'+cell)??(objectTest?[String(offer.ink),'object@'+offer.target]:[String(offer.ink)]),
@@ -1652,7 +1718,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       :objectTest?'execute_contact_with_the_observed_instance_and_measure_its_return':'observe_the_predicted_actor_or_interaction'};
   const needId=sicNeedId(goal);
   const id='actor-composition:'+needId;
-  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map(step=>({...step,expected_after:step.to?point(step.to):null})),offer,
+  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map(step=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step)})),offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch},
     question:{reason,hypothesis_refs:evidence},route_refs:evidence,
     compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],
@@ -1814,7 +1880,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         :control?!!scene&&releasedPressure(scene,control)
         :forecast!==undefined?forecast:joint!==undefined?joint:step.select!==undefined?selected:step.to!==undefined?moved&&othersStayed:b.frame_hash!==a.frame_hash);
       const sealed=boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
-      return {matched,seal_prefix:sealed,reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
+      const observed = prior && scene && !step.relay && !step.platform && !step.supportAccess && !p.offer.access
+        ? describeActorReturn(a,step,prior,scene,matched) : undefined;
+      return {matched,seal_prefix:sealed,...(observed ? { observed } : {}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
