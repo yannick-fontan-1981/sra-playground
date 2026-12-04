@@ -211,7 +211,10 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: proof }, id = `cavity:${need.id}`;
         const strategy = 'follow_timed_slide', actions = [jointAction];
         return { status: 'proposed', kind: cavityAccessId, actions,
-          steps: [{ action: jointAction, expected_after: jointStep.next }], joint: { local: shared, step: jointStep },
+          steps: [{ action: jointAction, expected_after: jointStep.next, resolutionExplanation: {
+            expected: multiple ? 'Compare both resting positions and the obstacle phase against the projected slide.'
+              : 'Compare the controlled piece’s resting position against the projected slide toward its compatible slot.',
+          } }], joint: { local: shared, step: jointStep },
           key: observation.frame_hash + ':' + jointAction.action_ref, needId: need.id,
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
           sicSituationCard: { strategy, need: multiple ? 'Bring both pieces to their compatible seats on the same return' : 'Bring the piece to its matching slot',

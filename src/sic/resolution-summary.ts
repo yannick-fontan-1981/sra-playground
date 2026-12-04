@@ -88,6 +88,8 @@ const checkDescriptions: Readonly<Record<string, string>> = {
   check_ordered_transfer: 'The resulting support configuration matched the transfer predicted by SRA.',
   crossing_restored_start: 'The crossing attempt returned the board to its starting arrangement.',
   slide_projection_contradicted: 'The settled positions and contacts did not match the projected slide.',
+  slide_projection_refuted: 'The resting position or obstacle phase differed from the projected slide.',
+  slide_projection_confirmed: 'The resting positions and obstacle state matched the projected slide.',
   piece_positions_and_matching_contacts_confirmed: 'The pieces reached their projected positions and made the expected contacts.',
   observed_joint_displacement: 'Both pieces arrived at their predicted positions.',
   observe_response_to_available_input: 'SIC sampled this input to learn its effect.',
