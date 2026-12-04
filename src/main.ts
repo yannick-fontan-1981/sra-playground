@@ -2289,6 +2289,9 @@ const agent = new BrowserV6Agent({
     else if (last && !last.acquired && last.sequence === state.sequence && state.actions === last.sequence && state.status !== 'error') {
       last.acquired = state;
     }
+    if (state.status === 'stopped' && state.sessionId && state.reason) {
+      resolutionHistory.recordStop(state.sessionId, state.level, state.reason);
+    }
     agentState = state;
     refreshSrcEditor(state);
     updateInterface();
@@ -2332,12 +2335,14 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
     const plan = decision?.level === before.level && decision.phase === 'authorised_not_executed' ? readNativeResolution(decision) : null;
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
     const gate = plan?.explorationTrial?.pressure?.gate;
-    resolutionHistory.capture({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
-      changes: null, stationary: null, translation: null, explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
+    const receipt = observeDirectionalReturn({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
+      explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
       ...(outcome ? { nativeCheck: outcome } : {}),
       ...(plan?.resourceAccess && before.level === next.level ? { accessProof: captureAccessReturn(plan.resourceAccess, before.frame, next.frame) } : {}),
       ...(gate && before.level === next.level ? { pressureProof: { before: cropReturn(before.frame, gate, 1),
-        after: cropReturn(next.frame, gate, 1) } } : {}) }, plan);
+        after: cropReturn(next.frame, gate, 1) } } : {}) }, before.frame, next.frame,
+    before.level !== next.level || before.state !== next.state);
+    resolutionHistory.capture(receipt, plan);
   } catch { /* A display projection cannot interrupt the agent's run. */ }
 }
 

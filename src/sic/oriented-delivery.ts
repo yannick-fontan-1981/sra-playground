@@ -1206,7 +1206,14 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           const destination = walk?.[index]?.after;
           const expected_after = deliveryWait && destination
             ? { pose: destination.pose, face: destination.face, cargo: null } : destination ?? prediction;
-          return { action, expected_after };
+          const expected = step.intercept
+            ? 'Check what changes when the other carrier is contacted.'
+            : step.waitForTransport ? 'Keep the approach clear and observe the other carrier.'
+            : step.intent === 'attach' ? 'The part in front should change at the contact while the carrier stays in place.'
+            : step.intent === 'release' ? 'The part should remain at the receiving position after detaching.'
+            : (local.held || walk?.[index]?.cargoAfter) ? 'The carrier should move and the attached part should keep its offset.'
+            : 'Compare the carrier’s position and facing after moving.';
+          return { action, expected_after, resolutionExplanation: { expected } };
         }),
         ...(walk ? { walk } : {}), ...(peerGuard ? { peerGuard } : {}),
         ...(sectorWalk && peerGuard ? { sectorWalk: true } : {}),
@@ -1361,7 +1368,22 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       }
       const matched = predicted ? !!scene && same(scene.pose, predicted.pose) && same(scene.face, predicted.face)
         && expected.size === Object.keys(scene.boxes).length && Object.keys(scene.boxes).every(p => expected.has(p)) : null;
-      return { matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions' };
+      const measured = scene ?? (!predicted ? orientedCouplingScene(second, proposal.local.geometry, proposal.local.color) as Scene | null : null);
+      let observed = 'The carrier and part could not be identified together in the settled return.';
+      if (measured) {
+        const [dx, dy] = sub(measured.pose, previous.pose);
+        const facing = same(measured.face, previous.face) ? 'kept its facing' : 'changed its facing';
+        const carrier = dx || dy ? `The carrier moved (Δx ${dx}, Δy ${dy} cells) and ${facing}.` : `The carrier stayed in place and ${facing}.`;
+        const contact = key(add(measured.pose, measured.face));
+        const part = proposal.local.held && (dx || dy) && expected.has(key(add(proposal.local.held, [dx, dy])))
+          && Object.hasOwn(measured.boxes, key(add(proposal.local.held, [dx, dy])))
+          ? 'The part was present at the predicted offset.'
+          : Object.hasOwn(previous.boxes, contact) && Object.hasOwn(measured.boxes, contact) && previous.boxes[contact] !== measured.boxes[contact]
+            ? 'The part at the point of contact changed appearance.'
+            : 'This return did not establish that the part followed the carrier.';
+        observed = `${carrier} ${part}`;
+      }
+      return { matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions', observed };
     },
     record(before, after, action, first, second, proposal, index) {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };

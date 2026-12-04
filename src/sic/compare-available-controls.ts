@@ -59,7 +59,11 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
         subjects: [...keys], parentObjective: parent, satisfactionContract: 'observe_and_compare_control_returns' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       return { status: 'proposed', kind: compareAvailableControlsId, initial, needId: need.id, actions: [command],
-        steps: [{ action: command, expected_after: null }], binding: { observation_ref: ref, level_epoch: epoch },
+        steps: [{ action: command, expected_after: null, resolutionExplanation: {
+          why: initial ? 'Two directional controls are available. There is no measured return yet to assign either an effect.'
+            : 'The first control produced a distinct diagonal displacement. Comparing the other input can distinguish the two controls.',
+          expected: 'Observe which shape moves and measure its displacement, if a shape can be tracked.',
+        } }], binding: { observation_ref: ref, level_epoch: epoch },
         sicSrcDecision: { workflow: audit.workflow, hash: audit.src_hash, instructions: audit.instructions,
           edited: 'edited' in audit && audit.edited === true, situation },
         sicSituationCard: { strategy: result, need: 'Identify which effects the available controls produce',

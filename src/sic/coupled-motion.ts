@@ -63,6 +63,15 @@ function revealedFloor(previous: CoupledPair, next: readonly CoupledPairBox[], r
   });
 }
 
+function describeCoupledProbe(rows: NativeRows, previous: CoupledPair): string {
+  const pairs = measureCoupledPairs(rows).filter(pair => pair.value === previous.value && pair.size === previous.size);
+  const match = pairs.length === 1 ? matchCoupledPair(previous, pairs[0]!) : null;
+  if (!match) return 'The return did not give a unique correspondence for both pieces.';
+  return match.deltas.map(([dy, dx], index) => dx || dy
+    ? `Piece ${index + 1} moved (Δx ${dx}, Δy ${dy} pixels).`
+    : `Piece ${index + 1} stayed in place.`).join(' ');
+}
+
 function routeFromSamples(state: State, rows: NativeRows, available: readonly string[], remaining: number): CoupledPairRoute | null {
   if (!state.floors.length) return null;
   const vectors = new Map<string, Map<string, CoupledPairDelta>>();
@@ -425,7 +434,8 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       const boxes = proposal.candidate.route?.expected[index - 1] ?? proposal.local.pair.boxes;
       const matched = expected ? matchProjection(first, second, { ...proposal.local.pair, boxes }, expected) : null;
       return { matched, seal_prefix: matched !== true || index + 1 >= proposal.actions.length,
-        reason: matched === true ? 'observed_joint_displacement' : 'compare_both_piece_returns' };
+        reason: matched === true ? 'observed_joint_displacement' : 'compare_both_piece_returns',
+        ...(!expected ? { observed: describeCoupledProbe(second, { ...proposal.local.pair, boxes }) } : {}) };
     },
     record(before, after, command, first, second, proposal, index) {
       if (isPressure(proposal)) {

@@ -97,6 +97,8 @@ export interface NativeAfterResult {
   readonly matched: boolean | null;
   readonly seal_prefix: boolean;
   readonly reason: string;
+  /** A bounded description of an actual public measurement, when the checker can report one. */
+  readonly observed?: string;
 }
 
 export interface NativeRecordResult extends NativeRecord {

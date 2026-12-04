@@ -166,6 +166,15 @@ interface NativeStrategyContext {
     readonly rate: number; readonly capacity: number | null } | null;
 }
 
+export interface ResolutionEvidence {
+  readonly purpose?: string;
+  readonly why?: string;
+  readonly expected?: string;
+  readonly observations: readonly { level: number; action: number }[];
+  readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
+  readonly execution?: { id: string; index: number };
+}
+
 export interface NativeResolution {
   readonly family: string | null;
   readonly proposalKind: string | null;
@@ -183,6 +192,7 @@ export interface NativeResolution {
   readonly objective: string | null;
   readonly objectiveSource: 'native' | 'question' | 'unpublished' | null;
   readonly strategyObjective?: StrategyObjective;
+  readonly resolutionEvidence?: ResolutionEvidence;
   readonly situationCard?: { readonly strategy: keyof typeof situationStrategies; readonly need: string; readonly mode: string;
     readonly situation: string; readonly triggerCard?: string; readonly agenda: readonly AgendaEntry<keyof typeof situationStrategies>[];
     readonly evidenceActions: readonly number[]; readonly distance: number | null;
@@ -222,6 +232,7 @@ export interface NativeResolution {
   readonly steps: readonly NativeStep[];
   readonly nextIndex: number | null;
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
+    readonly observed?: string;
     readonly frontierOutcome?: { readonly objective: string; readonly status: 'observed' | 'access_interrupted' };
     readonly viewOutcome?: { readonly objective: string; readonly status: 'expanded' | 'no_new_area' | 'unregistered'; readonly newPixels: number | null };
     readonly informationOutcome?: { readonly objective: string; readonly matched: number; readonly contradicted: number; readonly unknown: number };
@@ -305,6 +316,54 @@ function expectedText(value: unknown): string | null {
   return 'Check predicted effect';
 }
 
+type TraceRecord = NonNullable<ReturnType<typeof record>>;
+
+function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index }: {
+  proposal: TraceRecord; planReceipt: TraceRecord | null | undefined; scope: string; sequence: number; index: number | null;
+}): ResolutionEvidence {
+  const question = record(proposal.question);
+  const template = record(proposal.bundle_template);
+  const scopedCard = record(proposal.sicSituationCard);
+  const strategy = label(planReceipt?.strategy);
+  const card = strategy && planReceipt?.authority === 'sicOnly' && scopedCard?.strategy === strategy ? scopedCard : null;
+  const frontier = record(proposal.sic_frontier_decision);
+  const source = record(record(proposal.sicSrcDecision)?.situation);
+  const agenda = readAgenda(card?.agenda ?? frontier?.agenda, (id): id is string => typeof id === 'string');
+  const selected = agenda.find(item => item.result === 'selected' && item.applicability === 'applicable'
+    && (item.id === strategy || item.id === frontier?.strategy));
+  const step = index === null || !Array.isArray(proposal.steps) ? null : record(proposal.steps[index]);
+  const explanation = record(step?.resolutionExplanation);
+  const purpose = label(question?.reason) ?? label(card?.situation) ?? label(template?.purpose);
+  const situation = label(card?.situation);
+  const why = label(explanation?.why)
+    ?? (situation && situation !== purpose ? situation : null)
+    ?? selected?.reason
+    ?? (strategy === 'P07' && source?.routeSupported === true ? 'SIC has measured the control needed for this approach and can check its next projected position.'
+      : strategy === 'P02' && source?.knownInteraction === true ? 'The interaction is supported by an earlier measured effect. SIC can test whether it still applies here.'
+      : strategy === 'P05' && source?.eligibleProbe === true ? 'SIC needs the effect of this control in the current configuration before extending the plan.' : null);
+  const predicted = expectedText(step?.expected_after);
+  const expected = label(explanation?.expected) ?? (predicted?.startsWith('Position (') ? predicted : null);
+  const observations = new Map<number, { level: number; action: number }>();
+  for (const refs of [selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
+    if (!Array.isArray(refs)) continue;
+    for (const ref of refs.slice(0, 16)) {
+      if (typeof ref !== 'string' || !ref.startsWith(scope)) continue;
+      const match = /^(\d+):revision:(\d+):frame:/.exec(ref.slice(scope.length));
+      const action = match ? Number(match[2]) - 1 : 0;
+      if (match && action > 0 && action <= sequence) observations.set(action, { level: Number(match[1]), action });
+    }
+  }
+  const id = label(planReceipt?.id);
+  return {
+    ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
+    observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),
+    alternatives: agenda.filter(item => item.result !== 'selected').map(item => ({
+      name: item.id, status: item.result, reason: item.reason,
+    })),
+    ...(id && index !== null ? { execution: { id, index } } : {}),
+  };
+}
+
 /** Read the public snapshot only. Never propose, admit or execute an action. */
 export function readNativeResolution(agent: {
   readonly sessionId: string | null; readonly sequence: number; readonly level: number;
@@ -344,6 +403,9 @@ export function readNativeResolution(agent: {
     event?.kind === 'sic_native_plan' && event.family === family
     && typeof event.observationRef === 'string' && event.observationRef.startsWith(`${scope}${agent.level}:`))
     : result?.sic_plan ? entries.find(event => event?.kind === 'sic_native_plan' && event.id === result.sic_plan) : null;
+  const resolutionEvidence = pending && proposal && guard ? readResolutionEvidence({
+    proposal, planReceipt, scope, sequence: agent.sequence, index: natural(guard.index),
+  }) : undefined;
   const receiptFamily = label(planReceipt?.family), receiptSize = natural(planReceipt?.planned);
   const releasedPlan = receiptFamily && receiptSize ? { family: receiptFamily, planned: receiptSize, objective: label(planReceipt?.objective) } : undefined;
   const objectiveReceipt = record(planReceipt?.strategyObjective);
@@ -1770,6 +1832,7 @@ export function readNativeResolution(agent: {
     ...(orderedTransfer ? { orderedTransfer } : {}), ...(resourceAccess ? { resourceAccess } : {}),
     objective: nativeObjective ?? (objectiveSource === 'question' ? question : null), objectiveSource,
     strategyObjective,
+    resolutionEvidence,
     situationCard,
     missingControl,
     operation: op && /^OP(?:0[1-9]|[12]\d|3[01])$/.test(op) ? op : null,
@@ -1788,6 +1851,7 @@ export function readNativeResolution(agent: {
     nextIndex: pending && guard && Number.isSafeInteger(guard.index) ? Number(guard.index) : null, steps,
     history, outcome: outcomeFamily && (result?.matched === null || typeof result?.matched === 'boolean')
       ? { family: outcomeFamily, matched: result.matched, reason: label(result.reason),
+        ...(label(result.observed) ? { observed: label(result.observed)! } : {}),
         ...(recoveryNeed ? { recoveryNeed } : {}), ...(frontierOutcome ? { frontierOutcome } : {}), ...(viewOutcome ? { viewOutcome } : {}),
         ...(informationOutcome ? { informationOutcome } : {}) } : null };
 }
