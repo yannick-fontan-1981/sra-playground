@@ -366,7 +366,12 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       const actions = inputs.map(action_ref => ({ action_ref, data: {} }));
       return { status: 'proposed', kind: verifyCoupledRouteId, candidate, local, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: actions.map((action, index) => ({ action, expected_after: candidate.route?.expected[index] ?? null })),
+        steps: actions.map((action, index) => ({ action, expected_after: candidate.route?.expected[index] ?? null,
+          resolutionExplanation: candidate.route
+            ? { why: 'SIC has measured displacements for both pieces. This path uses those shared controls to bring the pieces together.',
+              expected: 'Check both piece positions against the joint route forecast.' }
+            : { why: 'The two pieces have matching appearances. Testing an unmeasured direction can reveal whether the same command moves them both.',
+              expected: 'Compare the individual displacement of each piece before inferring a shared control.' } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },

@@ -2509,7 +2509,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     const line = document.createElement('p'), name = document.createElement('span');
     name.className = 'sic-resolution-field';
     name.textContent = caption;
-    line.append(name, value);
+    line.append(name, ` ${value}`);
     row.append(line);
   };
   const render = () => {
@@ -2570,6 +2570,19 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       if (phase.evidence?.length) {
         const refs = phase.evidence.map(ref => ref.level === level.level ? `Action ${ref.action}` : `Level ${ref.level}, action ${ref.action}`);
         showField(row, 'Earlier observations cited', refs.join(' · '));
+      }
+      if (phase.contactFindings?.length) {
+        const contact = document.createElement('details'), caption = document.createElement('summary');
+        caption.textContent = 'Contact and animation evidence';
+        contact.dataset.sicPhase = `${level.level}:${phase.action}:contact`;
+        contact.open = open.has(contact.dataset.sicPhase);
+        contact.append(caption);
+        for (const finding of phase.contactFindings) {
+          showField(contact, 'Observed', finding.observation);
+          showField(contact, 'Hypothesis', finding.hypothesis);
+          contact.append(renderFrames(finding.evidence.map(frame => [frame.label, frame.pixels]), palette));
+        }
+        row.append(contact);
       }
       if (phase.alternatives?.length || phase.proof || phase.check?.reason) {
         const detail = document.createElement('details'), summary = document.createElement('summary');

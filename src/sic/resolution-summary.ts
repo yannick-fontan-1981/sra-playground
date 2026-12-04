@@ -1,6 +1,7 @@
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
+import type { ContactFinding } from './contact-discoveries.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, ResolutionEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
@@ -20,6 +21,7 @@ export interface ResolutionStep {
   readonly completed?: true;
   readonly returnedToStart?: true;
   readonly recovery?: string;
+  readonly contactFindings?: readonly ContactFinding[];
   readonly result: string;
   readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null };
 }
@@ -225,6 +227,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
       evidence: evidence?.observations, alternatives: evidence?.alternatives, execution: evidence?.execution,
+      ...(opening ? { contactFindings: receipt.contactDiscoveries!.findings.slice(0, 3) } : {}),
       ...(check && (!won || result !== 'official_boundary') ? { check: { matched: check.matched, reason: check.reason } } : {}),
       ...(won ? { completed: true as const } : {}),
       ...(receipt.restart || result === 'crossing_restored_start' ? { returnedToStart: true as const } : {}),
