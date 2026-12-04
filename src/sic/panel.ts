@@ -2579,7 +2579,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         : phase.check?.experimentVerdict === 'supported' ? 'This test supports the proposed effect here.'
         : phase.check?.experimentVerdict === 'refuted' ? 'This test went against the proposed effect.'
         : phase.check?.experimentVerdict === 'undecided' ? 'This test left the proposed effect open.'
+        : phase.measurement && phase.check?.matched !== false && phase.check ? 'This action measured a response.'
         : phase.check?.matched === true ? 'The prediction matched.'
+
         : phase.check?.matched === false ? 'The prediction was contradicted.'
         : phase.check ? 'The check left an open question.' : null;
       if (verdict && phase.count === 1) showField(row, 'Verdict', verdict);

@@ -40,6 +40,7 @@ type Proposal = NativeProposal & { local: State; choice: Choice; current: Packed
 const same = (first: unknown, second: unknown) => JSON.stringify(first) === JSON.stringify(second);
 function describeCarrierChoice(choice: Choice, purpose: Segment['purpose']) {
   if (choice.stage === 'probe') return {
+    mode: 'measurement',
     why: 'The visible rail gives the platform a possible path. SIC still needs to learn which way this command moves it.',
     expected: 'Compare the platform’s position before and after the command.',
   };

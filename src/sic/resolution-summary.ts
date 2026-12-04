@@ -14,6 +14,7 @@ export interface ResolutionStep {
   readonly title: string;
   readonly rationale?: string;
   readonly expected?: string;
+  readonly measurement?: boolean;
   readonly evidence?: ResolutionEvidence['observations'];
   readonly alternatives?: ResolutionEvidence['alternatives'];
   readonly execution?: ResolutionEvidence['execution'];
@@ -243,6 +244,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     step: { action: receipt.sequence, latest: receipt.sequence, count: 1, command: receipt.command,
       title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
+      ...(evidence?.mode === 'measurement' ? { measurement: true } : {}),
       evidence: evidence?.observations, alternatives: evidence?.alternatives, execution: evidence?.execution,
       ...(opening ? { contactFindings: receipt.contactDiscoveries!.findings.slice(0, 3) } : {}),
       ...(check && (!won || result !== 'official_boundary') ? { check: {

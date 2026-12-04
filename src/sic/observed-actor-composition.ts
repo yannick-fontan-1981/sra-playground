@@ -1652,6 +1652,7 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step) {
     expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
   };
   if (offer.kind === 'calibrate_actor_action') return {
+    mode: 'measurement',
     why: 'The board identifies an active piece. SIC still needs to measure what this command does in the current arrangement.',
     expected: 'Watch where the ' + actor + ' goes, or whether its selection mark changes while it stays put.',
   };
@@ -1718,7 +1719,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       :objectTest?'execute_contact_with_the_observed_instance_and_measure_its_return':'observe_the_predicted_actor_or_interaction'};
   const needId=sicNeedId(goal);
   const id='actor-composition:'+needId;
-  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map(step=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step)})),offer,
+  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map(step=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step) ?? null})),offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch},
     question:{reason,hypothesis_refs:evidence},route_refs:evidence,
     compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],

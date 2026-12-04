@@ -586,7 +586,7 @@ export function createPreparedEffects(informationPreference?:InformationPreferen
           why: 'This known movement brings the piece closer to the position required for the planned experiment.',
           expected: 'The piece should reach the next square while the experiment’s other conditions stay in place.',
         } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
-          resolutionExplanation: preparedExplanation(experiment) }],
+          resolutionExplanation: preparedExplanation(experiment) ?? null }],
         binding: { observation_ref: ref, level_epoch: o.level_epoch },
         sicSituationCard: {
           strategy: phase,
