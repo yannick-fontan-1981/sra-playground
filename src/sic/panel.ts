@@ -8,7 +8,8 @@ import stckCardComparisons from './stck-card-comparison.json';
 import stckTowerEffects from './stck-tower-effects.json';
 import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } from './directional-return.ts';
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
-import { findVisibleDestinations, type DiscoveryTrial } from './contact-discoveries.ts';
+import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
+import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
 import ls20ShapeExit from './ls20-review-evidence.json';
@@ -303,12 +304,23 @@ function renderMechanisms(panel: HTMLElement, groups: ReturnType<typeof summariz
     relations.className = 'sic-discovery-list';
     const foothold = observedFoothold(returns, contact);
     for (const mechanism of contact.contactDiscoveries.mechanisms) {
-      const row = document.createElement('li'), label = document.createElement('strong'), explanation = document.createElement('p');
-      label.textContent = `${mechanism.from} → ${mechanism.to}`;
+      const row = document.createElement('li'), explanation = document.createElement('p');
       const verified = mechanism.to === 'actor foothold' ? foothold : null;
       explanation.textContent = verified ? 'Observed · The actor can stand on the transformed cell.' : `${mechanism.status} · ${mechanism.relation}`;
-      row.append(label, explanation, verified ? contactEvidenceLink(panel, verified, 'View foothold evidence', 0)
+      row.append(renderMechanismSprites([mechanism.from, mechanism.sprites[0]], [mechanism.to, mechanism.sprites[1]], palette), explanation,
+        verified ? contactEvidenceLink(panel, verified, 'View foothold evidence', 0)
         : contactEvidenceLink(panel, contact, 'View evidence', mechanism.proof));
+      relations.append(row);
+    }
+    for (const { manipulation: motion, sequence, toLevel } of returns) {
+      if (!motion || toLevel !== level) continue;
+      const row = document.createElement('li'), detail = document.createElement('details'), summary = document.createElement('summary');
+      const floor = contact.contactDiscoveries.floor;
+      const target = openContactProfile(motion.before, floor, palette).length ? openContactName(motion.before, floor, palette) : 'Moved piece';
+      summary.textContent = 'Before and after';
+      detail.append(summary, renderFrames([['Before', motion.evidence.before], ['After', motion.evidence.after]], palette));
+      row.append(renderMechanismSprites([motion.actor.label, motion.actor.before], [target, motion.before], palette),
+        paragraph(`Observed · action ${sequence} · ${motion.actor.label} demonstrated ${motion.kind} capacity.`), detail);
       relations.append(row);
     }
     container.append(relations);
@@ -350,7 +362,18 @@ function renderMechanisms(panel: HTMLElement, groups: ReturnType<typeof summariz
   }
 }
 
-function renderFrameRoleHypotheses(panel: HTMLElement, board: GameObservation | null, palette: readonly string[]): void {
+function renderMechanismSprites(from: readonly [string, NativeRows], to: readonly [string, NativeRows], palette: readonly string[]): HTMLElement {
+  const group = renderFrames([from, to], palette);
+  group.classList.add('sic-mechanism-sprites');
+  const arrow = document.createElement('span');
+  arrow.textContent = '→';
+  arrow.setAttribute('aria-hidden', 'true');
+  group.firstElementChild?.after(arrow);
+  return group;
+}
+
+function renderFrameRoleHypotheses(panel: HTMLElement, board: GameObservation | null, palette: readonly string[],
+  returns: readonly DirectionalReturn[]): void {
   const section = panel.querySelector<HTMLElement>('[data-sic-frame-roles]')!;
   const assignedSection = panel.querySelector<HTMLElement>('[data-sic-assigned-roles]')!;
   const grid = board?.enginePerceptions?.grid;
@@ -364,6 +387,8 @@ function renderFrameRoleHypotheses(panel: HTMLElement, board: GameObservation | 
   if (!board) return;
   rememberBoardSprites(board);
   const sprites = readSpriteRoles(board.gameCode);
+  const latestAction = [...returns].reverse().find(item => item.toLevel === board.level)?.sequence ?? 0;
+  const floor = latestContactReturn(returns, board.level)?.contactDiscoveries?.floor ?? roles?.floor?.color;
   section.hidden = !sprites.length;
   assignedSection.hidden = !sprites.length;
   const fingerprint = (pixels: NativeRows) => pixels.map(row => row.join(',')).join('/');
@@ -377,12 +402,19 @@ function renderFrameRoleHypotheses(panel: HTMLElement, board: GameObservation | 
   }
   for (const sprite of sprites) {
     const item = document.createElement('li'), levels = document.createElement('p');
-    const role = sprite.roles[0]?.name;
+    const proofs = sprite.roles.filter(proof => proof.level !== board.level || proof.action <= latestAction);
+    const role = proofs.find(proof => proof.name.includes(' capacity'))?.name ?? proofs[0]?.name;
+    const sides = floor === undefined ? [] : openContactProfile(sprite.pixels, floor, palette);
     levels.textContent = `Seen on ${sprite.levels.length === 1 ? 'level' : 'levels'} ${sprite.levels.join(', ')}`;
-    item.append(renderFrames([[role ?? sprite.overlay ?? hypotheses.get(sprite.key) ?? 'Recorded sprite', sprite.pixels]], palette), levels);
-    for (const proof of sprite.roles) {
+    item.append(renderFrames([[role ?? sprite.overlay ?? (sides.length && floor !== undefined
+      ? openContactName(sprite.pixels, floor, palette) : hypotheses.get(sprite.key)) ?? 'Recorded sprite', sprite.pixels]], palette), levels);
+    if (sides.length) {
+      if (!role) item.append(paragraph('Hypothesis · occupiable or movable?'));
+      item.append(paragraph(`The sprite leaves floor visible along the ${sides.join(' and ')} edges.`));
+    }
+    for (const proof of proofs) {
       const details = document.createElement('details'), summary = document.createElement('summary');
-      details.dataset.roleProof = `${sprite.key}:${proof.level}:${proof.action}`;
+      details.dataset.roleProof = `${sprite.key}:${proof.level}:${proof.action}:${proof.name}`;
       details.open = opened.has(details.dataset.roleProof);
       summary.textContent = `${proof.name} · level ${proof.level}, action ${proof.action} (${proof.command})`;
       details.append(summary, renderFrames([['Before', proof.before], ['After', proof.after]], palette));
@@ -1443,6 +1475,7 @@ function explorationOutcome(reason: string | null | undefined): string | null {
     case 'control_highlight_transferred': return 'The selection highlight transferred to the other sprite.';
     case 'control_transfer_unresolved': return 'No transfer of the selection highlight was observed.';
     case 'mark_entered_and_other_cells_changed': return 'The actor entered the mark and other cells changed.';
+    case 'target_displaced_by_contact': return 'The actor pushed the sprite one cell in the direction of movement.';
     case 'contact_changed_other_cells_without_entry': return 'Other cells changed while the actor stayed outside the mark.';
     case 'mark_entered_without_other_cell_changes': return 'The actor entered the mark. No other cell changed in the settled return.';
     case 'mark_not_entered_and_no_other_cell_changed': return 'The actor stayed outside the mark and no other cell changed.';
@@ -1555,6 +1588,29 @@ function renderObjectives(panel: HTMLElement, progress: string, board: GameObser
       candidate.append(renderFrames(destination.boxes.map(box => ['Destination candidate', cropReturn(board.frame, box, 1)]), evidence.palette));
     }
     future.append(candidate);
+  }
+  if (board && contact?.contactDiscoveries) {
+    const bridge = evaluateCrossingHypothesis(board.frame, evidence.palette, contact.contactDiscoveries,
+      evidence.returns.filter(item => item.toLevel === board.level && item.sequence > contact.sequence));
+    if (bridge) {
+      const hypothesis = document.createElement('section'), heading = document.createElement('h4'), steps = document.createElement('ol');
+      heading.textContent = 'Solving hypothesis · Find another way across the ' + bridge.surface + ' area';
+      hypothesis.append(heading, paragraph(`With suspected walls treated as blocked and other untested sprites treated as passable, the route to the ${bridge.destination} still needs at least ${bridge.minimum} new footholds. Only ${bridge.loose} matching loose crates are visible.`),
+        paragraph(`A crate in the ${bridge.surface} area became a foothold (action ${bridge.foothold}). The ${bridge.push.actor.label} pushed the patterned sprite (action ${bridge.push.action}), and the ${bridge.pull.actor.label} pulled a crate (action ${bridge.pull.action}).`),
+        renderFrames([['Push observed', bridge.push.actor.before], ['Sprite to test', bridge.target], ['Pull observed', bridge.pull.actor.before]], evidence.palette));
+      const checks = [
+        [`Test the sprite’s ${bridge.sides.join(' and ')} openings`, 'Compare the effect of contact from each side. Look for a new movement or a remote change.'],
+        [`Test the sprite at the ${bridge.surface} boundary`, `Try pushing it with the ${bridge.push.actor.label}. If a safe retreat is available, try pulling it with the ${bridge.pull.actor.label}. Check whether the sprite enters, changes, or affects another cell.`],
+        [`Test vertical alignment near the ${bridge.destination}`, `If the sprite can be moved close enough, see whether two crates in the ${bridge.surface} area can provide a path to an alignment point below it. Align there and check for a route-opening effect.`],
+      ];
+      for (const [title, reason] of checks) {
+        const step = document.createElement('li');
+        step.append(Object.assign(document.createElement('strong'), { textContent: title }), paragraph(reason!));
+        steps.append(step);
+      }
+      hypothesis.append(steps);
+      future.append(hypothesis);
+    }
   }
   if (board && board.level < board.levelCount && board.state !== 'WIN') {
     future.append(paragraph(`Reach and complete level ${board.level + 1}, if the current level is completed.`),
@@ -2422,7 +2478,7 @@ export function renderSicPanel(panel: HTMLElement, view: ShadowView | null, pale
   renderGameInformation(panel, view?.gameCode === 'STCK', ranks, view, groups, returns);
   renderContactObservations(panel, returns, board?.level, palette);
   renderMechanisms(panel, groups, returns, palette, board?.level);
-  renderFrameRoleHypotheses(panel, board, palette);
+  renderFrameRoleHypotheses(panel, board, palette, returns);
   renderRoles(panel, returns, palette, board?.level);
   markDiscoveryTabs(panel, board, returns);
   renderOfflineReview(panel, view?.gameCode === 'LS20' ? view.frame.scope.level : null, palette);

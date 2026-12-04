@@ -170,6 +170,7 @@ export interface NativeResolution {
   readonly family: string | null;
   readonly proposalKind: string | null;
   readonly explorationTrial?: { readonly id: string; readonly label: string; readonly start: NativeBox; readonly target: NativeBox; readonly objectDestination?: NativeBox;
+    readonly object?: NativeBox; readonly highlight?: number;
     readonly steps: readonly { action: string; position: NativeBox }[] };
   readonly question: string | null;
   readonly frameContact?: { readonly actor: NativeBox; readonly target: NativeBox; readonly highlight: number;
@@ -495,7 +496,8 @@ export function readNativeResolution(agent: {
   }) : [];
   const explorationTrial = followId && followLabel && followStart && followTarget && Array.isArray(choice?.steps) && followSteps.length === choice.steps.length
     ? { id: followId, label: followLabel, start: followStart, target: followTarget, steps: followSteps,
-      objectDestination: bounds(choice.objectDestination) ?? undefined } : undefined;
+      object: bounds(choice.object) ?? undefined, objectDestination: bounds(choice.objectDestination) ?? undefined,
+      highlight: natural(follow?.highlight) ?? undefined } : undefined;
   if (Array.isArray(pair?.sites)) for (const [index, site] of pair.sites.slice(0, 2).entries()) {
     const box = bounds(site);
     if (box) subjects.push({ label: `Pattern compared by the engine ${index + 1}`, box });

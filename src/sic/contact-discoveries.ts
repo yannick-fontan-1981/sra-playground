@@ -1,7 +1,8 @@
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { GameEnginePerceptions } from '../runtime/browser-games.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
-import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
+import { inferFrameRoleGrid, lightness, proposeFrameRoles } from './frame-role-hypotheses.ts';
+import { spriteOpenings } from './contact-motion.ts';
 
 export const contactDirections = [
   { action: 'ACTION1', dx: 0, dy: -1 }, { action: 'ACTION2', dx: 0, dy: 1 },
@@ -23,6 +24,7 @@ export interface ContactMechanism {
   readonly relation: string;
   readonly status: 'Observed' | 'Hypothesis';
   readonly proof: number;
+  readonly sprites: readonly [NativeRows, NativeRows];
 }
 
 interface VisibleDestination {
@@ -69,13 +71,16 @@ export interface ContactDiscoveries {
   readonly floor: number;
   readonly currentActor: NativeBox;
   readonly actorMarks: readonly { index: number; color: number }[];
+  readonly crossings: readonly { readonly surface: number; readonly foothold: NativeBox; readonly loosePiece: readonly number[];
+    readonly transformed: readonly number[] }[];
+  readonly wall?: number;
 }
 
 type Contact = { readonly actor: NativeBox; readonly target: NativeBox; readonly highlight: number; readonly floor?: number };
 type VisibleTile = { point: NativePoint; box: NativeBox; current: number[] };
 type Tile = VisibleTile & { previous: number[] };
 
-function colorName(color: number, palette: readonly string[]): string {
+export function colorName(color: number, palette: readonly string[]): string {
   const sample = palette[color];
   if (!sample || !/^#[\da-f]{6}$/i.test(sample)) return `color ${color}`;
   const anchors = {
@@ -89,8 +94,21 @@ function colorName(color: number, palette: readonly string[]): string {
   return Object.entries(anchors).sort(([, a], [, b]) => difference(a) - difference(b))[0]![0];
 }
 
-function dominantColor(pixels: readonly number[], omit: readonly number[] = []): number | undefined {
+export function dominantColor(pixels: readonly number[], omit: readonly number[] = []): number | undefined {
   return [...new Set(pixels)].filter(color => !omit.includes(color)).sort((a, b) => quantity(pixels, b) - quantity(pixels, a))[0];
+}
+
+export function openContactProfile(pixels: NativeRows, floor: number, palette: readonly string[]): readonly string[] {
+  const inks = pixels.flat().filter(color => color !== floor).map(color => lightness(palette[color]));
+  const luminance = palette.map(lightness);
+  const low = Math.min(...luminance), high = Math.max(...luminance);
+  return low < high && inks.includes(low) && inks.includes(high) ? spriteOpenings(pixels, floor) : [];
+}
+
+export function openContactName(pixels: NativeRows, floor: number, palette: readonly string[]): string {
+  const inks = [...new Set(pixels.flat().filter(color => color !== floor))].sort((a, b) => lightness(palette[a]) - lightness(palette[b]));
+  const names = [inks[0], inks.at(-1)].filter(color => color !== undefined).map(color => colorName(color, palette));
+  return names.join(',') === 'black,white' ? 'Black-and-white sprite' : `${names.join(' and ')} sprite`;
 }
 
 function outlinedDestinations(tiles: Iterable<VisibleTile>, floor: number, actor: NativePoint, palette: readonly string[]): VisibleDestination[] {
@@ -150,14 +168,18 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
   const switchColor = dominantColor(pixels(before, contact.target), [floor]);
   const occupiedMark = named(switchColor, 'mark');
   const switchName = named(switchColor, 'pressure-switch candidate');
+  const actorSprite = cropReturn(before, contact.actor, 1), switchSprite = cropReturn(before, contact.target, 1);
   const findings: ContactFinding[] = [{ observation: `The ${actorName} responded to the direction and occupied the ${occupiedMark}.`,
     hypothesis: 'The bright highlight may indicate control. Occupying the mark may activate a linked effect.',
     evidence: [{ label: 'Actor before', pixels: cropReturn(before, contact.actor, 1) },
       { label: 'Target before', pixels: cropReturn(before, contact.target, 1) }, { label: 'Target after', pixels: cropReturn(after, contact.target, 1) }] }];
   const mechanisms: ContactMechanism[] = [
-    { from: 'Selection highlight', to: actorName, relation: 'May indicate which sprite receives directional control.', status: 'Hypothesis', proof: 0 },
-    { from: actorName, to: occupiedMark, relation: 'The actor can occupy the marked cell after the direction command.', status: 'Observed', proof: 0 },
+    { from: 'Selection highlight', to: actorName, relation: 'May indicate which sprite receives directional control.', status: 'Hypothesis', proof: 0,
+      sprites: [[[contact.highlight]], actorSprite] },
+    { from: actorName, to: occupiedMark, relation: 'The actor can occupy the marked cell after the direction command.', status: 'Observed', proof: 0,
+      sprites: [actorSprite, switchSprite] },
   ];
+  const crossings: ContactDiscoveries['crossings'][number][] = [];
   const destinations: CandidateDestination[] = [];
   const changed = [...tiles.values()].filter(tile => !same(tile.previous, tile.current) && key(tile.point) !== key(source) && key(tile.point) !== key(actor));
   const transfers = changed.flatMap(origin => {
@@ -182,19 +204,28 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     const pusher = named(dominantColor(origin.current, [...new Set(origin.previous)]), 'pusher candidate');
     const piece = named(color, 'piece');
     const surface = named(dominantColor(destination.previous), 'surface');
+    const pusherSprite = cropReturn(after, origin.box, 1), pieceSprite = cropReturn(before, origin.box, 1);
+    const surfaceSprite = cropReturn(before, destination.box, 1);
     const transferProof = findings.length;
     findings.push({ observation: `Away from the actor, the ${piece} moves into a neighboring cell. A pattern appears behind it.`,
       hypothesis: 'The occupied mark may activate the distant pattern, which may act as a pusher.', evidence });
-    mechanisms.push({ from: switchName, to: pusher, relation: 'Occupying the switch candidate may activate the distant pusher.', status: 'Hypothesis', proof: transferProof },
-      { from: pusher, to: piece, relation: 'The animation shows both changes together. The new pattern may push the piece.', status: 'Hypothesis', proof: transferProof },
-      { from: piece, to: surface, relation: 'The piece moves onto the neighboring surface.', status: 'Observed', proof: transferProof });
+    mechanisms.push({ from: switchName, to: pusher, relation: 'Occupying the switch candidate may activate the distant pusher.', status: 'Hypothesis', proof: transferProof,
+      sprites: [switchSprite, pusherSprite] },
+      { from: pusher, to: piece, relation: 'The animation shows both changes together. The new pattern may push the piece.', status: 'Hypothesis', proof: transferProof,
+        sprites: [pusherSprite, pieceSprite] },
+      { from: piece, to: surface, relation: 'The piece moves onto the neighboring surface.', status: 'Observed', proof: transferProof,
+        sprites: [pieceSprite, surfaceSprite] });
     if (destination.current.some(pixel => !destination.previous.includes(pixel) && !origin.previous.includes(pixel))) {
       transformed.push(destination);
+      crossings.push({ surface: destination.previous[0]!, foothold: destination.box, loosePiece: origin.previous, transformed: destination.current });
+      const transformedSprite = cropReturn(after, destination.box, 1);
       const proof = findings.length;
       findings.push({ observation: 'The moved piece changes appearance on the destination surface.',
         hypothesis: 'The transformed piece may serve a new function, such as providing a foothold.', evidence: evidence.slice(-2) });
-      mechanisms.push({ from: surface, to: 'transformed piece', relation: 'The appearance changes on arrival. The surface may cause the transformation.', status: 'Hypothesis', proof },
-        { from: 'Transformed piece', to: 'actor foothold', relation: 'The actor may be able to stand on the changed cell.', status: 'Hypothesis', proof });
+      mechanisms.push({ from: surface, to: 'transformed piece', relation: 'The appearance changes on arrival. The surface may cause the transformation.', status: 'Hypothesis', proof,
+        sprites: [surfaceSprite, transformedSprite] },
+        { from: 'Transformed piece', to: 'actor foothold', relation: 'The actor may be able to stand on the changed cell.', status: 'Hypothesis', proof,
+          sprites: [transformedSprite, actorSprite] });
     }
   }
 
@@ -269,10 +300,12 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
 
   for (const motif of roles?.objects ?? []) {
     const tile = tiles.get(key(position([motif.position[0], motif.position[1], 0, 0])));
-    if (!tile || !same(tile.previous, tile.current) || new Set(tile.current.map(color => colorName(color, palette))).size < 2) continue;
-    const colors = new Set(tile.current.map(color => colorName(color, palette)));
-    if (colors.has('black') && colors.has('white')) objective('test_mark', 'Test contact with the black-and-white sprite',
-      'Observe whether the actor overlaps it, pushes it, triggers a change, or is blocked.', tile);
+    if (!tile || !same(tile.previous, tile.current)) continue;
+    const openings = openContactProfile(motif.pixels, floor, palette);
+    if (!openings.length) continue;
+    const name = openContactName(motif.pixels, floor, palette);
+    objective('test_mark', `Test contact with the ${name.toLowerCase()}`,
+      `Observe whether the actor overlaps it, pushes it, triggers a change, or is blocked. Floor is visible along the ${openings.join(' and ')} edges.`, tile);
   }
   for (const trial of trials) {
     const target = tiles.get(key(position(trial.target)));
@@ -292,7 +325,8 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
       hypothesis: 'If the surface is a wall, pushing alone may leave the pieces stuck. Pulling and remote activation are candidates to test.',
       evidence: constrained.map(tile => ({ label: `Piece near border (${tile.point.join(', ')})`, pixels: cropReturn(after, tile.box, 1) })) });
     mechanisms.push({ from: named(wall, 'suspected wall'), to: 'pieces near the border',
-      relation: 'The boundary may constrain pushes. A pull or remote trigger could release the pieces.', status: 'Hypothesis', proof });
+      relation: 'The boundary may constrain pushes. A pull or remote trigger could release the pieces.', status: 'Hypothesis', proof,
+      sprites: [Array.from({ length: h }, () => Array<number>(w).fill(wall!)), cropReturn(after, constrained[0]!.box, 1)] });
   }
 
   for (const destination of outlinedDestinations(tiles.values(), floor, actor, palette)) {
@@ -306,5 +340,6 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     test_crossing: 0, test_mark: 1, test_surface: 2, test_control_transfer: 3, test_push: 4, test_pull: 5,
   };
   agenda.sort((a, b) => priority[a.kind] - priority[b.kind]);
-  return { findings, mechanisms, destinations, trials, agenda, grid, floor, currentActor: contact.target, actorMarks };
+  return { findings, mechanisms, destinations, trials, agenda, grid, floor, currentActor: contact.target, actorMarks, crossings,
+    ...(wall === undefined ? {} : { wall }) };
 }

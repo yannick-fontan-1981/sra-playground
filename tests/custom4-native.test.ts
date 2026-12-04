@@ -50,7 +50,9 @@ import { readSpriteRoles, rememberBoardSprites, rememberRoleExperiment } from '.
 import type { NativeObservation, NativePublicObservation } from '../src/logos-engine/v6-native-types.ts';
 import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
 import { measureNativeObservation, ObservedInputDomain, type LocusWitness } from '../src/logos-engine/v6-native-observer.ts';
-import { findVisibleDestinations, measureContactDiscoveries } from '../src/sic/contact-discoveries.ts';
+import { findVisibleDestinations, measureContactDiscoveries, openContactProfile } from '../src/sic/contact-discoveries.ts';
+import { evaluateCrossingHypothesis } from '../src/sic/crossing-hypothesis.ts';
+import type { DirectionalReturn } from '../src/sic/directional-return.ts';
 import { DuoPuzzleSession as WarehouseDuoSession, compileLevel as compileWarehouseLevel } from '../experiments/sinking-star-ss10/src/core.ts';
 import { SS10_LEVELS } from '../experiments/sinking-star-ss10/src/levels.ts';
 import { heroSelection as warehouseHeroSelection, lessonIds as warehouseLessonIds, observeLesson as observeWarehouseLesson, visibleHeroes as visibleWarehouseHeroes, type WarehouseLesson } from '../experiments/sinking-star-ss10/src/tutorial.ts';
@@ -1254,13 +1256,16 @@ test('SS10 executes and removes agenda objectives while retaining overlapped and
   recordBoard();
   const original = new Set(readSpriteRoles(testGame).map(sprite => sprite.key));
   const findings: string[] = [];
+  const returns: DirectionalReturn[] = [];
+  let opening: ReturnType<typeof measureContactDiscoveries> = null;
   const triedIds = new Set<string>();
   for (let experiment = 0; experiment < 10; experiment++) {
     const proposal = await family.propose(await observation(), current.frame, [], 16);
     if (!proposal) break;
     assert.doesNotThrow(() => retainNativeJson(proposal));
-    const follow = proposal.discoveryFollowUp as { id: string; currentActor: import('../src/logos-engine/v6-native-types.ts').NativeBox;
+    const follow = proposal.discoveryFollowUp as { id: string; currentActor: import('../src/logos-engine/v6-native-types.ts').NativeBox; highlight: number;
       choice: { target: import('../src/logos-engine/v6-native-types.ts').NativeBox; objective: string;
+        object?: import('../src/logos-engine/v6-native-types.ts').NativeBox; objectDestination?: import('../src/logos-engine/v6-native-types.ts').NativeBox;
         steps: { action: string; position: import('../src/logos-engine/v6-native-types.ts').NativeBox }[] } } | undefined;
     if (follow) { assert.ok(!triedIds.has(follow.id)); triedIds.add(follow.id); }
     for (const [index, action] of proposal.actions.entries()) {
@@ -1274,20 +1279,45 @@ test('SS10 executes and removes agenda objectives while retaining overlapped and
       await family.record(observedBefore, observedAfter, action, before.frame, current.frame, proposal, index, current.frames);
       assert.doesNotThrow(() => retainNativeJson(family.state()));
       recordBoard();
-      rememberRoleExperiment({ ...before, gameCode: testGame }, { ...current, gameCode: testGame }, revision - 1, command,
-        { nextIndex: index, frameContact: proposal.frameContactTrial as import('../src/sic/native-resolution.ts').NativeResolution['frameContact'],
-          explorationTrial: follow ? { id: follow.id, label: follow.choice.objective, start: follow.currentActor, target: follow.choice.target, steps: follow.choice.steps } : undefined }, outcome);
+      const explorationTrial = follow ? { id: follow.id, label: follow.choice.objective, start: follow.currentActor,
+        target: follow.choice.target, steps: follow.choice.steps, object: follow.choice.object, objectDestination: follow.choice.objectDestination,
+        highlight: follow.highlight } : undefined;
+      const frameContact = proposal.frameContactTrial as import('../src/sic/native-resolution.ts').NativeResolution['frameContact'];
+      const manipulation = rememberRoleExperiment({ ...before, gameCode: testGame }, { ...current, gameCode: testGame }, revision - 1, command,
+        { nextIndex: index, frameContact, explorationTrial }, outcome);
+      returns.push({ sessionId: 'test', sequence: revision - 1, command, fromLevel: before.level, toLevel: current.level,
+        changes: null, stationary: null, translation: null, explorationTrial,
+        nativeCheck: { family: family.id, matched: outcome.matched, reason: outcome.reason },
+        ...(manipulation ? { manipulation } : {}) });
+      if (frameContact) opening = measureContactDiscoveries(before.frame, current.frame, current.frames, current.palette!,
+        observedAfter.available_action_refs, frameContact);
+      if (revision === 11) {
+        const recorded = readSpriteRoles(testGame).find(sprite => openContactProfile(sprite.pixels, opening!.floor, current.palette!).length);
+        assert.ok(recorded);
+        assert.deepEqual(openContactProfile(recorded.pixels, opening!.floor, current.palette!), ['bottom', 'right']);
+        assert.equal(recorded.roles.length, 0);
+      }
+      if (revision === 16) {
+        assert.deepEqual(returns.flatMap(item => item.manipulation ? [[item.sequence, item.manipulation.actor.label]] : []),
+          [[11, 'red actor'], [15, 'green actor']], returns.filter(item => [7, 11, 15].includes(item.sequence)).map(item => item.nativeCheck?.reason).join(', '));
+        const bridge = evaluateCrossingHypothesis(current.frame, current.palette!, opening!, returns);
+        assert.deepEqual([bridge?.minimum, bridge?.loose, bridge?.push.action, bridge?.pull.action], [4, 2, 11, 15]);
+        assert.equal(evaluateCrossingHypothesis(current.frame, current.palette!, opening!, returns.slice(0, -1)), null);
+      }
       if (!outcome.seal_prefix) continue;
       findings.push(outcome.reason);
       break;
     }
   }
   assert.equal(triedIds.size, 8);
-  for (const expected of ['actor_observed_on_trial_cell', 'mark_entered_without_other_cell_changes', 'mark_entered_and_other_cells_changed',
+  for (const expected of ['actor_observed_on_trial_cell', 'mark_entered_without_other_cell_changes', 'target_displaced_by_contact',
     'control_highlight_transferred', 'crate_followed_retreating_actor']) {
     assert.ok(findings.includes(expected));
   }
   assert.ok(readSpriteRoles(testGame).some(sprite => sprite.roles.some(role => role.name === 'Floor · verified foothold' && role.action === 7)));
+  for (const [name, action] of [['Movable · push observed', 11], ['red actor · Push capacity', 11], ['green actor · Pull capacity', 15]]) {
+    assert.ok(readSpriteRoles(testGame).some(sprite => sprite.roles.some(role => role.name === name && role.action === action)), String(name));
+  }
   assert.ok(readSpriteRoles(testGame).some(sprite => sprite.overlay === 'Composite · actor over a marked cell'));
   current = await game.dispatch({ type: 'selectLevel', level: 2 });
   recordBoard();

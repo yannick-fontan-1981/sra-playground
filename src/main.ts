@@ -2284,8 +2284,8 @@ function projectAgentReturn({ sessionId, sequence, action, before, next, decisio
   const receipt = agentReturns.at(-1);
   if (receipt?.sessionId === sessionId && receipt.sequence === sequence) {
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
-    rememberRoleExperiment(before, next, sequence, action.id, decision, outcome ?? null);
-    if (outcome) agentReturns = [...agentReturns.slice(0, -1), { ...receipt, nativeCheck: outcome }];
+    const manipulation = rememberRoleExperiment(before, next, sequence, action.id, decision, outcome ?? null);
+    if (outcome) agentReturns = [...agentReturns.slice(0, -1), { ...receipt, nativeCheck: outcome, ...(manipulation ? { manipulation } : {}) }];
     const entries = objectiveLedger?.sessionId === sessionId ? objectiveLedger.entries : [];
     objectiveLedger = { sessionId, entries: recordPursuedObjective(entries, receipt) };
   }
