@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [input, output] = process.argv.slice(2);
@@ -34,6 +34,9 @@ const causes = /\b(?:because|evidence|earlier|suggest|reference|observed|shown|s
 const vague = /^(?:the (?:settled board|native check|game increased|game returned)|a command return was recorded)/i;
 const roles = /\b(?:crate|water|mirror|door|gate|button|pressure plate|platform|enemy|key|furnace|carrier|switch|teleport)\b/i;
 const opaque = /\b(?:[a-z]+_[a-z_]+|(?:OP|ACTION|P)\d+|observation_ref|native check matched)\b/i;
+const alternative = /\b(?:compare|either|choose|instead|alternative|only|versus|whether|otherwise|if|failed|blocked|closer|shorter|more|less|best)\b/i;
+const concrete = /\b(?:reach|align|match|transfer|occupy|attach|release|shift|activate|reveal|separate|cross|avoid|hold|open|close|form|clear|press|select|restore|replace|reserve|place|bring|rotate)\w*/i;
+const vagueTarget = /^(?:(?:measure|test|probe|check) (?:a |an |the )?(?:input|direction|action|effect|command|response|movement)(?:\b.*)?|(?:complete|win) the level|work toward level completion|review the command return)$/i;
 
 const criteria = {
   objective: 'Objectif concret et identifié dans la scène',
@@ -41,6 +44,7 @@ const criteria = {
   evidence: 'Lien visible vers une preuve pertinente',
   test: 'Effet attendu et retour expliqué',
   continuity: 'Lien entre étapes, changements de plan et fin',
+  alternatives: 'Alternatives et incertitude visibles quand elles sont disponibles',
   vocabulary: 'Vocabulaire clair, ancré et proportionné aux preuves',
   recovery: 'Contradictions et récupérations expliquées',
 };
@@ -58,6 +62,7 @@ const issues = {
   lexicalUnqualified: 'Nom de rôle ou de décor employé sans indice visible sur son origine',
   opaque: 'Statut technique ou nom interne visible sans explication',
   terminalGap: 'Dernière action sans lien explicite entre son effet et le critère de victoire',
+  unpublishedAlternatives: 'Alternatives publiées côté moteur sans comparaison visible dans le résumé',
 };
 
 function rate(level) {
@@ -78,11 +83,12 @@ function rate(level) {
   };
   for (const row of use) {
     if (!row.plan && !row.nativeQuestion && !row.wanted) issue('missingPlan', row);
-    if (!row.why) issue(row.nativeQuestion || row.wanted ? 'hiddenNative' : 'missingNative', row);
+    if (!row.why) issue(row.nativeQuestion || row.prior.length || (row.wanted && !/^G_/i.test(row.wanted)) ? 'hiddenNative' : 'missingNative', row);
     else if (!distinct(row.why, row.title) || !causes.test(row.why)) issue('restatedAction', row);
     if (row.prior.length && !row.proof && !/\b(?:action|source|prior|evidence)\b/i.test(row.why ?? '')) issue('implicitEvidence', row);
     if (vague.test(row.result ?? '')) issue('vagueReturn', row);
     if (opaque.test([row.title, row.result].join(' '))) issue('opaque', row);
+    if (row.candidates && !alternative.test(row.why ?? '')) issue('unpublishedAlternatives', row);
   }
   for (const row of rows) {
     if (!row.completed && row.matched === null && !row.outcome) issue('untranslatedReturn', row);
@@ -102,9 +108,14 @@ function rate(level) {
   const done = rows.findLast(row => row.completed);
   if (done && !done.why && vague.test(done.result ?? '')) issue('terminalGap', done);
 
-  const clearObjective = row => Boolean(row.wanted || row.title) && !/^(?:work toward level completion|review the command return|try a command)$/i.test(row.wanted ?? row.title);
+  const objectiveClarity = row => {
+    const title = row.title ?? '';
+    if (!title || /^(?:review the command return|work toward level completion)$/i.test(title)) return 0;
+    if (vagueTarget.test(title)) return .4;
+    return concrete.test(title) ? 1 : .65;
+  };
   const ranked = use.filter(row => distinct(row.why, row.title));
-  const objective = onFive(mean(use.map(row => clearObjective(row) ? 1 : 0)));
+  const objective = onFive(mean(use.map(objectiveClarity)));
   const rationale = onFive(mean(use.map(row => distinct(row.why, row.title) ? causes.test(row.why) ? 1 : .45 : 0)));
   const evidence = onFive(mean(use.map(row => row.prior.length && /\b(?:action|source|evidence)\b/i.test(row.why ?? '') ? 1
     : row.proof && row.why ? .8 : row.proof ? .5 : row.prior.length ? .25 : 0)));
@@ -113,6 +124,8 @@ function rate(level) {
   const grouping = problems.groupedNonconsecutive.count / Math.max(1, phases.length);
   const continuity = onFive(Math.max(0, .6 * ratio(ranked.length, use.length) + .4 * ratio(phases.filter(phase => phase.rationale).length, Math.max(1, phases.length))
     - .25 * grouping - (problems.terminalGap.count ? .2 : 0)));
+  const alternatives = onFive(mean(use.filter(row => row.candidates || row.mode === 'exploration').map(row =>
+    alternative.test(row.why ?? '') ? 1 : alternative.test(row.title ?? '') ? .35 : 0)));
   const vocabulary = onFive(mean(phases.map(phase => {
     const text = [phase.title, phase.rationale, phase.result].join(' ');
     const grounded = /\b(?:observed|suspected|likely|could|seems|matching|evidence|action \d|confirmed|pattern|marked)\b/i.test(phase.rationale ?? '');
@@ -120,8 +133,9 @@ function rate(level) {
   })));
   const eventCount = negative.length + recoveries.length;
   const recoveryScore = eventCount ? onFive(1 - problems.missingRevision.count / eventCount) : null;
-  const notes = { objective, rationale, evidence, test, continuity, vocabulary, recovery: recoveryScore };
+  const notes = { objective, rationale, evidence, test, continuity, alternatives, vocabulary, recovery: recoveryScore };
   return { level: level.level, won: level.won, actions: level.actions, auditable: true, rows: rows.length, heads: heads.length,
+    choicePoints: use.length, priorChoicePoints: use.filter(row => row.prior.length).length,
     summary: audit.summary, lexicon: audit.lexicon, recoveries, scores: notes,
     issues: Object.fromEntries(Object.entries(problems).filter(([, item]) => item.count)) };
 }
@@ -157,6 +171,12 @@ const summary = {
   levelsAudited: rounds.flatMap(game => game.levelResults).filter(level => level.auditable).length,
   levelsWon: rounds.reduce((n, game) => n + game.won, 0),
   commands: rounds.reduce((n, game) => n + game.actions, 0),
+  projectedActions: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.rows ?? 0), 0),
+  publicPlans: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.summary?.decisions ?? 0), 0),
+  statedReasons: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.summary?.reasons ?? 0), 0),
+  checkedReturns: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.summary?.checks ?? 0), 0),
+  choicePoints: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.choicePoints ?? 0), 0),
+  priorChoicePoints: rounds.flatMap(game => game.levelResults).reduce((n, level) => n + (level.priorChoicePoints ?? 0), 0),
   replaySeconds: Math.round(rounds.reduce((n, game) => n + game.elapsedMs, 0) / 1000),
   lotWallSeconds: timing.length ? Math.max(...timing.map(lot => lot.end)) - Math.min(...timing.map(lot => lot.start)) : null,
   maxConcurrentLots: timing.length ? Math.max(...timing.map(lot => timing.filter(other => other.start <= lot.start && other.end > lot.start).length)) : null,
@@ -184,7 +204,10 @@ const md = [
   '',
   'Version du moteur ' + manifest.source + '. Le collecteur rejoue la projection de la synthèse à partir des commandes natives. Il ne mesure pas la lisibilité visuelle du navigateur.',
   '',
-  summary.gamesReceived + '/' + summary.gamesExpected + ' jeux reçus, ' + summary.levelsAudited + ' niveaux notables, ' + summary.levelsWon + ' niveaux gagnés.',
+  summary.gamesReceived + '/' + summary.gamesExpected + ' jeux reçus, ' + summary.levelsAudited + ' niveaux notés, ' + summary.levelsWon + ' niveaux gagnés.',
+  '',
+  'Sur ' + summary.projectedActions + ' actions projetées : ' + summary.publicPlans + ' plans retenus, ' + summary.statedReasons
+    + ' raisons affichées et ' + summary.checkedReturns + ' retours vérifiés dans la synthèse.',
   '',
   'Les notes sur 5 appliquent la même grille aux décisions et aux phases visibles. Un score vide signifie que le critère est non applicable ou sans données. Un jeu arrêté peut avoir un bon résumé du parcours effectivement joué.',
   '',
