@@ -2257,7 +2257,7 @@ const agent = new BrowserV6Agent({
         resolutionHistory.observe({ sessionId, sequence, level: before.level, command: action.id,
           completed: next.levelsCompleted > before.levelsCompleted });
         pendingSicReturns.push({ sessionId, sequence, action, before, next, decision: nativeSnapshot });
-        if (pendingSicReturns.length > 96) pendingSicReturns.shift();
+        if (pendingSicReturns.length > 96) retainResolutionReturn(pendingSicReturns.shift()!);
       }
       return { observation: next, executionMs };
     } catch (error) {
@@ -2313,6 +2313,21 @@ function projectAgentReturn({ sessionId, sequence, action, before, next, decisio
     if (trial) stckRankReturns = [...stckRankReturns.filter(item => item.sessionId === sessionId).slice(-31),
       { ...trial, sessionId, sequence }];
   }
+}
+
+function retainResolutionReturn({ sessionId, sequence, action, before, next, decision, acquired }: AgentReturnDraft): void {
+  // Keep the summary when the detailed frame history rolls over during a long run.
+  // Record only bounded crops and the native decision fields, without rebuilding the review panels.
+  try {
+    const plan = decision?.level === before.level && decision.phase === 'authorised_not_executed' ? readNativeResolution(decision) : null;
+    const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
+    const gate = plan?.explorationTrial?.pressure?.gate;
+    resolutionHistory.capture({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
+      changes: null, stationary: null, translation: null, explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
+      ...(outcome ? { nativeCheck: outcome } : {}),
+      ...(gate && before.level === next.level ? { pressureProof: { before: cropReturn(before.frame, gate, 1),
+        after: cropReturn(next.frame, gate, 1) } } : {}) }, plan);
+  } catch { /* A display projection cannot interrupt the agent's run. */ }
 }
 
 function updateSicPanel(): void {

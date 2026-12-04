@@ -86,7 +86,7 @@ function describePressure(receipt: DirectionalReturn) {
   const [, kind, held, active, gate, status] = measured;
   const total = trial.plates;
   const state = gate === 'open' ? 'The door opened a visible floor passage.'
-    : gate === 'closed' ? 'The door stayed closed or returned to its original closed appearance.'
+    : gate === 'closed' ? kind === 'placement' ? 'The door stayed closed.' : 'The door returned to its closed appearance.'
     : 'The new door appearance did not establish a floor passage.';
   const verdict = status === 'verified' ? 'DRM verified the rule in this circuit. The door opened with every plate active and closed with each plate omitted in turn.'
     : status === 'supported' ? 'DRM supports the rule. The door was closed for a tested subset, and it opened with all plates active. The other omission still needs a check.'
@@ -147,7 +147,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const why = statedReason(receipt, plan);
   const checkResult = recordedExplorationOutcome(result);
   const title = transfer ? `${won ? 'Complete the level with a transfer' : 'Transfer the exposed member'} from support ${transfer.from} to support ${transfer.to}`
-    : won ? 'Complete the level'
+    : won ? trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door' : 'Complete the level'
     : pressure?.title ?? (
       trial?.pressure?.kind === 'select' && trial.label.startsWith('Hold') ? 'Reuse the learned push and pull capacities'
     : result === 'crate_formed_crossing_foothold' ? 'Build the crossing with crate footholds'
@@ -166,12 +166,14 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const manipulation = receipt.manipulation?.evidence;
   const animation = opening?.evidence;
   const crop = decision?.sprites.find(sprite => sprite.after) ?? receipt.changes?.samples[0];
-  const proof = pressure?.result && receipt.pressureProof ? { label: 'Door before and after the check', ...receipt.pressureProof }
+  const proof = pressure?.result && receipt.pressureProof ? { label: 'Door', ...receipt.pressureProof }
     : manipulation ? { label: 'Object and actor', ...manipulation }
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
       : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
   const key = won ? 'completion' : opening ? 'opening'
     : pressure?.key ?? (roleReuse ? 'pressure:learned_roles'
+    : trial?.pressure && result === 'crate_followed_retreating_actor' ? 'pressure:pull'
+    : trial?.pressure && result === 'crate_displaced_by_contact' ? 'pressure:push'
     : transfer ? `transfer:${receipt.sequence - (decision?.stepIndex ?? 0)}`
       : result === 'crate_formed_crossing_foothold' ? result
       : beginsAlignment ? 'begin_alignment' : `${trial?.alignment?.phase ?? trial?.id ?? decision?.family ?? 'public'}:${result ?? check?.matched ?? 'return'}:${grade < 75 ? title : ''}`);
@@ -212,7 +214,7 @@ export class ResolutionHistory {
     if (!level || receipt.sessionId !== this.session || receipt.sequence <= level.lastProjected) return;
     level.lastProjected = receipt.sequence;
     const { key, priority, step, why, checked, transfer } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
-    if (receipt.decision) level.decisions++;
+    if (receipt.decision || plan) level.decisions++;
     if (why) level.reasons++;
     if (checked) level.checks++;
     if (receipt.nativeCheck?.matched === false) level.contradictions++;
