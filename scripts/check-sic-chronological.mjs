@@ -55,14 +55,17 @@ async function run(code,requestedTarget,parallelWorkers) {
   const target = requestedTarget ?? board.levelCount;
   const levelBudgets = replayCampaignBudgets(code, target, historical, supplied);
   const recoveries = { reset: 0, undo: 0 };
+  const audit = process.env.SIC_RESOLUTION_AUDIT === '1'
+    ? (await import('./sic-resolution-audit-collector.mjs')).createResolutionAudit() : null;
   const trajectory=createHash('sha256');
   const start=performance.now();
   const agent=new BrowserV6Agent({transport,targetLevels:target,levelBudgets,parallelWorkers,
-    resetLevel:async()=>{recoveries.reset++;return board=await game({type:'reset'});},
-    canUndoAction:()=>!!board.canUndo,undoAction:async()=>{recoveries.undo++;return board=await game({type:'undo'});},
-    recoveryConfiguration:()=>pack,getObservation:()=>board,canDispatch:()=>true,onState:()=>{},
+    resetLevel:async()=>{recoveries.reset++;const previous=board.level;board=await game({type:'reset'});audit?.recovered(agent.snapshot,'reset',previous);return board;},
+    canUndoAction:()=>!!board.canUndo,undoAction:async()=>{recoveries.undo++;const previous=board.level;board=await game({type:'undo'});audit?.recovered(agent.snapshot,'undo',previous);return board;},
+    recoveryConfiguration:()=>pack,getObservation:()=>board,canDispatch:()=>true,onState:state=>audit?.settled(state),
     dispatch:async action=>{
       if (board.levelsCompleted >= target || board.level > target) throw new Error('Dispatch past the requested level');
+      const decision = audit ? agent.snapshot : null;
       const issued=performance.now(); if(effects.length%25===0)console.log(JSON.stringify({progress:effects.length,level:board.level})); const plan=agent.snapshot.trace.findLast(e=>e.kind==='sic_native_plan'); if(plan){const kind=action.id===6?"click":action.id>=1&&action.id<=4?"move":"other"; const types=pathKinds.get(plan.id)??new Set();types.add(kind);pathKinds.set(plan.id,types);series.set(plan.id,(series.get(plan.id)??0)+1);if(priorDispatch){(priorDispatch.plan===plan.id?continuedGaps:boundaryGaps).push(issued-priorDispatch.at);}priorDispatch={plan:plan.id,at:issued};}
       first??=issued-start;
       const previous=board; board=await game({type:'action',actionId:action.id,...(action.id===6?{data:action.data}:{})});
@@ -71,6 +74,7 @@ async function run(code,requestedTarget,parallelWorkers) {
         command: { id:action.id, family:plan?.family??null, strategy:plan?.strategy??null } });
       const family=agent.snapshot.trace.findLast(e=>e.kind==='sic_native_plan')?.family??'unbound'; usage.set(family,(usage.get(family)??0)+1); const strategy=agent.snapshot.trace.findLast(e=>e.kind==='sic_native_plan')?.strategy??'unbound'; decisions.set(strategy,(decisions.get(strategy)??0)+1);
       gameMs+=executionMs;
+      if (audit) audit.issued(decision, previous, board, action);
       trajectory.update(JSON.stringify([action,board.frame,board.frames,board.level,board.levelsCompleted,board.state]));
       return {observation:board,executionMs};
     }});
@@ -91,14 +95,15 @@ async function run(code,requestedTarget,parallelWorkers) {
       levelStats.push({ level: level + 1, won: board.levelsCompleted > level,
         activeMs:Math.max(0,Math.round(1000*(agent.snapshot.activeSeconds-beforeActive))),
         budget:levelBudgets[level],
-        actions: agent.snapshot.actionCount - before, ms: Math.round(performance.now() - started), gameMs:Math.round(gameMs-gameStart), costs:Object.fromEntries(Object.entries(costs).map(([key,stat])=>[key,{ms:Math.round(stat.ms-(phases[key]?.ms??0)),count:stat.count-(phases[key]?.count??0)}])), graph:solver?.inspectKnowledge().chain, deltas:solver?.inspectKnowledge().deltas.length, acquiredRecords:agent.snapshot.acquiredRecords, nodes:agent.snapshot.nodeCount, traceEvents:agent.snapshot.trace.length, prefixHash:trajectory.copy().digest("hex") });
+        actions: agent.snapshot.actionCount - before, ms: Math.round(performance.now() - started), gameMs:Math.round(gameMs-gameStart), costs:Object.fromEntries(Object.entries(costs).map(([key,stat])=>[key,{ms:Math.round(stat.ms-(phases[key]?.ms??0)),count:stat.count-(phases[key]?.count??0)}])), graph:solver?.inspectKnowledge().chain, deltas:solver?.inspectKnowledge().deltas.length, acquiredRecords:agent.snapshot.acquiredRecords, nodes:agent.snapshot.nodeCount, traceEvents:agent.snapshot.trace.length, prefixHash:trajectory.copy().digest("hex"),
+        ...(audit ? { audit: audit.finish(level + 1) } : {}) });
       process.send({ kind:'level-finished', level:levelStats.at(-1) });
       console.log(JSON.stringify({game:code,level:level+1,won:board.levelsCompleted>level,totalCommands:agent.snapshot.actionCount}));
       if (board.levelsCompleted <= level || agent.snapshot.status === 'stopped') break;
     }
     const wall=performance.now()-start;
     const snapshot=agent.snapshot;
-    return {code,target,mode,parallelWorkers,recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
+    return {code,target,mode,parallelWorkers,recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),...(!audit ? {effects} : {}),decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
       ...(snapshot.status==='error'?{message:snapshot.message}:{}),authority:snapshot.sicActionCoverage?.sicOnly??0,solverFamilies:snapshot.coverage?.registeredFamilies.length,
       levelStats,
       ...(board.levelsCompleted < target ? { terminalDecisions: snapshot.trace
