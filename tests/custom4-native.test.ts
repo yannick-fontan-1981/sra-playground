@@ -46,6 +46,8 @@ import ss09Failures from '../experiments/sinking-star-ss09/tests/failures.json' 
 import { createSs10Backend } from '../src/games/sinking-star-ss10.ts';
 import { proposeFrameRoles } from '../src/sic/frame-role-hypotheses.ts';
 import { createFrameContactTrial, findFrameContactTrial } from '../src/sic/frame-contact-trial.ts';
+import { observedPressureRecoveryGroup } from '../src/sic/public-input-exploration.ts';
+import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { readSpriteRoles, rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-role-ledger.ts';
 import type { NativeObservation, NativePublicObservation } from '../src/logos-engine/v6-native-types.ts';
 import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
@@ -1243,7 +1245,7 @@ test('SS10 ranks the transformed foothold using the opening contact animation', 
   assert.ok(!staticOnly.trials.some(trial => trial.kind === 'test_crossing'));
 });
 
-test('SS10 executes and removes agenda objectives while retaining overlapped and cross-level sprites', async () => {
+test('SS10 uses the observed push and pull to test vertical alignment and finish the opening level', async () => {
   const game = createGameDispatcher(async () => { throw new Error('Unexpected Python'); });
   const family = createFrameContactTrial();
   let current = await game.dispatch({ type: 'load', code: 'SS10' }), revision = 1;
@@ -1259,20 +1261,35 @@ test('SS10 executes and removes agenda objectives while retaining overlapped and
   const returns: DirectionalReturn[] = [];
   let opening: ReturnType<typeof measureContactDiscoveries> = null;
   const triedIds = new Set<string>();
-  for (let experiment = 0; experiment < 10; experiment++) {
-    const proposal = await family.propose(await observation(), current.frame, [], 16);
+  assert.equal(standalonePlanningGroups.find(group => group.id === observedPressureRecoveryGroup)?.families[0], family.id);
+  for (let experiment = 0; experiment < 50 && current.level === 1; experiment++) {
+    const observed = await observation();
+    const priority = await family.proposeInGroup?.(observedPressureRecoveryGroup, observed, current.frame, [], 16);
+    assert.equal(Boolean(priority), revision >= 67);
+    const proposal = priority ?? await family.propose(observed, current.frame, [], 16);
     if (!proposal) break;
     assert.doesNotThrow(() => retainNativeJson(proposal));
     const follow = proposal.discoveryFollowUp as { id: string; currentActor: import('../src/logos-engine/v6-native-types.ts').NativeBox; highlight: number;
-      choice: { target: import('../src/logos-engine/v6-native-types.ts').NativeBox; objective: string;
-        object?: import('../src/logos-engine/v6-native-types.ts').NativeBox; objectDestination?: import('../src/logos-engine/v6-native-types.ts').NativeBox;
-        steps: { action: string; position: import('../src/logos-engine/v6-native-types.ts').NativeBox }[] } } | undefined;
-    if (follow) { assert.ok(!triedIds.has(follow.id)); triedIds.add(follow.id); }
+      choice: import('../src/sic/contact-discoveries.ts').DiscoveryTrial } | undefined;
+    if (follow && !follow.choice.alignment) { assert.ok(!triedIds.has(follow.id)); triedIds.add(follow.id); }
+    if (revision === 16) {
+      assert.equal(follow?.choice.alignment?.side, 'bottom');
+      assert.match(follow?.choice.question ?? '', /2 more crate footholds/);
+    }
     for (const [index, action] of proposal.actions.entries()) {
       const before = current, observedBefore = await observation(), currentPacket = packet();
       assert.equal((await family.before(proposal, index, currentPacket, observedBefore)).admitted, true);
       assert.equal(await ObservedInputDomain.pointGuard(currentPacket, action, proposal.steps![index] as { point_binding?: LocusWitness }), true);
       const command = Number(action.action_ref.slice(6));
+      if (revision === 43) {
+        const alternate = createFrameContactTrial();
+        await alternate.restore(family.state());
+        const blocked = await alternate.after(proposal, index, observedBefore, observedBefore, before.frame, before.frame, []);
+        assert.equal(blocked.reason, 'no_crate_displacement_observed');
+        await alternate.record(observedBefore, observedBefore, action, before.frame, before.frame, proposal, index, []);
+        const retried = await alternate.propose(observedBefore, before.frame, [], 16);
+        assert.notEqual(retried?.discoveryFollowUp?.id, follow?.id);
+      }
       current = await game.dispatch({ type: 'action', actionId: command, ...(command === 6 ? { data: { x: action.data.x!, y: action.data.y! } } : {}) });
       revision++;
       const observedAfter = await observation(), outcome = await family.after(proposal, index, observedBefore, observedAfter, before.frame, current.frame, current.frames);
@@ -1309,7 +1326,7 @@ test('SS10 executes and removes agenda objectives while retaining overlapped and
       break;
     }
   }
-  assert.equal(triedIds.size, 8);
+  assert.equal(triedIds.size, 7);
   for (const expected of ['actor_observed_on_trial_cell', 'mark_entered_without_other_cell_changes', 'target_displaced_by_contact',
     'control_highlight_transferred', 'crate_followed_retreating_actor']) {
     assert.ok(findings.includes(expected));
@@ -1319,8 +1336,11 @@ test('SS10 executes and removes agenda objectives while retaining overlapped and
     assert.ok(readSpriteRoles(testGame).some(sprite => sprite.roles.some(role => role.name === name && role.action === action)), String(name));
   }
   assert.ok(readSpriteRoles(testGame).some(sprite => sprite.overlay === 'Composite · actor over a marked cell'));
-  current = await game.dispatch({ type: 'selectLevel', level: 2 });
-  recordBoard();
+  assert.deepEqual(returns.filter(item => item.nativeCheck?.reason === 'crate_formed_crossing_foothold').map(item => item.sequence), [43, 63]);
+  assert.deepEqual(returns.filter(item => item.command === 5).map(item => [item.sequence, item.nativeCheck?.reason]),
+    [[66, 'aligned_actor_reached_goal'], [73, 'official_boundary']]);
+  assert.equal(current.levelsCompleted, 1);
+  assert.equal(current.level, 2);
   assert.ok(readSpriteRoles(testGame).some(sprite => sprite.levels.includes(2)));
   assert.ok([...original].every(key => readSpriteRoles(testGame).some(sprite => sprite.key === key)));
 });

@@ -49,6 +49,8 @@ export interface DiscoveryTrial {
   readonly point?: NativePoint;
   readonly object?: NativeBox;
   readonly objectDestination?: NativeBox;
+  readonly alignment?: { readonly phase: 'select' | 'position' | 'cargo' | 'approach' | 'probe';
+    readonly side: 'bottom' | 'right'; readonly supportPattern?: readonly number[] };
 }
 
 export interface ExplorationObjective {
