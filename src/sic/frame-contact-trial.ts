@@ -8,6 +8,7 @@ import { actorMatches, planContactExploration, relocateActor, tilePixels, type E
 import { maximumCommittedActions } from './plan-step.ts';
 import { measureContactMotion } from './contact-motion.ts';
 import { planAlignment } from './alignment-exploration.ts';
+import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 
 export const frameContactTrialId = 'sic_test_opening_sprite_contact';
 const aim = 'Test contact between the suspected active actor and the adjacent marked object';
@@ -123,8 +124,13 @@ const samePixels = (a: readonly number[], b: readonly number[]) => a.length === 
 
 export function createFrameContactTrial(): NativeFamily<ContactProposal> {
   let exploration: ExplorationScene | null = null;
-  return {
+  const family: NativeFamily<ContactProposal> = {
     id: frameContactTrialId,
+    proposeInGroup(group, observation, rows, inputs, remaining) {
+      if (group === observedPressureRecoveryGroup
+        && (exploration?.epoch !== observation.level_epoch || !exploration.alignment?.traversal)) return null;
+      return family.propose(observation, rows, inputs, remaining);
+    },
     async propose(observation: NativeObservation, rows, _inputs, remaining) {
       if (remaining < 1 || !observation.palette) return null;
       const scene = exploration?.epoch === observation.level_epoch ? exploration : null;
@@ -259,4 +265,5 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
     state: () => ({ exploration }),
     restore(value) { exploration = (value.exploration as ExplorationScene | undefined) ?? null; },
   };
+  return family;
 }

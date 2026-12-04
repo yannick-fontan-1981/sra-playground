@@ -46,6 +46,8 @@ import ss09Failures from '../experiments/sinking-star-ss09/tests/failures.json' 
 import { createSs10Backend } from '../src/games/sinking-star-ss10.ts';
 import { proposeFrameRoles } from '../src/sic/frame-role-hypotheses.ts';
 import { createFrameContactTrial, findFrameContactTrial } from '../src/sic/frame-contact-trial.ts';
+import { observedPressureRecoveryGroup } from '../src/sic/public-input-exploration.ts';
+import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { readSpriteRoles, rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-role-ledger.ts';
 import type { NativeObservation, NativePublicObservation } from '../src/logos-engine/v6-native-types.ts';
 import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
@@ -1259,8 +1261,12 @@ test('SS10 uses the observed push and pull to test vertical alignment and finish
   const returns: DirectionalReturn[] = [];
   let opening: ReturnType<typeof measureContactDiscoveries> = null;
   const triedIds = new Set<string>();
+  assert.equal(standalonePlanningGroups.find(group => group.id === observedPressureRecoveryGroup)?.families[0], family.id);
   for (let experiment = 0; experiment < 50 && current.level === 1; experiment++) {
-    const proposal = await family.propose(await observation(), current.frame, [], 16);
+    const observed = await observation();
+    const priority = await family.proposeInGroup?.(observedPressureRecoveryGroup, observed, current.frame, [], 16);
+    assert.equal(Boolean(priority), revision >= 67);
+    const proposal = priority ?? await family.propose(observed, current.frame, [], 16);
     if (!proposal) break;
     assert.doesNotThrow(() => retainNativeJson(proposal));
     const follow = proposal.discoveryFollowUp as { id: string; currentActor: import('../src/logos-engine/v6-native-types.ts').NativeBox; highlight: number;
