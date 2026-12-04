@@ -21,7 +21,7 @@ type Direction = typeof contactDirections[number];
 type Step = DiscoveryTrial['steps'][number];
 const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
 
-function boardOf(scene: ExplorationScene, rows: NativeRows, allowed: readonly string[]) {
+export function boardOf(scene: Pick<ExplorationScene, 'grid' | 'currentActor' | 'floor' | 'alignment'>, rows: NativeRows, allowed: readonly string[]) {
   const { columns, rows: height, cellWidthPx: w, cellHeightPx: h, originXPx: x, originYPx: y } = scene.grid;
   const boxes: NativeBox[] = Array.from({ length: columns * height }, (_, i) => {
     const l = x + i % columns * w, t = y + Math.floor(i / columns) * h;
@@ -57,10 +57,10 @@ type Path = readonly Step[];
 type Reach = Map<number, Path>;
 type CargoMove = { readonly actor: 0 | 1; readonly from: number; readonly to: number; readonly end: number; readonly path: Path;
   readonly action: string; readonly support: boolean };
-type CargoState = { readonly actors: readonly [number, number]; readonly crates: readonly number[]; readonly supports: readonly number[];
+export type CargoState = { readonly actors: readonly [number, number]; readonly crates: readonly number[]; readonly supports: readonly number[];
   readonly active: 0 | 1; readonly first?: CargoMove; readonly cost: number };
 
-function routes(board: Board, start: number, canEnter: (from: number, to: number, dir: Direction) => boolean): Reach {
+export function routes(board: Board, start: number, canEnter: (from: number, to: number, dir: Direction) => boolean): Reach {
   const paths: Reach = new Map([[start, []]]), queue = [start];
   for (const from of queue) for (const dir of board.directions) {
     const to = board.move(from, dir);
@@ -89,22 +89,23 @@ function bridgePath(board: Board, start: readonly number[], end: number, dry: Re
   return missing.reverse();
 }
 
-function cargoKey(move: CargoMove): string {
+export function cargoKey(move: CargoMove): string {
   return `${move.actor}:${move.from}:${move.to}:${move.end}`;
 }
 
 /** Plan with the observed push, pull and support effects, and release only the first manipulation. */
-function firstCargoMove(board: Board, initial: CargoState, dry: ReadonlySet<number>, remaining: readonly number[],
-  mark: number, refused: readonly string[]): CargoMove | null {
+export function firstCargoMove(board: Board, initial: CargoState, dry: ReadonlySet<number>, remaining: readonly number[],
+  mark: number, refused: readonly string[], placement: 'footholds' | 'weights' = 'footholds'): CargoMove | null {
+  const occupied = (state: CargoState) => placement === 'weights' ? state.crates : state.supports;
   const order = (state: CargoState) => {
-    const unmet = remaining.filter(i => !state.supports.includes(i));
+    const unmet = remaining.filter(i => !occupied(state).includes(i));
     const distances = unmet.reduce((sum, goal) => sum + Math.min(...state.crates.map(crate => board.distance(crate, goal))), 0);
     return state.cost + unmet.length * 24 + distances * 3;
   };
   const queue: CargoState[] = [initial], visited = new Map<string, number>();
   for (let i = 0; queue.length && i < 3600; i++) {
     const state = queue.shift()!;
-    if (remaining.every(goal => state.supports.includes(goal))) return state.first ?? null;
+    if (remaining.every(goal => occupied(state).includes(goal))) return state.first ?? null;
     const free = (cell: number) => (dry.has(cell) || state.supports.includes(cell)) && cell !== mark && !state.crates.includes(cell);
     for (const actor of [state.active, 1 - state.active] as const) {
       const role = actor as 0 | 1, other = state.actors[1 - role]!;
@@ -112,10 +113,11 @@ function firstCargoMove(board: Board, initial: CargoState, dry: ReadonlySet<numb
       const paths = routes(board, state.actors[role], (from, to, dir) =>
         walk(to) && (role === 0 || !state.crates.includes(board.move(from, dir, -1))));
       for (const crate of state.crates) for (const dir of board.directions) {
+        if (placement === 'weights' && remaining.includes(crate)) continue;
         const to = board.move(crate, dir), approach = role === 0 ? board.move(crate, dir, -1) : to;
         const end = role === 0 ? crate : board.move(to, dir);
         const path = paths.get(approach);
-        const support = remaining.includes(to) && !state.supports.includes(to);
+        const support = placement === 'footholds' && remaining.includes(to) && !state.supports.includes(to);
         if (!path || to === other || state.crates.includes(to) || (!free(to) && !support)
           || (role === 1 && (!walk(end) || support))) continue;
         const move: CargoMove = { actor: role, from: crate, to, end, path, action: dir.action, support };

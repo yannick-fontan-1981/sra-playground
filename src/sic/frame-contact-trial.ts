@@ -9,6 +9,8 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { measureContactMotion } from './contact-motion.ts';
 import { planAlignment } from './alignment-exploration.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { bindPressureCircuit, observePressureCircuit, planPressureCircuit, pressureGroupStatus, retainActorWitness,
+  type PressureCircuit, type PressureMemory } from './pressure-group-transfer.ts';
 
 export const frameContactTrialId = 'sic_test_opening_sprite_contact';
 const aim = 'Test contact between the suspected active actor and the adjacent marked object';
@@ -79,7 +81,9 @@ function outcome(trial: FrameContactTrial, before: NativeRows, after: NativeRows
   return same(actorBefore, actorAfter) && same(targetBefore, targetAfter) ? 'actor_and_target_patterns_stayed_in_place' : 'other_visible_contact_return';
 }
 
-type FollowUp = Pick<ExplorationScene, 'currentActor' | 'actorMarks' | 'highlight'> & { readonly choice: DiscoveryTrial; readonly id: string };
+type FollowUp = Pick<ExplorationScene, 'currentActor' | 'actorMarks' | 'highlight'> & {
+  readonly choice: DiscoveryTrial; readonly id: string; readonly circuit?: PressureCircuit;
+};
 type FollowUpProposal = NativeProposal & { discoveryFollowUp: FollowUp };
 type ContactProposal = (NativeProposal & { frameContactTrial: FrameContactTrial }) | FollowUpProposal;
 const isFollowUp = (proposal: ContactProposal): proposal is FollowUpProposal => Object.hasOwn(proposal, 'discoveryFollowUp');
@@ -124,11 +128,36 @@ const samePixels = (a: readonly number[], b: readonly number[]) => a.length === 
 
 export function createFrameContactTrial(): NativeFamily<ContactProposal> {
   let exploration: ExplorationScene | null = null;
+  let pressureMemory: PressureMemory | null = null;
+  let pressureCircuit: PressureCircuit | null = null;
+  const circuitFor = (observation: NativeObservation, rows: NativeRows) => pressureCircuit?.epoch === observation.level_epoch
+    ? pressureCircuit : pressureMemory && bindPressureCircuit(pressureMemory, observation, rows);
+  const pressureReturn = (follow: FollowUp, index: number, before: NativeObservation, after: NativeObservation,
+    rows: NativeRows, next: NativeRows) => {
+    const settled = assessFollowUp(follow, index, rows, next);
+    if (!pressureMemory || !follow.circuit || !follow.choice.pressure) return { verdict: settled };
+    const circuit = pressureCircuit?.epoch === after.level_epoch ? pressureCircuit : follow.circuit;
+    const prior = observePressureCircuit(pressureMemory, circuit, rows, before.observation_ref);
+    const measured = observePressureCircuit(pressureMemory, circuit, next, after.observation_ref);
+    const changed = prior.gate !== measured.gate || !samePixels(prior.active, measured.active) || !samePixels(prior.held, measured.held);
+    const kind = follow.choice.pressure.kind;
+    const destination = follow.choice.pressure.destinationPlate;
+    const placement = settled.seal_prefix && kind === 'placement' && destination !== undefined
+      && measured.held.includes(destination) && !prior.held.includes(destination)
+      && follow.choice.object && samePixels(tilePixels(rows, follow.choice.object), pressureMemory.crate)
+      && !samePixels(tilePixels(next, follow.choice.object), pressureMemory.crate)
+      && actorMatches(follow, next, follow.choice.steps[index]!.position);
+    if (!changed && !placement) return { verdict: settled };
+    const status = pressureGroupStatus(circuit.plates.length, [...circuit.checks, measured]);
+    const reason = `pressure_${placement ? 'placement' : 'contrast'}_${measured.held.length}_${measured.active.length}_${measured.gate}_${status}`;
+    return { measured, status, verdict: { matched: status === 'contradicted' ? false : measured.gate === 'unresolved' ? null : true,
+      seal_prefix: settled.seal_prefix || status === 'contradicted' || measured.gate === 'unresolved', reason } };
+  };
   const family: NativeFamily<ContactProposal> = {
     id: frameContactTrialId,
     proposeInGroup(group, observation, rows, inputs, remaining) {
       if (group === observedPressureRecoveryGroup
-        && (exploration?.epoch !== observation.level_epoch || !exploration.alignment?.traversal)) return null;
+        && (exploration?.epoch !== observation.level_epoch || !exploration.alignment?.traversal) && !circuitFor(observation, rows)) return null;
       return family.propose(observation, rows, inputs, remaining);
     },
     async propose(observation: NativeObservation, rows, _inputs, remaining) {
@@ -137,18 +166,23 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
       const actor = scene && relocateActor(scene, rows);
       const refused = (scene?.deferred ?? []).filter(item => item.frameHash === observation.frame_hash).map(item => item.id);
       const limit = Math.min(remaining, maximumCommittedActions);
+      const circuit = circuitFor(observation, rows);
+      const pressure = pressureMemory && circuit ? planPressureCircuit(pressureMemory, circuit, observation, rows, limit) : null;
       const aligned = actor && scene ? planAlignment({ ...scene, currentActor: actor }, rows, observation.palette, observation.available_action_refs, limit,
         refused.filter(id => id.startsWith('alignment:')).map(id => id.replace(/^alignment:(cargo:)?/, ''))) : null;
       const ordinary = !aligned && actor && scene ? planContactExploration({ ...scene, currentActor: actor,
         attempted: [...scene.attempted, ...refused] }, rows, observation.available_action_refs, limit) : null;
       const candidate = aligned ?? (ordinary && { id: ordinary.objective.id, choice: ordinary.choice });
-      const next = candidate && scene && actor ? { id: candidate.id, choice: candidate.choice, currentActor: actor,
-        actorMarks: scene.actorMarks, highlight: scene.highlight } : null;
+      const next: FollowUp | null = pressure && circuit ? { id: pressure.id, choice: pressure.choice, circuit,
+        currentActor: pressure.scene.currentActor, actorMarks: pressure.scene.actorMarks, highlight: pressure.scene.highlight }
+        : candidate && scene && actor ? { id: candidate.id, choice: candidate.choice, currentActor: actor,
+          actorMarks: scene.actorMarks, highlight: scene.highlight } : null;
       const trial = !next && observation.revision === 1 ? findFrameContactTrial(rows, observation.palette, observation.available_action_refs) : null;
       if (!trial && !next) return null;
       const ref = observation.observation_ref;
       if (next) {
         const choice = next.choice;
+        const evidence = [ref, ...(choice.pressure?.roleRefs ?? [])];
         const pointBinding = choice.point ? await ObservedInputDomain.makeLocusWitness(observation, rows, choice.point,
           { reason: choice.question, evidence: [ref] }) : null;
         const data: NativeCommand['data'] = choice.point ? { x: choice.point[0], y: choice.point[1] } : {};
@@ -156,19 +190,19 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
         const objective = { kind: choice.kind, scope: ref.split(':revision:', 1)[0]!,
           subjects: [next.currentActor.join(','), choice.target.join(',')], parentObjective: 'G_official_completion',
           satisfactionContract: 'observe_the_result_of_the_ranked_discovery_trial' };
-        const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence: [ref] };
+        const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
         const id = `discovery:${need.id}`;
         return { status: 'proposed', kind: frameContactTrialId, discoveryFollowUp: next, needId: need.id, actions,
           steps: actions.map((action, i) => ({ action, expected_after: i < actions.length - 1 ? { position: choice.steps[i]!.position.slice(0, 2) } : null,
             ...(pointBinding ? { point_binding: pointBinding } : {}) })),
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-          question: { reason: choice.objective, hypothesis_refs: [ref] }, route_refs: [ref],
+          question: { reason: choice.objective, hypothesis_refs: evidence }, route_refs: [ref],
           sicLocalDecision: { strategy: 'P05', objective: { id, label: choice.objective, parent: 'G_official_completion' }, need },
           sicSituationCard: { strategy: 'P05', mode: 'exploration', situation: choice.objective, need: choice.question,
-            evidence: [ref], agenda: [], members: [next.currentActor, choice.target] },
+            evidence, agenda: [], members: [next.currentActor, choice.target] },
           compositions: [{ id, observed: false, open_question: choice.question, relations: ['contributes_to:G_official_completion'] }],
           bundle_template: { operation_key: 'OP18', composition_ref: id, objective_ref: 'G_official_completion', purpose: choice.objective,
-            preconditions: {}, preserve_refs: [], evidence: [ref], actions, outcome_guard: { path: ['value'], contains: id } } };
+            preconditions: {}, preserve_refs: [], evidence, actions, outcome_guard: { path: ['value'], contains: id } } };
       }
       if (!trial) return null;
       const action = { action_ref: trial.actionRef, data: {} };
@@ -201,6 +235,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
     after(proposal, index, before, after, rows, next) {
       if (isFollowUp(proposal)) {
         if (before.level_epoch !== after.level_epoch) return { matched: null, seal_prefix: true, reason: 'official_boundary' };
+        if (proposal.discoveryFollowUp.circuit) return pressureReturn(proposal.discoveryFollowUp, index, before, after, rows, next).verdict;
         return assessFollowUp(proposal.discoveryFollowUp, index, rows, next, exploration?.alignment?.goals);
       }
       const reason = before.level_epoch === after.level_epoch ? outcome(proposal.frameContactTrial, rows, next) : 'official_boundary';
@@ -208,8 +243,27 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
     },
     record(before, after, _command, rows, next, proposal, index, frames) {
       if (isFollowUp(proposal)) {
-        if (!exploration || before.level_epoch !== after.level_epoch) return { events: [] };
-        const follow = proposal.discoveryFollowUp, result = assessFollowUp(follow, index, rows, next, exploration.alignment?.goals);
+        if (before.level_epoch !== after.level_epoch) return { events: [] };
+        const follow = proposal.discoveryFollowUp;
+        if (follow.circuit && follow.choice.pressure) {
+          const check = pressureReturn(follow, index, before, after, rows, next);
+          const prior = pressureCircuit?.epoch === after.level_epoch ? pressureCircuit : follow.circuit;
+          const refused = ['projected_floor_route_diverged', 'trial_cell_not_occupied_by_actor',
+            'no_crate_displacement_observed', 'control_transfer_unresolved'].includes(check.verdict.reason);
+          pressureCircuit = { ...prior, checks: check.measured ? [...prior.checks, check.measured] : prior.checks,
+            refused: refused ? [...prior.refused.filter(item => item.hash === after.frame_hash),
+              { key: follow.id.slice('pressure:'.length), hash: after.frame_hash }] : prior.refused };
+          return { events: check.measured ? [{ kind: 'observed_same_color_pressure_group', rule: 'all_matching_plates_held',
+            verdict: pressureGroupStatus(prior.plates.length, pressureCircuit.checks), ...check.measured, prior: before.observation_ref }] : [] };
+        }
+        if (!exploration) return { events: [] };
+        const result = assessFollowUp(follow, index, rows, next, exploration.alignment?.goals);
+        if (pressureMemory && follow.choice.object && samePixels(tilePixels(rows, follow.choice.object), pressureMemory.crate)) {
+          const role = result.reason === 'crate_followed_retreating_actor' ? 'pull'
+            : ['crate_displaced_by_contact', 'crate_formed_crossing_foothold'].includes(result.reason) && follow.choice.kind === 'test_push' ? 'push' : null;
+          const from = index ? follow.choice.steps[index - 1]!.position : follow.currentActor;
+          if (role) pressureMemory = retainActorWitness(pressureMemory, role, tilePixels(rows, from), after.observation_ref);
+        }
         const destination = follow.choice.steps[index]!.position;
         const switched = result.reason === 'control_highlight_transferred';
         const actorMarks = switched ? tilePixels(next, destination).flatMap((color, at) => color === exploration!.floor ? [] : [{index: at, color}])
@@ -254,6 +308,12 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
       const result = before.level_epoch === after.level_epoch ? outcome(proposal.frameContactTrial, rows, next) : 'official_boundary';
       const discoveries = before.level_epoch === after.level_epoch && after.palette ? measureContactDiscoveries(rows, next, frames,
         after.palette, after.available_action_refs, proposal.frameContactTrial) : null;
+      const crossing = discoveries?.crossings[0];
+      if (discoveries && crossing && result === 'actor_pattern_at_target_cell') {
+        pressureMemory = { epoch: after.level_epoch, plate: tilePixels(rows, proposal.frameContactTrial.target), crate: crossing.loosePiece,
+          floor: discoveries.floor, highlight: proposal.frameContactTrial.highlight,
+          grid: discoveries.grid, plateRef: after.observation_ref };
+      }
       exploration = discoveries ? { agenda: discoveries.agenda, grid: discoveries.grid, floor: discoveries.floor,
         currentActor: discoveries.currentActor, actorMarks: discoveries.actorMarks, highlight: proposal.frameContactTrial.highlight,
         epoch: after.level_epoch, attempted: [], footholds: [],
@@ -262,8 +322,12 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
         } } : {}) } : null;
       return { events: [{ kind: 'observed_opening_sprite_contact', before: before.observation_ref, after: after.observation_ref, result }] };
     },
-    state: () => ({ exploration }),
-    restore(value) { exploration = (value.exploration as ExplorationScene | undefined) ?? null; },
+    state: () => ({ exploration, pressureMemory, pressureCircuit }),
+    restore(value) {
+      exploration = (value.exploration as ExplorationScene | undefined) ?? null;
+      pressureMemory = (value.pressureMemory as PressureMemory | undefined) ?? null;
+      pressureCircuit = (value.pressureCircuit as PressureCircuit | undefined) ?? null;
+    },
   };
   return family;
 }

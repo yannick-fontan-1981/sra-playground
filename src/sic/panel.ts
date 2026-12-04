@@ -2475,7 +2475,7 @@ function nativeLabel(value: string): string {
 function renderResolutionSummary(panel: HTMLElement, levels: readonly ResolutionLevel[],
   reviews: NonNullable<ShadowView['victoryReviews']>, palette: readonly string[]): void {
   const host = panel.querySelector<HTMLElement>('#sic-summary-pane')!;
-  const selected = host.querySelector<HTMLSelectElement>('select')?.value;
+  const selected = host.dataset.reviewLevel;
   const open = new Set([...host.querySelectorAll<HTMLDetailsElement>('details[open]')].map(item => item.dataset.sicPhase));
   host.replaceChildren();
   if (!levels.length) {
@@ -2503,7 +2503,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
     list.className = 'sic-discovery-list';
     content.replaceChildren(title, paragraph(`Actions with a recorded plan ${level.decisions}/${level.actions} · With a stated reason ${level.reasons}/${level.actions} · With a checked return ${level.checks}/${level.actions}`));
-    if (level.completedAt) content.append(paragraph(review?.hypothesis
+    const pressureAccess = level.phases.some(phase => phase.title === 'Reach the destinations through the open door');
+    if (level.completedAt) content.append(paragraph(pressureAccess
+      ? 'The game confirmed completion after both actors reached the destinations through the open door.'
+      : review?.hypothesis
       ? `Engine goal hypothesis · ${nativeLabel(review.hypothesis.label)}.`
       : 'The game confirmed completion. The winning conditions remain open in the reasoning trace.'));
     if (level.omitted) content.append(paragraph(`${level.omitted} executed action${level.omitted === 1 ? ' has' : 's have'} no retained plan details.`));
@@ -2522,7 +2525,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         const detail = document.createElement('details'), summary = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}`;
         detail.open = open.has(detail.dataset.sicPhase);
-        summary.textContent = 'Board evidence';
+        summary.textContent = phase.proof.label === 'Door' ? 'Door evidence' : 'Board evidence';
         detail.append(summary, renderFrames([
           [`${phase.proof.label} before action ${phase.proof.action}`, phase.proof.before],
           [`${phase.proof.label} after action ${phase.proof.action}`, phase.proof.after],
@@ -2536,7 +2539,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     }
     content.append(list);
   };
-  select.addEventListener('change', render);
+  select.addEventListener('change', () => {
+    host.dataset.reviewLevel = select.value;
+    render();
+  });
   render();
 }
 

@@ -169,6 +169,7 @@ async function run(code, games) {
   const executedTickets = process.env.SIC_STUDY_CONTINUITY === '1' ? [] : null;
   let pendingTicket, pendingPlan, dispatchedActorPlan, dispatchedOriented, dispatchedQueued, dispatchedOpening, dispatchedPopulation, dispatchedPassage, dispatchedWorkshop, dispatchedEdge, dispatchedPanel, dispatchedPassenger, dispatchedCrossing, dispatchedSupportSelection, dispatchedCarrier, dispatchedSurface;
   let dispatchedGrid;
+  let dispatchedPressure;
   const transport = { async request(operation) {
     const result = await service.handle(operation);
     if (executedTickets) {
@@ -209,7 +210,8 @@ async function run(code, games) {
           ...(population !== undefined ? {population} : {}), ...(passage !== undefined ? {passage} : {}),
           ...(workshop !== undefined ? {workshop} : {}), ...(edge !== undefined ? {edge} : {}), ...(panel !== undefined ? {panel} : {}), ...(passenger !== undefined ? {passenger} : {}), ...(crossing !== undefined ? {crossing} : {}),
           ...(supportSelection !== undefined ? {supportSelection} : {}), ...(carrierPreparation !== undefined ? {carrierPreparation} : {}),
-          ...(surface !== undefined ? {surface} : {}), ...(grid !== undefined ? {grid} : {})});
+          ...(surface !== undefined ? {surface} : {}), ...(grid !== undefined ? {grid} : {}),
+          ...(dispatchedPressure ? { pressure: dispatchedPressure } : {})});
         dispatchedActorPlan = undefined;
         dispatchedOriented = undefined;
         dispatchedQueued = undefined;
@@ -225,6 +227,7 @@ async function run(code, games) {
         dispatchedCarrier = undefined;
         dispatchedSurface = undefined;
         dispatchedGrid = undefined;
+        dispatchedPressure = undefined;
       }
       pendingTicket = result.ticket;
       pendingPlan = bindContinuityPlan(pendingTicket, result.snapshot.trace, pendingPlan);
@@ -351,6 +354,10 @@ async function run(code, games) {
           () => continuityOwners?.get(pendingPlan.family)?.state() ?? null);
       if (executedTickets && pendingPlan?.family === gridOwner)
         dispatchedGrid = captureGridContinuity(agent.snapshot.proposal, pendingTicket, previous.frame);
+      if (executedTickets && pendingPlan?.family === 'sic_test_opening_sprite_contact') {
+        const pressure = agent.snapshot.proposal?.discoveryFollowUp?.choice?.pressure;
+        if (pressure) dispatchedPressure = { kind: pressure.kind, role: pressure.role, roleRefs: pressure.roleRefs, plates: pressure.plates.length };
+      }
       if (executedTickets && plan?.family==='sic_observed_actor_composition') dispatchedActorPlan={strategy:plan.strategy,subjects:plan.need?.subjects??[],evidence:plan.need?.evidence??[]};
       const frameSeal=plan?.frameForecast?hash(plan.frameForecast):null;
       const terminalContactSeal=plan?.terminalContactForecast?hash(plan.terminalContactForecast):null;
