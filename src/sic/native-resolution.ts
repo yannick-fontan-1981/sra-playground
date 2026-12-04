@@ -334,13 +334,11 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
   const step = index === null || !Array.isArray(proposal.steps) ? null : record(proposal.steps[index]);
   const explanation = record(step?.resolutionExplanation);
   const purpose = label(question?.reason) ?? label(card?.situation) ?? label(template?.purpose);
-  const situation = label(card?.situation);
   const why = label(explanation?.why)
-    ?? (situation && situation !== purpose ? situation : null)
     ?? selected?.reason
     ?? (strategy === 'P07' && source?.routeSupported === true ? 'SIC has measured the control needed for this approach and can check its next projected position.'
-      : strategy === 'P02' && source?.knownInteraction === true ? 'The interaction is supported by an earlier measured effect. SIC can test whether it still applies here.'
-      : strategy === 'P05' && source?.eligibleProbe === true ? 'SIC needs the effect of this control in the current configuration before extending the plan.' : null);
+      : strategy === 'P02' && (source?.knownInteraction === true || source?.repeatSupportedInteraction === true) ? 'The interaction is supported by an earlier measured effect. SIC can test whether it still applies here.'
+      : strategy === 'P05' && (source?.eligibleProbe === true || source?.probeNeededInteraction === true) ? 'SIC needs the effect of this control in the current configuration before extending the plan.' : null);
   const predicted = expectedText(step?.expected_after);
   const expected = label(explanation?.expected) ?? (predicted?.startsWith('Position (') ? predicted : null);
   const observations = new Map<number, { level: number; action: number }>();
@@ -358,7 +356,9 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
     observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),
     alternatives: agenda.filter(item => item.result !== 'selected').map(item => ({
-      name: item.id, status: item.result, reason: item.reason,
+      name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]
+        ?? situationStrategies[item.id as keyof typeof situationStrategies] ?? item.id,
+      status: item.result, reason: item.reason,
     })),
     ...(id && index !== null ? { execution: { id, index } } : {}),
   };

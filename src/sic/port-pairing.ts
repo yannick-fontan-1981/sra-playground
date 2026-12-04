@@ -203,7 +203,13 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [choice.command.data.x!, choice.command.data.y!], { reason: label, evidence }) : undefined;
       if ((learns && strategy === 'reveal_piece_connectors' || strategy === 'test_piece_geometry') && !binding) return null;
       return { status: 'proposed', kind: family, actions, local: { ...local, model: packModel(model) }, choices, strategy, needId: need.id,
-        steps: choices.map(step => ({ action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}) })),
+        steps: choices.map(step => ({ action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
+          ...(strategy === 'learn_piece_motion' ? { resolutionExplanation: {
+            why: 'There is no measured displacement for this command. The visible shapes provide a way to track which piece responds.',
+            expected: 'Compare each piece’s position and orientation to learn which piece the command controls.',
+          } } : step.expected ? { resolutionExplanation: {
+            expected: 'The returned piece positions and orientations should match the proposed arrangement.',
+          } } : {}) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -236,7 +242,19 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       }
       const matched = choice.expected ? portAgreement(second, measured.model, choice.expected) &&
         (strategy !== 'reveal_piece_connectors' || selectionChanged(measured, choice.part!, first, second)) : null;
-      return { matched, seal_prefix: !matched || index + 1 >= proposal.choices.length, reason: 'compare_visible_rigid_piece_poses' };
+      let observed: string | undefined;
+      if (strategy === 'learn_piece_motion') {
+        const poses = inferPortPoses(second, measured.model, local.poses);
+        const moved = poses?.flatMap(([rotation, x, y], i) => {
+          const [previous, px, py] = local.poses[i]!;
+          if (rotation === previous && x === px && y === py) return [];
+          return [`Piece ${i + 1}: Δx ${x - px}, Δy ${y - py} cells${rotation !== previous ? ', with a change in orientation' : ''}.`];
+        });
+        observed = moved ? moved.join(' ') || 'The tracked pieces stayed in the same positions and orientations.'
+          : 'The return did not establish a unique match for the visible piece positions.';
+      }
+      return { matched, seal_prefix: !matched || index + 1 >= proposal.choices.length, reason: 'compare_visible_rigid_piece_poses',
+        ...(observed ? { observed } : {}) };
     },
     record(before, after, issued, first, second, proposal, index) {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
