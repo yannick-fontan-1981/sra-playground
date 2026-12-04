@@ -217,6 +217,12 @@ function describeClickReturn(receipt: NativeClickReturn): [string, string] {
     : 'After: the region kept the same visible pixels.'];
 }
 
+function paragraph(value: string): HTMLParagraphElement {
+  const text = document.createElement('p');
+  text.textContent = value;
+  return text;
+}
+
 function renderFrames(
   frames: readonly (readonly [string, NativeRows | null])[],
   palette: readonly string[],
@@ -1492,7 +1498,6 @@ function renderObjectives(panel: HTMLElement, progress: string, board: GameObser
     & Partial<Pick<NativeResolution, 'context' | 'strategyObjective' | 'frameContact' | 'pending' | 'explorationTrial'>> | null | undefined,
   entries: readonly PursuedObjective[], timeline: ReturnType<typeof strategyTimeline>, openNeed: ShadowView['openNeed'],
   evidence: { reviews: NonNullable<ShadowView['victoryReviews']>; returns: readonly DirectionalReturn[]; palette: readonly string[] }): void {
-  const paragraph = (value: string) => { const p = document.createElement('p'); p.textContent = value; return p; };
   panel.querySelector('[data-sic-objective-progress]')!.textContent = progress;
   const active = panel.querySelector('#sic-present')!;
   active.replaceChildren();

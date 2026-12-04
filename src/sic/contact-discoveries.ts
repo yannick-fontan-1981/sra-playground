@@ -252,12 +252,13 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
   for (const tile of transformed) {
     const steps = approach(tile);
     if (!steps) continue;
-    const unlocksAccess = neighbours(tile.point).some(({ tile: adjacent }) => adjacent && !reach.has(key(adjacent.point))
-      && adjacent.current.every(color => color === floor));
+    const onward = neighbours(tile.point).find(({ tile: adjacent }) => adjacent && !reach.has(key(adjacent.point))
+      && adjacent.current.every(color => color === floor))?.tile;
+    const unlocksAccess = Boolean(onward);
     const support = mechanisms.find(item => item.to === 'actor foothold');
-    if (unlocksAccess && support) mechanisms.push({ from: 'Actor foothold', to: 'separate area',
+    if (onward && support) mechanisms.push({ from: 'Actor foothold', to: 'separate area',
       relation: 'Standing on the transformed cell could connect the current floor to a separate area. Test the onward move.',
-      status: 'Hypothesis', proof: support.proof });
+      status: 'Hypothesis', proof: support.proof, sprites: [cropReturn(after, tile.box, 1), cropReturn(after, onward.box, 1)] });
     trials.push({ kind: 'test_crossing', objective: 'Test whether the transformed piece provides a foothold',
       question: 'Can the actor stand on the transformed cell? It could provide access to the area beyond.',
       unlocksAccess, evidence: 'recorded_change', steps, target: tile.box });
