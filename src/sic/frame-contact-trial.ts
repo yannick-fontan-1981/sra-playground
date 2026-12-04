@@ -3,10 +3,11 @@ import { cropReturn, measureChangedRegions } from '../logos-engine/v6-public-ret
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { sicNeedId } from './need-identity.ts';
-import { measureContactDiscoveries, type DiscoveryTrial } from './contact-discoveries.ts';
+import { dominantColor, openContactProfile, measureContactDiscoveries, type DiscoveryTrial } from './contact-discoveries.ts';
 import { actorMatches, planContactExploration, relocateActor, tilePixels, type ExplorationScene } from './contact-exploration.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { measureContactMotion } from './contact-motion.ts';
+import { planAlignment } from './alignment-exploration.ts';
 
 export const frameContactTrialId = 'sic_test_opening_sprite_contact';
 const aim = 'Test contact between the suspected active actor and the adjacent marked object';
@@ -82,20 +83,31 @@ type FollowUpProposal = NativeProposal & { discoveryFollowUp: FollowUp };
 type ContactProposal = (NativeProposal & { frameContactTrial: FrameContactTrial }) | FollowUpProposal;
 const isFollowUp = (proposal: ContactProposal): proposal is FollowUpProposal => Object.hasOwn(proposal, 'discoveryFollowUp');
 
-function assessFollowUp(state: FollowUp, index: number, first: NativeRows, second: NativeRows): { matched: boolean | null; seal_prefix: boolean; reason: string } {
+function assessFollowUp(state: FollowUp, index: number, first: NativeRows, second: NativeRows,
+  goals: readonly NativeBox[] = []): { matched: boolean | null; seal_prefix: boolean; reason: string } {
   const last = index === state.choice.steps.length - 1;
   const destination = state.choice.steps[index]!.position;
   const reached = actorMatches(state, second, destination);
   if (!last) return { matched: reached, seal_prefix: !reached, reason: reached ? 'actor_reached_projected_cell' : 'projected_floor_route_diverged' };
   const { kind, object, objectDestination } = state.choice;
   const from = index ? state.choice.steps[index - 1]!.position : state.currentActor;
+  const alignment = state.choice.alignment;
   let reason = reached ? 'actor_observed_on_trial_cell' : 'trial_cell_not_occupied_by_actor';
-  if (kind === 'test_control_transfer') {
+  if (alignment?.phase === 'probe') {
+    const changed = measureChangedRegions(first, second, [from]).totalPixels > 0;
+    const arrived = goals.some(goal => !actorMatches(state, first, goal) && actorMatches(state, second, goal));
+    reason = arrived ? 'aligned_actor_reached_goal' : changed ? 'aligned_command_produced_visible_effect' : 'aligned_command_produced_no_effect';
+  } else if (kind === 'test_control_transfer') {
     reason = tilePixels(second, destination).includes(state.highlight) && !actorMatches(state, second, state.currentActor)
       ? 'control_highlight_transferred' : 'control_transfer_unresolved';
   } else if (object && objectDestination) {
     const moved = reached && measureContactMotion(first, second, from, destination, kind === 'test_pull' ? 'pull' : 'push', object, objectDestination);
-    reason = moved ? kind === 'test_pull' ? 'crate_followed_retreating_actor' : 'crate_displaced_by_contact' : 'no_crate_displacement_observed';
+    const support = reached && alignment?.supportPattern
+      && !samePixels(tilePixels(first, objectDestination), alignment.supportPattern)
+      && samePixels(tilePixels(second, objectDestination), alignment.supportPattern)
+      && !samePixels(tilePixels(first, object), tilePixels(second, object));
+    reason = support ? 'crate_formed_crossing_foothold' : moved ? alignment?.phase === 'position' ? 'target_displaced_by_contact'
+      : kind === 'test_pull' ? 'crate_followed_retreating_actor' : 'crate_displaced_by_contact' : 'no_crate_displacement_observed';
   } else if (kind === 'test_mark') {
     if (reached && measureContactMotion(first, second, from, destination, 'push')) {
       return { matched: null, seal_prefix: true, reason: 'target_displaced_by_contact' };
@@ -107,6 +119,8 @@ function assessFollowUp(state: FollowUp, index: number, first: NativeRows, secon
   return { matched: null, seal_prefix: true, reason };
 }
 
+const samePixels = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
+
 export function createFrameContactTrial(): NativeFamily<ContactProposal> {
   let exploration: ExplorationScene | null = null;
   return {
@@ -115,10 +129,14 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
       if (remaining < 1 || !observation.palette) return null;
       const scene = exploration?.epoch === observation.level_epoch ? exploration : null;
       const actor = scene && relocateActor(scene, rows);
-      const candidate = actor && scene ? planContactExploration({ ...scene, currentActor: actor,
-        attempted: [...scene.attempted, ...(scene.deferred ?? []).filter(item => item.frameHash === observation.frame_hash).map(item => item.id)] }, rows, observation.available_action_refs,
-        Math.min(remaining, maximumCommittedActions)) : null;
-      const next = candidate && scene && actor ? { id: candidate.objective.id, choice: candidate.choice, currentActor: actor,
+      const refused = (scene?.deferred ?? []).filter(item => item.frameHash === observation.frame_hash).map(item => item.id);
+      const limit = Math.min(remaining, maximumCommittedActions);
+      const aligned = actor && scene ? planAlignment({ ...scene, currentActor: actor }, rows, observation.palette, observation.available_action_refs, limit,
+        refused.filter(id => id.startsWith('alignment:')).map(id => id.replace(/^alignment:(cargo:)?/, ''))) : null;
+      const ordinary = !aligned && actor && scene ? planContactExploration({ ...scene, currentActor: actor,
+        attempted: [...scene.attempted, ...refused] }, rows, observation.available_action_refs, limit) : null;
+      const candidate = aligned ?? (ordinary && { id: ordinary.objective.id, choice: ordinary.choice });
+      const next = candidate && scene && actor ? { id: candidate.id, choice: candidate.choice, currentActor: actor,
         actorMarks: scene.actorMarks, highlight: scene.highlight } : null;
       const trial = !next && observation.revision === 1 ? findFrameContactTrial(rows, observation.palette, observation.available_action_refs) : null;
       if (!trial && !next) return null;
@@ -177,7 +195,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
     after(proposal, index, before, after, rows, next) {
       if (isFollowUp(proposal)) {
         if (before.level_epoch !== after.level_epoch) return { matched: null, seal_prefix: true, reason: 'official_boundary' };
-        return assessFollowUp(proposal.discoveryFollowUp, index, rows, next);
+        return assessFollowUp(proposal.discoveryFollowUp, index, rows, next, exploration?.alignment?.goals);
       }
       const reason = before.level_epoch === after.level_epoch ? outcome(proposal.frameContactTrial, rows, next) : 'official_boundary';
       return { matched: null, seal_prefix: true, reason };
@@ -185,17 +203,43 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
     record(before, after, _command, rows, next, proposal, index, frames) {
       if (isFollowUp(proposal)) {
         if (!exploration || before.level_epoch !== after.level_epoch) return { events: [] };
-        const follow = proposal.discoveryFollowUp, result = assessFollowUp(follow, index, rows, next);
+        const follow = proposal.discoveryFollowUp, result = assessFollowUp(follow, index, rows, next, exploration.alignment?.goals);
         const destination = follow.choice.steps[index]!.position;
         const switched = result.reason === 'control_highlight_transferred';
         const actorMarks = switched ? tilePixels(next, destination).flatMap((color, at) => color === exploration!.floor ? [] : [{index: at, color}])
           : exploration.actorMarks;
         const currentActor = switched ? destination : relocateActor({ ...exploration, currentActor: destination }, next) ?? exploration.currentActor;
-        const footholds = follow.choice.kind === 'test_crossing' && result.reason === 'actor_observed_on_trial_cell'
-          ? [...exploration.footholds, destination] : exploration.footholds;
-        const needsNewApproach = result.reason === 'projected_floor_route_diverged';
-        exploration = { ...exploration, currentActor, actorMarks, footholds,
-          attempted: result.seal_prefix && !needsNewApproach ? [...exploration.attempted, follow.id] : exploration.attempted,
+        const phase = follow.choice.alignment?.phase;
+        const footholds = result.reason === 'crate_formed_crossing_foothold' && follow.choice.objectDestination
+          ? [...exploration.footholds, follow.choice.objectDestination]
+          : !phase && follow.choice.kind === 'test_crossing' && result.reason === 'actor_observed_on_trial_cell'
+            ? [...exploration.footholds, destination] : exploration.footholds;
+        const needsNewApproach = result.reason === 'projected_floor_route_diverged'
+          || Boolean(phase && ['no_crate_displacement_observed', 'control_transfer_unresolved', 'trial_cell_not_occupied_by_actor'].includes(result.reason));
+        let alignment = exploration.alignment;
+        if (alignment && result.seal_prefix) {
+          const push = result.reason === 'target_displaced_by_contact', pull = result.reason === 'crate_followed_retreating_actor';
+          if (!phase && (push || pull) && after.palette) {
+            const from = index ? follow.choice.steps[index - 1]!.position : follow.currentActor;
+            const actor = tilePixels(rows, from);
+            const color = dominantColor(actor, [exploration.floor, exploration.highlight]);
+            if (color !== undefined) {
+              const role = { color, ink: actor.filter(pixel => pixel === color).length, highlight: exploration.highlight };
+              const pixels = cropReturn(rows, follow.choice.target, 1);
+              const sides = openContactProfile(pixels, exploration.floor, after.palette);
+              if (push && sides.length) alignment = { ...alignment, mark: { pattern: pixels.flat(), sides }, pusher: role };
+              if (pull) alignment = { ...alignment, puller: role };
+            }
+          }
+          if (phase === 'probe' && !needsNewApproach) {
+            const reachedGoal = result.reason === 'aligned_actor_reached_goal'
+              && alignment.goals.some(goal => samePixels(goal, currentActor)) && !samePixels(currentActor, destination);
+            alignment = { ...alignment, probes: [...(alignment.probes ?? []), follow.id.slice('alignment:probe:'.length)],
+              ...(reachedGoal && follow.choice.alignment ? { traversal: { side: follow.choice.alignment.side, from: destination, to: currentActor } } : {}) };
+          }
+        }
+        exploration = { ...exploration, currentActor, actorMarks, footholds, ...(alignment ? { alignment } : {}),
+          attempted: !phase && result.seal_prefix && !needsNewApproach ? [...exploration.attempted, follow.id] : exploration.attempted,
           deferred: needsNewApproach ? [...(exploration.deferred ?? []).filter(item => item.id !== follow.id),
             { id: follow.id, frameHash: after.frame_hash }] : exploration.deferred ?? [] };
         return { events: result.seal_prefix ? [{ kind: 'observed_exploration_trial', objective: follow.id, result: result.reason,
@@ -206,7 +250,10 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
         after.palette, after.available_action_refs, proposal.frameContactTrial) : null;
       exploration = discoveries ? { agenda: discoveries.agenda, grid: discoveries.grid, floor: discoveries.floor,
         currentActor: discoveries.currentActor, actorMarks: discoveries.actorMarks, highlight: proposal.frameContactTrial.highlight,
-        epoch: after.level_epoch, attempted: [], footholds: [] } : null;
+        epoch: after.level_epoch, attempted: [], footholds: [],
+        ...(discoveries.crossings[0] && discoveries.destinations.length ? { alignment: {
+          crossing: discoveries.crossings[0], goals: discoveries.destinations.flatMap(goal => goal.boxes),
+        } } : {}) } : null;
       return { events: [{ kind: 'observed_opening_sprite_contact', before: before.observation_ref, after: after.observation_ref, result }] };
     },
     state: () => ({ exploration }),

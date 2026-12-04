@@ -1386,7 +1386,7 @@ function renderContactDecision(panel: HTMLElement, returns: readonly Directional
   const shown = activeTrial ?? latest?.explorationTrial;
   if (!shown && latest !== source) return;
   const objectiveSeed = source.contactDiscoveries.agenda.find(item => item.id === shown?.id);
-  const choice = shown ? { ...first, objective: shown.label, question: objectiveSeed?.reason ?? first.question,
+  const choice = shown ? { ...first, objective: shown.label, question: shown.question ?? objectiveSeed?.reason ?? first.question,
     target: shown.target, steps: shown.steps } : first;
   const isPrepared = Boolean(activeTrial);
   const completed = !isPrepared && Boolean(shown && latest?.nativeCheck && latest.explorationStep === choice.steps.length - 1);
@@ -1402,7 +1402,9 @@ function renderContactDecision(panel: HTMLElement, returns: readonly Directional
     { recorded_change: 'Change observed in the animation', similar_sprite: 'Matching silhouette', visible_surface: 'Visible surface to test' }[trial.evidence],
     `${trial.steps.length} estimated ${trial.steps.length === 1 ? 'command' : 'commands'}`].filter(Boolean).join(' · ');
   const why = document.createElement('p');
-  why.textContent = objectiveSeed && objectiveSeed.kind !== 'test_crossing'
+  why.textContent = shown?.alignment ? (completed ? explorationOutcome(latest?.nativeCheck?.reason) ?? 'The next decision will use the settled board.'
+    : 'SIC checks the return and replans before releasing another manipulation.')
+    : objectiveSeed && objectiveSeed.kind !== 'test_crossing'
     ? 'Selection rule · first pending objective with a route from the current actor. Objectives without a route stay in Future.'
     : `Why this trial ranks first · ${criterion(choice)}. Ranking order: access gained, strength of evidence, then number of commands.`;
   const path = document.createElement('p');
@@ -1410,7 +1412,7 @@ function renderContactDecision(panel: HTMLElement, returns: readonly Directional
     : completed ? `Plan completed · ${progress} steps verified` : 'Projected route';
   const journey = document.createElement('ol');
   journey.className = 'sic-plan-journey';
-  const arrows: Readonly<Record<string, string>> = { Up: '↑', Down: '↓', Left: '←', Right: '→', Click: '◎' };
+  const arrows: Readonly<Record<string, string>> = { Up: '↑', Down: '↓', Left: '←', Right: '→', Click: '◎', Space: '␣' };
   for (const [index, step] of choice.steps.entries()) {
     const item = document.createElement('li'), symbol = document.createElement('span');
     const command = commands[Number(step.action.slice('ACTION'.length))] ?? step.action;
@@ -1487,6 +1489,11 @@ function explorationOutcome(reason: string | null | undefined): string | null {
     case 'mark_not_entered_and_no_other_cell_changed': return 'The actor stayed outside the mark and no other cell changed.';
     case 'crate_displaced_by_contact': return 'The crate moved to the projected cell after contact.';
     case 'crate_followed_retreating_actor': return 'The crate followed the retreating actor.';
+    case 'crate_formed_crossing_foothold': return 'The crate moved into the blue area and took on the observed foothold pattern.';
+    case 'aligned_actor_reached_goal': return 'Space from the aligned foothold moved the actor onto a yellow cell.';
+    case 'aligned_command_produced_visible_effect': return 'Space from the aligned foothold produced a visible effect. SIC can replan from the new board.';
+    case 'aligned_command_produced_no_effect': return 'Space from this alignment produced no visible effect. SIC can look for a different approach.';
+    case 'official_boundary': return 'The game advanced beyond this level.';
     case 'no_crate_displacement_observed': return 'The crate did not move to the projected cell.';
     case 'projected_floor_route_diverged': return 'The approach changed before the test could be completed.';
     default: return null;
@@ -1616,6 +1623,31 @@ function renderObjectives(panel: HTMLElement, progress: string, board: GameObser
       hypothesis.append(steps);
       future.append(hypothesis);
     }
+  }
+  const aligned = evidence.returns.filter(item => {
+    const trial = item.explorationTrial, reason = item.nativeCheck?.reason;
+    return trial?.alignment && item.explorationStep === trial.steps.length - 1
+      && (['position', 'probe'].includes(trial.alignment.phase) || reason === 'crate_formed_crossing_foothold') && explorationOutcome(reason);
+  });
+  const pendingAlignment = current?.pending && current.explorationTrial?.alignment ? current.explorationTrial : null;
+  const latestAlignment = [...evidence.returns].reverse().find(item => item.toLevel === board?.level && item.explorationTrial?.alignment);
+  const plannedAlignment = pendingAlignment ?? latestAlignment?.explorationTrial;
+  if (plannedAlignment?.alignment) {
+    const section = document.createElement('section'), title = document.createElement('h4');
+    const placed = aligned.filter(item => item.toLevel === board?.level && item.nativeCheck?.reason === 'crate_formed_crossing_foothold').length;
+    title.textContent = `Selected approach · ${plannedAlignment.alignment.side}`;
+    section.append(title, paragraph(plannedAlignment.question ?? plannedAlignment.label));
+    if (placed) section.append(paragraph(`${placed} crate foothold${placed === 1 ? '' : 's'} verified so far.`));
+    future.prepend(section);
+  }
+  if (aligned.length) {
+    const results = document.createElement('ol');
+    for (const item of aligned) {
+      const row = document.createElement('li');
+      row.textContent = `Action ${item.sequence} · ${item.explorationTrial?.label} · ${explorationOutcome(item.nativeCheck?.reason)}`;
+      results.append(row);
+    }
+    past.prepend(Object.assign(document.createElement('h4'), { textContent: 'Alignment trial results' }), results);
   }
   if (board && board.level < board.levelCount && board.state !== 'WIN') {
     future.append(paragraph(`Reach and complete level ${board.level + 1}, if the current level is completed.`),

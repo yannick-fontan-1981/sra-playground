@@ -1,6 +1,7 @@
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import { contactDirections, type ContactDiscoveries, type DiscoveryTrial, type ExplorationObjective } from './contact-discoveries.ts';
+import type { AlignmentEvidence } from './alignment-exploration.ts';
 
 export interface ExplorationScene extends Pick<ContactDiscoveries, 'agenda' | 'grid' | 'floor' | 'currentActor' | 'actorMarks'> {
   readonly epoch: number;
@@ -8,6 +9,7 @@ export interface ExplorationScene extends Pick<ContactDiscoveries, 'agenda' | 'g
   readonly attempted: readonly string[];
   readonly deferred?: readonly {id: string; frameHash: string}[];
   readonly footholds: readonly NativeBox[];
+  readonly alignment?: AlignmentEvidence;
 }
 
 const key = (value: readonly number[]) => value.join(',');
