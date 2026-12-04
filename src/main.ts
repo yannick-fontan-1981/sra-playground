@@ -14,6 +14,7 @@ import { as66Contradiction, type ContradictionReview } from './sic/contradiction
 import { readControlEffectShadow } from './sic/shadow.ts';
 import { measureContactDiscoveries } from './sic/contact-discoveries.ts';
 import { rememberBoardSprites, rememberRoleExperiment } from './sic/sprite-role-ledger.ts';
+import { ResolutionHistory } from './sic/resolution-summary.ts';
 import { observeSpace, type SpaceReturn } from './sic/space-return.ts';
 import { compareStckRank, type StckRankTrial } from './sic/stck-stack.ts';
 import { matchObservedRotation, observeDirectionalReturn, samplePublicAnimation, type DirectionalReturn } from './sic/directional-return.ts';
@@ -1984,6 +1985,7 @@ app.innerHTML = `
                 <button type="button" id="sic-past-tab" role="tab" aria-selected="false" aria-controls="sic-past-pane" tabindex="-1">Past</button>
                 <button type="button" id="sic-present-tab" role="tab" aria-selected="true" aria-controls="sic-present-pane">Present</button>
                 <button type="button" id="sic-future-tab" role="tab" aria-selected="false" aria-controls="sic-future-pane" tabindex="-1">Future</button>
+                <button type="button" id="sic-summary-tab" role="tab" aria-selected="false" aria-controls="sic-summary-pane" tabindex="-1">Resolution summary</button>
               </div>
               <div id="sic-past-pane" role="tabpanel" aria-labelledby="sic-past-tab" tabindex="0" hidden>
                 <div id="sic-past"></div><div id="sic-objective-evidence"></div>
@@ -1996,6 +1998,7 @@ app.innerHTML = `
                 <details><summary>Plan and checks</summary><div data-sic-plan-body></div></details>
               </div>
               <div id="sic-future-pane" role="tabpanel" aria-labelledby="sic-future-tab" tabindex="0"><div id="sic-future"></div></div>
+              <div id="sic-summary-pane" role="tabpanel" aria-labelledby="sic-summary-tab" tabindex="0" hidden></div>
             </section>
           </div>
         </section>
@@ -2156,6 +2159,7 @@ const pendingSicReturns: AgentReturnDraft[] = [];
 const sicDisplayEnabled = new URLSearchParams(window.location.search).get('sicDisplay') !== 'off';
 sicPanel.hidden = !sicDisplayEnabled;
 let objectiveLedger: { sessionId: string; entries: readonly PursuedObjective[] } | null = null;
+const resolutionHistory = new ResolutionHistory();
 let manualReturns: readonly DirectionalReturn[] = [];
 let manualSequence = 0;
 let lastSicReturns: readonly DirectionalReturn[] | null = null;
@@ -2245,6 +2249,8 @@ const agent = new BrowserV6Agent({
       }
       // Capture references during the run. Build display evidence only at a settled boundary.
       if (sicDisplayEnabled && sessionId && sessionId === agentState?.sessionId) {
+        resolutionHistory.observe({ sessionId, sequence, level: before.level, command: action.id,
+          completed: next.levelsCompleted > before.levelsCompleted });
         pendingSicReturns.push({ sessionId, sequence, action, before, next, decision: nativeSnapshot });
         if (pendingSicReturns.length > 96) pendingSicReturns.shift();
       }
@@ -2285,7 +2291,9 @@ function projectAgentReturn({ sessionId, sequence, action, before, next, decisio
   if (receipt?.sessionId === sessionId && receipt.sequence === sequence) {
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
     const manipulation = rememberRoleExperiment(before, next, sequence, action.id, decision, outcome ?? null);
-    if (outcome) agentReturns = [...agentReturns.slice(0, -1), { ...receipt, nativeCheck: outcome, ...(manipulation ? { manipulation } : {}) }];
+    const detailed = outcome ? { ...receipt, nativeCheck: outcome, ...(manipulation ? { manipulation } : {}) } : receipt;
+    if (outcome) agentReturns = [...agentReturns.slice(0, -1), detailed];
+    resolutionHistory.capture(detailed, decision);
     const entries = objectiveLedger?.sessionId === sessionId ? objectiveLedger.entries : [];
     objectiveLedger = { sessionId, entries: recordPursuedObjective(entries, receipt) };
   }
@@ -2338,7 +2346,8 @@ function updateSicPanel(): void {
       board?.palette ?? fallbackPalette, mode === 'agent' ? visible(spaceReturns) : [], mode === 'agent' ? visible(stckRankReturns) : [],
       board, mode, Boolean(mode === 'agent' && board && !state?.sessionId && (board.level !== 1 || board.levelsCompleted !== 0)), returns,
       mode === 'agent' && objectiveLedger && objectiveLedger.sessionId === state?.sessionId && state.status !== 'error'
-        ? objectiveLedger.entries.filter(item => item.last <= state.sequence) : []);
+        ? objectiveLedger.entries.filter(item => item.last <= state.sequence) : [],
+      mode === 'agent' ? resolutionHistory.within(state?.sessionId) : []);
   };
   if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(deadline => renderWhenIdle(deadline.didTimeout ? 2 : deadline.timeRemaining()), { timeout: 250 });

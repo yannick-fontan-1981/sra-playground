@@ -169,6 +169,7 @@ interface NativeStrategyContext {
 export interface NativeResolution {
   readonly family: string | null;
   readonly proposalKind: string | null;
+  readonly orderedTransfer?: { readonly from: number; readonly to: number; readonly reference: number; readonly remaining: number };
   readonly explorationTrial?: { readonly id: string; readonly label: string; readonly start: NativeBox; readonly target: NativeBox; readonly objectDestination?: NativeBox;
     readonly object?: NativeBox; readonly highlight?: number;
     readonly question?: string; readonly alignment?: { readonly phase: string; readonly side: string };
@@ -507,6 +508,16 @@ export function readNativeResolution(agent: {
   }
   const routeIndex = guard && Number.isSafeInteger(guard.index) ? Number(guard.index) : 0;
   const support = record(proposal?.support_plan);
+  const transfer = family === 'sic_ordered_support_transfer' ? record(proposal?.transfer) : null;
+  const transferFrom = natural(transfer?.source), transferTo = natural(transfer?.destination);
+  const transferReference = natural(record(support?.scene)?.target), transferRemaining = natural(transfer?.remaining);
+  const orderedTransfer = transferFrom !== null && transferTo !== null && transferReference !== null && transferRemaining
+    ? { from: transferFrom + 1, to: transferTo + 1, reference: transferReference + 1, remaining: transferRemaining } : undefined;
+  if (orderedTransfer) {
+    const receiver = bounds(record(support?.destination)?.bbox), member = bounds(record(transfer?.member)?.bbox);
+    if (receiver) subjects.push({ label: 'Receiving support', box: receiver });
+    if (member) subjects.push({ label: 'Exposed member', box: member });
+  }
   const bodyType = Array.isArray(support?.body_type) && support.body_type.length === 3 ? support.body_type : null;
   const positionSteps = Array.isArray(morphology?.steps) ? morphology.steps
     : stepList.map(item => {
@@ -1743,6 +1754,7 @@ export function readNativeResolution(agent: {
   }) : [];
   return { family, pending: pending && !!proposal,
     proposalKind: label(proposal?.kind), question, ...(frameContact ? { frameContact } : {}), ...(explorationTrial ? { explorationTrial } : {}),
+    ...(orderedTransfer ? { orderedTransfer } : {}),
     objective: nativeObjective ?? (objectiveSource === 'question' ? question : null), objectiveSource,
     strategyObjective,
     situationCard,
