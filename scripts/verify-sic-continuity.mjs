@@ -1062,13 +1062,13 @@ function measureHydraulicCrossing(issued) {
 export function checkRun(run) {
   const { code, executedTickets: tickets, levels } = run;
   const reference = code === 'SS01' ? campaign : null;
-  assert.ok(reference || code in sources, 'Unexpected game ' + code);
+  assert.ok(reference || code in sources || code === 'SS10', 'Unexpected game ' + code);
   assert.equal(run.solver, 'sic');
   assert.ok(Array.isArray(tickets) && tickets.length > 0, 'Missing executed tickets');
   assert.equal(tickets.length, run.sic);
   assert.equal(tickets.length, run.issued);
   const campaignLengths = { SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
-  assert.equal(levels.length, reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
+  assert.equal(levels.length, code === 'SS10' ? 2 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
   if (code === 'WA30') {
     assert.equal(run.start, 1, 'WA30 must start at level one');
     assert.equal(run.initialCompleted, 0, 'WA30 must preserve one chronological session');
@@ -1085,7 +1085,7 @@ export function checkRun(run) {
     assert.equal(run.start, 1, 'ESCT must start at level one');
     assert.equal(run.initialCompleted, 0, 'ESCT must preserve one chronological session');
   }
-  if (['VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR'].includes(code)) {
+  if (['VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'SS10'].includes(code)) {
     assert.equal(run.start, 1, code + ' must start at level one');
     assert.equal(run.initialCompleted, 0, code + ' must preserve one chronological session');
     assert.equal(run.parallelWorkers, 1, code + ' must use one native worker');
@@ -1149,7 +1149,7 @@ export function checkRun(run) {
       && (code !== 'DC22' || publicPanelContinuity[i][1] > 0)
       && (code !== 'WA30' || orientedDeliverySeriesLevels.has(row.level))) {
       const expectedKind = code === 'VOIS' && row.level <= 2 || code === 'DC22' && ![1, 3].includes(row.level)
-        ? 'move' : sources[code];
+        || code === 'SS10' ? 'move' : sources[code];
       assert.ok(kinds.has(expectedKind), code + ' lost its ' + expectedKind + ' series');
     }
     if (code === 'ETAG') {
@@ -1286,6 +1286,20 @@ export function checkRun(run) {
       assert.ok(issued.length<=cap&&continued>=(row.level===3?14:20)&&issued.every(ticket=>ticket.resets===0),
         'SS07 must prepare and complete the destination set in guarded series');
     }
+    if (code === 'SS10') {
+      assert.ok(issued.every(ticket => ticket.resets === 0));
+      assert.ok(continued >= (row.level === 1 ? 30 : 50), 'SS10 lost its guarded preparation routes');
+      if (row.level === 2) {
+        assert.equal(issued[0]?.pressure?.kind, 'select');
+        assert.equal(issued[0]?.pressure?.role, 'pull');
+        assert.ok(issued[0]?.pressure?.roleRefs?.length === 3 && issued[0].pressure.roleRefs.every(ref => ref.includes(':epoch:1:')));
+        assert.ok(issued.some(ticket => ticket.pressure?.role === 'pull' && ticket.outcome?.reason === 'crate_followed_retreating_actor'));
+        assert.ok(issued.some(ticket => ticket.pressure?.role === 'push' && ticket.outcome?.reason === 'crate_displaced_by_contact'));
+        const checks = issued.map(ticket => ticket.outcome?.reason).filter(reason => reason?.startsWith('pressure_'));
+        assert.deepEqual(checks, ['pressure_placement_1_1_closed_hypothesis', 'pressure_placement_2_2_open_supported',
+          'pressure_contrast_1_1_closed_verified', 'pressure_placement_2_2_open_verified']);
+      }
+    }
     const physical = reference ? measureManipulation(row.level, issued)
       : code === 'SIGN' && markedFieldContinuity[i][1] > 0 ? measuredMotionSeries(run, issued, groups, 'marker walk',
         ['sic_verify_marked_lattice', 'sic_learn_marked_lattice'])
@@ -1404,6 +1418,7 @@ function main() {
       ['local-carry', 'SS05', '8', '155'],
       ['actor-composition', 'SS06', '8', '125'],
       ['destination-set', 'SS07', '8', '180'],
+      ['pressure-transfer', 'SS10', '2', '150'],
       ['marked-field', 'source:SIGN', '6', '98'],
       ['cargo-transport', 'source:GABA', String(cargoContinuity.length), '128'],
       ['profile-preparation', 'source:LKEY', String(profileContinuity.length), String(Math.max(...profileCeilings))],
@@ -1435,7 +1450,7 @@ function main() {
       .split(/\r?\n/)
       .map((line) => JSON.parse(line)),
   );
-  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'VOIS', 'WA30', 'WEAV']);
+  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'SS10', 'VOIS', 'WA30', 'WEAV']);
   console.table(runs.flatMap(checkRun));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

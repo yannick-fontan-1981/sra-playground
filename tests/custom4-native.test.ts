@@ -47,6 +47,8 @@ import { createSs10Backend } from '../src/games/sinking-star-ss10.ts';
 import { proposeFrameRoles } from '../src/sic/frame-role-hypotheses.ts';
 import { createFrameContactTrial, findFrameContactTrial } from '../src/sic/frame-contact-trial.ts';
 import { observedPressureRecoveryGroup } from '../src/sic/public-input-exploration.ts';
+import { bindPressureCircuit, observePressureCircuit, planPressureCircuit, pressureGroupStatus,
+  type PressureCircuit, type PressureMemory } from '../src/sic/pressure-group-transfer.ts';
 import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { readSpriteRoles, rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-role-ledger.ts';
 import type { NativeObservation, NativePublicObservation } from '../src/logos-engine/v6-native-types.ts';
@@ -1343,6 +1345,90 @@ test('SS10 uses the observed push and pull to test vertical alignment and finish
   assert.equal(current.level, 2);
   assert.ok(readSpriteRoles(testGame).some(sprite => sprite.levels.includes(2)));
   assert.ok([...original].every(key => readSpriteRoles(testGame).some(sprite => sprite.key === key)));
+
+  const memory = family.state().pressureMemory as PressureMemory;
+  assert.match(memory.push?.ref ?? '', /epoch:1:revision:43:/);
+  assert.match(memory.pull?.ref ?? '', /epoch:1:revision:16:/);
+  const entry = await observation();
+  const circuit = bindPressureCircuit(memory, entry, current.frame);
+  assert.ok(circuit);
+  const observedGate = observePressureCircuit(memory, circuit, current.frame, entry.observation_ref);
+  assert.deepEqual([observedGate.held.length, observedGate.gate], [0, 'closed']);
+  const setTile = (rows: number[][], box: readonly number[], tile: readonly number[]) => {
+    const [l, t, r, b] = box as readonly [number, number, number, number];
+    for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) rows[y]![x] = tile[(y - t) * (r - l + 1) + x - l]!;
+  };
+  for (const [swapAxis, shift, recolor] of [[true, 0, 2], [false, 1, 5]] as const) {
+    const flip = (color: number) => (color + recolor) % current.palette!.length;
+    const palette = current.palette!.map((_, i, colors) => colors[(i - recolor + colors.length) % colors.length]!);
+    const transformTile = <T>(tile: readonly T[]) => swapAxis
+      ? tile.map((_, i) => tile[3 * Math.floor(i / 3) + 2 - i % 3]!) : [...tile];
+    const transformMask = (witness: NonNullable<PressureMemory['push']>) => ({
+      ...witness, color: flip(witness.color), masks: witness.masks.map(mask => transformTile([...mask]).join('')),
+    });
+    const grid = { ...memory.grid, originXPx: memory.grid.originXPx + shift };
+    const recolored = current.frame.map(row => row.map((_, x) => flip(row[swapAxis ? row.length - 1 - x : Math.max(0, x - shift)]!)));
+    const remapped = { ...memory, grid, floor: flip(memory.floor), highlight: flip(memory.highlight), plate: transformTile(memory.plate).map(flip),
+      crate: transformTile(memory.crate).map(flip), push: transformMask(memory.push!), pull: transformMask(memory.pull!) };
+    const seen = { ...entry, palette };
+    const rebound = bindPressureCircuit(remapped, seen, recolored);
+    assert.ok(rebound);
+    const first = planPressureCircuit(remapped, rebound, seen, recolored, 16);
+    assert.equal(first?.choice.pressure?.kind, 'select');
+    assert.equal(first?.choice.pressure?.role, 'pull');
+    assert.equal(first?.choice.pressure?.roleRefs[1], memory.pull?.ref);
+    const changed = recolored.map(row => [...row]);
+    const open = [...rebound.closed];
+    for (const i of rebound.gatePath) open[i] = remapped.floor;
+    setTile(changed, rebound.plates[0]!, remapped.crate);
+    setTile(changed, rebound.gate, open);
+    const contradicts = observePressureCircuit(remapped, rebound, changed, entry.observation_ref);
+    assert.equal(pressureGroupStatus(rebound.plates.length, [...rebound.checks, contradicts]), 'contradicted');
+    assert.equal(planPressureCircuit(remapped, { ...rebound, checks: [...rebound.checks, contradicts] }, seen, changed, 16), null);
+    // Two indistinguishable inactive actors cannot inherit the same role.
+    const ambiguous = recolored.map(row => [...row]);
+    const green = rebound.grid.originXPx + (swapAxis ? 14 : 5) * rebound.grid.cellWidthPx;
+    const top = rebound.grid.originYPx + 7 * rebound.grid.cellHeightPx;
+    const actor = ambiguous.slice(top, top + 3).flatMap(row => row.slice(green, green + 3));
+    const other = rebound.plates[0]!.map((coordinate, i) => i % 2 ? coordinate - 3 : coordinate);
+    setTile(ambiguous, other, actor);
+    assert.equal(bindPressureCircuit(remapped, seen, ambiguous), null);
+  }
+
+  const pressureChecks: [number, number[], string, string][] = [];
+  for (let experiment = 0; experiment < 70 && current.level === 2; experiment++) {
+    const observed = await observation();
+    const proposal = await family.proposeInGroup?.(observedPressureRecoveryGroup, observed, current.frame, [], 16);
+    assert.ok(proposal && proposal.discoveryFollowUp);
+    if (experiment === 0) {
+      assert.equal(proposal.actions[0]?.action_ref, 'ACTION6');
+      assert.equal(proposal.discoveryFollowUp.choice.pressure?.role, 'pull');
+      assert.deepEqual(proposal.discoveryFollowUp.choice.pressure?.roleRefs, [memory.push?.ref, memory.pull?.ref, memory.plateRef]);
+    }
+    for (const [index, action] of proposal.actions.entries()) {
+      const previous = current, before = await observation();
+      assert.equal((await family.before(proposal, index, packet(), before)).admitted, true);
+      assert.equal(await ObservedInputDomain.pointGuard(packet(), action, proposal.steps![index] as { point_binding?: LocusWitness }), true);
+      const command = Number(action.action_ref.slice(6));
+      current = await game.dispatch({ type: 'action', actionId: command, ...(command === 6 ? { data: { x: action.data.x!, y: action.data.y! } } : {}) });
+      revision++;
+      const after = await observation();
+      const settled = await family.after(proposal, index, before, after, previous.frame, current.frame, current.frames);
+      await family.record(before, after, action, previous.frame, current.frame, proposal, index, current.frames);
+      if (settled.reason.startsWith('pressure_')) {
+        const checks = (family.state().pressureCircuit as PressureCircuit).checks;
+        pressureChecks.push([revision - 1, [...checks.at(-1)!.active], checks.at(-1)!.gate, settled.reason]);
+      }
+      if (settled.seal_prefix) break;
+    }
+  }
+  assert.deepEqual(pressureChecks, [
+    [85, [0], 'closed', 'pressure_placement_1_1_closed_hypothesis'],
+    [119, [0, 1], 'open', 'pressure_placement_2_2_open_supported'],
+    [134, [1], 'closed', 'pressure_contrast_1_1_closed_verified'],
+    [157, [0, 1], 'open', 'pressure_placement_2_2_open_verified'],
+  ]);
+  assert.equal(current.levelsCompleted, 2);
 });
 
 test('SS10 matches the laboratory in all eight rooms and records twelve tutorial discoveries', async () => {

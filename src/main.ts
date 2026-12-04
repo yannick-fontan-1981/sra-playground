@@ -13,6 +13,7 @@ import { bindRecoverySettings, renderActionCoverage } from './sic/recovery-setti
 import { as66Contradiction, type ContradictionReview } from './sic/contradiction-review.ts';
 import { readControlEffectShadow } from './sic/shadow.ts';
 import { measureContactDiscoveries } from './sic/contact-discoveries.ts';
+import { cropReturn } from './logos-engine/v6-public-return-visuals.ts';
 import { rememberBoardSprites, rememberRoleExperiment } from './sic/sprite-role-ledger.ts';
 import { ResolutionHistory } from './sic/resolution-summary.ts';
 import { observeSpace, type SpaceReturn } from './sic/space-return.ts';
@@ -2190,7 +2191,11 @@ function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: st
       next.frames, next.palette, next.availableActionIds.map(id => `ACTION${id}`), native.frameContact) : null;
     return [...history.filter(item => item.sessionId === sessionId).slice(-95),
       { ...entry, rotation, ...(discoveries ? { contactDiscoveries: discoveries } : {}),
-        explorationTrial: native?.explorationTrial, explorationStep: native?.nextIndex ?? undefined }];
+        explorationTrial: native?.explorationTrial, explorationStep: native?.nextIndex ?? undefined,
+        ...(!boundary && native?.explorationTrial?.pressure ? { pressureProof: {
+          before: cropReturn(before.frame, native.explorationTrial.pressure.gate, 1),
+          after: cropReturn(next.frame, native.explorationTrial.pressure.gate, 1),
+        } } : {}) }];
   } catch {
     return history;
   }

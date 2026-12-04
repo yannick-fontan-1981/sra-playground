@@ -71,6 +71,33 @@ const milestonePriorities: Readonly<Record<string, number>> = {
   target_displaced_by_contact: 91,
 };
 
+function sourceAction(ref: string | undefined): string | null {
+  const match = ref?.match(/:epoch:(\d+):revision:(\d+):frame:/);
+  return match ? `level ${match[1]}, action ${Number(match[2]) - 1}` : null;
+}
+
+function describePressure(receipt: DirectionalReturn) {
+  const trial = receipt.explorationTrial?.pressure;
+  if (!trial) return null;
+  const measured = receipt.nativeCheck?.reason?.match(/^pressure_(placement|contrast)_(\d+)_(\d+)_(closed|open|unresolved)_(hypothesis|supported|verified|contradicted)$/);
+  const [push, pull, plate] = trial.roleRefs.map(sourceAction);
+  const sources = push && pull && plate ? `Push proof from ${push}. Pull proof from ${pull}. Pressure-plate proof from ${plate}.` : '';
+  if (!measured) return { sources };
+  const [, kind, held, active, gate, status] = measured;
+  const total = trial.plates;
+  const state = gate === 'open' ? 'The door opened a visible floor passage.'
+    : gate === 'closed' ? 'The door stayed closed or returned to its original closed appearance.'
+    : 'The new door appearance did not establish a floor passage.';
+  const verdict = status === 'verified' ? 'DRM verified the rule in this circuit. The door opened with every plate active and closed with each plate omitted in turn.'
+    : status === 'supported' ? 'DRM supports the rule. The door was closed for a tested subset, and it opened with all plates active. The other omission still needs a check.'
+    : status === 'contradicted' ? 'DRM rejected the rule for this circuit. The door disagreed with the predicted state.'
+    : 'DRM is testing whether the door opens only when all matching plates are active.';
+  const title = kind === 'contrast' ? 'Test the alternate plate configuration'
+    : `Check the door after crate placement · ${held} of ${total} held`;
+  return { sources, title, result: `${held} of ${total} plates held by crates · ${active} of ${total} active. ${state} ${verdict}`,
+    key: `pressure:${kind}:${held}:${active}:${gate}:${status}` };
+}
+
 function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null): string | undefined {
   const contact = plan?.frameContact, transfer = plan?.orderedTransfer;
   if (contact) {
@@ -79,7 +106,10 @@ function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null)
   if (transfer) {
     return `The visible reference marks support ${transfer.reference} as the target. SRA planned this transfer first in a sequence of ${transfer.remaining}.`;
   }
-  if (receipt.explorationTrial?.question) return receipt.explorationTrial.question;
+  if (receipt.explorationTrial?.question) {
+    const sources = describePressure(receipt)?.sources;
+    return sources ? `${receipt.explorationTrial.question} ${sources}` : receipt.explorationTrial.question;
+  }
   const context = receipt.decision?.context, card = receipt.decision?.situationCard;
   if (context?.entryStatus && context.entryActions.length) {
     return `${plain(context.entryStatus)}. Evidence from actions ${context.entryActions.join(', ')}.`;
@@ -112,18 +142,23 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const { nativeCheck: check, explorationTrial: trial, decision } = receipt;
   const transfer = plan?.orderedTransfer;
   const result = check?.reason, lastStep = trial && receipt.explorationStep === trial.steps.length - 1;
+  const pressure = describePressure(receipt);
   const opening = receipt.contactDiscoveries?.findings[0];
   const why = statedReason(receipt, plan);
   const checkResult = recordedExplorationOutcome(result);
   const title = transfer ? `${won ? 'Complete the level with a transfer' : 'Transfer the exposed member'} from support ${transfer.from} to support ${transfer.to}`
     : won ? 'Complete the level'
+    : pressure?.title ?? (
+      trial?.pressure?.kind === 'select' && trial.label.startsWith('Hold') ? 'Reuse the learned push and pull capacities'
     : result === 'crate_formed_crossing_foothold' ? 'Build the crossing with crate footholds'
       : trial?.alignment?.phase === 'position' && lastStep ? 'Align the sprite with the lower foothold'
     : trial?.label ?? plan?.question ?? decision?.question
-    ?? (isLevelCompletion(decision?.objective) ? 'Work toward level completion' : decision?.objective) ?? 'Review the command return';
+    ?? (isLevelCompletion(decision?.objective) ? 'Work toward level completion' : decision?.objective) ?? 'Review the command return');
   const beginsAlignment = trial?.alignment?.phase === 'select' && why?.includes('reposition the sprite');
   const verifiedFoothold = result === 'actor_observed_on_trial_cell' && trial?.id.startsWith('test_crossing:') && !trial.alignment;
-  const grade = Math.max(20, won ? 110 : 0, opening ? 100 : 0, milestonePriorities[result ?? ''] ?? 0,
+  const roleReuse = trial?.pressure?.kind === 'select' && trial.label.startsWith('Hold');
+  const grade = Math.max(20, won ? 110 : 0, opening ? 100 : 0, pressure?.result ? 104 : 0, roleReuse ? 98 : 0,
+    milestonePriorities[result ?? ''] ?? 0,
     trial?.alignment?.phase === 'position' && lastStep ? 96 : 0,
     beginsAlignment ? 93 : 0, result === 'crate_followed_retreating_actor' && !trial?.alignment ? 90 : 0,
     verifiedFoothold ? 89 : 0, receipt.restart ? 84 : 0, check?.matched === false ? 75 : 0, checkResult && lastStep ? 55 : 0,
@@ -131,16 +166,18 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const manipulation = receipt.manipulation?.evidence;
   const animation = opening?.evidence;
   const crop = decision?.sprites.find(sprite => sprite.after) ?? receipt.changes?.samples[0];
-  const proof = manipulation ? { label: 'Object and actor', ...manipulation }
+  const proof = pressure?.result && receipt.pressureProof ? { label: 'Door before and after the check', ...receipt.pressureProof }
+    : manipulation ? { label: 'Object and actor', ...manipulation }
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
       : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
   const key = won ? 'completion' : opening ? 'opening'
+    : pressure?.key ?? (roleReuse ? 'pressure:learned_roles'
     : transfer ? `transfer:${receipt.sequence - (decision?.stepIndex ?? 0)}`
       : result === 'crate_formed_crossing_foothold' ? result
-      : beginsAlignment ? 'begin_alignment' : `${trial?.alignment?.phase ?? trial?.id ?? decision?.family ?? 'public'}:${result ?? check?.matched ?? 'return'}:${grade < 75 ? title : ''}`;
+      : beginsAlignment ? 'begin_alignment' : `${trial?.alignment?.phase ?? trial?.id ?? decision?.family ?? 'public'}:${result ?? check?.matched ?? 'return'}:${grade < 75 ? title : ''}`);
   return { priority: grade, key, why, transfer: Boolean(transfer), checked: Boolean(check && (check.matched !== null || checkResult)),
     step: { action: receipt.sequence, latest: receipt.sequence, count: 1, command: receipt.command,
-      title: plain(title), ...(why ? { rationale: why } : {}), result: explainResult(receipt, won),
+      title: plain(title), ...(why ? { rationale: why } : {}), result: pressure?.result ?? explainResult(receipt, won),
       ...(proof ? { proof: { ...proof, action: receipt.sequence } } : {}) } };
 }
 

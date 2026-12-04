@@ -39,6 +39,7 @@ interface CandidateDestination extends VisibleDestination {
 
 interface TrialStep { readonly action: string; readonly position: NativeBox }
 export interface DiscoveryTrial {
+  readonly pressure?: import('./pressure-group-transfer.ts').PressureTrial;
   readonly kind: 'test_crossing' | 'test_control_transfer' | 'test_surface' | 'test_mark' | 'test_push' | 'test_pull';
   readonly objective: string;
   readonly question: string;
