@@ -17,7 +17,11 @@ export interface ResolutionStep {
   readonly evidence?: ResolutionEvidence['observations'];
   readonly alternatives?: ResolutionEvidence['alternatives'];
   readonly execution?: ResolutionEvidence['execution'];
-  readonly check?: { readonly reason: string | null; readonly matched: boolean | null };
+  readonly check?: {
+    readonly reason: string | null;
+    readonly matched: boolean | null;
+    readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
+  };
   readonly completed?: true;
   readonly returnedToStart?: true;
   readonly recovery?: string;
@@ -81,6 +85,14 @@ function explanationText(value: string): string {
 }
 const checkDescriptions: Readonly<Record<string, string>> = {
   walk_confirmed: 'The actor arrived at the expected position.',
+  camera_registration_ambiguous: 'SIC could not line up the old and new views well enough to track the pieces.',
+  carrier_arrived_from_outside_the_observed_rails: 'A moving platform entered the visible area along a rail.',
+  carrier_left_toward_unobserved_rails: 'A moving platform left the visible part of the rail.',
+  camera_registered_and_new_pieces_observed: 'The view shifted and exposed pieces beyond the area SIC had seen.',
+  tracked_population_preserved_across_camera_shift: 'The view shifted. SIC still found the tracked pieces in the same places on its map.',
+  carrier_and_population_projection_confirmed: 'The platform and pieces were found where the plan predicted.',
+  tracked_population_or_carrier_motion_refuted: 'The new view disagreed with the predicted platform motion or piece positions.',
+  carrier_or_population_projection_refuted: 'The returned platform or piece positions differed from the forecast.',
   walk_observation_changed: 'The returned position differed from the planned walk.',
   push_pose_confirmed: 'The actor reached the predicted pushing position.',
   approach_pose_confirmed: 'The actor reached the predicted approach position.',
@@ -195,6 +207,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const opening = receipt.contactDiscoveries?.findings[0];
   const why = statedReason(receipt, plan);
   const checkResult = recordedExplorationOutcome(result);
+  const contradicted = check?.matched === false || check?.experimentVerdict === 'refuted';
   const evidence = plan?.resolutionEvidence;
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
@@ -214,7 +227,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     milestonePriorities[result ?? ''] ?? 0,
     trial?.alignment?.phase === 'position' && lastStep ? 96 : 0,
     beginsAlignment ? 93 : 0, result === 'crate_followed_retreating_actor' && !trial?.alignment ? 90 : 0,
-    verifiedFoothold ? 89 : 0, receipt.restart || result === 'crossing_restored_start' ? 105 : 0, check?.matched === false ? 75 : 0, checkResult && lastStep ? 55 : 0,
+    verifiedFoothold ? 89 : 0, receipt.restart || result === 'crossing_restored_start' ? 105 : 0, contradicted ? 75 : 0, checkResult && lastStep ? 55 : 0,
     why ? 45 : 0, check?.matched === true ? 35 : 0);
   const manipulation = receipt.manipulation?.evidence;
   const animation = opening?.evidence;
@@ -224,13 +237,17 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     : manipulation ? { label: 'Object and actor', ...manipulation }
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
       : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
-  return { priority: grade, why, checked: Boolean(check && (check.matched !== null || checkResult)),
+  return { priority: grade, why, contradicted,
+    checked: Boolean(check && (check.matched !== null || checkResult
+      || check.experimentVerdict === 'supported' || check.experimentVerdict === 'refuted')),
     step: { action: receipt.sequence, latest: receipt.sequence, count: 1, command: receipt.command,
       title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
       evidence: evidence?.observations, alternatives: evidence?.alternatives, execution: evidence?.execution,
       ...(opening ? { contactFindings: receipt.contactDiscoveries!.findings.slice(0, 3) } : {}),
-      ...(check && (!won || result !== 'official_boundary') ? { check: { matched: check.matched, reason: check.reason } } : {}),
+      ...(check && (!won || result !== 'official_boundary') ? { check: {
+        matched: check.matched, reason: check.reason, experimentVerdict: check.experimentVerdict,
+      } } : {}),
       ...(won ? { completed: true as const } : {}),
       ...(receipt.restart || result === 'crossing_restored_start' ? { returnedToStart: true as const } : {}),
       result: explanationText(pressure?.result ?? explainResult(receipt, won)),
@@ -278,7 +295,8 @@ function selectPhases(actions: readonly Landmark[]): readonly ResolutionStep[] {
     } else grouped.push(item);
   }
   const critical = grouped.filter(({ step }, index) => index === 0 || index === grouped.length - 1
-    || step.completed || step.recovery || step.returnedToStart || step.check?.matched === false);
+    || step.completed || step.recovery || step.returnedToStart
+    || step.check?.matched === false || step.check?.experimentVerdict === 'refuted');
   const selected = new Set(critical);
   const ranked = grouped.filter(item => !selected.has(item)).sort((a, b) => b.priority - a.priority || a.step.action - b.step.action);
   for (const item of ranked.slice(0, Math.max(0, maxPhases - selected.size))) selected.add(item);
@@ -327,11 +345,11 @@ export class ResolutionHistory {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
-    const { priority, step, why, checked } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
+    const { priority, step, why, checked, contradicted } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
     if (receipt.decision || plan) level.decisions++;
     if (why) level.reasons++;
     if (checked) level.checks++;
-    if (receipt.nativeCheck?.matched === false) level.contradictions++;
+    if (contradicted) level.contradictions++;
     level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true });
   }
 

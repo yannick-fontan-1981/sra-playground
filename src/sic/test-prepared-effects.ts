@@ -49,6 +49,57 @@ import { newSpatialMemory } from './spatial-access.ts';
 import {newFrontierMemory} from './experimental-frontier.ts';
 import { newProjectionMemory } from './projected-affordances.ts';
 type Offer = NativeProposal & { experiment: Experiment; walkingSeries?:BoundWalkingStep[]; spatialSeries?:SpatialStep[] };
+function preparedExplanation(experiment: Experiment) {
+  const cursor = experiment.cursorTrial;
+  if (cursor?.stage === 'select') return {
+    why: 'A distinctive mark singles out one of two similar pieces. Clicking the other piece can show whether the mark follows selection.',
+    expected: 'Look for the mark to leave the first piece and appear on the other one.',
+  };
+  if (cursor?.stage === 'verify') return {
+    why: 'The click gave SIC a candidate for the newly selected piece. A direction provides an independent check of which piece responds.',
+    expected: 'The clicked piece should move while the previous piece stays where it was.',
+  };
+  if (cursor?.stage === 'advance' || cursor?.stage === 'reroute') return {
+    why: cursor.stage === 'advance' ? 'A previous move established control of this piece. It can be moved again while preserving the other placement.'
+      : 'The previous direction stalled. A different movement can test whether there is another way to keep the earlier placement.',
+    expected: 'Look for movement of the selected piece while the other piece keeps its position.',
+  };
+  if (experiment.contactProject) return {
+    why: 'A visible mark or change in the route gives SIC a specific contact to test for access.',
+    expected: 'Check what changes at the contact and whether it lets the piece reach a new position.',
+  };
+  if (experiment.cooperative) return {
+    why: 'One of the pieces can be repositioned before the next attempt to reach the marked sites.',
+    expected: 'Check whether repositioning the piece makes the previously inaccessible site reachable.',
+  };
+  if (experiment.landmark) return {
+    why: 'The plan can try to reach a second mark while keeping the first occupied.',
+    expected: 'Check whether the second piece arrives while the earlier placement stays in place.',
+  };
+  if (experiment.terminalContact) return {
+    why: 'A previous successful return included contact with a matching mark. SIC can test whether it has the same effect here.',
+    expected: 'Check arrival at the mark and whether the game records progress.',
+  };
+  if (experiment.mechanism) return {
+    why: 'The previous attempt stalled. Moving the mechanism gives SIC a specific change to test before trying access again.',
+    expected: 'Check that the mechanism moves and whether the next part of the route becomes reachable.',
+  };
+  return undefined;
+}
+
+const cursorFindings: Readonly<Record<string, import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding']>> = {
+  cursor_mark_transferred: { verdict: 'supported', observed: 'The selection mark left the first piece and appeared on the clicked piece.' },
+  cursor_mark_prediction_refuted: { verdict: 'refuted', observed: 'The selection mark did not transfer to the clicked piece as predicted.' },
+  cursor_click_visually_unchanged: { verdict: 'undecided', observed: 'The click produced no visible change. A movement test can still check which piece responds.' },
+  selection_changed_pending_motor: { verdict: 'undecided', observed: 'The click changed the display. A movement test is needed to identify which piece now receives the controls.' },
+  selection_bodies_unresolved: { verdict: 'undecided', observed: 'SIC could not reliably match the pieces before and after this click.' },
+  new_cursor_moved_while_previous_cursor_stayed: { verdict: 'supported', observed: 'The clicked piece moved while the previously selected piece stayed on its square.' },
+  advanced_selected_subject_preserving_previous_placement: { verdict: 'supported', observed: 'The selected piece moved again while the earlier placement stayed in place.' },
+  alternative_moved_selected_subject_preserving_previous_placement: { verdict: 'supported', observed: 'The alternative direction moved the selected piece and kept the earlier placement.' },
+  cursor_move_blocked_try_another_direction: { verdict: 'undecided', observed: 'The board stayed the same after this direction. Try a different direction to check which piece is selected.' },
+  cursor_control_unconfirmed: { verdict: 'undecided', observed: 'This return did not establish that only the clicked piece responded.' },
+};
+
 const labels: Record<Experiment['phase'], string> = {
   investigateContactFrontier: 'Test a contact that could change access to a visible destination',
   composeObservedTransport:'Test whether repositioning a piece makes both marked sites reachable',
@@ -531,7 +582,11 @@ export function createPreparedEffects(informationPreference?:InformationPreferen
         ...(experiment.frontier ? { reachable_experiment: experiment.frontier } : {}),
         ...(experiment.condition ? { conditional_placement: experiment.condition } : {}),
         ...(capability ? { capability_equation: capability } : {}),
-        steps: series ? series.map(step=>({action:step.command,expected_after:step.to})) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}) }],
+        steps: series ? series.map(step => ({ action: step.command, expected_after: step.to, resolutionExplanation: {
+          why: 'This known movement brings the piece closer to the position required for the planned experiment.',
+          expected: 'The piece should reach the next square while the experiment’s other conditions stay in place.',
+        } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
+          resolutionExplanation: preparedExplanation(experiment) }],
         binding: { observation_ref: ref, level_epoch: o.level_epoch },
         sicSituationCard: {
           strategy: phase,
@@ -606,7 +661,9 @@ export function createPreparedEffects(informationPreference?:InformationPreferen
       const trial=p.walkingSeries||p.spatialSeries?preparedExperimentAt(p.experiment,index,b):p.experiment;
       const outcome = acquire(b, a, c, r, n, trial);
       const proof = m.contactFrontier?.deadlock;
+      const finding = trial.cursorTrial && outcome ? cursorFindings[outcome.result] : undefined;
       return {
+        ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
           ...(proof?.ref === a.observation_ref && proof.repair ? [{kind:'sic_control_mobility_lost',

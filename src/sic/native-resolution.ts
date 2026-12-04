@@ -233,6 +233,7 @@ export interface NativeResolution {
   readonly nextIndex: number | null;
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
     readonly observed?: string;
+    readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
     readonly frontierOutcome?: { readonly objective: string; readonly status: 'observed' | 'access_interrupted' };
     readonly viewOutcome?: { readonly objective: string; readonly status: 'expanded' | 'no_new_area' | 'unregistered'; readonly newPixels: number | null };
     readonly informationOutcome?: { readonly objective: string; readonly matched: number; readonly contradicted: number; readonly unknown: number };
@@ -376,6 +377,11 @@ export function readNativeResolution(agent: {
   const currentRef = `${agent.sessionId}:epoch:${agent.level}:revision:${agent.sequence + 1}:frame:`;
   const result = reverse.find(event => event?.kind === 'actual_outcome'
     && typeof event.observation_ref === 'string' && event.observation_ref.startsWith(currentRef));
+  const finding = result && reverse.find(event => event?.kind === 'sic_resolution_finding'
+    && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
+  const verdict = finding?.verdict;
+  const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
+  const observed = label(finding?.observed) ?? label(result?.observed);
   const scope = `${agent.sessionId}:epoch:`;
   const history: NativeResolution['history'] = entries.flatMap(event => {
     const ref = event?.observation_ref;
@@ -1851,7 +1857,7 @@ export function readNativeResolution(agent: {
     nextIndex: pending && guard && Number.isSafeInteger(guard.index) ? Number(guard.index) : null, steps,
     history, outcome: outcomeFamily && (result?.matched === null || typeof result?.matched === 'boolean')
       ? { family: outcomeFamily, matched: result.matched, reason: label(result.reason),
-        ...(label(result.observed) ? { observed: label(result.observed)! } : {}),
+        ...(observed ? { observed } : {}), ...(experimentVerdict ? { experimentVerdict } : {}),
         ...(recoveryNeed ? { recoveryNeed } : {}), ...(frontierOutcome ? { frontierOutcome } : {}), ...(viewOutcome ? { viewOutcome } : {}),
         ...(informationOutcome ? { informationOutcome } : {}) } : null };
 }
