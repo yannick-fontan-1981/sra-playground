@@ -232,7 +232,7 @@ export function planAlignment(scene: ExplorationScene, rows: NativeRows, palette
     const path = walk(pending).get(start);
     if (!path || evidence.probes?.includes(`reuse:${pending}`)) return null;
     if (path.length >= limit) return build(`approach:${pending}`, 'approach', 'test_crossing',
-      'Follow the verified crate footholds.', start, path.slice(0, limit));
+      'Follow the verified footholds.', start, path.slice(0, limit));
     return build(`probe:reuse:${pending}`, 'probe', 'test_mark', 'Reuse the observed Space crossing from the same foothold.',
       start, [...path, { action: 'ACTION5', position: from }]);
   }
@@ -257,12 +257,12 @@ export function planAlignment(scene: ExplorationScene, rows: NativeRows, palette
   const directLimits = [
     !dry.has(down) && !wet.has(down) ? 'The cell directly below the sprite blocks entry.' : '',
     rightPath && rightPath.length > crates.length
-      ? `The cell on the right needs ${rightPath.length} crate footholds and ${crates.length} loose crates are available.` : '',
+      ? `The cell on the right needs ${rightPath.length} footholds. Only ${crates.length} movable objects are available to build them.` : '',
   ].filter(Boolean).join(' ');
   for (const goal of approaches) {
     const { side, landing, placements, at, shift } = goal;
     const reason = side === 'bottom'
-      ? `Choose the bottom opening.${shift && directLimits ? ` ${directLimits}` : ''} This aligns the sprite with the isolated foothold. ${placements.length ? `The path needs ${placements.length} more crate foothold${placements.length === 1 ? '' : 's'}.` : 'The foothold is now reachable.'}`
+      ? `Choose the bottom opening.${shift && directLimits ? ` ${directLimits}` : ''} This aligns the sprite with the isolated foothold. ${placements.length ? `The path needs ${placements.length} more foothold${placements.length === 1 ? '' : 's'}.` : 'The foothold is now reachable.'}`
       : 'Choose the right opening. There is a route to the foothold on that side.';
     const { build, select } = choose(side, `Test alignment from the ${side}`, reason);
     if (shift) {

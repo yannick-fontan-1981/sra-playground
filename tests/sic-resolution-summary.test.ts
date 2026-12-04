@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { DirectionalReturn } from '../src/sic/directional-return.ts';
+import { readNativeResolution } from '../src/sic/native-resolution.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
@@ -30,7 +31,7 @@ test('summary records a real score increase and reports incomplete explanation c
   assert.equal(level?.phases.at(-1)?.title, 'Complete the level');
 });
 
-test('summary groups repeated verified footholds and keeps completed levels after progress advances', () => {
+test('summary keeps separate decisions with the same finding and keeps completed levels after progress advances', () => {
   const history = new ResolutionHistory();
   history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 4, completed: false });
   history.capture(receipt(1, 1, 'crate_formed_crossing_foothold'), null);
@@ -39,7 +40,7 @@ test('summary groups repeated verified footholds and keeps completed levels afte
   history.observe({ sessionId: 'trial', level: 1, sequence: 3, command: 5, completed: true });
   history.observe({ sessionId: 'trial', level: 2, sequence: 4, command: 6, completed: false });
   const [completed, pending] = history.within('trial');
-  assert.deepEqual(completed?.phases.map(phase => [phase.action, phase.latest, phase.count]), [[1, 2, 2], [3, 3, 1]]);
+  assert.deepEqual(completed?.phases.map(phase => [phase.action, phase.latest, phase.count]), [[1, 1, 1], [2, 2, 1], [3, 3, 1]]);
   assert.equal(completed?.checks, 2);
   assert.equal(pending?.completedAt, undefined);
   history.observe({ sessionId: 'restart', level: 1, sequence: 1, command: 2, completed: false });
@@ -55,6 +56,65 @@ test('summary attributes physical Undo and Reset to the action that consumed the
   history.capture(receipt(21, 3, sicObservedUnplannedMaterialLoss, false), null);
   history.recordRecovery('trial', 3, 21, 'reset', sicObservedUnplannedMaterialLoss);
   const [level] = history.within('trial');
-  assert.match(level!.phases[0]!.result, /consumed movable material.*undid the command/);
-  assert.match(level!.phases[1]!.result, /consumed movable material.*reset the level/);
+  assert.match(level!.phases[0]!.result, /consumed movable material/);
+  assert.match(level!.phases[0]!.recovery!, /undid the command/);
+  assert.match(level!.phases[1]!.recovery!, /reset the level/);
+});
+
+function authorized(sequence: number, strategyId: string, index: number, hasReason = true) {
+  const family = 'a_family_the_ui_does_not_register';
+  const ref = 'trial:epoch:2:revision:3:frame:board';
+  const strategy = 'use_measured_contact';
+  return readNativeResolution({ sessionId: 'trial', sequence, level: 2, phase: 'authorised_not_executed', lastDecision: family,
+    proposal: { binding: { observation_ref: ref }, actions: Array.from({ length: 3 }, () => ({ action_ref: 'ACTION4' })),
+      question: { reason: 'Reach the marked cell', hypothesis_refs: ['trial:epoch:1:revision:2:frame:proof', ref, 'elsewhere:epoch:1:revision:2:frame:wrong'] },
+      steps: Array.from({ length: 3 }, () => ({ expected_after: { position: [2, 3] } })),
+      sicSituationCard: { strategy, situation: 'Reach the marked cell', agenda: hasReason ? [
+        { id: strategy, result: 'selected', applicability: 'applicable', reason: 'This shape hit the same kind of marked cell in an earlier test.' },
+        { id: 'try_original_control', result: 'no_plan', applicability: 'applicable', reason: 'The control has no measured path to this site.' },
+      ] : [] } },
+    trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index, admitted: true },
+      { kind: 'sic_native_plan', id: strategyId, observationRef: ref, authority: 'sicOnly', family, strategy, planned: 3 }],
+  });
+}
+
+test('read the selected conditions, exact step and earlier evidence for an unregistered family', () => {
+  const basis = authorized(2, 'first', 0)?.resolutionEvidence;
+  assert.equal(basis?.purpose, 'Reach the marked cell');
+  assert.match(basis?.why ?? '', /earlier test/);
+  assert.equal(basis?.expected, 'Position (2, 3)');
+  assert.deepEqual(basis?.observations, [{ level: 2, action: 2 }, { level: 1, action: 1 }]);
+  assert.deepEqual(basis?.alternatives, [{ name: 'try_original_control', status: 'no_plan', reason: 'The control has no measured path to this site.' }]);
+  assert.equal(authorized(2, 'first', 0, false)?.resolutionEvidence?.why, undefined);
+});
+
+test('summarize only contiguous verified steps and keep contradictions, stopping reasons and the full timeline', () => {
+  const history = new ResolutionHistory();
+  for (let sequence = 3; sequence <= 17; sequence++) {
+    history.observe({ sessionId: 'trial', sequence, level: 2, command: 4, completed: false });
+    const index = sequence - 3;
+    const plan = sequence <= 5 ? authorized(sequence - 1, 'first', index) : authorized(sequence - 1, 'other', 0, false);
+    history.capture(receipt(sequence, 2, 'walk_confirmed', sequence !== 5 && sequence !== 9), plan);
+    history.capture(receipt(sequence, 2, 'walk_confirmed', false), plan);
+  }
+  history.recordStop('trial', 2, 'level_action_budget');
+  const [level] = history.within('trial');
+  assert.equal(level?.stop, 'SIC reached the action limit for this level.');
+  assert.equal(level?.timeline.length, 15);
+  assert.equal(level?.contradictions, 2);
+  assert.equal(level?.reasons, 3);
+  assert.deepEqual(level?.phases.slice(0, 2).map(phase => [phase.action, phase.latest]), [[3, 4], [5, 5]]);
+  assert.equal(level?.phases.find(phase => phase.action === 9)?.check?.matched, false);
+  assert.equal(level?.phases.at(-1)?.action, 17);
+});
+
+test('retain the winning test and its measurement alongside official progression', () => {
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', sequence: 3, level: 2, command: 4, completed: true });
+  const result = receipt(3, 2, 'official_boundary', true);
+  history.capture({ ...result, nativeCheck: { ...result.nativeCheck!, observed: 'The marked region filled.' } }, authorized(2, 'last', 0));
+  const winner = history.within('trial')[0]?.timeline[0];
+  assert.equal(winner?.title, 'Reach the marked cell');
+  assert.equal(winner?.completed, true);
+  assert.match(winner?.result ?? '', /marked region filled.*another completed level/);
 });

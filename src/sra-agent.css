@@ -129,6 +129,12 @@
 .sic-discovery-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
 .sic-discovery-list>li{padding:8px 10px;border:1px solid var(--control-border)}
 .sic-discovery-list>li p{margin:0 0 5px}
+.sic-resolution-controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.sic-resolution-actions>li>strong{display:block;margin-bottom:6px}
+.sic-resolution-actions>li[data-sic-resolution-status="contradicted"]{border-inline-start:3px solid #e9ac72}
+.sic-resolution-actions>li[data-sic-resolution-status="completed"]{border-inline-start:3px solid #78c6a3}
+.sic-resolution-field{font-weight:650;margin-inline-end:8px}
+.sic-resolution-actions details{margin:6px 0 4px}
 .sic-mechanism-sprites{align-items:center;margin:0 0 6px}
 .sic-mechanism-sprites>span{align-self:center}
 [data-sic-contact-discoveries]>details{margin:6px 0}

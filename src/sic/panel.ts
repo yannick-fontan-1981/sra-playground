@@ -2485,51 +2485,121 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   const select = document.createElement('select'), label = document.createElement('label'), content = document.createElement('div');
   label.textContent = 'Review level ';
   select.className = 'sic-resolution-level';
-  for (const { level, completedAt } of levels) {
+  for (const { level, completedAt, stop } of levels) {
     const option = document.createElement('option');
     option.value = String(level);
-    option.textContent = `Level ${level} · ${completedAt ? 'completed' : 'in progress'}`;
+    option.textContent = `Level ${level} · ${completedAt ? 'completed' : stop ? 'stopped' : 'in progress'}`;
     select.append(option);
   }
   const recent = [...levels].reverse();
   select.value = levels.some(item => String(item.level) === selected) ? selected!
-    : String((recent.find(item => item.completedAt) ?? recent[0])!.level);
+    : String((recent[0]?.stop ? recent[0] : recent.find(item => item.completedAt) ?? recent[0])!.level);
   label.append(select);
-  host.append(label, content);
+  const view = document.createElement('select'), viewLabel = document.createElement('label');
+  viewLabel.textContent = 'Show ';
+  view.add(new Option('Key decisions', 'key'));
+  view.add(new Option('Full timeline', 'full'));
+  view.value = host.dataset.summaryView === 'full' ? 'full' : 'key';
+  viewLabel.append(view);
+  const controls = document.createElement('div');
+  controls.className = 'sic-resolution-controls';
+  controls.append(label, viewLabel);
+  host.append(controls, content);
+  const showField = (row: HTMLElement, caption: string, value: string) => {
+    const line = document.createElement('p'), name = document.createElement('span');
+    name.className = 'sic-resolution-field';
+    name.textContent = caption;
+    line.append(name, ` ${value}`);
+    row.append(line);
+  };
   const render = () => {
+    content.querySelectorAll<HTMLDetailsElement>('details[data-sic-phase]').forEach(detail => {
+      if (detail.open) open.add(detail.dataset.sicPhase);
+      else open.delete(detail.dataset.sicPhase);
+    });
     const level = levels.find(item => String(item.level) === select.value)!;
     const review = reviews.find(item => item.level === level.level && item.winningAction === level.completedAt);
     const title = document.createElement('h4'), list = document.createElement('ol');
-    title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
-    list.className = 'sic-discovery-list';
-    content.replaceChildren(title, paragraph(`Actions with a recorded plan ${level.decisions}/${level.actions} · With a stated reason ${level.reasons}/${level.actions} · With a checked return ${level.checks}/${level.actions}`));
-    const pressureAccess = level.phases.some(phase => phase.title === 'Reach the destinations through the open door');
-    if (level.completedAt) content.append(paragraph(pressureAccess
-      ? 'The game confirmed completion after both actors reached the destinations through the open door.'
-      : review?.hypothesis
-      ? `Engine goal hypothesis · ${nativeLabel(review.hypothesis.label)}.`
-      : 'The game confirmed completion. The winning conditions remain open in the reasoning trace.'));
-    if (level.omitted) content.append(paragraph(`${level.omitted} executed action${level.omitted === 1 ? ' has' : 's have'} no retained plan details.`));
-    if (level.contradictions) content.append(paragraph(`${level.contradictions} native check${level.contradictions === 1 ? '' : 's'} differed from the expected return.`));
-    for (const phase of level.phases) {
+    title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : level.stop ? 'Stopped' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
+    list.className = 'sic-discovery-list sic-resolution-actions';
+    content.replaceChildren(title, paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
+    if (review?.hypothesis) showField(content, 'Goal hypothesis', nativeLabel(review.hypothesis.label));
+    if (level.stop) showField(content, 'Why the run stopped', level.stop);
+    if (level.contradictions) content.append(paragraph(`${level.contradictions} prediction${level.contradictions === 1 ? ' was' : 's were'} contradicted. Each is shown below at the point it happened.`));
+    const full = view.value === 'full';
+    const steps = full ? level.timeline : level.phases;
+    if (!full && steps.length < level.timeline.length) {
+      const shown = steps.reduce((sum, phase) => sum + phase.count, 0);
+      content.append(paragraph(`${shown} of ${level.actions} commands shown. The full timeline includes each command.`));
+    }
+    const pageSize = 40;
+    const pages = full ? Math.ceil(steps.length / pageSize) : 1;
+    const page = Math.max(0, Math.min(pages - 1, Number(host.dataset.summaryPage) || 0));
+    const displayed = full ? steps.slice(page * pageSize, (page + 1) * pageSize) : steps;
+    if (pages > 1) {
+      const range = document.createElement('select'), rangeLabel = document.createElement('label');
+      rangeLabel.textContent = 'Actions ';
+      for (let i = 0; i < pages; i++) {
+        const first = steps[i * pageSize]!, last = steps[Math.min(steps.length - 1, (i + 1) * pageSize - 1)]!;
+        range.add(new Option(`${first.action}–${last.action}`, String(i)));
+      }
+      range.value = String(page);
+      range.addEventListener('change', () => { host.dataset.summaryPage = range.value; render(); });
+      rangeLabel.append(range);
+      content.append(rangeLabel);
+    }
+    for (const phase of displayed) {
       const row = document.createElement('li'), heading = document.createElement('strong');
+      row.dataset.sicResolutionAction = String(phase.action);
       const command = commands[phase.command] ?? `Action ${phase.command}`;
-      const action = phase.count === 1 ? `Action ${phase.action} · ${command}`
-        : phase.count === 2 ? `Actions ${phase.action} and ${phase.latest}`
-          : `Action ${phase.action} · ${command} · ${phase.count} matching returns through action ${phase.latest}`;
+      const action = phase.count === 1 ? `Action ${phase.action} · ${command}` : `Actions ${phase.action}–${phase.latest} · Continue the same plan`;
       heading.textContent = `${action} · ${nativeLabel(phase.title)}`;
       row.append(heading);
-      if (phase.rationale) row.append(paragraph(phase.rationale));
-      row.append(paragraph(phase.result));
-      if (phase.proof) {
+      showField(row, 'Why', phase.rationale ?? 'SIC published no reason for choosing this step.');
+      if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
+      showField(row, 'Observed', phase.result);
+      if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
+      else if (phase.check?.matched === false) row.dataset.sicResolutionStatus = 'contradicted';
+      const verdict = phase.completed ? 'Game confirmed level completion.'
+        : phase.returnedToStart ? 'The attempted route returned to the start.'
+        : phase.check?.matched === true ? 'The prediction matched.'
+        : phase.check?.matched === false ? 'The prediction was contradicted.'
+        : phase.check ? 'The check left an open question.' : null;
+      if (verdict && phase.count === 1) showField(row, 'Verdict', verdict);
+      if (phase.recovery) showField(row, 'Recovery', phase.recovery);
+      if (phase.evidence?.length) {
+        const refs = phase.evidence.map(ref => ref.level === level.level ? `Action ${ref.action}` : `Level ${ref.level}, action ${ref.action}`);
+        showField(row, 'Earlier observations cited', refs.join(' · '));
+      }
+      if (phase.contactFindings?.length) {
+        const contact = document.createElement('details'), caption = document.createElement('summary');
+        caption.textContent = 'Contact and animation evidence';
+        contact.dataset.sicPhase = `${level.level}:${phase.action}:contact`;
+        contact.open = open.has(contact.dataset.sicPhase);
+        contact.append(caption);
+        for (const finding of phase.contactFindings) {
+          showField(contact, 'Observed', finding.observation);
+          showField(contact, 'Hypothesis', finding.hypothesis);
+          contact.append(renderFrames(finding.evidence.map(frame => [frame.label, frame.pixels]), palette));
+        }
+        row.append(contact);
+      }
+      if (phase.alternatives?.length || phase.proof || phase.check?.reason) {
         const detail = document.createElement('details'), summary = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}`;
         detail.open = open.has(detail.dataset.sicPhase);
-        summary.textContent = phase.proof.label === 'Door' ? 'Door evidence' : 'Board evidence';
-        detail.append(summary, renderFrames([
+        summary.textContent = phase.alternatives?.length ? 'Alternatives and evidence'
+          : phase.proof ? (phase.proof.label === 'Door' ? 'Door evidence' : 'Board evidence') : 'Engine check';
+        detail.append(summary);
+        for (const option of phase.alternatives ?? []) {
+          const status = { lower_priority: 'Lower priority', no_plan: 'No usable plan', skipped: 'Skipped', shadow: 'Compared in shadow mode', selected: 'Selected' }[option.status];
+          showField(detail, nativeLabel(option.name), `${status}. ${option.reason}`);
+        }
+        if (phase.proof) detail.append(renderFrames([
           [`${phase.proof.label} before action ${phase.proof.action}`, phase.proof.before],
           [`${phase.proof.label} after action ${phase.proof.action}`, phase.proof.after],
         ], palette));
+        if (phase.check?.reason && phase.count === 1) showField(detail, 'Engine check', phase.check.reason);
         row.append(detail);
       }
       if (panel.querySelector(`[data-sic-method="${phase.action}"]`)) {
@@ -2541,6 +2611,12 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   };
   select.addEventListener('change', () => {
     host.dataset.reviewLevel = select.value;
+    host.dataset.summaryPage = '0';
+    render();
+  });
+  view.addEventListener('change', () => {
+    host.dataset.summaryView = view.value;
+    host.dataset.summaryPage = '0';
     render();
   });
   render();

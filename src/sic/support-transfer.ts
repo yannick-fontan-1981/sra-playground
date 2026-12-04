@@ -64,6 +64,13 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const id = `support:${need.id}`;
       const steps = await Promise.all(actions.map(async (action, index) => ({
         action, expected_after: index === 0 ? { selection: 'visible_member_selected' } : { configuration: expected },
+        resolutionExplanation: {
+          why: destination === scene.target
+            ? 'The plan found a transfer directly into the support indicated by the reference.'
+            : `The ordered-transfer search puts this exposed member on support ${destination + 1} first. That intermediate move keeps the predicted stack order and leaves a route to support ${scene.target + 1}.`,
+          expected: index === 0 ? `Select the exposed member on support ${source + 1}.`
+            : `Find the selected member on support ${destination + 1}, with the resulting order of all stacks matching the forecast.`,
+        },
         point_binding: await ObservedInputDomain.makeLocusWitness(observation, rows, [action.data.x!, action.data.y!],
           { reason: label, evidence: proof }),
       })));

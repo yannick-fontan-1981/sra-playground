@@ -228,6 +228,16 @@ function recordContactAppearance(before: NativeObservation, after: NativeObserva
   }
 }
 
+function carriedPartShift(old: Scene, next: Scene, held: NativePoint, delta: NativePoint,
+  shifts: ReturnType<typeof transportReturn>['shifts'], shared: boolean): NativePoint | null {
+  if (!delta.some(Boolean)) return null;
+  const destination = add(held, delta);
+  const removed = Object.keys(old.boxes).filter(name => !Object.hasOwn(next.boxes, name) && !shifts.some(shift => key(shift.from) === name));
+  const added = Object.keys(next.boxes).filter(name => !Object.hasOwn(old.boxes, name) && !shifts.some(shift => key(shift.to) === name));
+  return removed.includes(key(held)) && added.includes(key(destination))
+    && (shared ? next.boxes[key(destination)] === next.face_value : removed.length === 1 && added.length === 1) ? destination : null;
+}
+
 function transportReturn(before: NativeObservation, after: NativeObservation, local: State, old: Scene, next: Scene) {
   const { carriers, returned, pairs } = pairedCarriers(before, after, local);
   const removed = positions(old).filter(box => !Object.hasOwn(next.boxes, key(box)) && !same(box, local.held));
@@ -1206,7 +1216,14 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           const destination = walk?.[index]?.after;
           const expected_after = deliveryWait && destination
             ? { pose: destination.pose, face: destination.face, cargo: null } : destination ?? prediction;
-          return { action, expected_after };
+          const expected = step.intercept
+            ? 'Check what changes when the other carrier is contacted.'
+            : step.waitForTransport ? 'Keep the approach clear and observe the other carrier.'
+            : step.intent === 'attach' ? 'The part in front should change at the contact while the carrier stays in place.'
+            : step.intent === 'release' ? 'The part should remain at the receiving position after detaching.'
+            : (local.held || walk?.[index]?.cargoAfter) ? 'The carrier should move and the attached part should keep its offset.'
+            : 'Compare the carrier’s position and facing after moving.';
+          return { action, expected_after, resolutionExplanation: { expected } };
         }),
         ...(walk ? { walk } : {}), ...(peerGuard ? { peerGuard } : {}),
         ...(sectorWalk && peerGuard ? { sectorWalk: true } : {}),
@@ -1352,16 +1369,31 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           shell !== undefined && shell !== previous.boxes[contact] && (shell === scene.face_value) === (proposal.step.intent === 'attach');
         return { matched, seal_prefix: true, reason: 'compare_shell_at_current_carrier_contact' };
       }
-      const scene = predicted ? orientedCouplingScene(second, proposal.local.geometry, proposal.local.color) as Scene | null : null;
+      const scene = orientedCouplingScene(second, proposal.local.geometry, proposal.local.color) as Scene | null;
+      const publicShifts = scene && (predicted || proposal.local.held) ? transportReturn(before, after, proposal.local, previous, scene).shifts : [];
       const expected = new Set(Object.keys(previous.boxes).filter(p => !proposal.local.held || p !== key(proposal.local.held)));
       if (predicted?.cargo) expected.add(key(predicted.cargo));
-      if (scene) for (const shift of transportReturn(before, after, proposal.local, previous, scene).shifts) {
+      for (const shift of publicShifts) {
         expected.delete(key(shift.from));
         expected.add(key(shift.to));
       }
       const matched = predicted ? !!scene && same(scene.pose, predicted.pose) && same(scene.face, predicted.face)
         && expected.size === Object.keys(scene.boxes).length && Object.keys(scene.boxes).every(p => expected.has(p)) : null;
-      return { matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions' };
+      let observed = 'The carrier and part could not be identified together in the settled return.';
+      if (scene) {
+        const [dx, dy] = sub(scene.pose, previous.pose);
+        const facing = same(scene.face, previous.face) ? 'kept its facing' : 'changed its facing';
+        const carrier = dx || dy ? `The carrier moved (Δx ${dx}, Δy ${dy} cells) and ${facing}.` : `The carrier stayed in place and ${facing}.`;
+        const contact = key(add(scene.pose, scene.face));
+        const held = proposal.local.held;
+        const shiftedPart = held && carriedPartShift(previous, scene, held, [dx, dy], publicShifts, !!proposal.local.sharedEvidence);
+        const part = shiftedPart ? 'The part moved by the same offset as the carrier.'
+          : Object.hasOwn(previous.boxes, contact) && Object.hasOwn(scene.boxes, contact) && previous.boxes[contact] !== scene.boxes[contact]
+            ? 'The part at the point of contact changed appearance.'
+            : held ? 'This return did not establish that the part followed the carrier.' : '';
+        observed = [carrier, part].filter(Boolean).join(' ');
+      }
+      return { matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions', observed };
     },
     record(before, after, action, first, second, proposal, index) {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
@@ -1448,12 +1480,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         next.held = next.sharedEvidence ? (scene.boxes[key(ahead)] === scene.face_value ? ahead : null)
           : step.intent === 'attach' ? ahead : null;
       } else if (local.held && moved) {
-        const cargo = add(local.held, delta);
-        const removed = Object.keys(old.boxes).filter(name => !Object.hasOwn(scene.boxes, name) && !external.shifts.some(shift => key(shift.from) === name));
-        const added = Object.keys(scene.boxes).filter(name => !Object.hasOwn(old.boxes, name) && !external.shifts.some(shift => key(shift.to) === name));
-        const ownShift = removed.includes(key(local.held)) && added.includes(key(cargo)) &&
-          (next.sharedEvidence ? scene.boxes[key(cargo)] === scene.face_value : removed.length === 1 && added.length === 1);
-        if (ownShift) {
+        const cargo = carriedPartShift(old, scene, local.held, delta, external.shifts, !!next.sharedEvidence);
+        if (cargo) {
           next.held = cargo;
           next.loaded = { ...local.loaded, [action.action_ref]: delta };
         } else next.held = null;

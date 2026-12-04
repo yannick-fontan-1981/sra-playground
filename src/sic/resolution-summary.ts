@@ -1,7 +1,9 @@
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
-import { sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
+import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
+  sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
+import type { ContactFinding } from './contact-discoveries.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import type { NativeResolution } from './native-resolution.ts';
+import type { NativeResolution, ResolutionEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
@@ -11,6 +13,15 @@ export interface ResolutionStep {
   readonly command: number;
   readonly title: string;
   readonly rationale?: string;
+  readonly expected?: string;
+  readonly evidence?: ResolutionEvidence['observations'];
+  readonly alternatives?: ResolutionEvidence['alternatives'];
+  readonly execution?: ResolutionEvidence['execution'];
+  readonly check?: { readonly reason: string | null; readonly matched: boolean | null };
+  readonly completed?: true;
+  readonly returnedToStart?: true;
+  readonly recovery?: string;
+  readonly contactFindings?: readonly ContactFinding[];
   readonly result: string;
   readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null };
 }
@@ -24,18 +35,20 @@ export interface ResolutionLevel {
   readonly contradictions: number;
   readonly completedAt?: number;
   readonly phases: readonly ResolutionStep[];
+  readonly timeline: readonly ResolutionStep[];
+  readonly stop?: string;
   readonly omitted: number;
 }
 
 type PublicAction = { readonly sessionId: string; readonly level: number; readonly sequence: number;
   readonly command: number; readonly completed: boolean };
-type Landmark = { readonly priority: number; readonly step: ResolutionStep };
-type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number;
-  readonly landmarks: Map<string, Landmark>; readonly recoveries: Map<number, string>; first?: Landmark; lastProjected: number };
+type Landmark = { readonly priority: number; readonly step: ResolutionStep; readonly captured?: true };
+type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
+  readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>; };
 
 export function recordedExplorationOutcome(reason: string | null | undefined): string | null {
   switch (reason) {
-    case 'reserved_support_formed': return 'The crate changed into the predicted foothold at the reserved water cell.';
+    case 'reserved_support_formed': return 'The movable object changed into a foothold on the reserved surface cell.';
     case 'reserved_access_reached': return 'The actor used the foothold and reached the platform. The access gain is now observed.';
     case sicObservedUnplannedMaterialLoss: return 'The return consumed movable material without the planned access or another verified gain.';
     case 'actor_observed_on_trial_cell': return 'The actor was observed on the target cell.';
@@ -47,13 +60,13 @@ export function recordedExplorationOutcome(reason: string | null | undefined): s
     case 'contact_changed_other_cells_without_entry': return 'Other cells changed while the actor stayed outside the mark.';
     case 'mark_entered_without_other_cell_changes': return 'The actor entered the mark. No other cell changed in the settled return.';
     case 'mark_not_entered_and_no_other_cell_changed': return 'The actor stayed outside the mark and no other cell changed.';
-    case 'crate_displaced_by_contact': return 'The crate moved to the projected cell after contact.';
-    case 'crate_followed_retreating_actor': return 'The crate followed the retreating actor.';
-    case 'crate_formed_crossing_foothold': return 'A crate formed a foothold in the blue area.';
+    case 'crate_displaced_by_contact': return 'The movable object moved to the projected cell after contact.';
+    case 'crate_followed_retreating_actor': return 'The movable object followed the retreating actor.';
+    case 'crate_formed_crossing_foothold': return 'A movable object formed a foothold on the blue surface.';
     case 'aligned_actor_reached_goal': return 'Space from the aligned foothold moved the actor onto a yellow cell.';
     case 'aligned_command_produced_visible_effect': return 'Space from the aligned foothold changed the board.';
     case 'aligned_command_produced_no_effect': return 'Space from this alignment produced no visible effect.';
-    case 'no_crate_displacement_observed': return 'The crate did not move to the projected cell.';
+    case 'no_crate_displacement_observed': return 'The movable object did not move to the projected cell.';
     case 'projected_floor_route_diverged': return 'The approach changed before the test could be completed.';
     default: return null;
   }
@@ -61,6 +74,11 @@ export function recordedExplorationOutcome(reason: string | null | undefined): s
 
 const plain = (value: string) => value.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
 const maxPhases = 9;
+
+// Normalize legacy display aliases without changing native strategy or reason identifiers.
+function explanationText(value: string): string {
+  return plain(value).replace(/\bcrates\b/gi, 'movable objects').replace(/\bcrate\b/gi, 'movable object');
+}
 const checkDescriptions: Readonly<Record<string, string>> = {
   walk_confirmed: 'The actor arrived at the expected position.',
   walk_observation_changed: 'The returned position differed from the planned walk.',
@@ -68,6 +86,20 @@ const checkDescriptions: Readonly<Record<string, string>> = {
   approach_pose_confirmed: 'The actor reached the predicted approach position.',
   check_transfer_selection: 'The click selected the expected exposed member.',
   check_ordered_transfer: 'The resulting support configuration matched the transfer predicted by SRA.',
+  crossing_restored_start: 'The crossing attempt returned the board to its starting arrangement.',
+  slide_projection_contradicted: 'The settled positions and contacts did not match the projected slide.',
+  slide_projection_refuted: 'The resting position or obstacle phase differed from the projected slide.',
+  slide_projection_confirmed: 'The resting positions and obstacle state matched the projected slide.',
+  piece_positions_and_matching_contacts_confirmed: 'The pieces reached their projected positions and made the expected contacts.',
+  observed_joint_displacement: 'Both pieces arrived at their predicted positions.',
+  observe_response_to_available_input: 'SIC sampled this input to learn its effect.',
+  gauge_increase_confirmed: 'The measured gauge increased as predicted.',
+  predicted_gauge_increase_not_observed: 'The predicted change to the gauge was not observed.',
+  input_left_playing_surface_unchanged: 'The playing surface stayed the same after the input.',
+  input_changed_playing_surface: 'The playing surface changed after the input.',
+  pressure_plate_changed_matching_passages: 'A pressure plate changed state and the associated passages changed.',
+  joint_positions_or_passage_prediction_refuted: 'The returned piece positions or passage states disagreed with the forecast.',
+  verify_joint_positions_and_held_passages: 'Both piece positions and the held passages matched the forecast.',
 };
 const milestonePriorities: Readonly<Record<string, number>> = {
   aligned_actor_reached_goal: 99,
@@ -97,9 +129,8 @@ function describePressure(receipt: DirectionalReturn) {
     : status === 'contradicted' ? 'DRM rejected the rule for this circuit. The door disagreed with the predicted state.'
     : 'DRM is testing whether the door opens only when all matching plates are active.';
   const title = kind === 'contrast' ? 'Test the alternate plate configuration'
-    : `Check the door after crate placement · ${held} of ${total} held`;
-  return { sources, title, result: `${held} of ${total} plates held by crates · ${active} of ${total} active. ${state} ${verdict}`,
-    key: `pressure:${kind}:${held}:${active}:${gate}:${status}` };
+    : `Check the door after placing a movable object · ${held} of ${total} held`;
+  return { sources, title, result: `${held} of ${total} plates held by movable objects · ${active} of ${total} active. ${state} ${verdict}` };
 }
 
 function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null): string | undefined {
@@ -107,49 +138,52 @@ function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null)
   const access = plan?.resourceAccess;
   if (access) {
     const source = sourceAction(access.evidence);
-    const prior = source ? `At ${source}, a matching crate changed into a foothold in water. ` : '';
+    const prior = source ? `At ${source}, a matching movable object changed into a foothold on the blue surface. ` : '';
     if (access.phase === 'cross') return 'The reserved foothold has formed. Follow the route to check that the actor can actually reach the other side.';
-    return prior + `Use this crate for the ${access.region} platform. The projected foothold connects the actor's bank to a new walkable region on the route toward the marked destinations. `
-      + (access.phase === 'reserve' ? 'Placing the crate where it opens no route would consume it without advancing that objective. ' : '')
-      + (access.remaining ? `The rest of that route still has ${access.remaining} projected water cell${access.remaining === 1 ? '' : 's'} to bridge.`
+    return prior + `Reserve this movable object to access the ${access.region} platform. The projected foothold connects the actor's bank to a new walkable region on the route toward the marked destinations. `
+      + (access.phase === 'reserve' ? 'Placing the object where it opens no route would consume it without advancing that objective. ' : '')
+      + (access.remaining ? `The rest of that route still has ${access.remaining} projected surface cell${access.remaining === 1 ? '' : 's'} to bridge.`
         : 'The projected route beyond this crossing reaches the marked destinations.');
   }
   if (contact) {
     return `The brightest highlight suggested the active actor. The marked sprite was ${contact.distance} cell away, in the ${contact.action} direction.`;
   }
   if (transfer) {
-    return `The visible reference marks support ${transfer.reference} as the target. SRA planned this transfer first in a sequence of ${transfer.remaining}.`;
+    const reference = `The visible reference marks support ${transfer.reference} as the destination. The search found a sequence of ${transfer.remaining} remaining transfers.`;
+    return plan?.resolutionEvidence?.why ? `${reference} ${plan.resolutionEvidence.why}` : reference;
   }
   if (receipt.explorationTrial?.question) {
     const sources = describePressure(receipt)?.sources;
     return sources ? `${receipt.explorationTrial.question} ${sources}` : receipt.explorationTrial.question;
   }
-  const context = receipt.decision?.context, card = receipt.decision?.situationCard;
+  if (plan?.resolutionEvidence?.why) return plan.resolutionEvidence.why;
+  const context = receipt.decision?.context;
   if (context?.entryStatus && context.entryActions.length) {
     return `${plain(context.entryStatus)}. Evidence from actions ${context.entryActions.join(', ')}.`;
-  }
-  if (card?.predictionSupport?.actions.length) {
-    const { compatibleRelations, actions } = card.predictionSupport;
-    return `SRA cited ${compatibleRelations} compatible relations from actions ${actions.join(', ')}.`;
   }
   return undefined;
 }
 
-function explainResult(receipt: DirectionalReturn, won: boolean): string {
-  if (won) return 'The game increased the number of completed levels.';
-  const opening = receipt.contactDiscoveries?.findings[0]?.observation;
-  if (opening) return opening;
-  if (receipt.restart) return 'The game returned to an earlier board after this command.';
-  const check = receipt.nativeCheck, reason = check?.reason;
-  const observed = recordedExplorationOutcome(reason);
-  if (observed) return observed;
-  if (reason === 'official_boundary') return 'The game returned a level or state boundary.';
-  if (reason && (check?.matched === true || reason === 'walk_observation_changed') && checkDescriptions[reason]) return checkDescriptions[reason]!;
-  if (check?.matched === true) return `The native check matched${reason ? ` · ${plain(reason)}` : ''}.`;
-  if (check?.matched === false) return `The native check differed from the prediction${reason ? ` · ${plain(reason)}` : ''}.`;
-  if (receipt.changes?.totalPixels) return `The settled board changed in ${receipt.changes.totalPixels} pixels.`;
+function boardObservation(receipt: DirectionalReturn): string | undefined {
+  if (receipt.translation) {
+    const { from, to } = receipt.translation;
+    return `A visible shape moved from (${from[0]}, ${from[1]}) to (${to[0]}, ${to[1]}) in board pixels.`;
+  }
+  if (receipt.stationary) return 'The previously tracked shape stayed in place.';
+  if (receipt.changes?.totalPixels) return 'Part of the board changed. See the before-and-after crop for the observed region.';
   if (receipt.changes) return 'The settled board showed no visible change.';
-  return 'A command return was recorded.';
+  return undefined;
+}
+
+function explainResult(receipt: DirectionalReturn, won: boolean): string {
+  const opening = receipt.contactDiscoveries?.findings[0]?.observation;
+  const check = receipt.nativeCheck, reason = check?.reason;
+  const measured = check?.observed ?? opening ?? recordedExplorationOutcome(reason) ?? (reason ? checkDescriptions[reason] : undefined);
+  if (won) return [measured, 'The game recorded another completed level.'].filter(Boolean).join(' ');
+  if (measured) return measured;
+  if (receipt.restart) return 'The command returned the board to an earlier arrangement.';
+  if (reason === 'official_boundary') return 'The game returned a level or state boundary.';
+  return boardObservation(receipt) ?? 'This action has no comparable board return in the summary.';
 }
 
 function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean) {
@@ -161,25 +195,26 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const opening = receipt.contactDiscoveries?.findings[0];
   const why = statedReason(receipt, plan);
   const checkResult = recordedExplorationOutcome(result);
-  const title = transfer ? `${won ? 'Complete the level with a transfer' : 'Transfer the exposed member'} from support ${transfer.from} to support ${transfer.to}`
-    : won ? trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door' : 'Complete the level'
+  const evidence = plan?.resolutionEvidence;
+  const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
+    : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
     : pressure?.title ?? (
       trial?.pressure?.kind === 'select' && trial.label.startsWith('Hold') ? 'Reuse the learned push and pull capacities'
-    : result === 'crate_formed_crossing_foothold' ? 'Build the crossing with crate footholds'
+    : result === 'crate_formed_crossing_foothold' ? 'Build a crossing with movable objects'
       : trial?.alignment?.phase === 'position' && lastStep ? 'Align the sprite with the lower foothold'
-    : trial?.label ?? plan?.question ?? decision?.question
-    ?? (isLevelCompletion(decision?.objective) ? 'Work toward level completion' : decision?.objective) ?? 'Review the command return');
+    : trial?.label ?? evidence?.purpose ?? plan?.question ?? decision?.question
+    ?? (isLevelCompletion(decision?.objective) ? 'Work toward level completion' : decision?.objective)
+    ?? (won ? 'Complete the level' : 'Review the command return'));
   const beginsAlignment = trial?.alignment?.phase === 'select' && why?.includes('reposition the sprite');
   const verifiedFoothold = result === 'actor_observed_on_trial_cell' && trial?.id.startsWith('test_crossing:') && !trial.alignment;
   const roleReuse = trial?.pressure?.kind === 'select' && trial.label.startsWith('Hold');
-  const keyAccess = access && `access:${access.phase}:${access.footing.join(',')}`;
   const grade = Math.max(20, won ? 110 : 0, opening ? 100 : 0, pressure?.result ? 104 : 0, roleReuse ? 98 : 0,
     result === 'reserved_support_formed' || result === 'reserved_access_reached' || result === sicObservedUnplannedMaterialLoss ? 106 : 0,
     access?.phase === 'reserve' ? 100 : 0,
     milestonePriorities[result ?? ''] ?? 0,
     trial?.alignment?.phase === 'position' && lastStep ? 96 : 0,
     beginsAlignment ? 93 : 0, result === 'crate_followed_retreating_actor' && !trial?.alignment ? 90 : 0,
-    verifiedFoothold ? 89 : 0, receipt.restart ? 84 : 0, check?.matched === false ? 75 : 0, checkResult && lastStep ? 55 : 0,
+    verifiedFoothold ? 89 : 0, receipt.restart || result === 'crossing_restored_start' ? 105 : 0, check?.matched === false ? 75 : 0, checkResult && lastStep ? 55 : 0,
     why ? 45 : 0, check?.matched === true ? 35 : 0);
   const manipulation = receipt.manipulation?.evidence;
   const animation = opening?.evidence;
@@ -189,22 +224,68 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     : manipulation ? { label: 'Object and actor', ...manipulation }
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
       : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
-  const key = won ? 'completion' : opening ? 'opening'
-    : pressure?.key ?? (result === sicObservedUnplannedMaterialLoss ? `loss:${receipt.sequence}`
-    : keyAccess ? result === 'reserved_support_formed' || result === 'reserved_access_reached' ? `${keyAccess}:verified` : keyAccess
-    : roleReuse ? 'pressure:learned_roles'
-    : trial?.pressure && result === 'crate_followed_retreating_actor' ? 'pressure:pull'
-    : trial?.pressure && result === 'crate_displaced_by_contact' ? 'pressure:push'
-    : transfer ? `transfer:${receipt.sequence - (decision?.stepIndex ?? 0)}`
-      : result === 'crate_formed_crossing_foothold' ? result
-      : beginsAlignment ? 'begin_alignment' : `${trial?.alignment?.phase ?? trial?.id ?? decision?.family ?? 'public'}:${result ?? check?.matched ?? 'return'}:${grade < 75 ? title : ''}`);
-  return { priority: grade, key, why, transfer: Boolean(transfer), checked: Boolean(check && (check.matched !== null || checkResult)),
+  return { priority: grade, why, checked: Boolean(check && (check.matched !== null || checkResult)),
     step: { action: receipt.sequence, latest: receipt.sequence, count: 1, command: receipt.command,
-      title: plain(title), ...(why ? { rationale: why } : {}), result: pressure?.result ?? explainResult(receipt, won),
+      title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
+      expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
+      evidence: evidence?.observations, alternatives: evidence?.alternatives, execution: evidence?.execution,
+      ...(opening ? { contactFindings: receipt.contactDiscoveries!.findings.slice(0, 3) } : {}),
+      ...(check && (!won || result !== 'official_boundary') ? { check: { matched: check.matched, reason: check.reason } } : {}),
+      ...(won ? { completed: true as const } : {}),
+      ...(receipt.restart || result === 'crossing_restored_start' ? { returnedToStart: true as const } : {}),
+      result: explanationText(pressure?.result ?? explainResult(receipt, won)),
       ...(proof ? { proof: { ...proof, action: receipt.sequence } } : {}) } };
 }
 
-/** Keep exact public counts and a small set of receipt-backed phases for each level in a native session. */
+const recoveryCause: Readonly<Record<string, string>> = {
+  [sicObservedUnplannedMaterialLoss]: 'recover the movable material and try a different approach',
+  [sicObservedGameOver]: 'resume from a playable state after the game reported game over',
+  [sicObservedMotionCycle]: 'leave a repeated motion cycle that had stopped making progress',
+  [sicObservedWeightShortage]: 'recover the movable weight needed at the gate',
+  [sicObservedCoverageDeadlock]: 'recover pieces that could no longer reach the marked positions',
+  [sicObservedTransportDeadlock]: 'recover a movable piece that could no longer reach its destination',
+};
+
+const stopCause: Readonly<Record<string, string>> = {
+  level_action_budget: 'SIC reached the action limit for this level.',
+  level_active_time_budget: 'SIC reached the active reasoning time limit for this level.',
+  session_action_budget: 'SIC reached the action limit for this run.',
+  no_applicable_transferred_family: 'SIC found no applicable strategy for this board.',
+  observed_fatal_choices_exhausted: 'The recorded choices on this board had already led to game over.',
+  no_admissible_prefix: 'SIC found no command that met its current evidence requirements.',
+  ...Object.fromEntries(Object.entries(recoveryCause).map(([reason, recovery]) =>
+    [reason, `SIC stopped in a state where it needed to ${recovery}.`])),
+};
+
+function sameExecution(previous: ResolutionStep, next: ResolutionStep): boolean {
+  return !!previous.execution && previous.execution.id === next.execution?.id
+    && previous.latest + 1 === next.action && previous.execution.index + previous.count === next.execution.index
+    && previous.title === next.title && previous.check?.matched === true && next.check?.matched === true
+    && !previous.completed && !next.completed && !previous.recovery && !next.recovery
+    && !previous.returnedToStart && !next.returnedToStart;
+}
+
+function selectPhases(actions: readonly Landmark[]): readonly ResolutionStep[] {
+  const grouped: Landmark[] = [];
+  for (const item of actions) {
+    const last = grouped.at(-1);
+    if (last && sameExecution(last.step, item.step)) {
+      const { step } = item;
+      grouped[grouped.length - 1] = { priority: Math.max(last.priority, item.priority), step: {
+        ...last.step, latest: step.action, count: last.step.count + 1, proof: step.proof ?? last.step.proof,
+        result: 'Each command matched its expected return. Open the full timeline for the individual checks.',
+      } };
+    } else grouped.push(item);
+  }
+  const critical = grouped.filter(({ step }, index) => index === 0 || index === grouped.length - 1
+    || step.completed || step.recovery || step.returnedToStart || step.check?.matched === false);
+  const selected = new Set(critical);
+  const ranked = grouped.filter(item => !selected.has(item)).sort((a, b) => b.priority - a.priority || a.step.action - b.step.action);
+  for (const item of ranked.slice(0, Math.max(0, maxPhases - selected.size))) selected.add(item);
+  return grouped.filter(item => selected.has(item)).map(item => item.step);
+}
+
+/** Keep every executed command in order. Group only consecutive, checked steps of one released plan. */
 export class ResolutionHistory {
   private session: string | null = null;
   private lastAction = 0;
@@ -219,58 +300,51 @@ export class ResolutionHistory {
     if (action.sequence <= this.lastAction) return;
     this.lastAction = action.sequence;
     const level: MutableLevel = this.levels.get(action.level) ?? { actions: 0, decisions: 0, reasons: 0, checks: 0, contradictions: 0,
-      landmarks: new Map(), recoveries: new Map(), lastProjected: 0 };
+      actionsByNumber: new Map(), recoveries: new Map() };
     level.actions++;
+    level.stop = undefined;
     if (action.completed) level.completedAt = action.sequence;
     this.levels.set(action.level, level);
-    if (action.completed) {
-      const step = { action: action.sequence, latest: action.sequence, command: action.command, count: 1,
-        title: 'Complete the level', result: 'The game increased the number of completed levels.' };
-      level.landmarks.set('completion', { priority: 110, step });
-    }
+    const step: ResolutionStep = { action: action.sequence, latest: action.sequence, command: action.command, count: 1,
+      title: action.completed ? 'Complete the level' : 'Review the command return',
+      result: action.completed ? 'The game recorded another completed level.' : 'This command has no retained decision or board evidence.',
+      ...(action.completed ? { completed: true as const } : {}) };
+    level.actionsByNumber.set(action.sequence, { priority: action.completed ? 110 : 0, step });
   }
 
   recordRecovery(sessionId: string, level: number, sequence: number, method: 'undo' | 'reset', reason: string): void {
-    if (sessionId !== this.session || reason !== sicObservedUnplannedMaterialLoss) return;
-    this.levels.get(level)?.recoveries.set(sequence, method === 'undo'
-      ? 'SIC undid the command to recover the material and try a different approach.'
-      : 'SIC reset the level to recover the material and try a different approach.');
+    const cause = recoveryCause[reason];
+    if (sessionId !== this.session || !cause) return;
+    this.levels.get(level)?.recoveries.set(sequence, `SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`);
+  }
+
+  recordStop(sessionId: string, level: number, reason: string): void {
+    const current = this.levels.get(level);
+    if (sessionId === this.session && current && !current.completedAt) current.stop = stopCause[reason];
   }
 
   capture(receipt: DirectionalReturn, plan: NativeResolution | null): void {
     const level = this.levels.get(receipt.fromLevel);
-    if (!level || receipt.sessionId !== this.session || receipt.sequence <= level.lastProjected) return;
-    level.lastProjected = receipt.sequence;
-    const { key, priority, step, why, checked, transfer } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
+    const entry = level?.actionsByNumber.get(receipt.sequence);
+    if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
+    const { priority, step, why, checked } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
     if (receipt.decision || plan) level.decisions++;
     if (why) level.reasons++;
     if (checked) level.checks++;
     if (receipt.nativeCheck?.matched === false) level.contradictions++;
-    const old = level.landmarks.get(key);
-    const landmark = { priority, step };
-    level.first ??= landmark;
-    if (old && key !== 'completion') {
-      level.landmarks.set(key, { priority: Math.max(old.priority, priority), step: { ...old.step,
-        latest: step.action, count: old.step.count + 1, ...(transfer ? { result: step.result, proof: step.proof ?? old.step.proof } : {}) } });
-      return;
-    }
-    level.landmarks.set(key, landmark);
-    if (level.landmarks.size > 2 * maxPhases) {
-      const lowest = [...level.landmarks].sort((a, b) => a[1].priority - b[1].priority || a[1].step.action - b[1].step.action)[0]!;
-      level.landmarks.delete(lowest[0]);
-    }
+    level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true });
   }
 
   within(sessionId: string | null | undefined): readonly ResolutionLevel[] {
     if (!sessionId || sessionId !== this.session) return [];
     return [...this.levels].map(([level, record]) => {
-      const ranked = [...record.landmarks.values()].sort((a, b) => b.priority - a.priority || a.step.action - b.step.action);
-      const phases = [...new Map([...(record.first ? [record.first] : []), ...ranked].map(item => [item.step.action, item.step]))
-        .values()].slice(0, maxPhases).sort((a, b) => a.action - b.action)
-        .map(step => record.recoveries.has(step.action) ? { ...step, result: `${step.result} ${record.recoveries.get(step.action)}` } : step);
-      const { actions, decisions, reasons, checks, contradictions, completedAt } = record;
-      return { level, actions, decisions, reasons, checks, contradictions, completedAt, phases,
-        omitted: Math.max(0, actions - decisions) };
+      const entries = [...record.actionsByNumber.values()].map(({ step, priority }) => {
+        const recovery = record.recoveries.get(step.action);
+        return recovery ? { priority, step: { ...step, recovery } } : { priority, step };
+      });
+      const { actions, decisions, reasons, checks, contradictions, completedAt, stop } = record;
+      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop,
+        phases: selectPhases(entries), timeline: entries.map(item => item.step), omitted: actions - decisions };
     });
   }
 }

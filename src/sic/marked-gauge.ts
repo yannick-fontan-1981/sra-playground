@@ -141,7 +141,13 @@ export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): Native
         status: 'proposed', kind: family, memory, gauge, index, button, beforeLength, expected, needId: need.id,
         ...(route.length > 1 ? { route } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: route.map(step => ({ action, point_binding: witness, expected_after: step.expected })),
+        steps: route.map(step => ({ action, point_binding: witness, expected_after: step.expected,
+          resolutionExplanation: {
+            why: old ? `A previous press increased this gauge by ${old.delta} pixels. It is short of the marked value of ${cap(gauge)} pixels.`
+              : 'The button shares the unfinished gauge’s visible appearance, so it is a candidate control for that gauge.',
+            expected: step.expected === null ? 'Check whether this gauge grows while the other gauges stay fixed.'
+              : `The gauge should grow from ${step.beforeLength} to ${step.expected} pixels; other gauges should stay fixed.`,
+          } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -170,6 +176,8 @@ export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): Native
       const matched = alone && (expected === null ? value > beforeLength : value === expected);
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'gauge_increase_confirmed' : 'predicted_gauge_increase_not_observed',
+        observed: `The measured gauge length went from ${beforeLength} to ${value} pixels. ${alone
+          ? 'The other gauges kept their lengths.' : 'A different gauge also changed length.'}`,
         ...(matched && value === cap(gauge) ? { sic_need: { id: needId, status: 'satisfied' as const } } : {}) };
     },
     record(before, after, _action, first, second, proposal, step) {
