@@ -10,6 +10,7 @@ import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } 
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
+import { recordedExplorationOutcome, type ResolutionLevel } from './resolution-summary.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
 import ls20ShapeExit from './ls20-review-evidence.json';
@@ -1477,27 +1478,7 @@ function renderProjectedRoute(frame: NativeRows, palette: readonly string[], sta
 }
 
 function explorationOutcome(reason: string | null | undefined): string | null {
-  switch (reason) {
-    case 'actor_observed_on_trial_cell': return 'The actor was observed on the target cell.';
-    case 'trial_cell_not_occupied_by_actor': return 'The actor did not occupy the target in this trial.';
-    case 'control_highlight_transferred': return 'The selection highlight transferred to the other sprite.';
-    case 'control_transfer_unresolved': return 'No transfer of the selection highlight was observed.';
-    case 'mark_entered_and_other_cells_changed': return 'The actor entered the mark and other cells changed.';
-    case 'target_displaced_by_contact': return 'The actor pushed the sprite one cell in the direction of movement.';
-    case 'contact_changed_other_cells_without_entry': return 'Other cells changed while the actor stayed outside the mark.';
-    case 'mark_entered_without_other_cell_changes': return 'The actor entered the mark. No other cell changed in the settled return.';
-    case 'mark_not_entered_and_no_other_cell_changed': return 'The actor stayed outside the mark and no other cell changed.';
-    case 'crate_displaced_by_contact': return 'The crate moved to the projected cell after contact.';
-    case 'crate_followed_retreating_actor': return 'The crate followed the retreating actor.';
-    case 'crate_formed_crossing_foothold': return 'The crate moved into the blue area and took on the observed foothold pattern.';
-    case 'aligned_actor_reached_goal': return 'Space from the aligned foothold moved the actor onto a yellow cell.';
-    case 'aligned_command_produced_visible_effect': return 'Space from the aligned foothold produced a visible effect. SIC can replan from the new board.';
-    case 'aligned_command_produced_no_effect': return 'Space from this alignment produced no visible effect. SIC can look for a different approach.';
-    case 'official_boundary': return 'The game advanced beyond this level.';
-    case 'no_crate_displacement_observed': return 'The crate did not move to the projected cell.';
-    case 'projected_floor_route_diverged': return 'The approach changed before the test could be completed.';
-    default: return null;
-  }
+  return reason === 'official_boundary' ? 'The game advanced beyond this level.' : recordedExplorationOutcome(reason);
 }
 
 function renderObjectives(panel: HTMLElement, progress: string, board: GameObservation | null,
@@ -2491,9 +2472,77 @@ function nativeLabel(value: string): string {
   return labels[value] ?? value.replace(/_/g, ' ');
 }
 
+function renderResolutionSummary(panel: HTMLElement, levels: readonly ResolutionLevel[],
+  reviews: NonNullable<ShadowView['victoryReviews']>, palette: readonly string[]): void {
+  const host = panel.querySelector<HTMLElement>('#sic-summary-pane')!;
+  const selected = host.querySelector<HTMLSelectElement>('select')?.value;
+  const open = new Set([...host.querySelectorAll<HTMLDetailsElement>('details[open]')].map(item => item.dataset.sicPhase));
+  host.replaceChildren();
+  if (!levels.length) {
+    host.append(paragraph('Play a command in SRA Agent mode to start the resolution summary.'));
+    return;
+  }
+  const select = document.createElement('select'), label = document.createElement('label'), content = document.createElement('div');
+  label.textContent = 'Review level ';
+  select.className = 'sic-resolution-level';
+  for (const { level, completedAt } of levels) {
+    const option = document.createElement('option');
+    option.value = String(level);
+    option.textContent = `Level ${level} · ${completedAt ? 'completed' : 'in progress'}`;
+    select.append(option);
+  }
+  const recent = [...levels].reverse();
+  select.value = levels.some(item => String(item.level) === selected) ? selected!
+    : String((recent.find(item => item.completedAt) ?? recent[0])!.level);
+  label.append(select);
+  host.append(label, content);
+  const render = () => {
+    const level = levels.find(item => String(item.level) === select.value)!;
+    const review = reviews.find(item => item.level === level.level && item.winningAction === level.completedAt);
+    const title = document.createElement('h4'), list = document.createElement('ol');
+    title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
+    list.className = 'sic-discovery-list';
+    content.replaceChildren(title, paragraph(`Actions with a recorded plan ${level.decisions}/${level.actions} · With a stated reason ${level.reasons}/${level.actions} · With a checked return ${level.checks}/${level.actions}`));
+    if (level.completedAt) content.append(paragraph(review?.hypothesis
+      ? `Engine goal hypothesis · ${nativeLabel(review.hypothesis.label)}.`
+      : 'The game confirmed completion. The winning conditions remain open in the reasoning trace.'));
+    if (level.omitted) content.append(paragraph(`${level.omitted} executed action${level.omitted === 1 ? ' has' : 's have'} no retained plan details.`));
+    if (level.contradictions) content.append(paragraph(`${level.contradictions} native check${level.contradictions === 1 ? '' : 's'} differed from the expected return.`));
+    for (const phase of level.phases) {
+      const row = document.createElement('li'), heading = document.createElement('strong');
+      const command = commands[phase.command] ?? `Action ${phase.command}`;
+      const action = phase.count === 1 ? `Action ${phase.action} · ${command}`
+        : phase.count === 2 ? `Actions ${phase.action} and ${phase.latest}`
+          : `Action ${phase.action} · ${command} · ${phase.count} matching returns through action ${phase.latest}`;
+      heading.textContent = `${action} · ${nativeLabel(phase.title)}`;
+      row.append(heading);
+      if (phase.rationale) row.append(paragraph(phase.rationale));
+      row.append(paragraph(phase.result));
+      if (phase.proof) {
+        const detail = document.createElement('details'), summary = document.createElement('summary');
+        detail.dataset.sicPhase = `${level.level}:${phase.action}`;
+        detail.open = open.has(detail.dataset.sicPhase);
+        summary.textContent = 'Board evidence';
+        detail.append(summary, renderFrames([
+          [`${phase.proof.label} before action ${phase.proof.action}`, phase.proof.before],
+          [`${phase.proof.label} after action ${phase.proof.action}`, phase.proof.after],
+        ], palette));
+        row.append(detail);
+      }
+      if (panel.querySelector(`[data-sic-method="${phase.action}"]`)) {
+        row.append(perspectiveJump(panel, 'strategies', `[data-sic-method="${phase.action}"]`, 'View decision'));
+      }
+      list.append(row);
+    }
+    content.append(list);
+  };
+  select.addEventListener('change', render);
+  render();
+}
+
 export function renderSicPanel(panel: HTMLElement, view: ShadowView | null, palette: readonly string[],
   space: readonly SpaceReturn[], ranks: readonly StckRankTrial[], board: GameObservation | null, mode: 'manual' | 'agent',
-  needsRestart: boolean, returns: readonly DirectionalReturn[], objectives: readonly PursuedObjective[]): void {
+  needsRestart: boolean, returns: readonly DirectionalReturn[], objectives: readonly PursuedObjective[], resolution: readonly ResolutionLevel[]): void {
   panel.querySelector<HTMLElement>('[data-sic-context]')!.textContent = view
     ? `${view.gameCode} · Level ${view.frame.scope.level} · Last settled board` : '';
   panel.querySelector<HTMLElement>('[data-sic-summary]')!.textContent = view ? summaries[view.resolution.outcome] : 'Waiting for the board.';
@@ -2512,6 +2561,7 @@ export function renderSicPanel(panel: HTMLElement, view: ShadowView | null, pale
   const groups = summarizeDirections(returns);
   renderBoardAndDirection(panel, board, palette, needsRestart, returns);
   renderDiscoveryPerspectives(panel, view, board, mode, returns, groups, palette, objectives);
+  renderResolutionSummary(panel, resolution, view?.victoryReviews ?? [], palette);
   renderGameInformation(panel, view?.gameCode === 'STCK', ranks, view, groups, returns);
   renderContactObservations(panel, returns, board?.level, palette);
   renderMechanisms(panel, groups, returns, palette, board?.level);
