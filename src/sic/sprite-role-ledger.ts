@@ -1,9 +1,11 @@
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { GameObservation } from '../runtime/browser-games.ts';
-import { inferFrameRoleGrid } from './frame-role-hypotheses.ts';
+import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeResolution } from './native-resolution.ts';
+import { colorName, dominantColor } from './contact-discoveries.ts';
+import { measureContactMotion, type ObservedActorMotion } from './contact-motion.ts';
 
 interface RoleEvidence { readonly name: string; readonly level: number; readonly action: number; readonly command: string;
   readonly before: NativeRows; readonly after: NativeRows }
@@ -18,7 +20,8 @@ const fingerprint = (pixels: NativeRows) => pixels.map(row => row.join(',')).joi
 function savedSprites(game: string): SpriteEntry[] {
   const saved: unknown = JSON.parse(localStorage.getItem(storageKey(game)) ?? '[]');
   return Array.isArray(saved) ? saved.filter((sprite): sprite is SpriteEntry => sprite && typeof sprite.key === 'string'
-    && Array.isArray(sprite.pixels) && Array.isArray(sprite.levels) && Array.isArray(sprite.roles)) : [];
+    && Array.isArray(sprite.pixels) && Array.isArray(sprite.levels) && Array.isArray(sprite.roles))
+    .map(sprite => ({ ...sprite, roles: sprite.roles.filter(role => role.name !== 'Occupiable mark linked to a board change') })) : [];
 }
 
 function entries(game: string): Map<string, SpriteEntry> {
@@ -91,16 +94,17 @@ export function rememberBoardSprites(board: GameObservation): void {
 
 export function rememberRoleExperiment(before: GameObservation, next: GameObservation, sequence: number,
   command: number, decision: Pick<NativeResolution, 'frameContact' | 'explorationTrial' | 'nextIndex'> | null,
-  outcome: Pick<NonNullable<NativeResolution['outcome']>, 'reason'> | null): void {
-  if (!decision || !outcome?.reason || before.level !== next.level) return;
+  outcome: Pick<NonNullable<NativeResolution['outcome']>, 'reason'> | null): ObservedActorMotion | null {
+  if (!decision || !outcome?.reason || before.level !== next.level) return null;
   const ledger = entries(before.gameCode);
   let changed = false;
-  const saveRole = (name: string, from: NativeBox, to: NativeBox, overlay?: string) => {
+  let motion: ObservedActorMotion | null = null;
+  const saveRole = (name: string, from: NativeBox, to: NativeBox, overlay?: string, witness?: ObservedActorMotion['evidence']) => {
     const past = cropReturn(before.frame, from, 1), current = cropReturn(next.frame, to, 1);
     const { sprite } = remember(ledger, past, before.level);
     if (!sprite.roles.some(role => role.name === name && role.level === before.level)) {
       sprite.roles.push({ name, level: before.level, action: sequence, command: ['Reset', 'Up', 'Down', 'Left', 'Right', 'Space', 'Click'][command] ?? `Action ${command}`,
-        before: past, after: current });
+        before: witness?.before ?? past, after: witness?.after ?? current });
       changed = true;
     }
     if (overlay && fingerprint(past) !== fingerprint(current)) {
@@ -120,10 +124,26 @@ export function rememberRoleExperiment(before: GameObservation, next: GameObserv
         'Composite · actor over verified floor');
     }
     if (outcome.reason === 'control_highlight_transferred') saveRole('Selectable actor', trial.target, trial.target);
-    if (outcome.reason === 'crate_displaced_by_contact' || outcome.reason === 'crate_followed_retreating_actor') {
-      saveRole(outcome.reason === 'crate_followed_retreating_actor' ? 'Pullable piece' : 'Pushable piece', trial.target, trial.objectDestination ?? trial.target);
+    const push = outcome.reason === 'target_displaced_by_contact' || outcome.reason === 'crate_displaced_by_contact';
+    const pull = outcome.reason === 'crate_followed_retreating_actor';
+    if (push || pull) {
+      const step = decision.nextIndex;
+      const actorFrom = trial.steps[step - 1]?.position ?? trial.start, actorTo = trial.steps[step]!.position;
+      const move = measureContactMotion(before.frame, next.frame, actorFrom, actorTo, pull ? 'pull' : 'push', trial.object, trial.objectDestination);
+      if (move) {
+        const boxes = [actorFrom, actorTo, move.from, move.to];
+        const area: NativeBox = [Math.min(...boxes.map(box => box[0])), Math.min(...boxes.map(box => box[1])),
+          Math.max(...boxes.map(box => box[2])), Math.max(...boxes.map(box => box[3]))];
+        const evidence = { before: cropReturn(before.frame, area, 1), after: cropReturn(next.frame, area, 1) };
+        saveRole(pull ? 'Movable · pull observed' : 'Movable · push observed', move.from, move.to, undefined, evidence);
+        const initial = cropReturn(before.frame, actorFrom, 1), settled = cropReturn(next.frame, actorTo, 1);
+        const floor = proposeFrameRoles(before.frame, before.palette ?? [], before.enginePerceptions?.grid ?? inferFrameRoleGrid(before.frame))?.floor?.color;
+        const color = dominantColor(initial.flat(), [floor, trial.highlight].filter(item => item !== undefined));
+        const label = color === undefined || !before.palette ? 'Actor' : `${colorName(color, before.palette)} actor`;
+        saveRole(`${label} · ${pull ? 'Pull' : 'Push'} capacity`, actorFrom, actorTo, undefined, evidence);
+        if (color !== undefined) motion = { ...move, actor: { label, color, position: actorTo, before: initial, after: settled }, evidence };
+      }
     }
-    if (outcome.reason === 'mark_entered_and_other_cells_changed') saveRole('Occupiable mark linked to a board change', trial.target, trial.target);
     if (outcome.reason === 'mark_entered_without_other_cell_changes') {
       saveRole('Occupiable mark', trial.target, trial.target, 'Composite · actor over a marked cell');
     }
@@ -132,6 +152,7 @@ export function rememberRoleExperiment(before: GameObservation, next: GameObserv
     }
   }
   if (changed) store(before.gameCode, ledger);
+  return motion;
 }
 
 export function readSpriteRoles(game: string): readonly SpriteEntry[] { return [...entries(game).values()]; }

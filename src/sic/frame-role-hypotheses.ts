@@ -48,7 +48,7 @@ function uniqueLeader(counts: ReadonlyMap<number, number>): ColorEvidence | unde
   if (first && (!second || first[1] > second[1])) return { color: first[0], count: first[1] };
 }
 
-function lightness(hex: string | undefined): number {
+export function lightness(hex: string | undefined): number {
   if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return -1;
   const value = Number.parseInt(hex.slice(1), 16);
   return 0.2126 * (value >> 16) + 0.7152 * ((value >> 8) & 255) + 0.0722 * (value & 255);

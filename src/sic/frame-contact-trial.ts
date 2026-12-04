@@ -6,6 +6,7 @@ import { sicNeedId } from './need-identity.ts';
 import { measureContactDiscoveries, type DiscoveryTrial } from './contact-discoveries.ts';
 import { actorMatches, planContactExploration, relocateActor, tilePixels, type ExplorationScene } from './contact-exploration.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { measureContactMotion } from './contact-motion.ts';
 
 export const frameContactTrialId = 'sic_test_opening_sprite_contact';
 const aim = 'Test contact between the suspected active actor and the adjacent marked object';
@@ -87,16 +88,18 @@ function assessFollowUp(state: FollowUp, index: number, first: NativeRows, secon
   const reached = actorMatches(state, second, destination);
   if (!last) return { matched: reached, seal_prefix: !reached, reason: reached ? 'actor_reached_projected_cell' : 'projected_floor_route_diverged' };
   const { kind, object, objectDestination } = state.choice;
+  const from = index ? state.choice.steps[index - 1]!.position : state.currentActor;
   let reason = reached ? 'actor_observed_on_trial_cell' : 'trial_cell_not_occupied_by_actor';
   if (kind === 'test_control_transfer') {
     reason = tilePixels(second, destination).includes(state.highlight) && !actorMatches(state, second, state.currentActor)
       ? 'control_highlight_transferred' : 'control_transfer_unresolved';
   } else if (object && objectDestination) {
-    const pattern = tilePixels(first, object).join(',');
-    const moved = tilePixels(first, objectDestination).join(',') !== pattern && tilePixels(second, objectDestination).join(',') === pattern;
+    const moved = reached && measureContactMotion(first, second, from, destination, kind === 'test_pull' ? 'pull' : 'push', object, objectDestination);
     reason = moved ? kind === 'test_pull' ? 'crate_followed_retreating_actor' : 'crate_displaced_by_contact' : 'no_crate_displacement_observed';
   } else if (kind === 'test_mark') {
-    const from = index ? state.choice.steps[index - 1]!.position : state.currentActor;
+    if (reached && measureContactMotion(first, second, from, destination, 'push')) {
+      return { matched: null, seal_prefix: true, reason: 'target_displaced_by_contact' };
+    }
     const changedElsewhere = measureChangedRegions(first, second, [from, destination]).totalPixels > 0;
     reason = changedElsewhere ? reached ? 'mark_entered_and_other_cells_changed' : 'contact_changed_other_cells_without_entry'
       : reached ? 'mark_entered_without_other_cell_changes' : 'mark_not_entered_and_no_other_cell_changed';

@@ -129,6 +129,8 @@
 .sic-discovery-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
 .sic-discovery-list>li{padding:8px 10px;border:1px solid var(--control-border)}
 .sic-discovery-list>li p{margin:0 0 5px}
+.sic-mechanism-sprites{align-items:center;margin:0 0 6px}
+.sic-mechanism-sprites>span{align-self:center}
 [data-sic-contact-discoveries]>details{margin:6px 0}
 .sic-plan-journey{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:6px 0;padding:0}
 .sic-plan-journey li{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--control-border);border-radius:6px;color:var(--subtle);font-size:18px}
