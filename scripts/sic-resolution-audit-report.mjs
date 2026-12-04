@@ -94,7 +94,7 @@ function rate(level) {
     if (!row.completed && row.matched === null && !row.outcome) issue('untranslatedReturn', row);
   }
   const phaseAt = new Map(phases.map(phase => [phase.action, phase]));
-  const negative = rows.filter(row => row.matched === false);
+  const negative = rows.filter(row => row.matched === false || row.experimentVerdict === 'refuted');
   for (const row of negative) if (!phaseAt.has(row.sequence)) issue('missingRevision', row);
   const recoveries = audit.recoveries ?? [];
   for (const row of recoveries) if (!/(?:undid|reset|recover|restor)/i.test(phaseAt.get(row.sequence)?.recovery ?? phaseAt.get(row.sequence)?.result ?? '')) issue('missingRevision', row);

@@ -78,6 +78,7 @@ export function createResolutionAudit() {
       outcome: outcome?.reason ?? null, matched: outcome?.matched ?? null, completed: publicAction.completed,
       title: capped(phase?.title, 220), why: capped(phase?.rationale), result: capped(phase?.result),
       expected: capped(phase?.expected), evidence: phase?.evidence?.length ?? 0,
+      experimentVerdict: outcome?.experimentVerdict ?? null,
       displayedAlternatives: phase?.alternatives?.length ?? 0,
       measured: !!outcome?.observed || !!receipt.translation || !!receipt.stationary,
       proof: !!phase?.proof, detailed };
