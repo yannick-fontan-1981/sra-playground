@@ -360,7 +360,7 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
         if (door && matched) return { events: [], reviewEvidence: swapsMarkers(current, move)
           ? 'The markers swapped compartments while the material quantities stayed constant.'
           : 'The marker changed compartments and all material quantities stayed constant.' };
-        if (samePassage(current, returned)) return { events: [], reviewEvidence: 'The measured fill lengths and the positions of the markers stayed the same.' };
+        if (samePassage(current, returned)) return { events: [], reviewEvidence: 'The measured fill lengths stayed the same, and each marker stayed in its compartment.' };
         const transfer = bandChange(current.quantities, returned.quantities, local.layout.view.axis, 'compartment');
         if (!transfer) return { events: [] };
         const carried = returned.carried.filter((band, i) => band === current.carried[i] && returned.quantities[band] !== current.quantities[band]);
@@ -368,7 +368,7 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
           : carried.length > 1 ? ` ${carried.length} markers followed the changing fill levels.` : '';
         const comparison = reversed ? ' The observed transfer went in the opposite direction.'
           : matched ? '' : ' The return differs from the planned quantities or marker positions.';
-        return { events: [], reviewEvidence: `The return transferred ${transfer}.${markers}${comparison}` };
+        return { events: [], reviewEvidence: `The filled lengths show a transfer of ${transfer}.${markers}${comparison}` };
       }
       if (after.levels_completed > before.levels_completed && state.epoch === before.level_epoch
         && state.sense && proposal.expected && state.evidence.length) {
