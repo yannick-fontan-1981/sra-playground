@@ -132,13 +132,19 @@ test('a measured animation stays attached to the intermediate action that produc
   assert.equal(level?.timeline[1]?.proof, undefined);
 });
 
-test('key decisions retain a supported finding and a measured animation among routine returns', () => {
+test('key decisions retain findings, animations and a revision based on an earlier action', () => {
   const history = new ResolutionHistory(), sessionId = 'trial';
   for (let action = 1; action <= 16; action++) {
     history.observe({ sessionId, level: 1, sequence: action, command: 4, completed: action === 16 });
-    history.capture(action === 13 ? { ...receipt(action, 1, 'effect_repeated', true), nativeCheck: {
+    const captured = action === 13 ? { ...receipt(action, 1, 'effect_repeated', true), nativeCheck: {
       family: 'fixture', reason: 'effect_repeated', matched: true, experimentVerdict: 'supported', observed: 'The change repeated on contact.',
-    } } : receipt(action, 1, 'walk_confirmed', true), null);
+    } } as const : receipt(action, 1, 'walk_confirmed', true);
+    history.capture(captured, action === 15 ? { ...authorized(action - 1, 'revised', 0)!,
+      resolutionEvidence: {
+        observations: [{ level: 1, action: 6 }], alternatives: [],
+        revision: { level: 1, action: 6, explanation: 'The earlier return changed the order of the turns.' },
+      },
+    } : null);
   }
   const returns = readRecordedResolutionReturns({ sessionId, sequence: 16, trace: [{ kind: 'sealed_prefix', through_action: 16,
     acquired_actions: 16, recorded_returns: Array.from({ length: 16 }, (_, offset) => ({
@@ -150,6 +156,7 @@ test('key decisions retain a supported finding and a measured animation among ro
   const [level] = history.within(sessionId);
   assert.equal(level?.phases.find(phase => phase.action === 13)?.check?.experimentVerdict, 'supported');
   assert.equal(level?.phases.find(phase => phase.action === 14)?.proof?.label, 'Observed animation');
+  assert.equal(level?.phases.find(phase => phase.action === 15)?.revision?.action, 6);
   assert.equal(level?.timeline.length, 16);
 });
 

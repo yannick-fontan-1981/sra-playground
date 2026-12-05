@@ -60,16 +60,23 @@ for (const varied of [false, true]) test('native passenger transport retains kno
     await run.resume();
     assert.equal(run.reply.snapshot.proposal?.actions.length, 1);
     assert.equal(run.reply.ticket?.actionRef, 'ACTION5', 'Pickup is an actual separate contact');
-    let carriedContinuation = false;
+    let carriedContinuation = false, explainedReturn = false;
     while (!run.room.completed) {
       assert.ok(run.tickets.length < 230);
       const proposal = run.activeProposal;
+      const explanation = proposal?.steps[run.reply.ticket?.actionIndex ?? 0]?.resolutionExplanation;
+      assert.ok(explanation?.why && explanation.expected, 'The issued ferry step has a reason and an observable prediction');
+      if (explanation.why.includes('Crossing alone would leave')) {
+        assert.ok(proposal.guarded.hazardRefs.some((ref: string) => explanation.evidence.includes(ref)), 'The return cites the observation that established the unsafe pair');
+        explainedReturn = true;
+      }
       if (proposal?.guarded?.at.held !== null && proposal?.actions.length > 1) carriedContinuation = true;
       if (proposal?.guarded && proposal.guarded.plan[0]?.role !== 'move') assert.equal(proposal?.actions.length, 1);
       await run.next();
     }
     assert.equal(run.reply.snapshot.levelsCompleted, 1);
     assert.equal(carriedContinuation, true);
+    assert.equal(explainedReturn, true);
     assert.ok(run.room.resets >= 2, 'The new room supplies actual contradictory animations before unsafe pairs are acquired');
     const state = run.family.state() as any;
     assert.equal(state.guarded.hazards.length, 2);
