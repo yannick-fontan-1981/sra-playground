@@ -9,6 +9,8 @@ import { linkedLattice, estimateLinkedPhase } from '../src/logos-engine/v6-linke
 import { linkedPacketDigest, linkedRound } from '../src/logos-engine/v6-linked-packet-numeric.ts';
 import { ObservedInputDomain } from '../src/logos-engine/v6-native-observer.ts';
 import { SharedSeriesConstraint } from '../src/logos-engine/v6-shared-series.ts';
+import type { NativeRows } from '../src/logos-engine/v6-native-types.ts';
+import { observeRelayTrialCompletion } from '../src/sic/relay-configuration.ts';
 
 type R = Record<string, any>;
 const root = new URL('../', import.meta.url);
@@ -93,6 +95,20 @@ test('all 100 untouched public initial scenes have exact source support measurem
     if (target) matching.push(item.game);
   }
   assert.deepEqual(matching, ['SELE']);
+});
+
+test('relay completion identifies the receiver on the scoring board even with different colors and orientation', () => {
+  const action = probe.boundaries[0].actions;
+  const before = probe.packets[action - 1], returned = probe.packets[action];
+  const variants = [(rows: NativeRows) => rows, (rows: NativeRows) => rows.map(row => [...row].reverse().map(ink => (ink + 5) % 16))];
+  for (const view of variants) {
+    const rows = view(before.packet.frame_rows), frames = returned.packet.frame_packet.map(view);
+    const proof = observeRelayTrialCompletion(before.observation, returned.command, rows, frames);
+    assert.ok(proof?.resolutionCompletion);
+    assert.match(proof.reviewEvidence, /receiver changes appearance/);
+    assert.equal(observeRelayTrialCompletion(before.observation, returned.command, rows,
+      frames.slice(0, proof.resolutionCompletion.frameIndex + 1)), undefined);
+  }
 });
 
 for (const item of fixture.cases as R[]) test(`Python ↔ TypeScript linked packet: ${item.id}`, () => {
