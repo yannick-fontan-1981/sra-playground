@@ -38,7 +38,8 @@ export function explainConfigurationTrial(trial: ConfigurationTrial, memory: Con
 
 export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, memory: ConfigurationMemory | undefined,
   before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows,
-  frames: readonly NativeRows[]): Pick<NativeRecordResult, 'reviewEvidence' | 'resolutionFinding' | 'resolutionCompletion'> | undefined {
+  frames: readonly NativeRows[]): Pick<NativeRecordResult,
+    'reviewEvidence' | 'resolutionFinding' | 'resolutionCompletion' | 'resolutionAnimation'> | undefined {
   const view = trialSites(trial, memory);
   if (!view) return undefined;
   const { sites, addressed } = view;
@@ -48,9 +49,9 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
   const expected = `${color(addressed.expected)} at ${position(addressed.site)}`;
   const reachedTarget = sites.every(site => site.expected === site.target);
   const matches = (rows: NativeRows) => sites.every(site => read(rows, site.site) === site.expected);
+  const xs = sites.map(({ site }) => site[0]), ys = sites.map(({ site }) => site[1]);
+  const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   if (after.levels_completed > before.levels_completed) {
-    const xs = sites.map(({ site }) => site[0]), ys = sites.map(({ site }) => site[1]);
-    const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     const witness = observedCompletionFrame(completionAnimationOnOldBoard(before, after, first, second, frames), bounds, matches);
     return witness ? {
       resolutionCompletion: { ...witness, effectOnly: true },
@@ -60,10 +61,13 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
     };
   }
   if (before.level_epoch !== after.level_epoch || before.state !== after.state) return undefined;
+  const witness = observedCompletionFrame(frames, bounds,
+    frame => sites.every(({ site }) => read(frame, site) === read(second, site)));
+  const visual = witness ? { resolutionAnimation: witness } : {};
   const unexpected = sites.filter(site => read(second, site.site) !== site.expected);
   if (!unexpected.length) {
     const observed = `The return shows ${expected}. The other tracked sites keep their colors. ${reachedTarget ? 'The planned combination is now visible.' : 'The expected intermediate combination is visible.'}`;
-    return { reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed } };
+    return { ...visual, reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed } };
   }
   const actual = unexpected.slice(0, 3).map(({ site }) => {
     const value = read(second, site);
@@ -73,5 +77,5 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
   const missing = unexpected.every(site => read(second, site.site) === undefined);
   const conclusion = missing ? 'The return leaves the expected combination unverified.' : 'The returned colors differ from that projection.';
   const observed = `SIC expected ${expected} with the other tracked colors unchanged. ${conclusion} In the return, ${actual}${more}.`;
-  return { reviewEvidence: observed, resolutionFinding: { verdict: missing ? 'undecided' : 'refuted', observed } };
+  return { ...visual, reviewEvidence: observed, resolutionFinding: { verdict: missing ? 'undecided' : 'refuted', observed } };
 }

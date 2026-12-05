@@ -40,8 +40,9 @@ test('compares the actual combination, including interference outside the addres
   const observation = { level: 1, level_epoch: 1, levels_completed: 0, state: 'NOT_FINISHED' } as NativeObservation;
   const explanation = explainConfigurationTrial(trial, memory)!;
   assert.match(explanation.why, /untried combination with color 8 at column 1, row 1/);
-  const accepted = reviewConfigurationTrial(trial, memory, observation, observation, before, board(8,6), []);
+  const accepted = reviewConfigurationTrial(trial, memory, observation, observation, before, board(8,6), [before, board(8,6)]);
   assert.equal(accepted?.resolutionFinding?.verdict, 'supported');
+  assert.deepEqual(accepted?.resolutionAnimation, { frameIndex: 1, bounds: [0, 0, 4, 0] });
   const interference = reviewConfigurationTrial(trial, memory, observation, observation, before, board(8,3), []);
   assert.equal(interference?.resolutionFinding?.verdict, 'refuted');
   assert.match(interference?.reviewEvidence ?? '', /color 3 is visible at column 5, row 1/);
