@@ -141,3 +141,8 @@ export function verifyProgramTrialEdit(choice: ProgramChoice, witness: ProgramWi
   return word.length === choice.word.length && !controlLabels(witness.model).includes(word[0]!)
     && equalWord(word.slice(1), choice.word.slice(1));
 }
+
+export function programTrialDisplayMatches(choice: ProgramChoice, rows: NativeRows) {
+  const trial = choice.contactTrial;
+  return !!trial && equalWord(membersAt(rows, choice.display, trial.palette).map(member => member.color), choice.word);
+}

@@ -31,6 +31,8 @@ export type ProgramChoice = {
   contactTrial?: { palette: number[]; pending: boolean; destination?: NativeBox };
   markedTerrain?: NativeBox[];
   roundBase?: number[];
+  searchCost?: { edits: number; runs: number; deadlineReached: boolean };
+  prepareReturnProbe?: true;
 };
 
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
@@ -39,7 +41,7 @@ function displayMembers(rows: NativeRows, display: Display, model: OccurrenceRec
   return projectedProgramMembers(rows, display, new Set(model.editor_geometry.controls.map((control: OccurrenceRecord) => control.color)));
 }
 
-function wordBounds(object: OccurrenceRecord, model: OccurrenceRecord): NativeBox {
+export function wordBounds(object: OccurrenceRecord, model: OccurrenceRecord): NativeBox {
   const pixels = renderProgramLayers(object.word, model.layer.shape, model.layer.step);
   const local = [...pixels.keys()].map(point => point.split(',').map(Number));
   const [x, y] = object.anchor;
@@ -97,15 +99,17 @@ export function chooseObservedProgram(witness: ProgramWitness, rows: NativeRows,
   });
   const plan = result.status === 'proposed' ? result.plan : result.best;
   if (!plan) return null;
+  const searchCost = { edits: plan.edits.length as number, runs: plan.prediction.turns.length as number,
+    deadlineReached: result.status === 'level_deadline' };
   const actor = wordBounds(owner, model);
   const affected = targets.map(target => wordBounds(target, model));
   if (plan.edits.length) {
     const offered = insert(plan.edits[0], 'compose_observed_program', actor);
-    return offered && { ...offered, affected, next: owner.base };
+    return offered && { ...offered, affected, next: owner.base, searchCost };
   }
   const turn = plan.prediction.turns[0];
   return { kind: 'run_verified_program', action: { action_ref: model.command_ref, data: {} }, region: null, word, display,
-    actor, sceneMembers, affected, next: turn.base,
+    actor, sceneMembers, affected, next: turn.base, searchCost,
     forecast: targets.map((target, index) => ({ base: target.base, remaining: turn.remaining[index] })) };
 }
 
@@ -114,14 +118,7 @@ export function verifyObservedProgram(choice: ProgramChoice, witness: ProgramWit
   const { model } = witness;
   const members = displayMembers(rows, choice.display, model);
   if (!same(members.map(member => member.color), choice.word)) return false;
-  if (choice.respondents) {
-    const world = programWorld(rows, model);
-    return choice.respondents.some(turn => {
-      if (!programSupportMatch(rows, model, turn.base, choice.word).matches) return false;
-      if (turn.targets.some(body => !programSupportMatch(rows, model, body.base, body.word).matches)) return false;
-      return world.every(body => same(body.base, turn.base) || turn.targets.some(target => same(body.base, target.base) && same(body.word, target.word)));
-    });
-  }
+  if (choice.respondents) return !!observedRespondentTurn(choice, witness, rows);
   if (choice.next && !(choice.roundBase ? programSupportMatch(rows, model, choice.next, choice.word).matches
     : programWordAt(rows, model, choice.next, choice.word))) return false;
   if (!choice.forecast) return true;
@@ -129,6 +126,16 @@ export function verifyObservedProgram(choice: ProgramChoice, witness: ProgramWit
   return choice.forecast.every(({ base, remaining }) => {
     const matching = world.filter(object => same(object.base, base));
     return remaining ? matching.length === 1 && matching[0]!.word.length === remaining : !matching.length;
+  });
+}
+
+export function observedRespondentTurn(choice: ProgramChoice, witness: ProgramWitness, rows: NativeRows) {
+  const { model } = witness;
+  const world = programWorld(rows, model);
+  return choice.respondents?.find(turn => {
+    if (!programSupportMatch(rows, model, turn.base, choice.word).matches) return false;
+    if (turn.targets.some(body => !programSupportMatch(rows, model, body.base, body.word).matches)) return false;
+    return world.every(body => same(body.base, turn.base) || turn.targets.some(target => same(body.base, target.base) && same(body.word, target.word)));
   });
 }
 
@@ -224,7 +231,8 @@ export function chooseRespondentProgram(witness: ProgramWitness, rows: NativeRow
     const control = layout.controls.find((part: OccurrenceRecord) => part.color === reverse.label);
     if (!control || !available.includes('ACTION6')) return tryTerrain();
     const region = control.bbox as NativeBox;
-    return { ...common, kind: 'compose_observed_program', action: clickProgramRegion(region), region, word: [reverse.label, ...word], next: base };
+    return { ...common, kind: 'compose_observed_program', action: clickProgramRegion(region), region, word: [reverse.label, ...word],
+      next: base, prepareReturnProbe: true };
   }
   if (word[0] !== reverse.label) return tryTerrain();
   return { ...common, kind: 'probe_respondent_programs', action: { action_ref: model.command_ref, data: {} }, region: null,
