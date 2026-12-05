@@ -71,8 +71,8 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
         why: `Only one of the ${scene.examined_windows} positions in this view matches the ${width} × ${height} sample pixel for pixel.`,
         expected: 'Click inside the matching area to see whether the game accepts it and advances.',
       } : {
-        why: repeat ? 'The same direction previously changed the larger view while the sample stayed in place.'
-          : 'The sample has no exact match in the current view. This direction is still untested on this view.',
+        why: repeat ? 'An earlier move in this direction changed the larger view while the reference stayed in place. The current view still has no exact match.'
+          : `None of the ${scene.examined_windows} positions matches the reference. This direction has no recorded return on the current view.`,
         expected: 'Check whether the larger view changes, the sample stays in place and a matching area comes into view.',
       };
       const objective = { kind: 'find_framed_reference', scope: ref.split(':revision:', 1)[0]!, subjects: ['framed_sample', 'search_view'],

@@ -4,10 +4,12 @@ import {rememberMotion} from './controlled-parts.ts';
 import {choosePursuit,observePursuit,type PursuitChoice,type PursuitMemory as ResponseMemory} from './pursuit-composition.ts';
 import type {NativeCommand,NativeObservation} from '../logos-engine/v6-native-types.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observedCompletionFrame, observedPatternArrival } from './completion-evidence.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { planPursuit, projectPursuit, pursuitDirections, pursuitStateKey, pursuitTrialKey, readPursuitState,
   type PursuitDirection, type PursuitMove, type PursuitRoles, type PursuitState } from './pursuit-forecast.ts';
@@ -52,6 +54,45 @@ const shift = ([x, y]: NativePoint, [, dx, dy]: Direction, n: number): NativePoi
 const pairKey = ({ actor, peer }: Pair) => key(actor) + '/' + key(peer);
 const edgeKey = (p: Pair, input: Input) => pairKey(p) + '/' + input;
 const box = ([x, y]: NativePoint, size: number): NativeBox => [x, y, x + size - 1, y + size - 1];
+const location = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
+
+function explainChase(current: PursuitState, projected: PursuitState, contactIn: number, verified: boolean) {
+  const movedStone = current.obstacles.some(obstacle => same(obstacle, projected.actor));
+  const reduced = projected.peers.length < current.peers.length;
+  const why = movedStone ? 'This move shifts a stone out of the planned landing and changes the routes the target can use to retreat.'
+    : reduced ? 'The controlled piece can reach a tracked target’s tile on this move. This tests whether contact removes that target.'
+      : `${verified ? 'The measured retreat pattern supports' : 'The current retreat hypothesis suggests'} this route to a contact in ${contactIn === 1 ? 'one move' : `${contactIn} moves`}.`;
+  return { why, expected: `Check for the controlled piece at ${location(projected.actor)}. ${reduced
+    ? `The forecast leaves ${projected.peers.length} moving ${projected.peers.length === 1 ? 'target' : 'targets'}.`
+    : 'Compare the target’s reply and the positions of the stones with the forecast.'}` };
+}
+
+function explainGripStep(previous: GripState, leg: GripLeg, remaining: number) {
+  if (leg.input === 'ACTION5') return previous.held ? {
+    why: 'The planned route leaves this stone on the board to restrict where a target can retreat.',
+    expected: 'Check that the stone stays at the released position when it is no longer carried.',
+  } : {
+    why: 'A stone is within reach. Taking it lets the route reposition an obstacle before approaching the target.',
+    expected: 'Check whether the stone changes appearance to show it is carried.',
+  };
+  const reduced = leg.expected.peers.length < previous.peers.length;
+  return {
+    why: reduced ? 'At the projected landing, the target runs out of positions it can retreat to.'
+      : previous.held ? 'The next passage has room for both the controlled piece and the stone it is carrying.'
+        : `The planned approach accounts for the target’s retreat and the positions of the stones. The route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.`,
+    expected: `Check for the piece at ${location(leg.expected.actor)}. ${reduced ? 'Count the targets still visible after contact.'
+      : previous.held ? 'Compare the position of the carried stone and the reply of the target.' : 'Compare the positions of the remaining targets.'}`,
+  };
+}
+
+function observeLastContact(current: PursuitState, expected: PursuitState, size: number, frames: readonly NativeRows[],
+  matches: (rows: NativeRows) => boolean) {
+  if (current.peers.length !== 1 || expected.peers.length !== 0 || !same(current.peers[0]!, expected.actor)) return;
+  const bounds = encloseReturnRegions(box(current.actor, size), [box(expected.actor, size)]);
+  const proof = observedCompletionFrame(frames, bounds, matches);
+  return proof ? { events: [], resolutionCompletion: proof,
+    reviewEvidence: 'The winning animation shows the controlled piece on the last tracked target’s tile, with that target gone.' } : undefined;
+}
 
 function permutations(directions: readonly Direction[]): Direction[][] {
   if (!directions.length) return [[]];
@@ -298,7 +339,8 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
             const id = 'gripped-pursuit:' + need.id;
             return { status: 'proposed', kind: family, actions, grip: { local, observed: observed.state, legs }, needId: need.id,
               binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-              steps: actions.map((action, index) => ({ action, expected_after: legs[index]!.expected })),
+              steps: actions.map((action, index) => ({ action, expected_after: legs[index]!.expected,
+                resolutionExplanation: explainGripStep(legs[index - 1]?.expected ?? observed.state, legs[index]!, legs.length - index) })),
               sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
                 edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
               sicSituationCard: { strategy, need: 'Reach the fleeing sprite using the available space', situation, evidence, agenda: [], mode,
@@ -339,7 +381,8 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
             const id = `pursuit:${need.id}`;
             return { status: 'proposed', kind: family, actions,
               crowd: { local, current: observed, move: planned, obstacle: inherited.roles.obstacle }, needId: need.id,
-              binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, expected_after: planned.expected }],
+              binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, expected_after: planned.expected,
+                resolutionExplanation: explainChase(observed, planned.expected, planned.contactIn, local.verified) }],
               sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
                 edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
               sicSituationCard: { strategy, need: 'Reach the remaining moving sprites', situation, evidence, agenda: [], mode,
@@ -437,7 +480,15 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         status: 'proposed', kind: family, at, plan, local, needId: need.id,
         ...(walk ? { walk, obstacle } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: actions.map((action, index) => ({ action, expected_after: walk?.[index]?.predicted ?? plan.target })),
+        steps: actions.map((action, index) => {
+          const attempted = walk?.[index]?.plan ?? plan;
+          const why = attempted.condition === 'contact' ? 'The measured direction can reach the tile the tracked target currently occupies.'
+            : attempted.condition === 'route' ? 'This command previously moved the controlled piece and the target from these positions. Reuse that observed result.'
+              : 'The target has room to retreat. This move tests which of its possible reactions occurs for the current positions.';
+          const expected = attempted.condition === 'contact' ? 'Check whether contact removes the target or it retreats again.'
+            : `Check for the controlled piece at ${location(attempted.target.actor)} and the target at ${location(attempted.target.peer)}.`;
+          return { action, expected_after: walk?.[index]?.predicted ?? plan.target, resolutionExplanation: { why, expected } };
+        }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -504,7 +555,7 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
       const matched = !!actual && same(actual.actor, expected.actor) && same(actual.peer, expected.peer);
       return { matched, seal_prefix: true, reason: matched ? 'both_sprite_positions_confirmed' : 'sprite_response_diverged_replan' };
     },
-    record(before, after, _action, first, second, proposal, index) {
+    record(before, after, _action, first, second, proposal, index, frames) {
       observeResponse(before,after,_action,first,second);
       if(proposal.sampled){
         const t=proposal.sampled,k=[t.actor,t.peer,t.from,t.target,t.input].join('/');
@@ -518,6 +569,13 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
           witness = { ...witness, epoch: after.level_epoch, score: after.levels_completed, roles: { actor, peer, obstacle },
             refs: [...local.refs.slice(-4), after.observation_ref] };
         }
+        if (after.levels_completed > before.levels_completed) {
+          const proof = observeLastContact(legs[index - 1]?.expected ?? observed, step.expected, local.terrain.size, frames ?? [], rows => {
+            const returned = readGripState(rows, local.terrain, local.heldInk);
+            return !!returned && gripStateMatches(returned.state, step.expected);
+          });
+          if (proof) return proof;
+        }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const actual = readGripState(second, local.terrain, local.heldInk);
         const matched = !!actual && gripStateMatches(actual.state, step.expected);
@@ -526,8 +584,10 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
           plan: matched ? legs.slice(index + 1) : [], blocked: !actual,
           refs: [...local.refs.slice(-4), after.observation_ref],
           rejected: matched ? local.rejected : [...local.rejected.slice(-31), gripTrialKey(legs[index - 1]?.expected ?? observed, step.input)] };
-        return { events: [], ...(matched && step.input === 'ACTION5' ? { reviewEvidence: step.expected.held
-          ? 'The adjacent stone entered the carried state at the measured offset.' : 'The stone returned to its free state at the intended cell.' } : {}) };
+        return { events: [], reviewEvidence: !matched ? 'The return differed from the predicted positions of the pieces or the carried stone.'
+          : step.input === 'ACTION5' ? step.expected.held
+            ? 'The adjacent stone entered the carried state at the measured offset.' : 'The stone returned to its free state at the intended cell.'
+            : 'The moving pieces and any carried stone reached the projected positions.' };
       }
       if (proposal.crowd) {
         const { local, current, move, obstacle } = proposal.crowd;
@@ -536,12 +596,21 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
           witness = { ...witness, epoch: after.level_epoch, score: after.levels_completed,
             refs: [...local.refs.slice(-4), after.observation_ref] };
         }
+        if (after.levels_completed > before.levels_completed) {
+          const proof = observeLastContact(current, move.expected, local.layout.size, frames ?? [], rows => {
+            const returned = readPursuitState(rows, local.layout, obstacle);
+            return !!returned && pursuitStateKey(returned) === pursuitStateKey(move.expected);
+          });
+          if (proof) return proof;
+        }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const actual = readPursuitState(second, local.layout, obstacle);
         const verified = !!actual && pursuitStateKey(actual) === pursuitStateKey(move.expected);
         const rejected = verified ? local.rejected : [...local.rejected.slice(-31), pursuitTrialKey(current, move.input)];
         pursuit = { ...local, verified, rejected, blocked: !actual, refs: [...local.refs.slice(-4), after.observation_ref] };
-        return { events: [], ...(actual && actual.peers.length < current.peers.length ? { reviewEvidence: 'One tracked sprite disappeared on contact' } : {}) };
+        return { events: [], reviewEvidence: actual && actual.peers.length < current.peers.length ? 'A tracked target disappeared on contact.'
+          : verified ? 'The piece, the targets and the stones took the projected positions.'
+            : 'The response differed from the forecast. The next plan uses the returned positions.' };
       }
       const leg = proposal.walk?.[index], at = leg?.from ?? proposal.at, plan = leg?.plan ?? proposal.plan;
       const local = index > 0 ? memory ?? proposal.local : proposal.local;
@@ -551,6 +620,13 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         && same(shift(at.actor, direction, local.layout.pitch), at.peer)) {
         witness = { epoch: after.level_epoch, score: after.levels_completed, roles: trained.roles, order: trained.orders[0]!,
           refs: [...new Set([trained.pushRef, ...local.refs.slice(-2), after.observation_ref])] };
+      }
+      if (after.levels_completed > before.levels_completed && same(shift(at.actor, direction, local.layout.pitch), at.peer)) {
+        const { size, actor } = local.layout;
+        const mask: NativePoint[] = Array.from({ length: size * size }, (_, i) => [i % size, Math.floor(i / size)]);
+        const proof = observedPatternArrival(first, frames ?? [], { source: box(at.actor, size), destination: box(at.peer, size), mask, ink: actor });
+        if (proof) return { events: [], resolutionCompletion: proof,
+          reviewEvidence: 'The winning animation shows the controlled piece take the last tracked target’s tile.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       calibration = fitReactiveReturns(local, direction, first, second, after.observation_ref, trained);

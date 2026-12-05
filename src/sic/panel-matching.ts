@@ -1,7 +1,9 @@
 import { measurePanelService, panelServiceProjection, remotePanelServiceChoices, type PanelLattice, type RemotePanelServiceChoice } from '../logos-engine/v6-panel-service-observation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { bestLocalActivity } from './observed-panel-services.ts';
 import type { NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { matchesServiceChain, prepareServiceChain, type ChainReturn, type Panel, type Pattern, type Scene } from './panel-service-chain.ts';
@@ -319,12 +321,36 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         : matched ? 'panel_selection_observed' : 'measure_panel_return';
       return { matched, seal_prefix: true, reason };
     },
-    record(before, after, _command, _first, second, proposal) {
+    record(before, after, command, first, second, proposal, _index, frames) {
       if (after.levels_completed > before.levels_completed) {
         retained = { completed: after.levels_completed, symbols: proposal.symbols, proof: after.observation_ref,
           ...(proposal.local.transport ? { transport: proposal.local.transport } : {}),
           ...(proposal.local.transportProof ? { transportProof: proposal.local.transportProof } : {}),
           ...(proposal.local.lattices ? { lattices: proposal.local.lattices } : {}) };
+        if (command.action_ref === 'ACTION5') {
+          const { local, symbols, workshopAction, chainReturn, deliveries, outputs } = proposal;
+          const scene = measurePanelService(first, symbols, local.lattices, !!workshopAction) as Scene | null;
+          if (scene?.panels.length) {
+            const bounds = encloseReturnRegions(scene.panels[0]!.bbox, scene.panels.flatMap(panel => [panel.bbox, panel.room]));
+            const matches = workshopAction ? (rows: NativeRows) => observedWorkshop(proposal, rows)
+              : chainReturn ? (rows: NativeRows) => observedChain(proposal, rows)
+                : deliveries?.length || outputs?.length ? (rows: NativeRows) => observedApplication(proposal, rows) : null;
+            const witness = matches && !matches(first) && observedCompletionFrame(frames ?? [], bounds, matches);
+            if (witness) return { events: [], resolutionCompletion: witness, reviewEvidence: workshopAction
+              ? 'The winning animation shows the predicted material counts, worker positions and ready stations.'
+              : chainReturn ? 'The winning animation shows the predicted room stock and worker positions.'
+                : deliveries ? 'The winning animation shows the planned materials reaching their matching rooms.'
+                  : 'The winning animation shows each panel with its predicted material after the joint action.' };
+            const selected = scene.panels.every(panel => bestLocalActivity(panel)?.control?.outline === panel.selection_color);
+            if (workshopAction || chainReturn || deliveries?.length || selected) {
+              const reviewEvidence = workshopAction
+                ? 'The board shows the selected jobs and stock just before the joint turn.'
+                : chainReturn || deliveries?.length ? 'The board shows the settings for the planned transfers just before the joint turn.'
+                  : 'Before the joint turn, one selected activity in each panel matched the current material.';
+              return { events: [], resolutionCompletion: { frameIndex: null, bounds }, reviewEvidence };
+            }
+          }
+        }
         return { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };

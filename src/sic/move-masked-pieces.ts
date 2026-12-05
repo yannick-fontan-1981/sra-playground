@@ -1,8 +1,10 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { SELECTED_RIGID_DIRECTIONS, selectedRigidMoved, selectedRigidPoint, selectedRigidPoses, selectedRigidScene } from '../logos-engine/v6-selected-rigid-geometry.ts';
 import { selectedRigidRoute, SELECTED_RIGID_SOURCE_LIMITS, SelectedRigidIncomplete } from '../logos-engine/v6-selected-rigid-search.ts';
 import type { SelectedRigidPoses, SelectedRigidRouteStep, SelectedRigidScene } from '../logos-engine/v6-selected-rigid-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -46,6 +48,29 @@ function partiallyInserted(scene: SelectedRigidScene): boolean {
   if (!target) return false;
   const entered = target.mask.filter(([, y]) => y + target.position[1] >= scene.geometry.size[1]).length;
   return entered > 0 && entered < target.mask.length;
+}
+
+function explainRigidStep(scene: SelectedRigidScene, choice: Choice, stepIndex: number) {
+  const [index, , predicted] = choice.route[stepIndex]!;
+  const target = scene.bodies[index]!.key === scene.receptacle.key;
+  const purpose = target ? 'move the piece that fits the marked opening' : 'make space for the piece that fits the marked opening';
+  if (choice.kind === 'select') return {
+    why: `The next part of the route needs to ${purpose}. Select the piece that must move first.`,
+    expected: 'Look for a change in selection. The next directional test checks which piece receives the command.',
+  };
+  if (choice.kind === 'probe') {
+    const distinct = new Set(choice.variants.map(variant => JSON.stringify(variant.poses))).size;
+    return {
+      why: `The remaining control hypotheses predict ${distinct} different positions after this command. Testing it can distinguish those hypotheses.`,
+      expected: 'Compare the returned position of each piece to retain only compatible control hypotheses.',
+    };
+  }
+  const [x, y] = predicted[index]!, remaining = choice.route.length - stepIndex;
+  return {
+    why: `This is the next step to ${purpose}. The planned route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.`,
+    expected: y >= scene.geometry.size[1] ? 'Check whether the piece clears the opening and the game advances.'
+      : `Check the full outline of the moved piece at row ${y + 1}, column ${x + 1} and the other pieces at their earlier positions.`,
+  };
 }
 
 async function choose(local: State, routeTimeBoundMs: number, execution?: NativeExecution): Promise<Choice | null> {
@@ -203,7 +228,7 @@ export function createSicMoveMaskedPieces(id = moveMaskedPiecesId): NativeFamily
         ...(walk.length > 1 ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: choice.kind === 'move' ? walk[index]?.prediction ?? next[2] : null,
-          ...(witness ? { point_binding: witness } : {}) })),
+          ...(witness ? { point_binding: witness } : {}), resolutionExplanation: explainRigidStep(scene, choice, index) })),
         sicSituationCard: { strategy: selected.id, need: 'Clear a route for the piece that fits the opening', situation, evidence, agenda: entries, mode,
           triggerCard: card, focus: boxFor(scene, focus.position, focus.mask), target: boxFor(scene, goal.position, goal.mask),
           destination: boxFor(scene, next[2][choice.index]!, focus.mask), compatibleControls: local.models.length },
@@ -234,11 +259,23 @@ export function createSicMoveMaskedPieces(id = moveMaskedPiecesId): NativeFamily
       return { matched: !!compatible, seal_prefix: !compatible || index + 1 >= proposal.actions.length, reason: compatible
         ? partiallyInserted(scene) ? 'observed_partial_insertion' : 'compatible_full_mask_return' : 'full_mask_projection_contradicted' };
     },
-    record(before, after, action, _first, second, proposal, index) {
+    record(before, after, action, first, second, proposal, index, frames) {
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const choice = forLeg(proposal, index, local.models);
       if (after.levels_completed > before.levels_completed && choice.kind === 'move' && local.models.length === 1) {
         transfer = { epoch: before.level_epoch, models: local.models, evidence: [...local.refs.slice(-4), after.observation_ref] };
+        const { scene } = local, body = scene.bodies[choice.index]!, target = scene.receptacle;
+        const predicted = choice.route[0]?.[2], landing = predicted?.[choice.index];
+        if (body.key === target.key && predicted && landing && same(landing, target.position) && !same(body.position, landing)) {
+          const bounds = encloseReturnRegions(boxFor(scene, body.position, body.mask), [boxFor(scene, target.position, target.mask)]);
+          const matches = (rows: NativeRows) => {
+            const observed = selectedRigidScene(rows, scene, measurement);
+            return !!observed && samePoses(selectedRigidPoses(observed), predicted);
+          };
+          const witness = !matches(first) && observedCompletionFrame(frames ?? [], bounds, matches);
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows the whole piece at the matching opening, with the other pieces in their predicted positions.' };
+        }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const scene = selectedRigidScene(second, local.scene, measurement);
@@ -274,9 +311,12 @@ export function createSicMoveMaskedPieces(id = moveMaskedPiecesId): NativeFamily
       state = { ...local, scene, active, models,
         route: active === null ? null : stationary ? choice.route : advanced ? choice.route.slice(1) : null,
         refs: [...local.refs.slice(-4), after.observation_ref] };
-      return { events: [], ...(!stationary && partiallyInserted(scene) ? {
-        reviewEvidence: 'The observed full mask still spans the board and the entrance, with no level advancement.',
-      } : {}) };
+      const reviewEvidence = !stationary && partiallyInserted(scene)
+        ? 'The piece still spans the board and the entrance. The level continues.'
+        : choice.kind === 'probe' && models.length > 0 && models.length < local.models.length && models.every(model => local.models.includes(model))
+          ? `The return narrowed the compatible control maps from ${local.models.length} to ${models.length}.`
+          : choice.kind === 'move' && advanced ? 'The full piece outline reached the projected position.' : undefined;
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state, transfer }),
     restore(value: NativeRecord) {
