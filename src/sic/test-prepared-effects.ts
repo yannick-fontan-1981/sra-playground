@@ -199,6 +199,17 @@ const comparisonFindings: Readonly<Record<string, import('../logos-engine/v6-nat
   control_replicated: { verdict: 'supported', observed: 'The command on its own reproduced its earlier effect.' },
 };
 
+const localComparisonFindings: Readonly<Record<string, import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding']>> = {
+  local_capacity_control_matched: { verdict: 'supported', observed: 'Without preparation, the comparison site showed a different response from the one predicted for the prepared board.' },
+  local_capacity_control_refuted: { verdict: 'refuted', observed: 'The predicted response also appeared without preparation.' },
+  local_capacity_prepare_matched: { verdict: 'supported', observed: 'The preparation reproduced the measured local change at the first site.' },
+  local_capacity_prepare_refuted: { verdict: 'refuted', observed: 'The preparation failed to reproduce the measured local change at the first site.' },
+  local_capacity_test_matched: { verdict: 'supported', observed: 'After preparation, the second site matched the predicted response. Its earlier unprepared return differed.' },
+  local_capacity_test_refuted: { verdict: 'refuted', observed: 'The second site failed to show the projected prepared response.' },
+  local_capacity_use_matched: { verdict: 'supported', observed: 'The third site reproduced the effect seen after the same sequence of local changes.' },
+  local_capacity_use_refuted: { verdict: 'refuted', observed: 'The third site differed from the response seen after the earlier preparation.' },
+};
+
 const labels: Record<Experiment['phase'], string> = {
   investigateContactFrontier: 'Test a contact that could change access to a visible destination',
   composeObservedTransport:'Test whether repositioning a piece makes both marked sites reachable',
@@ -761,7 +772,9 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const trial=p.walkingSeries||p.spatialSeries?preparedExperimentAt(p.experiment,index,b):p.experiment;
       const outcome = acquire(b, a, c, r, n, trial);
       const proof = m.contactFrontier?.deadlock;
-      const finding = outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined;
+      const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
+        && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
+      const finding = localFinding ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
       const route = trial.contactProject?.project;
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
       const completion = reached ?? (a.levels_completed > b.levels_completed ? observeSharedTrialCompletion(b, c, r, frames) : undefined);
@@ -769,7 +782,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
-          : relationReturn ? { reviewEvidence: relationReturn } : {}),
+          : relationReturn || localFinding ? { reviewEvidence: relationReturn ?? localFinding?.observed } : {}),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
