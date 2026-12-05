@@ -44,6 +44,7 @@ const criteria = {
   evidence: 'Lien visible vers une preuve pertinente',
   test: 'Effet attendu et retour expliqué',
   continuity: 'Lien entre étapes, changements de plan et fin',
+  completion: 'Condition de victoire reliée à un retour observable',
   alternatives: 'Alternatives et incertitude visibles quand elles sont disponibles',
   vocabulary: 'Vocabulaire clair, ancré et proportionné aux preuves',
   recovery: 'Contradictions et récupérations expliquées',
@@ -61,7 +62,8 @@ const issues = {
   groupedNonconsecutive: 'Regroupement de retours non consécutifs qui gomme les étapes intercalées',
   lexicalUnqualified: 'Nom de rôle ou de décor employé sans indice visible sur son origine',
   opaque: 'Statut technique ou nom interne visible sans explication',
-  terminalGap: 'Dernière action sans lien explicite entre son effet et le critère de victoire',
+  terminalGap: 'Victoire officielle sans retour qui explique sa condition',
+  finishClaimWithoutBoard: 'Effet gagnant décrit sans image de fin associée à cette mesure',
   unpublishedAlternatives: 'Alternatives publiées côté moteur sans comparaison visible dans le résumé',
 };
 
@@ -106,7 +108,12 @@ function rate(level) {
     }
   }
   const done = rows.findLast(row => row.completed);
-  if (done && !done.completionWitness && vague.test(done.result ?? '') && !(done.expected && done.why)) issue('terminalGap', done);
+  const finishingEvidence = !done ? null : done.completionWitness ? 'board'
+    : done.recordedEffect && !vague.test(done.result ?? '') ? 'described' : 'official';
+  if (finishingEvidence === 'official') issue('terminalGap', done);
+  if (finishingEvidence === 'described') issue('finishClaimWithoutBoard', done);
+  const plannedOfficialFinish = finishingEvidence === 'official' && Boolean(done.expected && done.why);
+  const completion = finishingEvidence === null ? null : finishingEvidence === 'board' ? 5 : finishingEvidence === 'described' ? 2.5 : 0;
 
   const objectiveClarity = row => {
     const title = row.title ?? '';
@@ -133,9 +140,10 @@ function rate(level) {
   })));
   const eventCount = negative.length + recoveries.length;
   const recoveryScore = eventCount ? onFive(1 - problems.missingRevision.count / eventCount) : null;
-  const notes = { objective, rationale, evidence, test, continuity, alternatives, vocabulary, recovery: recoveryScore };
+  const notes = { objective, rationale, evidence, test, continuity, completion, alternatives, vocabulary, recovery: recoveryScore };
   return { level: level.level, won: level.won, actions: level.actions, auditable: true, rows: rows.length, heads: heads.length,
     choicePoints: use.length, priorChoicePoints: use.filter(row => row.prior.length).length,
+    finishingEvidence, plannedOfficialFinish,
     summary: audit.summary, lexicon: audit.lexicon, recoveries, scores: notes,
     issues: Object.fromEntries(Object.entries(problems).filter(([, item]) => item.count)) };
 }
@@ -184,6 +192,13 @@ const summary = {
   integrity,
   counts: Object.fromEntries(Object.keys(issues).map(kind => [kind, rounds.reduce((sum, game) => sum + (game.flaws[kind]?.count ?? 0), 0)])),
 };
+const reviewedLevels = rounds.flatMap(game => game.levelResults);
+summary.finishingEvidence = {
+  board: reviewedLevels.filter(level => level.finishingEvidence === 'board').length,
+  described: reviewedLevels.filter(level => level.finishingEvidence === 'described').length,
+  official: summary.counts.terminalGap,
+  officialWithExpectedEffect: reviewedLevels.filter(level => level.plannedOfficialFinish).length,
+};
 
 mkdirSync(output, { recursive: true });
 const save = (file, contents) => writeFileSync(join(output, file), contents);
@@ -211,6 +226,8 @@ const md = [
     + ' raisons affichées et ' + summary.checkedReturns + ' retours vérifiés dans la synthèse.',
   '',
   'Les notes sur 5 appliquent la même grille aux décisions et aux phases visibles. Un score vide signifie que le critère est non applicable ou sans données. Un jeu arrêté peut avoir un bon résumé du parcours effectivement joué.',
+  '',
+  'Les fins reçoivent 5 pour une image associée à une mesure, 2,5 pour un effet décrit sans cette image et 0 quand le résumé établit seulement la progression officielle. Une prévision écrite avant le geste reste comptée parmi les fins au verdict officiel si aucun retour ne la confirme.',
   '',
   '## Définition des critères',
   '',
