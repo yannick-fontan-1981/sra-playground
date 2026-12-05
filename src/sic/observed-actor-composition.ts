@@ -1895,27 +1895,32 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   return { purpose, why, expected: expected.join(' ') };
 }
 
-function describeActorStep(o: NativeObservation, offer: Offer, step: Step, h: History) {
+function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index: number, h: History) {
   const actor = appearance(o, step.select ?? step.actor);
-  if (offer.resumedApproach && step === offer.steps[0]) {
-    const objective = offer.resumedApproach.approach.kind === 'contact' ? 'contact test' : 'transfer alignment';
-    const count = offer.steps.length;
+  const landing = step.to === undefined ? undefined : boardSquare(step.to);
+  const target = offer.target === undefined ? undefined : boardSquare(offer.target);
+  const routeLength = offer.steps.length - index;
+  const commandsLeft = `${routeLength} ${routeLength === 1 ? 'command' : 'commands'}`;
+  if (offer.resumedApproach && index === 0) {
+    const interrupted = offer.resumedApproach;
+    const objective = interrupted.approach.kind === 'contact' ? 'contact test' : 'transfer alignment';
     return {
-      why: `The updated board still gives SIC a route to the same ${objective} in ${count} ${count === 1 ? 'command' : 'commands'}, within the steps left in the earlier plan.`,
-      expected: step.to ? `The ${actor} should reach the next square shown on the updated route.`
+      why: `The updated route can still reach the same ${objective}${target ? ` at ${target}` : ''} in ${commandsLeft}. The earlier plan had ${interrupted.remaining} commands left when the square at ${boardSquare(interrupted.landing)} changed appearance.`,
+      expected: step.select !== undefined ? `Look for the selection mark on the ${actor}.`
+        : landing ? `Check that the ${actor} reaches ${landing} on the updated route.`
         : 'Check the selected piece and the target after applying the command from the verified position.',
-      revision: { observationRef: offer.resumedApproach.evidence, explanation: 'The next square changed appearance during the earlier route.' },
+      revision: { observationRef: interrupted.evidence, explanation: `The expected square at ${boardSquare(interrupted.landing)} changed appearance.` },
     };
   }
-  if (offer.alternativeTo && step === offer.steps[0]) {
+  if (offer.alternativeTo && index === 0) {
     const interrupted = offer.alternativeTo.approach.kind === 'contact' ? 'contact test' : 'transfer alignment';
     const nextTest = offer.approach?.kind === 'contact' ? 'This route prepares a contact with the object.'
       : offer.approach?.kind === 'alignment' ? 'This route prepares a test of a possible transfer.'
         : 'SIC now takes a different reachable route or tests another command.';
     return {
-      why: `From this same board, the previous route toward a ${interrupted} stopped when its next square changed. ${nextTest}`,
+      why: `From this same board, the previous route toward a ${interrupted} stopped when the square at ${boardSquare(offer.alternativeTo.landing)} changed appearance. ${nextTest}${target ? ` The new target is at ${target}.` : ''}`,
       expected: step.select !== undefined ? `Look for the selection mark on the ${actor}.`
-        : step.to ? `Check whether the ${actor} reaches the next square on this route.`
+        : landing ? `Check whether the ${actor} reaches ${landing} on this route.`
           : 'Compare the selected piece and the nearby objects with their positions before the test.',
       revision: { observationRef: offer.alternativeTo.evidence, explanation: 'The new plan takes a different sequence of commands before the unverified step.' },
     };
@@ -1980,19 +1985,25 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, h: Hi
     why: 'SIC can reach the marked control and change what occupies it. This tests a possible link with a blocked route.',
     expected: 'Check which piece holds the mark and whether a passage changes.',
   };
-  if (offer.kind === 'bring_actor_to_unoccupied_destination' || offer.destinations?.length) return {
-    why: 'A marked destination is still empty. This piece has a route toward a mark using directions that already worked.',
-    expected: 'The ' + actor + ' should take the next step toward the mark while any already positioned pieces stay put.',
-  };
+  if (offer.kind === 'bring_actor_to_unoccupied_destination' || offer.destinations?.length) {
+    const endpoint = offer.steps.at(-1)?.to;
+    const mark = endpoint && (offer.kind === 'bring_actor_to_unoccupied_destination' || offer.destinations?.includes(endpoint))
+      ? ` at ${boardSquare(endpoint)}` : '';
+    return {
+      why: `A marked destination${mark} is still empty. Earlier movement tests provide a route with ${commandsLeft} remaining.`,
+      expected: `Check the ${actor}${landing ? ` at ${landing}` : ' on the route to the mark'} and check that the pieces already in position stay there.`,
+    };
+  }
   if (offer.kind === 'verify_visible_transport_destination') return {
     why: 'A visible pattern marks a possible landing square. SIC can try the transfer from this position and check whether the piece actually arrives there.',
     expected: `Compare the ${actor}’s actual position with the indicated landing square.`,
   };
-  if (step.to) return {
+  if (landing) return {
     why: (offer.exchangeScope ? 'The command already produced a distant exchange. This route changes where it is tested. '
-      : offer.contactContrast ? 'SIC gives an unmeasured contact priority because another available command already produced a distant exchange. ' : '')
-      + 'A movement SIC has already observed gives this piece a route to the next interaction.',
-    expected: 'The ' + actor + ' should reach the next square on that route.',
+      : offer.contactContrast ? `A command already moved two distant patterns. Testing the nearby object${target ? ` at ${target}` : ''} can reveal a separate interaction. ` : '')
+      + `The measured route next reaches ${landing}${target && !offer.contactContrast ? ` on the way to ${target}` : ''}. It has ${commandsLeft} remaining.`,
+    expected: `Check the ${actor} at ${landing} before continuing to the interaction.`,
+    ...(offer.exchangeScope || offer.contactContrast ? { evidence: [offer.exchangeScope ?? offer.contactContrast!] } : {}),
   };
   if (step.contact && offer.kind === 'test_observed_object_interaction') return {
     why: offer.exchangeScope
@@ -2170,7 +2181,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       :objectTest?'execute_contact_with_the_observed_instance_and_measure_its_return':'observe_the_predicted_actor_or_interaction'};
   const needId=sicNeedId(goal);
   const id='actor-composition:'+needId;
-  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map(step=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step,h) ?? null})),offer,
+  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map((step,index)=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step,index,h) ?? null})),offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
     question:{reason,hypothesis_refs:evidence},route_refs:evidence,
     compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],
