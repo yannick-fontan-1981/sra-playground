@@ -335,7 +335,8 @@ function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
   const bounds = raw.bounds as unknown as NativeBox;
   if (frameIndex === undefined || bounds[0] > bounds[2] || bounds[1] > bounds[3]) return;
   const effectOnly = frameIndex !== null && raw.effectOnly === true ? { effectOnly: true as const } : {};
-  if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds, ...effectOnly };
+  if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds, ...effectOnly,
+    ...(effectOnly.effectOnly && raw.settled === true ? { settled: true as const } : {}) };
   const beforeFrameIndex = natural(raw.beforeFrameIndex);
   if (frameIndex !== null && beforeFrameIndex !== null && beforeFrameIndex < frameIndex) return { frameIndex, beforeFrameIndex, bounds, ...effectOnly };
 }

@@ -1,5 +1,5 @@
-import type { NativeAnimationWitness, NativeBox, NativeCommand, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { cropReturn, encloseReturnRegions, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import type { NativeAnimationWitness, NativeBox, NativeCommand, NativeCompletionWitness, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn, describeMeasuredPatch, encloseReturnRegions, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { unchangedOutside } from './plan-step.ts';
@@ -57,10 +57,10 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
   const proof = cropObservedAnimation({ frameIndex, bounds: witness.bounds }, baseline, frames);
   if (!proof) return undefined;
   return {
-    ...proof, label: 'Completion animation',
-    ...(witness.effectOnly ? { caption: 'Visible reaction before the level changed' } : {}),
+    ...proof, label: witness.settled ? 'Final board' : 'Completion animation',
+    ...(witness.effectOnly ? { caption: witness.settled ? 'Visible response on the final board' : 'Visible reaction before the level changed' } : {}),
     beforeLabel: beforeFrameIndex === undefined ? 'Before the winning action' : 'Animation frame ' + (beforeFrameIndex + 1) + ' from the winning action',
-    afterLabel: 'Animation frame ' + (frameIndex + 1) + ' from the winning action',
+    afterLabel: witness.settled ? 'Board after the winning action' : 'Animation frame ' + (frameIndex + 1) + ' from the winning action',
   };
 }
 
@@ -318,6 +318,42 @@ export function observeFinalInputReaction(before: NativeRows, frames: readonly N
   const local = click && observeRepeatedLocalRecolor(before, old, click, palette);
   if (local) return local;
   return observePaletteExchange(before, old, palette) ?? observeWholeShapeRecolor(before, old, palette, click);
+}
+
+type PublicLevelState = Pick<NativeObservation, 'level_epoch' | 'levels_completed' | 'state'>;
+
+export function observeSettledWinningResponse(before: PublicLevelState, after: PublicLevelState,
+  first: NativeRows, settled: NativeRows, frames: readonly NativeRows[], command?: NativeCommand) {
+  if (after.state !== 'WIN' || after.levels_completed !== before.levels_completed + 1
+    || after.level_epoch !== before.level_epoch
+    || !first[0]?.length || firstSceneChange(first, [settled]) >= 0) return;
+  const frameIndex = frames.findIndex(frame => unchangedOutside(settled, frame, []));
+  if (frameIndex < 0) return;
+  const area = first.length * first[0]!.length;
+  const motion = measureComponentTranslations(first, settled, part => part.area > 1 && part.area * 4 < area)
+    .flatMap(translation => {
+      const direction = matchedCommandTranslation(command, translation.displacement);
+      return direction ? [{ ...translation, direction }] : [];
+    });
+  const moved = motion.length === 1 ? motion[0] : undefined;
+  if (moved) {
+    const masks = [moved.from.bbox, moved.to.bbox];
+    const outside = measureChangedRegions(first, settled, masks);
+    const pixels = Math.abs(moved.displacement[0] + moved.displacement[1]);
+    const extra = outside.totalPixels ? ` ${outside.totalPixels} ${outside.totalPixels === 1 ? 'pixel changed' : 'pixels changed'} outside its old and new positions.` : '';
+    return {
+      resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(moved.from.bbox, [moved.to.bbox]), effectOnly: true as const, settled: true as const },
+      reviewEvidence: `On the final board, a shape kept its outline and moved ${pixels} ${pixels === 1 ? 'pixel' : 'pixels'} ${moved.direction}.${extra} The exact winning condition remains open.`,
+    };
+  }
+  const regions = measureChangedRegions(first, settled);
+  if (!regions.totalPixels) return;
+  const visible = describeMeasuredPatch(previewChangedRegions(first, settled, regions));
+  if (!visible) return;
+  return {
+    resolutionCompletion: { frameIndex, bounds: regions.regions[0]!.box, effectOnly: true as const, settled: true as const },
+    reviewEvidence: `The final board stayed visible after the winning action. ${visible} The exact winning condition remains open.`,
+  };
 }
 
 /** Describe a visible event at an already verified score increase. A visual pattern alone cannot certify the winning rule. */

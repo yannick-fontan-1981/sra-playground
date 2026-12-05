@@ -66,6 +66,23 @@ export function previewChangedRegions(before: NativeRows, after: NativeRows,
   return { totalPixels: measured.totalPixels, regionCount: measured.regions.length, samples };
 }
 
+export function describeMeasuredPatch(changes: ReturnType<typeof previewChangedRegions>) {
+  const sample = changes.samples[0];
+  if (!sample) return undefined;
+  const [left, top, right, bottom] = sample.box;
+  const location = left === right && top === bottom ? `row ${top + 1}, column ${left + 1}`
+    : `between row ${top + 1}, column ${left + 1} and row ${bottom + 1}, column ${right + 1}`;
+  const shifts = sample.stride === 1 ? sample.before.flatMap((row, y) => row.flatMap((from, x) => {
+    const to = sample.after[y]?.[x];
+    return to === undefined || to === from ? [] : [`${from},${to}`];
+  })) : [];
+  const recolored = shifts.length === sample.pixels && new Set(shifts).size === 1;
+  const local = sample.pixels === 1 ? `One pixel changed at ${location}.`
+    : `A patch of ${sample.pixels} connected pixels ${recolored ? 'changed from one color to another' : 'changed'} ${location}.`;
+  const elsewhere = changes.regionCount - 1;
+  return elsewhere > 0 ? `${local} ${elsewhere} other ${elsewhere === 1 ? 'region changed' : 'regions changed'}.` : local;
+}
+
 export function changedReturnRegions(before: NativeRows, after: NativeRows, excluded: NativeBox, window?: NativeBox) {
   return previewChangedRegions(before, after, measureChangedRegions(before, after, [excluded], window));
 }
