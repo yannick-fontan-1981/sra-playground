@@ -125,13 +125,14 @@ function explainJointSlide(local: JointSlide, step: JointSlideStep, observedSeam
   const multiple = !!local.board.open, { moved, phaseChanges } = projectedSlideChange(local, step);
   const distance = step.distance + (step.distance === 1 ? ' command' : ' commands');
   const basis = local.refs.length > 1 ? 'Using the measured slide' : 'Using a provisional slide model';
+  const aim = multiple ? 'bring both pieces to their openings together' : 'approach the matching opening';
   const why = step.temporarilyVacatesSeat
     ? `One piece is already in its opening. The route moves it aside so the other piece can approach, then puts both in place within ${distance}.`
     : step.crossedSeam ? (observedSeam
-      ? 'An earlier animation shows this slide continuing across opposite edges. SIC can use that crossing to approach the opening.'
-      : 'The projected route uses a crossing between opposite edges. The next animation can test that crossing.')
+      ? `An earlier animation shows this slide continuing across opposite edges. SIC can use that crossing to ${aim}.`
+      : `The projected route crosses between opposite edges to ${aim}. The next animation can test that crossing.`)
     : !moved && phaseChanges
-      ? `The pieces can stay in place while the obstacle changes phase. The projected route needs ${distance}, including this one.`
+      ? `${multiple ? 'Both pieces' : 'The piece'} can stay in place while the obstacle changes phase. The projected route needs ${distance}, including this one.`
     : step.goal === 'contact'
       ? `${basis}, SIC found a way to contact the opening in ${distance}. It can test whether contact along the slide is sufficient.`
     : multiple ? `The projected route puts both pieces in compatible openings on the same return in ${distance}. This command starts that route.`
