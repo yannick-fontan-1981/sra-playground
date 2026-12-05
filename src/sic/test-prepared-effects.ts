@@ -58,15 +58,28 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
   if (!trial || trial.project.purpose !== 'reach_goal') return undefined;
   const step = trial.project.steps[index];
   if (!step) return undefined;
-  const firstPush = trial.project.steps.slice(index + 1).find(candidate => candidate.role && !candidate.passenger && !candidate.boundary);
-  if (step.role || !firstPush) return undefined;
+  if (step.passenger || step.boundary || step.op === trial.transform) return undefined;
+  const position = (cell: number) => `row ${Math.floor(cell / trial.width) + 1}, column ${cell % trial.width + 1}`;
+  if (step.role && step.placed !== undefined) return {
+    purpose: 'Push the movable piece to keep access to the marked destination',
+    why: `The route projects a push from ${position(step.from)}. Moving the object to ${position(step.placed)} makes the current object position available to the controlled piece.`,
+    expected: `Check the controlled piece at ${position(step.to)} and the moved object at ${position(step.placed)}.`,
+  };
+  if (step.role) return undefined;
+  const nextPush = trial.project.steps.findIndex((candidate, i) => i > index && candidate.role && !candidate.passenger && !candidate.boundary);
+  const firstPush = trial.project.steps[nextPush];
+  if (!firstPush) return {
+    purpose: 'Follow the measured route to the witnessed contact',
+    why: `This step advances toward the contact at ${position(trial.project.site)} along the projected walking route.`,
+    expected: `Check the controlled piece at ${position(step.to)} and look for an effect if it reaches the contact.`,
+  };
   const returning = trial.project.site === step.from;
   return {
     purpose: returning ? 'Approach the movable piece before returning to the witnessed contact' : 'Approach the stance needed to push the movable piece',
     why: (trial.priorContact ? 'An earlier level completed after a contact that SIC is trying to reproduce here. ' : '')
-      + (returning ? 'The projected route leaves this square to get into position for a push, then returns to this square.'
-        : 'The next push on the projected route requires approaching the movable piece from the correct side.'),
-    expected: 'Check that the controlled piece reaches its next square and the object to be pushed stays in place for this step.',
+      + (returning ? `The route leaves the contact temporarily to reach the pushing position at ${position(firstPush.from)}.`
+        : `The next push needs the controlled piece at ${position(firstPush.from)}, on the opposite side of the object from its projected displacement.`),
+    expected: `Check that the controlled piece reaches ${position(step.to)} and the object stays in place for this step.`,
   };
 }
 const pointLabel = (point: readonly number[]) => '(' + point.join(', ') + ')';
@@ -817,7 +830,9 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         ...(experiment.condition ? { conditional_placement: experiment.condition } : {}),
         ...(capability ? { capability_equation: capability } : {}),
         steps: series ? series.map((step, index) => ({ action: step.command, expected_after: step.to, resolutionExplanation: contactGoalExplanation(experiment, index) ?? {
-          why: 'This known movement brings the piece closer to the position required for the planned experiment.',
+          why: experiment.mechanism
+            ? `The next interaction with the movable part requires a prepared position. This is step ${index + 1} of the current ${series.length}-move approach.`
+            : `The selected experiment uses a specific stance. This measured move is step ${index + 1} toward the stance fixed by that plan.`,
           expected: 'The piece should reach the next square while the experiment’s other conditions stay in place.',
         } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
           resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment) ?? null }],
