@@ -7,7 +7,7 @@ type Subject = { palette: number; origin: NativePoint; scale: number; cards: Cat
 export type JointCatalogue = { epoch: number; lastRef: string; subjects: Subject[]; submitted: number[];
   step: number | null; tried: string[]; evidence: string[]; stopped: boolean };
 export type JointCatalogueAction = { kind: 'select' | 'move' | 'submit'; action: NativeCommand; palette: number; box: NativeBox;
-  card?: number; revealed?: number[] };
+  card?: number; preview?: { gain: number; shifts: number; revealed: number[]; direction: 'left' | 'right' } };
 export type JointCatalogueReturn = { local: JointCatalogue; reason: string; matched: boolean };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -164,8 +164,13 @@ export function chooseJointCatalogue(local: JointCatalogue, scene: SlottedCatalo
     }
   }
   if (!best) return null;
-  if (best.subject.palette !== scene.palette) return select(best.subject.palette);
-  return { kind: 'move', action: best.action, palette: scene.palette, box: footprint(best.subject), revealed: best.revealed };
+  const direction = sign(best.action) < 0 ? 'left' : 'right';
+  const preview = { gain: best.gain, shifts: best.depth, revealed: best.revealed, direction } as const;
+  if (best.subject.palette !== scene.palette) {
+    const selector = select(best.subject.palette);
+    return selector && { ...selector, preview };
+  }
+  return { kind: 'move', action: best.action, palette: scene.palette, box: footprint(best.subject), preview };
 }
 
 export function recordJointCatalogue(local: JointCatalogue, scene: SlottedCatalogue, returned: SlottedCatalogue | null,
