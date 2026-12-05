@@ -1,5 +1,7 @@
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 export { sicObservedCoverageDeadlock as observedCoverageDeadlock } from '../logos-engine/v6-native-types.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { readTravelCell, readTravelGrid, type ObservedTravel } from './observed-travel-frontier.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 
@@ -72,6 +74,28 @@ export function rememberCoverageWin(local: CoverageLearning | undefined, travel:
     || !hasObservedCoverage(local, travel, rows)) return;
   const exitPattern = stamp(readTravelCell(rows, travel.grid, at(local.layout.exit)));
   return { epoch, motion: local.motion, exitPattern, ref, ...(local.pressureLatch ? { pressureLatch: local.pressureLatch } : {}) };
+}
+
+export function observeCoverageCompletion(local: CoverageLearning | undefined, travel: ObservedTravel | undefined,
+  command: NativeCommand, before: NativeRows, frames: readonly NativeRows[]) {
+  const layout = local?.layout, body = local?.body, actor = travel?.actor, delta = travel?.moves[command.action_ref]?.delta;
+  if (!layout || !body || !actor || !travel || !delta || next(actor, delta) !== layout.exit
+    || !hasObservedCoverage(local, travel, before)) return undefined;
+  const { grid } = travel, { marks, exit } = layout;
+  const box = (cell: string): NativeBox => {
+    const [x, y] = at(cell);
+    return [x, y, x + grid.pitch - 1, y + grid.pitch - 1];
+  };
+  const boundary = firstSceneChange(before, frames);
+  const resolutionCompletion = observedCompletionFrame(boundary < 0 ? frames : frames.slice(0, boundary),
+    encloseReturnRegions(box(actor), [exit, ...marks].map(box)), frame => {
+      const { cells, pieces } = readTravelGrid(frame, grid);
+      if (pieces.length !== 1 || pieces[0] !== exit) return false;
+      const occupied = bodiesAt(cells, body, layout);
+      return marks.every(mark => occupied.includes(mark));
+    });
+  return resolutionCompletion ? { resolutionCompletion,
+    reviewEvidence: 'The animation shows the controlled piece reach the exit with a movable piece still on each pressure mark.' } : undefined;
 }
 
 function observePressureLatch(local: CoverageLearning, travel: ObservedTravel, returned: ObservedTravel,
