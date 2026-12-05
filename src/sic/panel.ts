@@ -10,7 +10,7 @@ import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } 
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
-import { recordedExplorationOutcome, type ResolutionLevel } from './resolution-summary.ts';
+import { isCompletionProof, recordedExplorationOutcome, type ResolutionLevel } from './resolution-summary.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
 import ls20ShapeExit from './ls20-review-evidence.json';
@@ -2660,7 +2660,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         [proof.afterLabel ?? `${proof.label} after action ${proof.action}`, proof.after],
       ], palette) : null;
       const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || phase.completed
-        && (proof.label === 'Completion animation' || proof.label === 'Submitted arrangement'));
+        && isCompletionProof(proof.label));
       if (dedicatedProof) {
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:observation`;
