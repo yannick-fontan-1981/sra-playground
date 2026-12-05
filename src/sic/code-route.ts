@@ -60,33 +60,99 @@ function describeEffect({ motion: [dx, dy], resize, turn, hue }: Pick<Effect, 'm
   const displacement = (steps: number, first: string, second: string) =>
     `${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'cell' : 'cells'} ${steps < 0 ? first : second}`;
   const along = [dx ? displacement(dx, 'left', 'right') : '', dy ? displacement(dy, 'up', 'down') : ''].filter(Boolean);
+  const rotation = turn === 1 ? 'turn a quarter-turn clockwise' : turn === 3 ? 'turn a quarter-turn counterclockwise'
+    : turn === 2 ? 'turn a half-turn' : '';
   return [along.length ? 'move ' + along.join(' and ') : '', resize ? resize > 0 ? 'grow' : 'shrink' : '',
-    turn ? 'turn' : '', hue === undefined ? '' : 'change color'].filter(Boolean).join(' and ') || 'hold its position';
+    rotation, hue === undefined ? '' : 'change color'].filter(Boolean).join(' and ') || 'hold its position';
+}
+
+const listPatterns = new Intl.ListFormat('en', { type: 'conjunction' });
+
+function switchPattern(word: string, switchCount: number) {
+  const bits = BigInt(word);
+  const on = Array.from({ length: switchCount }, (_, index) => index + 1).filter(index =>
+    (bits & (1n << BigInt(switchCount - index))) !== 0n);
+  if (!on.length) return 'all switches off';
+  return `${on.length === 1 ? 'switch' : 'switches'} ${listPatterns.format(on.map(String))} on`;
+}
+
+function unknownEffects(local: State, words: string[]) {
+  return words.filter(word => !Object.hasOwn(local.effects, word) && local.wait?.word !== word && !local.rejected.includes(word));
+}
+
+function distinctInstructions(words: CodeWord[]) {
+  return [...new Set(words.map(word => String(decodeCodeWord(word))))];
+}
+
+function projectedInstructionSequence(local: State, program: CodeWord[]) {
+  const stages: { effect: string; repeats: number }[] = [];
+  for (const word of program) {
+    const code = String(decodeCodeWord(word)), measured = local.effects[code];
+    const effect = measured ? describeEffect(measured) : local.wait?.word === code ? 'wait for one stage' : null;
+    if (!effect) return null;
+    const previous = stages.at(-1);
+    if (previous?.effect === effect) previous.repeats++;
+    else stages.push({ effect, repeats: 1 });
+  }
+  return stages.map(({ effect, repeats }) => repeats === 1 ? effect : `${effect} ${repeats} times`).join(', then ');
+}
+
+function programMeasurement(local: State, program: CodeWord[], evidence: string[],
+  demonstration?: { example: CodeExample; index: number; rows: NativeRows }) {
+  if (demonstration) {
+    const { example, index, rows } = demonstration;
+    const visible = codeBits(rows, local.scene, example.columns);
+    const words = visible ? distinctInstructions(visible) : [];
+    const unknown = unknownEffects(local, words);
+    const width = example.columns[0]!.length;
+    let identifies = 'Check what this separate control actually runs.';
+    if (unknown.length === 1) identifies = `Its instruction with ${switchPattern(unknown[0]!, width)} needs a measured effect.`;
+    if (unknown.length > 1) {
+      identifies = `It contains ${unknown.length} switch patterns whose effects are still open, including the one with ${switchPattern(unknown[0]!, width)}.`;
+    }
+    if (words.length === 1 && (Object.hasOwn(local.effects, words[0]!) || local.wait?.word === words[0])) {
+      identifies = `At rest it shows ${switchPattern(words[0]!, width)}, a pattern measured earlier. Check which instruction this separate control actually runs.`;
+    }
+    return {
+      purpose: `Run demonstrator ${index + 1} to measure its instructions`,
+      why: `Demonstrator ${index + 1} is the first untried example in the visible order. ${identifies} This test keeps the main program and piece available.`,
+      expected: 'Compare the example piece before and after each highlighted instruction. Check that the main piece and its switches stay fixed.',
+      evidence,
+    };
+  }
+  const unknown = unknownEffects(local, distinctInstructions(program));
+  const identifies = unknown.length === 1
+    ? `The effect of the instruction with ${switchPattern(unknown[0]!, local.scene.columns[0]!.length)} is still open.`
+    : unknown.length > 1 ? `The effects of ${unknown.length} switch patterns are still open.` : '';
+  return {
+    why: `SIC needs a measured sequence that reaches the target. Running the current program can reveal its effects without changing the switches. ${identifies}`.trim(),
+    expected: 'Track the piece while each instruction is highlighted. A stage can move it, change its shape or keep it in place.',
+    evidence,
+  };
 }
 
 function programExplanation(local: State, wanted: CodeWord[] | null, restart: NativePoint | undefined,
-  column: number, bit: number, example: CodeExample | undefined, evidence: string[]) {
-  if (example) return {
-    why: 'This separate demonstrator has an instruction that SIC has yet to check. Running it can identify an effect while preserving the main piece and its program.',
-    expected: 'Look for the example piece changing during the highlighted instruction. The main program and piece should keep their current state.', evidence,
-  };
+  column: number, bit: number, program: CodeWord[], evidence: string[],
+  demonstration?: { example: CodeExample; index: number; rows: NativeRows }) {
+  if (demonstration || !wanted) return programMeasurement(local, program, evidence, demonstration);
   const destination = restart ? 'the marked continuation tile' : local.scene.goalPose ? 'the receptacle with matching size, orientation and color' : 'the visible target';
   const timing = local.hazard ? ' The route also avoids the cells blocked at the measured stages.' : '';
-  if (wanted && column >= 0) {
+  if (column >= 0) {
     const word = String(decodeCodeWord(wanted[column]!));
     const effect = local.effects[word];
     const operation = effect ? describeEffect(effect) : local.wait?.word === word ? 'wait for one stage' : 'produce the measured effect';
     return { why: `Instruction ${column + 1} needs to ${operation} on the route to ${destination}. This edit moves its switch pattern toward that instruction.${timing}`,
       expected: `Switch ${bit + 1} from the top changes in instruction ${column + 1}. The other switches and the piece stay in place.`, evidence };
   }
-  if (wanted) return {
+  const sequence = projectedInstructionSequence(local, wanted);
+  const forecast = sequence ? `The piece should ${sequence}. ` : '';
+  const check = restart ? 'Check that it stays on the continuation tile after the run and that the program remains available.'
+    : `Check that it reaches ${destination} and the game records completion.`;
+  return {
     purpose: restart ? 'Run the program to the marked continuation tile' : 'Run the prepared route',
-    why: `The switches now encode the measured instructions that lead to ${destination}.${timing}`,
-    expected: restart ? 'Look for the piece on the continuation tile after the run ends, with the same program still available.'
-      : `Look for the final instruction to place the piece at ${destination} and check the game’s score.`, evidence,
+    why: `The switches now match the selected route. SIC runs it because the measured instructions predict a path to ${destination}.${timing}`,
+    expected: forecast + check, evidence,
   };
-  return { why: 'SIC still lacks a measured sequence that reaches the target. This configuration has not been run from the current position, so its highlighted stages can reveal what the instructions do.',
-    expected: 'Track the piece while each instruction is highlighted. A stage can move it, change its shape or keep it in place.', evidence };
 }
 
 function codePose(rows: NativeRows, scene: Scene): Pose | null {
@@ -283,7 +349,8 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       const addressed = editable ? scene.columns[column]![bit]! : example?.box ?? scene.button_box;
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence });
       const steps = [{ action: command, expected_after: edit, point_binding: pointBinding,
-        resolutionExplanation: programExplanation(local, wanted, restart, column, bit, example, evidence) }];
+        resolutionExplanation: programExplanation(local, wanted, restart, column, bit, program, evidence,
+          example ? { example, index: exampleIndex, rows } : undefined) }];
       const edits: ProgramLeg[] = [{ program, edit, run, ...(restart && !edit ? { restart } : {}) }];
       if (reuseEdit && edit && wanted) {
         let current = edit;
@@ -299,7 +366,7 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
           const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence });
           edits.push({ program: current, edit: next, run, ...(restart && !next ? { restart } : {}) });
           steps.push({ action: command, expected_after: next, point_binding: witness,
-            resolutionExplanation: programExplanation(local, wanted, restart, column, bit, undefined, evidence) });
+            resolutionExplanation: programExplanation(local, wanted, restart, column, bit, current, evidence) });
           actions.push(command);
           if (!next) break;
           current = next;
@@ -385,7 +452,8 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       const example = proposal.example === undefined ? undefined : local.scene.examples?.[proposal.example];
       const isolated = !example || realProgramUnchanged(proposal, second) && frames.every(frame => realProgramUnchanged(proposal, frame));
       const trace = example ? null : observedInstructions({ ...proposal, program: leg.program, local }, frames);
-      const observed = trace?.movements ?? (example && isolated ? readDemonstration(local.scene, example, frames) : []);
+      const demonstration = example && isolated ? readDemonstration(local.scene, example, frames) : [];
+      const observed = trace?.movements ?? demonstration;
       for (const { word, motion, resize, fromScale, turn, fromRotation, hue } of observed) {
         if (rejected.has(word)) continue;
         const previous = effects[word];
@@ -419,10 +487,28 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
           if (hazard) state.hazard = hazard;
         }
       }
+      if (example && !isolated) return { events: [],
+        reviewEvidence: 'The main program or piece changed during the demonstration. This return could not isolate the effect.' };
+      const lastStage = demonstration.at(-1);
+      if (example && lastStage) {
+        const effects = demonstration.map(effect => describeEffect(effect));
+        const description = effects.length > 1 && effects.every(effect => effect === effects[0])
+          ? `The example piece responds to ${effects.length} instructions in the same way. Each makes it ${effects[0]}.`
+          : `SIC observed the example piece ${effects.slice(0, 3).join(', then ')}.`;
+        const width = example.columns[0]!.length, resting = codeBits(first, local.scene, example.columns);
+        const changed = resting?.[lastStage.instruction - 1];
+        const shown = `Highlighted instruction ${lastStage.instruction} shows ${switchPattern(lastStage.word, width)}.`;
+        const difference = changed !== undefined && String(decodeCodeWord(changed)) !== lastStage.word
+          ? ` Before the run, the same column showed ${switchPattern(String(decodeCodeWord(changed)), width)}.` : '';
+        return { events: [],
+          reviewEvidence: `${shown}${difference} ${description}`,
+          resolutionAnimation: { frameIndex: lastStage.frameIndex, bounds: encloseReturnRegions(example.stage, example.columns.flat()) } };
+      }
+      if (example) return { events: [],
+        reviewEvidence: 'The example ran in isolation. The visible highlights and piece positions did not establish an instruction effect.' };
       const measured = observed.slice(0, 3).map(effect => describeEffect(effect));
       return { events: [], ...(completion ?? (retained ? { reviewEvidence: 'The program left the piece on the marked tile, which is now the next starting position.' }
-        : measured.length ? { reviewEvidence: example ? `The separate example shows its piece ${measured.join(', then ')}.`
-          : `SIC measured these instruction effects in order: ${measured.join(', then ')}.` }
+        : measured.length ? { reviewEvidence: `SIC measured these instruction effects in order: ${measured.join(', then ')}.` }
         : trace?.wait ? { reviewEvidence: 'The piece stayed in place through each highlighted stage.' } : {})) };
     },
     state: () => ({ state }),
