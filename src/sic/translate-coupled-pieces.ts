@@ -93,7 +93,14 @@ function explainTimedStep(route: PeriodicContactRoute, move: PeriodicContactMove
       : move.payloadContact !== undefined ? `The shaped piece should reach ${where(pose.payloads![move.payloadContact]!)}, its planned position.`
         : move.contact !== null ? `The contacted pusher should move to ${where(pose.sources[move.contact]!)}, clearing its prior position.`
           : `${shift ? `The piece should move ${shift} to ${where(pose.actor)}` : `The piece should ${pose.actor === before.actor ? 'stay at' : 'reach'} ${where(pose.actor)}`} as the moving edges advance.`;
-  if (distinctPeriodicStep(move)) return { why: `${reason}.`, expected };
+  if (distinctPeriodicStep(move)) {
+    const why = move.direction[0] === 'ACTION6' ? `The next leg starts from the piece at ${where(pose.actor)}. Give it the direction controls before moving.`
+      : move.carrierContact !== undefined ? 'This contact can reposition the other piece while keeping the current piece under control for the next move.'
+        : move.payloadContact !== undefined ? 'The shaped piece and its opening are lined up. This approach gives the controlled piece a way to move it into place.'
+          : move.contact !== null ? 'The pusher blocks its current stretch of the route. The projected contact sends it to the other side and clears that space.'
+            : 'The moving edge is projected to reach the piece at this point in its cycle. The plan uses that motion to advance the piece.';
+    return { why, expected };
+  }
   const next = nextPlanMilestone(path, index, distinctPeriodicStep);
   const turns = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
   const why = next?.step.direction[0] === 'ACTION6'
