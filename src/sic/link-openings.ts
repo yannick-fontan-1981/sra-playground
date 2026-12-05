@@ -52,6 +52,23 @@ const openingReturns: Record<string, string> = {
   load_holds_required_support: 'The deposited load remains on the plate as the sprite leaves to retrieve the next load.',
 };
 
+function openingReason(local: State, choice: Choice, exitStep: boolean) {
+  switch (choice.kind) {
+    case 'select': return 'The next placement needs one of the two symbols. This control selects which symbol the placement can test.';
+    case 'place': return 'A transfer needs the planned entrance and its partner. This click tests whether the selected symbol appears on the required surface.';
+    case 'take': return 'The load is within reach and the route needs it to occupy a support after the moving piece leaves.';
+    case 'drop': return 'The moving piece needs to leave the support. Putting the load here tests whether it can hold the passage open in its place.';
+    case 'settle': return 'The next move depends on where the piece lands. Let the current motion finish before choosing a new approach.';
+    case 'walk':
+      if (exitStep && local.stationed) return 'An earlier return showed the load holding the passage open. Leave it in place so the moving piece can test the route to the exit.';
+      if (exitStep && (local.crossed || (local.leg ?? 0) > 0)) return 'The observed crossing put the piece on this side of the layout. The outlined exit is the next target from here.';
+      if (exitStep) return 'The outlined exit is ahead on the part of the route now available. This move tests the next step toward it.';
+      if (local.held) return 'Move with the load attached so it remains available for the next support in the plan.';
+      return choice.direction ? `The highlighted target lies ${choice.direction < 0 ? 'to the left' : 'to the right'}. Moving toward it puts the next contact or landing within reach.`
+        : 'The next contact depends on where the moving piece can stand. This move tests the approach toward the highlighted target.';
+  }
+}
+
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
@@ -820,7 +837,7 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
       return {
         status: 'proposed', kind: family, local, choice, actor: controlled, needId: need.id, attempt,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: choice.target, resolutionExplanation: { why: choice.reason,
+        steps: [{ action, expected_after: choice.target, resolutionExplanation: { why: openingReason(local, choice, exitStep),
           expected: exitStep ? 'The moving piece should reach the outlined exit. Watch whether the level advances.' : openingExpectations[choice.kind] },
           ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

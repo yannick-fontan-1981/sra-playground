@@ -6,7 +6,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { searchCoverageRoute } from './coverage-route.ts';
-import { maximumCommittedActions } from './plan-step.ts';
+import { maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 
 export const pairedPassageId = 'sic_paired_passage';
@@ -40,6 +40,34 @@ const square = (p: Part) => width(p.bbox) === height(p.bbox);
 const solid = (p: Part) => square(p) && p.area === width(p.bbox) ** 2;
 const commonAxis = (a: NativePoint, b: NativePoint) => a[0] === b[0] || a[1] === b[1];
 const framePattern = (rows: NativeRows, [l, t, r, b]: NativeBox) => rows.slice(t + 1, b).flatMap(row => row.slice(l + 1, r)).join(',');
+const where = ([x, y]: NativePoint) => `(${x}, ${y})`;
+
+function explainPairedStep(scene: Scene, memory: Memory, route: Route, index: number) {
+  const step = route.steps[index]!, switching = route.switchTest;
+  const count = (n: number) => `${n} ${n === 1 ? 'move' : 'moves'}`;
+  if (step.crossing) {
+    const { from, to, pair } = step.crossing;
+    const visited = memory.rewrite ? pair.frames.every(frame => memory.rewrite!.visited.includes(key(frame.point)))
+      : memory.traversed.includes(pair.key);
+    return {
+      why: visited ? `An earlier crossing verified this pair. Reusing it gives access to ${switching ? 'the switch chosen for the next test' : 'the remaining route'}.`
+        : `The opening at ${where(from.point)} and its candidate partner at ${where(to.point)} share the same mark. This crossing tests that transfer.`,
+      expected: `Look for the moving square at the planned landing ${where(step.point)} and check whether the passage indicators change.`,
+    };
+  }
+  if (switching && same(step.point, switching)) return {
+    why: 'The search found no route through the remaining passages with the current pairing. This is the closest reachable switch still untested with these connections.',
+    expected: 'Check which openings become partners after the switch and which visits remain marked.',
+  };
+  const upcoming = nextPlanMilestone(route.steps, index, item => !!item.crossing || !!switching && same(item.point, switching));
+  const crossing = upcoming?.step.crossing;
+  const why = upcoming && crossing ? `The visible floor gives a route to the opening at ${where(crossing.from.point)}, with the crossing in ${count(upcoming.moves)}.`
+    : switching ? `The nearest untested switch can be reached in ${count(route.steps.length - index)}. Testing it can reveal a different way through the passages.`
+      : same(step.point, scene.goal.point) ? 'The confirmed visits allow a final move into the marked exit.'
+        : `The confirmed visits leave a route of ${count(route.steps.length - index)} to the exit while keeping the current connections.`;
+  return { why, expected: same(step.point, scene.goal.point) ? 'Check whether the square occupies the exit and the game advances.'
+    : `The moving square should advance one cell to ${where(step.point)}.` };
+}
 
 function readOutlet(rows: NativeRows, frame: Frame) {
   const [l, t, r, b] = frame.box;
@@ -480,14 +508,8 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
         status: 'proposed', kind: family, scene, route, memory, ...(known ? { known } : {}),
         needId: need.id, attempt: key(origin(scene.actor.bbox)) + '/' + action.action_ref,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: actions.map((action, index) => {
-          const leg = path[index]!;
-          const expected = leg.crossing ? 'The moving square should emerge past the matching opening. Check its landing and any indicators that change.'
-            : route.switchTest && same(leg.point, route.switchTest) ? 'Check whether this switch changes the links between the marked openings.'
-            : same(leg.point, scene.goal.point) ? 'The moving square should occupy the marked exit. Watch whether the level advances.'
-            : 'The moving square should advance one cell along the measured route.';
-          return { action, expected_after: leg.point, resolutionExplanation: { why: situation, expected } };
-        }),
+        steps: actions.map((action, index) => ({ action, expected_after: path[index]!.point,
+          resolutionExplanation: explainPairedStep(scene, memory, route, index) })),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: route.crossing ? 'Verify a paired passage' : 'Exit after using the passages',
