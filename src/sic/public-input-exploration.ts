@@ -72,6 +72,7 @@ import { canReachPanelMarker, confirmsPanelTranslation, containsBox, learnPanelD
   type PanelTerrain, type PanelTerrainStep, type PanelWalker, type TerrainProjection } from './panel-context-probe.ts';
 import { sameLandingPixels } from './plan-step.ts';
 import { measureReturningAnimation } from './observed-animation.ts';
+import { observeFinalInputReaction } from './completion-evidence.ts';
 import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool, measurePanelTransport, panelToolTranslation,
   panelTransportPose, unchangedPanelTransport } from './panel-mechanism-probe.ts';
 import { comparePanelSupportAccess } from './panel-access-comparison.ts';
@@ -1971,7 +1972,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const receiver = !earlierCompletion && !fallbackCompletion && fallback && scored && command.action_ref === 'ACTION5'
         && before.available_action_refs.includes('ACTION6') && frames.length >= 3 ? configuredScene(rows) : null;
       const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames) : undefined);
-      const completion = evidence ? { events: [], ...evidence } : fallbackCompletion;
+      const reaction = !evidence && !fallbackCompletion && scored ? observeFinalInputReaction(rows, frames, proposal.selectedBox) : undefined;
+      const completion = evidence ? { events: [], ...evidence } : fallbackCompletion ?? (reaction ? { events: [], ...reaction } : undefined);
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       enterEpoch(before.level_epoch);
       let accessAnimation: ReturnType<typeof observePushAccessAnimation>;
