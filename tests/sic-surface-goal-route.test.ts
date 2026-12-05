@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
-import { emptySurfaceMemory, planSurfacePrefix, rememberSurfaceStep, surfaceStepCurrent,
+import { emptySurfaceMemory, planSurfacePrefix, planSurfaceRoute, rememberSurfaceStep, surfaceStepCurrent,
   type SurfaceMemory, type SurfaceView } from '../src/sic/observed-surfaces.ts';
 import type { NativePoint } from '../src/logos-engine/v6-native-types.ts';
 
@@ -79,6 +79,21 @@ test('an entirely acquired route is preferred over a shorter candidate crossing'
   const prefix = planSurfacePrefix(memory, { floor: 'known', cell: [0, 0] }, 20, 16);
   assert.equal(prefix.length, 6); assert.ok(prefix.every(step => step.expected !== null));
   assert.equal(prefix[0]!.direction, 1);
+});
+
+test('the route reports the reachable crossing choices without turning a probe into a mapped link', () => {
+  const memory: SurfaceMemory = { ...emptySurfaceMemory(), floors: {
+    floor: { free: ['1,1', '3,1'], gates: { '0,1': 3, '2,1': 2 }, goal: null },
+  } };
+  const start = { floor: 'floor', cell: [1, 1] as NativePoint };
+  const neutral = planSurfaceRoute(memory, start, 12, 4);
+  assert.deepEqual(neutral.probe?.focus.cell, [0, 1]);
+  assert.deepEqual(neutral.probeChoice, { crossings: 2, tied: 2, preferred: 0, reversals: 0 });
+  const preferred = planSurfaceRoute(memory, start, 12, 4, true);
+  assert.deepEqual(preferred.probe?.focus.cell, [2, 1]);
+  assert.deepEqual(preferred.probeChoice, { crossings: 2, tied: 1, preferred: 1, reversals: 0 });
+  assert.equal(preferred.probe?.expected, null);
+  assert.deepEqual(memory.links, {});
 });
 
 test('the executable surface prefix respects both native and remaining limits', () => {

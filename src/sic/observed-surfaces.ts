@@ -13,7 +13,9 @@ export type SurfaceMemory = {
   floors: Record<string, Surface>; steps: Record<string, Address>; links: Record<string, Address>; blocked: string[];
 };
 export type SurfacePlan = { direction: Direction; expected: Address | null; focus: Address; kind: 'move' | 'linked' | 'probe' };
-export type SurfaceRoute = { steps: SurfacePlan[]; length: number; goal: boolean; probe?: SurfacePlan; preferred: boolean };
+type ProbeChoice = { crossings: number; tied: number; preferred: number; reversals: number };
+export type SurfaceRoute = { steps: SurfacePlan[]; length: number; goal: boolean; probe?: SurfacePlan; preferred: boolean;
+  probeChoice?: ProbeChoice; preferredContext?: boolean };
 export type SurfacePassageEvidence = { throughSupport: boolean; onward: boolean; refs: [string, string] };
 
 const key = ([x, y]: NativePoint) => `${x},${y}`;
@@ -172,12 +174,13 @@ export function planSurfaceRoute(memory: SurfaceMemory, start: Address, remainin
   if (remaining < 1 || maximum < 1 || !memory.floors[start.floor]) return { steps: [], length: 0, goal: false, preferred: false };
   const free = Object.fromEntries(Object.entries(memory.floors).map(([floor, map]) => [floor, new Set(map.free)]));
   const blocked = new Set(memory.blocked);
-  function search(hypotheses: boolean): { goal: SurfacePlan[] | null; frontier: Frontier | null } {
+  function search(hypotheses: boolean): { goal: SurfacePlan[] | null; frontier: Frontier | null; choice: ProbeChoice } {
     const queue: RouteNode[] = [{ address: start, path: [] }], seen = new Set([addressKey(start)]);
     let frontier: Frontier | null = null;
+    const choice = { crossings: 0, tied: 0, preferred: 0, reversals: 0 };
     for (let cursor = 0; cursor < queue.length; cursor++) {
       const { address, path } = queue[cursor]!, { floor, cell } = address, map = memory.floors[floor]!;
-      if (map.goal && key(map.goal) === key(cell) && path.length) return { goal: path, frontier };
+      if (map.goal && key(map.goal) === key(cell) && path.length) return { goal: path, frontier, choice };
       const originGate = map.gates[key(cell)];
       for (const direction of directions) {
         const id = stepKey(address, direction);
@@ -196,8 +199,16 @@ export function planSurfaceRoute(memory: SurfaceMemory, start: Address, remainin
           const plan: SurfacePlan = { direction, expected: null, focus: locus, kind: 'probe' };
           const cost = path.length + (inverse ? directions.length : 0);
           const preferred = preferredContext !== null && !inverse && openingContext(map, locus.cell, direction) === preferredContext;
+          choice.crossings++;
+          if (preferred) choice.preferred++;
+          if (inverse) choice.reversals++;
           if (!frontier || Number(preferred) > Number(frontier.preferred)
-            || preferred === frontier.preferred && cost < frontier.cost) frontier = { cost, preferred, path: [...path, plan] };
+            || preferred === frontier.preferred && cost < frontier.cost) {
+            frontier = { cost, preferred, path: [...path, plan] };
+            choice.tied = 1;
+          } else if (preferred === frontier.preferred && cost === frontier.cost) {
+            choice.tied++;
+          }
           if (hypotheses) {
             const sourceSide = map.gates[key(locus.cell)];
             if (sourceSide !== undefined) destinations = Object.entries(memory.floors)
@@ -218,7 +229,7 @@ export function planSurfaceRoute(memory: SurfaceMemory, start: Address, remainin
         }
       }
     }
-    return { goal: null, frontier };
+    return { goal: null, frontier, choice };
   }
   const known = search(false);
   const goal = known.goal ?? search(true).goal;
@@ -229,7 +240,9 @@ export function planSurfaceRoute(memory: SurfaceMemory, start: Address, remainin
     if (step.expected === null) break;
   }
   return { steps, length: route.length, goal: !!goal, probe: route.find(step => step.kind === 'probe'),
-    preferred: !goal && (known.frontier?.preferred ?? false) };
+    preferred: !goal && (known.frontier?.preferred ?? false),
+    ...(!goal && known.frontier ? { probeChoice: known.choice } : {}),
+    ...(preferredContext !== null ? { preferredContext } : {}) };
 }
 
 export function planSurfacePrefix(memory: SurfaceMemory, start: Address, remaining: number, maximum: number,

@@ -16,6 +16,10 @@ function square(cell: string, grid: PullCircuitPlan['roles']['grid']) {
   return `row ${(y! - grid.phase[1]) / grid.pitch + 1}, column ${(x! - grid.phase[0]) / grid.pitch + 1}`;
 }
 
+function squares(cells: readonly string[], grid: PullCircuitPlan['roles']['grid']) {
+  return cells.map(cell => square(cell, grid)).join(' and ');
+}
+
 function box(cell: string, pitch: number): NativeBox {
   const [x, y] = cell.split(',').map(Number) as [number, number];
   return [x, y, x + pitch - 1, y + pitch - 1];
@@ -102,17 +106,31 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
       || next.after.closed.some((closed, i) => closed !== prior.closed[i]);
   });
   const remaining = plan.steps.length - index - 1;
-  const exitRoute = plan.steps.at(-1)?.after.actor === field.goal;
+  const exitRoute = routeEvidence?.reachesExit || plan.steps.at(-1)?.after.actor === field.goal;
   let why = exitRoute
-    ? `The route goes through ${square(after.actor, grid)} toward the exit at ${square(field.goal, grid)}. It takes ${count(remaining, 'more move')} after this step.`
+    ? `This step goes through ${square(after.actor, grid)} on a route projected to reach the exit at ${square(field.goal, grid)}.${remaining ? ` The current segment has ${count(remaining, 'move')} left after this step.` : ''}`
     : `The route goes through ${square(after.actor, grid)} while the other pieces keep their positions.`;
   if (approach > 0) {
-    const stance = plan.steps[approach - 1]!.after, next = plan.steps[approach]!.after;
+    const stance = plan.steps[approach - 1]!.after, nextStep = plan.steps[approach]!, next = nextStep.after;
     const upcoming = changes(field, stance, next);
-    const barrier = upcoming.opened[0] ?? upcoming.closed[0];
-    why = barrier
-      ? `This walk leads to ${square(stance.actor, grid)}, where the next interaction is expected to change the barrier at ${square(barrier.at, grid)}.`
-      : `The next pull starts at ${square(stance.actor, grid)}. This walk brings the controlled piece toward that position.`;
+    const control = [...upcoming.pressed, ...upcoming.released][0];
+    const marks = controls(field);
+    const placements = upcoming.bodies.filter(cell => marks.includes(cell));
+    const from = upcoming.vacatedBodies.length === 1 && upcoming.bodies.length === 1
+      ? ` from ${square(upcoming.vacatedBodies[0]!, grid)}` : '';
+    purpose = nextStep.actuated ? 'Prepare a barrier to shift a piece'
+      : upcoming.bodies.length ? 'Prepare a pull' : 'Approach a control that changes a barrier';
+    const interaction = upcoming.bodies.length
+      ? `From ${square(stance.actor, grid)}, the next interaction is projected to move ${upcoming.bodies.length === 1 ? 'a movable piece' : 'movable pieces'}${from} to ${squares(upcoming.bodies, grid)}.`
+      : `From ${square(stance.actor, grid)}, the next step can ${control
+        ? `${upcoming.pressed.includes(control) ? 'press' : 'release'} the control at ${square(control, grid)}`
+        : 'test the projected barrier change'}.`;
+    const nextGate = gateEffects(upcoming, grid, false);
+    const later = !nextGate && plan.steps.slice(approach + 1).find(step => step.after.closed.some((closed, gate) => closed !== next.closed[gate]));
+    const laterGate = later && gateEffects(changes(field, next, later.after), grid, false);
+    why = [interaction, placements.length ? 'A movable piece can keep its control held after the controlled piece walks away.' : '',
+      nextGate, laterGate ? `Later in this route, ${laterGate[0]!.toLowerCase() + laterGate.slice(1)}` : '']
+      .filter(Boolean).join(' ');
   }
   if (after.actor === field.goal) {
     purpose = 'Reach the exit identified earlier';
@@ -139,8 +157,8 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
     ? `The previous return supports continuing the projected route with ${count(routeEvidence.commands, 'command')} left.`
     : routeEvidence.reachesExit ? `The model found an exit route of ${count(routeEvidence.commands, 'command')} before committing this segment.`
       : `The model found a preparation of ${count(routeEvidence.commands, 'command')} to test before planning further.` : '';
-  const movement = step.actuated ? 'Check where the moving barrier leaves the affected pieces.'
-    : effect.bodies.length ? `Check that the movable pieces occupy ${count(effect.bodies.length, 'new cell')}.`
+  const movement = effect.bodies.length ? `Check for movable pieces at ${squares(effect.bodies, grid)}.`
+    : step.actuated ? 'Check where the moving barrier leaves the affected pieces.'
       : 'Check that the movable pieces stay in place.';
   const forecast = after.actor === field.goal ? 'Check that the controlled piece reaches the exit and that the game records completion.'
     : `The controlled piece should reach ${square(after.actor, grid)}. ${movement}`;
@@ -158,10 +176,10 @@ export function describePullCircuitReturn(plan: PullCircuitPlan, index: number, 
   }
   const before = plan.steps[index - 1]?.after ?? plan.start;
   const effect = changes(field, before, after);
-  const bodies = effect.bodies.length ? `Movable pieces occupy ${count(effect.bodies.length, 'new cell')}.`
+  const bodies = effect.bodies.length ? `${effect.bodies.length === 1 ? 'A movable piece now occupies' : 'Movable pieces now occupy'} ${squares(effect.bodies, grid)}.`
     : 'The movable pieces kept their positions.';
-  const pressed = effect.pressed.length ? `${count(effect.pressed.length, 'marked control')} became occupied.` : '';
-  const released = effect.released.length ? `${count(effect.released.length, 'marked control')} became free.` : '';
+  const pressed = effect.pressed.length ? `The marked ${effect.pressed.length === 1 ? 'control' : 'controls'} at ${squares(effect.pressed, grid)} became occupied.` : '';
+  const released = effect.released.length ? `The marked ${effect.released.length === 1 ? 'control' : 'controls'} at ${squares(effect.released, grid)} became free.` : '';
   const shift = plan.steps[index]!.actuated ? 'The return includes the extra displacement predicted for the closing barrier.' : '';
   return [`The controlled piece reached ${square(after.actor, grid)}.`, bodies, pressed, released, gateEffects(effect, grid, true), shift]
     .filter(Boolean).join(' ');
