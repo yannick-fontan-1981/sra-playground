@@ -2,6 +2,8 @@ import { compareUnicode } from '../logos-engine/canonical.ts';
 import { candidates, extract, transition, type FramedOffer, type FramedRecord } from '../logos-engine/v6-framed-transfer-observation.ts';
 import { FramedPolicy } from '../logos-engine/v6-framed-transfer-policy.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
@@ -33,9 +35,50 @@ const graph = compileStrategyGraph({
 
 type State = { epoch: number; spans: FramedRecord[]; receipts: FramedRecord[]; attempts: string[];
   evidence: string[]; emptyReturns: number };
-type Proposal = NativeProposal & { local: State; offer: FramedOffer; needId: string };
+type ReceptionView = { source: NativeBox; marker: NativeBox };
+type Proposal = NativeProposal & { local: State; offer: FramedOffer; needId: string; reception?: ReceptionView };
 const byPoint = (a: FramedOffer, b: FramedOffer) =>
   a.point_x - b.point_x || a.point_y - b.point_y || compareUnicode(a.candidate_ref, b.candidate_ref);
+
+function explainReception(strategy: typeof priorities[number], { facts }: FramedOffer) {
+  const delta = Number(facts.framed_reception_locus_expected_delta);
+  const travel = `${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'pixel' : 'pixels'}`;
+  const direction = facts.framed_reception_locus_axis === 'column' ? (delta < 0 ? 'left' : 'right') : (delta < 0 ? 'up' : 'down');
+  if (strategy === 'test_banded_control') return {
+    why: 'The two parallel bands have a unique match. The point between them gives SIC a specific place to test for movement.',
+    expected: 'Compare the bands and nearby pieces before and after the click to see what moves.',
+  };
+  if (strategy === 'reuse_measured_offset') return {
+    why: 'The current endpoints match those from a measured displacement, so the earlier click offset can be tested again here.',
+    expected: `Check whether the same support shifts by ${facts.point_span_locus_expected_distance} pixels along the measured axis.`,
+  };
+  const basis = strategy === 'test_reception_by_analogy' ? 'The earlier reception used the same shape outline. The current interior is different, so this reception is still a hypothesis.'
+    : strategy === 'test_matching_reception' ? 'The shape and receiving frame have matching outlines and a previously tested control links the two positions.'
+      : 'An earlier displacement gives a point to try even though the receiving interior differs from the visible shape.';
+  return { why: basis,
+    expected: `Check whether a shift of ${travel} ${direction} lines up the receiving frame with the shape and whether the shape enters.`,
+  };
+}
+
+function observedFramedArrival({ reception, offer }: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
+  if (!reception) return;
+  const { source, marker } = reception;
+  const [left, top, right, bottom] = source;
+  const delta = Number(offer.facts.framed_reception_locus_expected_delta);
+  if (!Number.isSafeInteger(delta) || !delta) return;
+  const dx = offer.facts.framed_reception_locus_axis === 'column' ? delta : 0;
+  const dy = offer.facts.framed_reception_locus_axis === 'row' ? delta : 0;
+  const shifted: NativeBox = [marker[0] + dx, marker[1] + dy, marker[2] + dx, marker[3] + dy];
+  const matches = (rows: NativeRows, [x, y, r, b]: NativeBox) =>
+    r - x === right - left && b - y === bottom - top && first.slice(top, bottom + 1).every((row, index) =>
+      row.slice(left, right + 1).every((value, column) => rows[y + index]?.[x + column] === value));
+  const sites = [marker, shifted].filter(([x, y, r, b]) =>
+    x >= 0 && y >= 0 && r < first[0]!.length && b < first.length
+    && (r < left || right < x || b < top || bottom < y));
+  const bounds = encloseReturnRegions(source, [marker, ...sites]);
+  return observedCompletionFrame(frames, bounds, frame => !matches(frame, source)
+    && sites.filter(site => matches(frame, site)).length === 1 && sites.every(site => !matches(first, site)));
+}
 
 function applicableOffers(offers: readonly FramedOffer[]) {
   const available = offers.filter(({ facts }) => facts.parallel_solid_band_mutually_unique === true && facts.candidate_execution_count === 0);
@@ -150,7 +193,8 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
         marker = componentBox(markerRef);
       }
       return { status: 'proposed', kind: family, actions, local, offer, needId: need.id, binding,
-        steps: [{ action, expected_after: null, point_binding: pointBinding }],
+        ...(source && marker ? { reception: { source, marker } } : {}),
+        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: explainReception(strategy, offer) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy: selectedStrategy, need: 'Find which controls move a piece into a compatible frame',
@@ -172,13 +216,22 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       return { matched: null, seal_prefix: true, reason: 'compare_framed_displacement_and_reception' };
     },
-    async record(before, after, command, first, second, proposal) {
+    async record(before, after, command, first, second, proposal, _index, animation) {
+      if (after.levels_completed > before.levels_completed) {
+        const witness = observedFramedArrival(proposal, first, animation ?? []);
+        return witness ? { events: [], resolutionCompletion: witness,
+          reviewEvidence: 'The animation shows the original shape at one predicted receiving position. Its earlier position no longer has that pattern.' }
+          : { events: [] };
+      }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { local } = proposal, measurement = await getMeasurement();
       const { spans, receipts, learned } = await measureReturn(first, second, before, after, command, measurement, local);
       state = { ...local, spans, receipts, attempts: [...local.attempts, proposal.offer.candidate_ref],
         evidence: [...local.evidence.slice(-5), after.observation_ref], emptyReturns: learned ? 0 : local.emptyReturns + 1 };
-      return { events: [] };
+      return { events: [], reviewEvidence: receipts.length > local.receipts.length
+        ? 'SIC recorded a frame replacement after comparing the position and shape before and after the click.'
+        : spans.length > local.spans.length ? 'SIC measured a displacement and retained the click position relative to the moving support.'
+          : 'This click produced no new verified displacement or frame replacement.' };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

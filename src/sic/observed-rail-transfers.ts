@@ -1,4 +1,6 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -269,6 +271,32 @@ function matches(board: Board, projection: Projection) {
   });
 }
 
+const countOf = (count: number, single: string) => count === 1 ? `one ${single}` : `${count} ${single}s`;
+
+function explainRailMove({ move, prediction, continuation }: Choice, board: Board) {
+  const direction = move.col < board.trains[move.train]!.col ? 'left' : 'right';
+  const why = prediction.filled ? `This alignment should let a transfer arm move a matching shape into ${countOf(prediction.filled, 'receiving slot')}.`
+    : prediction.exposed ? `This alignment should give a transfer arm somewhere to put the obstructing load and uncover ${countOf(prediction.exposed, 'slot')}.`
+      : `From this position the remaining ${countOf(continuation?.moves.length ?? 0, 'move')} can ${continuation?.purpose === 'expose' ? 'uncover a slot' : 'bring a matching shape to a slot'}.`;
+  const shift = `Check whether the train moves ${countOf(move.travel, 'rail cell')} to the ${direction}.`;
+  const expected = prediction.transfers ? `${shift} Then look for ${countOf(prediction.transfers, 'load transfer')} at the marked arms.`
+    : `${shift} The loads should stay in their current places on the moving trains.`;
+  return { why, expected };
+}
+
+function observeCompletedTransfer({ grid, projection }: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
+  if (!projection.filled || !projection.transfers) return;
+  const origin = findBoard(first, grid);
+  if (!origin || matches(origin, projection)) return;
+  const trains = [...origin.trains, ...projection.trains].map(train => box(grid, train, train.length));
+  const bounds = encloseReturnRegions(trains[0]!, [...trains.slice(1), ...origin.stock.map(site => box(grid, site)),
+    ...projection.arms.map(arm => box(grid, arm))]);
+  return observedCompletionFrame(frames, bounds, frame => {
+    const measured = findBoard(frame, grid);
+    return !!measured && matches(measured, projection);
+  });
+}
+
 export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
   let witness: Witness | null = null;
   let stopped: number | null = null;
@@ -326,7 +354,8 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = observedRailTransfersId + ':' + need.id;
       return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, projection: prediction, needId: need.id,
         ...(next ? { continuation: next } : {}),
-        binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, expected_after: null, point_binding: pointBinding }],
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: explainRailMove(choice, board) }],
         sicSituationCard: { strategy, need: 'Move loads into compatible receiving slots', mode, situation, evidence, agenda: nav.entries,
           triggerCard: nav.card, target: box(grid, move.rail), train: box(grid, board.trains[move.train]!, board.trains[move.train]!.length),
           transfers: prediction.transfers, arms: prediction.arms.map(arm => box(grid, arm)) },
@@ -346,18 +375,29 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       const measured = findBoard(second, proposal.grid), matched = !!measured && matches(measured, proposal.projection);
       return { matched, seal_prefix: true, reason: matched ? 'rail_and_transfer_projection_confirmed' : 'transfer_projection_contradicted' };
     },
-    record(before, after, command, first, second, proposal) {
+    record(before, after, command, first, second, proposal, _index, frames) {
       continuation = null;
-      if (after.levels_completed > before.levels_completed) learn(before, after, command, first);
-      else {
-        const board = findBoard(second, proposal.grid);
-        if (!board || !matches(board, proposal.projection)) stopped = before.level_epoch;
-        else if (witness?.epoch === after.level_epoch) {
-          continuation = proposal.continuation ?? null;
-          witness = { ...witness, evidence: [...witness.evidence.slice(-4), after.observation_ref] };
-        }
+      const { transfers, filled, exposed } = proposal.projection;
+      if (after.levels_completed > before.levels_completed) {
+        learn(before, after, command, first);
+        const proof = observeCompletedTransfer(proposal, first, frames ?? []);
+        return proof ? { events: [], resolutionCompletion: proof,
+          reviewEvidence: `The winning animation shows the projected train positions and ${countOf(filled, 'newly filled slot')}.` } : { events: [] };
       }
-      return { events: [] };
+      const board = findBoard(second, proposal.grid);
+      if (!board || !matches(board, proposal.projection)) {
+        stopped = before.level_epoch;
+        return { events: [], reviewEvidence: 'The settled board did not match the projected train and load positions.' };
+      }
+      if (witness?.epoch === after.level_epoch) {
+        continuation = proposal.continuation ?? null;
+        witness = { ...witness, evidence: [...witness.evidence.slice(-4), after.observation_ref] };
+      }
+      const slotEffects = [filled && `${countOf(filled, 'slot')} filled`, exposed && `${countOf(exposed, 'slot')} uncovered`].filter(Boolean);
+      return { events: [], reviewEvidence: slotEffects.length
+        ? `The train and load positions match the projection, with ${slotEffects.join(' and ')}.`
+        : transfers ? 'The train and transferred loads reached their projected positions.'
+          : 'The train reached its projected position and each load stayed in the same place on its train.' };
     },
     state: () => ({ witness, stopped, continuation }),
     restore(value) {
