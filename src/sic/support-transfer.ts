@@ -34,7 +34,7 @@ async function observeCompletedStack(proposal: TransferProposal, index: number, 
     return { resolutionCompletion: { frameIndex, bounds },
       reviewEvidence: `The winning animation shows all ${stack.length} pieces stacked from widest to narrowest on the marked support.` };
   }
-  return { reviewEvidence: `The last transfer was planned to place the remaining piece on marked support ${scene.target + 1}. The game advanced after the transfer. The complete stack remains unverified in the animation.` };
+  return { reviewEvidence: `The last transfer was planned to place the remaining piece on marked support ${scene.target + 1}. The complete stack remains unverified in the animation.` };
 }
 
 export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFamily<TransferProposal> {
@@ -87,13 +87,14 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const receiving = scene.configuration[destination]!.at(-1);
       const placement = receiving === undefined ? `support ${destination + 1} is empty`
         : `the exposed piece on support ${destination + 1} is wider (${receiving} pixels)`;
-      const remainingTransfers = result.selected!.plan.steps.length;
+      const transfers = result.selected!.plan.steps;
+      const nextTransfer = transfers[1];
+      const freesNext = nextTransfer?.source_support_index === source
+        ? ` This exposes the ${nextTransfer.extent}-pixel piece on support ${source + 1} for the next transfer.` : '';
       const steps = await Promise.all(actions.map(async (action, index) => ({
         action, expected_after: index === 0 ? { selection: 'visible_member_selected' } : { configuration: expected },
         resolutionExplanation: {
-          why: `The exposed piece is ${width} pixels wide and ${placement}. ${remainingTransfers === 1
-            ? `This transfer completes the projected stack on marked support ${scene.target + 1}.`
-            : `This transfer starts a ${remainingTransfers}-transfer sequence that assembles the stack on marked support ${scene.target + 1}.`}`,
+          why: `The exposed piece is ${width} pixels wide and ${placement}.${freesNext}`,
           expected: index === 0 ? `Select the exposed member on support ${source + 1}.`
             : `Find the selected member on support ${destination + 1}, with the resulting order of all stacks matching the forecast.`,
         },
@@ -101,7 +102,7 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
           { reason: label, evidence: proof }),
       })));
       return { status: 'proposed', kind: supportTransferId, actions, steps, key, scene, before: rows, needId: need.id,
-        transfer: { source, destination, member, expected, remaining: remainingTransfers },
+        transfer: { source, destination, member, expected, remaining: transfers.length },
         support_plan: { member, destination: scene.structural_supports[destination], scene: { target: scene.target } },
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],

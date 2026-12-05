@@ -227,15 +227,24 @@ export function orthogonalBox(world: OrthogonalWorld, points: readonly string[])
   return [phase[0] + left * pitch, phase[1] + top * pitch, phase[0] + (right + 1) * pitch - 1, phase[1] + (bottom + 1) * pitch - 1];
 }
 
-export function orthogonalReflectionBoxes(world: OrthogonalWorld): NativeBox[] {
+function orthogonalFootprints(world: OrthogonalWorld) {
   const body = new Set(world.body);
   const vertical = reflectCoverPoints(body, world.axes[0], 0);
   const horizontal = reflectCoverPoints(body, world.axes[1], 1);
+  return [body, vertical, horizontal, reflectCoverPoints(vertical, world.axes[1], 1)];
+}
+
+export function countProjectedOrthogonalCoverage(world: OrthogonalWorld): number {
+  const patterns = orthogonalFootprints(world);
+  return world.targets.filter(cell => patterns.some(pattern => pattern.has(cell))).length;
+}
+
+export function orthogonalReflectionBoxes(world: OrthogonalWorld): NativeBox[] {
   const visible = (points: Set<string>) => [...points].filter(key => {
     const [x, y] = supportPoint(key);
     return x! >= 0 && x! < world.size[0] && y! >= 0 && y! < world.size[1];
   });
-  return [vertical, horizontal, reflectCoverPoints(vertical, world.axes[1], 1)].flatMap(points => {
+  return orthogonalFootprints(world).slice(1).flatMap(points => {
     const clipped = visible(points);
     return clipped.length ? [orthogonalBox(world, clipped)] : [];
   });
