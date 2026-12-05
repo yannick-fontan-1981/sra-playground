@@ -49,6 +49,7 @@ import { freshCapabilities } from './derive-capabilities.ts';
 import { newSpatialMemory } from './spatial-access.ts';
 import {newFrontierMemory} from './experimental-frontier.ts';
 import { newProjectionMemory } from './projected-affordances.ts';
+import { observeSharedTrialCompletion } from './observed-shared-relations.ts';
 import type { RouteCompletionReview } from './observed-route-intervention.ts';
 type Offer = NativeProposal & { experiment: Experiment; walkingSeries?:BoundWalkingStep[]; spatialSeries?:SpatialStep[] };
 function contactGoalExplanation(experiment: Experiment, index: number) {
@@ -747,10 +748,11 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const proof = m.contactFrontier?.deadlock;
       const finding = outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined;
       const route = trial.contactProject?.project;
-      const completion = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
+      const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
+      const completion = reached ?? (a.levels_completed > b.levels_completed ? observeSharedTrialCompletion(b, c, r, frames) : undefined);
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
-          + (route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') } : {}),
+          + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') } : {}),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),

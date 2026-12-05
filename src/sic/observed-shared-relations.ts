@@ -1,5 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const observedSharedRelationsId = 'sic_adjust_observed_shared_relations';
@@ -204,7 +206,7 @@ function readScene(parts: readonly Part[], rows: NativeRows, previous?: Scene): 
   return resolved ? { grid, settings, ...resolved, actorSize } : null;
 }
 
-function nextSetting(scene: Scene, remaining: number): number | null {
+function nextSetting(scene: Scene, remaining: number) {
   if (scene.rooms.every(room => !room.destination || same(room.position, room.destination))) return null;
   let best = 0, bestCount = remaining + 1;
   for (let reversed = 1; reversed < (1 << scene.settings.length); reversed++) {
@@ -216,7 +218,33 @@ function nextSetting(scene: Scene, remaining: number): number | null {
     bestCount = count;
   }
   const index = scene.settings.findIndex((_, i) => best & (1 << i));
-  return index === -1 ? null : index;
+  return index === -1 ? null : { selected: index, flips: bestCount };
+}
+
+function countRoomPositions(scene: Scene, positions: readonly NativePoint[]) {
+  const moved = positions.filter((point, index) => !same(point, scene.rooms[index]!.position)).length;
+  const framed = scene.rooms.flatMap((room, index) => room.destination ? [{ point: positions[index]!, target: room.destination }] : []);
+  return { moved, seated: framed.filter(({ point, target }) => same(point, target)).length, targets: framed.length };
+}
+
+const movedRoomCount = (moved: number) => moved === 1 ? 'One piece' : moved ? `${moved} pieces` : 'No pieces';
+
+function sharedRelationExplanation(scene: Scene, selected: number, expected: NativePoint[], flips: number, evidence: string[]) {
+  const pairs = scene.relations.filter(relation => relation.setting === selected).length;
+  const { moved, seated, targets } = countRoomPositions(scene, expected);
+  const direction = scene.settings[selected]!.sign > 0 ? 'away from each other' : 'toward each other';
+  return {
+    why: `This switch makes ${pairs === 1 ? 'one neighbouring pair' : `${pairs} neighbouring pairs`} with the sample colors tend to move ${direction}. The model can fill all ${targets} frames with ${flips === 1 ? 'one switch change' : `${flips} switch changes`}, the fewest it found.`,
+    expected: `${movedRoomCount(moved)} should move after this switch changes. ${seated} of the ${targets} framed positions should then be occupied.`,
+    evidence,
+  };
+}
+
+function observedRelationOutcome(scene: Scene, result: Scene | null, matched: boolean) {
+  if (!result) return 'The return could not be matched to the measured grid and relation settings.';
+  const { moved, seated, targets } = countRoomPositions(scene, result.rooms.map(room => room.position));
+  if (matched) return `The selected switch changed. ${movedRoomCount(moved)} moved as projected, and ${seated} of the ${targets} framed positions are occupied.`;
+  return `${movedRoomCount(moved)} moved and ${seated} of the ${targets} framed positions are occupied. The switch or piece positions differ from the projection.`;
 }
 
 function confirms(scene: Scene, result: Scene | null, selected: number, expected: NativePoint[]): boolean {
@@ -225,11 +253,51 @@ function confirms(scene: Scene, result: Scene | null, selected: number, expected
     result.settings.some(next => next.relation === relation && next.sign === (i === selected ? -sign : sign)));
 }
 
-function terminalFrame(scene: Scene, selected: number, expected: NativePoint[], frames: readonly NativeRows[]): boolean {
-  return frames.some(rows => {
-    const parts = geometricComponents(rows).map(part => ({ ...part, palette_value: part.color }));
-    return confirms(scene, readScene(parts, rows, scene), selected, expected);
-  });
+function relationFrameMatches(scene: Scene, selected: number, expected: NativePoint[], rows: NativeRows) {
+  const parts = geometricComponents(rows).map(part => ({ ...part, palette_value: part.color }));
+  return confirms(scene, readScene(parts, rows, scene), selected, expected);
+}
+
+export function sharedRelationCompletion(projection: { scene: Scene; selected: number; expected: NativePoint[] },
+  frames: readonly NativeRows[]) {
+  const { scene, selected, expected } = projection, { moved, seated, targets } = countRoomPositions(scene, expected);
+  const relevant = scene.rooms.filter((room, index) => room.destination || !same(room.position, expected[index]!));
+  const bounds = encloseReturnRegions(scene.settings[selected]!.switchBox, relevant.map(room => room.box));
+  const proof = observedCompletionFrame(frames, bounds, rows => relationFrameMatches(scene, selected, expected, rows));
+  return proof ? { resolutionCompletion: proof, reviewEvidence: seated === targets
+    ? `All ${targets} framed positions are occupied in the same animation frame after the switch changes.`
+    : `${movedRoomCount(moved)} moved as projected. The winning animation shows ${seated} of the ${targets} framed positions occupied.` } : undefined;
+}
+
+function readRelationTrial(before: NativeObservation, action: NativeCommand, first: NativeRows) {
+  if (action.action_ref !== 'ACTION6' || before.available_action_refs.some(ref => /^ACTION[1-5]$/.test(ref))) return null;
+  const scene = readScene(before.entities, first), { x, y } = action.data;
+  if (!scene || x === undefined || y === undefined) return null;
+  const selected = scene.settings.findIndex(({ switchBox: [l, t, r, b] }) => l <= x && x <= r && t <= y && y <= b);
+  return { scene, selected };
+}
+
+export function observeSharedTrialReturn(before: NativeObservation, after: NativeObservation, action: NativeCommand,
+  first: NativeRows, second: NativeRows) {
+  if (after.level_epoch !== before.level_epoch) return undefined;
+  const trial = readRelationTrial(before, action, first);
+  if (!trial) return undefined;
+  const { scene, selected } = trial, result = readScene(after.entities, second, scene);
+  if (!result) return undefined;
+  if (selected < 0) {
+    const { moved, seated, targets } = countRoomPositions(scene, result.rooms.map(room => room.position));
+    return `${movedRoomCount(moved)} moved after this click. ${seated} of the ${targets} framed positions are occupied.`;
+  }
+  const expected = project(scene.rooms, scene.relations, scene.settings, scene.grid.pitch, 1 << selected);
+  return observedRelationOutcome(scene, result, confirms(scene, result, selected, expected));
+}
+
+export function observeSharedTrialCompletion(before: NativeObservation, action: NativeCommand, first: NativeRows, frames: readonly NativeRows[]) {
+  const trial = readRelationTrial(before, action, first);
+  if (!trial || trial.selected < 0) return undefined;
+  const { scene, selected } = trial;
+  return sharedRelationCompletion({ scene, selected,
+    expected: project(scene.rooms, scene.relations, scene.settings, scene.grid.pitch, 1 << selected) }, frames);
 }
 
 export type RelationsAcquisition = { training?: Training; witness?: Witness };
@@ -246,7 +314,7 @@ export function acquireRelationReturn(prior: RelationsAcquisition | undefined, b
   if (selected < 0) return prior;
   const expected = project(scene.rooms, scene.relations, scene.settings, scene.grid.pitch, 1 << selected);
   if (after.levels_completed > before.levels_completed) {
-    return previous && terminalFrame(scene, selected, expected, frames)
+    return previous && frames.some(rows => relationFrameMatches(scene, selected, expected, rows))
       ? { ...prior, witness: { epoch: after.level_epoch, score: after.levels_completed, refs: [...previous.refs, after.observation_ref] } }
       : prior;
   }
@@ -261,20 +329,23 @@ export function projectRecalledRelation(transfer: RelationsAcquisition, previous
   const { witness } = transfer;
   if (witness?.epoch !== observation.level_epoch || witness.score !== observation.levels_completed || previous?.blocked) return null;
   const scene = readScene(observation.entities, rows, previous?.scene);
-  const selected = scene && nextSetting(scene, remaining);
-  if (!scene || selected === null) return null;
+  const plan = scene && nextSetting(scene, remaining);
+  if (!scene || !plan) return null;
+  const { selected, flips } = plan;
   const control = scene.settings[selected]!;
   const expected = project(scene.rooms, scene.relations, scene.settings, scene.grid.pitch, 1 << selected);
   const target = scene.rooms.find((room, i) => room.destination && !same(room.position, expected[i]!));
-  return { scene, selected, expected, control, target: target?.box ?? control.switchBox,
-    evidence: [...new Set([...witness.refs, ...previous?.refs ?? []])],
+  const evidence = [...new Set([...witness.refs, ...previous?.refs ?? []])];
+  return { scene, selected, expected, flips, control, target: target?.box ?? control.switchBox,
+    evidence, explanation: sharedRelationExplanation(scene, selected, expected, flips, evidence),
     novelty: !previous && transfer.training?.scene.rooms.length !== scene.rooms.length };
 }
 
 export function observeRecalledRelation(projection: NonNullable<ReturnType<typeof projectRecalledRelation>>, after: NativeObservation, rows: NativeRows) {
   const result = readScene(after.entities, rows, projection.scene);
   const matched = confirms(projection.scene, result, projection.selected, projection.expected);
-  return { matched, local: { epoch: after.level_epoch, scene: result ?? projection.scene, blocked: !matched,
+  return { matched, observed: observedRelationOutcome(projection.scene, result, matched),
+    local: { epoch: after.level_epoch, scene: result ?? projection.scene, blocked: !matched,
     refs: [...projection.evidence.slice(-4), after.observation_ref] } };
 }
 
@@ -295,8 +366,9 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
       if (prior?.blocked) return null;
       const scene = readScene(observation.entities, rows, prior?.scene);
       if (!scene) return null;
-      const selected = nextSetting(scene, remaining);
-      if (selected === null) return null;
+      const plan = nextSetting(scene, remaining);
+      if (!plan) return null;
+      const { selected, flips } = plan;
       const control = scene.settings[selected]!, [x, y] = control.point;
       const expected = project(scene.rooms, scene.relations, scene.settings, scene.grid.pitch, 1 << selected);
       const affected = scene.rooms.filter((room, i) => !same(room.position, expected[i]!));
@@ -313,7 +385,8 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
       const id = `shared-relations:${need.id}`;
       return { status: 'proposed', kind: observedSharedRelationsId, actions, scene, selected, expected, refs: evidence, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, point_binding: binding, expected_after: expected }],
+        steps: [{ action, point_binding: binding, expected_after: expected,
+          resolutionExplanation: sharedRelationExplanation(scene, selected, expected, flips, evidence) }],
         sicSituationCard: { strategy, mode: 'solving', need: 'Settle the pieces in the visible frames', situation: label, agenda: [], evidence,
           control: control.switchBox, actors: affected.map(room => region(room.position, scene.actorSize)),
           destinations: affected.flatMap(room => room.destination ? [region(room.destination, scene.grid.pitch / 2 - 1)] : []) },
@@ -332,14 +405,16 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const result = after.level_epoch === before.level_epoch ? readScene(after.entities, second, proposal.scene) : null;
       const matched = confirms(proposal.scene, result, proposal.selected, proposal.expected);
-      return { matched, seal_prefix: true, reason: matched ? 'shared_relation_effect_confirmed' : 'shared_relation_effect_contradicted' };
+      return { matched, seal_prefix: true, reason: matched ? 'shared_relation_effect_confirmed' : 'shared_relation_effect_contradicted',
+        observed: observedRelationOutcome(proposal.scene, result, matched) };
     },
     record(before, after, _action, _first, second, proposal, _index, frames) {
       if (after.levels_completed > before.levels_completed) {
-        if (terminalFrame(proposal.scene, proposal.selected, proposal.expected, frames)) witness = {
+        const proof = sharedRelationCompletion(proposal, frames);
+        if (proof || frames.some(rows => relationFrameMatches(proposal.scene, proposal.selected, proposal.expected, rows))) witness = {
           epoch: after.level_epoch, score: after.levels_completed, refs: [...proposal.refs.slice(-3), after.observation_ref],
         };
-        return { events: [] };
+        return { events: [], ...proof };
       }
       const result = after.level_epoch === before.level_epoch ? readScene(after.entities, second, proposal.scene) : null;
       const matched = confirms(proposal.scene, result, proposal.selected, proposal.expected);
