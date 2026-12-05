@@ -33,12 +33,14 @@ export type CarriedSupport = {
   phaseRefusals?: PhaseRefusal[];
 };
 export type CarriedStep = { label: string; expectedActor?: NativePoint; expectedTool?: NativePoint } & (
-  { kind: 'button'; index: number; probe: boolean; point: NativePoint }
+  { kind: 'button'; index: number; probe: boolean; point: NativePoint; approachesGrip?: true }
   | { kind: 'grip'; point: NativePoint }
   | { kind: 'walk'; direction: string; expectedActor: NativePoint; carried: boolean; discoveryInk?: number }
   | { kind: 'switch'; index: number; point: NativePoint; probe: boolean; edits?: SurfaceEdit[]; measureCycle?: boolean; expectedPhase?: number }
   | { kind: 'portal'; point: NativePoint; expectedActor: NativePoint }
 );
+export type CarriedMeasurement = { from: NativePoint; to: NativePoint; toolFrom: NativePoint; toolTo: NativePoint;
+  changedCells?: number; cursorFlashFrame?: number };
 
 const dirs = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], ['ACTION4', 1, 0]] as const;
 const key = (p: NativePoint) => p.join(',');
@@ -155,7 +157,7 @@ function approachGrip(state: CarriedSupport, pose: Pose): CarriedStep | null {
     const next = shift(at, move), cost = distanceToGrip(move);
     return cost < current && (!existing || existing.destination === key(next)) ? [{ index: Number(button), next, cost, existing }] : [];
   }).sort((a, b) => a.cost - b.cost)[0];
-  return best ? { kind: 'button', index: best.index, point: center(state.layout.buttons[best.index]!), probe: !best.existing,
+  return best ? { kind: 'button', index: best.index, point: center(state.layout.buttons[best.index]!), probe: !best.existing, approachesGrip: true,
     ...(best.existing ? { expectedTool: best.next } : {}), label: 'Try the measured motion that brings the grip closer to the handle' } : null;
 }
 
@@ -496,11 +498,12 @@ export function nextCarriedStep(state: CarriedSupport, rows: NativeRows, remaini
 }
 
 export function observeCarriedStep(state: CarriedSupport, step: CarriedStep, first: NativeRows, second: NativeRows, ref: string,
-  frames: readonly NativeRows[] = []) {
+  frames: readonly NativeRows[] = [], measure?: (result: CarriedMeasurement) => void) {
   const before = readPose(state.layout, first, state.relativeSupport), after = readPose(state.layout, second, state.relativeSupport);
   if (!before || !after) return null;
   const start = origin(before.tool.bbox), finish = origin(after.tool.bbox);
   if (state.relativeSupport && !same(state.relativeSupport, delta(finish, origin(after.support.bbox)))) return null;
+  if (measure && step.kind !== 'switch') measure({ from: before.actor, to: after.actor, toolFrom: start, toolTo: finish });
   const portals = [...new Map([...state.portals, ...readTerrain(state.layout, first, before.actor).portals].map(p => [p.index, p])).values()];
   if (step.kind === 'walk') {
     if (!same(start, finish) || !same(after.actor, before.actor) && !same(after.actor, step.expectedActor)) return null;
@@ -530,10 +533,17 @@ export function observeCarriedStep(state: CarriedSupport, step: CarriedStep, fir
       const footprint = Array.from({ length: layout.pitch ** 2 }, (_, i): NativePoint =>
         shift(before.actor, [i % layout.pitch, Math.floor(i / layout.pitch)]));
       if (measureAnimatedCells(first, second, frames, footprint).length === footprint.length) {
+        if (measure) {
+          const cursorFlashFrame = frames.findIndex(frame => footprint.every(([x, y]) =>
+            frame[y]?.[x] !== undefined && frame[y]?.[x] !== first[y]?.[x]));
+          measure({ from: before.actor, to: after.actor, toolFrom: start, toolTo: finish, changedCells: 0,
+            ...(cursorFlashFrame >= 0 ? { cursorFlashFrame } : {}) });
+        }
         return { ...state, portals,
           interruptedSwitches: [...(state.interruptedSwitches ?? []), { index: step.index, actor: key(before.actor) }] };
       }
     }
+    measure?.({ from: before.actor, to: after.actor, toolFrom: start, toolTo: finish, changedCells: edits.length });
     if (step.measureCycle) return { ...state, portals, switchCycles: extendSwitchCycle(state, step.index, first, second, before.actor) };
     if (step.expectedPhase !== undefined) {
       const cycles = state.switchCycles ?? [], cycle = cycles.find(item => item.index === step.index);

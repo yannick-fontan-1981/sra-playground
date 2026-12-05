@@ -4,7 +4,7 @@ import { checkRecalledOutlet, projectRecalledOutlet, type acquireMarkedOutlet } 
 import { observeRecalledInstruction, projectRecalledInstruction, type SymbolAcquisition } from './symbol-contribution.ts';
 import { observeRecalledPrefixes, projectRecalledPrefixes, type SymbolPrefixAcquisition } from './parallel-symbol-prefixes.ts';
 import { chooseObservedProgram, verifyObservedProgram, type ProgramChoice, type ProgramWitness } from './observed-program-continuation.ts';
-import { checkRecalledCatalogue, projectRecalledCatalogue, type CatalogueAcquisition } from './visible-configuration-coverage.ts';
+import { checkRecalledCatalogue, observeRecalledCatalogueCompletion, projectRecalledCatalogue, type CatalogueAcquisition } from './visible-configuration-coverage.ts';
 import { observeRecalledRelation, projectRecalledRelation, type RelationsAcquisition } from './observed-shared-relations.ts';
 import { observeRecalledNavigation, projectRecalledNavigation, type NavigationAcquisition } from './navigate-revealed-grid.ts';
 import { observeRecalledRelay, projectRecalledRelay, type RelayAcquisition } from './observed-relay-route.ts';
@@ -18,7 +18,7 @@ import { observeRecalledCapture, projectRecalledCapture, type CaptureRecollectio
 import { observeRecalledSwitch, projectRecalledSwitch, type DisplayAcquisition } from './display-coupling.ts';
 import { observeMarkerStep, projectMarkerStep } from './marker-coverage.ts';
 import { chooseVisibleOccurrence, observeVisibleOccurrence, retainOccurrenceChoice, type OccurrenceTransfer } from './occurrence-recall.ts';
-import { matchesChannelOpening, nextChannelTile, planDistinctChannels, selectSeparatedLayout } from './paired-channels.ts';
+import { explainChannelOpening, matchesChannelOpening, nextChannelTile, observeChannelCompletion, observeChannelOpening, planDistinctChannels, selectSeparatedLayout } from './paired-channels.ts';
 import { measurePointReach, pointReachActor, pointReachReserve, pointReachStep } from './point-reach.ts';
 import { directProfileStep, matchesDirectProfileStep, measureProfileTransfer, prepareProfile, profileTransferStrategies, receiverFilled, workshopState, type ProfileTransferEvidence } from './profile-transfer.ts';
 import { rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
@@ -108,8 +108,15 @@ type Check =
   | { kind: 'marker'; step: MarkerStep };
 
 export type FallbackProjection = { command: NativeCommand; box: NativeBox; goal: NativeBox; label: string;
-  objective: string; evidence: string[]; recurring?: string; novelty?: string; check: Check };
-type ProjectionReceipt = { matched: boolean | null; memory?: FallbackProjectionMemory };
+  objective: string; evidence: string[]; recurring?: string; novelty?: string; check: Check;
+  explanation?: { why: string; expected: string } };
+type ProjectionReceipt = { matched: boolean | null; memory?: FallbackProjectionMemory; observed?: string };
+
+export function observeFallbackCompletion({ check }: FallbackProjection, before: NativeRows, frames: readonly NativeRows[]) {
+  if (check.kind === 'catalogue') return observeRecalledCatalogueCompletion(check.projection, frames);
+  if (check.kind === 'channel') return observeChannelCompletion(before, frames, check.memory.plan.layout, check.tile);
+  return undefined;
+}
 
 const traceOptions = { distinguishCellSupport: true };
 const click = ([x, y]: NativePoint): NativeCommand => ({ action_ref: 'ACTION6', data: { x, y } });
@@ -199,7 +206,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
     if (projection) return { command: click(projection.point), box: projection.box, goal: projection.choice.target.box,
       objective: 'visit_all_displayed_combinations', label: projection.novelty ? 'Test the next value of a new factor'
         : 'Change one factor to reach an unvisited displayed configuration',
-      evidence: projection.evidence, recurring: 'Use the confirmed effect of cycling one factor',
+      evidence: projection.evidence, explanation: projection.explanation, recurring: 'Use the confirmed effect of cycling one factor',
       ...(projection.novelty ? { novelty: 'This factor has a new set of visible values' } : {}),
       check: { kind: 'catalogue', projection } };
   }
@@ -328,6 +335,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         const recalled = transfer?.kind === 'channel' && transfer.pitch === plan.layout.pitch ? transfer : null;
         if (tile) return { command: click(center(tile.tile.box)), box: tile.tile.box, goal: tile.pair.to.box,
           label: evidence.length ? 'Open the next cell on the route to the matching endpoint' : 'Test whether selecting a closed cell opens a channel',
+          explanation: explainChannelOpening(plan.layout, plan.threads, tile, rows, (prior?.spent ?? 0) > 0),
           objective: 'connect_visible_endpoint_pairs', evidence: recalled && !evidence.length ? recalled.refs : evidence,
           ...(recalled && !evidence.length ? { recurring: 'Open a channel cell and verify its connection' } : {}),
           ...(recalled && plan.layout.pairs.some(pair => pair.other || pair.branches?.length)
@@ -458,8 +466,8 @@ export async function assessFallbackProjection(projection: FallbackProjection, f
     return { matched: result.matched, memory: state({ kind: 'symbols', local: result.local }, result.local.stopped) };
   }
   if (check.kind === 'catalogue') {
-    const matched = checkRecalledCatalogue(check.projection, after, second);
-    return { matched, memory: state({ kind: 'catalogue' }, !matched) };
+    const result = checkRecalledCatalogue(check.projection, after, second);
+    return { ...result, memory: state({ kind: 'catalogue' }, !result.matched) };
   }
   if (check.kind === 'relations') {
     const result = observeRecalledRelation(check.projection, after, second);
@@ -534,8 +542,10 @@ export async function assessFallbackProjection(projection: FallbackProjection, f
   }
   if (check.kind === 'channel') {
     const { memory, tile } = check;
-    const matched = matchesChannelOpening(first, second, memory.plan.layout, tile);
-    return { matched, memory: state({ ...memory, spent: memory.spent + 1 }, !matched) };
+    const { layout } = memory.plan;
+    const matched = matchesChannelOpening(first, second, layout, tile);
+    return { matched, memory: state({ ...memory, spent: memory.spent + 1 }, !matched),
+      ...(matched ? { observed: observeChannelOpening(first, second, layout, tile) } : {}) };
   }
   const { memory, scene, offer, target } = check;
   const next = measureProfileTransfer(after, second, false, scene.receiverAnchor);

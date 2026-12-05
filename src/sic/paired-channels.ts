@@ -1,5 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -450,6 +452,52 @@ export function matchesChannelOpening(before: NativeRows, rows: NativeRows, layo
     && (!completes || endpointReached(rows, pair, layout.pitch));
 }
 
+type ChannelOpening = NonNullable<ReturnType<typeof nextChannelTile>>;
+
+export function explainChannelOpening(layout: Layout, threads: Thread[], step: ChannelOpening, rows: NativeRows, tested: boolean) {
+  const { pair, completes, merging } = step;
+  const { clicks } = threads.find(thread => thread.pair === pair)!;
+  const left = clicks.filter(tile => measureTile(rows, ...tile.point, layout.pitch).color === layout.closed).length;
+  const outletsLabel = pair.branches?.length ? 'outlets' : 'outlet';
+  const target = `the ${outletsLabel} marked with ${pair.other ? 'the proposed mixture' : 'the source’s color'}`;
+  const aim = left === 1 ? `This is the last closed cell on the planned route to ${target}.`
+    : `${left} closed cells remain on the planned route to ${target}.`;
+  const reason = left < clicks.length ? 'Earlier openings established the connection up to this point.'
+    : tested ? 'Earlier selections opened cells, so the same action can start this connection.'
+    : 'Selecting this cell tests whether the planned connection can be opened.';
+  return {
+    why: merging ? `The two source paths meet at this cell. ${aim}` : `${aim} ${reason}`,
+    expected: merging ? 'The selected cell should open where the two source colors meet. Check whether their mixture appears and neighboring outlets keep their colors.'
+      : completes ? `The selected cell should open and the marked ${outletsLabel} of this connection should take the planned color.`
+      : 'The selected cell should change from closed to open. The remaining cells and outlets can then be checked against the plan.',
+  };
+}
+
+export function observeChannelOpening(before: NativeRows, after: NativeRows, layout: Layout, step: ChannelOpening): string {
+  const { pair, merging } = step;
+  const sinks = outlets(pair);
+  const filled = (rows: NativeRows) => sinks.filter(target => {
+    const tile = measureTile(rows, ...target.point, layout.pitch);
+    return tile.color === pair.color && tile.count >= layout.pitch ** 2 - 1;
+  }).length;
+  const previous = filled(before), current = filled(after);
+  const opening = merging ? 'The selected cell opened and the measured mixture appeared.' : 'The selected cell changed from closed to open.';
+  if (previous === current) return current === sinks.length ? opening : `${opening} The connection is still incomplete at the marked outlet${sinks.length === 1 ? '' : 's'}.`;
+  if (sinks.length === 1 && current === 1) return `${opening} The marked outlet now shows the planned color.`;
+  return `${opening} The number of outlets showing the planned color changed from ${previous} to ${current} of ${sinks.length}.`;
+}
+
+export function observeChannelCompletion(before: NativeRows, frames: readonly NativeRows[], layout: Layout, step: ChannelOpening) {
+  if (layout.pairs.every(pair => endpointReached(before, pair, layout.pitch))) return undefined;
+  const bounds = encloseReturnRegions(step.tile.box, layout.pairs.flatMap(pair => terminalsOf(pair).map(tile => tile.box)));
+  const witness = observedCompletionFrame(frames, bounds, frame =>
+    matchesChannelOpening(before, frame, layout, step) && layout.pairs.every(pair => endpointReached(frame, pair, layout.pitch)));
+  if (!witness) return undefined;
+  const total = layout.pairs.reduce((count, pair) => count + outlets(pair).length, 0);
+  return { events: [], resolutionCompletion: witness,
+    reviewEvidence: `The winning animation shows all ${total} marked outlets filled with their planned colors after this cell opened.` };
+}
+
 export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
   let memory: State | null = null;
   let recipes: Recipe[] = [];
@@ -534,7 +582,8 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
       return {
         status: 'proposed', kind: verifyChannelAccessId, tile, pair, state, completes, needId: need.id, ...(merging ? { merging: true } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, point_binding: witness, expected_after: null }],
+        steps: [{ action, point_binding: witness, expected_after: null,
+          resolutionExplanation: { ...explainChannelOpening(layout, threads, { pair, tile, completes, ...(merging ? { merging: true } : {}) }, rows, routeSupported), evidence } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -568,8 +617,10 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         ? 'tile_opened_and_remote_tiles_changed' : matched ? 'tile_opened' : 'tile_did_not_open',
         ...(reached ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
     },
-    record(before, after, action, first, second, proposal) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, action, first, second, proposal, _index, frames) {
+      const completion = after.levels_completed > before.levels_completed
+        ? observeChannelCompletion(first, frames, proposal.state.layout, proposal) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const { state, tile } = proposal;
       retainMixture(before, after, action, first, second, state.layout);
       const opened = measureTile(second, ...tile.point, state.layout.pitch).color !== state.layout.closed;
@@ -588,7 +639,9 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         rejected: opened ? state.rejected : [...state.rejected, key(tile.point)] };
       const observedBranch = proposal.pair.branches?.length && separated && opened
         && endpointReached(second, proposal.pair, state.layout.pitch) && !endpointReached(first, proposal.pair, state.layout.pitch);
-      return { events: [], ...(observedBranch ? { reviewEvidence: 'The same circuit filled all its outlets and preserved the neighboring circuits.' } : {}) };
+      const reviewEvidence = observedBranch ? 'The same circuit filled all its outlets and preserved the neighboring circuits.'
+        : separated && opened ? observeChannelOpening(first, second, state.layout, proposal) : undefined;
+      return completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ memory, recipes, observedEpoch, observedScope, observed }),
     restore(value: NativeRecord) {

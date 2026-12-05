@@ -11,7 +11,7 @@ import { acquireRelayReturn, type RelayAcquisition } from './observed-relay-rout
 import { acquireDisplayReturn, type DisplayAcquisition } from './display-coupling.ts';
 import { acquireCompartmentReturn, type CompartmentAcquisition } from './compartment-growth.ts';
 import { acquireCaptureReturn, type CaptureRecollection } from './observed-capture-transfer.ts';
-import { assessFallbackProjection, chooseFallbackProjection, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
+import { assessFallbackProjection, chooseFallbackProjection, observeFallbackCompletion, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -1355,6 +1355,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const comparisonExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange) : undefined;
+      const resolutionExplanation = selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof } : comparisonExplanation;
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;
@@ -1392,7 +1393,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(opening ? { accessGoal: opening.goal } : {}),
         ...(frontier.first?.destination ? { expected: frontier.first.destination } : {}),
         steps: steps ?? [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
-          ...(comparisonExplanation ? { resolutionExplanation: comparisonExplanation } : {}) }],
+          ...(resolutionExplanation ? { resolutionExplanation } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -1813,7 +1814,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const retained = retainFallbackLevelKnowledge(proposal.fallbackProjection, before, after, state.fallbackTransfer);
         if (retained) state.fallbackTransfer = retained;
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const fallbackCompletion = proposal.fallbackProjection && after.levels_completed > before.levels_completed
+        ? observeFallbackCompletion(proposal.fallbackProjection, rows, frames ?? []) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return fallbackCompletion ?? { events: [] };
       enterEpoch(before.level_epoch);
       if (access) {
         const expected = access.steps[index]!.after;
@@ -1846,9 +1849,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const source = index === 0 ? proposal.source : explorationKey(before, rows, proposal.panel);
       state.options[source] = proposal.candidates;
       const destination = explorationKey(after, afterRows, proposal.panel), action = commandKey(command);
+      let fallbackObservation: string | undefined;
       if (proposal.fallbackProjection) {
-        const { memory } = await (projectionReturns.get(proposal.fallbackProjection)
+        const { memory, observed } = await (projectionReturns.get(proposal.fallbackProjection)
           ?? assessFallbackProjection(proposal.fallbackProjection, rows, afterRows, before, after));
+        fallbackObservation = observed;
         if (memory) state.fallbackProjection = memory;
         else delete state.fallbackProjection;
       }
@@ -2001,7 +2006,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         events.push({ kind: 'sic_coverage_deadlock_observed', pieces: deadlock.bodies, marks: coverage.layout.marks,
           evidence: [...new Set([...coverage.refs, deadlock.ref])] });
       }
-      let reviewEvidence: string | undefined;
+      let reviewEvidence: string | undefined = fallbackObservation;
       if (proposal.panel && action.startsWith('ACTION6:')) {
         for (const [tool, item] of Object.entries(state.animatedPanelControls ?? {})) {
           const held = item.held;
@@ -2127,7 +2132,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           translations: translations.map(({ from, to, displacement }) => ({ from: from.bbox, to: to.bbox, displacement })),
           evidence: [before.observation_ref, after.observation_ref] });
       }
-      return { events, ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return fallbackCompletion ? { ...fallbackCompletion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     requestedStopReason(observation) {
       if (state.fieldLoss?.ref === observation.observation_ref) {

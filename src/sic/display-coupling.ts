@@ -203,9 +203,13 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
     const situation = choice.distance > 1 ? `Prepare an untested setting in ${choice.distance} switch changes and compare the intermediate signals.`
       : layout.terminals ? 'Test the new switch setting and compare its effect on every terminal lamp.'
         : 'Test the new switch setting and compare the intermediate signals with the final lamp.';
-    const why = `${choice.hypotheses} candidate signal rules are still compatible with the measurements. ${choice.distance === 1
-      ? 'This click reaches the selected setting for the next comparison.'
-      : `This is the first of ${choice.distance} control changes needed for the selected setting.`}`;
+    const activation = Math.round(choice.predictedActivation * 100);
+    const terminal = layout.terminals ? 'all terminal indicators' : 'the final indicator';
+    const ranked = `SIC compared ${choice.settingsCompared} untested ${choice.settingsCompared === 1 ? 'setting' : 'settings'}. This setting ranked highest among those with an available next move, with ${activation}% estimated activation for ${terminal} and a penalty for extra clicks.`;
+    const next = choice.distance === 1 ? 'This click reaches that setting.'
+      : choice.seen ? `This click revisits a known setting on the ${choice.distance}-click route to it.`
+        : `This click visits a new intermediate setting on the ${choice.distance}-click route to it.`;
+    const why = `${ranked} ${next}`;
     const expected = 'The selected control changes state. Compare the intermediate signals and the terminal indicators against their earlier states.';
     return { status: 'proposed', kind: displayCouplingId, actions, needId: need.id, cascade: { local, current, choice },
       steps: [{ action: command, expected_after: { setting: choice.setting }, point_binding: witness,
