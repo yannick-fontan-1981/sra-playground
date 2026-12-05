@@ -333,7 +333,10 @@ function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
   if (!raw || !Array.isArray(raw.bounds) || raw.bounds.length !== 4 || !raw.bounds.every(value => natural(value) !== null)) return;
   const frameIndex = raw.frameIndex === null ? null : natural(raw.frameIndex) ?? undefined;
   const bounds = raw.bounds as unknown as NativeBox;
-  if (frameIndex !== undefined && bounds[0] <= bounds[2] && bounds[1] <= bounds[3]) return { frameIndex, bounds };
+  if (frameIndex === undefined || bounds[0] > bounds[2] || bounds[1] > bounds[3]) return;
+  if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds };
+  const beforeFrameIndex = natural(raw.beforeFrameIndex);
+  if (frameIndex !== null && beforeFrameIndex !== null && beforeFrameIndex < frameIndex) return { frameIndex, beforeFrameIndex, bounds };
 }
 
 /** Project only the selected owner's sealed observations for this exact acquisition. */

@@ -16,7 +16,7 @@ function coversRegion(rows: NativeRows, [left, top, right, bottom]: NativeBox): 
 
 /** Reuse the measured pre-transition condition on the actual ordered animation. */
 export function observedCompletionFrame(frames: readonly NativeRows[], bounds: NativeBox,
-  matches: (frame: NativeRows) => boolean): NativeCompletionWitness | undefined {
+  matches: (frame: NativeRows) => boolean): NativeAnimationWitness | undefined {
   const frameIndex = frames.findIndex(frame => coversRegion(frame, bounds) && matches(frame));
   return frameIndex < 0 ? undefined : { frameIndex, bounds };
 }
@@ -32,12 +32,16 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
       after: null,
     };
   }
-  const proof = cropObservedAnimation({ frameIndex: witness.frameIndex, bounds: witness.bounds }, before, frames);
+  const { frameIndex, beforeFrameIndex } = witness;
+  if (beforeFrameIndex !== undefined && beforeFrameIndex >= frameIndex) return undefined;
+  const baseline = beforeFrameIndex === undefined ? before : frames[beforeFrameIndex];
+  if (!baseline) return undefined;
+  const proof = cropObservedAnimation({ frameIndex, bounds: witness.bounds }, baseline, frames);
   if (!proof) return undefined;
   return {
     ...proof, label: 'Completion animation',
-    beforeLabel: 'Before the winning action',
-    afterLabel: 'Animation frame ' + (witness.frameIndex + 1) + ' from the winning action',
+    beforeLabel: beforeFrameIndex === undefined ? 'Before the winning action' : 'Animation frame ' + (beforeFrameIndex + 1) + ' from the winning action',
+    afterLabel: 'Animation frame ' + (frameIndex + 1) + ' from the winning action',
   };
 }
 
