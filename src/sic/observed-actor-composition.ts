@@ -71,9 +71,11 @@ type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?
   roster?: {ink:number;cell:Cell}[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   exchangeTrial?: ExchangeTrial; };
 type Approach = { kind: 'contact' | 'alignment'; binding: string };
+type TransferAlignment = { mirror: Cell; stance: Cell; destination: Cell; placement?: Cell; gain?: number };
 type InterruptedApproach = { approach: Approach; ink: number; remaining: number; landing: Cell; evidence: string };
 type FailedApproach = { prefix: string[]; interruption: InterruptedApproach };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; access?: AccessPlan;
+  alignment?: TransferAlignment;
   contactContrast?: string; exchangeScope?: string; approach?: Approach; resumedApproach?: InterruptedApproach; alternativeTo?: InterruptedApproach };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
@@ -525,12 +527,12 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
   const routes=scene.actors.map(actor=>walks(scene,h,actor));
   const offers:Offer[]=[];
   const active=scene.active;
-  const add=(actor:Actor, steps:Step[], kind:string, score:number, test?:string,target?:Cell)=>{
+  const add=(actor:Actor, steps:Step[], kind:string, score:number, test?:string,target?:Cell,alignment?:TransferAlignment)=>{
     const selection=actor.ink!==active.ink;
     if(!steps.length||selection&&h.guarded.includes(JSON.stringify([active.ink,active.cell,'ACTION6',actor.ink])))return;
     const switchStep:Step={action:address(actor.cell,h.shape!),from:active.cell,actor:active.ink,select:actor.ink};
     offers.push({ink:actor.ink,steps:selection?[switchStep,...steps]:steps,kind,score:score-steps.length-(selection?4:0),
-      ...(test?{test}:{}),...(target?{target}:{})});
+      ...(test?{test}:{}),...(target?{target}:{}),...(alignment?{alignment}:{})});
   };
   const ready=pairs.every(pair=>pair.mirror===pair.placement && scene.actors.some(actor=>actor.cell===pair.stance)
     && scene.tiles.get(pair.destination)?.preview);
@@ -562,7 +564,7 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
           if(!scene.tiles.get(movedMirror)?.passable&&!portable(scene.tiles.get(movedMirror)))continue;
           const test=JSON.stringify([actor.ink,stance,dir.action,pair.mirror,tileKey(tile)]);
           if(!h.guarded.includes(test))add(actor,[...route,{action:command(dir.action),from:stance,actor:actor.ink,
-            tile:tileKey(scene.tiles.get(pair.mirror))}],'prepare_transfer_by_moving_reflector',650,test,pair.mirror);
+            tile:tileKey(scene.tiles.get(pair.mirror))}],'prepare_transfer_by_moving_reflector',650,test,pair.mirror,pair);
         }
       }
       continue;
@@ -571,7 +573,7 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
       for(const [index,actor] of scene.actors.entries()){
         if(pairs.some(other=>other!==pair&&other.stance===actor.cell))continue;
         const route=routes[index]!.get(pair.stance)?.route;
-        if(route) add(actor,route,'occupy_stance_for_joint_transfer',550);
+        if(route) add(actor,route,'occupy_stance_for_joint_transfer',550,undefined,undefined,pair);
       }
     }
   }
@@ -876,9 +878,9 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
     if(selection.length&&blockedSelection) continue;
     const bestKnown = h.roles[actor.ink];
     const paths = walks(scene,h,actor);
-    const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell, approach?:Approach)=>offers.push({
+    const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell, approach?:Approach, alignment?:TransferAlignment)=>offers.push({
       ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,...(test?{test}:{}),...(target?{target}:{}),
-      ...(approach?{approach}:{}),
+      ...(approach?{approach}:{}),...(alignment?{alignment}:{}),
     });
     for(const goal of openGoals) {
       const route=paths.get(goal)?.route;
@@ -947,7 +949,8 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
         if (route.length && !rendered) {
           const stalledStance=[actor.ink,cell].join(',');
           if(h.recoveredCycles?.some(cycle=>cycle.some(pose=>pose.split('|').includes(stalledStance))))continue;
-          add(route,'approach_a_visible_transfer_alignment',540+gain*3-route.length*4,undefined,target,approach);
+          add(route,'approach_a_visible_transfer_alignment',540+gain*3-route.length*4,undefined,target,approach,
+            {mirror,stance:cell,destination:target,gain});
         } else if(rendered){
           for(const action of h.trigger?[h.trigger]:inputs.filter(name=>!h.directions.some(d=>isDirectional(d,name)))) {
             const test=JSON.stringify([actor.ink,cell,action,target]);
@@ -1904,8 +1907,9 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
   if (offer.resumedApproach && index === 0) {
     const interrupted = offer.resumedApproach;
     const objective = interrupted.approach.kind === 'contact' ? 'contact test' : 'transfer alignment';
+    const site = offer.alignment ? boardSquare(offer.alignment.stance) : target;
     return {
-      why: `The updated route can still reach the same ${objective}${target ? ` at ${target}` : ''} in ${commandsLeft}. The earlier plan had ${interrupted.remaining} commands left when the square at ${boardSquare(interrupted.landing)} changed appearance.`,
+      why: `The updated route can still reach the same ${objective}${site ? ` at ${site}` : ''} in ${commandsLeft}. The earlier plan had ${interrupted.remaining} commands left when the square at ${boardSquare(interrupted.landing)} changed appearance.`,
       expected: step.select !== undefined ? `Look for the selection mark on the ${actor}.`
         : landing ? `Check that the ${actor} reaches ${landing} on the updated route.`
         : 'Check the selected piece and the target after applying the command from the verified position.',
@@ -1998,6 +2002,26 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     why: 'A visible pattern marks a possible landing square. SIC can try the transfer from this position and check whether the piece actually arrives there.',
     expected: `Compare the ${actor}’s actual position with the indicated landing square.`,
   };
+  if (landing && offer.alignment) {
+    const { mirror, stance, destination, placement, gain } = offer.alignment;
+    const reflector = boardSquare(mirror), origin = boardSquare(stance), arrival = boardSquare(destination);
+    const why = placement && placement !== mirror
+      ? `The part at ${reflector} needs to move toward ${boardSquare(placement)} to line up the transfer from ${origin} to ${arrival}. This walk gets the piece into position to move it.`
+      : `From ${origin}, the part at ${reflector} could redirect the piece to ${arrival}.${gain !== undefined
+        ? ` That landing would bring the piece at least ${gain} ${gain === 1 ? 'cell' : 'cells'} closer to an empty marked destination.`
+        : ' This alignment prepares one of the transfers the plan needs to make together.'}`;
+    return { why: `${why} This route has ${commandsLeft} remaining.`,
+      expected: `Check that the ${actor} reaches ${landing}. When the pieces are in place, look for a landing preview at ${arrival}.` };
+  }
+  if (landing && target && (offer.kind === 'test_displacement_on_withdrawal' || offer.kind === 'test_reachable_object_contact'
+    || offer.kind === 'test_unmeasured_command_near_object')) {
+    const stance = boardSquare(offer.steps.at(-1)!.from);
+    const test = offer.kind === 'test_displacement_on_withdrawal' ? 'check whether the object follows a step away'
+      : offer.kind === 'test_unmeasured_command_near_object' ? 'test what the unmeasured command does next to it'
+        : 'check whether the piece can enter its square or move the object';
+    return { why: `At ${stance}, the piece will be beside the object at ${target}. Follow this route to ${test}. It has ${commandsLeft} remaining.`,
+      expected: `Check that the ${actor} reaches ${landing} and the object stays at ${target} during the approach.` };
+  }
   if (landing) return {
     why: (offer.exchangeScope ? 'The command already produced a distant exchange. This route changes where it is tested. '
       : offer.contactContrast ? `A command already moved two distant patterns. Testing the nearby object${target ? ` at ${target}` : ''} can reveal a separate interaction. ` : '')
