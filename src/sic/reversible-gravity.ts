@@ -19,8 +19,12 @@ export type GravityHistory = {
   supportHeading?: Gravity;
   terrain: Record<string, Tile>;
 };
+type GravityRouteBasis = { kind: 'exit' | 'protected' | 'frontier' | 'restoreHeading' | 'reachableStop'; moves: number }
+  | { kind: 'approach'; moves: number; rows: number }
+  | { kind: 'testInversion' }
+  | { kind: 'openExitCorridor' };
 export type GravityStep = { command: NativeCommand; index: number; landing: number; direction: Gravity; frontier: boolean;
-  edit: 'remove' | 'invert' | 'solidify' | 'open' | 'spread' | null; changes?: readonly [number, Tile][] };
+  edit: 'remove' | 'invert' | 'solidify' | 'open' | 'spread' | null; changes?: readonly [number, Tile][]; routeBasis?: GravityRouteBasis };
 
 export const solidGravityTile = (tile: Tile | undefined) => tile === 'wall' || tile === 'removable' || tile === 'inverter'
   || tile === 'ceiling_solid' || tile === 'propagating';
@@ -270,7 +274,9 @@ export function chooseGravityReversal(view: GravityView, memory: GravityHistory,
   let opensGoal: GravityStep | null = null;
   for (let i = 0; i < queue.length && i < 5000; i++) {
     const node = queue[i]!;
-    if (read(node.at, node.mask) === 'exit' && node.first) return node.first;
+    if (read(node.at, node.mask) === 'exit' && node.first) return {
+      ...node.first, routeBasis: { kind: 'exit', moves: node.depth },
+    };
     const worldRow = memory.rowOrigin + Math.floor(node.at / width), invert = node.direction !== memory.direction;
     if (node.first) {
       const extra = node.direction < 0 ? memory.highest - worldRow : worldRow - memory.lowest;
@@ -280,8 +286,16 @@ export function chooseGravityReversal(view: GravityView, memory: GravityHistory,
       // Restoring the heading can require preparing a safe landing before making any vertical progress.
       const restored = invert && node.direction === goalDirection ? 40 : 0;
       const value = novelty + closer * 8 + restored - node.depth - (invert ? 2 : 0);
-      if (value > (best?.value ?? 0)) best = { value, step: node.first };
-      if (node.protectedLanding && value > (prepared?.value ?? -Infinity)) prepared = { value, step: node.first };
+      if (value > (best?.value ?? 0)) {
+        const routeBasis: GravityStep['routeBasis'] = node.frontier ? { kind: 'frontier', moves: node.depth }
+          : closer ? { kind: 'approach', moves: node.depth, rows: closer }
+            : restored ? { kind: 'restoreHeading', moves: node.depth }
+              : { kind: 'reachableStop', moves: node.depth };
+        best = { value, step: { ...node.first, routeBasis } };
+      }
+      if (node.protectedLanding && value > (prepared?.value ?? -Infinity)) prepared = {
+        value, step: { ...node.first, routeBasis: { kind: 'protected', moves: node.depth } },
+      };
     }
     if (node.frontier || node.at < 0 || node.at >= tiles.length || node.depth >= Math.min(remaining, 9)) continue;
     const offer = (index: number, mask: number, direction: Gravity, action_ref: string, edit: GravityStep['edit']) => {
@@ -291,9 +305,9 @@ export function chooseGravityReversal(view: GravityView, memory: GravityHistory,
         : { action_ref, data: {} };
       const step = { command, index, landing: arrival.at, direction, frontier: arrival.frontier, edit };
       if (!node.first && memory.denied.includes(gravityAttempt(view, step, memory))) return;
-      if (!node.first && index === goalGate && edit === 'invert') opensGoal = step;
+      if (!node.first && index === goalGate && edit === 'invert') opensGoal = { ...step, routeBasis: { kind: 'openExitCorridor' } };
       if (!node.first && edit === 'invert' && !memory.inverted && view.exit === null && arrival.at !== node.at) {
-        best = { value: Infinity, step };
+        best = { value: Infinity, step: { ...step, routeBasis: { kind: 'testInversion' } } };
       }
       const protectedLanding = node.protectedLanding || (retainGoal && !memory.reversedHere && edit === 'invert' && !arrival.frontier
         && read(arrival.at + direction * width, mask) === 'ceiling_solid'
