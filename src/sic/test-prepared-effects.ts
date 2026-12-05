@@ -272,6 +272,7 @@ const labels: Record<Experiment['phase'], string> = {
   carryB: 'Test the transported change against the control from this destination',
 };
 import {completionContacts} from './terminal-contact.ts';
+import { observeMatchedReceivers } from './receiver-completion.ts';
 import {exposedUnderParts} from './controlled-parts.ts';
 export function createPreparedEffects(informationPreference?: InformationPreference, limits?: { maxDepth: number; maxNodes: number },
   reviewRouteCompletion?: RouteCompletionReview): NativeFamily<Offer> {
@@ -777,7 +778,9 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const finding = localFinding ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
       const route = trial.contactProject?.project;
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
-      const completion = reached ?? (a.levels_completed > b.levels_completed ? observeSharedTrialCompletion(b, c, r, frames) : undefined);
+      const completion = reached ?? (a.levels_completed > b.levels_completed
+        ? observeSharedTrialCompletion(b, c, r, frames) ?? (trial.phase === 'verifyMarkedCursor' ? observeMatchedReceivers(r, frames) : undefined)
+        : undefined);
       const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
