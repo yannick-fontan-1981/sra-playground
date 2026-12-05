@@ -123,11 +123,16 @@ function observeMarkerCompletion(measured: ConstellationEvidence, step: Step, fr
   if (!targetBox) return undefined;
   const regions = bodies.flatMap((body, i) => [bounds(constellationBodyPixels(body, step.poses![i]!)),
     bounds(constellationBodyPixels(body, poses[i]!))].filter((box): box is NativeBox => box !== null));
-  const proof = observedCompletionFrame(frames, encloseReturnRegions(targetBox, regions), frame =>
+  const projected = encloseReturnRegions(targetBox, regions);
+  const [left, top, right, bottom] = projected;
+  const visible: NativeBox = [Math.max(0, left), Math.max(0, top), Math.min(model.width - 1, right), Math.min(model.height - 1, bottom)];
+  const clipped = visible.some((value, index) => value !== projected[index]);
+  const proof = observedCompletionFrame(frames, visible, frame =>
     (!step.materialContact || contactObserved(measured, step, frame))
     && constellationAgreement(frame, model, expected, poses, poses[active]!, active));
   return proof ? { resolutionCompletion: proof,
-    reviewEvidence: 'The winning animation shows the pieces in the projected arrangement that covers the markers of each color.' } : undefined;
+    reviewEvidence: 'The winning animation shows the pieces in the projected arrangement that covers the markers of each color.'
+      + (clipped ? ' Part of the projected outline extends outside the visible board.' : '') } : undefined;
 }
 
 export function nextMarkerProbe(measured: ConstellationEvidence, rows: NativeRows, cursor: Point, inputs: readonly string[]): Step | null {
