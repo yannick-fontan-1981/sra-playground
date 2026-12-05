@@ -8,6 +8,7 @@ import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformR
 import { sicNeedId } from './need-identity.ts';
 import { mechanismDisposition, type ObservedMechanism } from './mechanism-evidence.ts';
 import { accessBridges, boardOf, firstCargoMove, type CargoState } from './alignment-exploration.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 export const observedActorCompositionId = 'sic_observed_actor_composition';
 
@@ -1801,7 +1802,86 @@ function appearance(observation: NativeObservation, ink: number): string {
   return name && !name.startsWith('color ') ? name + ' piece' : 'selected piece';
 }
 
-function describeActorStep(o: NativeObservation, offer: Offer, step: Step) {
+function boardSquare(cell: Cell) {
+  const [x, y] = point(cell);
+  return `row ${y + 1}, column ${x + 1}`;
+}
+
+const relaySquare = (cell: number) => boardSquare(decodeCell(cell));
+const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' and ');
+
+function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string) {
+  const relay = step.relay, platform = step.platform;
+  if (!relay && !platform) return undefined;
+  const trial = step.circuitTrial ?? h.circuitTarget;
+  const transfer = relay?.projected ?? platform?.projected ?? [];
+  const sources = relay?.before.loads ?? platform!.before.loads;
+  const loaded = (relay?.after.loads ?? platform!.after.loads).filter(cell => !sources.includes(cell));
+  const supports = relay?.after.supports.filter(cell => !relay.before.supports.includes(cell)) ?? [];
+  const held = relay && (h.relayField?.platforms ?? []).find(mark => !relay.before.supports.includes(mark.cell)
+    && relayPlatformAvailable(mark, relay.before) && relayControlOccupied(relay.before, mark.control));
+  const relayTransfer = relay && h.relay?.slice(h.relay.indexOf(relay) + 1).find(next => next.projected.length
+    && next.before.actors[relay.actor] !== next.after.actors[relay.actor]);
+  const platformTransfer = platform && h.platformPlan?.slice(h.platformPlan.indexOf(platform) + 1).find(next => next.projected.length
+    && next.before.actor !== next.after.actor);
+  const alignment = relayTransfer && relay ? relayTransfer.before.actors[relay.actor] : platformTransfer?.before.actor;
+  const destinations = offer.destinations ?? h.relayField?.goals.map(decodeCell)
+    ?? (h.platformField ? [decodeCell(h.platformField.goal)] : []);
+  const purpose = offer.kind === 'prepare_reserved_loads_and_hold_crossing' ? 'Put the crossing under control and leave room to move the weights'
+    : offer.kind === 'load_the_platforms_for_permanent_crossing' ? 'Put weights on the temporary crossing'
+      : offer.kind === 'release_control_to_build_permanent_crossing' ? 'Turn the weighted crossing into permanent footholds'
+        : trial !== undefined ? 'Test the effect of holding the linked control'
+          : offer.kind === 'complete_destinations_after_permanent_crossing' ? 'Reach the marked destinations over the stable crossing'
+            : transfer.length ? 'Use the measured reflection to move the aligned pieces' : 'Advance the route to a marked destination';
+  let why: string;
+  if (step.circuitTrial !== undefined) why = held && offer.kind === 'cross_on_held_platforms_and_test_control'
+    ? `The planner found a route to the untested control at ${relaySquare(step.circuitTrial)} with the crossing held. Occupy it to see which passages change.`
+    : `Holding the control at ${relaySquare(step.circuitTrial)} lets SIC compare the passages before and after this test.`;
+  else if (offer.kind === 'prepare_reserved_loads_and_hold_crossing') why = 'The route needs the linked crossing to stay available while a second piece reaches the weights. This move prepares that arrangement.';
+  else if (offer.kind === 'load_the_platforms_for_permanent_crossing') why = held
+    ? `The control at ${relaySquare(held.control)} keeps the temporary crossing available. Use that time to position the weights before releasing it.`
+    : 'The plan needs weights on the temporary platforms so the crossing can survive a change of control state.';
+  else if (offer.kind === 'release_control_to_build_permanent_crossing') why = 'The temporary crossing has been loaded. Releasing its control tests whether the weights turn into footholds that stay available.';
+  else if (trial !== undefined) why = `The route reaches the available test at ${relaySquare(trial)}. Earlier steps preserve the access it needs.`;
+  else if (supports.length) why = h.transfer?.support
+    ? 'An earlier placement showed how a weight can form a foothold on a matching surface. This move applies that effect to extend the crossing.'
+    : 'The model predicts that placing a weight here can form a foothold. Test that effect to see whether it extends the route.';
+  else if (transfer.length) why = transfer.length === 1
+    ? 'The reflection model predicts a landing for the aligned piece from this position.'
+    : 'The reflection model predicts that one command will move the aligned pieces to their respective landings.';
+  else if (platform && loaded.length) why = 'The plan needs a different weight arrangement to keep access to the marked destination. This move shifts the weight along that plan.';
+  else if (held && relayControlOccupied(relay!.after, held.control)) why = `The control at ${relaySquare(held.control)} keeps an available crossing in the model. Continue toward a marked destination while it stays held.`;
+  else if (step.to && destinations.includes(step.to)) why = `The measured move reaches the marked destination at ${boardSquare(step.to)}.`;
+  else if (alignment !== undefined) why = `The later reflection needs the ${actor} aligned at ${relaySquare(alignment)}. This move follows the approach to that square.`;
+  else why = 'The measured move reaches the next square in the projected route, preserving the positions needed for the following interaction.';
+
+  const expected = [step.to === step.from ? `The ${actor} should stay on its present square.`
+    : `Check the ${actor} at ${boardSquare(step.to!)}.`];
+  if (transfer.length) expected.push(`Check the reflected ${transfer.length === 1 ? 'piece' : 'pieces'} at ${cellsNamed(transfer)}.`);
+  else if (loaded.length) expected.push(`Check the ${loaded.length === 1 ? 'weight' : 'weights'} at ${cellsNamed(loaded)}.`);
+  if (supports.length) expected.push(`Check for ${supports.length === 1 ? 'a stable foothold' : 'stable footholds'} at ${cellsNamed(supports)}.`);
+  if (step.circuitTrial !== undefined || step.pressureTrial) expected.push('Check which passages or platforms change while the control is held.');
+  else if (relay && h.relayField) {
+    for (const gate of h.relayField.gates) {
+      const prior = relayGateClosed(gate, relay.before, h.relayField.plate);
+      if (prior !== relayGateClosed(gate, relay.after, h.relayField.plate)) expected.push(`Check whether the passage at ${relaySquare(gate.cell)} ${prior ? 'opens' : 'closes'}.`);
+    }
+    for (const mark of h.relayField.platforms ?? []) {
+      const available = relayPlatformAvailable(mark, relay.after);
+      if (!relay.after.supports.includes(mark.cell) && available !== relayPlatformAvailable(mark, relay.before)) {
+        expected.push(`Check whether the platform at ${relaySquare(mark.cell)} ${available ? 'becomes available' : 'retracts'}.`);
+      }
+    }
+  } else if (platform && h.platformField) {
+    for (const mark of h.platformField.platforms) {
+      const available = platformAvailable(mark, platform.after);
+      if (available !== platformAvailable(mark, platform.before)) expected.push(`Check whether the platform at ${relaySquare(mark.cell)} ${available ? 'becomes available' : 'retracts'}.`);
+    }
+  }
+  return { purpose, why, expected: expected.join(' ') };
+}
+
+function describeActorStep(o: NativeObservation, offer: Offer, step: Step, h: History) {
   const actor = appearance(o, step.select ?? step.actor);
   if (offer.resumedApproach && step === offer.steps[0]) {
     const objective = offer.resumedApproach.approach.kind === 'contact' ? 'contact test' : 'transfer alignment';
@@ -1835,6 +1915,40 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step) {
     why: 'The next route or experiment uses a different piece. SIC needs to see which piece receives the controls before continuing.',
     expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
   };
+  const linked = describeLinkedStep(offer, step, h, actor);
+  if (linked) return linked;
+  if (step.contact && offer.kind === 'test_displacement_on_withdrawal') return {
+    why: `The object at ${boardSquare(step.contact)} sits beside the selected piece. Moving away tests whether the object follows into the square the piece frees.`,
+    expected: 'Check the direction of the selected piece and whether the adjacent object takes its previous position.', mode: 'measurement',
+  };
+  if (step.contact && offer.kind === 'test_unmeasured_command_near_object') return {
+    why: `The object at ${boardSquare(step.contact)} is in reach. This available command still needs a test from a position next to it.`,
+    expected: 'Compare the position and appearance of the selected piece and the object after the command.', mode: 'measurement',
+  };
+  if (offer.target && step.to === undefined && step.select === undefined) {
+    const target = boardSquare(offer.target);
+    if (offer.kind === 'compose_object_with_stationary_mark') return {
+      why: `The object at ${target} lies in a line that ends at a visible control. This contact tests whether it can be left holding that control.`,
+      expected: 'Check where the objects end up and whether the control or a passage changes.',
+    };
+    if (offer.kind === 'test_extended_chain_capacity') {
+      const known = h.roles[step.actor]?.capacity ?? 0;
+      return { why: `The reachable row beginning at ${target} is longer than the ${known} objects already moved together in a measured test. Try it with a clear landing.`,
+        expected: 'Compare the whole row before and after. Check which objects moved together and where the row ends.', mode: 'measurement' };
+    }
+    if (offer.kind === 'contrast_capacity_at_a_row_of_objects' || offer.kind === 'test_reachable_chain_composition') return {
+      why: `Several objects line up from ${target}. This arrangement tests whether one contact can move a row together.`,
+      expected: 'Compare the piece and each object in the row with their positions before contact.', mode: 'measurement',
+    };
+    if (offer.kind === 'prepare_transfer_by_moving_reflector') return {
+      why: `Moving the reflector at ${target} in this direction brings it closer to the alignment projected for a transfer.`,
+      expected: 'Check the reflector’s new position and look for the resulting preview of the transfer.',
+    };
+    if (offer.kind === 'test_reachable_object_contact' || offer.kind === 'test_reachable_object_composition') return {
+      why: `The object at ${target} is reachable with a measured direction. Test whether this actor can move it or enter the square.`,
+      expected: 'Compare the positions of the actor and the visible object after contact.', mode: 'measurement',
+    };
+  }
   if (offer.kind === 'calibrate_actor_action') return {
     mode: 'measurement',
     why: 'The board identifies an active piece. SIC still needs to measure what this command does in the current arrangement.',
@@ -1915,7 +2029,115 @@ function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, cur
   return movement;
 }
 
-function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[]) {
+function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prior: Scene, scene: Scene, matched: boolean, relayVerified: boolean) {
+  const movement = describeActorReturn(o, step, prior, scene, matched);
+  const effects: string[] = [];
+  const controls = new Set([...prior.plates, ...scene.plates]);
+  for (const control of controls) {
+    const pressed = pressureHeld(scene, control);
+    if (pressed !== pressureHeld(prior, control)) effects.push(`The control at ${boardSquare(control)} ${pressed ? 'is now held' : 'was released'}.`);
+  }
+  for (const [cell, { gate }] of scene.tiles) {
+    const before = prior.tiles.get(cell)?.gate;
+    if (before && gate && before.accent === gate.accent && before.open !== gate.open) {
+      effects.push(`The passage at ${boardSquare(cell)} ${gate.open ? 'opened' : 'closed'}.`);
+    }
+  }
+  const platforms = h.platformField?.platforms ?? h.relayField?.platforms ?? [];
+  for (const mark of platforms) {
+    const cell = decodeCell(mark.cell);
+    const binding = h.platformField?.bindings[mark.cell] ?? h.hydraulic?.bindings[mark.cell];
+    const medium = h.relayField?.waterInks[mark.cell] ?? mediumInk(h, o);
+    if (!binding || medium === undefined || !h.shape) continue;
+    const before = platformGlyph(prior.tiles.get(cell), h.shape.pitch, medium, binding.accent);
+    const after = platformGlyph(scene.tiles.get(cell), h.shape.pitch, medium, binding.accent);
+    if (before?.frame === binding.frame && after?.frame === binding.frame && before.active !== after.active) {
+      effects.push(`The platform at ${boardSquare(cell)} ${after.active ? 'became available' : 'retracted'}.`);
+    }
+  }
+  if (step.relay && relayVerified) {
+    const supports = step.relay.after.supports.filter(cell => !step.relay!.before.supports.includes(cell));
+    if (supports.length) effects.push(`${supports.length === 1 ? 'A new foothold' : 'New footholds'} appeared at ${cellsNamed(supports)}.`);
+  }
+  const verified = step.relay ? relayVerified : matched;
+  if (verified) {
+    const projected = step.relay?.projected ?? step.platform?.projected ?? [];
+    const oldLoads = step.relay?.before.loads ?? step.platform?.before.loads ?? [];
+    const changedLoads = (step.relay?.after.loads ?? step.platform?.after.loads ?? []).filter(cell => !oldLoads.includes(cell));
+    if (changedLoads.length) effects.push(`The ${changedLoads.length === 1 ? 'weight' : 'weights'} reached ${cellsNamed(changedLoads)}.`);
+    else if (projected.length && !effects.length) effects.push(`The reflected arrangement matched the projected squares at ${cellsNamed(projected)}.`);
+  }
+  if (!matched) {
+    if (step.relay && h.relayField) for (const gate of h.relayField.gates) {
+      const cell = decodeCell(gate.cell), observed = scene.tiles.get(cell)?.gate;
+      const closed = relayGateClosed(gate, step.relay.after, h.relayField.plate);
+      if (observed?.open === closed) effects.push(`The model expected the passage at ${boardSquare(cell)} to be ${closed ? 'closed' : 'open'}. The return shows it ${observed.open ? 'open' : 'closed'}.`);
+    }
+    effects.push('The observed arrangement differs from the route forecast. SIC stops this plan.');
+  }
+  return [movement, ...effects].join(' ');
+}
+
+function linkedAnimation(h: History, step: Step, before: Scene, after: Scene, frames: readonly NativeRows[]) {
+  if (!h.shape || !frames.length || !step.relay && !step.platform) return undefined;
+  const links = h.relayField?.platforms ?? h.platformField?.platforms ?? [];
+  const relevant = new Set([
+    ...(step.relay?.projected ?? step.platform?.projected ?? []),
+    ...(step.relay?.after.supports ?? []).filter(cell => !step.relay!.before.supports.includes(cell)),
+    ...links.flatMap(mark => [mark.cell, mark.control]),
+    ...(h.relayField?.gates ?? []).map(gate => gate.cell),
+    ...(step.circuitTrial === undefined ? [] : [step.circuitTrial]),
+  ].map(decodeCell));
+  const changed = [...relevant].filter(cell => !before.actors.some(actor => actor.cell === cell)
+    && after.tiles.has(cell) && tileKey(before.tiles.get(cell)) !== tileKey(after.tiles.get(cell)));
+  if (!changed.length) return undefined;
+  return showObservedCells(h.shape, after, [...new Set([before.active.cell, after.active.cell, ...changed])], frames);
+}
+
+function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[], proposal: Proposal, index: number, h: History) {
+  const shape = h.shape, step = proposal.steps[index];
+  if (!shape || !step) return undefined;
+  const before = decode(first, shape, h);
+  if (!before) return undefined;
+  const goals = proposal.offer.destinations ?? (step.platform && h.platformField ? [decodeCell(h.platformField.goal)] : before.goals);
+  if (goals.length !== before.actors.length || new Set(goals).size !== goals.length || goals.some(goal => !before.tiles.has(goal))) return undefined;
+  const alreadyPlaced = goals.every(goal => before.actors.some(piece => piece.cell === goal));
+  const positions = before.actors.map(piece => {
+    const projected = step.relay?.after.actors[shape.inks.indexOf(piece.ink)];
+    const joint = step.expectedActors?.find(actor => actor.ink === piece.ink)?.to;
+    return { ink: piece.ink, cell: projected === undefined ? joint ?? (piece.ink === step.actor ? step.to : undefined) ?? piece.cell
+      : decodeCell(projected) };
+  });
+  if (!goals.every(goal => positions.some(piece => piece.cell === goal))) return undefined;
+  const origins = before.actors.map(piece => piece.cell);
+  const shown = [...goals, ...origins].map(point);
+  const [x, y] = shape.phase, pitch = shape.pitch;
+  const bounds: NativeBox = [x + Math.min(...shown.map(([col]) => col)) * pitch, y + Math.min(...shown.map(([, row]) => row)) * pitch,
+    x + (Math.max(...shown.map(([col]) => col)) + 1) * pitch - 1, y + (Math.max(...shown.map(([, row]) => row)) + 1) * pitch - 1];
+  if (alreadyPlaced) return proposal.offer.kind === 'test_complete_destination_arrangement' ? {
+    resolutionCompletion: { frameIndex: null, bounds },
+    reviewEvidence: 'The arrangement at submission shows all of the marked destinations occupied together.',
+  } : undefined;
+
+  const affected = new Set([...origins, ...goals, ...before.plates, ...Object.keys(h.supports), ...Object.keys(h.gates),
+    ...(step.relay?.projected ?? step.platform?.projected ?? []).map(decodeCell),
+    ...(step.relay?.after.loads ?? step.platform?.after.loads ?? []).map(decodeCell),
+    ...(step.relay?.after.supports ?? []).map(decodeCell),
+    ...(h.relayField?.platforms ?? h.platformField?.platforms ?? []).map(mark => decodeCell(mark.cell))]);
+  const anchors = [...before.tiles].filter(([cell, tile]) => !affected.has(cell) && !tile.preview && !tile.gate
+    && !tile.object && !tile.mirror && tile.plateAccent === null && !background(tile, shape));
+  if (anchors.length < 6) return undefined;
+  const proof = observedCompletionFrame(frames, bounds, rows => {
+    const scene = decode(rows, shape, h);
+    if (!scene || !positions.every(piece => scene.actors.some(actor => actor.ink === piece.ink && actor.cell === piece.cell))) return false;
+    return anchors.filter(([cell, tile]) => tileKey(scene.tiles.get(cell)) === tileKey(tile)).length >= anchors.length * 0.95;
+  });
+  return proof ? { resolutionCompletion: proof, reviewEvidence: goals.length === 1
+    ? 'The winning animation shows the controlled piece on the marked destination.'
+    : 'The winning animation shows all of the marked destinations occupied together in one frame.' } : undefined;
+}
+
+function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History) {
   const actions=steps.map(step=>step.action), reason=offer.access
     ? offer.access.crossing ? `Cross to the ${offer.access.region} platform`
       : offer.access.committing ? `Build the crossing to the ${offer.access.region} platform` : `Reserve a movable object for the ${offer.access.region} platform`
@@ -1934,7 +2156,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       :objectTest?'execute_contact_with_the_observed_instance_and_measure_its_return':'observe_the_predicted_actor_or_interaction'};
   const needId=sicNeedId(goal);
   const id='actor-composition:'+needId;
-  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map(step=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step) ?? null})),offer,
+  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map(step=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step,h) ?? null})),offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
     question:{reason,hypothesis_refs:evidence},route_refs:evidence,
     compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],
@@ -2037,9 +2259,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const first=steps[0]!;
       if(first.select!==undefined){
         const locus:Point=[first.action.data.x!,first.action.data.y!];
-        return proposed(o,offer,[{...first,point_binding:await ObservedInputDomain.makeLocusWitness(o,rows,locus,{reason:'Test which visible actor the click selects',evidence})}],evidence);
+        return proposed(o,offer,[{...first,point_binding:await ObservedInputDomain.makeLocusWitness(o,rows,locus,{reason:'Test which visible actor the click selects',evidence})}],evidence,h);
       }
-      return proposed(o,offer,steps,evidence);
+      return proposed(o,offer,steps,evidence,h);
     },
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
@@ -2104,6 +2326,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const interruption = matched && prior && scene ? changedApproach(p, index, scene, a) : undefined;
       const observed = step.exchangeTrial ? (reversed ? 'The same two patterns returned to their starting squares. The selected piece stayed in place.'
           : 'The two patterns did not visibly return to their starting squares under the same command.')
+        : prior && scene && (step.relay || step.platform) ? describeLinkedReturn(a,h,step,prior,scene,matched,forecast===true)
+        : !boundary && (!prior || !scene) && (step.relay || step.platform || step.contact || step.to)
+          ? 'The returned view leaves the tracking of the pieces unresolved. SIC stops this route and checks the new board.'
         : prior && scene && !step.relay && !step.platform && !step.supportAccess && !p.offer.access
         ? describeActorReturn(a,step,prior,scene,matched) + (interruption ? ' ' + changedApproachResult : '') : undefined;
       return {matched,seal_prefix:sealed,...(observed ? { observed } : {}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
@@ -2111,13 +2336,15 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
     record(b,a,action,first,second,p,index,frames) {
-      if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
+      const proof = a.levels_completed > b.levels_completed ? observeActorCompletion(first, frames ?? [], p, index, h) : undefined;
+      if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
-      if(!before||!after) return {events:[]};
+      if(!before||!after) return {events:[],...proof};
       if(unplannedMaterialLoss(h,step,before,after,b,a)){
         h.materialLoss={evidence:a.observation_ref,choice:materialChoice(b,action),...(p.offer.test?{test:p.offer.test}:{})};
         return {events:[]};
       }
+      const animation = proof ? undefined : linkedAnimation(h, step, before, after, frames ?? []);
       const interruption = changedApproach(p, index, after, a);
       if (interruption) {
         h.interruptedApproach = interruption;
@@ -2349,7 +2576,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         const witness = showObservedCells(h.shape, after, [step.from, after.active.cell, interruption.landing], frames);
         return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: witness } : {}) };
       }
-      return {events:[]};
+      return {events:[],...proof,...(animation ? { resolutionAnimation: animation } : {})};
     },
     observePublicOutcome(b,a,action,first,second) {
       if(h.epoch!==b.level_epoch||!h.shape||b.level_epoch!==a.level_epoch)return;
