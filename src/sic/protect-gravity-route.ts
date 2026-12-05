@@ -7,8 +7,12 @@ import { cameraRowShift, chooseGravityReversal, gravityAttempt, gravityReturn, g
   readReversibleGravity, startingGravity, type GravityHistory, type GravityStep, type GravityView } from './reversible-gravity.ts';
 import { canPlanSupportChain, planSupportChain } from './gravity-support-route.ts';
 import { planPropagatingGravity } from './gravity-propagation-route.ts';
+import { observeProtectedLanding, observeReversibleArrival } from './gravity-completion.ts';
 
 export const protectGravityRouteId = 'sic_protect_gravity_route';
+
+const squareName = (index: number, columns: number) => `row ${Math.floor(index / columns) + 1}, column ${index % columns + 1}`;
+const verticalDirection = (direction: GravityStep['direction']) => direction === -1 ? 'up' : 'down';
 
 type Part = ReturnType<typeof geometricComponents>[number];
 type Tile = 'air' | 'wall' | 'danger' | 'off' | 'on' | 'removable' | 'exit';
@@ -53,6 +57,70 @@ function observedReversal(proposal: ReversibleProposal, rows: NativeRows, frames
   return result ? { next, result } : null;
 }
 const isReversible = (proposal: Proposal): proposal is ReversibleProposal => Object.hasOwn(proposal, 'reversal');
+
+function describeRouteBasis(route: GravityStep['routeBasis']) {
+  if (!route) return '';
+  if (route.kind === 'openExitCorridor') return 'The visible exit lies behind this single blocking tile.';
+  if (route.kind === 'testInversion') return 'This is a chance to check the suspected reversal before the exit is in view.';
+  const length = `${route.moves} ${route.moves === 1 ? 'command' : 'commands'}`;
+  if (route.kind === 'exit') return `The search projects a route to the exit in ${length}.`;
+  if (route.kind === 'protected') return `The search projects a landing shielded from the hazard in ${length}.`;
+  if (route.kind === 'frontier') return `The projected route reaches the edge of known terrain in ${length}.`;
+  if (route.kind === 'approach') return `The search projects a position ${route.rows} ${route.rows === 1 ? 'row' : 'rows'} closer to the exit in ${length}.`;
+  if (route.kind === 'restoreHeading') return `The search projects a fall toward the exit in ${length}.`;
+  return `The search projects an intermediate stop in ${length}.`;
+}
+
+function explainReversal(view: GravityView, step: GravityStep, front: boolean, unknownEdit: boolean, evidence: string[]) {
+  const direction = verticalDirection(step.direction);
+  const focus = squareName(step.index, view.width);
+  const expectedLanding = front ? `Check how far the piece moves ${direction} and which new terrain comes into view.`
+    : `Check the piece at ${squareName(step.landing, view.width)} after any vertical movement.`;
+  if (step.edit === 'invert') return {
+    why: unknownEdit ? `The distinct block at ${focus} is a possible control for the direction of the fall. Test it before relying on a route that needs a reversal.`
+      : `Earlier returns showed how this block reverses the fall. The route through visible and remembered terrain now needs the piece to move ${direction}.`,
+    expected: `Check whether the piece starts falling ${direction}. ${expectedLanding}`, evidence,
+  };
+  if (step.edit === 'solidify') return {
+    why: `The next part of the route needs a stop at ${focus}. Making the tile solid gives the piece protection before entering that column.`,
+    expected: `Check whether the tile at ${focus} becomes solid. ${expectedLanding}`, evidence,
+  };
+  if (step.edit === 'spread') return {
+    why: `Earlier returns showed that this tile can spread into its neighbors. Clear ${focus} while building adjacent stops for the route.`,
+    expected: `Check the cleared center and the new neighboring supports. ${expectedLanding}`, evidence,
+  };
+  if (step.edit) return {
+    why: `The tile at ${focus} blocks progress. The projected route has a safe continuation ${direction} once that tile opens.`,
+    expected: `Check that the tile opens. ${expectedLanding}`, evidence,
+  };
+  return { why: front ? `The visible and remembered path in column ${step.index % view.width + 1} has room to move ${direction}. Enter it to see what lies beyond the edge.`
+    : step.landing === view.exit ? 'The sideways move and fall are projected to put the piece at the visible exit.'
+      : `This sideways move reaches a column with a projected safe stop. The piece can settle there before the next part of the route.`,
+  expected: expectedLanding, evidence };
+}
+
+function describeReversal(proposal: ReversibleProposal, checked: ReturnType<typeof observedReversal>) {
+  if (!checked) return 'The returned terrain could not be aligned with the previous view. SIC stops this route.';
+  const { view, advance } = proposal;
+  const { next, result, spreadingInk } = checked;
+  if (spreadingInk !== undefined) return 'The center cleared and new material appeared in adjacent cells. The piece’s landing is consistent with the existing fall direction.';
+  if (!result.matched) return 'The returned piece or changed tile differs from the projection. SIC sets this attempt aside.';
+  const beforeRow = Math.floor(view.at / view.width);
+  const change = result.landing - beforeRow;
+  const position = change ? `The piece traveled ${Math.abs(change)} ${Math.abs(change) === 1 ? 'row' : 'rows'} ${change < 0 ? 'up' : 'down'}.`
+    : 'The piece stayed on the same row.';
+  const editedTile = next.tiles[advance.index - result.shift * view.width];
+  const edit = result.inverted ? `The fall reversed ${verticalDirection(advance.direction)}. `
+    : result.solidified ? 'The selected tile became solid. '
+      : result.opened || advance.edit && editedTile === 'air' ? 'The selected tile opened. ' : '';
+  const column = view.at % view.width === next.at % next.width ? '' : ` It reached column ${next.at % next.width + 1}.`;
+  const supports = advance.changes?.filter(([index, tile]) => tile === 'propagating' && view.tiles[index] !== tile
+    && next.tiles[index - result.shift * view.width] === tile).length ?? 0;
+  const support = supports ? ` New support appeared in ${supports} nearby ${supports === 1 ? 'square' : 'squares'}.` : '';
+  const aligned = result.alignedThroughMemory ? ' Previously observed terrain confirms the landing.'
+    : result.alignedThroughAnimation ? ' Matching terrain in the animation confirms the landing.' : '';
+  return `${edit}${position}${column}${support}${aligned}`;
+}
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -303,9 +371,12 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
       satisfactionContract: 'official_progress_after_gravity_route' };
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
     const id = protectGravityRouteId + ':' + need.id, actions = [step.command];
+    const explanation = explainReversal(view, step, front, unknownEdit, evidence);
+    const routeBasis = describeRouteBasis(step.routeBasis);
     return { status: 'proposed', kind: protectGravityRouteId, reversal: local, view, advance: step, needId: need.id, actions,
       binding: { observation_ref: ref, level_epoch: epoch },
-      steps: [{ action: step.command, expected_after: gravityTileBox(view, landing), ...(witness ? { point_binding: witness } : {}) }],
+      steps: [{ action: step.command, expected_after: gravityTileBox(view, landing), ...(witness ? { point_binding: witness } : {}),
+        resolutionExplanation: { ...explanation, why: [explanation.why, routeBasis].filter(Boolean).join(' ') } }],
       sicSituationCard: { strategy: selected.id, need: 'Find a safe path to the exit by changing the direction of the fall', situation, evidence,
         agenda: entries, mode, triggerCard: card, actor: view.actor, focus: gravityTileBox(view, step.index), landing: gravityTileBox(view, landing),
         exit: view.exit === null ? null : gravityTileBox(view, view.exit), direction: local.memory.direction },
@@ -358,10 +429,21 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
         subjects: ['moving_piece', 'editable_ceiling', 'hazards'], parentObjective: parent, satisfactionContract: 'official_progress_after_protected_ascent' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = protectGravityRouteId + ':' + need.id;
+      const focus = squareName(step.at, scene.columns);
+      const landing = squareName(step.landing, scene.columns);
+      const why = step.edit === 'on' ? `A solid tile at ${focus} can stop the piece before it rises into ${danger === null ? 'the unprotected column' : 'the visible hazard'}.`
+        : step.edit ? `The tile at ${focus} blocks the rise along the projected route. Opening it gives the piece room to move upward.`
+          : step.landing === scene.exit ? 'The projected sideways move and ascent reach the visible exit.'
+            : protective !== null ? `Moving under the solid tile at ${squareName(protective, scene.columns)} gives the piece a stop before it continues upward.`
+              : `This sideways move enters a clear path to ${step.frontier ? 'the edge of the current view' : landing}.`;
+      const expected = step.edit === 'on' ? `Check the solid tile at ${focus} and the piece stopping below it if it rises.`
+        : step.frontier ? 'Check where the piece stops and which terrain comes into view after it rises.'
+          : `Check the piece at ${landing}${step.edit ? ` and the opened tile at ${focus}` : ''}.`;
       return {
         status: 'proposed', kind: protectGravityRouteId, local, scene, step, attempt: signature(scene, step), needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: tileBox(scene, step.landing), ...(witness ? { point_binding: witness } : {}) }],
+        steps: [{ action, expected_after: tileBox(scene, step.landing), ...(witness ? { point_binding: witness } : {}),
+          resolutionExplanation: { why, expected, evidence } }],
         sicSituationCard: { strategy: selected.id, need: 'Reach the exit without rising into the visible hazards', situation, evidence,
           agenda: entries, mode, triggerCard: card, actor: scene.actor, focus: tileBox(scene, step.at),
           landing: tileBox(scene, step.landing), exit: scene.exit === null ? null : tileBox(scene, scene.exit),
@@ -392,10 +474,17 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
             : proposal.advance.edit === 'spread' ? 'support_propagation_and_landing_confirmed'
             : proposal.advance.edit ? 'blocking_tile_removed_in_gravity_path'
             : 'gravity_landing_confirmed_by_terrain_alignment' : 'reversible_gravity_projection_contradicted';
-        return { matched: !!result?.matched, seal_prefix: true, reason };
+        return { matched: !!result?.matched, seal_prefix: true, reason, observed: describeReversal(proposal, observed) };
       }
       const reason = outcome(proposal, second);
-      return { matched: !!reason, seal_prefix: true, reason: reason ?? 'gravity_projection_contradicted' };
+      const observed = reason === 'protective_ceiling_solidified' ? 'The selected tile became solid.'
+        : reason === 'blocking_cell_opened' ? 'The selected tile opened and the piece reached the projected column.'
+          : reason === 'safe_ascent_beyond_edited_cell' ? 'The piece rose far enough that the edited tile moved out of view.'
+            : reason === 'movement_stopped_under_solidified_ceiling' ? 'The piece moved into the next column and stopped beneath the solid tile.'
+              : reason === 'safe_ascent_and_camera_shift_observed' ? 'The piece rose and the view shifted to show the higher terrain.'
+                : reason === 'safe_lateral_movement_observed' ? 'The piece moved sideways and reached the projected stop.'
+                  : 'The returned terrain or position did not confirm the projected landing. SIC sets this attempt aside.';
+      return { matched: !!reason, seal_prefix: true, reason: reason ?? 'gravity_projection_contradicted', observed };
     },
     record(before, after, _action, _first, second, proposal, _index, frames = []) {
       if (isReversible(proposal) && after.levels_completed > before.levels_completed && proposal.reversal.memory.inverted) {
@@ -403,13 +492,24 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
           refs: [...proposal.reversal.refs.slice(-3), after.observation_ref],
           ...(proposal.reversal.spreadingInk === undefined ? {} : { spreadingInk: proposal.reversal.spreadingInk }) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const proof = after.levels_completed > before.levels_completed
+        ? isReversible(proposal)
+          ? observeReversibleArrival(proposal.view, frames, rows => readReversibleGravity(rows, proposal.reversal.geometry,
+            proposal.reversal.carriesProtection, proposal.reversal.spreadingInk))
+          : observeProtectedLanding(proposal.scene.actor, tileBox(proposal.scene, proposal.step.landing),
+            !proposal.step.frontier && proposal.scene.exit === proposal.step.landing, frames, rows => {
+              if (!outcome(proposal, rows)) return undefined;
+              const next = readScene(rows, geometricComponents(rows), proposal.scene.layout);
+              if (next && next.actor.some((value, index) => value !== proposal.scene.actor[index])) return next.actor;
+            })
+        : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...proof };
       if (isReversible(proposal)) {
         const { reversal: local, advance, view } = proposal, { memory } = local;
         const checked = observedReversal(proposal, second, frames);
         if (!checked) {
           reversal = { ...local, stopped: true };
-          return { events: [] };
+          return { events: [], ...proof };
         }
         const { next, result } = checked;
         const origin = memory.rowOrigin + result.shift, landing = memory.rowOrigin + result.landing;
@@ -432,13 +532,13 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
           seen: [...new Set([...memory.seen, gravityStateKey(next, origin, direction)])],
           denied: result.matched ? memory.denied : [...memory.denied.slice(-16), gravityAttempt(view, advance, memory)] } };
         return { events: [], ...(checked.spreadingInk !== undefined
-          ? { reviewEvidence: 'The center cleared and material appeared in adjacent cells without a reversal of gravity.' } : {}) };
+          ? { reviewEvidence: 'The center cleared and material appeared in adjacent cells without a reversal of gravity.' } : {}), ...proof };
       }
       const { local, step } = proposal, confirmed = outcome(proposal, second);
       state = { ...local, refs: confirmed ? [...local.refs.slice(-5), after.observation_ref] : local.refs,
         solidVerified: local.solidVerified || confirmed === 'movement_stopped_under_solidified_ceiling',
         rejected: confirmed ? [] : [...local.rejected.slice(-12), proposal.attempt] };
-      return { events: [] };
+      return { events: [], ...proof };
     },
     state: () => ({ state, reversal, ...(reversalWitness ? { reversalWitness } : {}) }),
     restore(value: NativeRecord) {
