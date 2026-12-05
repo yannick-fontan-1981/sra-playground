@@ -1,5 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -230,6 +232,64 @@ function box(point: NativePoint, radius: number): NativeBox {
   return [x-radius,y-radius,x+radius,y+radius];
 }
 
+const exitEdge = (scene: Scene) => ['right', 'bottom', 'left', 'top'][scene.exitHeading]!;
+const positionLabel = ([x, y]: NativePoint) => `(${x}, ${y})`;
+
+function explainTurnPostStep(local: State, choice: Choice) {
+  const { scene } = local;
+  if (choice.kind === 'observe') return {
+    why: 'The moving piece and an opening are visible, but the effect of the launch control still needs a test.',
+    expected: 'Watch how the piece leaves its starting position and whether a nearby turning post redirects it.',
+  };
+  if (choice.kind === 'launch') return {
+    why: `The posts are in the planned positions. The model projects a route with room for the moving piece to pass through the ${exitEdge(scene)} opening.`,
+    expected: 'Check whether the piece follows the planned turns and reaches the opening facing out of the board.',
+  };
+  const post = scene.posts[choice.index!]!;
+  const destination = positionLabel(choice.layout![choice.index!]!);
+  if (choice.kind === 'select') return {
+    why: `The plan uses this post to change the moving piece’s direction from ${destination}. Select it before moving it to that position.`,
+    expected: 'Check for the selection marks around this post while the posts stay in place.',
+  };
+  return {
+    why: `The planned route uses a ${post.quarters * 90}° turn at the post position ${destination}. Placing this post there prepares that turn.`,
+    expected: `The selected post should appear at ${destination} while the other posts stay in place.`,
+  };
+}
+
+function launchEvidence(local: State, choice: Choice, before: NativeRows, frames: readonly NativeRows[]) {
+  const { scene } = local;
+  const starting = actorFootprint(scene);
+  const matches = (rows: NativeRows, sites: readonly NativePoint[]) => sites.every(([x, y]) => rows[y]?.[x] === scene.marker);
+  if (!matches(before, starting)) return undefined;
+  const [left, top, right, bottom] = scene.exit;
+  const exitCenter: NativePoint = [Math.floor((left + right + 1) / 2), Math.floor((top + bottom + 1) / 2)];
+  const [dx, dy] = directions[scene.exitHeading]!;
+  const offsets = scene.actorMask.map(point => rotate(point, scene.exitHeading * Math.PI / 2));
+  const entering: NativePoint[][] = [];
+  for (let distance = 0; distance <= scene.pitch * 2; distance++) {
+    const sites = offsets.map(([x, y]): NativePoint => [exitCenter[0] - dx * distance + x, exitCenter[1] - dy * distance + y]);
+    if (sites.some(site => inside(scene.exit, site)) && sites.some(([x, y]) => !inside(scene.exit, [x, y]) && before[y]?.[x] !== scene.marker)) {
+      entering.push(sites);
+    }
+  }
+  const radius = Math.max(...scene.actorMask.flatMap(point => point.map(Math.abs)));
+  const returnArea: NativeBox = [Math.max(0, left - radius - scene.pitch), Math.max(0, top - radius - scene.pitch),
+    Math.min(scene.width - 1, right + radius + scene.pitch), Math.min(scene.height - 1, bottom + radius + scene.pitch)];
+  const bounds = encloseReturnRegions(box(scene.start, radius), [returnArea]);
+  const witness = observedCompletionFrame(frames, bounds,
+    frame => !matches(frame, starting) && entering.some(sites => matches(frame, sites)));
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: `The winning animation shows the moving piece entering the ${exitEdge(scene)} opening while facing out of the board.` };
+  const layout = choice.layout;
+  const placed = layout && readPosts(geometricComponents(before), scene, layout, { rows: before, index: local.selected });
+  if (layout && placed && placed.every((post, i) => same(post.point, layout[i]!))) {
+    return { events: [], resolutionCompletion: { frameIndex: null, bounds: [0, 0, scene.width - 1, scene.height - 1] as NativeBox },
+      reviewEvidence: 'The board at launch shows the moving piece and all posts in the planned arrangement. Its passage through the opening remains unverified in the return.' };
+  }
+  return undefined;
+}
+
 export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFamily<Proposal> {
   const learns = family === learnTurnPostsId;
   let state: State | null = null;
@@ -302,7 +362,8 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
       return {
         status: 'proposed', kind: family, local, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: choice.point ?? null, ...(witness ? { point_binding: witness } : {}) }],
+        steps: [{ action, expected_after: choice.point ?? null, resolutionExplanation: explainTurnPostStep(local, choice),
+          ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Redirect the moving sprite toward the exit', situation, evidence, agenda: navigation?.entries ?? [], mode,
@@ -328,11 +389,13 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
       return { matched: confirmed, seal_prefix: true, reason: confirmed ? 'turn_post_return_observed' : 'turn_post_projection_contradicted' };
     },
     record(before, after, _action, first, second, proposal, _index, frames) {
+      let completion;
       if (after.levels_completed > before.levels_completed && proposal.choice.kind === 'launch') {
         known = { completed: after.levels_completed, pitch: proposal.local.scene.pitch,
           actorMask: proposal.local.scene.actorMask, ref: after.observation_ref };
+        completion = launchEvidence(proposal.local, proposal.choice, first, frames);
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const { local, choice } = proposal, confirmed = checked(proposal, first, second);
       const observedLaunch = local.observedLaunch || choice.kind === 'observe' && frames.length > 2
         && (frames.some(rows => rows[local.scene.start[1]]?.[local.scene.start[0]] !== first[local.scene.start[1]]?.[local.scene.start[0]])
@@ -343,7 +406,10 @@ export function createSicArrangeTurnPosts(family = arrangeTurnPostsId): NativeFa
         selected: confirmed && choice.kind === 'select' ? choice.index! : local.selected,
         layout: failed ? null : choice.layout ?? null,
         rejected: failed ? [...local.rejected, JSON.stringify(failed)] : local.rejected, ...(positions ? { positions } : {}) };
-      return { events: [] };
+      const reviewEvidence = confirmed && choice.kind === 'place' ? `The selected post appeared at ${positionLabel(choice.point!)}.`
+        : confirmed && choice.kind === 'select' ? 'The selection marks appeared around the addressed post.'
+          : observedLaunch && !local.observedLaunch ? 'The animation shows a change involving the moving piece at its starting position.' : null;
+      return completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state, known }),
     restore(value: NativeRecord) {
