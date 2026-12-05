@@ -1,8 +1,10 @@
-import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { facetBox, facetInside, facetProject, facetShape, type FacetProjection } from '../logos-engine/v6-facet-examples-geometry.ts';
 import { acquireFacetSeed, facetCompoundPlan, type FacetCompoundCache, type FacetCompoundConfiguration,
   type FacetPortableMethod } from '../logos-engine/v6-facet-examples-compound.ts';
-import type { NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { countChangesInside } from './workspace-click.ts';
@@ -62,7 +64,7 @@ function observedRise({ projection, local }: Proposal, before: NativeObservation
   return rise;
 }
 
-function matchesCompound(projection: FacetProjection, first: NativeRows, second: NativeRows): boolean {
+function matchesCompound(projection: FacetProjection, first: NativeRows, second: NativeRows, preserveOutside = true): boolean {
   const compound = projection.compound;
   if (!compound) return false;
   const [l, t, r, b] = projection.world;
@@ -70,11 +72,34 @@ function matchesCompound(projection: FacetProjection, first: NativeRows, second:
   for (let y = 0; y < first.length; y++) for (let x = 0; x < first[y]!.length; x++) {
     const value = second[y]?.[x];
     if (x <= l || x >= r || y <= t || y >= b) {
-      if (value !== first[y]![x]) return false;
+      if (preserveOutside && value !== first[y]![x]) return false;
     } else if (value !== undefined && compound.palette.includes(value)) painted++;
   }
   return painted === compound.expected_colored_pixels.length
     && compound.expected_colored_pixels.every(([x, y, value]) => second[y]?.[x] === value);
+}
+
+function observedFinalExtension({ projection, local }: Proposal, before: NativeObservation, frame: NativeRows): boolean {
+  const { offer, world } = projection;
+  if (offer.kind !== 'probe_visible_cap' || local.rise === null) return false;
+  const cap = offer.support, rise = local.rise;
+  const [left, top, right, bottom] = cap.bbox;
+  const newTop: NativeBox = [left, top - rise, right, bottom - rise];
+  const parts = geometricComponents(frame).filter(part => facetInside(part.bbox, world));
+  const [returnedCap, ...otherCaps] = parts.filter(part => part.color === cap.palette_value);
+  if (!returnedCap || otherCaps.length || returnedCap.bbox.some((value, i) => value !== newTop[i])
+    || returnedCap.mask.length !== cap.mask.length
+    || !cap.mask.every(([x, y]) => frame[newTop[1] + y]?.[left + x] === cap.palette_value)) return false;
+  const sideColors = new Set(projection.example_parts.map(part => part.palette_value));
+  sideColors.delete(cap.palette_value);
+  return sideColors.size > 0 && [...sideColors].every(ink => {
+    const prior = before.entities.filter(part => part.palette_value === ink && facetInside(part.bbox, world));
+    const current = parts.filter(part => part.color === ink);
+    if (!prior.length || !current.length) return false;
+    const [l, t, r, b] = facetBox(prior);
+    return Math.min(...current.map(part => part.bbox[0])) === l && Math.max(...current.map(part => part.bbox[2])) === r
+      && Math.min(...current.map(part => part.bbox[1])) === t - rise && Math.max(...current.map(part => part.bbox[3])) === b;
+  });
 }
 
 export function createSicFacetGrowth(family = facetGrowthId, transferObservedFacet = false): NativeFamily<Proposal> {
@@ -138,8 +163,21 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `facet-growth:${need.id}`, actions = [command];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
+      const rise = local.rise;
+      const remainingUnits = compound ? compound.solution.placements.length - current : 0;
+      const explanation = compound ? {
+        why: covered ? 'The next part belongs in front of a part already placed there. This face remains available to add the front part.'
+          : side && !knownSide ? 'The matched reference has a branch here. This exposed side gives SIC a way to test adding it.'
+            : empty ? 'The empty area matches the example outline and leaves room for the planned parts.'
+              : `A similar face already produced the expected change. The arrangement still needs ${remainingUnits} ${remainingUnits === 1 ? 'part' : 'parts'} from the planned sequence.`,
+        expected: 'Compare the new faces and colors with the planned arrangement in the workspace.',
+      } : strategy === 'repeat_verified_extension' && rise !== null ? {
+        why: `The previous click raised the top and extended the sides by ${rise} pixels. The sides are still shorter than those in the reference.`,
+        expected: `Check whether the same face raises the top by another ${rise} pixels while the sides keep their width and base.`,
+      } : undefined;
       return { status: 'proposed', kind: family, actions, local, projection, needId: need.id,
-        steps: [{ action: command, expected_after: null, point_binding: binding }],
+        steps: [{ action: command, expected_after: null, point_binding: binding,
+          ...(explanation ? { resolutionExplanation: explanation } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Match the proportions of the separate reference', mode: repeat || knownSide ? 'solving' : 'exploration',
           situation: repeat && local.rise !== null ? `The previous click raised the top by ${local.rise} pixels, with both sides extending upward.` : label,
@@ -162,10 +200,22 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
         : observedRise(proposal, before, after, first, second) !== null;
       return { matched, seal_prefix: true, reason: matched ? 'face_effect_observed' : 'face_effect_unconfirmed' };
     },
-    record(before, after, _command, first, second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, frames) {
       if (after.levels_completed > before.levels_completed && portable) portable.boundary_ref = after.observation_ref;
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { local, projection } = proposal;
+      if (after.levels_completed > before.levels_completed && (projection.compound || local.rise !== null)) {
+        const compoundWasReady = !!projection.compound && matchesCompound(projection, first, first, false);
+        const supported = projection.compound
+          ? (frame: NativeRows) => !compoundWasReady && matchesCompound(projection, first, frame, false)
+          : (frame: NativeRows) => observedFinalExtension(proposal, before, frame);
+        const reference = projection.compound?.reference.box ?? facetBox(projection.reference_parts);
+        const bounds = encloseReturnRegions(projection.world, [reference]);
+        const witness = observedCompletionFrame(frames ?? [], bounds, supported);
+        if (witness) return { events: [], resolutionCompletion: witness, reviewEvidence: projection.compound
+          ? 'The winning animation shows the planned faces and colors assembled in the workspace.'
+          : `The winning animation shows the top ${local.rise} pixels higher, with the sides extended and their bases in place.` };
+      }
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       if (projection.compound) {
         const confirmed = matchesCompound(projection, first, second);
         const port = projection.offer.support.palette_value;
