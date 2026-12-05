@@ -276,6 +276,7 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = `${family === receptionAccessId ? 'reception-access' : family}:${need.id}`;
       const command = { action_ref: choice.action, data: {} };
       const route = strategy === 'P07' ? (path as Leg[]).slice(0, Math.min(maximumCommittedActions, 48 - local.count)) : [];
+      const routeEnd = path?.at(-1)?.to;
       const actions = route.length > 1 ? route.map(leg => ({ action_ref: leg.action_ref, data: {} })) : [command];
       return { status: 'proposed', kind: family, actions, local, choice, attempt: key(choice.action), from,
         ...(actions.length > 1 ? { route } : {}),
@@ -284,7 +285,9 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
           const next = route[index]?.to ?? choice.expected;
           const resolutionExplanation = strategy === 'P02' ? { why: 'The carrier is already on the matching support. Use a direction that cannot move it off that square.',
             expected: 'The carrier should stay on the support while the request has time to arrive.' }
-            : strategy === 'P07' ? { why: `Follow the measured route toward the matching support at ${where(target)}.`,
+            : strategy === 'P07' ? { why: equal(routeEnd ?? null, target)
+              ? `The measured moves give SIC a shortest route to the support at ${where(target)}. It has ${path!.length - index} ${path!.length - index === 1 ? 'move' : 'moves'} left before it can test reception there.`
+              : `With the moves measured so far, ${where(routeEnd!)} is the closest reachable position to the support at ${where(target)}. Reach it to continue measuring access.`,
               expected: next ? `The carrier should reach ${where(next)}.` : 'Check the next visible position of the carrier.' }
               : { why: !from && recover === choice.action ? 'The carrier left view after the last direction. Try the opposite direction to recover its position.'
                 : 'Test a direction whose displacement is still unknown. The support indicates where the carrier needs to go.',

@@ -36,8 +36,10 @@ const cellPosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
 function explainCargoStep(local: Memory, move: Move, index: number) {
   const at = local.steps[index - 1]?.next ?? local.at;
-  const remaining = local.steps.slice(index + 1);
-  const nextInteraction = remaining.find(step => step.intent !== 'move')?.intent;
+  const interactionIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
+  const nextInteraction = local.steps[interactionIndex];
+  const approach = interactionIndex > index ? interactionIndex - index : null;
+  const destination = nextInteraction ? cellPosition(local.steps[interactionIndex - 1]!.next.actor) : null;
   const tileCount = move.subject >= 0 ? move.next.cargo[move.subject]!.length : 0;
   const tiles = tileCount === 1 ? 'the tile' : `the ${tileCount} tiles`;
   switch (move.intent) {
@@ -47,9 +49,13 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
       expected: `The carrier should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.` };
     case 'drop': return { why: `Every tile of this load is already over a compatible pad. Release ${tiles} to place the load.`,
       expected: 'Look for the held color to clear while the load stays on the pads.' };
-    case 'move': return { why: at.held < 0 ? 'Approach the next load so the carrier can attach it from an adjacent square.'
-      : nextInteraction === 'turn' ? 'Move the load toward a pivot where its current orientation can be changed.'
-        : 'Move the load along the available route toward the matching pads.',
+    case 'move': return { why: nextInteraction?.intent === 'attach'
+      ? `The carrier can attach the next load from ${destination}. This step takes the ${approach}-move route to that square.`
+      : nextInteraction?.intent === 'turn'
+        ? `The load needs to turn before its tiles can fit the pads. The planned pivot at ${destination} has room for the turn and is ${approach} ${approach === 1 ? 'move' : 'moves'} away.`
+        : nextInteraction?.intent === 'drop'
+          ? `The route brings each held tile over its matching pad in ${approach} ${approach === 1 ? 'move' : 'moves'}. The carrier can then release the load from ${destination}.`
+          : 'The route advances the carrier with room for the current footprint of the load.',
     expected: `The carrier should reach ${cellPosition(move.next.actor)}.`
       + (at.held < 0 ? ' The loads should stay where they are.' : ` The held load should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`) };
   }

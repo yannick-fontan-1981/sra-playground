@@ -45,7 +45,8 @@ const key = (p: Position) => p.selected + '/' + p.pieces.map(label).join(';');
 const size = ([l, t, r, b]: NativeBox) => [r - l + 1, b - t + 1] as const;
 const boardPosition = ([x, y]: readonly number[]) => `(${x}, ${y})`;
 
-function explainPairStep(local: State, move: Move, supported: boolean, towardContact: boolean) {
+function explainPairStep(local: State, path: readonly Move[], index: number, supported: boolean) {
+  const move = path[index]!;
   const selected = move.position.selected, destination = move.position.pieces[selected]!;
   if (move.click) return { why: `The next part of the route requires moving the piece at ${boardPosition(destination)}. Select it first.`,
     expected: 'Check whether its center mark changes to show selection while both pieces stay in place.' };
@@ -54,10 +55,22 @@ function explainPairStep(local: State, move: Move, supported: boolean, towardCon
       : 'The other piece has a target across the separator. Test whether approaching it from this side sends it across.',
     expected: `The other piece should reach ${boardPosition(move.position.pieces[move.contact]!)} while the controlled piece stays in place.`,
   };
-  const placed = local.model.targets.some(goal => eq(goal, destination));
-  return { why: placed ? 'This move places the selected piece inside one of the matching openings.'
-    : towardContact ? 'Bring the selected piece into position to send the other piece across the separator.'
-      : 'Advance the selected piece along the route to the matching opening.',
+  const end = path.findIndex((step, i) => i >= index && (step.click || step.contact !== undefined
+    || local.model.targets.some(goal => eq(goal, step.position.pieces[selected]!))));
+  const milestone = end < 0 ? path.at(-1)! : path[end]!;
+  const moves = end < 0 ? path.length - index : end - index + Number(!milestone.click && milestone.contact === undefined);
+  const approach = path[index + moves - 1]!.position;
+  const landing = approach.pieces[selected]!;
+  const count = `${moves} ${moves === 1 ? 'move' : 'moves'}`;
+  const other = milestone.contact;
+  const triedContact = other !== undefined && local.contacts?.some(effect => effect.input === milestone.input
+    && eq(advance(approach.pieces[other]!, ...effect.offset), milestone.position.pieces[other]!));
+  const why = milestone.contact !== undefined
+    ? `${triedContact ? 'An earlier contact moved the other piece across the separator.' : 'The separator blocks a direct route for the other piece.'} SIC approaches ${boardPosition(landing)} to ${triedContact ? 'repeat' : 'test'} that contact in ${count}.`
+    : milestone.click
+      ? `The plan parks this piece at ${boardPosition(landing)} before selecting the other piece. It takes ${count} to reach that position.`
+      : `The shortest projected route to fit both pieces reaches the matching opening at ${boardPosition(landing)} in ${count} from here.`;
+  return { why,
   expected: `The selected piece should reach ${boardPosition(destination)} while the other piece stays in place.` };
 }
 
@@ -444,7 +457,7 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
         ...(walk.length > 1 ? { walk, focusValues: visibleFocus } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: (walk[index] ?? move).position.pieces,
-          resolutionExplanation: explainPairStep(local, walk[index] ?? move, supportedContact === true, path!.slice(index + 1).some(step => step.contact !== undefined)),
+          resolutionExplanation: explainPairStep(local, path!, index, supportedContact === true),
           ...(witness ? { point_binding: witness } : {}) })),
         sicSituationCard: { strategy: selected.id, need: 'Place the pieces in the matching openings', situation, evidence, agenda: entries, mode,
           triggerCard: card, focus: box(local.position.pieces[move.position.selected]!),
