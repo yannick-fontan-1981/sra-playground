@@ -111,13 +111,16 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, pur
     expected: `Check for the selection at ${start} before issuing the jump.`,
   };
   const reduces = !!choice.effect && choice.effect[0].length < before[0].length;
+  const middle: ReductionPoint = choice.intermediate ?? [(choice.source![0] + choice.landing![0]) / 2, (choice.source![1] + choice.landing![1]) / 2];
+  const between = boardPlace(local, middle);
   return {
-    why: choice.peerTrial ? 'Two matching pieces are in position. This jump can test whether they both stay in play.'
+    why: choice.peerTrial ? `Two matching pieces are in position at ${start} and ${between}. A jump to ${end} tests whether both pieces stay in play.`
       : choice.dock ? `The platform and the fixed landing at ${end} are aligned across the gap. That makes this transfer reachable now.`
-        : reduces ? `The jump to ${end} crosses a piece the model expects to remove. This reduces the group by one.`
-          : `The jump to ${end} uses the available intermediate support to connect positions that ordinary moves cannot join.`,
-    expected: choice.intermediate ? `Look for the jumping piece at ${end} and check that the piece or support between the two squares remains in place.`
-      : `Look for the jumping piece at ${end}.${reduces ? ' One fewer piece should remain in the group.' : ''}`,
+        : reduces ? `The jump from ${start} to ${end} crosses the piece at ${between}. The model predicts its removal, leaving ${choice.effect![0].length} pieces in the tracked group.`
+          : `The support at ${between} gives the piece a way to jump from ${start} to ${end}. This is a placement step for the next part of the route.`,
+    expected: reduces ? `Look for the jumping piece at ${end} and check whether the crossed piece at ${between} disappears.`
+      : choice.intermediate ? `Look for the jumping piece at ${end} and check that the piece or support at ${between} remains in place.`
+        : `Look for the jumping piece at ${end} and compare the remaining positions with the projected route.`,
   };
 }
 
