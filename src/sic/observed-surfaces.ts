@@ -13,6 +13,7 @@ export type SurfaceMemory = {
   floors: Record<string, Surface>; steps: Record<string, Address>; links: Record<string, Address>; blocked: string[];
 };
 export type SurfacePlan = { direction: Direction; expected: Address | null; focus: Address; kind: 'move' | 'linked' | 'probe' };
+export type SurfaceRoute = { steps: SurfacePlan[]; length: number; goal: boolean; probe?: SurfacePlan; preferred: boolean };
 export type SurfacePassageEvidence = { throughSupport: boolean; onward: boolean; refs: [string, string] };
 
 const key = ([x, y]: NativePoint) => `${x},${y}`;
@@ -166,9 +167,9 @@ export function surfaceStepCurrent(view: SurfaceView, memory: SurfaceMemory, pla
  * compatible observed openings to choose which discovery can reconnect it.
  * The executable prefix always ends at the first unobserved crossing.
  */
-export function planSurfacePrefix(memory: SurfaceMemory, start: Address, remaining: number, maximum: number,
-  preferredContext: boolean | null = null): SurfacePlan[] {
-  if (remaining < 1 || maximum < 1 || !memory.floors[start.floor]) return [];
+export function planSurfaceRoute(memory: SurfaceMemory, start: Address, remaining: number, maximum: number,
+  preferredContext: boolean | null = null): SurfaceRoute {
+  if (remaining < 1 || maximum < 1 || !memory.floors[start.floor]) return { steps: [], length: 0, goal: false, preferred: false };
   const free = Object.fromEntries(Object.entries(memory.floors).map(([floor, map]) => [floor, new Set(map.free)]));
   const blocked = new Set(memory.blocked);
   function search(hypotheses: boolean): { goal: SurfacePlan[] | null; frontier: Frontier | null } {
@@ -220,13 +221,20 @@ export function planSurfacePrefix(memory: SurfaceMemory, start: Address, remaini
     return { goal: null, frontier };
   }
   const known = search(false);
-  const route = known.goal ?? search(true).goal ?? known.frontier?.path ?? [];
-  const prefix: SurfacePlan[] = [];
+  const goal = known.goal ?? search(true).goal;
+  const route = goal ?? known.frontier?.path ?? [];
+  const steps: SurfacePlan[] = [];
   for (const step of route.slice(0, Math.min(remaining, maximum))) {
-    prefix.push(step);
+    steps.push(step);
     if (step.expected === null) break;
   }
-  return prefix;
+  return { steps, length: route.length, goal: !!goal, probe: route.find(step => step.kind === 'probe'),
+    preferred: !goal && (known.frontier?.preferred ?? false) };
+}
+
+export function planSurfacePrefix(memory: SurfaceMemory, start: Address, remaining: number, maximum: number,
+  preferredContext: boolean | null = null): SurfacePlan[] {
+  return planSurfaceRoute(memory, start, remaining, maximum, preferredContext).steps;
 }
 
 export function planAcrossSurfaces(memory: SurfaceMemory, start: Address, remaining: number): SurfacePlan | null {

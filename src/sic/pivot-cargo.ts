@@ -1,6 +1,7 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
@@ -31,6 +32,28 @@ const aligned = (points: NativePoint[], other: NativePoint[]) => points.length =
 const identity = (s: Position) => [key(s.actor), s.held, s.delivered, ...s.cargo.map(p => p.map(key).sort().join(';'))].join('/');
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
+const cellPosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+
+function explainCargoStep(local: Memory, move: Move, index: number) {
+  const at = local.steps[index - 1]?.next ?? local.at;
+  const remaining = local.steps.slice(index + 1);
+  const nextInteraction = remaining.find(step => step.intent !== 'move')?.intent;
+  const tileCount = move.subject >= 0 ? move.next.cargo[move.subject]!.length : 0;
+  const tiles = tileCount === 1 ? 'the tile' : `the ${tileCount} tiles`;
+  switch (move.intent) {
+    case 'attach': return { why: 'The adjacent group is the only load within reach. Attach it so it can be brought to its matching pads.',
+      expected: `Look for a color change on ${tiles} that indicates attachment. Their positions should stay the same.` };
+    case 'turn': return { why: 'The current square is a pivot. A quarter turn brings the load toward the orientation needed for its pads. Its projected footprint has room.',
+      expected: `The carrier should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.` };
+    case 'drop': return { why: `Every tile of this load is already over a compatible pad. Release ${tiles} to place the load.`,
+      expected: 'Look for the held color to clear while the load stays on the pads.' };
+    case 'move': return { why: at.held < 0 ? 'Approach the next load so the carrier can attach it from an adjacent square.'
+      : nextInteraction === 'turn' ? 'Move the load toward a pivot where its current orientation can be changed.'
+        : 'Move the load along the available route toward the matching pads.',
+    expected: `The carrier should reach ${cellPosition(move.next.actor)}.`
+      + (at.held < 0 ? ' The loads should stay where they are.' : ` The held load should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`) };
+  }
+}
 
 function patch(rows: NativeRows, [x, y]: NativePoint, pitch: number) {
   return rows.slice(y, y + pitch).flatMap(row => row.slice(x, x + pitch));
@@ -418,7 +441,8 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
       return {
         status: 'proposed', kind: family, local, move, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: series.map((step, index) => ({ action: actions[index], expected_after: step.next.actor })),
+        steps: series.map((step, index) => ({ action: actions[index], expected_after: step.next.actor,
+          resolutionExplanation: explainCargoStep(local, step, index) })),
         ...(series.length > 1 ? { landings, floorSamples } : {}),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -458,11 +482,17 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
       if (!matched && observeAttachmentSplit(local.layout, at, move, first, second)) {
         return { matched: true, seal_prefix: true, reason: 'attachment_distinguishes_touching_loads' };
       }
-      return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
+      const observed = matched ? {
+        move: `The carrier reached ${cellPosition(move.next.actor)}. ${at.held >= 0 ? 'The held tiles moved with it.' : 'The loads stayed where they were.'}`,
+        attach: 'The adjacent tiles changed to the carried color while staying in place.',
+        turn: 'The load turned a quarter turn clockwise around the stationary carrier.',
+        drop: 'The load stayed on the pads and changed from its carried color to its released color.',
+      }[move.intent] : undefined;
+      return { matched, ...(observed ? { observed } : {}), seal_prefix: !matched || index + 1 === proposal.actions.length,
         reason: matched ? { move: 'cargo_translation_confirmed', attach: 'cargo_attachment_confirmed',
           turn: 'cargo_rotation_confirmed', drop: 'cargo_delivery_confirmed' }[move.intent] : 'cargo_projection_contradicted' };
     },
-    record(before, after, _action, first, second, proposal, index) {
+    record(before, after, _action, first, second, proposal, index, frames = []) {
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
       const move = local.steps[0]!;
       if ((!learns || transferObservedMotion) && after.levels_completed > before.levels_completed && local.moves && move.intent === 'drop'
@@ -473,7 +503,17 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
           interactions: [...new Set([...local.interactions, move.intent])], refs: [...local.refs.slice(-4), before.observation_ref, after.observation_ref],
           ...(receivers ? { receivers } : {}) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        if (after.levels_completed > before.levels_completed && move.intent === 'drop'
+          && move.next.delivered === (1 << move.next.cargo.length) - 1
+          && move.next.cargo.every((group, i) => group.every(tile => local.layout.destinations[i]!.includes(key(tile))))) {
+          const resolutionCompletion = observedCompletionFrame(frames, [0, 0, first[0]!.length - 1, first.length - 1],
+            frame => witnessed(frame, local.layout, local.at, move));
+          if (resolutionCompletion) return { events: [], resolutionCompletion,
+            reviewEvidence: 'The winning animation shows the last load released on its pads while the other loads stay on their matching pads.' };
+        }
+        return { events: [] };
+      }
       const matched = witnessed(second, local.layout, local.at, move);
       const split = !matched ? observeAttachmentSplit(local.layout, local.at, move, first, second) : null;
       if (split) {
