@@ -3,7 +3,7 @@ import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycl
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import type { NativeResolution, ResolutionEvidence } from './native-resolution.ts';
+import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
@@ -29,6 +29,7 @@ export interface ResolutionStep {
   readonly returnedToStart?: true;
   readonly recovery?: string;
   readonly contactFindings?: readonly ContactFinding[];
+  readonly recordedEffect?: true;
   readonly result: string;
   readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null;
     readonly beforeLabel?: string; readonly afterLabel?: string };
@@ -50,9 +51,11 @@ export interface ResolutionLevel {
 
 type PublicAction = { readonly sessionId: string; readonly level: number; readonly sequence: number;
   readonly command: number; readonly completed: boolean };
-type Landmark = { readonly priority: number; readonly step: ResolutionStep; readonly captured?: true };
+type Landmark = { readonly priority: number; readonly step: ResolutionStep; readonly captured?: true;
+  readonly measured?: readonly string[] };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
-  readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>; };
+  readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>;
+  readonly recordedEffects: Map<number, string>; };
 
 export function recordedExplorationOutcome(reason: string | null | undefined): string | null {
   switch (reason) {
@@ -240,6 +243,8 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const animation = opening?.evidence;
   const crop = decision?.sprites.find(sprite => sprite.after) ?? receipt.changes?.samples[0];
   const completion = receipt.completionEvidence;
+  const measured = [pressure?.result, check?.observed ?? opening?.observation ?? checkResult, completion?.observation]
+    .filter((value): value is string => !!value);
   const proof = completion ? { label: 'Completion animation', beforeLabel: 'Board before the winning action',
     afterLabel: 'Animation frame ' + completion.animationFrame + ' before the score changed',
     before: completion.before, after: completion.after }
@@ -248,7 +253,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     : manipulation ? { label: 'Object and actor', ...manipulation }
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
       : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
-  return { priority: grade, why, contradicted,
+  return { priority: grade, why, contradicted, measured,
     checked: Boolean(check && (check.matched !== null || checkResult
       || check.experimentVerdict === 'supported' || check.experimentVerdict === 'refuted')),
     step: { action: receipt.sequence, latest: receipt.sequence, count: 1, command: receipt.command,
@@ -292,6 +297,7 @@ function sameExecution(previous: ResolutionStep, next: ResolutionStep): boolean 
     && previous.latest + 1 === next.action && previous.execution.index + previous.count === next.execution.index
     && previous.title === next.title && previous.check?.matched === true && next.check?.matched === true
     && !previous.completed && !next.completed && !previous.recovery && !next.recovery
+    && previous.recordedEffect === next.recordedEffect && (!next.recordedEffect || previous.result === next.result)
     && !previous.returnedToStart && !next.returnedToStart;
 }
 
@@ -303,7 +309,7 @@ function selectPhases(actions: readonly Landmark[]): readonly ResolutionStep[] {
       const { step } = item;
       grouped[grouped.length - 1] = { priority: Math.max(last.priority, item.priority), step: {
         ...last.step, latest: step.action, count: last.step.count + 1, proof: step.proof ?? last.step.proof,
-        result: 'Each command matched its expected return. Open the full timeline for the individual checks.',
+        result: step.recordedEffect ? step.result : 'Each command matched its expected return. Open the full timeline for the individual checks.',
       } };
     } else grouped.push(item);
   }
@@ -331,7 +337,7 @@ export class ResolutionHistory {
     if (action.sequence <= this.lastAction) return;
     this.lastAction = action.sequence;
     const level: MutableLevel = this.levels.get(action.level) ?? { actions: 0, decisions: 0, reasons: 0, checks: 0, contradictions: 0,
-      actionsByNumber: new Map(), recoveries: new Map() };
+      actionsByNumber: new Map(), recoveries: new Map(), recordedEffects: new Map() };
     level.actions++;
     level.stop = undefined;
     if (action.completed) level.completedAt = action.sequence;
@@ -358,20 +364,39 @@ export class ResolutionHistory {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
-    const { priority, step, why, checked, contradicted } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
+    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
     if (receipt.decision || plan) level.decisions++;
     if (why) level.reasons++;
     if (checked) level.checks++;
     if (contradicted) level.contradictions++;
-    level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true });
+    level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true, measured });
+  }
+
+  recordEffects(sessionId: string, returns: readonly RecordedResolutionReturn[]): void {
+    if (sessionId !== this.session) return;
+    for (const { level, action, effect } of returns) {
+      const current = this.levels.get(level);
+      if (current?.actionsByNumber.has(action) && !current.recordedEffects.has(action)) {
+        current.recordedEffects.set(action, effect);
+      }
+    }
   }
 
   within(sessionId: string | null | undefined): readonly ResolutionLevel[] {
     if (!sessionId || sessionId !== this.session) return [];
     return [...this.levels].map(([level, record]) => {
-      const entries = [...record.actionsByNumber.values()].map(({ step, priority }) => {
+      const entries = [...record.actionsByNumber.values()].map(({ step, priority, measured }) => {
         const recovery = record.recoveries.get(step.action);
-        return recovery ? { priority, step: { ...step, recovery } } : { priority, step };
+        const effect = record.recordedEffects.get(step.action);
+        if (!effect) return { priority, step: recovery ? { ...step, recovery } : step };
+        const texts = [...(measured ?? []), effect].map(explanationText);
+        const unique = [...new Map(texts.map(value => [value.toLowerCase().replace(/[.!?]+$/, ''), value])).values()];
+        if (step.completed) unique.push('The game recorded another completed level.');
+        return { priority: Math.max(priority, 82), step: { ...step,
+          ...(recovery ? { recovery } : {}),
+          recordedEffect: true as const,
+          result: unique.map(value => /[.!?]$/.test(value) ? value : value + '.').join(' '),
+        } };
       });
       const { actions, decisions, reasons, checks, contradictions, completedAt, stop } = record;
       return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop,

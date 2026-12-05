@@ -204,7 +204,7 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
           const receivers = observeSupplyRelease(prior.layout, first, frames, proposal.choice);
           if (receivers) {
             supply = { ...supply, releaseObserved: true };
-            return { events: [], reviewEvidence: `observed_storage_release_into_${receivers}_receivers` };
+            return { events: [], reviewEvidence: `The animation shows material leaving storage and reaching ${receivers} receiving areas.` };
           }
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
