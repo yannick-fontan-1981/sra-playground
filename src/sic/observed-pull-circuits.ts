@@ -17,7 +17,8 @@ export type PullKnowledge = { grid: ObservedTravel['grid']; moves: ObservedTrave
 export type PullCircuitBinding = { field: Field; pose: Pose; route?: string[] };
 type ReadScene = PullCircuitBinding & { occluded?: { at: Cell; fields: Field[] } };
 export type PullCircuitPlan = { start: Pose; field: Field; steps: Step[]; roles: PullKnowledge; evidence: string[];
-  revelation?: PullCircuitBinding[]; route?: string[] };
+  revelation?: PullCircuitBinding[]; route?: string[];
+  routeEvidence?: { commands: number; reachesExit: boolean; retained: boolean } };
 type Move = { action: NativeCommand; delta: NativePoint };
 
 const stamp = (pixels: readonly number[]) => pixels.join(',');
@@ -455,7 +456,12 @@ export function planPullCircuit(roles: PullKnowledge, transfer: CoverageTransfer
   const change = path.findIndex(step => step.after.closed.some((closed, index) => closed !== scene.pose.closed[index]));
   const steps = path.slice(0, Math.min(maximumCommittedActions, change < 0 ? path.length : change + 1));
   const route = retained ? scene.route : found?.relay ? path.map(step => step.action.action_ref) : undefined;
-  return { start: scene.pose, field: scene.field, steps, roles, evidence, ...(route ? { route } : {}) };
+  const routeEvidence = {
+    commands: retained ? scene.route!.length : path.length,
+    reachesExit: path.at(-1)!.after.actor === scene.field.goal,
+    retained: !!retained,
+  };
+  return { start: scene.pose, field: scene.field, steps, roles, evidence, routeEvidence, ...(route ? { route } : {}) };
 }
 
 export function observePullCircuitBinding(roles: PullKnowledge, transfer: CoverageTransfer, rows: NativeRows,
