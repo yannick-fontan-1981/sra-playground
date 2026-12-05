@@ -163,6 +163,9 @@ for (const varied of [false, true]) test('native panel interaction reuses foreig
     assert.equal(run.result.snapshot.proposal?.kind, run.family.id);
     assert.equal(run.calls.at(-1)?.group, continueObservedPanelGroup);
     assert.ok(run.result.snapshot.proposal?.panelApproach);
+    const explanation = run.result.snapshot.proposal?.steps?.[0]?.resolutionExplanation as { why?: string; expected?: string } | undefined;
+    assert.match(explanation?.why ?? '', /marker at board position/);
+    assert.match(explanation?.expected ?? '', /Check the piece at board position/);
     const proof = structuredClone(run.family.state());
     const controls = proof.panelWalker as { controls: Record<string, { evidence: string }> };
     assert.equal(Object.keys(controls.controls).length, 2);
@@ -175,6 +178,7 @@ for (const varied of [false, true]) test('native panel interaction reuses foreig
     while (run.result.ticket?.decisionRevision === revision) await run.advance();
     assert.deepEqual(run.issued.slice(3).map(ticket => ticket.actionIndex), Array.from({ length: planned }, (_, i) => i));
     assert.ok(run.outcomes.slice(3).every(event => event.matched === true));
+    assert.ok(run.outcomes.slice(3).every(event => String(event.observed).includes('The piece reached board position')));
     assert.equal(run.seals.filter(seal => seal.family === run.family.id).length, 1);
     assert.equal(run.seals.at(-1)?.acquired_actions, planned);
     assert.equal(run.result.snapshot.proposal?.kind, run.family.id);
@@ -206,6 +210,7 @@ test('a contradictory panel movement seals only the executed prefix and preserve
     assert.equal(reply.ticket, null);
     assert.equal(run.outcomes.at(-1)?.matched, false);
     assert.equal(run.outcomes.at(-1)?.reason, 'panel_walk_step_contradicted');
+    assert.match(String(run.outcomes.at(-1)?.observed), /SIC stops this route/);
     assert.equal(run.seals.at(-1)?.acquired_actions, 1);
     assert.equal(run.issued.length, 4);
     assert.deepEqual(run.family.state().panelWalker, prior.panelWalker);
