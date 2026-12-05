@@ -8,7 +8,7 @@ import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { measurePhasedSupport, observePhaseStep, phaseAffectedSupport, phaseFootprint, planPhasedSupport,
   type PhasedSupport, type PhaseStep } from './phased-support-route.ts';
-import { measureCarriedSupport, nextCarriedStep, observeCarriedStep, type CarriedStep, type CarriedSupport } from './carried-support-route.ts';
+import { measureCarriedSupport, nextCarriedStep, observeCarriedStep, type CarriedMeasurement, type CarriedStep, type CarriedSupport } from './carried-support-route.ts';
 
 export const remoteSupportRouteId = 'sic_remote_support_route';
 export const learnRemoteAccessId = 'sic_learn_remote_access';
@@ -109,6 +109,136 @@ function explainRouteStep(local: State, move: Move, stepsLeft: number, acquisiti
       ? `The piece should reach ${position(move.landing!)}. Check whether contact adds a matching control to the panel.`
       : `The piece should move to ${position(move.landing!)} and expose the support beneath its previous position.`,
   };
+}
+
+function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
+  switch (step.kind) {
+    case 'grip': return {
+      why: 'The opening of the tool now lines up with the handle. This position lets SIC test whether the two pieces can attach.',
+      expected: 'Check whether the tool changes shape around the handle. A later movement must show whether the support moves with it.',
+    };
+    case 'button': {
+      const destination = step.expectedTool && position(step.expectedTool);
+      return {
+        why: model.grip === 'held' && destination
+          ? `The passage plan uses the support with the tool at ${destination}. This control can move it toward that placement while the cursor waits.`
+          : step.approachesGrip
+            ? 'Of the observed movements, this one brings the tool’s opening closest to the handle.'
+            : 'The cursor can stay in place while this control tests how the tool moves and whether the support moves with it.',
+        expected: destination ? `Check whether the tool reaches ${destination}, with the cursor still on its current cell.`
+          : 'Compare the tool and support positions before and after the command while the cursor stays in place.',
+      };
+    }
+    case 'walk': return {
+      why: step.discoveryInk !== undefined ? 'The marked cell lies on a supported route. Reaching it can test whether the mark grants another control.'
+        : step.carried ? 'The placed support covers the next footprint across the gap.'
+          : 'The next cell has terrain that can support the cursor on the current route.',
+      expected: step.discoveryInk !== undefined ? `Check for a new matching control after the cursor reaches ${position(step.expectedActor)}.`
+        : `The cursor should move to ${position(step.expectedActor)} with the tool in the same position.`,
+    };
+    case 'portal': return {
+      why: 'The cursor has reached one of two matching pads. The paired control provides a route to the other side.',
+      expected: `Check whether the cursor appears on the other pad at ${position(step.expectedActor)} while the tool stays in place.`,
+    };
+    case 'switch': return {
+      why: step.measureCycle ? 'The cursor is on stable ground, where repeated uses can reveal the order of the support positions.'
+        : step.probe ? 'The cursor is on a stable cell. This command is still untested for this passage layout from this position.'
+          : 'A measured change of the terrain is part of the selected route, and the cursor has a foothold for the switch.',
+      expected: step.expectedPhase === undefined ? 'Check what changes in the passage and whether the cursor keeps its footing throughout the return.'
+        : `The passage should match measured layout ${step.expectedPhase + 1}, with the cursor remaining on its current cell.`,
+    };
+  }
+}
+
+function carriedReturn(model: CarriedSupport, update: CarriedSupport, step: CarriedStep, measured: CarriedMeasurement) {
+  const { from, to, toolFrom, toolTo, changedCells, cursorFlashFrame } = measured;
+  if ((update.interruptedSwitches?.length ?? 0) > (model.interruptedSwitches?.length ?? 0)) return {
+    events: [], resolutionFinding: { verdict: 'refuted' as const,
+      observed: 'The cursor’s whole cell changed during the animation. The cursor was back at the same position when the board settled. This footing is excluded for this switch.' },
+    ...(cursorFlashFrame === undefined ? {} : { resolutionAnimation: { frameIndex: cursorFlashFrame, bounds: cell(from, model.layout.pitch) } }),
+  };
+  if ((update.phaseRefusals?.length ?? 0) > (model.phaseRefusals?.length ?? 0)) return {
+    events: [], resolutionFinding: { verdict: 'refuted' as const,
+      observed: `The passage stayed in its current measured layout from ${position(from)}. SIC recorded this position and layout so the route search can avoid repeating the same attempt.` },
+  };
+  if (update.blocked.length > model.blocked.length) return { events: [], resolutionFinding: { verdict: 'refuted' as const,
+    observed: `The cursor stayed at ${position(from)}. The route search can now avoid this move with the same landing surface.` } };
+  let observed: string;
+  switch (step.kind) {
+    case 'grip': observed = update.grip === 'pending'
+      ? 'The tool changed shape while the cursor and support stayed put. A joint movement is still needed to confirm the grip.'
+      : 'The tool kept the same shape at this alignment. The grip remains unconfirmed.'; break;
+    case 'button': observed = same(toolFrom, toolTo) ? `The tool stayed at ${position(toolFrom)}. The result is recorded for this command at this position.`
+      : update.grip === 'held' ? `The tool and support moved together. The tool reached ${position(toolTo)} while the cursor stayed at ${position(to)}.`
+        : `The tool reached ${position(toolTo)} while the support and cursor stayed put.`; break;
+    case 'switch': {
+      const cycle = update.switchCycles?.find(item => item.index === step.index);
+      const priorCycle = model.switchCycles?.find(item => item.index === step.index);
+      const change = changedCells ? `${changedCells} passage ${changedCells === 1 ? 'cell changed' : 'cells changed'} while the cursor kept its position.`
+        : 'The tracked passage cells kept the same appearance when the board settled.';
+      observed = step.measureCycle && cycle?.period && !priorCycle?.period
+        ? `${change} The measured layout returned after ${cycle.period} ${cycle.period === 1 ? 'use' : 'uses'} of the control.` : change;
+      break;
+    }
+    case 'walk': observed = `The cursor reached ${position(to)} ${step.carried ? 'on the placed support' : 'on the terrain'}.`;
+      if (step.discoveryInk !== undefined) observed += update.layout.switches.length > model.layout.switches.length
+        ? ' Contact revealed a new matching control.' : ' The panel kept the same set of detected controls.';
+      break;
+    case 'portal': observed = `The cursor appeared on the paired pad at ${position(to)} while the tool stayed in place.`; break;
+  }
+  return { events: [], reviewEvidence: observed };
+}
+
+function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, remaining: number) {
+  const target = position(origin(phaseFootprint(scene.terrain, scene.target)));
+  const landing = position(origin(phaseFootprint(scene.terrain, step.next.cell)));
+  if ('control' in step && step.probing) return {
+    why: 'The order of this support’s positions is still being measured. The cursor can wait on its current cell while the control is tested.',
+    expected: 'Check whether the terrain takes a new layout or returns to its starting layout, with the cursor still in place.',
+  };
+  if ('control' in step) return {
+    why: `The route to ${target} needs the switch to the next measured layout. In that layout the cursor’s current cell still has support.`,
+    expected: `The terrain should match layout ${step.next.phases[step.control]! + 1} for this control, with the cursor still at ${landing}.`,
+  };
+  if ('portal' in step) return {
+    why: `A paired pad gives the selected route to ${target} a way across the gap in the current layout.`,
+    expected: `The cursor should land on the matching pad at ${landing} with the terrain in the same layout.`,
+  };
+  return {
+    why: `The measured route to ${target} has ${remaining} ${remaining === 1 ? 'action' : 'actions'} left. The current layout supports the next cell.`,
+    expected: `The cursor should land at ${landing} with the terrain in the same layout.`,
+  };
+}
+
+function phaseReturn(scene: PhasedSupport, step: PhaseStep, update: PhasedSupport) {
+  const at = position(origin(phaseFootprint(scene.terrain, step.next.cell)));
+  if ('control' in step) {
+    const cycle = update.cycles[step.control]!;
+    if (step.probing) {
+      if (cycle.closed) return `The terrain returned to its starting layout after ${cycle.phases.length} ${cycle.phases.length === 1 ? 'use' : 'uses'} of the control. The cursor stayed at ${at}.`;
+      const cells = cycle.phases.at(-1)!.length;
+      return `The measured layout differs from the starting layout at ${cells} ${cells === 1 ? 'cell' : 'cells'}. The cursor stayed at ${at}.`;
+    }
+    return `The terrain matched the measured layout ${step.next.phases[step.control]! + 1}. The cursor stayed at ${at}.`;
+  }
+  return 'portal' in step ? `The cursor appeared on the matching pad at ${at} and the passage kept its layout.`
+    : `The cursor reached ${at} with the passage still in the same layout.`;
+}
+
+function carriedArrival(model: CarriedSupport, step: CarriedStep, first: NativeRows, frames: readonly NativeRows[]) {
+  if (step.kind !== 'walk') return undefined;
+  const { pitch, actorInk, targetInk } = model.layout;
+  const destination = step.expectedActor;
+  if (uniform(first, destination, pitch) !== targetInk) return undefined;
+  const direction = directions.find(([key]) => key === step.direction);
+  if (!direction) return undefined;
+  const [, dx, dy] = direction;
+  const source: NativePoint = [destination[0] - dx * pitch, destination[1] - dy * pitch];
+  if (uniform(first, source, pitch) !== actorInk) return undefined;
+  const departure = cell(source, pitch), arrival = cell(destination, pitch);
+  return observedCompletionFrame(frames, encloseReturnRegions(departure, [arrival]), frame =>
+    uniform(frame, destination, pitch) === actorInk && uniform(frame, source, pitch) !== actorInk
+    && unchangedOutside(first, frame, [departure, arrival]));
 }
 
 function uniform(rows: NativeRows, [x, y]: NativePoint, pitch: number): number | null {
@@ -453,7 +583,8 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = family + ':' + need.id, actions = [action];
     return { status: 'proposed', kind: family, carried: prior ?? { epoch, model, refs: [], lastRef: ref, stopped: false }, carryStep, needId: need.id,
       actions, binding: { observation_ref: ref, level_epoch: epoch },
-      steps: [{ action, expected_after: carryStep.expectedActor ?? carryStep.expectedTool ?? null, ...(binding ? { point_binding: binding } : {}) }],
+      steps: [{ action, expected_after: carryStep.expectedActor ?? carryStep.expectedTool ?? null, ...(binding ? { point_binding: binding } : {}),
+        resolutionExplanation: { ...explainCarriedStep(model, carryStep), evidence } }],
       sicSituationCard: { strategy: navigation.selected.id, need: 'Open access by placing the carried support', mode, situation: reason,
         agenda: navigation.entries, triggerCard: navigation.card, evidence },
       question: { reason, hypothesis_refs: evidence }, route_refs: evidence,
@@ -497,7 +628,8 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
     return { status: 'proposed', kind: family, step, needId: need.id,
       phased: { epoch, scene: { ...measured, route: probe ? [] : route }, refs: prior?.refs ?? [], lastRef: ref, stopped: false },
       actions: [action], binding: { observation_ref: ref, level_epoch: epoch },
-      steps: [{ action, expected_after: landing, ...(pointBinding ? { point_binding: pointBinding } : {}) }],
+      steps: [{ action, expected_after: landing, ...(pointBinding ? { point_binding: pointBinding } : {}),
+        resolutionExplanation: { ...explainPhasedStep(measured, step, route.length), evidence } }],
       sicSituationCard: { strategy: navigation.selected.id, need: 'Maintain support throughout the route',
         mode, situation, agenda: navigation.entries, triggerCard: navigation.card, evidence, actor, target, control: actionBox, landing,
         affectedSupport: 'control' in step ? phaseAffectedSupport(measured, step.control) : null },
@@ -682,26 +814,32 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
         if (after.levels_completed > before.levels_completed && transfer) {
           transfer = { ...transfer, epoch: before.level_epoch, evidence: [before.observation_ref, after.observation_ref] };
         }
-        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-        const update = observeCarriedStep(carried.model, carryStep, first, second, after.observation_ref, frames);
+        const witness = after.levels_completed > before.levels_completed ? carriedArrival(carried.model, carryStep, first, frames) : undefined;
+        const completion = witness ? { events: [], resolutionCompletion: witness,
+          reviewEvidence: 'The winning animation shows the cursor occupying the target cell after the final move.' } : undefined;
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
+        let measured: CarriedMeasurement | undefined;
+        const update = observeCarriedStep(carried.model, carryStep, first, second, after.observation_ref, frames, result => { measured = result; });
         carryMemory = { ...carried, model: update ?? carried.model, stopped: !update,
           lastRef: after.observation_ref, refs: [...carried.refs.slice(-7), after.observation_ref] };
-        return { events: [], ...(update?.grip === 'held' && carried.model.grip === 'pending'
-          ? { reviewEvidence: 'The tool and attached support translated together while the cursor stayed on fixed ground.' } : {}) };
+        return completion ?? (update && measured ? carriedReturn(carried.model, update, carryStep, measured) : { events: [] });
       }
       if (isPhased(proposal)) {
         const { phased, step } = proposal;
         if (after.levels_completed > before.levels_completed && transfer) {
           transfer = { ...transfer, epoch: before.level_epoch, evidence: [before.observation_ref, after.observation_ref] };
         }
-        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+        const { scene } = phased;
+        const witness = after.levels_completed > before.levels_completed && step.next.cell === scene.target
+          ? observedCompletionFrame(frames, encloseReturnRegions(phaseFootprint(scene.terrain, scene.position.cell),
+            [phaseFootprint(scene.terrain, scene.target)]), frame => !!observePhaseStep(scene, step, frame)) : undefined;
+        const completion = witness ? { events: [], resolutionCompletion: witness,
+          reviewEvidence: 'The winning animation shows the cursor reaching the target with the terrain in the measured layout.' } : undefined;
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
         const update = observePhaseStep(phased.scene, step, second);
         phaseMemory = { ...phased, scene: update ?? phased.scene, stopped: !update,
           lastRef: after.observation_ref, refs: update ? [...phased.refs.slice(-7), after.observation_ref] : phased.refs };
-        if (update && 'control' in step && step.probing && update.cycles[step.control]!.closed) {
-          return { events: [], reviewEvidence: 'The controlled terrain returned to its initial state after the measured sequence.' };
-        }
-        return { events: [] };
+        return completion ?? (update ? { events: [], reviewEvidence: phaseReturn(scene, step, update) } : { events: [] });
       }
       const { local, move } = projectedStep(proposal, index, index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local);
       const { actor, target, scene } = local;

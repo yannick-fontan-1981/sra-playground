@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { hydrateNativeState, splitNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
-import { nextCarriedStep, observeCarriedStep, type CarriedSupport } from '../src/sic/carried-support-route.ts';
+import { nextCarriedStep, observeCarriedStep, type CarriedMeasurement, type CarriedSupport } from '../src/sic/carried-support-route.ts';
 
 function scene(actorY: number | null) {
   const rows = Array.from({ length: 10 }, () => Array<number>(16).fill(0));
@@ -40,20 +40,23 @@ test('an animated loss and return blocks a switch only from the affected footing
   assert.equal(noChange?.gateTests.length, 1);
   assert.equal(noChange?.interruptedSwitches, undefined);
 
-  const restored = observeCarriedStep(state, step, before, before, 'restored', [scene(null), before]);
+  let measured: CarriedMeasurement | undefined;
+  const restored = observeCarriedStep(state, step, before, before, 'restored', [before, scene(null), before], result => { measured = result; });
   assert.ok(restored);
   assert.deepEqual(restored.interruptedSwitches, [{ index: 0, actor: '1,1' }]);
   assert.deepEqual(restored.gateTests, []);
   assert.deepEqual(restored.switchEffects, []);
+  assert.deepEqual(measured, { from: [1, 1], to: [1, 1], toolFrom: [5, 1], toolTo: [5, 1], changedCells: 0, cursorFlashFrame: 1 });
   assert.equal(nextCarriedStep(restored, before, 10), null);
   assert.equal(nextCarriedStep(restored, scene(5), 10)?.kind, 'switch');
 
   const updated = scene(1);
   updated[1]!.fill(4, 3, 5);
   updated[2]!.fill(4, 3, 5);
-  const opened = observeCarriedStep(state, step, before, updated, 'opened', [scene(null), updated]);
+  const opened = observeCarriedStep(state, step, before, updated, 'opened', [scene(null), updated], result => { measured = result; });
   assert.equal(opened?.interruptedSwitches, undefined);
   assert.equal(opened?.switchEffects.length, 1);
+  assert.deepEqual(measured, { from: [1, 1], to: [1, 1], toolFrom: [5, 1], toolTo: [5, 1], changedCells: 1 });
 });
 
 test('support phase calibration keeps distinct steps with the same visible terrain', () => {
