@@ -2,6 +2,9 @@ import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { advanceSurfacePose, makeSurfaceMasks, measureSurfaceLayout, observeSurface, paintSurface, surfaceAttachment, surfaceCrop, surfaceProgram,
   type SurfaceMeaning, type SurfaceMotion, type SurfaceState } from '../logos-engine/v6-surface-program.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -41,6 +44,47 @@ const boxHeight = ([, y, , b]: NativeBox) => b - y + 1;
 const turnDistance = (a: number, b: number) => Math.min(Math.abs(a - b), 8 - Math.abs(a - b));
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const region = (rows: NativeRows, [l, t, r, b]: NativeBox) => rows.slice(t, b + 1).map(row => row.slice(l, r + 1));
+const toolPosition = (pose: number) => ['right', 'lower right', 'bottom', 'lower left', 'left', 'upper left', 'top', 'upper right'][pose];
+const incorrect = (grid: readonly number[], goal: readonly number[]) => grid.filter((color, i) => color !== goal[i]).length;
+
+function describeSurfaceChange(before: SurfaceState, after: SurfaceState, goal: readonly number[], palette: readonly string[]) {
+  const [from, oldHue, oldGrid] = before, [to, hue, grid] = after;
+  const changed = grid.filter((color, i) => color !== oldGrid[i]).length;
+  if (changed) {
+    const left = incorrect(grid, goal);
+    return `${changed} ${changed === 1 ? 'pixel changed' : 'pixels changed'} on the working surface. ${left} of ${grid.length} pixels still differ from the reference.`;
+  }
+  if (from !== to) return `The tool moved to the ${toolPosition(to)}. The working surface stayed the same.`;
+  if (oldHue !== hue) return `The tool took on ${colorName(hue, palette)}. The working surface stayed the same.`;
+  return 'The tool and the working surface stayed the same.';
+}
+
+function explainSurfaceStroke(step: SurfaceLeg, goal: readonly number[], footprint: number, hue: number, palette: readonly string[],
+  measuredAttachment: boolean, experiment?: { variants: number; tied: boolean }) {
+  const color = colorName(hue, palette), wanted = footprint % 8, position = toolPosition(wanted);
+  if (step.current[1] !== hue && step.expected?.[1] === hue) return {
+    why: `The next planned mark needs ${color}. Choose that swatch before applying it.`,
+    expected: `The tool should become ${color} while the work stays as it is.`,
+  };
+  if (!step.expected) return {
+    why: `The next ${color} mark needs the tool at the ${position}. ` + (experiment?.tied
+      ? `This command is among the best for setting up that mark and tests ${experiment.variants} possible responses.`
+      : `This command gives the best predicted progress toward that mark across the effects SIC is still considering.`),
+    expected: 'Check whether the command moves the tool, paints the work, or leaves both as they are.',
+  };
+  const change = step.expected[2].filter((ink, i) => ink !== step.current[2][i]).length;
+  if (change) {
+    const before = incorrect(step.current[2], goal), after = incorrect(step.expected[2], goal);
+    const method = footprint >= 8 ? measuredAttachment ? 'Reuse the observed smaller stamp' : 'Test whether the smaller stamp leaves the needed mark'
+      : `Apply the ${color} mark from the current tool position`;
+    return { why: `${method}. ${after < before ? 'This brings the work closer to the reference.' : 'The copying plan uses this mark before adjusting other areas.'}`,
+      expected: `${change} ${change === 1 ? 'pixel should change' : 'pixels should change'}. The work should differ from the reference in ${after} ${after === 1 ? 'pixel' : 'pixels'} afterward.` };
+  }
+  if (step.expected[0] !== step.current[0]) return { why: `Move the tool toward the ${position} for the next ${color} mark.`,
+    expected: `The tool should reach the ${toolPosition(step.expected[0])} without painting.` };
+  return { why: `Check this command as part of preparing the ${color} mark.`,
+    expected: 'With the currently supported effects, the tool and work should stay as they are.' };
+}
 
 function assignments(values: readonly SurfaceMeaning[]): SurfaceMeaning[][] {
   if (!values.length) return [[]];
@@ -147,7 +191,7 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       }
       if (!path) return null;
       const [footprint, color] = path[0]!, want = footprint % 8;
-      const best = rankControls(current, named, models, masks, local.tried, want)[0];
+      const [best, alternative] = rankControls(current, named, models, masks, local.tried, want);
       const swatch = color === hue ? null : scene.domain[color];
       const swatchAttempt = key([current, swatch?.data ?? null]);
       if (swatch && local.tried.includes(swatchAttempt)) return null;
@@ -184,7 +228,10 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       const need = { ...purpose, id: sicNeedId(purpose), status: 'assigned', evidence };
       const id = `surface-copy:${need.id}`, { expected, attempt } = selected.plan;
       const command: NativeCommand = selected.plan.command;
+      const palette = observation.palette ?? [];
       const route: SurfaceLeg[] = [{ command, current, expected, attempt }];
+      const experiment = best && !swatch && !stamp ? { variants: best.variants, tied: alternative?.gain === best.gain } : undefined;
+      const explanations = [explainSurfaceStroke(route[0]!, goal, footprint, color, palette, agreed, experiment)];
       if (!swatch && !stamp && expected && agreed) {
         const tried = [...local.tried, attempt];
         let projected = expected;
@@ -194,7 +241,9 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
           if (!step || step[0] >= 8 || step[1] !== projected[1]) break;
           const next = rankControls(projected, named, models, masks, tried, step[0])[0];
           if (!next?.expected || next.gain <= 0 || visited.has(key(next.expected))) break;
-          route.push({ ...next, current: projected });
+          const leg = { ...next, current: projected };
+          route.push(leg);
+          explanations.push(explainSurfaceStroke(leg, goal, step[0], step[1], palette, true));
           projected = next.expected;
           tried.push(next.attempt);
           visited.add(key(projected));
@@ -208,7 +257,8 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       return { status: 'proposed', kind: family, actions, local, current, command, expected, attempt, needId: need.id,
         ...(route.length > 1 ? { route, reference: region(rows, scene.ref) } : {}),
         attachmentPose: stamp ? pose : null,
-        steps: route.map(step => ({ action: step.command, expected_after: route.length > 1 ? step.expected : null,
+        steps: route.map((step, index) => ({ action: step.command, expected_after: route.length > 1 ? step.expected : null,
+          resolutionExplanation: explanations[index]!,
           ...(pointBinding ? { point_binding: pointBinding } : {}) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -239,8 +289,17 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: matched === false ? 'surface_effect_contradicted'
         : matched === true ? 'surface_effect_confirmed' : 'observe_surface_effect' };
     },
-    record(before, after, command, _first, second, proposal, index) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, command, first, second, proposal, index, frames = []) {
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        if (after.levels_completed > before.levels_completed) {
+          const { scene, goal } = proposal.local, bounds = encloseReturnRegions(scene.work, [scene.ref]);
+          const resolutionCompletion = observedCompletionFrame(frames, bounds, frame =>
+            equal(region(frame, scene.ref), region(first, scene.ref)) && equal(region(frame, scene.work).flat(), goal));
+          if (resolutionCompletion) return { events: [], resolutionCompletion,
+            reviewEvidence: `The winning animation shows all ${goal.length} pixels of the copy matching the reference beside it.` };
+        }
+        return { events: [] };
+      }
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const { current, expected, attempt } = proposal.route?.[index] ?? proposal, next = observeSurface(second, local.scene);
       const input = local.keys.indexOf(command.action_ref);
@@ -255,7 +314,8 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       } : local.attachment ?? null;
       state = { ...local, models, attachment, stopped: !next || (attachmentPose === null && contradicted),
         tried: [...local.tried, attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [] };
+      const excluded = models.length < local.models.length ? ' This rules out interpretations that gave the command a different effect.' : '';
+      return { events: [], ...(next ? { reviewEvidence: describeSurfaceChange(current, next, local.goal, before.palette ?? []) + excluded } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
