@@ -34,6 +34,7 @@ const equal = (a: readonly number[], b: readonly number[]) => a.length === b.len
 const senses = ['into_clicked', 'away_from_clicked'] as const;
 const swapsMarkers = (current: Pick<PassageReading, 'carried'>, move: PassageStep) =>
   move.next.carried.filter((band, i) => band !== current.carried[i]).length > 1;
+type FillTarget = ReturnType<typeof passageThresholds>[number];
 
 function bandChange(current: readonly number[], next: readonly number[], axis: 0 | 1, area = 'band') {
   if (current.length !== next.length) return;
@@ -45,6 +46,34 @@ function bandChange(current: readonly number[], next: readonly number[], axis: 0
     || next.some((length, index) => index !== donor && index !== receiver && length !== current[index])) return;
   const bands = `${area} ${donor + 1} to ${area} ${receiver + 1}, counted ${axis === 0 ? 'from the top' : 'from the left'}`;
   return `${unit} ${unit === 1 ? 'pixel' : 'pixels'} of filled length from ${bands}`;
+}
+
+function fillProgress(current: readonly number[], next: readonly number[], targets: readonly FillTarget[], area: string,
+  purpose: string, subject = 'This transfer') {
+  return targets.flatMap(({ band, amount }) => {
+    const before = current[band]!, after = next[band]!;
+    if (Math.abs(after - amount) >= Math.abs(before - amount)) return [];
+    const outcome = after === amount ? `reaching the ${amount} ${purpose}` : `closer to the ${amount} ${purpose}`;
+    return [`${subject} takes ${area} ${band + 1} from ${before} to ${after} pixels of fill, ${outcome}.`];
+  }).join(' ');
+}
+
+function passageTransferPurpose(current: readonly number[], next: readonly number[], targets: readonly FillTarget[],
+  purpose: string, following: readonly PassageStep[]) {
+  const progress = fillProgress(current, next, targets, 'compartment', purpose);
+  if (progress) return progress;
+  const receiver = next.findIndex((amount, band) => amount > current[band]!);
+  const use = receiver >= 0 ? following.findIndex((step, index) =>
+    step.next.quantities[receiver]! < (following[index - 1]?.next.quantities ?? next)[receiver]!) : -1;
+  if (use >= 0) {
+    const afterUse = following[use]!.next.quantities;
+    const beforeUse = following[use - 1]?.next.quantities ?? next;
+    const effect = fillProgress(beforeUse, afterUse, targets, 'compartment', purpose, 'That later transfer');
+    const when = use === 0 ? 'on the next move' : `in ${use + 1} moves`;
+    return `This puts fill in compartment ${receiver + 1}, where the route draws from it ${when}.${effect ? ` ${effect}` : ''}`;
+  }
+  const movedAway = targets.filter(({ band, amount }) => Math.abs(next[band]! - amount) > Math.abs(current[band]! - amount));
+  return movedAway.map(({ band, amount }) => `This temporarily takes compartment ${band + 1} from ${current[band]} to ${next[band]} pixels of fill. It must still reach the ${amount} ${purpose}.`).join(' ');
 }
 
 function bandsAtTargets(quantities: readonly number[], model: Model) {
@@ -134,6 +163,9 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
       parentObjective: 'G_official_completion', satisfactionContract: 'observe_official_progress_after_passage_and_alignment' };
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = `band-passage:${need.id}`;
     const nextDoor = plan.steps.findIndex(step => layout.controls[step.index]!.kind === 'door');
+    const end = plan.steps.at(-1)!.next;
+    const targets = thresholds ?? end.carried.map(band => ({ band, amount: end.quantities[band]! }));
+    const targetPurpose = thresholds ? 'the passage needs' : 'needed to match the reference height';
     const batch = (layout.markers.length > 1 || layout.depths) && control.kind === 'transfer'
       ? plan.steps.slice(0, Math.min(maximumCommittedActions, nextDoor < 0 ? plan.steps.length : nextDoor)) : [move];
     const actions: NativeCommand[] = [], steps: NativeRecord[] = [];
@@ -147,12 +179,14 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
       const previous = batch[actions.length - 1]?.next ?? current;
       const transfer = operation.kind === 'transfer'
         ? bandChange(previous.quantities, step.next.quantities, layout.view.axis, 'compartment') : undefined;
+      const purpose = operation.kind === 'transfer' ? passageTransferPurpose(previous.quantities, step.next.quantities,
+        targets, targetPurpose, plan.steps.slice(actions.length + 1, nextDoor < 0 ? undefined : nextDoor)) : '';
+      const later = remainingMoves > 1
+        ? `The route has ${remainingMoves - 1} more ${remainingMoves === 2 ? 'move' : 'moves'} after this transfer.` : '';
       const why = operation.kind === 'door' ? (probe
         ? 'The two compartments have reached the measured passage levels. A click can now test whether the passage moves the markers.'
         : 'The compartments are at the levels where this passage was observed to move a marker.')
-        : `${remainingMoves === 1 ? 'One transfer remains' : `The measured route has ${remainingMoves} moves left`}. ${transfer
-          ? `The route uses this control to transfer ${transfer}${reachesReference ? ' and align the markers with their references' : ''}.`
-          : 'This control produces the next quantities required by the route.'}`;
+        : [purpose, reachesReference ? 'The projected fill lines up the markers with their references.' : later].filter(Boolean).join(' ');
       const expected = reachesReference ? 'The transported markers reach their reference heights in the expected compartments.'
         : operation.kind === 'door' ? 'The predicted markers move between compartments while the quantities stay the same.'
           : transfer ? `Check for a transfer of ${transfer} and compare the positions of the markers above the fill.`
@@ -260,14 +294,16 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
           quantities = expected;
         }
       }
+      const targets = Object.entries<number>(model.targets).map(([band, amount]) => ({ band: Number(band), amount }));
       return { status: 'proposed', kind: family, actions, model, current, start, control, expected, needId: need.id,
         ...(route.length > 1 ? { route } : {}), ...(adopted ? { adopted } : {}), steps: steps.map((step, index) => {
           const leg = route[index]!;
           const transfer = leg.expected && bandChange(leg.current, leg.expected, model.axis);
           const projected = strategy === 'P07' && transfer;
           const remainingMoves = path.length - index;
+          const purpose = leg.expected && fillProgress(leg.current, leg.expected, targets, 'band', 'needed to match the reference height');
           return { ...step, resolutionExplanation: projected ? {
-            why: `Earlier clicks showed how filled length transfers between bands. ${remainingMoves === 1
+            why: `${purpose || 'Earlier clicks showed how filled length transfers between bands.'} ${remainingMoves === 1
               ? 'This is the last transfer needed to line up the markers.'
               : `This transfer starts the remaining ${remainingMoves} moves that bring every moving marker into line.`}`,
             expected: `Look for a transfer of ${transfer}. Compare the moving markers with their fixed references.`,

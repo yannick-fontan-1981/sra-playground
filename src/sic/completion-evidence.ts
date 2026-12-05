@@ -263,6 +263,12 @@ function observeWholeShapeRecolor(before: NativeRows, frames: readonly NativeRow
   return undefined;
 }
 
+function matchedCommandTranslation(command: NativeCommand | undefined, [dx, dy]: NativePoint) {
+  const direction = dx === 0 ? (dy < 0 ? ['ACTION1', 'up'] : ['ACTION2', 'down'])
+    : dy === 0 ? (dx < 0 ? ['ACTION3', 'left'] : ['ACTION4', 'right']) : undefined;
+  if (direction && direction[0] === command?.action_ref) return direction[1];
+}
+
 /** Bind a visible response on the old board to an officially completed action. */
 export function observeFinalInputReaction(before: NativeRows, frames: readonly NativeRows[], options: {
   clicked?: NativeBox; command?: NativeCommand; palette?: readonly string[]; settledNext?: NativeRows;
@@ -284,12 +290,22 @@ export function observeFinalInputReaction(before: NativeRows, frames: readonly N
     if (!moved.length) continue;
     const related = moved.flatMap(({ from, to }) => [from.bbox, to.bbox]);
     if (clicked) related.push(clicked);
-    if (!unchangedOutside(before, frame, related)) continue;
     const first = moved[0]!;
+    const bounds = encloseReturnRegions(related[0]!, related.slice(1));
+    if (!unchangedOutside(before, frame, related)) {
+      const direction = matchedCommandTranslation(command, first.displacement);
+      if (!direction || moved.length < 2 || !moved.every(({ displacement }) =>
+        displacement[0] === first.displacement[0] && displacement[1] === first.displacement[1])) continue;
+      const separate = measureChangedRegions(before, frame, related);
+      if (separate.regions.length !== 1 || moved.some(({ from }) => separate.totalPixels >= from.area)) continue;
+      const pixels = Math.abs(first.displacement[0] + first.displacement[1]);
+      return { resolutionCompletion: { frameIndex, bounds, effectOnly: true as const },
+        reviewEvidence: `Before the level changed, ${moved.length} shapes kept their outlines and moved ${pixels} ${pixels === 1 ? 'pixel' : 'pixels'} ${direction} together. A separate ${separate.totalPixels}-pixel region also changed. The exact winning condition remains open.` };
+    }
     const start = `column ${first.from.bbox[0] + 1}, row ${first.from.bbox[1] + 1}`;
     const landing = `column ${first.to.bbox[0] + 1}, row ${first.to.bbox[1] + 1}`;
     return {
-      resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(related[0]!, related.slice(1)), effectOnly: true as const },
+      resolutionCompletion: { frameIndex, bounds, effectOnly: true as const },
       reviewEvidence: `${moved.length === 1 ? `Before the level changed, a shape moved from ${start} to ${landing}.`
         : `${moved.length} shapes moved before the level changed, including one from ${start} to ${landing}.`} The exact winning condition remains open.`,
     };
