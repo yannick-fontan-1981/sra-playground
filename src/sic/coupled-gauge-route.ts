@@ -1,5 +1,6 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
@@ -7,6 +8,7 @@ import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { chooseClearanceRoute, clearanceEdge, clearanceMoved, clearanceObserved, clearanceProject, extensionButtonMask,
   readClearanceLayout, type ClearanceLayout, type ClearanceMove, type ClearanceProjection, type ExtensionWitness } from './extension-clearance.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseTurningRoute, initialTurningPose, moveTurningPose, projectTurningPose, readTurningLayout, turningEdge, turningObserved,
   type TurningLayout, type TurningMove, type TurningPose, type TurnSign } from './turning-extensions.ts';
 
@@ -71,10 +73,107 @@ const center = ([l, t, r, b]: NativeBox): NativePoint => [(l + r) / 2, (t + b) /
 const dot = ([x, y]: NativePoint): NativeBox => [x, y, x, y];
 const translate = ([l, t, r, b]: NativeBox, [dx, dy]: NativePoint): NativeBox => [l + dx, t + dy, r + dx, b + dy];
 const inside = (a: NativeBox, b: NativeBox) => a[0] >= b[0] && a[1] >= b[1] && a[2] <= b[2] && a[3] <= b[3];
+const boxContains = ([l, t, r, b]: NativeBox, x: number, y: number) => x >= l && x <= r && y >= t && y <= b;
 const overlaps = (a: NativeBox, b: NativeBox) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
 const otherButton = (button: 0 | 1): 0 | 1 => button === 0 ? 1 : 0;
 const movedBy = (lengths: readonly number[], { index, delta }: Move) => lengths.map((length, i) => i === index ? length + delta : length);
 const edgeKey = (lengths: readonly number[], { index, delta }: Move) => `${lengths.join(',')}|${index}|${delta}`;
+
+const position = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
+const routeLength = (count: number) => `${count} ${count === 1 ? 'press remains' : 'presses remain'} on the route to alignment.`;
+const changedBars = (start: readonly NativeBox[], end: readonly NativeBox[]) =>
+  end.filter((box, index) => !same(box, start[index]!)).length;
+const barText = (count: number) => `${count} ${count === 1 ? 'bar' : 'bars'}`;
+
+function markerChanges(start: readonly (NativePoint | null)[], end: readonly (NativePoint | null)[], targets: readonly NativePoint[]) {
+  return end.flatMap((marker, index) => {
+    const previous = start[index];
+    if (!marker || !previous || same(marker, previous)) return [];
+    const destination = same(marker, targets[index]!) ? `its target at ${position(marker)}` : position(marker);
+    return [`The marker at ${position(previous)} moves to ${destination}.`];
+  });
+}
+
+function clearanceMarkers(layout: ClearanceLayout, projection: ClearanceProjection) {
+  return layout.targets.map(({ body }) => projection.markers[body] ?? null);
+}
+
+function describeBarChanges(count: number, markers: readonly string[]) {
+  return (count ? `The press changes the shape or position of ${barText(count)}.` : 'The bars remain in the same arrangement.')
+    + (markers.length ? ` ${markers.join(' ')}` : ' The markers stay in place.');
+}
+
+function turningTargets(layout: TurningLayout) {
+  return layout.alignments?.map(({ target }) => target) ?? [layout.target];
+}
+
+function predictTurning(layout: TurningLayout, step: TurningStep, presses: number, probe: boolean) {
+  const a = projectTurningPose(layout, step.before), b = projectTurningPose(layout, step.after);
+  const targets = turningTargets(layout);
+  const markers = markerChanges(a.markers, b.markers, targets);
+  const count = changedBars(a.parts.map(part => part.box), b.parts.map(part => part.box));
+  const pivot = position(a.parts[step.move.body]!.pivot);
+  const group = step.move.receivers?.length ?? 1;
+  const why = probe ? `The route requires a turn at the pivot at ${pivot}. Its direction is still unknown.`
+    : step.move.operation === 'turn'
+      ? `Turning at ${pivot} puts the linked bars into the orientation needed for the route around the obstacle. ${routeLength(presses)}`
+      : `This control ${step.move.operation === 'extend' ? 'lengthens' : 'shortens'} ${barText(group)} at the current alignment and keeps the remaining route clear. ${routeLength(presses)}`;
+  return { why, expected: probe ? `Compare the bars around the pivot at ${pivot} to determine the direction and sweep of the turn.`
+    : describeBarChanges(count, markers) };
+}
+
+function matchesAlignedMarker(scene: Scene, start: Layout, end: Layout, first: NativeRows, rows: NativeRows) {
+  const markers = [...scene.marks, end.marker];
+  if (!markers.every(([x, y]) => rows[y]?.[x] === scene.markerColor)) return false;
+  const bodyColors = scene.controls.map(({ color }) => color);
+  const [left, top, right, bottom] = scene.field;
+  for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+    const ink = rows[y]?.[x];
+    if (ink === undefined) return false;
+    if (markers.some(([u, v]) => x === u && y === v)) continue;
+    const body = end.bodies.findIndex(box => boxContains(box, x, y));
+    if (body >= 0) {
+      if (ink !== bodyColors[body]) return false;
+    } else if (start.bodies.some(box => boxContains(box, x, y))) {
+      if (bodyColors.includes(ink) || ink === scene.markerColor) return false;
+    } else if (ink !== first[y]?.[x]) return false;
+  }
+  return true;
+}
+
+function observeExtensionCompletion(proposal: GaugeProposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
+  if (isTurning(proposal)) {
+    const step = proposal.turns[index];
+    if (!step || proposal.probe) return undefined;
+    const { layout } = proposal.turning;
+    const targets = turningTargets(layout), start = projectTurningPose(layout, step.before).markers;
+    const end = projectTurningPose(layout, step.after).markers;
+    const aligned = (points: readonly NativePoint[]) => targets.every((target, i) => same(points[i]!, target));
+    if (aligned(start) || !aligned(end)) return undefined;
+    const bounds = encloseReturnRegions(dot(targets[0]!), [...layout.marks, ...start, ...end].map(dot));
+    const proof = observedCompletionFrame(frames, bounds, rows => turningObserved(rows, layout, step.after));
+    return proof ? { resolutionCompletion: proof, reviewEvidence: 'The winning animation shows the linked bars in the projected arrangement with every moving marker aligned to its target.' } : undefined;
+  }
+  if (isClearance(proposal)) {
+    const { layout, lengths } = proposal.clearance;
+    const start = clearanceMarkers(layout, clearanceProject(layout, lengths));
+    const end = clearanceMarkers(layout, proposal.expected);
+    const aligned = (points: readonly (NativePoint | null)[]) => layout.targets.every(({ at }, i) => points[i] && same(points[i]!, at));
+    if (aligned(start) || !aligned(end)) return undefined;
+    const marks = layout.targets.flatMap(({ marks }) => marks);
+    const bounds = encloseReturnRegions(dot(layout.targets[0]!.at), [...marks.map(dot), ...proposal.expected.boxes]);
+    const proof = observedCompletionFrame(frames, bounds, rows => marks.every(([x, y]) => rows[y]?.[x] === first[y]?.[x])
+      && clearanceObserved(rows, layout, proposal.expected));
+    return proof ? { resolutionCompletion: proof, reviewEvidence: 'The winning animation shows every marked bar reaching its target with the other bars in their predicted positions.' } : undefined;
+  }
+  const { step, memory } = proposal, { scene } = memory;
+  if (!step.move || !step.expected || !same(step.expected.marker, scene.target)) return undefined;
+  const start = project(scene.base, memory.measured, memory.lengths);
+  if (same(start.marker, scene.target)) return undefined;
+  const bounds = encloseReturnRegions(dot(scene.target), [scene.divider, dot(start.marker), ...scene.marks.map(dot)]);
+  const proof = observedCompletionFrame(frames, bounds, rows => matchesAlignedMarker(scene, start, step.expected!, first, rows));
+  return proof ? { resolutionCompletion: proof, reviewEvidence: 'The winning animation shows the moving marker between the four target marks and the linked bars in their predicted positions.' } : undefined;
+}
 
 function readLayout(parts: readonly Part[], scene: Omit<Scene, 'base'>): Layout | null {
   if (!parts.some(part => same(part.bbox, scene.divider))) return null;
@@ -269,9 +368,11 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       if (!point) break;
       const [x, y] = button.at, action = { action_ref: 'ACTION6', data: { x, y } };
       const next = moveTurningPose(pose, move, hypothesis);
+      const step = { move, before: pose, after: next };
       actions.push(action);
-      steps.push({ action, point_binding: point, expected_after: probe ? null : projectTurningPose(layout, next) });
-      turns.push({ move, before: pose, after: next });
+      steps.push({ action, point_binding: point, expected_after: probe ? null : projectTurningPose(layout, next),
+        resolutionExplanation: predictTurning(layout, step, route.length - turns.length, probe) });
+      turns.push(step);
       pose = next;
     }
     if (!actions.length) return null;
@@ -343,6 +444,12 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
           : 'Move the obstructing group so both marked bars can reach their targets';
     const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, button.point, { reason: situation, evidence });
     if (!witness) return null;
+    const markers = markerChanges(clearanceMarkers(layout, geometry), clearanceMarkers(layout, expected), layout.targets.map(({ at }) => at));
+    const why = reopensTarget ? 'The other assembly needs room. Move this marker off its target temporarily so the other bars can pass.'
+      : restoresTarget ? 'The other assembly has cleared the path. Return this marker to the target it reached earlier.'
+      : move.receivers ? `This control changes ${barText(move.receivers.length)} together. The projected motion keeps their paths clear.`
+        : target ? `This press is on a collision-free route to the target at ${position(target.at)}.`
+          : 'The marked bars need a clear path. Change the shape of the obstructing group before moving them.';
     const parent = 'G_official_completion';
     const objective = { kind: 'clear_corridors_for_marked_extensions', scope: ref.split(':revision:', 1)[0]!,
       subjects: layout.targets.map(goal => goal.at.join(',')), parentObjective: parent, satisfactionContract: 'official_progress_after_all_markers_align' };
@@ -350,7 +457,10 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     const [x, y] = button.point, action = { action_ref: 'ACTION6', data: { x, y } };
     return { status: 'proposed', kind: coupledGaugeRouteId, clearance: { ...current, route }, expected, move, needId: need.id, actions: [action],
       binding: { observation_ref: ref, level_epoch: epoch },
-      steps: [{ action, point_binding: witness, expected_after: expected }],
+      steps: [{ action, point_binding: witness, expected_after: expected, resolutionExplanation: {
+        why: `${why} ${routeLength(route.length)}`,
+        expected: describeBarChanges(changedBars(geometry.boxes, expected.boxes), markers),
+      } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: layout.targets.length === 1 ? 'Make room for every bar driven by the shared control'
@@ -420,10 +530,22 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const targetBox = [Math.min(...marksX), Math.min(...marksY), Math.max(...marksX), Math.max(...marksY)];
       const action = { action_ref: 'ACTION6', data: { x, y } };
       const effect = memory.pending ?? memory.measured[step.index];
+      const [barLeft, barTop] = layout.bodies[step.index]!;
+      const why = step.kind === 'measure'
+        ? memory.ineffective === null
+          ? `The button shares its color with the bar starting at ${position([barLeft, barTop])}. Test which pieces respond.`
+          : 'The first button left the arrangement unchanged. The second button of the same color can reveal how this bar moves.'
+        : step.kind === 'reverse'
+          ? 'The first button extended a bar and moved the marker. Test the companion button before planning to use that motion in reverse.'
+          : `This measured movement keeps the bars clear of the divider on the route to the target at ${position(scene.target)}. ${routeLength(memory.route.length)}`;
+      const change = step.expected && describeBarChanges(changedBars(layout.bodies, step.expected.bodies),
+        markerChanges([layout.marker], [step.expected.marker], [scene.target]));
       return {
         status: 'proposed', kind: coupledGaugeRouteId, memory, step, needId: need.id, actions: [action],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, point_binding: witness, expected_after: step.expected }],
+        steps: [{ action, point_binding: witness, expected_after: step.expected, resolutionExplanation: {
+          why, expected: change ?? 'Check whether a bar extends and whether the marker or other bars move with it.',
+        } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
         sicSituationCard: { strategy, need: 'Bring the linked marker to the centre of the four marks', situation,
@@ -451,29 +573,51 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (isClearance(proposal)) {
-        const matched = clearanceObserved(second, proposal.clearance.layout, proposal.expected);
+        const { layout, lengths } = proposal.clearance, previous = clearanceProject(layout, lengths);
+        const matched = clearanceObserved(second, layout, proposal.expected);
+        const observed = matched ? describeBarChanges(changedBars(previous.boxes, proposal.expected.boxes),
+          markerChanges(clearanceMarkers(layout, previous), clearanceMarkers(layout, proposal.expected), layout.targets.map(({ at }) => at)))
+          : clearanceObserved(second, layout, previous)
+            ? 'The bars and marks stayed in the previous arrangement. This change is ruled out from this configuration.'
+            : 'The resulting shapes differ from the predicted arrangement. The remaining route needs a new check.';
         return { matched, seal_prefix: true, reason: matched ? 'extension_marker_and_attached_bodies_confirmed'
-          : 'extension_or_attachment_prediction_contradicted' };
+          : 'extension_or_attachment_prediction_contradicted', observed };
       }
       if (isTurning(proposal)) {
         const step = proposal.turns[index]!;
         if (proposal.probe) return { matched: null, seal_prefix: true, reason: 'compare_quarter_turn_and_carried_bars' };
-        const matched = turningObserved(second, proposal.turning.layout, step.after);
+        const { layout } = proposal.turning;
+        const matched = turningObserved(second, layout, step.after);
+        const observed = matched ? predictTurning(layout, step, proposal.turning.route.length - index, false).expected
+          : turningObserved(second, layout, step.before)
+            ? 'The bars and the moving markers remained at their previous positions. This press did not continue the route.'
+            : 'The bars or the markers differ from the projected arrangement. The remaining presses need a new check.';
         return { matched, seal_prefix: !matched || index + 1 >= proposal.turns.length,
-          reason: matched ? 'linked_pivots_lengths_and_marker_confirmed' : 'linked_extension_prediction_contradicted' };
+          reason: matched ? 'linked_pivots_lengths_and_marker_confirmed' : 'linked_extension_prediction_contradicted', observed };
       }
       const { step, memory } = proposal;
       const layout = readLayout(after.entities, memory.scene);
       const matched = step.expected ? !!layout && sameLayout(layout, step.expected) : null;
-      return { matched, seal_prefix: true, reason: 'compare_marker_and_linked_piece_positions' };
+      const previous = memory.pending ? project(memory.scene.base, [...memory.measured, memory.pending],
+        memory.lengths.map((_, i) => Number(i === memory.measured.length)))
+        : project(memory.scene.base, memory.measured, memory.lengths);
+      const observed = step.kind === 'measure' && layout && !sameLayout(previous, layout) ? undefined
+        : step.kind === 'reverse' && matched
+        ? 'The companion button restored the original positions of the bars and the marker. This confirms that the measured motion can be reversed.'
+        : layout
+        ? describeBarChanges(changedBars(previous.bodies, layout.bodies), markerChanges([previous.marker], [layout.marker], [memory.scene.target]))
+        : 'The return does not identify the same marker and bars reliably enough to check their movement.';
+      return { matched, seal_prefix: true, reason: 'compare_marker_and_linked_piece_positions', ...(observed ? { observed } : {}) };
     },
-    record(before, after, _action, first, second, proposal, index) {
+    record(before, after, _action, first, second, proposal, index, frames) {
+      const completion = after.levels_completed > before.levels_completed
+        ? observeExtensionCompletion(proposal, index, first, frames) : undefined;
       if (isClearance(proposal) || isTurning(proposal)) {
         if (after.levels_completed > before.levels_completed && witnessed?.epoch === before.level_epoch) {
           witnessed = { ...witnessed, epoch: after.level_epoch,
             evidence: [...witnessed.evidence.slice(-6), after.observation_ref] };
         }
-        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
         if (isTurning(proposal)) {
           const { turning: run } = proposal, step = proposal.turns[index]!;
           const refs = [...(turning?.epoch === run.epoch ? turning.refs : run.refs).slice(-8), after.observation_ref];
@@ -505,7 +649,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
           lengths: matched ? clearanceMoved(lengths, move) : lengths, route: matched ? current.route.slice(1) : [],
           blocked: remained ? [...current.blocked, clearanceEdge(lengths, move)] : current.blocked,
           refs: [...current.refs.slice(-4), after.observation_ref] };
-        return { events: [] };
+        return { events: [], ...completion };
       }
       if (after.levels_completed > before.levels_completed && proposal.memory.measured.length) {
         const { measured, scene } = proposal.memory;
@@ -522,7 +666,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
             evidence: [...measured.flatMap(effect => effect.evidence), after.observation_ref] };
         }
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const { memory, step } = proposal;
       const { scene } = memory;
       const ref = after.observation_ref;
@@ -531,8 +675,15 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       if (!layout) return { events: [] };
       if (step.kind === 'measure') {
         const pending = learnExtension(scene.base, layout, step.index, step.button, ref);
-        if (pending) state = { ...state, pending, stopped: false };
+        if (pending) {
+          state = { ...state, pending, stopped: false };
+          const length = Math.abs(pending.shift[0]) + Math.abs(pending.shift[1]);
+          const linked = pending.carried.length ? ` ${barText(pending.carried.length)} moved by the same amount.` : '';
+          return { events: [], reviewEvidence: `The selected bar extended by ${length} ${length === 1 ? 'pixel' : 'pixels'}. The marker moved with that extension to ${position(layout.marker)}.` + linked };
+        }
         else if (memory.ineffective === null && sameLayout(scene.base, layout)) state = { ...state, ineffective: step.button, stopped: false };
+        else if (!sameLayout(scene.base, layout)) return { events: [],
+          reviewEvidence: 'The arrangement changed. The bar, marker and other pieces did not follow the same extension pattern, so this return cannot establish a reusable motion.' };
       } else if (step.expected && sameLayout(layout, step.expected)) {
         if (step.move) state = { ...state, lengths: movedBy(memory.lengths, step.move), route: memory.route.slice(1), stopped: false };
         else if (memory.pending) state = { ...state, measured: [...memory.measured, { ...memory.pending,
@@ -540,7 +691,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       } else if (step.move && memory.blocked.length < 16 && sameLayout(layout, project(scene.base, memory.measured, memory.lengths))) {
         state = { ...state, route: [], blocked: [...memory.blocked, edgeKey(memory.lengths, step.move)], stopped: false };
       }
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ state, witnessed, clearance, ...(turning ? { turning } : {}) }),
     restore(value: NativeRecord) {
