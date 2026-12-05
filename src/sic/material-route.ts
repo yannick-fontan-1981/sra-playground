@@ -4,7 +4,7 @@ import { alternatingTopology, instrumentalAlternatingContact, type AlternatingGu
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
-import { maximumCommittedActions } from './plan-step.ts';
+import { describeAxisTranslation, maximumCommittedActions } from './plan-step.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { movedPatrol, observePatrolGroup, observePatrolReturn, planPatrolGroup, planPatrolStep, recognizesPatrolGroup,
   type PatrolGroupMemory, type PatrolGroupStep, type PatrolMemory, type PatrolStep } from './material-route-patrol.ts';
@@ -50,6 +50,36 @@ const order = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'];
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
 const location = (actor: AlternatingActor) => actor.bbox.slice(0, 2).join(',');
 const displayBox = ([t, l, b, r]: AlternatingBox): NativeBox => [l, t, r, b];
+const tilePosition = ([top, left]: AlternatingBox) => `(${left}, ${top})`;
+const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+
+function explainConnectedStep({ actor, choice }: WalkStep, label: string, options: {
+  shortest?: number; fromFrontier: boolean; repeatsMotion: boolean;
+}) {
+  if (!choice.to) return {
+    why: options.fromFrontier ? 'An earlier observed move leads back to a tile with an untested input.'
+      : options.repeatsMotion ? 'This input moved the piece from another tile. Repeating it here tests whether this tile offers the same connection.'
+        : 'The effect of this input from the current tile is still open. Try it to find a connection or a blocked direction.',
+    expected: 'Compare the piece’s position and watch whether it can leave this tile.',
+  };
+  const target = tilePosition(choice.to);
+  const [top, left] = actor.bbox, [nextTop, nextLeft] = choice.to;
+  const displacement = describeAxisTranslation([left, top], [nextLeft, nextTop]);
+  if (choice.contact || choice.watch?.capture || choice.diversion?.capture || choice.patrolGroup?.capture || choice.patrol?.capture) return {
+    why: 'A previous side contact exposed an open tile on departure. This approach tests whether the same effect can clear the next tile.',
+    expected: `Check whether the controlled piece enters the tile at ${target}. The next departure can show whether the other piece is still there.`,
+  };
+  if (choice.encounter || choice.watch || choice.diversion || choice.patrolGroup || choice.patrol) return {
+    why: `${label}. The selected tile can be checked against the projected movement of the other pieces.`,
+    expected: `Check the controlled piece at ${target} and compare the positions and markings of the other pieces on their turn.`,
+  };
+  return {
+    why: options.shortest === undefined ? `${label}. The next tile fits the observed connections and guard positions.`
+      : options.shortest === 1 ? 'The distinct piece is one measured connection away. This input tests the final arrival.'
+        : `The shortest route found among the measured connections reaches the distinct piece in ${moves(options.shortest)}. This is its next step.`,
+    expected: `The controlled piece should ${displacement ? `move ${displacement} to` : 'reach'} ${target}${choice.ordinary ? ' while the surrounding tiles stay in place' : ''}.`,
+  };
+}
 
 function frontierStep(edges: readonly Edge[], here: string, available: readonly string[]): Edge | null {
   const queue: { position: string; first: Edge | null }[] = [{ position: here, first: null }];
@@ -267,7 +297,12 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
         ...(walk ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((action, index) => ({ action, expected_after: walk?.[index]?.choice.to
-          ?? (choice.ordinary || choice.guarded ? choice.to : null) })),
+          ?? (choice.ordinary || choice.guarded ? choice.to : null),
+          resolutionExplanation: explainConnectedStep(walk?.[index] ?? { actor, choice }, label, {
+            shortest: choice === planned && !choice.guarded && route?.length ? route.length - index : undefined,
+            fromFrontier: choice === revisit,
+            repeatsMotion: choice.input === local.repeat && local.evidence.length > 0,
+          }) })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -404,6 +439,12 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
         ...(guard || local.pendingContact ? { pendingContact } : {}),
         ...(revealed ? { removals: [...(local.removals ?? []).slice(-7), revealed] } : {}),
         stopped: !next || (delta.some(Boolean) && !moved) || !matched };
+      if (revealed) return { events: [], reviewEvidence: 'The covered tile became visible when the controlled piece left. It shows the same open surface as the surrounding route.' };
+      if (next && moved && !choice.contact && matched) {
+        const [top, left] = actor.bbox, [nextTop, nextLeft] = next.bbox;
+        const displacement = describeAxisTranslation([left, top], [nextLeft, nextTop]);
+        return { events: [], reviewEvidence: `The controlled piece moved ${displacement ?? `to ${tilePosition(next.bbox)}`}.${choice.ordinary ? ' The surrounding tiles kept their layout.' : ''}` };
+      }
       return { events: [] };
     },
     state: () => ({ state }),
