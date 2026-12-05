@@ -55,9 +55,9 @@ export function bindExamples(examples: readonly CodeExample[], board: Demonstrat
 
 export function readDemonstration(board: DemonstrationBoard, example: CodeExample, frames: readonly NativeRows[]) {
   const { size, mask } = board, silhouette = rotationKey(mask, size);
-  const observed = new Map<number, Pose & { readonly word: string }>();
+  const observed = new Map<number, Pose & { readonly word: string; readonly frameIndex: number }>();
   let examplePose: Pose | null = null, firstHighlight = false;
-  for (const frame of frames) {
+  for (const [frameIndex, frame] of frames.entries()) {
     const objects = geometricComponents(frame).flatMap(part => {
       const side = width(part.bbox), scale = side / size;
       if (!contains(example.stage, part.bbox) || height(part.bbox) !== side || (!board.scaled && scale !== 1)
@@ -83,13 +83,13 @@ export function readDemonstration(board: DemonstrationBoard, example: CodeExampl
     firstHighlight = true;
     if (scores.filter(value => value === highest).length !== 1) continue;
     const index = scores.indexOf(highest), words = codeBits(frame, board, example.columns);
-    if (words?.[index] !== undefined) observed.set(index, { ...pose, word: String(decodeCodeWord(words[index]!)) });
+    if (words?.[index] !== undefined) observed.set(index, { ...pose, word: String(decodeCodeWord(words[index]!)), frameIndex });
   }
   return [...observed].flatMap(([index, after]) => {
     const before = index ? observed.get(index - 1) : examplePose;
     if (!before || !board.goalPose && before.mask !== after.mask) return [];
     const motion: NativePoint = [(after.point[0] - before.point[0]) / size, (after.point[1] - before.point[1]) / size];
     const effect = codeInstructionEffect(motion, before, after, board.scaled ?? false);
-    return effect ? [{ word: after.word, ...effect }] : [];
+    return effect ? [{ word: after.word, instruction: index + 1, frameIndex: after.frameIndex, ...effect }] : [];
   });
 }
