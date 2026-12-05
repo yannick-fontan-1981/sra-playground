@@ -1,4 +1,4 @@
-import type { NativeBox, NativeCompletionWitness, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeAnimationWitness, NativeBox, NativeCompletionWitness, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 
 export interface CompletionEvidence {
@@ -23,8 +23,8 @@ export function observedCompletionFrame(frames: readonly NativeRows[], bounds: N
 
 export function cropCompletionWitness(witness: NativeCompletionWitness,
   before: NativeRows, frames: readonly NativeRows[]) {
-  if (!coversRegion(before, witness.bounds)) return undefined;
   if (witness.frameIndex === null) {
+    if (!coversRegion(before, witness.bounds)) return undefined;
     return {
       label: 'Submitted arrangement',
       beforeLabel: 'Board at submission',
@@ -32,12 +32,22 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
       after: null,
     };
   }
-  const after = frames[witness.frameIndex];
-  if (!after || !coversRegion(after, witness.bounds)) return undefined;
+  const proof = cropObservedAnimation({ frameIndex: witness.frameIndex, bounds: witness.bounds }, before, frames);
+  if (!proof) return undefined;
   return {
-    label: 'Completion animation',
+    ...proof, label: 'Completion animation',
     beforeLabel: 'Before the winning action',
     afterLabel: 'Animation frame ' + (witness.frameIndex + 1) + ' from the winning action',
+  };
+}
+
+export function cropObservedAnimation(witness: NativeAnimationWitness, before: NativeRows, frames: readonly NativeRows[]) {
+  const after = frames[witness.frameIndex];
+  if (!after || !coversRegion(before, witness.bounds) || !coversRegion(after, witness.bounds)) return undefined;
+  return {
+    label: 'Observed animation',
+    beforeLabel: 'Before the tested action',
+    afterLabel: 'Animation frame ' + (witness.frameIndex + 1) + ' from the tested action',
     before: cropReturn(before, witness.bounds, 1),
     after: cropReturn(after, witness.bounds, 1),
   };

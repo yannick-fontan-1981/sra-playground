@@ -124,7 +124,7 @@ import { informationStrategies, isInformationStrategy, type InformationStrategy 
 import { openNeedLabels, readSicNeed } from './need-registry.ts';
 import { openingCuriosityLabel } from './opening-curiosity.ts';
 import { isFrontierInputOrder, type FrontierChoiceEvidence, type FrontierInputOrder, type FrontierLocalRule } from './frontier-configuration.ts';
-import type { NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeAnimationWitness, NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 const situationStrategies = { ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
   ...transportContactStrategies, ...bandAlignmentStrategies, ...sharedArrivalStrategies, ...outlineServiceStrategies,
@@ -324,6 +324,15 @@ export interface RecordedResolutionReturn {
   readonly action: number;
   readonly effect: string;
   readonly completion?: NativeCompletionWitness;
+  readonly animation?: NativeAnimationWitness;
+}
+
+function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
+  const raw = record(value);
+  if (!raw || !Array.isArray(raw.bounds) || raw.bounds.length !== 4 || !raw.bounds.every(value => natural(value) !== null)) return;
+  const frameIndex = raw.frameIndex === null ? null : natural(raw.frameIndex) ?? undefined;
+  const bounds = raw.bounds as unknown as NativeBox;
+  if (frameIndex !== undefined && bounds[0] <= bounds[2] && bounds[1] <= bounds[3]) return { frameIndex, bounds };
 }
 
 /** Project only the selected owner's sealed observations for this exact acquisition. */
@@ -344,13 +353,10 @@ export function readRecordedResolutionReturns(agent: {
     const effect = label(item?.effect)?.trim();
     if (!action || action > agent.sequence || action <= agent.sequence - count || !before || !after
       || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
-    const raw = record(item?.completion);
-    const frameIndex = raw?.frameIndex === null ? null : natural(raw?.frameIndex) ?? undefined;
-    const box = Array.isArray(raw?.bounds) && raw.bounds.length === 4 && raw.bounds.every(value => natural(value) !== null)
-      ? raw.bounds as unknown as NativeBox : null;
-    const completion = frameIndex !== undefined && box && box[0] <= box[2] && box[1] <= box[3]
-      ? { frameIndex, bounds: box } : undefined;
-    return [{ level: Number(before[1]), action, effect, ...(completion ? { completion } : {}) }];
+    const completion = readBoardWitness(item?.completion), rawAnimation = readBoardWitness(item?.animation);
+    const animation = rawAnimation && rawAnimation.frameIndex !== null
+      ? { frameIndex: rawAnimation.frameIndex, bounds: rawAnimation.bounds } : undefined;
+    return [{ level: Number(before[1]), action, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }];
   });
 }
 

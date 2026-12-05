@@ -1,5 +1,6 @@
 import { measureSubsetScene, subsetFeedback } from '../logos-engine/v6-subset-diagnosis.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -120,7 +121,8 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       memory.tried.push(proposal.key);
       const scene = measureSubsetScene(rows);
       if (!scene) return { events: [] };
-      const feedback = subsetFeedback(rows, frames.length ? frames : [returned], scene);
+      let frameIndex = -1;
+      const feedback = subsetFeedback(rows, frames.length ? frames : [returned], scene, index => { frameIndex = index; });
       const { shape } = proposal.choice;
       if (feedback?.status === 'sealed_scope_feedback') {
         if (shape) memory.press[shape] = after.observation_ref;
@@ -135,8 +137,11 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
           : 'The animation stayed within the tested group.';
         const result = remaining.length ? `Under the one-candidate explanation, ${remaining.length} of ${previousCount} candidates ${remaining.length === 1 ? 'remains' : 'remain'} ${feedback.label === 'GLOBAL' ? 'inside' : 'outside'} the tested group.`
           : 'The response contradicts every remaining candidate under the one-candidate explanation. SIC keeps the previous set for another test.';
+        const [first, ...others] = scene.boxes as NativeBox[];
+        const animation = first && frames[frameIndex] ? { frameIndex, bounds: encloseReturnRegions(first, others) } : null;
         return { events: [{ kind: 'sic_observed_scope_feedback', result: feedback.label, tested: observed.size,
-          candidates: memory.possible.length, modelRefuted: !remaining.length, observation: after.observation_ref }], reviewEvidence: `${response} ${result}` };
+          candidates: memory.possible.length, modelRefuted: !remaining.length, observation: after.observation_ref }],
+          reviewEvidence: `${response} ${result}`, ...(animation ? { resolutionAnimation: animation } : {}) };
       }
       const next = measureSubsetScene(returned);
       if (shape && next && next.universe_ref === scene.universe_ref && JSON.stringify(next.focus) !== JSON.stringify(scene.focus)) {

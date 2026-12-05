@@ -1761,6 +1761,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     const compositionReturns: R[] = [];
     const recordedEffects = new Map<string, string>();
     const resolutionCompletions = new Map<string, NonNullable<NativeRecordResult['resolutionCompletion']>>();
+    const resolutionAnimations = new Map<string, NonNullable<NativeRecordResult['resolutionAnimation']>>();
     const nativeAcquisitionsIncomplete: R[] = [];
     let observedInformation = false;
     let observedView = false;
@@ -1802,6 +1803,10 @@ export class NativeV6Runtime implements NativeV6Backend {
         if (completion && transition.after.levels_completed > transition.before.levels_completed
           && (completion.frameIndex === null || transition.second.frame_packet[completion.frameIndex])) {
           resolutionCompletions.set(transition.after.observation_ref, completion);
+        }
+        const animation = record.resolutionAnimation;
+        if (animation && transition.second.frame_packet[animation.frameIndex]) {
+          resolutionAnimations.set(transition.after.observation_ref, animation);
         }
       }
       this.acquiredRecordCount += 1;
@@ -1897,8 +1902,9 @@ export class NativeV6Runtime implements NativeV6Backend {
     const recordedReturns = recordedEffects.size ? prefix.witnessed.flatMap((transition, offset) => {
       const effect = recordedEffects.get(transition.after.observation_ref);
       const completion = resolutionCompletions.get(transition.after.observation_ref);
+      const animation = resolutionAnimations.get(transition.after.observation_ref);
       return effect ? [{ action: this.actions - prefix.witnessed.length + offset + 1, before: transition.before.observation_ref,
-        after: transition.after.observation_ref, effect, ...(completion ? { completion } : {}) }] : [];
+        after: transition.after.observation_ref, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }] : [];
     }) : [];
     this.note({ kind: 'sealed_prefix', family: prefix.family.id, revision: prefix.revision, acquired_actions: prefix.witnessed.length,
       ...(recordedReturns.length ? { through_action: this.actions, recorded_returns: recordedReturns } : {}) });
