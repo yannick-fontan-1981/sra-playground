@@ -1,7 +1,9 @@
 import { codeBits, codeMaskRotation, codePosition, decodeCodeWord, encodeCodeWord, measureCodeScene, normalizeCodeMask,
   rotatedCodeMask, type CodeLattice, type CodePoseGoal, type CodeWord } from '../logos-engine/v6-code-program.ts';
 import { geometricComponents, ObservedInputDomain, projection } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
@@ -34,6 +36,45 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const cell = ([x, y]: NativePoint, { origin: [l, t], size }: Scene, scale = 1): NativeBox =>
   [l + x * size, t + y * size, l + (x + scale) * size - 1, t + (y + scale) * size - 1];
+
+function atProgramTarget(scene: Scene, pose: Pose) {
+  const target = scene.goalPose;
+  return same(pose.at, scene.goal) && pose.scale === (target?.scale ?? 1)
+    && (!target || pose.rotation === target.rotation && pose.hue === target.hue);
+}
+
+function describeEffect({ motion: [dx, dy], resize, turn, hue }: Pick<Effect, 'motion' | 'resize' | 'turn' | 'hue'>) {
+  const displacement = (steps: number, first: string, second: string) =>
+    `${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'cell' : 'cells'} ${steps < 0 ? first : second}`;
+  const along = [dx ? displacement(dx, 'left', 'right') : '', dy ? displacement(dy, 'up', 'down') : ''].filter(Boolean);
+  return [along.length ? 'move ' + along.join(' and ') : '', resize ? resize > 0 ? 'grow' : 'shrink' : '',
+    turn ? 'turn' : '', hue === undefined ? '' : 'change color'].filter(Boolean).join(' and ') || 'hold its position';
+}
+
+function programExplanation(local: State, wanted: CodeWord[] | null, restart: NativePoint | undefined,
+  column: number, bit: number, example: CodeExample | undefined, evidence: string[]) {
+  if (example) return {
+    why: 'This separate demonstrator has an instruction that SIC has yet to check. Running it can identify an effect while preserving the main piece and its program.',
+    expected: 'Look for the example piece changing during the highlighted instruction. The main program and piece should keep their current state.', evidence,
+  };
+  const destination = restart ? 'the marked continuation tile' : local.scene.goalPose ? 'the receptacle with matching size, orientation and color' : 'the visible target';
+  const timing = local.hazard ? ' The route also avoids the cells blocked at the measured stages.' : '';
+  if (wanted && column >= 0) {
+    const word = String(decodeCodeWord(wanted[column]!));
+    const effect = local.effects[word];
+    const operation = effect ? describeEffect(effect) : local.wait?.word === word ? 'wait for one stage' : 'produce the measured effect';
+    return { why: `Instruction ${column + 1} needs to ${operation} on the route to ${destination}. This edit moves its switch pattern toward that instruction.${timing}`,
+      expected: `Switch ${bit + 1} from the top changes in instruction ${column + 1}. The other switches and the piece stay in place.`, evidence };
+  }
+  if (wanted) return {
+    purpose: restart ? 'Run the program to the marked continuation tile' : 'Run the prepared route',
+    why: `The switches now encode the measured instructions that lead to ${destination}.${timing}`,
+    expected: restart ? 'Look for the piece on the continuation tile after the run ends, with the same program still available.'
+      : `Look for the final instruction to place the piece at ${destination} and check the game’s score.`, evidence,
+  };
+  return { why: 'SIC still lacks a measured sequence that reaches the target. This configuration has not been run from the current position, so its highlighted stages can reveal what the instructions do.',
+    expected: 'Track the piece while each instruction is highlighted. A stage can move it, change its shape or keep it in place.', evidence };
+}
 
 function codePose(rows: NativeRows, scene: Scene): Pose | null {
   if (!scene.scaled) {
@@ -95,9 +136,7 @@ function programPaths(scene: Scene, start: Pose, words: CodeWord[], effects: Sta
 }
 
 function programFor(scene: Scene, start: Pose, words: CodeWord[], effects: State['effects'], timing?: ProgramTiming): CodeWord[] | null {
-  const goal = scene.goalPose;
-  return programPaths(scene, start, words, effects, timing).find(path => same(path.at, scene.goal) && path.scale === (goal?.scale ?? 1)
-    && (!goal || path.rotation === goal.rotation && path.hue === goal.hue))?.words ?? null;
+  return programPaths(scene, start, words, effects, timing).find(path => atProgramTarget(scene, path))?.words ?? null;
 }
 
 function programViaRestart(scene: Scene, start: Pose, words: CodeWord[], effects: State['effects'], refused: readonly string[], timing?: ProgramTiming) {
@@ -230,7 +269,8 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       const edit = editable ? program.map((word, index) => index === column ? encodeCodeWord(decodeCodeWord(word) ^ weights[bit]!) : word) : null;
       const addressed = editable ? scene.columns[column]![bit]! : example?.box ?? scene.button_box;
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence });
-      const steps = [{ action: command, expected_after: edit, point_binding: pointBinding }];
+      const steps = [{ action: command, expected_after: edit, point_binding: pointBinding,
+        resolutionExplanation: programExplanation(local, wanted, restart, column, bit, example, evidence) }];
       const edits: ProgramLeg[] = [{ program, edit, run, ...(restart && !edit ? { restart } : {}) }];
       if (reuseEdit && edit && wanted) {
         let current = edit;
@@ -245,7 +285,8 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
           const next = column >= 0 ? current.map((word, i) => i === column ? encodeCodeWord(decodeCodeWord(word) ^ weights[bit]!) : word) : null;
           const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence });
           edits.push({ program: current, edit: next, run, ...(restart && !next ? { restart } : {}) });
-          steps.push({ action: command, expected_after: next, point_binding: witness });
+          steps.push({ action: command, expected_after: next, point_binding: witness,
+            resolutionExplanation: programExplanation(local, wanted, restart, column, bit, undefined, evidence) });
           actions.push(command);
           if (!next) break;
           current = next;
@@ -282,7 +323,9 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (proposal.example !== undefined) {
-        return { matched: realProgramUnchanged(proposal, second), seal_prefix: true, reason: 'verify_demonstration_preserves_real_program' };
+        const matched = realProgramUnchanged(proposal, second);
+        return { matched, seal_prefix: true, reason: 'verify_demonstration_preserves_real_program',
+          observed: matched ? 'The main program and piece kept their original state.' : 'The demonstration also changed the main program or piece, so its effect was not isolated.' };
       }
       const leg = proposal.edits?.[index] ?? proposal;
       if (leg.restart) {
@@ -292,11 +335,26 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       }
       const matched = leg.edit ? editMatches({ ...proposal, edit: leg.edit }, second) : null;
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: matched === null ? 'observe_program_trace'
-        : matched ? 'program_edit_observed' : 'program_edit_contradicted' };
+        : matched ? 'program_edit_observed' : 'program_edit_contradicted',
+        ...(matched === null ? {} : { observed: matched ? 'The requested switch changed. Every other switch and the piece kept its previous state.'
+          : 'The switch pattern or the piece differed from the projection. SIC stopped editing the remaining instructions.' }) };
     },
     record(before, after, _command, first, second, proposal, index, frames) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const leg = proposal.edits?.[index] ?? proposal;
+      let completion: { resolutionCompletion: NonNullable<ReturnType<typeof observedCompletionFrame>>; reviewEvidence: string } | undefined;
+      if (after.levels_completed > before.levels_completed && !leg.edit && proposal.example === undefined) {
+        const { scene } = proposal.local;
+        const bounds = encloseReturnRegions(cell(proposal.start.at, scene, proposal.start.scale),
+          [scene.goalPose?.box ?? cell(scene.goal, scene)]);
+        const proof = observedCompletionFrame(frames, bounds, frame => {
+          const pose = codePose(frame, scene);
+          return !!pose && atProgramTarget(scene, pose);
+        });
+        if (proof) completion = { resolutionCompletion: proof, reviewEvidence: scene.goalPose
+          ? 'The piece is visible in the receptacle with matching size, orientation and color.'
+          : 'The animation shows the moving piece at the program’s target square.' };
+      }
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const { edit, run } = leg;
       if (edit) {
@@ -342,7 +400,11 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
           if (hazard) state.hazard = hazard;
         }
       }
-      return { events: [], ...(retained ? { reviewEvidence: 'The program left the piece on the marked tile, which is now the next starting position.' } : {}) };
+      const measured = observed.slice(0, 3).map(effect => describeEffect(effect));
+      return { events: [], ...(completion ?? (retained ? { reviewEvidence: 'The program left the piece on the marked tile, which is now the next starting position.' }
+        : measured.length ? { reviewEvidence: example ? `The separate example shows its piece ${measured.join(', then ')}.`
+          : `SIC measured these instruction effects in order: ${measured.join(', then ')}.` }
+        : trace?.wait ? { reviewEvidence: 'The piece stayed in place through each highlighted stage.' } : {})) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
