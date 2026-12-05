@@ -66,7 +66,7 @@ const position = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 
 function explainCycleChoice(step: CycleStep | CompositeCycleStep | GlyphRouteStep | GlyphWorkshopStep,
-  landing: NativePoint, index: number, rotationConfirmed: boolean) {
+  landing: NativePoint, index: number, known: { rotation: boolean; shape: boolean; color: boolean }) {
   const target = position(step.target);
   const route = index ? `The route began with a reserve for ${moves(step.units)} and has ${moves(Math.max(1, step.distance - index))} left.`
     : `The route takes ${moves(step.distance)} from here. The reserve currently covers ${moves(step.units)}.`;
@@ -74,10 +74,12 @@ function explainCycleChoice(step: CycleStep | CompositeCycleStep | GlyphRouteSte
     track_stations: 'The positions of the moving stations are needed to plan a timed contact.',
     transport: 'A forced movement can connect this region to a different landing. Measuring that landing can extend the route.',
     recharge: `The recharge at ${target} is reachable within the current reserve and can fund the remaining route.`,
-    test_rotation: rotationConfirmed ? 'A measured rotation can bring the glyph into the exit’s orientation while preserving its color.'
+    test_rotation: known.rotation ? 'A measured rotation can bring the glyph into the exit’s orientation while preserving its color.'
       : 'The glyph’s orientation needs to match the exit. This contact tests how the glyph turns and which properties it preserves.',
-    test_color: 'The exit requires a different color. This station is a candidate for changing color while preserving shape.',
-    test_shape: 'The exit requires a different motif. This station can test or apply a change to the displayed symbol.',
+    test_color: known.color ? 'The shown color differs from the exit’s. An earlier contact changed color while preserving shape.'
+      : 'The exit requires a different color. This station is a candidate for changing color while preserving shape.',
+    test_shape: known.shape ? 'The shown motif differs from the exit’s. An earlier shape contact changed the displayed motif.'
+      : 'The exit requires a different motif. This station can test a change to the displayed symbol.',
     exit: `The displayed motif fits the exit at ${target}. The route aims to preserve it until arrival.`,
   }[step.purpose];
   const contact = pointKey(landing) === pointKey(step.target);
@@ -228,6 +230,12 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
   if (!strategy) return null;
   const rotationConfirmed = ('composite' in plan && hasOrientation(plan.composite.local) && !!plan.composite.local.rotation)
     || ('glyphRoute' in plan && !!plan.glyphRoute.local.rotation?.period) || ('glyphWorkshop' in plan && !!plan.glyphWorkshop.local.cycle);
+  const known = { rotation: rotationConfirmed,
+    shape: 'cycle' in plan ? plan.cycle.local.triedSymbols.length > 0
+      : 'composite' in plan ? Object.keys(plan.composite.local.transitions?.shape ?? {}).length > 0
+        : 'glyphRoute' in plan ? plan.glyphRoute.local.shapeEffects.length > 0 : plan.glyphWorkshop.local.shapes.length > 0,
+    color: 'composite' in plan ? Object.keys(plan.composite.local.transitions?.color ?? {}).length > 0
+      : 'glyphRoute' in plan ? plan.glyphRoute.local.colorEffects.length > 0 : 'glyphWorkshop' in plan && plan.glyphWorkshop.local.colors.length > 0 };
   const reason = step.purpose === 'track_stations' ? 'Compare the next locations of the moving stations'
     : step.purpose === 'transport' ? 'Test the projected landing of the forced movement'
     : step.purpose === 'recharge' ? 'Reach the recharge before running out of moves'
@@ -254,7 +262,7 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
       const landing = walk[index]?.step ?? step.step;
       return { action: command, expected_after: landing,
         ...(actions.length > 1 ? { landingBefore: pixelsAt(rows, landing, local.layout.pitch) } : {}),
-        resolutionExplanation: { ...explainCycleChoice(step, landing, index, rotationConfirmed), evidence } };
+        resolutionExplanation: { ...explainCycleChoice(step, landing, index, known), evidence } };
     }),
     sicSituationCard: { strategy, need: 'Match the symbol and reach the exit within the reserve',
       situation: `${reason}. Reserve for ${step.units} moves. Current route ${step.distance} moves.`, evidence,
