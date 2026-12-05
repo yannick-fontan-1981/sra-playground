@@ -43,6 +43,19 @@ function atProgramTarget(scene: Scene, pose: Pose) {
     && (!target || pose.rotation === target.rotation && pose.hue === target.hue);
 }
 
+function targetPatternVisible(rows: NativeRows, scene: Scene) {
+  const goal = scene.goalPose;
+  const scale = goal?.scale ?? 1, color = goal?.hue ?? scene.hue;
+  const [left, top] = cell(scene.goal, scene, scale);
+  const mask = goal ? rotatedCodeMask(scene.mask, scene.size, goal.rotation) : scene.mask;
+  return mask.length > 0 && mask.every(([x, y]) => {
+    for (let v = 0; v < scale; v++) for (let u = 0; u < scale; u++) {
+      if (rows[top + y * scale + v]?.[left + x * scale + u] !== color) return false;
+    }
+    return true;
+  });
+}
+
 function describeEffect({ motion: [dx, dy], resize, turn, hue }: Pick<Effect, 'motion' | 'resize' | 'turn' | 'hue'>) {
   const displacement = (steps: number, first: string, second: string) =>
     `${Math.abs(steps)} ${Math.abs(steps) === 1 ? 'cell' : 'cells'} ${steps < 0 ? first : second}`;
@@ -353,6 +366,12 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
         if (proof) completion = { resolutionCompletion: proof, reviewEvidence: scene.goalPose
           ? 'The piece is visible in the receptacle with matching size, orientation and color.'
           : 'The animation shows the moving piece at the program’s target square.' };
+        else if (!targetPatternVisible(first, scene)) {
+          const match = observedCompletionFrame(frames, bounds,
+            frame => targetPatternVisible(frame, scene) && same(codeBits(frame, scene), leg.program));
+          if (match) completion = { resolutionCompletion: match,
+            reviewEvidence: 'The target displays the piece’s measured pattern in the animation. The exact path of the piece in that return is still open.' };
+        }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
