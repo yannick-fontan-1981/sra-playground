@@ -67,6 +67,8 @@ const at = (world: World, [x, y]: NativePoint): NativePoint => [
   world.phase[1] + y * world.pitch + Math.floor(world.pitch / 2),
 ];
 const point = (p: readonly number[]): NativePoint => [p[0]!, p[1]!];
+const gridMovement = ([dx, dy]: NativePoint) => [dx ? `${Math.abs(dx)} ${Math.abs(dx) === 1 ? 'cell' : 'cells'} ${dx < 0 ? 'left' : 'right'}` : '',
+  dy ? `${Math.abs(dy)} ${Math.abs(dy) === 1 ? 'cell' : 'cells'} ${dy < 0 ? 'up' : 'down'}` : ''].filter(Boolean).join(' and ');
 
 function visibleMarkerOffset(world: World, scene: Scene, rows: NativeRows): NativePoint | null {
   const focus = reflectedFocus(world, scene) as Owner;
@@ -533,11 +535,12 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
         orthogonal = { ...local, world: world ?? local.world, stopped: !world, evidence: observed,
           confirmed: control && displacement ? [...new Set([...local.confirmed, control])] : local.confirmed,
           selections: world && !displacement ? [...local.selections, orthogonalFocusKey(local.world)] : [] };
-        const confirmedPiece = control && displacement && world?.focus === 'piece' && !!world.pieces
-          && !local.confirmed.includes(control);
-        return { events: [], ...(confirmedPiece ? {
-          reviewEvidence: 'The selected piece moved as a whole, while the other pieces retained their positions.',
-        } : {}) };
+        if (!world) return { events: [] };
+        const focus = world.focus === 'piece' ? 'piece' : world.focus === 0 ? 'vertical line' : 'horizontal line';
+        const covered = countProjectedOrthogonalCoverage(world);
+        return { events: [], reviewEvidence: displacement
+          ? `The selected ${focus} reached its predicted position. The measured layout accounts for ${covered} of ${world.targets.length} marked cells under pieces or reflections.`
+          : `The selection moved to the ${focus}. The measured pieces and lines kept their positions.` };
       }
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
       const { plan } = proposal, world = decodeReflectedWorld(local.world) as World;
@@ -554,8 +557,11 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
           if (!scene || !matchesReflectedWorld(expected, scene)) return false;
           return [...expected.targets].every(key => scene.cells.get(key) === expected.direct || scene.cells.get(key) === expected.image);
         }) : undefined;
-        return { events: [], ...(witness ? { resolutionCompletion: witness,
-          reviewEvidence: 'The winning animation shows the pieces and their reflections covering the marked target.' } : {}) };
+        if (witness) return { events: [], resolutionCompletion: witness,
+          reviewEvidence: 'The winning animation shows the pieces and their reflections covering the marked target.' };
+        return { events: [], ...(expected?.targets.size ? {
+          reviewEvidence: `SIC projected that this move would cover ${countProjectedCoverage(expected)} of ${expected.targets.size} marked cells with the pieces and their reflections. The final coverage remains unverified in the return.`,
+        } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const scene = measureReflectedLattice(rows, world, true) as Scene | null;
@@ -573,7 +579,15 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
         tested: [...local.tested, index === 0 ? plan.attempt : local.recalled
           ? JSON.stringify([world.focus, before.frame_hash, command.action_ref]) : JSON.stringify([world.focus, command.action_ref])],
         stopped: !change };
-      return { events: [] };
+      if (!change) return { events: [] };
+      const moved = gridMovement(change.delta);
+      const focus = world.focus === 'axis' ? 'line of reflection' : 'selected piece';
+      const visible = scene && [...world.targets].filter(key => scene.cells.get(key) === world.direct || scene.cells.get(key) === world.image).length;
+      return { events: [], reviewEvidence: moved ? `The ${focus} moved ${moved}. ${visible === null
+        ? 'The return supports this displacement through the measured reflected pattern.'
+        : `A piece or a reflection visibly covers ${visible} of ${world.targets.size} marked cells.`}`
+        : change.world.focus !== world.focus ? 'The selection mark changed while the measured arrangement stayed in place.'
+          : 'The measured piece and reflection positions stayed in place.' };
     },
     state: () => ({ state, transfer, ...(orthogonal ? { orthogonal } : {}) }),
     restore(value: NativeRecord) {

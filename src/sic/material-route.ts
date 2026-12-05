@@ -13,7 +13,7 @@ import { observeGuardDiversion, planGuardDiversion, type GuardDiversion, type Gu
   type PursuitProfile } from './material-route-diversion.ts';
 import { observeCombinedEncounter, planCombinedEncounter, type EncounterMemory, type EncounterStep } from './material-route-encounter.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 
 export const materialRouteId = 'sic_material_route';
 export const verifyConnectedRouteId = 'sic_verify_connected_route';
@@ -379,12 +379,22 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
         state = { ...local, completed: { nextEpoch: after.level_epoch, score: after.levels_completed, evidence: after.observation_ref } };
         const { to, floor } = choice;
         if (to && floor !== null && (choice.ordinary || choice.guarded)) {
-          const completion = observedCompletionFrame(frames, encloseReturnRegions(displayBox(actor.bbox), [displayBox(to)]),
-            frame => matchOrdinary(first, frame, actor, to, floor));
+          const bounds = encloseReturnRegions(displayBox(actor.bbox), [displayBox(to)]);
+          const completion = observedCompletionFrame(frames, bounds, frame => matchOrdinary(first, frame, actor, to, floor));
           if (completion) return { events: [], reviewEvidence: 'The controlled piece reached the planned tile and vacated its previous tile.',
             resolutionCompletion: completion };
+          const previous = first.slice(actor.bbox[0], actor.bbox[2] + 1).map(row => row.slice(actor.bbox[1], actor.bbox[3] + 1));
+          const shapeAtDestination = (frame: NativeRows) => previous.every((row, y) => row.every((ink, x) => frame[to[0] + y]?.[to[1] + x] === ink));
+          if (!shapeAtDestination(first)) {
+            const transition = firstSceneChange(first, frames);
+            const oldFrames = transition < 0 ? frames : frames.slice(0, transition);
+            const arrival = observedCompletionFrame(oldFrames, bounds, frame => shapeAtDestination(frame)
+              && same(alternatingHistogram(frame, actor.bbox), [[floor, actor.size ** 2]]));
+            if (arrival) return { events: [], resolutionCompletion: arrival,
+              reviewEvidence: 'The full pattern of the controlled piece appeared on the planned tile, and the previous tile showed its floor again.' };
+          }
         }
-        return { events: [] };
+        return { events: [], ...(to ? { reviewEvidence: `The final command aimed for the connected tile at ${tilePosition(to)}. The landing remains unverified in the return.` } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       if (choice.encounter) {

@@ -32,6 +32,12 @@ const key = (value: unknown) => JSON.stringify(value);
 const poseKey = ({ anchor, mask }: Pose) => key([anchor, mask]);
 const same = (a: unknown, b: unknown) => key(a) === key(b);
 const transforms: Transform[] = ['rotate_cw', 'rotate_ccw', 'reflect_rows', 'reflect_columns'];
+const transformLabels: Record<Transform, string> = {
+  rotate_cw: 'turned a quarter turn clockwise',
+  rotate_ccw: 'turned a quarter turn counterclockwise',
+  reflect_rows: 'flipped top to bottom',
+  reflect_columns: 'flipped left to right',
+};
 
 function bounds(scene: Scene, pose: Pose): NativeBox {
   const rows = pose.mask.map(([y]) => y + pose.anchor[0]), cols = pose.mask.map(([, x]) => x + pose.anchor[1]);
@@ -311,13 +317,19 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
       const observed = previewPackingPose(second, local.scene);
       if (!observed || predicted && poseKey(predicted) !== poseKey(observed)) {
         state = { ...next, stopped: true };
-        return { events: [] };
+        return { events: [], reviewEvidence: observed
+          ? 'The returned outline or its position differs from the projection. SIC stops this placement route.'
+          : 'The selected outline could not be tracked in the return. SIC stops this placement route.' };
       }
       const effect = measureEffect(current, observed, [before.observation_ref, after.observation_ref]);
       state = { ...next, tried: [...local.tried, attempt],
         controls: effect ? { ...local.controls, [command.action_ref]: effect } : local.controls };
-      return { events: [], ...(effect ? { reviewEvidence: effect.kind === 'translation'
-        ? 'The outline moved one cell without changing shape.' : 'The outline changed orientation while its anchor stayed in place.' } : {}) };
+      const reviewEvidence = effect?.kind === 'translation'
+        ? `The outline moved one cell ${effect.delta[0] ? effect.delta[0] < 0 ? 'up' : 'down' : effect.delta[1] < 0 ? 'left' : 'right'}. Its shape stayed the same.`
+        : effect?.kind === 'transform' ? `The outline ${transformLabels[effect.transform]} while its anchor stayed in place.`
+          : poseKey(current) === poseKey(observed) ? 'The selected outline kept its shape and position. This input still has no measured movement or turn here.'
+            : 'The selected outline changed. A single movement or turn that accounts for the return remains unresolved.';
+      return { events: [], reviewEvidence };
     },
     state: () => ({ state, transfer }),
     restore(value: NativeRecord) {
