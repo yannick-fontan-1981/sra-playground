@@ -105,7 +105,7 @@ export function carryOrientedFogGlyph(state: OrientedCycleState, rows: NativeRow
   };
 }
 
-function readFogDisplay(rows: NativeRows, { display, oriented }: FogGlyphCarry, hiddenInk: number): Glyph | null {
+export function readFogDisplay(rows: NativeRows, { display, oriented }: FogGlyphCarry, hiddenInk: number): Glyph | null {
   if (!oriented) return readGlyph(rows, display.box, display.scale, hiddenInk);
   const [x, y] = display.box, ground = rows[y]?.[x - 1];
   return ground === undefined ? null : orientedGlyph(sampleCycleGlyph(rows, [x, y], oriented.side, display.scale),

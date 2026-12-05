@@ -89,14 +89,14 @@ export function readCompositeCycle(rows: NativeRows, memory: CompositeCycleEvide
   return measured.length === 1 ? measured[0]! : null;
 }
 
-function displayed(rows: NativeRows, layout: Layout): Glyph | null {
+export function readCompositeCycleDisplay(rows: NativeRows, layout: Layout): Glyph | null {
   const { point, side, scale } = layout.display;
   return glyph(sampleGlyph(rows, point, side, scale), layout.anchorInk, layout.displayGround);
 }
 
 export function chooseCompositeCycleStep(rows: NativeRows, state: CompositeCycleState, available: readonly string[],
   remaining: number): CompositeCycleStep | null {
-  const { layout, at, spent } = state, shown = displayed(rows, layout);
+  const { layout, at, spent } = state, shown = readCompositeCycleDisplay(rows, layout);
   if (state.stopped || !shown || !same(pixelsAt(rows, at, layout.pitch), layout.body)) return null;
   const units = readCycleReserve(rows, layout.gauge);
   const goals = new Map<string, CompositeCycleStep['purpose']>();
@@ -157,7 +157,7 @@ export function chooseCompositeCycleStep(rows: NativeRows, state: CompositeCycle
 export function observeCompositeCycleStep(first: NativeRows, second: NativeRows, state: CompositeCycleState, step: CompositeCycleStep) {
   const { layout } = state;
   if (!same(pixelsAt(second, step.step, layout.pitch), layout.body)) return null;
-  const before = displayed(first, layout), after = displayed(second, layout);
+  const before = readCompositeCycleDisplay(first, layout), after = readCompositeCycleDisplay(second, layout);
   if (!before || !after) return null;
   const shape = before.mask !== after.mask, color = before.ink !== after.ink;
   const recharge = step.charge >= 0, reserve = readCycleReserve(second, layout.gauge);
