@@ -1,4 +1,4 @@
-import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCompletionWitness, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 
 export interface CompletionEvidence {
@@ -7,6 +7,23 @@ export interface CompletionEvidence {
   readonly animationFrame: number;
   readonly before: NativeRows;
   readonly after: NativeRows;
+}
+
+export function cropCompletionWitness(witness: NativeCompletionWitness,
+  before: NativeRows, frames: readonly NativeRows[]) {
+  const after = frames[witness.frameIndex];
+  if (!after) return undefined;
+  const [left, top, right, bottom] = witness.bounds;
+  if (left < 0 || top < 0 || right < left || bottom < top) return undefined;
+  const covers = (rows: NativeRows) => bottom < rows.length && rows.slice(top, bottom + 1).every(row => right < row.length);
+  if (!covers(before) || !covers(after)) return undefined;
+  return {
+    label: 'Completion animation',
+    beforeLabel: 'Before the winning action',
+    afterLabel: 'Animation frame ' + (witness.frameIndex + 1) + ' from the winning action',
+    before: cropReturn(before, witness.bounds, 1),
+    after: cropReturn(after, witness.bounds, 1),
+  };
 }
 
 type Bar = { readonly box: NativeBox; readonly ink: number };

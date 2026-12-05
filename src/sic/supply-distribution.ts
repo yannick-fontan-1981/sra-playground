@@ -1,7 +1,8 @@
 import { currentControl, linkedControl, pairedControls } from '../logos-engine/v6-field-service-observation.ts';
 import { framedPatterns } from '../logos-engine/v6-geometric-scene.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import type { NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 type Basin = { box: NativeBox; empty: number };
 type Extent = readonly [number, number];
@@ -356,26 +357,37 @@ export function supplyOutcome(choice: SupplyChoice, layout: SupplyLayout, before
   return basins.some(basin => changed(before, after, basin.box)) ? 'observed_stock_delivered_to_a_basin' : null;
 }
 
-export function observeSupplyRelease(layout: SupplyLayout, before: NativeRows, frames: readonly NativeRows[], choice?: SupplyChoice): number {
+export function observeSupplyRelease(layout: SupplyLayout, before: NativeRows, frames: readonly NativeRows[], choice?: SupplyChoice):
+  (NativeCompletionWitness & { receivers: number }) | undefined {
+  let release: (NativeCompletionWitness & { receivers: number }) | undefined;
+  const measure = (frame: NativeRows, frameIndex: number, storage: NativeBox) => {
+    const filled = layout.receivers.filter(receiver =>
+      count(frame, receiver.box, receiver.empty) < count(before, receiver.box, receiver.empty));
+    if (filled.length > (release?.receivers ?? 0)) {
+      release = { frameIndex, bounds: encloseReturnRegions(storage, filled.map(receiver => receiver.box)), receivers: filled.length };
+    }
+  };
   if (layout.stored) {
-    if (choice?.kind !== 'release_store') return 0;
-    return Math.max(0, ...frames.filter(frame => supplyOutcome(choice, layout, before, frame) === 'stored_supply_released_by_its_gate')
-      .map(frame => layout.receivers.filter(receiver =>
-        count(frame, receiver.box, receiver.empty) < count(before, receiver.box, receiver.empty)).length));
+    if (choice?.kind !== 'release_store') return undefined;
+    frames.forEach((frame, index) => {
+      if (supplyOutcome(choice, layout, before, frame) === 'stored_supply_released_by_its_gate') {
+        measure(frame, index, choice.store.box);
+      }
+    });
+    return release;
   }
-  if (!layout.buffered) return 0;
-  let room = count(before, layout.relay.box, layout.relay.empty), receivers = 0;
+  if (!layout.buffered) return undefined;
+  let room = count(before, layout.relay.box, layout.relay.empty);
   let atCapacity = room === 0;
   const [width, height] = dimensions(layout.relay.box), capacity = width * height;
-  for (const frame of frames) {
+  for (const [index, frame] of frames.entries()) {
     const after = count(frame, layout.relay.box, layout.relay.empty);
     atCapacity ||= after === 0;
     if (atCapacity && after > room) {
-      const filled = layout.receivers.filter(basin => count(frame, basin.box, basin.empty) < count(before, basin.box, basin.empty)).length;
-      receivers = Math.max(receivers, filled);
+      measure(frame, index, layout.relay.box);
       if (after === capacity) break;
     }
     room = after;
   }
-  return receivers;
+  return release;
 }

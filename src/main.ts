@@ -2292,7 +2292,8 @@ const agent = new BrowserV6Agent({
       last.acquired = state;
       resolutionHistory.recordEffects(last.sessionId, readRecordedResolutionReturns({
         sessionId: last.sessionId, sequence: state.sequence, trace: state.trace,
-      }));
+      }), { action: last.sequence, before: last.before.frame,
+        frames: last.next.frames.length ? last.next.frames : [last.next.frame] });
     }
     if (state.status === 'stopped' && state.sessionId && state.reason) {
       resolutionHistory.recordStop(state.sessionId, state.level, state.reason);

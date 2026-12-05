@@ -1760,6 +1760,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       deadlineMs: acquisitionNow + Math.min(this.remainingActiveMs(acquisitionLevel, acquisitionNow), callerRemainingMs) };
     const compositionReturns: R[] = [];
     const recordedEffects = new Map<string, string>();
+    const resolutionCompletions = new Map<string, NonNullable<NativeRecordResult['resolutionCompletion']>>();
     const nativeAcquisitionsIncomplete: R[] = [];
     let observedInformation = false;
     let observedView = false;
@@ -1797,6 +1798,11 @@ export class NativeV6Runtime implements NativeV6Backend {
         observation_ref: transition.after.observation_ref, index: transition.index, ...record.resolutionFinding });
       if (prefix.sicPlan?.authority === 'sicOnly' && typeof record?.reviewEvidence === 'string') {
         recordedEffects.set(transition.after.observation_ref, record.reviewEvidence);
+        const completion = record.resolutionCompletion;
+        if (completion && transition.after.levels_completed > transition.before.levels_completed
+          && transition.second.frame_packet[completion.frameIndex]) {
+          resolutionCompletions.set(transition.after.observation_ref, completion);
+        }
       }
       this.acquiredRecordCount += 1;
       const selectedIncomplete = record?.native_acquisition_incomplete === true;
@@ -1890,8 +1896,9 @@ export class NativeV6Runtime implements NativeV6Backend {
     }
     const recordedReturns = recordedEffects.size ? prefix.witnessed.flatMap((transition, offset) => {
       const effect = recordedEffects.get(transition.after.observation_ref);
+      const completion = resolutionCompletions.get(transition.after.observation_ref);
       return effect ? [{ action: this.actions - prefix.witnessed.length + offset + 1, before: transition.before.observation_ref,
-        after: transition.after.observation_ref, effect }] : [];
+        after: transition.after.observation_ref, effect, ...(completion ? { completion } : {}) }] : [];
     }) : [];
     this.note({ kind: 'sealed_prefix', family: prefix.family.id, revision: prefix.revision, acquired_actions: prefix.witnessed.length,
       ...(recordedReturns.length ? { through_action: this.actions, recorded_returns: recordedReturns } : {}) });
