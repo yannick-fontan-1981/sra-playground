@@ -169,7 +169,7 @@ function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null)
     return `The brightest highlight suggested the active actor. The marked sprite was ${contact.distance} cell away, in the ${contact.action} direction.`;
   }
   if (transfer) {
-    const reference = `The visible reference marks support ${transfer.reference} as the destination. The search found a sequence of ${transfer.remaining} remaining transfers.`;
+    const reference = `The visible reference marks support ${transfer.reference} as the destination. The plan has ${transfer.remaining} ${transfer.remaining === 1 ? 'transfer' : 'transfers'} left.`;
     return plan?.resolutionEvidence?.why ? `${reference} ${plan.resolutionEvidence.why}` : reference;
   }
   if (receipt.explorationTrial?.question) {

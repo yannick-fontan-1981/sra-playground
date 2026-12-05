@@ -68,15 +68,19 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
   if (step.role) return undefined;
   const nextPush = trial.project.steps.findIndex((candidate, i) => i > index && candidate.role && !candidate.passenger && !candidate.boundary);
   const firstPush = trial.project.steps[nextPush];
+  const mark = position(trial.project.site);
+  const precedent = trial.priorContact ? 'An earlier level advanced after a move aimed at a matching mark. ' : '';
   if (!firstPush) return {
-    purpose: 'Follow the measured route to the witnessed contact',
-    why: `This step advances toward the contact at ${position(trial.project.site)} along the projected walking route.`,
-    expected: `Check the controlled piece at ${position(step.to)} and look for an effect if it reaches the contact.`,
+    purpose: 'Follow the planned route to the visible mark',
+    why: precedent + (step.to === trial.project.site ? `This is the projected move onto the mark at ${mark}.`
+      : `The route goes through ${position(step.to)} to reach the mark at ${mark}.`),
+    expected: step.to === trial.project.site ? `Check the controlled piece at ${mark} and whether the level advances.`
+      : `Check the controlled piece at ${position(step.to)} before continuing.`,
   };
   const returning = trial.project.site === step.from;
   return {
     purpose: returning ? 'Approach the movable piece before returning to the witnessed contact' : 'Approach the stance needed to push the movable piece',
-    why: (trial.priorContact ? 'An earlier level completed after a contact that SIC is trying to reproduce here. ' : '')
+    why: precedent
       + (returning ? `The route leaves the contact temporarily to reach the pushing position at ${position(firstPush.from)}.`
         : `The next push needs the controlled piece at ${position(firstPush.from)}, on the opposite side of the object from its projected displacement.`),
     expected: `Check that the controlled piece reaches ${position(step.to)} and the object stays in place for this step.`,
@@ -164,10 +168,15 @@ function preparedExplanation(experiment: Experiment) {
     why: 'The plan can try to reach a second mark while keeping the first occupied.',
     expected: 'Check whether the second piece arrives while the earlier placement stays in place.',
   };
-  if (experiment.terminalContact) return {
-    why: 'A previous successful return included contact with a matching mark. SIC can test whether it has the same effect here.',
-    expected: 'Check arrival at the mark and whether the game records progress.',
-  };
+  if (experiment.terminalContact) {
+    const { witness, distance } = experiment.terminalContact;
+    const why = 'basis' in witness
+      ? witness.basis === 'positioned_preparation'
+        ? 'SIC has measured an effect after using this input from a matching position. The current test checks whether it recurs.'
+        : `The measured movements give a ${distance}-move route to a distinctive mark. Its effect is still unknown.`
+      : 'An earlier level advanced after a move aimed at a matching mark. SIC is testing whether reaching this mark advances the current level.';
+    return { why, expected: 'Check the new position and whether the level advances.' };
+  }
   if (experiment.mechanism) return {
     why: 'The previous attempt stalled. Moving the mechanism gives SIC a specific change to test before trying access again.',
     expected: 'Check that the mechanism moves and whether the next part of the route becomes reachable.',
@@ -355,7 +364,7 @@ const labels: Record<Experiment['phase'], string> = {
   repairSelectedCursor:'Try another movement while the previously placed subject remains fixed',
   testConfiguration:'Combine two or more observed controls to test a configuration still unexplored',
   localCapacity:'Test a local change that should enable a new response at another site',
-  seekTerminalContact:'Reach a visible contact observed immediately before an official completion',
+  seekTerminalContact:'Test whether reaching the visible mark advances the level',
   useRelativePlacement:'Change the relative positions of jointly controlled pieces to open a route to a scoring contact',
   seekMissingCue:'Explore an untested movement to look for the mark that enabled a previous action',
   positionForOperation:'Reach the relative position where a previous operation changed a visible feature',
@@ -406,7 +415,7 @@ const labels: Record<Experiment['phase'], string> = {
   carry: 'Move the changed object while preserving its measured state',
   carryB: 'Test the transported change against the control from this destination',
 };
-import {completionContacts} from './terminal-contact.ts';
+import { completionContacts, reviewPreparedContact } from './terminal-contact.ts';
 import { observeMatchedReceivers } from './receiver-completion.ts';
 import {exposedUnderParts} from './controlled-parts.ts';
 export function createPreparedEffects(informationPreference?: InformationPreference, limits?: { maxDepth: number; maxNodes: number },
@@ -919,6 +928,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
       const completion = reached ?? (a.levels_completed > b.levels_completed
         ? observeSharedTrialCompletion(b, c, r, frames) ?? (trial.phase === 'verifyMarkedCursor' ? observeMatchedReceivers(r, frames) : undefined)
+          ?? reviewPreparedContact(trial, b, a, c, r, n, frames, m.previewLearning?.terminal ?? [])
         : undefined);
       const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
       return {

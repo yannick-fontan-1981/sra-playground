@@ -1,14 +1,17 @@
 import { branchBbox, branchLayout, branchReadState, boundedBranchObservedStateCooperative,
   costBoundedBranchPlacementCooperative, BranchRoutingIncomplete, type BranchModel, type BranchPoint, type BranchState } from '../logos-engine/v6-branch-routing-geometry.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { measureStackedBranchLayout, placeStackedBranches, stackedBranchBox, stackedBranchSelection,
   verifyStackedBranchLayout, type StackedBranchLayout } from './stacked-branch-layout.ts';
-import { arrangeDirectedBranches, directedBranchBox, directedBranchSelection, directedBranchWalk, measureDirectedBranchLayout,
+import { arrangeDirectedBranches, directedBranchBox, directedBranchOpenings, directedBranchSelection, directedBranchWalk, measureDirectedBranchLayout,
   placeDirectedBranches, verifyDirectedBranches, type DirectedBranchLayout } from './directed-branch-layout.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 
 export const branchAlignmentId = 'sic_branch_alignment';
 export const verifyBranchAlignmentId = 'sic_verify_branch_alignment';
@@ -41,6 +44,44 @@ const isDirected = (proposal: Proposal): proposal is DirectedProposal => Object.
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const bounds = { maximumIdentityAssignments: 2048, maximumPlacements: 8192, yieldInterval: 128 };
 const plain = (action_ref: string): NativeCommand => ({ action_ref, data: {} });
+
+function uniformlyColored(rows: NativeRows, [left, top, right, bottom]: NativeBox) {
+  const ink = rows[top]?.[left];
+  if (ink === undefined) return undefined;
+  for (let y = top; y <= bottom; y++) {
+    for (let x = left; x <= right; x++) if (rows[y]?.[x] !== ink) return undefined;
+  }
+  return ink;
+}
+
+function reviewBranchFill(before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows,
+  frames: readonly NativeRows[], openings: readonly { box: NativeBox; direction: NativePoint }[]) {
+  if (openings.length < 2) return;
+  const receivers = openings.map(({ box, direction: [dx, dy] }) => {
+    const [l, t, r, b] = box, cx = Math.floor((l + r) / 2), cy = Math.floor((t + b) / 2);
+    const sides: NativePoint[] = dx ? [[cx, t - 1], [cx, b + 1]] : [[l - 1, cy], [r + 1, cy]];
+    const colors = sides.map(([x, y]) => first[y]?.[x]);
+    const empty = uniformlyColored(first, box);
+    const edge: NativePoint = [dx > 0 ? l - 1 : dx < 0 ? r + 1 : cx, dy > 0 ? t - 1 : dy < 0 ? b + 1 : cy];
+    return { box, sides, colors, empty, edge };
+  });
+  if (receivers.some(({ empty, colors }) => empty === undefined || colors.some(ink => ink === undefined || ink === empty))) return;
+  const visible = new Set(publicCompletionFrames(before, after, second, frames));
+  const boxes = openings.map(opening => opening.box);
+  const bounds = encloseReturnRegions(boxes[0]!, boxes.slice(1));
+  const resolutionCompletion = observedCompletionFrame(frames, bounds, frame => visible.has(frame) && receivers.every(receiver => {
+    const { box, empty, edge: [x, y], sides } = receiver;
+    const ink = uniformlyColored(frame, box);
+    return ink !== undefined && ink !== empty && frame[y]?.[x] === ink
+      && sides.every(([x, y]) => {
+        const wall = frame[y]?.[x];
+        return wall !== undefined && wall !== ink && wall !== empty;
+      });
+  }));
+  return resolutionCompletion ? { resolutionCompletion,
+    reviewEvidence: `The winning animation shows flow enter and fill all ${openings.length} receiving openings.` } : undefined;
+}
+
 function movedContributor(before: BranchState, after: BranchState): BranchPoint | null {
   const [positions, active] = before;
   const moved = positions.flatMap((point, index) => equal(point, after[0][index]) ? [] : [index]);
@@ -361,11 +402,14 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       const matched = expected ? equal(branchReadState(second, proposal.local.model, expected[0]), expected) : null;
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: 'compare_contributor_return' };
     },
-    async record(before, after, issued, _first: NativeRows, second, proposal, index, _frames, execution) {
+    async record(before, after, issued, first: NativeRows, second, proposal, index, frames, execution) {
+      const won = after.levels_completed > before.levels_completed;
       if (isDirected(proposal)) {
-        if (after.levels_completed > before.levels_completed) {
+        if (won) {
           directed = { ...proposal.directedPlan, evidence: [...proposal.directedPlan.evidence.slice(-5), after.observation_ref] };
-          return { events: [], reviewEvidence: 'The directed branch projection was followed by official progress.' };
+          const completion = proposal.launch ? reviewBranchFill(before, after, first, second, frames ?? [],
+            directedBranchOpenings(proposal.directedPlan.layout)) : undefined;
+          return { events: [], reviewEvidence: 'The directed branch projection was followed by official progress.', ...completion };
         }
         const local = index > 0 && directed?.epoch === before.level_epoch ? directed : proposal.directedPlan;
         const move = proposal.moves[index]!;
@@ -377,21 +421,25 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       }
       if (isStacked(proposal)) {
         const { layout, positions, focused } = proposal.stackedPlan;
+        const completion = won && proposal.launch ? reviewBranchFill(before, after, first, second, frames ?? [],
+          layout.targets.map(x => ({ box: stackedBranchBox(layout, [x, layout.terminal], 1), direction: [0, 1] }))) : undefined;
         if (before.level_epoch === after.level_epoch) stacked = { ...proposal.stackedPlan,
           evidence: [...proposal.stackedPlan.evidence.slice(-5), after.observation_ref],
           stopped: proposal.launch || !verifyStackedBranchLayout(second, layout, positions, focused) };
-        return { events: [] };
+        return { events: [], ...completion };
       }
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const current = proposal.approach[index - 1] ?? proposal.current;
       const expected = proposal.approach[index] ?? proposal.expected;
       const controls = { ...local.controls };
-      if (after.levels_completed > before.levels_completed && proposal.launch && Object.keys(controls).length === 4) {
+      const completion = won && proposal.launch ? reviewBranchFill(before, after, first, second, frames ?? [],
+        local.model.goal_boxes.map(box => ({ box, direction: local.model.axis === 0 ? [local.model.sign, 0] : [0, local.model.sign] }))) : undefined;
+      if (won && proposal.launch && Object.keys(controls).length === 4) {
         const { axis, unit, sources } = local.model;
         confirmed = { epoch: before.level_epoch, axis, unit, sources: sources.length, controls,
           evidence: [...new Set([...(local.recalledEvidence ?? []), ...Object.values(local.controlEvidence ?? {}), after.observation_ref])].slice(-5) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       let next: BranchState | null = null;
       try {
         next = branchReadState(second, local.model, expected?.[0] ?? current[0]) ??
@@ -402,7 +450,7 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       if (local.recalledEvidence && controls[issued.action_ref] && expected && !equal(next, expected)) {
         state = { ...local, controls: {}, positions: next?.[0] ?? current[0], recalledEvidence: null, controlEvidence: {},
           tried: [], evidence: [after.observation_ref], stopped: !next };
-        return { events: [] };
+        return { events: [], ...completion };
       }
       const controlEvidence = { ...local.controlEvidence };
       if (next && issued.action_ref !== 'ACTION6') {
@@ -419,7 +467,7 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       const attempt = index === 0 ? proposal.attempt : JSON.stringify([current, issued]);
       state = { ...local, controls, controlEvidence, positions: next?.[0] ?? current[0], stopped: !next || proposal.launch,
         tried: [...local.tried, attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ state, confirmed, stacked, ...(directed ? { directed } : {}) }),
     restore(value: NativeRecord) {

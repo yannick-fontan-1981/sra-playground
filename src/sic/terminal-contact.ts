@@ -1,10 +1,12 @@
-import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { add, diff, same, size, type XY } from './access-terrain.ts';
 import { aligned, type PartMotion } from './controlled-parts.ts';
 import { cellMatches, spatialControls, surfaceFromVisits } from './calibrate-spatial-controls.ts';
 import { visualLayout, type PreviewLearning, type VisualLayout } from './witnessed-preview-transfer.ts';
 import type { Memory, Experiment } from './preparation-experiments.ts';
 import type { SituatedWitness } from './situated-preparation.ts';
+import { observedPatternArrival } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 
 export type TerminalContact = {
   actor: string;
@@ -43,6 +45,61 @@ export type TerminalTrial = {
 };
 const selectBody = (v: VisualLayout, p: string, last?: XY) =>
   v[p]?.length === 1 ? v[p]![0] : v[p]?.find((x) => last && same(x.at, last));
+
+function contactReviewPremise(trial: Experiment, command: NativeCommand) {
+  const attempt = trial.contactProject;
+  const step = attempt?.project.steps[0];
+  if (attempt?.project.purpose === 'reach_goal' && step && step.op === command.action_ref
+    && !attempt.relay && !step.passenger && !step.boundary && step.op !== attempt.transform) {
+    const centre = (cell: number): XY => [attempt.origin[0] + (cell % attempt.width) * attempt.pitch[0],
+      attempt.origin[1] + Math.floor(cell / attempt.width) * attempt.pitch[1]];
+    const { site } = attempt.project;
+    return { actor: attempt.actor, marker: attempt.role, from: centre(step.from), to: centre(step.to),
+      goal: centre(site), markerAt: centre(site), pitch: attempt.pitch,
+      location: ` at row ${Math.floor(site / attempt.width) + 1}, column ${site % attempt.width + 1}` };
+  }
+  const direct = trial.terminalContact;
+  if (!direct || direct.op !== command.action_ref || !direct.distance) return;
+  const { from, to, goal, site, pitch, witness } = direct;
+  return { actor: witness.actor, marker: witness.marker, from, to, goal, markerAt: site, pitch, location: '' };
+}
+
+export function reviewPreparedContact(trial: Experiment, before: NativeObservation, after: NativeObservation,
+  command: NativeCommand, rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[],
+  measured: readonly TerminalContact[]) {
+  const premise = contactReviewPremise(trial, command);
+  if (!premise || same(premise.from, premise.to)) return;
+  const { actor, marker, from, to, goal, markerAt, pitch, location } = premise;
+  const layout = visualLayout(before, rows);
+  const subjects = layout[actor]?.filter(part => cellMatches(part.at, from, pitch));
+  if (subjects?.length !== 1) return;
+  const body = subjects[0]!;
+  const atPlannedMark = same(to, goal);
+  if (atPlannedMark && !layout[marker]?.some(part => cellMatches(part.at, markerAt, pitch))) return;
+  const otherMark = !atPlannedMark && measured.some(contact => contact.before === before.observation_ref && contact.actor === actor
+    && same(contact.from, body.at) && cellMatches(contact.destination, to, pitch)
+    && layout[contact.marker]?.some(part => same(part.at, contact.at)));
+  const oldBody = before.entities.find(entity => entity.signature === body.form
+    && entity.bbox.every((coordinate, i) => coordinate === body.box[i]));
+  if (!oldBody) return;
+  const dx = (to[0] - from[0]) / 2, dy = (to[1] - from[1]) / 2;
+  const [left, top, right, bottom] = oldBody.bbox;
+  const destination: NativeBox = [left + dx, top + dy, right + dx, bottom + dy];
+  const valid = new Set(publicCompletionFrames(before, after, returned, frames));
+  const completion = (atPlannedMark || otherMark) && Number.isInteger(dx) && Number.isInteger(dy) ? observedPatternArrival(rows,
+    frames.map(frame => valid.has(frame) ? frame : []),
+    { source: oldBody.bbox, destination, mask: oldBody.mask, ink: oldBody.palette_value }) : undefined;
+  if (completion) return { resolutionCompletion: completion,
+    reviewEvidence: atPlannedMark
+      ? `The winning animation shows the controlled piece leave its last square and reach the visible mark${location}.`
+      : `The winning animation shows the controlled piece reach a different mark while the planned route toward the mark${location} still had steps left.` };
+  if (!atPlannedMark) return {
+    reviewEvidence: `This was an approach step with more moves planned toward the visible mark${location}. The winning contact remains unverified.`,
+  };
+  return {
+    reviewEvidence: `The last board shows the controlled piece one projected move from the visible mark${location}. The contact itself remains unverified in the animation.`,
+  };
+}
 
 const motionKey = (actor: string, op: string, displacement: XY) => JSON.stringify([actor, op, displacement]);
 const motionWitness = (motion: PartMotion | undefined, op: string, displacement: XY) =>
