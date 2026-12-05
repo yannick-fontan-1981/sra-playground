@@ -2,10 +2,12 @@ import { maximumInjectiveMatching } from '../logos-engine/v5-reference-populatio
 import { composeVacancyMoves } from './vacancy-composition.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { measureReferencePopulation, referencePopulationCellKey, referencePopulationLocalRelations, referencePopulationNeighborhood,
   referencePopulationPaths, referencePopulationPoint,
   type ReferencePopulationCell } from '../logos-engine/v6-reference-population-observation.ts';
 import { sicNeedId } from './need-identity.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
@@ -50,6 +52,46 @@ const cellBox = (scene: Scene, [row, col]: Cell): NativeBox => {
   const x = scene.offset[1] + col * scene.q, y = scene.offset[0] + row * scene.q;
   return [x, y, x + scene.q - 2, y + scene.q - 2];
 };
+
+function explainReferenceStep(scene: Scene, choice: Choice, support: Support | null | undefined) {
+  if (choice.command.action_ref === 'ACTION6') return {
+    why: choice.inquiry ? 'Select the piece that must move to test a new arrangement around its stationary neighbor.'
+      : choice.ordered ? 'This is the next piece to move in the placement order that keeps paths open.'
+        : 'This piece is outside the required positions and is closest to one of the empty destinations.',
+    expected: 'Look for a selection mark on this piece while the pieces stay in their current cells.',
+  };
+  if (!choice.expected) return {
+    why: 'SIC needs to confirm which piece responds to this direction under the current selection.',
+    expected: 'Check which piece responds, where it goes and which neighbors change color.',
+  };
+  const { expected, slot } = choice;
+  const reachesSlot = slot && key(expected) === key(slot);
+  const isSupport = slot && support?.cells.some(cell => key(cell) === key(slot));
+  const point = referencePopulationPoint(scene, expected);
+  if (choice.inquiry) return {
+    why: reachesSlot ? 'The expected arrival creates an arrangement whose effect on the stationary piece is still unknown.'
+      : 'This move approaches the position that will create a new arrangement around the stationary piece.',
+    expected: reachesSlot ? 'Compare the stationary piece before and after the move to check whether its color changes.'
+      : `Check that the moving piece reaches board pixel (${point.x}, ${point.y}) on the way to the test position.`,
+  };
+  const why = isSupport ? 'This move prepares a neighboring position that can help the colors match the reference.'
+    : reachesSlot ? 'The measured direction reaches the empty position assigned to this piece by the reference layout.'
+      : choice.ordered ? 'The placement order keeps paths open for pieces that still need to reach their positions.'
+        : choice.retainsSlot ? 'This move keeps the assigned destination reachable along with a distinct position for every other piece.'
+          : 'The measured direction follows the route to the position assigned to this piece.';
+  return { why, expected: `Check for the piece at board pixel (${point.x}, ${point.y}) and compare the colors of any neighboring pieces.` };
+}
+
+function observeReferenceMatch(scene: Scene, first: NativeRows, frames: readonly NativeRows[]) {
+  const bounds = encloseReturnRegions(scene.zone_box, [scene.reference_box]);
+  const matches = (rows: NativeRows) => {
+    const measured = measureReferencePopulation(rows, scene) as Scene | null;
+    if (!measured) return false;
+    const appearances = new Map(measured.bodies.map(body => [key(body.cell), body.appearance]));
+    return scene.target.every(([row, col, appearance]) => appearances.get(key([row, col])) === appearance);
+  };
+  return matches(first) ? undefined : observedCompletionFrame(frames, bounds, matches);
+}
 
 function compareMovement(scene: Scene, selected: Cell, rows: NativeRows) {
   const next = measureReferencePopulation(rows, scene) as Scene | null;
@@ -517,7 +559,8 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
           destination:choice.slot,expectedMask:choice.inquiry.mask,reference:scene.reference_digest}}:{}),
         ...(planned.length > 1 ? { route: planned } : {}),
         steps: planned.map(step => ({ action: step.command, expected_after: (step.ordered || planned.length > 1) && step.expected
-          ? cellBox(scene, step.expected) : null, ...(binding && step.command.action_ref === 'ACTION6' ? { point_binding: binding } : {}) })),
+          ? cellBox(scene, step.expected) : null, ...(binding && step.command.action_ref === 'ACTION6' ? { point_binding: binding } : {}),
+          resolutionExplanation: explainReferenceStep(scene, step, local.support) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -585,7 +628,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       return { matched, seal_prefix: !matched || !!neighborChange || index + 1 >= proposal.actions.length,
         reason: matched ? 'population_return_measured' : 'population_effect_contradicted' };
     },
-    record(before, after, _command, first, second, proposal, index) {
+    record(before, after, _command, first, second, proposal, index, animation) {
       const { strategy } = proposal, choice = proposal.route?.[index] ?? proposal.choice;
       const local = (index > 0 && state?.frame === before.frame_hash ? state : null) ?? proposal.local;
       if (after.levels_completed > before.levels_completed && choice.expected && Object.keys(local.controls).length >= 2) {
@@ -598,6 +641,11 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
             // new neighborhood. assessPopulationSupport still marks it unknown.
             ...(local.neighborEffectRef ? { neighborEffectRef: local.neighborEffectRef } : {}) };
         }
+      }
+      if (after.levels_completed > before.levels_completed) {
+        const proof = observeReferenceMatch(local.scene, first, animation ?? []);
+        if (proof) return { events: [], resolutionCompletion: proof,
+          reviewEvidence: `The winning animation shows all ${local.scene.target.length} reference positions occupied by pieces of the matching colors.` };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const evidence = [...local.evidence.slice(-4), after.observation_ref];
