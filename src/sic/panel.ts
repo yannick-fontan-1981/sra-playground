@@ -2647,21 +2647,34 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         }
         row.append(contact);
       }
-      if (phase.alternatives?.length || phase.proof || phase.check?.reason) {
+      const proof = phase.proof;
+      const figures = proof ? renderFrames([
+        [proof.beforeLabel ?? `${proof.label} before action ${proof.action}`, proof.before],
+        [proof.afterLabel ?? `${proof.label} after action ${proof.action}`, proof.after],
+      ], palette) : null;
+      const hasCompletionProof = phase.completed && proof && figures
+        && (proof.label === 'Completion animation' || proof.label === 'Submitted arrangement');
+      if (hasCompletionProof) {
+        const detail = document.createElement('details'), caption = document.createElement('summary');
+        detail.dataset.sicPhase = `${level.level}:${phase.action}:completion`;
+        detail.open = open.has(detail.dataset.sicPhase);
+        caption.textContent = proof.label;
+        detail.append(caption, figures);
+        row.append(detail);
+      }
+      const otherProof = hasCompletionProof ? null : proof;
+      if (phase.alternatives?.length || otherProof || phase.check?.reason) {
         const detail = document.createElement('details'), summary = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}`;
         detail.open = open.has(detail.dataset.sicPhase);
-        summary.textContent = phase.alternatives?.length ? 'Alternatives and evidence'
-          : phase.proof ? (phase.proof.label === 'Door' ? 'Door evidence' : phase.proof.label === 'Completion animation' ? 'Completion animation' : 'Board evidence') : 'Engine check';
+        summary.textContent = phase.alternatives?.length ? (hasCompletionProof ? 'Alternatives' : 'Alternatives and evidence')
+          : otherProof ? (otherProof.label === 'Door' ? 'Door evidence' : 'Board evidence') : 'Engine check';
         detail.append(summary);
         for (const option of phase.alternatives ?? []) {
           const status = { lower_priority: 'Lower priority', no_plan: 'No usable plan', skipped: 'Skipped', shadow: 'Compared in shadow mode', selected: 'Selected' }[option.status];
           showField(detail, nativeLabel(option.name), `${status}. ${option.reason}`);
         }
-        if (phase.proof) detail.append(renderFrames([
-          [phase.proof.beforeLabel ?? `${phase.proof.label} before action ${phase.proof.action}`, phase.proof.before],
-          [phase.proof.afterLabel ?? `${phase.proof.label} after action ${phase.proof.action}`, phase.proof.after],
-        ], palette));
+        if (otherProof && figures) detail.append(figures);
         if (phase.check?.reason && phase.count === 1) showField(detail, 'Engine check', phase.check.reason);
         row.append(detail);
       }

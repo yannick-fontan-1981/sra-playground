@@ -1,9 +1,11 @@
 import { measureOccurrenceScene } from '../logos-engine/v6-occurrence-scene.ts';
 import { normalizeCodeMask } from '../logos-engine/v6-code-program.ts';
 import { ObservedInputDomain, rotateMask } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseFromFeedback, feedbackChoiceFacts, feedbackChoiceModule } from './feedback-choice-card.ts';
 import { sicNeedId } from './need-identity.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 export const occurrenceRecallId = 'sic_occurrence_recall';
 export const verifyOccurrenceChoiceId = 'sic_verify_occurrence_from_feedback';
@@ -268,11 +270,18 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
       const matched = !!next && progress(proposal.scene, next) && !proposal.local.visited.includes(next.key);
       return { matched, seal_prefix: true, reason: matched ? 'one_visible_indicator_changed' : 'occurrence_progress_not_confirmed' };
     },
-    record(before, after, _command, _first, second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, frames) {
       const { local, scene, chosen, predictions } = proposal;
       if (after.levels_completed > before.levels_completed && local.singletonStart) {
         transfer = retainOccurrenceChoice(local, scene, after);
-        return { events: [], reviewEvidence: 'The occurrence matches advanced the sequence through the end of the level.' };
+        const witness = scene.indicators.length ? observedCompletionFrame(frames,
+          encloseReturnRegions(chosen.bbox, scene.indicators.map(({ bbox }) => bbox)), frame => {
+            if (frame.length !== first.length || frame.some((row, y) => row.length !== first[y]?.length)) return false;
+            const returned = measureOccurrenceScene(frame, before, scene.calibration, occurrenceMeasurement) as Scene | null;
+            return !!returned && progress(scene, returned) && !local.visited.includes(returned.key);
+          }) : undefined;
+        return { events: [], ...(witness ? { resolutionCompletion: witness,
+          reviewEvidence: 'One sequence indicator changed after the selected occurrence was clicked.' } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = measureOccurrenceScene(second, after, scene.calibration, occurrenceMeasurement) as Scene | null;
