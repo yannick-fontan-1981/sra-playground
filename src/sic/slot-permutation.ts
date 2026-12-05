@@ -1,10 +1,12 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { fitOrbit, measureOrbitField, orbitCycles, orbitRoute, orbitValues, type OrbitField } from '../logos-engine/v6-orbit-constraints.ts';
-import type { NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRecordResult } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { diagonalSlotContours, fitDisjointSlotCycles, measureBentSlotCycles, projectionWithinLimit, radialSlotPermutations } from './slot-field-transforms.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 export const slotPermutationId = 'sic_slot_permutation';
 export const verifySlotPermutationId = 'sic_verify_slot_permutation';
@@ -17,7 +19,7 @@ export const slotPermutationStrategies = {
 
 type Model = { key: NativePoint; permutations: number[][]; evidence: string; tried: string[] };
 type State = { layout: string; models: Record<string, Model>; count: number };
-type Board = { positions: NativePoint[]; size: number; targetSlots: number[] };
+type Board = { positions: NativePoint[]; size: number; targetSlots: number[]; targetValues: [number, number][] };
 type Track = { across: 0 | 1; lanes: number[]; indices: number[]; alternating: number[] };
 type Geometry = { layout: string; tracks: Track[]; rings?: number[][]; radial?: number[][]; bent?: number[][]; diagonals?: number[][] };
 type SlotLeg = { control: NativePoint; values: number[]; prediction: number[] | null };
@@ -235,7 +237,7 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const situation = distributed && next ? `This control rearranges ${moving.length} slots across ${distributed.lanes.length} lines. ${path!.length} moves remain.`
         : strategy === 'P07' ? `The measured rearrangements give a route in ${path!.length} moves.` : label;
       return { status: 'proposed', kind: family, actions, local, route,
-        board: { positions, size, targetSlots }, needId: need.id, steps,
+        board: { positions, size, targetSlots, targetValues: [...targets] }, needId: need.id, steps,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -270,13 +272,31 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       return { matched, seal_prefix: !matched || index + 1 >= proposal.route.length, reason: matched === false ? 'slot_permutation_contradicted'
         : matched ? 'slot_permutation_confirmed' : 'observe_slot_rearrangement' };
     },
-    record(before, after, _command, _first, second, proposal, index) {
+    record(before, after, _command, _first, second, proposal, index, frames = []) {
       if (transferObservedPermutation && after.levels_completed > before.levels_completed && proposal.route[index]?.prediction) {
         const proven = Object.values((state?.layout === proposal.local.layout ? state : proposal.local).models)
           .filter(model => model.permutations.length === 1).map(model => model.evidence);
         if (proven.length) retained = { epoch: before.level_epoch, refs: [...new Set(proven)].slice(-8) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      let result: NativeRecordResult = { events: [] };
+      if (after.levels_completed > before.levels_completed) {
+        const { positions, size, targetValues } = proposal.board;
+        const leg = proposal.route[index];
+        const prediction = leg?.prediction;
+        if (prediction && positions.length && targetValues?.length && targetValues.every(([slot, color]) => prediction[slot] === color)
+          && targetValues.some(([slot, color]) => leg.values[slot] !== color)) {
+          const boxes = positions.map(([x, y]): NativeBox => [x, y, x + size - 1, y + size - 1]);
+          const completion = observedCompletionFrame(frames, encloseReturnRegions(boxes[0]!, boxes.slice(1)),
+            frame => key(orbitValues(frame, positions, size)) === key(prediction));
+          if (completion) {
+            const n = targetValues.length;
+            result = { events: [], reviewEvidence: n === 1 ? 'The marked slot reached its displayed target color after the rearrangement.'
+              : `All ${n} marked slots reached their displayed target colors after the rearrangement.`,
+              resolutionCompletion: completion };
+          }
+        }
+      }
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return result;
       const local = (index > 0 && state?.layout === proposal.local.layout ? state : null) ?? proposal.local;
       const { positions, size, targetSlots } = proposal.board;
       const { control, values, prediction } = proposal.route[index]!;
@@ -292,7 +312,7 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       }
       const model = { key: control, permutations, evidence: after.observation_ref, tried: [...(prior?.tried ?? []), key(values)] };
       state = { ...local, models: { ...local.models, [key(control)]: model }, count: local.count + 1 };
-      return { events: [] };
+      return result;
     },
     state: () => ({ state, ...(retained ? { retained } : {}) }),
     restore(value: NativeRecord) {
