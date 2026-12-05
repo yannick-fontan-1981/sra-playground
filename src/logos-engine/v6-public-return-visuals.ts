@@ -1,5 +1,12 @@
 import type { NativeBox, NativeRows } from './v6-native-types.ts';
 
+export function encloseReturnRegions(first: NativeBox, others: readonly NativeBox[]): NativeBox {
+  return others.reduce<NativeBox>((box, next) => [
+    Math.min(box[0], next[0]), Math.min(box[1], next[1]),
+    Math.max(box[2], next[2]), Math.max(box[3], next[3]),
+  ], first);
+}
+
 export function cropReturn(rows: NativeRows, [left, top, right, bottom]: NativeBox, stride: number): NativeRows {
   const pixels: number[][] = [];
   for (let y = top; y <= bottom; y += stride) {

@@ -1,5 +1,6 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { measuredMetricScene } from '../logos-engine/v6-metric-composition.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseStackStep, readStackExample, type PatternExample, type PatternGrid as Grid, type PatternPiece as Piece,
@@ -461,7 +462,10 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
           }) : -1;
           if (witness && matchedFrame >= 0) {
             witness = { ...witness, epoch: after.level_epoch, score: after.levels_completed, refs: [...proposal.refs.slice(-3), after.observation_ref] };
-            return { events: [], reviewEvidence: `Animation frame ${matchedFrame + 1} shows all ${proposal.stack.goals.length} visible pieces in the colors and cells shown by the example.` };
+            return { events: [],
+              reviewEvidence: `Animation frame ${matchedFrame + 1} shows all ${proposal.stack.goals.length} visible pieces in the colors and cells shown by the example.`,
+              resolutionCompletion: { frameIndex: matchedFrame,
+                bounds: encloseReturnRegions(proposal.stack.grid.boundary, proposal.stack.goals.map(goal => goal.box)) } };
           }
           return { events: [] };
         }
@@ -479,7 +483,10 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
         if (witness && matchedFrame >= 0) {
           witness = { ...witness, epoch: after.level_epoch, score: after.levels_completed,
             refs: [...proposal.refs.slice(-3), after.observation_ref] };
-          return { events: [], reviewEvidence: `Animation frame ${matchedFrame + 1} shows all ${proposal.scene.preview.length} visible pieces in the colors and cells shown by the example.` };
+          return { events: [],
+            reviewEvidence: `Animation frame ${matchedFrame + 1} shows all ${proposal.scene.preview.length} visible pieces in the colors and cells shown by the example.`,
+            resolutionCompletion: { frameIndex: matchedFrame,
+              bounds: encloseReturnRegions(proposal.scene.grid.boundary, proposal.scene.preview.map(sample => sample.box)) } };
         }
         return { events: [] };
       }

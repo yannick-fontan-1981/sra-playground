@@ -101,8 +101,14 @@ export interface NativeAfterResult {
   readonly observed?: string;
 }
 
+export interface NativeCompletionWitness {
+  readonly frameIndex: number;
+  readonly bounds: NativeBox;
+}
+
 export interface NativeRecordResult extends NativeRecord {
   readonly events: readonly unknown[];
+  readonly resolutionCompletion?: NativeCompletionWitness;
   readonly resolutionFinding?: {
     readonly verdict: 'supported' | 'refuted' | 'undecided';
     readonly observed: string;
