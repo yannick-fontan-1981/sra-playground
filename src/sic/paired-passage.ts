@@ -1,5 +1,7 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -333,6 +335,23 @@ function actorAt(rows: NativeRows, actor: Part, point: NativePoint): boolean {
     && width(p.bbox) === side && height(p.bbox) === side);
 }
 
+function passageArrival(proposal: Proposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
+  const { scene, route } = proposal, goal = scene.goal;
+  const occupies = (rows: NativeRows, [x, y]: NativePoint) => scene.actor.mask.every(([u, v]) => rows[y + v]?.[x + u] === scene.actor.color);
+  const start = route.steps[index - 1]?.point ?? origin(scene.actor.bbox);
+  if (!same(route.steps[index]!.point, goal.point) || !occupies(first, start) || occupies(first, goal.point)) return;
+  const [left, top, right, bottom] = goal.box;
+  const corners: NativePoint[] = [[left, top], [right, top], [left, bottom], [right, bottom]];
+  const anchors = corners.filter(([x, y]) => first[y]?.[x] === goal.color);
+  if (anchors.length < 2) return;
+  const [x, y] = start, last = width(scene.actor.bbox) - 1;
+  const bounds = encloseReturnRegions(goal.box, [[x, y, x + last, y + last]]);
+  const witness = observedCompletionFrame(frames, bounds, frame => anchors.filter(([u, v]) => frame[v]?.[u] === goal.color).length >= 2
+    && occupies(frame, goal.point) && !occupies(frame, start));
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The moving square leaves its previous tile. Its color fills the marked exit at the planned position in the winning animation.' };
+}
+
 function observedStep(proposal: Proposal, index: number, first: NativeRows, second: NativeRows) {
   const step = proposal.route.steps[index]!, crossing = step.crossing;
   const moved = actorAt(second, proposal.scene.actor, step.point);
@@ -461,7 +480,14 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
         status: 'proposed', kind: family, scene, route, memory, ...(known ? { known } : {}),
         needId: need.id, attempt: key(origin(scene.actor.bbox)) + '/' + action.action_ref,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: actions.map((action, index) => ({ action, expected_after: path[index]!.point })),
+        steps: actions.map((action, index) => {
+          const leg = path[index]!;
+          const expected = leg.crossing ? 'The moving square should emerge past the matching opening. Check its landing and any indicators that change.'
+            : route.switchTest && same(leg.point, route.switchTest) ? 'Check whether this switch changes the links between the marked openings.'
+            : same(leg.point, scene.goal.point) ? 'The moving square should occupy the marked exit. Watch whether the level advances.'
+            : 'The moving square should advance one cell along the measured route.';
+          return { action, expected_after: leg.point, resolutionExplanation: { why: situation, expected } };
+        }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: route.crossing ? 'Verify a paired passage' : 'Exit after using the passages',
@@ -510,7 +536,7 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
         ...(moved && (rewired || !proposal.route.switchTest && crossing && crossing.pair.key === proposal.route.crossing?.pair.key)
         ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
     },
-    record(before, after, action, first, second, proposal, index) {
+    record(before, after, action, first, second, proposal, index, frames) {
       const { scene, route } = proposal;
       const memory = (index > 0 && local?.epoch === before.level_epoch ? local : null) ?? proposal.memory;
       const coverage = memory.rewrite ? scene.pairs.every(pair => pair.frames.every(frame => memory.rewrite!.visited.includes(key(frame.point))))
@@ -525,7 +551,8 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
           completed: after.levels_completed, ref: after.observation_ref, ...(outlet ? { outlet } : {}),
           ...(scene.neutral && visitedInks.size === 1 ? { visitedInk: scene.flags[0]!.color } : {}) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const completion = after.levels_completed > before.levels_completed ? passageArrival(proposal, index, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const step = route.steps[index]!;
       const { moved, rewired, altered } = observedStep(proposal, index, first, second);
       const crossing = moved ? step.crossing : undefined;
@@ -544,7 +571,7 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
           index === 0 ? proposal.attempt : key(route.steps[index - 1]!.point) + '/' + action.action_ref],
         ...(outlets.length ? { outlets } : {}),
         ...(updated ? { rewrite: updated } : {}) };
-      return { events: [], ...(moved && rewired
+      return completion ?? { events: [], ...(moved && rewired
         ? { reviewEvidence: 'The switch changed the partners of the same openings while retaining previously lit indicators.' } : {}) };
     },
     state: () => ({ local, previous }),
