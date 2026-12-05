@@ -2290,10 +2290,14 @@ const agent = new BrowserV6Agent({
     if (last && last.sessionId !== state.sessionId) pendingSicReturns.length = 0;
     else if (last && !last.acquired && last.sequence === state.sequence && state.actions === last.sequence && state.status !== 'error') {
       last.acquired = state;
-      resolutionHistory.recordEffects(last.sessionId, readRecordedResolutionReturns({
+      const recorded = readRecordedResolutionReturns({
         sessionId: last.sessionId, sequence: state.sequence, trace: state.trace,
-      }), { action: last.sequence, before: last.before.frame,
-        frames: last.next.frames.length ? last.next.frames : [last.next.frame] });
+      });
+      for (const effect of recorded) {
+        const action = effect.action === last.sequence ? last : pendingSicReturns.find(item => item.sequence === effect.action);
+        resolutionHistory.recordEffects(last.sessionId, [effect], action ? { action: action.sequence, before: action.before.frame,
+          frames: action.next.frames.length ? action.next.frames : [action.next.frame] } : undefined);
+      }
     }
     if (state.status === 'stopped' && state.sessionId && state.reason) {
       resolutionHistory.recordStop(state.sessionId, state.level, state.reason);
