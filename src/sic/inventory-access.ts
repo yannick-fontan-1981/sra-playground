@@ -5,6 +5,7 @@ import { _unique_action_conditioned_control_centered_grid_candidate, box, patch 
 import type { NativeBox, NativeFamily, NativeObservation, NativeProgramHandle, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observedPatternArrival } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
@@ -56,6 +57,71 @@ const extent = (box: NativeBox): NativePoint => [box[2] - box[0], box[3] - box[1
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const includeAll = (values: readonly number[], sample: readonly number[]) => sample.every(value => values.includes(value));
 const cellAt = (scene: Scene, box: NativeBox) => scene.grid.find(cell => inside(cell.box, box));
+
+const inventoryPurpose = {
+  walk: 'advance along the open route', pick: 'collect the object needed at a later gate',
+  deposit: 'free an inventory slot for the object needed first', unlock: 'reach the gate that the held object fits',
+  charge: 'reach a refill before the reserve runs out', finish: 'reach the marked exit',
+} as const;
+
+function explainInventoryStep(scene: InventoryRouteScene, previous: InventoryPosition, step: InventoryRouteStep, rest: readonly InventoryRouteStep[]) {
+  const [row, col] = scene.map.nodes[step.position.at]!.at;
+  const landing = `Check the piece at row ${row + 1}, column ${col + 1}.`;
+  const meter = `The predicted reserve after this move is ${step.position.energy}.`;
+  const reusable = reusableKeyAt(scene, step) !== null;
+  switch (step.kind) {
+    case 'pick': return { why: 'The object here matches a gate used later in the route, and there is a free slot for it.',
+      expected: 'Check whether its shape appears in the free inventory slot.' };
+    case 'deposit': return { why: 'The route needs a different object first. Leaving this one at a reachable tile frees a slot and keeps it available for a later gate.',
+      expected: 'Check that the slot empties and the matching shape appears on the floor.' };
+    case 'unlock': return { why: `The held object has the shape needed at this gate. ${reusable
+      ? 'The object may be needed at another gate, so check whether it stays in the slot.' : 'Opening the gate would make the next part of the route reachable.'}`,
+      expected: `${landing} ${reusable ? 'Look for the object to remain in the slot.' : 'Look for the gate to open and the object to leave the slot.'}` };
+    case 'charge': return { why: 'Reaching the refill now leaves a reserve for the remaining moves and inventory operations.',
+      expected: `${landing} The reserve should increase from ${previous.energy} to ${step.position.energy}.` };
+    case 'finish': return { why: 'The gates on the chosen route have been dealt with. The measured move reaches the marked exit within the remaining reserve.',
+      expected: `${landing} Check whether the game advances after the arrival.` };
+    case 'walk': {
+      const milestone = rest.find(next => next.kind !== 'walk')?.kind ?? 'walk';
+      return { why: `This step uses open floor to ${inventoryPurpose[milestone]}.`, expected: `${landing} ${meter}` };
+    }
+  }
+}
+
+function explainInventoryTrial(local: State, choice: Choice, expected: NativePoint | null, steps: number | undefined) {
+  const { need, interaction } = choice;
+  const why = {
+    source: interaction ? 'The object here has a shape that complements the gate. The current command tests whether it can be carried.'
+      : 'Another passage needs the shape carried by this object. Approach it to learn how to take it.',
+    passage: local.recalled ? 'The last confirmed object fits this passage. The display is obscured, so the crossing tests whether that match still works here.'
+      : 'The object shown in the slot matches the blocked passage. Approaching it tests whether the shape grants access.',
+    reserve: 'The gauge has been declining. This is the closest reachable object whose return can test whether it refills the reserve.',
+    reuse: 'A previous command transferred an object into the slot. A different reachable object gives another test of the same effect.',
+    goal: 'The passage on the route is available. The marked destination is reachable with the measured controls.',
+  }[need];
+  const location = expected ? `Check for the piece at row ${expected[0] + 1}, column ${expected[1] + 1}.`
+    : 'Check what the command moves on the current board.';
+  const effect = interaction ? 'Check whether the object moves into the visible slot.'
+    : expected && same(expected, choice.target.at) ? ({
+      source: 'Look for the object at that location.', passage: 'Check whether the matching passage lets the piece in.',
+      reserve: 'Compare the reserve with its previous value.', reuse: 'Check that the piece reaches the object for the next transfer test.',
+      goal: 'Check whether reaching the marker advances the game.',
+    }[need]) : '';
+  return { why: steps && steps > 1 ? `${why} The route to that test still takes ${steps} moves.` : why,
+    expected: interaction ? effect : [location, effect].filter(Boolean).join(' ') };
+}
+
+function observeInventoryArrival(before: NativeObservation, first: NativeRows, frames: readonly NativeRows[],
+  signature: string, from: NativeBox, target: NativeBox) {
+  const actors = before.entities.filter(entity => entity.signature === signature && inside(from, entity.bbox));
+  if (actors.length !== 1) return;
+  const actor = actors[0]!, dx = target[0] - from[0], dy = target[1] - from[1];
+  const [l, t, r, b] = actor.bbox, destination: NativeBox = [l + dx, t + dy, r + dx, b + dy];
+  if (!inside(target, destination)) return;
+  const proof = observedPatternArrival(first, frames, { source: actor.bbox, destination, mask: actor.mask, ink: actor.palette_value });
+  return proof ? { events: [], resolutionCompletion: proof,
+    reviewEvidence: 'The winning animation shows the controlled piece at the marked exit and a change at its previous tile.' } : undefined;
+}
 
 function gridCells(grid: { cells: readonly { row: number; col: number;
   bbox: { left: number; top: number; right: number; bottom: number }; palette_values: number[]; pattern_occurrence_count: number }[] },
@@ -231,7 +297,8 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
     const display: NativeBox = [l, t, scene.slots?.at(-1)?.bounds[2] ?? r, b];
     return { status: 'proposed', kind: verifyInventoryTransferId, actions, routeState: { ...local, route: route! }, next, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-      steps: actions.map((action, index) => ({ action, expected_after: scene.map.nodes[legs[index]!.position.at]!.at })),
+      steps: actions.map((action, index) => ({ action, expected_after: scene.map.nodes[legs[index]!.position.at]!.at,
+        resolutionExplanation: explainInventoryStep(scene, index ? legs[index - 1]!.position : position, legs[index]!, route!.slice(index + 1)) })),
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: scene.slots ? 'Open the gates with the available inventory slots' : 'Open the gates in order with one inventory slot',
@@ -364,7 +431,9 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       return { status: 'proposed', kind: family, actions, local, actor, choice, here, needId: need.id,
         ...(walk.length > 1 ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.destination.at ?? expected })),
+        steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.destination.at ?? expected,
+          resolutionExplanation: explainInventoryTrial(local, choice, walk[index]?.destination.at ?? expected,
+            pathToTarget ? pathToTarget.length - index : undefined) })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -425,12 +494,17 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length || !stable,
         reason: 'compare_carrier_and_inventory_return' };
     },
-    record(before, after, action, first, second, proposal, index) {
+    record(before, after, action, first, second, proposal, index, frames) {
       if (isRoute(proposal)) {
         const local = index > 0 && inventoryRoute ? inventoryRoute : proposal.routeState;
         const next = proposal.routeState.route[index]!;
         if (after.levels_completed > before.levels_completed && next.kind === 'finish' && boundary?.epoch === before.level_epoch) {
           boundary = { ...boundary, epoch: after.level_epoch, before: before.observation_ref, after: after.observation_ref };
+        }
+        if (after.levels_completed > before.levels_completed && next.kind === 'finish') {
+          const { scene, position } = local;
+          const proof = observeInventoryArrival(before, first, frames ?? [], scene.actor, scene.boxes[position.at]!, scene.boxes[next.position.at]!);
+          if (proof) return proof;
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const position = verifyInventoryReturn(local.scene, local.position, next, before, after, first, second);
@@ -446,7 +520,15 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
             retentionEvidence: { ...local.retentionEvidence, [reusable]: after.observation_ref },
           } : {}),
           evidence: [...local.evidence.slice(-5), after.observation_ref] };
-        return { events: [] };
+        const reviewEvidence = !position ? 'The return did not match the predicted piece position, inventory or reserve.'
+          : retained ? 'The piece crossed the gate and the object stayed in the inventory.'
+            : consumed ? 'The object disappeared from the inventory at this gate. The route must be recalculated without it.'
+              : ({ walk: 'The piece reached the projected tile and the reserve decreased as expected.',
+                pick: 'The matching object appeared in the inventory slot.', deposit: 'The object was placed on the floor and its inventory slot emptied.',
+                unlock: 'The piece crossed the gate and the fitting object left the inventory.',
+                charge: `The reserve increased from ${local.position.energy} to ${position.energy}.`,
+                finish: 'The piece reached the projected destination.' }[next.kind]);
+        return { events: [], reviewEvidence };
       }
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local, scene = local.scene;
       const step = proposal.walk?.[index], here = step?.here ?? proposal.here;
@@ -463,6 +545,11 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         } else if (after.levels_completed > before.levels_completed && choice.need === 'goal' && local.recalled
           && local.passageObserved && same(choice.expected, scene.goal)) {
           boundary = { ...local.recalled, epoch: after.level_epoch, controls: local.controls, before: before.observation_ref, after: after.observation_ref };
+        }
+        const from = scene.grid.find(cell => same(cell.at, here));
+        if (after.levels_completed > before.levels_completed && from && choice.need === 'goal' && same(choice.expected, scene.goal)) {
+          const proof = observeInventoryArrival(before, first, frames ?? [], scene.signature, from.box, choice.target.box);
+          if (proof) return proof;
         }
         return { events: [] };
       }
@@ -503,7 +590,11 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         next.stopped = true;
       }
       state = next;
-      return { events: [] };
+      const reviewEvidence = next.transfer && next.receipt !== local.receipt ? 'The object’s measured shape appeared in the inventory slot.'
+        : next.reserveRestored && !local.reserveRestored ? `The movement reserve increased from ${local.meter!.length} to ${meter!.length}.`
+          : arrived && choice.need === 'passage' && next.passageObserved ? 'The piece entered the matching passage.'
+            : same(choice.expected, current.at) ? 'The piece reached the predicted tile.' : undefined;
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state, ...(boundary ? { boundary } : {}), ...(inventoryRoute ? { inventoryRoute } : {}) }),
     restore(value: NativeRecord) {
