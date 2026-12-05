@@ -6,6 +6,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { measurePortableSlotLayout, readPortableSlotState, type PortableSlotLayout, type SlotValue } from './portable-slot-call.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const slotTransferId = 'sic_verify_matching_slot_transfers';
 export const slotTransferStrategies = {
@@ -20,12 +21,14 @@ type Layout = VisibleSlotLayout;
 type Stage = 'select_matching_token' | 'place_selected_token' | 'submit_completed_sequence';
 type Move = { stage: Stage; command: NativeCommand; expected: SlotState<SlotValue> | null; source: NativeBox | null; destination: NativeBox | null; call?: true };
 type Witness = Stage | `call:${Stage}`;
-type State = { epoch: number; layout: Layout; evidence: string[]; stopped: boolean; confirmed?: readonly Witness[] };
+type State = { epoch: number; layout: Layout; evidence: string[]; stopped: boolean; confirmed?: readonly Witness[];
+  reference?: readonly NativeBox[] };
 type Proposal = NativeProposal & { local: State; move: Move; needId: string };
 const sameState = (a: SlotState<SlotValue>, b: SlotState<SlotValue> | null) => b !== null && JSON.stringify(a) === JSON.stringify(b);
 const readState = (rows: NativeRows, layout: Layout) => 'portable' in layout ? readPortableSlotState(rows, layout) : readSlotState(rows, layout);
-export const measureVisibleSlotLayout = (observation: NativeObservation, rows: NativeRows): Layout | null =>
-  (measureSlotLayout(observation, rows) as Layout | null) ?? measurePortableSlotLayout(observation, rows);
+export const measureVisibleSlotLayout = (observation: NativeObservation, rows: NativeRows,
+  referenceObserved?: (boxes: readonly NativeBox[]) => void): Layout | null =>
+  (measureSlotLayout(observation, rows, referenceObserved) as Layout | null) ?? measurePortableSlotLayout(observation, rows, referenceObserved);
 export const matchesVisibleSlotMove = (rows: NativeRows, layout: Layout, move: Move): boolean =>
   move.expected !== null && sameState(move.expected, readState(rows, layout));
 export function chooseVisibleSlotMove(rows: NativeRows, layout: Layout, submit: NativeCommand): Move | null {
@@ -38,6 +41,33 @@ const click = (box: NativeBox): NativeCommand => {
   const [x, y] = point(box);
   return { action_ref: 'ACTION6', data: { x, y } };
 };
+
+function targetSlot(layout: Layout, move: Move) {
+  const index = move.destination ? layout.slots.findIndex(box => box.every((value, i) => value === move.destination![i])) : -1;
+  return index >= 0 ? {
+    label: `slot ${index + 1}`,
+    value: layout.targets[index]!,
+  } : undefined;
+}
+
+function explainSlotMove(move: Move, layout: Layout, palette: readonly string[]) {
+  if (move.stage === 'submit_completed_sequence') return {
+    why: `All ${layout.slots.length} positions match the reference. This command submits the completed arrangement.`,
+    expected: 'Check whether the game accepts the submitted sequence and advances the level.',
+  };
+  const target = targetSlot(layout, move);
+  if (!target) return;
+  const match = typeof target.value === 'number'
+    ? `The reference calls for ${colorName(target.value, palette)} in ${target.label}.`
+    : `The sequence linked by this token matches the reference at ${target.label}.`;
+  return move.stage === 'select_matching_token' ? {
+    why: `${match} The matching token is still available for that empty position.`,
+    expected: 'Check that the token becomes selected while the slots keep their contents.',
+  } : {
+    why: `${match} The selected token fits that empty position.`,
+    expected: `Check that the token leaves the inventory and appears in ${target.label}.`,
+  };
+}
 
 function transferOffer(layout: Layout, [available, contents, active]: SlotState<SlotValue>, submit: NativeCommand): Move | null {
   const missing = contents.flatMap((value, index) => value === layout.targets[index] ? [] : [index]);
@@ -70,10 +100,12 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       if (buttons.length !== 1) return null;
       const prior = state?.epoch === observation.level_epoch ? state : null;
       if (prior?.stopped) return null;
-      const layout = prior?.layout ?? measureVisibleSlotLayout(observation, rows);
+      let reference: readonly NativeBox[] | undefined;
+      const layout = prior?.layout ?? measureVisibleSlotLayout(observation, rows, boxes => { reference = boxes; });
       if (!layout) return null;
       const ref = observation.observation_ref;
-      const local = prior ?? { epoch: observation.level_epoch, layout, evidence: [ref], stopped: false };
+      const local: State = prior ?? { epoch: observation.level_epoch, layout, evidence: [ref], stopped: false,
+        ...(reference ? { reference } : {}) };
       const move = chooseVisibleSlotMove(rows, layout, buttons[0]!);
       if (!move) return null;
       const evidence: [string, ...string[]] = [ref, ...local.evidence.filter(item => item !== ref)];
@@ -93,12 +125,10 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       const address = move.stage === 'select_matching_token' ? move.source : move.stage === 'place_selected_token' ? move.destination : null;
       const pointBinding = address ? await ObservedInputDomain.makeLocusWitness(observation, rows, point(address), { reason: label, evidence }) : null;
       if (address && !pointBinding) return null;
+      const resolutionExplanation = explainSlotMove(move, layout, observation.palette ?? []);
       return { status: 'proposed', kind: slotTransferId, actions, local, move, needId: need.id,
         steps: [{ action: move.command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}),
-          ...(move.stage === 'submit_completed_sequence' ? { resolutionExplanation: {
-            why: 'The filled slots now match the visible reference. The command submits that arrangement for the game to check.',
-            expected: 'Check whether the game accepts the submitted sequence and advances the level.',
-          } } : {}) }],
+          ...(resolutionExplanation ? { resolutionExplanation } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -130,7 +160,7 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
         if (slots.length && contents?.length === targets.length && targets.every((value, index) => contents[index] === value)) {
           result = { events: [],
             reviewEvidence: `The sequence submitted to the game matched the reference in all ${slots.length} visible slots.`,
-            resolutionCompletion: { frameIndex: null, bounds: encloseReturnRegions(slots[0]!, slots.slice(1)) } };
+            resolutionCompletion: { frameIndex: null, bounds: encloseReturnRegions(slots[0]!, [...slots.slice(1), ...(local.reference ?? [])]) } };
         }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return result;
@@ -138,6 +168,10 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       const confirmed = matched ? [...new Set([...(local.confirmed ?? []), witness(move)])] : local.confirmed;
       state = { ...local, evidence: [local.evidence[0]!, ...local.evidence.slice(-2).filter(ref => ref !== local.evidence[0]), after.observation_ref],
         stopped: !matched, ...(confirmed ? { confirmed } : {}) };
+      const target = matched ? targetSlot(local.layout, move) : undefined;
+      if (target) return { events: [], reviewEvidence: move.stage === 'select_matching_token'
+        ? 'The matching token became selected. The slots kept their contents.'
+        : `The token left the inventory and ${target.label} gained the required value.` };
       return result;
     },
     state: () => ({ state }),

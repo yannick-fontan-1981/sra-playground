@@ -4,6 +4,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 
 export const subsetExperimentId = 'sic_subset_experiment';
 const objective = 'G_official_completion';
@@ -11,7 +12,7 @@ const labels = {
   separate_candidates: 'Test a group that separates the remaining explanations',
   learn_group_control: 'Learn what a control linked to a visible group does',
   access_smaller_group: 'Check a control that could expose a smaller group',
-  confirm_candidate: 'Test an individual candidate with a visible address',
+  confirm_candidate: 'Test one remaining candidate directly',
 };
 type Strategy = keyof typeof labels;
 const order: Strategy[] = ['separate_candidates', 'learn_group_control', 'access_smaller_group', 'confirm_candidate'];
@@ -139,9 +140,25 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
           : 'The response contradicts every remaining candidate under the one-candidate explanation. SIC keeps the previous set for another test.';
         const [first, ...others] = scene.boxes as NativeBox[];
         const animation = first && frames[frameIndex] ? { frameIndex, bounds: encloseReturnRegions(first, others) } : null;
+        let onset = -1;
+        const [selected] = proposal.choice.group;
+        if (animation && after.levels_completed === before.levels_completed + 1 && feedback.label === 'GLOBAL'
+          && !shape && proposal.choice.group.length === 1 && observed.size === 1 && observed.has(selected!)) {
+          const visible = new Set(publicCompletionFrames(before, after, returned, frames));
+          if (visible.has(frames[frameIndex]!)) onset = frames.findIndex((frame, index) => {
+            if (index >= frameIndex || !visible.has(frame)) return false;
+            const start = subsetFeedback(rows, [frame], scene);
+            return start?.label === 'LOCAL' && start.tested.length === 1 && start.tested[0] === selected;
+          });
+        }
+        const resolutionCompletion = animation && onset >= 0 ? { ...animation, beforeFrameIndex: onset } : undefined;
+        const measured = resolutionCompletion
+          ? `The clicked cell changes first in frame ${onset + 1}. By frame ${frameIndex + 1}, all ${scene.boxes.length} cells have responded.`
+          : response;
         return { events: [{ kind: 'sic_observed_scope_feedback', result: feedback.label, tested: observed.size,
           candidates: memory.possible.length, modelRefuted: !remaining.length, observation: after.observation_ref }],
-          reviewEvidence: `${response} ${result}`, ...(animation ? { resolutionAnimation: animation } : {}) };
+          reviewEvidence: `${measured} ${result}`, ...(resolutionCompletion ? { resolutionCompletion }
+            : animation ? { resolutionAnimation: animation } : {}) };
       }
       const next = measureSubsetScene(returned);
       if (shape && next && next.universe_ref === scene.universe_ref && JSON.stringify(next.focus) !== JSON.stringify(scene.focus)) {

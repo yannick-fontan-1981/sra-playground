@@ -123,7 +123,8 @@ function preferredExpansion(word: readonly number[], programs: readonly Program[
   return budget < 0 || ambiguous ? null : solution;
 }
 
-export function measurePortableSlotLayout(observation: NativeObservation, rows: NativeRows): PortableSlotLayout | null {
+export function measurePortableSlotLayout(observation: NativeObservation, rows: NativeRows,
+  referenceObserved?: (boxes: readonly NativeBox[]) => void): PortableSlotLayout | null {
   const entities = observation.entities.map(entity => ({ box: entity.bbox, hue: entity.palette_value, area: entity.area }));
   const rings = entities.filter(({ box, area, hue }) => isRing(box, area, hue, rows));
   const references = new Map<string, typeof rings>();
@@ -135,7 +136,7 @@ export function measurePortableSlotLayout(observation: NativeObservation, rows: 
     row.push(entity);
     references.set(key, row);
   }
-  const layouts: PortableSlotLayout[] = [];
+  const layouts: { layout: PortableSlotLayout; reference: readonly NativeBox[] }[] = [];
   const rowsOfRings = [...references.values()].map(orderedRow).filter(row => row.length >= 3)
     .sort((a, b) => a[0]!.box[1] - b[0]!.box[1]);
   const used = new Set<typeof rings>();
@@ -146,7 +147,8 @@ export function measurePortableSlotLayout(observation: NativeObservation, rows: 
       box[0] === ordered[i]!.box[0] && width(box) === width(ordered[i]!.box) && hue === ordered[i]!.hue));
     const aligned = repeated.length === 1 && repeated[0]![0]!.box[1] > first[3] ? repeated[0]! : null;
     if (aligned) used.add(aligned);
-    const word = [...ordered, ...(aligned ?? [])].map(entity => entity.hue);
+    const reference = [...ordered, ...(aligned ?? [])];
+    const word = reference.map(entity => entity.hue);
     if (new Set(word).size < 2) continue;
     const inventoryRows = new Map<number, Token[]>();
     for (const { box, hue, area } of entities) {
@@ -191,11 +193,14 @@ export function measurePortableSlotLayout(observation: NativeObservation, rows: 
       const plan = preferredExpansion(word, programs, tokens, aligned !== null);
       if (!plan || plan.size !== tokens.length) continue;
       const orderedCells = [...plan.keys(), ...cells.filter(cell => cell.fixed !== null)];
-      layouts.push({ portable: true, tokens, cells: orderedCells, inventory: tokens.map(token => token.box),
-        slots: orderedCells.map(cell => cell.box), targets: orderedCells.map(cell => cell.fixed ?? plan.get(cell)!) });
+      layouts.push({ reference: reference.map(entity => entity.box),
+        layout: { portable: true, tokens, cells: orderedCells, inventory: tokens.map(token => token.box),
+          slots: orderedCells.map(cell => cell.box), targets: orderedCells.map(cell => cell.fixed ?? plan.get(cell)!) } });
     }
   }
-  return layouts.length === 1 ? layouts[0]! : null;
+  if (layouts.length !== 1) return null;
+  referenceObserved?.(layouts[0]!.reference);
+  return layouts[0]!.layout;
 }
 
 export function readPortableSlotState(rows: NativeRows, layout: PortableSlotLayout): SlotState<SlotValue> | null {

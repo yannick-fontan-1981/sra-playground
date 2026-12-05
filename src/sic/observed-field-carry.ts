@@ -990,8 +990,16 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
       : 'Compare both pieces and the surrounding board for a change caused by the interaction.';
   } else if (plan.composition) {
     const interaction = plan.composition.target[0] !== plan.composition.target[1];
-    why = interaction ? 'This is a reachable preparation for bringing the two identified pieces together.'
-      : 'The comparison found a route to the exit because the observed placements can be preserved along the way.';
+    const remaining = plan.steps.length - index - 1;
+    if (interaction) {
+      const [first, second] = plan.composition.target.map(cell => squareName(cell, plan.memory.profile));
+      why = `The route goes through ${where} to bring the two pieces into contact at ${first} and ${second}.`;
+    } else {
+      const destination = squareName(exit ?? plan.target, plan.memory.profile);
+      const pieces = placed.length ? ` The outline carries a piece to ${squareName(placed[0]!, plan.memory.profile)} on this move.`
+        : ' The placed pieces keep their positions on this move.';
+      why = `This step goes through ${where} toward ${destination}. The projected route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.${pieces}`;
+    }
   } else if (placed.some(cell => plan.marks[cell])) {
     purpose = 'Place a movable piece on the marked control';
     why = 'This movement carries a piece within the moving outline onto the control so it can continue holding that mark.';

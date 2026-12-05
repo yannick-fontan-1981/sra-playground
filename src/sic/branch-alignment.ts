@@ -1,4 +1,4 @@
-import { branchBbox, branchLayout, branchReadState, boundedBranchObservedStateCooperative,
+import { branchBbox, branchLayout, branchPropagated, branchReadState, boundedBranchObservedStateCooperative,
   costBoundedBranchPlacementCooperative, BranchRoutingIncomplete, type BranchModel, type BranchPoint, type BranchState } from '../logos-engine/v6-branch-routing-geometry.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -9,7 +9,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { measureStackedBranchLayout, placeStackedBranches, stackedBranchBox, stackedBranchSelection,
   verifyStackedBranchLayout, type StackedBranchLayout } from './stacked-branch-layout.ts';
 import { arrangeDirectedBranches, directedBranchBox, directedBranchOpenings, directedBranchSelection, directedBranchWalk, measureDirectedBranchLayout,
-  placeDirectedBranches, verifyDirectedBranches, type DirectedBranchLayout } from './directed-branch-layout.ts';
+  placeDirectedBranches, projectDirectedBranches, verifyDirectedBranches, type DirectedBranchLayout } from './directed-branch-layout.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 
@@ -44,6 +44,13 @@ const isDirected = (proposal: Proposal): proposal is DirectedProposal => Object.
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const bounds = { maximumIdentityAssignments: 2048, maximumPlacements: 8192, yieldInterval: 128 };
 const plain = (action_ref: string): NativeCommand => ({ action_ref, data: {} });
+const gridSquare = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+const boardPoint = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
+
+function launchExplanation(receivers: number) {
+  return { why: `The projected branches now reach all ${receivers} receiving openings. Release the flow to test that arrangement.`,
+    expected: `Watch the animation for flow entering each of the ${receivers} openings.` };
+}
 
 function uniformlyColored(rows: NativeRows, [left, top, right, bottom]: NativeBox) {
   const ink = rows[top]?.[left];
@@ -167,9 +174,24 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       subjects: ['sources', 'directional_receiver_openings', 'branching_and_turning_contributors'], parentObjective: parent,
       satisfactionContract: 'official_progress_after_directional_receivers_fill' };
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = 'branch-alignment:' + need.id;
+    const steps = actions.map((action, i) => {
+      const projection = moving ? projectDirectedBranches(layout, moves[i]!.positions) : undefined;
+      const planned = current === undefined ? null : gridSquare([placements[current]! % layout.width, Math.floor(placements[current]! / layout.width)]);
+      const landing = current === undefined ? undefined : moves[i]!.positions[current];
+      const why = subject?.emitter ? `Align the bar with the second source at ${planned}.`
+        : subject?.turn ? `The corner needs to reach ${planned} to turn the next branch toward the sideways opening.`
+          : `Align the straight bar at ${planned} to guide flow toward the openings.`;
+      const description = launching ? launchExplanation(layout.targets.length) : moving ? {
+        why, expected: projection && landing !== undefined
+          ? `Check the moving piece at ${gridSquare([landing % layout.width, Math.floor(landing / layout.width)])}. The projected flow reaches ${projection.served.size} of the ${layout.targets.length} openings.`
+          : 'Check the bar’s new position before projecting where the flow can go.',
+      } : { why: `The next change in the branch layout needs the piece planned for ${planned}.`,
+        expected: 'Confirm that the selection moves to that piece while the arrangement stays fixed.' };
+      return { action, expected_after: launching ? null : moves[i],
+        resolutionExplanation: { ...description, evidence }, ...(pointBinding ? { point_binding: pointBinding } : {}) };
+    });
     return { status: 'proposed', kind: family, actions, moves, directedPlan: local, needId: need.id, launch: launching,
-      steps: actions.map((action, i) => ({ action, expected_after: launching ? null : moves[i],
-        ...(pointBinding ? { point_binding: pointBinding } : {}) })),
+      steps,
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -231,9 +253,16 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
     const plannedFocus = selection?.index ?? focused, actions = [action];
     const binding = selection && await ObservedInputDomain.makeLocusWitness(observation, rows, selection.point, { reason: situation, evidence });
     if (selection && !binding) return null;
+    const planned = gridSquare(local.placements[plannedFocus]!);
+    const description = launching ? launchExplanation(layout.targets.length) : {
+      why: plannedFocus === layout.carried ? `Place the bar that carries the second source at ${planned} so it can feed the projected branches.`
+        : `The joint layout needs this bar at ${planned} to leave the planned branch paths available.`,
+      expected: selection ? 'Confirm that the intended bar becomes selected and the positions stay fixed.'
+        : `Check this bar at ${gridSquare(next[plannedFocus]!)} and compare the other bars with their previous positions.`,
+    };
     return { status: 'proposed', kind: verifyBranchAlignmentId, actions, needId: need.id,
       stackedPlan: { ...local, positions: next, focused: plannedFocus }, launch: launching,
-      steps: [{ action, expected_after: null, ...(binding ? { point_binding: binding } : {}) }],
+      steps: [{ action, expected_after: null, resolutionExplanation: { ...description, evidence }, ...(binding ? { point_binding: binding } : {}) }],
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -348,8 +377,26 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
           actions.push(action);
         }
       }
+      const planned = positions[index]!.map((coordinate, axis) => coordinate + (axis === model.tangent ? magnitude ?? 0 : 0)) as BranchPoint;
+      const steps = actions.map((input, i) => {
+        const projected = approach[i];
+        const rays = projected && branchPropagated(projected[0].map(position => position[model.tangent] / model.unit), model);
+        const predicted = rays ? model.goals.filter(goal => rays.has(goal)).length : undefined;
+        const description = launching ? launchExplanation(model.goals.length) : projected ? {
+          why: `The branch layout uses the bar starting at ${boardPoint(planned)} to split the flow toward the marked openings.`,
+          expected: `Check the bar at ${boardPoint(projected[0][index]!)}. The projected flow from that arrangement reaches ${predicted} of ${model.goals.length} openings.`,
+        } : selecting ? {
+          why: `The next alignment needs the bar at ${boardPoint(positions[index]!)} to move toward ${boardPoint(planned)}.`,
+          expected: 'Check that the highlight moves to that bar before moving it.',
+        } : {
+          why: 'SIC needs to measure this input before using it to position the bar for the branch layout.',
+          expected: 'Compare the bar’s position and which piece carries the highlight after the command.',
+        };
+        return { action: input, expected_after: projected ?? null, resolutionExplanation: { ...description, evidence },
+          ...(binding ? { point_binding: binding } : {}) };
+      });
       return { status: 'proposed', kind: family, actions, local, current, expected, approach, attempt, launch: launching, needId: need.id,
-        steps: actions.map((action, step) => ({ action, expected_after: approach[step] ?? null, ...(binding ? { point_binding: binding } : {}) })),
+        steps,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
