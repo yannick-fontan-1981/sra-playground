@@ -5,9 +5,11 @@ import { pythonEqual as equal } from '../logos-engine/v6-operations.ts';
 import { searchPiercingPlans } from '../logos-engine/v5-piercing-plan.ts';
 import { digest } from '../logos-engine/canonical.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { CompiledModule } from '../logos-engine/ir.ts';
-import type { NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { RecoveryPack } from './active-recovery.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { situationChoiceWorkflow } from './situation-choice-workflow.ts';
 import { measureFixedGuides, planOrderedLattice } from './contact-lattice.ts';
@@ -17,7 +19,7 @@ import { observeSupportSelection, supportSelectionAt, type ObservedSupportSelect
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { measureStockedPiercing, planStockedPiercing, stockedPiercingGeometry, stockedPiercingMoves, stockedPlacementKey,
   type RefusedPiercingStep } from './stocked-piercing.ts';
-import { crossedPiercingKey, crossedRailStepSupported, observeCrossedStockBoundary, planCrossedPiercing, predictCrossedPiercing,
+import { crossedPiercingKey, crossedRailStepSupported, crossedReferenceProgress, observeCrossedStockBoundary, planCrossedPiercing, predictCrossedPiercing,
   readCrossedPiercing, sameCrossedRails,
   type CrossedPiercingLayout, type CrossedPiercingRefusal, type CrossedPiercingStep } from './crossed-piercing.ts';
 
@@ -28,6 +30,7 @@ type EvidenceRow = NonNullable<ReturnType<typeof rootedLineEffect>>;
 type Projection = ReturnType<typeof physicalRootedLine>;
 type Configuration = Parameters<typeof projectedRootedLine>[0];
 type CrossedScene = NonNullable<ReturnType<typeof readCrossedPiercing>>;
+type CrossedPose = CrossedScene['pose'];
 type CrossedMemory = { layout: CrossedPiercingLayout; active: number | null; pending: CrossedPiercingStep[]; refusals: CrossedPiercingRefusal[];
   refs: string[]; pose: string; selections?: ObservedSupportSelection[] };
 type Memory = { epoch: number; tried: string[]; effects: Record<string, EvidenceRow>;
@@ -111,6 +114,119 @@ function crossedOutcome(crossed: NonNullable<ContactProposal['crossed']>, rows: 
   return { next, matched, focusChanged, railsChanged, nextLegSupported };
 }
 
+function movedPieces(before: Projection, after: Projection) {
+  const placement = ([id, bounds]: [string, NativeBox]) => `${id.split(':', 2).join(':')}:${bounds.join(',')}`;
+  const occupied = new Set((before.pieces as [string, NativeBox][]).map(placement));
+  return (after.pieces as [string, NativeBox][]).filter(piece => !occupied.has(placement(piece))).length;
+}
+
+const lineUnit = ({ root }: Projection) => root[3] - root[1] - 1;
+
+function rootChange(first: Projection, next: Projection, unit: number) {
+  const lift = next.root[1] - first.root[1], reach = next.tip - next.root[2] - (first.tip - first.root[2]);
+  const displacement = lift || reach;
+  if (!displacement) return 'keep the support in place';
+  const distance = Math.abs(displacement) === unit + 2 ? 'one guide position' : `${Math.abs(displacement)} board pixels`;
+  return lift ? `shift the support ${lift < 0 ? 'up' : 'down'} by ${distance}`
+    : `${reach > 0 ? 'extend' : 'withdraw'} the support by ${distance}`;
+}
+
+function pieceChange(count: number) {
+  return count === 1 ? 'at least one piece takes a new position' : count ? `at least ${count} pieces take new positions` : 'the measured arrangement stays in place';
+}
+
+function matchingRootedPrefix(projection: Projection, order: readonly string[]) {
+  const root = projection.root as NativeBox;
+  const band = Math.floor((root[1] + root[3]) / 2);
+  const loaded = (projection.pieces as [string, NativeBox][]).filter(([, [left, top, right, bottom]]) =>
+    left <= projection.tip && right >= root[2] && top <= band && band <= bottom)
+    .sort(([, first], [, second]) => first[0] - second[0]);
+  const mismatch = order.findIndex((kind, index) => loaded[index]?.[0].split(':')[1] !== kind);
+  return mismatch === -1 ? order.length : mismatch;
+}
+
+function rootedReason(phase: ContactPhase, step: Plan, previous: Projection, unit: number, evidence: string[],
+  counterexample: readonly string[], index: number, receivers: boolean, order: readonly string[]) {
+  if (!step.prediction) return { why: 'This direction has no measured effect on the visible support. Testing it shows whether the support shifts along its guide or changes reach.',
+    expected: 'Compare the support position, its tip and the nearby pieces after the command.', evidence };
+  const shift = rootChange(previous, step.prediction, unit), pieces = pieceChange(movedPieces(previous, step.prediction));
+  const approach = phase === 'compose_axial_guide_release' ? receivers ? 'Place the pieces on their receiving guides in the reference order.'
+    : 'Use the fixed guide to leave the pieces in the reference order.'
+    : phase === 'revise_contact_chain' ? 'Account for the earlier contact that moved several pieces together.'
+    : phase === 'revalidate_contact_composition' ? 'Reuse the contact effect measured earlier and check the new arrangement.'
+    : phase === 'compose_stocked_order' ? 'Use interchangeable pieces to build the reference order.'
+    : 'Use the measured commands to build the reference order.';
+  const prefix = !receivers && order.length ? matchingRootedPrefix(step.prediction, order) - matchingRootedPrefix(previous, order) : 0;
+  const effect = prefix > 0 ? ' This adds to the matching start of the reference order.'
+    : prefix < 0 ? ' This clears part of the current arrangement so the rest of the route can rebuild it.' : '';
+  return {
+    why: `${approach} This step can ${shift}.${effect} ${step.distance === 1 ? 'This is the last projected command.' : `The route has ${step.distance} projected commands left.`}`,
+    expected: `The command should ${shift}. Check that ${pieces}, as projected.`,
+    evidence,
+    ...(index === 0 && phase === 'revise_contact_chain' && counterexample.length ? { revision: {
+      observationRef: counterexample.at(-1), explanation: 'A previous return showed that contact shifts a chain of pieces together. The new route accounts for that displacement.',
+    } } : {}),
+  };
+}
+
+function crossedMovement(layout: CrossedPiercingLayout, previous: CrossedPose, step: CrossedPiercingStep) {
+  const { active, pose } = step, from = previous.heads[active]!, to = pose.heads[active]!;
+  const support = layout.shafts[active]!.axis === 0 ? 'horizontal support' : 'vertical support';
+  const change = step.select ? `select the ${support}` : from.line !== to.line ? `shift the ${support} to the next guide position`
+    : to.reach > from.reach ? `extend the ${support}` : `withdraw the ${support}`;
+  const prior = new Set(previous.cubes.map(({ at, type }) => `${at}:${type}`));
+  const moved = pose.cubes.filter(({ at, type }) => !prior.has(`${at}:${type}`)).length;
+  return { support, change, moved };
+}
+
+function crossedReason(scene: CrossedScene, step: CrossedPiercingStep | undefined, prior: CrossedPose, remaining: number,
+  evidence: string[], retainedSelection: boolean) {
+  if (!step) return { why: 'Either support could respond to the direction. This command has a feasible landing for at least one support, so a visible movement can identify which one is active.',
+    expected: 'Check which of the two supports changes position or reach.', evidence };
+  const { support, change, moved } = crossedMovement(scene.layout, prior, step);
+  const finish = `This is part of a route with ${remaining} ${remaining === 1 ? 'command' : 'commands'} remaining, including this one.`;
+  if (step.select) return { why: `The next part of the route needs the ${support}. ${retainedSelection
+    ? 'The same selection and highlighting change were measured earlier.' : 'The matching selector marks it as the next control to test.'}`,
+    expected: 'Check that both support marks change while the supports and pieces stay in place.', evidence };
+  const before = crossedReferenceProgress(scene.layout, prior), after = crossedReferenceProgress(scene.layout, step.pose);
+  const gain = after.some(({ matched }, index) => matched > before[index]!.matched);
+  const clears = after.some(({ matched }, index) => matched < before[index]!.matched);
+  return { why: `The route uses this command to ${change}. ${gain
+    ? 'It adds a matching piece at the start of one reference order.'
+    : clears ? 'It temporarily moves a piece out of an already matched position so the later steps can build both orders.'
+      : moved ? 'It moves pieces into positions the later steps can use.' : 'It prepares the support for later contact.'} ${finish}`,
+    expected: `Check the projected support position and reach. ${moved ? `The model expects ${pieceChange(moved)}.` : 'The pieces should stay in place.'}`, evidence };
+}
+
+function crossedCompletion(scene: CrossedScene, frames: readonly NativeRows[]) {
+  const { origin: [left, top], stride, width, height, shafts } = scene.layout;
+  const field: NativeBox = [left, top, left + width * stride - 1, top + height * stride - 1];
+  const margin = stride / 2 - 1;
+  const references: NativeBox[] = shafts.map(({ select: [x, y], targets }) =>
+    [x - margin, y - margin, x - margin + (targets.length + 1) * stride - 1, y - margin + stride - 1]);
+  const bounds = encloseReturnRegions(field, references);
+  const proof = observedCompletionFrame(frames, bounds, frame => {
+    const read = readCrossedPiercing(frame, stride, scene.layout);
+    return !!read && crossedReferenceProgress(read.layout, read.pose).every(({ matched, total }) => matched === total);
+  });
+  return proof ? { resolutionCompletion: proof,
+    reviewEvidence: 'Both supports display the piece order shown in their references in the same animation frame.' } : undefined;
+}
+
+function rootedCompletion(first: NonNullable<ReturnType<typeof measureRootedLine>>, leg: Plan, proposal: ContactProposal,
+  frames: readonly NativeRows[]) {
+  if (leg.distance !== 1 || !leg.prediction) return undefined;
+  const targets = (leg.prediction.pieces as [string, NativeBox][]).map(([, region]) => region);
+  const before = (first.pieces as { bbox: NativeBox }[]).map(({ bbox }) => bbox);
+  const bounds = encloseReturnRegions(first.root as NativeBox, [...before, ...targets,
+    ...(Array.isArray(first.reference_root) ? [first.reference_root as unknown as NativeBox] : [])]);
+  const proof = observedCompletionFrame(frames, bounds, frame => {
+    const observed = contactGeometry(frame, proposal.receiverLayout, proposal.stocked);
+    return !!observed && observed.layout === proposal.layout && equal(physicalRootedLine(observed), leg.prediction);
+  });
+  return proof ? { resolutionCompletion: proof, reviewEvidence: 'The support and pieces match the final arrangement projected to reproduce the reference order.' } : undefined;
+}
+
 export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLineModel>[0], limits: RecoveryPack,
   family = verifyContactOrderId): NativeFamily<ContactProposal> {
   const learns = family === learnContactOrderId;
@@ -186,6 +302,7 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
     return { status: 'proposed', kind: family, strategy: phase, layout: null, needId: need.id, actions,
       route: actions.map(command => ({ command, prediction: null, configuration: null, distance: path.length || null })),
       crossed: { scene, active, path, markings }, steps: actions.map((action, i) => ({ action, expected_after: legs[i]?.pose ?? null,
+        resolutionExplanation: crossedReason(scene, legs[i], legs[i - 1]?.pose ?? scene.pose, path.length - i, proof, !!markings[i]),
         ...(loci[i] ? { point_binding: loci[i] } : {}) })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -340,6 +457,8 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
       const [mode, explanation] = situations[phase];
       const situation = receivers && phase === 'compose_axial_guide_release'
         ? 'Use the mobile support to distribute the pieces in the reference order on each receiving guide' : explanation;
+      const initialProjection = physicalRootedLine(scene);
+      const visibleOrder: string[] = stock ? stock.layout.order.map(String) : fixedScene?.order ?? [];
       return { status: 'proposed', kind: family, strategy: phase, route, layout: scene.layout, needId: need.id, actions,
         ...(stock ? { stocked: true as const } : {}),
         ...(adoptedEffect ? { adoptedEffect } : {}),
@@ -351,7 +470,9 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
           situation: { ...facts, phase } },
         sicSituationCard: { strategy, need: goal.kind === 'measure_control_effect' ? 'Understand a command' : 'Reproduce the visible reference order',
           mode, situation, agenda: [], triggerCard: decision.receipt.workflow, evidence: proof, distance: plan.distance },
-        steps: route.map(step => ({ action: step.command, expected_after: step.prediction })),
+        steps: route.map((step, index) => ({ action: step.command, expected_after: step.prediction,
+          resolutionExplanation: rootedReason(phase, step, route[index - 1]?.prediction ?? initialProjection,
+            lineUnit(initialProjection), proof, counterexample, index, !!receivers, visibleOrder) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],
         question: { reason: label, hypothesis_refs: proof }, route_refs: proof,
@@ -381,11 +502,18 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
         const advanced = after.levels_completed > before.levels_completed;
         const outcome = boundary ? null : crossedOutcome(proposal.crossed, newRows, index);
         const matched = advanced ? true : outcome?.matched ?? null;
+        const step = proposal.crossed.path[index], previous = proposal.crossed.path[index - 1]?.pose ?? proposal.crossed.scene.pose;
+        const movement = step && crossedMovement(proposal.crossed.scene.layout, previous, step);
+        const observed = boundary ? undefined
+          : matched === false ? 'The visible supports, pieces or selection marks differ from the forecast. SIC stops this route to reassess.'
+          : matched && movement && !outcome?.railsChanged && !step?.select
+            ? `The support reached its projected position and reach. ${movement.moved
+              ? `The measured return shows ${pieceChange(movement.moved)}.` : 'The pieces kept their positions.'}` : undefined;
         return { matched, seal_prefix: boundary || matched !== true || !outcome?.nextLegSupported || index + 1 >= proposal.route.length,
           reason: boundary ? 'official_boundary' : matched === null ? 'support_control_awaits_measurement'
             : matched ? outcome?.railsChanged ? 'crossed_rail_connections_changed'
               : proposal.crossed.path[index]?.select ? 'active_support_switched' : 'crossed_support_projection_confirmed'
-              : 'crossed_support_projection_contradicted',
+              : 'crossed_support_projection_contradicted', ...(observed ? { observed } : {}),
           ...(advanced ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       const scene = boundary ? null : contactGeometry(newRows, proposal.receiverLayout, proposal.stocked);
@@ -394,11 +522,14 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
       const advanced = after.levels_completed > before.levels_completed;
       return { matched, seal_prefix: matched !== true || index + 1 >= proposal.route.length, reason: boundary ? 'official_boundary'
         : matched === null ? 'control_effect_awaits_measurement' : matched ? 'contact_projection_confirmed' : 'contact_projection_contradicted',
+        ...(matched === true ? { observed: 'The support, its tip and the visible pieces are in the projected positions.' }
+          : matched === false ? { observed: 'The measured support or pieces differ from the projection. SIC ended this route and will reassess from the return.' } : {}),
         ...(advanced ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
-    record(before, after, command, oldRows, newRows, proposal, index) {
+    record(before, after, command, oldRows, newRows, proposal, index, frames) {
       if (proposal.crossed) {
-        if (changedLevel(before, after)) return { events: [] };
+        if (changedLevel(before, after)) return { events: [],
+          ...(after.levels_completed > before.levels_completed ? crossedCompletion(proposal.crossed.scene, frames) : {}) };
         const previous = current(before.level_epoch), { scene, path, active } = proposal.crossed;
         const { next, matched, focusChanged, railsChanged, nextLegSupported } = crossedOutcome(proposal.crossed, newRows, index);
         if (!next) {
@@ -429,7 +560,8 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
             pose: crossedPiercingKey(next.pose),
             refusals: previousActive !== null && matched === false && !boundary ? [...refusals.slice(-23),
               { placement: crossedPiercingKey(previousPose), active: previousActive, action: command.action_ref }] : refusals } };
-        return { events: [], ...(active === null && chosen !== null ? { reviewEvidence: 'Only one of the supports responded to the direction.' }
+        return { events: [], ...(active === null && chosen !== null ? {
+          reviewEvidence: `Only the ${scene.layout.shafts[chosen]!.axis === 0 ? 'horizontal' : 'vertical'} support responded to this direction. SIC identifies it as active.` }
           : boundary ? { reviewEvidence: 'The support withdrew but the cubes stayed inside the rails. The next plan respects that limit.' }
           : railsChanged ? { reviewEvidence: 'The visible rail connections changed. The next move is checked against the new connections.' }
           : matched && leg?.select ? { reviewEvidence: 'Both support markings changed while the cubes stayed in place.' } : {}) };
@@ -437,7 +569,8 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
       memory = structuredClone(current(before.level_epoch));
       if (index === 0 && proposal.adoptedEffect) memory.effects[proposal.adoptedEffect.action_ref] = proposal.adoptedEffect;
       const first = contactGeometry(oldRows, proposal.receiverLayout, proposal.stocked), second = contactGeometry(newRows, proposal.receiverLayout, proposal.stocked);
-      if (changedLevel(before, after) || !first) return { events: [] };
+      if (changedLevel(before, after) || !first) return { events: [],
+        ...(first && after.levels_completed > before.levels_completed ? rootedCompletion(first, proposal.route[index]!, proposal, frames) : {}) };
       if (proposal.stocked && proposal.strategy === 'compose_stocked_order' && (!second || !equal(physicalRootedLine(second), proposal.route[index]!.prediction))) {
         const stock = measureStockedPiercing(oldRows);
         if (stock) {
@@ -455,7 +588,12 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
       if (proposal.strategy === 'learn_command_displacement') {
         memory.tried.push(action);
         const effect = rootedLineEffect(action, first, second, refs);
-        if (effect) memory.effects[action] = effect;
+        if (effect) {
+          memory.effects[action] = effect;
+          const start = physicalRootedLine(first), finish = physicalRootedLine(second);
+          const shift = rootChange(start, finish, lineUnit(start));
+          return { events: [], reviewEvidence: `The command was observed to ${shift}. SIC can reuse this measured displacement.` };
+        }
       } else if (equal(physicalRootedLine(second), leg.prediction)) {
         memory.retained = leg.configuration;
       } else if (proposal.strategy === 'compose_axial_guide_release') {
@@ -466,6 +604,7 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
         memory.counterexample = refs;
         memory.transferableContact = refs;
         memory.retained = null;
+        return { events: [], reviewEvidence: 'Contact moved a chain of pieces together. The next route accounts for the coupled movement.' };
       } else {
         memory.refused = true;
         memory.retained = null;
