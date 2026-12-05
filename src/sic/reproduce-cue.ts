@@ -11,6 +11,7 @@ import { aimCommands, aimPoseMatches, aimRoute, hasAimedRay, overlaps, readAdapt
 import { chooseLinkedCue, measureLinkedCue, observeLinkedCue, type LinkedCue, type LinkedCueStep } from './linked-cue-route.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const reproduceCueId = 'sic_reproduce_cue';
 export const learnAnimatedCueId = 'sic_learn_animated_cue';
@@ -304,6 +305,63 @@ function remoteReturn(rows: NativeRows, { remote, aiming }: RemoteProposal, firs
   }
   if (kind === 'recover') return 'movement_toward_reserve_confirmed';
   return kind === 'aim' ? 'movement_and_heading_confirmed' : 'movement_through_opened_route_confirmed';
+}
+
+function describeCueCell({ point, initial }: Pick<Cell, 'point' | 'initial'>, rows: NativeRows, palette: readonly string[]) {
+  const returned = colorAt(rows, point);
+  return returned === undefined ? undefined
+    : `The input at ${boardLocation(point)} changed from ${colorName(initial, palette)} to ${colorName(returned, palette)} as expected.`;
+}
+
+function describeLinkedReturn(outcome: NonNullable<ReturnType<typeof observeLinkedCue>>, step: LinkedCueStep,
+  rows: NativeRows, palette: readonly string[] = []) {
+  const { run, reason } = outcome;
+  const where = boardLocation(center(run.pose.box));
+  switch (reason) {
+    case 'visible_effect_reached_inset_and_removed_its_barrier':
+      return 'The projectile reached the inset and removed the matching barrier on the receiving platform.';
+    case 'visible_recipe_selected': {
+      const cells = run.activation?.pending.length;
+      return cells ? `The selected example shows ${cells} ${cells === 1 ? 'cell' : 'cells'} to reproduce. The piece stayed in position.` : undefined;
+    }
+    case 'visible_recipe_cell_changed': {
+      const cell = step.activation?.pending[0];
+      return cell ? describeCueCell(cell, rows, palette) : undefined;
+    }
+    case 'linked_route_landing_confirmed':
+      return `The piece reached ${where} on the planned approach ${step.kind === 'exit' ? 'to the exit' : step.kind === 'recover' ? 'to the supply' : 'toward the linked inset'}.`;
+    case 'recipe_landed_on_linked_platform':
+      return `Completing the pattern moved the piece to the linked area at ${where}.`;
+    case 'recipe_changed_footprint_at_same_site':
+      return `Completing the pattern changed the piece to a ${width(run.pose.box)} by ${height(run.pose.box)} pixel outline at the same site.`;
+    case 'contact_restored_reserve':
+      return `The piece reached the supply at ${where} and the reserve gauge increased.`;
+    default:
+      return undefined;
+  }
+}
+
+function describeRemoteReturn(reason: string | null, { remote, aiming }: RemoteProposal, first: NativeRows,
+  second: NativeRows, palette: readonly string[] = []) {
+  const where = boardLocation(center(aiming.expected.box));
+  const heading = { ACTION1: 'up', ACTION2: 'down', ACTION3: 'left', ACTION4: 'right' }[aiming.expected.heading];
+  if (reason === 'recipe_cell_activation_confirmed' && aiming.cell) {
+    const changed = describeCueCell(aiming.cell, second, palette);
+    if (!changed) return undefined;
+    const previous = remote.adaptation?.active ?? [];
+    const preserved = previous.every(({ point }) => colorAt(first, point) === colorAt(second, point));
+    const otherSelections = !previous.length ? '' : preserved
+      ? ' The previously selected cells kept their colors.' : ' At least one previously selected cell also changed.';
+    return changed + otherSelections;
+  }
+  if (reason === 'recipe_selection_confirmed' && aiming.recipe)
+    return `The ${aiming.recipe.cells.length} input cells from the example changed color. The other input cells kept their starting colors.`;
+  if (reason === 'movement_and_heading_confirmed') return `The piece reached ${where} and faces ${heading}, as planned for the line to the inset.`;
+  if (reason === 'movement_through_opened_route_confirmed') return `The piece reached ${where} on the route through the opened passage.`;
+  if (reason === 'contact_and_reserve_increase_confirmed') return `The piece reached the supply at ${where} and the reserve gauge increased.`;
+  if (reason === 'movement_toward_reserve_confirmed') return `The piece reached ${where} on the approach to the supply.`;
+  if (reason === 'smaller_directional_footprint_confirmed') return `The returned piece has the expected smaller outline at ${where} and faces ${heading}.`;
+  return undefined;
 }
 
 function seenResize(local: State, receiver: NativeBox | null): State['resize'] {
@@ -627,8 +685,8 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         const outcome = observeLinkedCue(proposal.linked, proposal.linkedStep, first, second, frames);
         linked = { ...(outcome?.run ?? proposal.linked), stopped: !outcome, lastRef: after.observation_ref,
           refs: outcome ? [...proposal.linked.refs.slice(-12), after.observation_ref] : proposal.linked.refs };
-        return { events: [], ...(outcome?.reason === 'visible_effect_reached_inset_and_removed_its_barrier'
-          ? { reviewEvidence: 'The projectile reached the inset and removed the matching barrier on the receiving platform.' } : {}), ...completion };
+        const reviewEvidence = outcome && describeLinkedReturn(outcome, step, second, after.palette);
+        return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...completion };
       }
       if (isRemote(proposal)) {
         const { remote, aiming } = proposal;
@@ -652,7 +710,9 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         remoteState = { ...remote, ...(adaptation ? { adaptation } : {}), route: resized && adapted ? adapted.fineRoute : remote.route,
           opened: remote.opened || flight, stopped: !confirmed,
           refs: confirmed ? [...remote.refs.slice(-5), after.observation_ref] : remote.refs, lastRef: after.observation_ref };
-        return { events: [], ...(flight ? { reviewEvidence: 'The visible effect travelled to the inset before the distant passage opened.' } : {}), ...completion };
+        const reviewEvidence = flight ? 'The visible effect travelled to the inset before the distant passage opened.'
+          : describeRemoteReturn(reason, proposal, first, second, after.palette);
+        return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...completion };
       }
       const bound = cueStep(proposal, index, index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local);
       const { local, step } = bound;

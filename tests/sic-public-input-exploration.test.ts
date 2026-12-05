@@ -593,10 +593,12 @@ test('reports the criterion comparing distinct addressed commands at the nearest
   const receipts: unknown[] = [];
   assert.equal(observedCommandFrontier(graph, 'current', choices, 1, () => choices, undefined,
     record => receipts.push(record))?.probe, second);
-  assert.deepEqual(receipts[0], { probe: second, alternative: third, criterion: 'fewer_returns', witnessedReturns: 0, alternativeReturns: 1 });
+  assert.deepEqual(receipts[0], { probe: second, alternative: third, criterion: 'fewer_returns', witnessedReturns: 0, alternativeReturns: 1,
+    otherInputs: 2, nearestAlternatives: [{ action: third, returns: 1, deferred: false }, { action: first, returns: 2, deferred: false }] });
   assert.equal(observedCommandFrontier(graph, 'current', [second, third], 1, () => [second, third], second,
     record => receipts.push(record))?.probe, third);
-  assert.deepEqual(receipts[1], { probe: third, alternative: second, criterion: 'deferred', witnessedReturns: 1, alternativeReturns: 0 });
+  assert.deepEqual(receipts[1], { probe: third, alternative: second, criterion: 'deferred', witnessedReturns: 1, alternativeReturns: 0,
+    otherInputs: 1, nearestAlternatives: [{ action: second, returns: 0, deferred: true }] });
   assert.equal(addressedCommandLabel(first), 'Click at (9, 2)');
   assert.equal(addressedCommandLabel(second), 'Click at (31, 18)');
 });

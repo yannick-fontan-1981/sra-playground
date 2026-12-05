@@ -13,7 +13,7 @@ import { localTraceEffect } from '../logos-engine/v6-trace-field-access.ts';
 import { constructTraceField } from '../logos-engine/v6-trace-field-mechanics.ts';
 import { measureTraceField, traceFieldCenter } from '../logos-engine/v6-trace-field-observation.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeObservation, NativePoint, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { assessCompartmentInteraction, explainCompartmentExperiment, measureCompartments, selectCompartmentInteraction, type CompartmentAcquisition } from './compartment-growth.ts';
+import { assessCompartmentInteraction, explainCompartmentExperiment, measureCompartments, observeResolvedCompartment, selectCompartmentInteraction, type CompartmentAcquisition } from './compartment-growth.ts';
 import { observeRecalledCapture, projectRecalledCapture, type CaptureRecollection } from './observed-capture-transfer.ts';
 import { observeRecalledSwitch, projectRecalledSwitch, type DisplayAcquisition } from './display-coupling.ts';
 import { observeMarkerStep, projectMarkerStep } from './marker-coverage.ts';
@@ -112,9 +112,11 @@ export type FallbackProjection = { command: NativeCommand; box: NativeBox; goal:
   explanation?: { why: string; expected: string } };
 type ProjectionReceipt = { matched: boolean | null; memory?: FallbackProjectionMemory; observed?: string };
 
-export function observeFallbackCompletion({ check }: FallbackProjection, before: NativeRows, frames: readonly NativeRows[]) {
+export function observeFallbackCompletion({ check }: FallbackProjection, before: NativeObservation, after: NativeObservation,
+  first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
   if (check.kind === 'catalogue') return observeRecalledCatalogueCompletion(check.projection, frames);
-  if (check.kind === 'channel') return observeChannelCompletion(before, frames, check.memory.plan.layout, check.tile);
+  if (check.kind === 'channel') return observeChannelCompletion(first, frames, check.memory.plan.layout, check.tile);
+  if (check.kind === 'compartment') return observeResolvedCompartment(check.plan, before, after, first, second, frames);
   if (check.kind === 'relations') {
     const proof = sharedRelationCompletion(check.projection, frames);
     if (proof) return { events: [], ...proof };

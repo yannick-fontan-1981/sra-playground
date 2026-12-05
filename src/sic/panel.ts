@@ -2576,7 +2576,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       row.append(heading);
       showField(row, 'Why', phase.rationale ?? 'SIC published no reason for choosing this step.');
       if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
-      showField(row, 'Observed', phase.result);
+      showField(row, phase.completed ? 'Outcome' : 'Observed', phase.result);
       if (phase.possibleWinningCondition) showField(row, 'Possible winning condition', phase.possibleWinningCondition);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
       else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {
@@ -2666,7 +2666,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.dataset.sicPhase = `${level.level}:${phase.action}:observation`;
         detail.open = expanded.get(detail.dataset.sicPhase) ?? (phase.completed === true);
         if (phase.completed) detail.className = 'sic-resolution-completion';
-        caption.textContent = proof.label;
+        caption.textContent = proof.caption ?? proof.label;
         detail.append(caption, figures);
         row.append(detail);
       }

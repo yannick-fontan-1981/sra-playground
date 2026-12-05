@@ -145,7 +145,7 @@ function deliveryProof(proposal: Proposal | ContactProposal | MixedProposal, bef
   const { frameIndex, square, pixels, fraction } = best, piece = describeSquare(square.color, square.side, palette);
   const arrival = fraction === 1 ? `The ${piece} is inside a receiver.`
     : `The ${piece} overlaps a receiver, with ${pixels} of its ${square.side ** 2} pixels inside.`;
-  return { resolutionAnimation: { frameIndex, bounds }, reviewEvidence: `${arrival} The exact winning condition remains open.` };
+  return { resolutionCompletion: { frameIndex, bounds, effectOnly: true as const }, reviewEvidence: `${arrival} The exact winning condition remains open.` };
 }
 
 function readStock(observation: NativeObservation, scene: Scene): Piece[] {

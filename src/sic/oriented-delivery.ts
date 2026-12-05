@@ -166,11 +166,11 @@ function deliveryCompletion(proposal: Proposal, before: NativeRows, frames: read
   const part = vacant.flatMap(target => {
     const bounds = tileBox(geometry, target);
     const frameIndex = observedCompletionFrame(frames, bounds, frame => deposited(frame, target))?.frameIndex;
-    return frameIndex == null ? [] : [{ target, bounds, frameIndex }];
+    return frameIndex == null ? [] : [{ target, frameIndex }];
   }).sort((a, b) => a.frameIndex - b.frameIndex)[0];
   if (part) {
     const occupied = goals.filter(target => deposited(frames[part.frameIndex]!, target)).length;
-    return { events: [], resolutionAnimation: { frameIndex: part.frameIndex, bounds: part.bounds },
+    return { events: [], resolutionCompletion: { frameIndex: part.frameIndex, bounds, effectOnly: true },
       reviewEvidence: `In the winning animation, the receiving cell at ${deliveryPosition(part.target)} now shows a resting part. ${occupied} of ${goals.length} measured receiving cells show a resting part in this frame. The full winning arrangement remains open.` };
   }
 

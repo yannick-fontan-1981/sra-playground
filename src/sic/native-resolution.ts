@@ -334,9 +334,10 @@ function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
   const frameIndex = raw.frameIndex === null ? null : natural(raw.frameIndex) ?? undefined;
   const bounds = raw.bounds as unknown as NativeBox;
   if (frameIndex === undefined || bounds[0] > bounds[2] || bounds[1] > bounds[3]) return;
-  if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds };
+  const effectOnly = frameIndex !== null && raw.effectOnly === true ? { effectOnly: true as const } : {};
+  if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds, ...effectOnly };
   const beforeFrameIndex = natural(raw.beforeFrameIndex);
-  if (frameIndex !== null && beforeFrameIndex !== null && beforeFrameIndex < frameIndex) return { frameIndex, beforeFrameIndex, bounds };
+  if (frameIndex !== null && beforeFrameIndex !== null && beforeFrameIndex < frameIndex) return { frameIndex, beforeFrameIndex, bounds, ...effectOnly };
 }
 
 /** Project only the selected owner's sealed observations for this exact acquisition. */
@@ -407,12 +408,13 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
     ? { level: Number(sourceRef[1]), action: changedAfter, explanation: whyChanged, ...(openQuestion ? { openQuestion } : {}) }
     : undefined;
   const id = label(planReceipt?.id);
+  const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
     observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),
-    alternatives: agenda.filter(item => item.result !== 'selected').map(item => ({
+    alternatives: [...comparedInputs, ...agenda].filter(item => item.result !== 'selected').map(item => ({
       name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]
         ?? situationStrategies[item.id as keyof typeof situationStrategies] ?? item.id,
       status: item.result, reason: item.reason,

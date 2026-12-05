@@ -5,6 +5,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { sicNeedId } from './need-identity.ts';
 import { markerDisplacement, singleChangedPoint } from './observed-click-regions.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { chooseSharedColorMove, measureSharedColorPanes, observeSharedColorMove, type SharedColorPanes } from './shared-color-panes.ts';
 import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
@@ -33,16 +34,18 @@ const inside = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => x >= l && y >= 
 const mid = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const inset = ([l, t, r, b]: NativeBox): NativeBox => [l + 1, t + 1, r - 1, b - 1];
 
-function matchesReference(rows: NativeRows, first: NativeRows, { canvas, reference }: Scene): boolean {
-  if (width(canvas) !== width(reference) || height(canvas) !== height(reference)) return false;
+function referenceMatches(rows: NativeRows, first: NativeRows, { canvas, reference }: Scene): number | undefined {
+  if (width(canvas) !== width(reference) || height(canvas) !== height(reference)) return undefined;
+  let matches = 0;
   for (let y = 0; y < height(canvas); y++) {
     for (let x = 0; x < width(canvas); x++) {
       const ink = first[reference[1] + y]?.[reference[0] + x];
-      if (ink === undefined || rows[reference[1] + y]?.[reference[0] + x] !== ink
-        || rows[canvas[1] + y]?.[canvas[0] + x] !== ink) return false;
+      const actual = rows[canvas[1] + y]?.[canvas[0] + x];
+      if (ink === undefined || actual === undefined || rows[reference[1] + y]?.[reference[0] + x] !== ink) return undefined;
+      if (actual === ink) matches++;
     }
   }
-  return true;
+  return matches;
 }
 
 function colorsIn(rows: NativeRows, region: NativeBox): Map<number, NativePoint[]> {
@@ -476,10 +479,24 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
           && blend.layers.every(layer => candidate.layers.includes(layer)))));
         relation = { colors: panes.map(pane => pane.color), mixed, learnedAt: before.level_epoch,
           evidence: [before.observation_ref, after.observation_ref], ...(step ? { motionStep: step } : {}), ...(blends ? { blends } : {}) };
-        const witness = !matchesReference(first, first, scene) ? observedCompletionFrame(frames,
-          encloseReturnRegions(scene.canvas, [scene.reference]), frame => matchesReference(frame, first, scene)) : undefined;
-        return { events: [], ...(witness ? { resolutionCompletion: witness,
-          reviewEvidence: 'The winning animation shows the assembled colors matching the reference in every cell.' } : {}) };
+        const bounds = encloseReturnRegions(scene.canvas, [scene.reference]);
+        const total = width(scene.canvas) * height(scene.canvas), starting = referenceMatches(first, first, scene);
+        if (starting === total) return { events: [], resolutionCompletion: { frameIndex: null, bounds, effectOnly: true },
+          reviewEvidence: 'The assembled colors already matched every reference cell when SIC issued the final command. The game then advanced.' };
+        const animation = completionAnimationOnOldBoard(before, after, first, second, frames);
+        const counts = animation.map(frame => referenceMatches(frame, first, scene) ?? -1);
+        const best = Math.max(...counts, -1);
+        const witness = starting !== undefined && best > starting
+          ? observedCompletionFrame(animation, bounds, (_frame, index) => counts[index] === best) : undefined;
+        if (witness) return best === total
+          ? { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows the assembled colors matching the reference in every cell.' }
+          : { events: [], resolutionCompletion: { ...witness, effectOnly: true },
+            reviewEvidence: `The animation increases the match from ${starting} to ${best} of ${total} cells. The final arrangement remains unverified.` };
+        const target = colorName(proposal.pane.color, before.palette ?? []);
+        const aim = proposal.stage === 'select' ? `select the ${target} layer` : proposal.stage === 'measure'
+          ? `measure how the ${target} layer moves` : `bring the ${target} layer into the reference pattern`;
+        return { events: [], reviewEvidence: `SIC issued this command to ${aim}. The level advanced before the resulting layer could be verified.` };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = observeReturn(first, second, proposal);

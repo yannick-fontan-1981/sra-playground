@@ -5,11 +5,12 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { superviseSicReplay } from '../scripts/sic-replay-watchdog.mjs';
 
-test('the supervisor stops a blocked level and retains the completed levels and applied commands', async () => {
+test('the supervisor stops a blocked level that does not handle termination and retains the applied commands', { timeout: 10_000 }, async () => {
   const directory = await mkdtemp(join(tmpdir(), 'sic-watchdog-'));
   const script = join(directory, 'blocked.mjs');
   try {
     await writeFile(script, `
+      process.on('SIGTERM', () => {});
       const firstBudget = { actions: 6, activeTimeMs: 1000 };
       const secondBudget = { actions: 8, activeTimeMs: 100 };
       process.send({ kind: 'level-started', level: 1, target: 2, budget: firstBudget });

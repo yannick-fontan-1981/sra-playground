@@ -10,6 +10,7 @@ import { acquireCarrierView, carrierView, reconcileCarrierTraffic, unpackCarrier
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observeFinalReduction } from './reduction-completion.ts';
+import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 
 export const observedCarrierReductionId = 'sic_transport_and_reduce_visible_population';
 export const observedCarrierStrategies = {
@@ -142,8 +143,20 @@ function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, lo
     const name = choice.stage === 'probe' ? 'outlined piece' : 'rail platform';
     if (before[1].length !== 1 || after[1].length !== 1) {
       if (before[1].length === 0 || after[1].length === 0) return undefined;
-      return same(before[1], after[1]) ? 'The visible rail outlines stayed in the same positions.'
-        : 'The arrangement of rail outlines changed.';
+      if (same(before[1], after[1])) return 'The visible rail outlines stayed in the same positions.';
+      const [x, y] = before[1][0]!, [u, v] = after[1][0]!, offset: ReductionPoint = [u - x, v - y];
+      const squares = Math.abs(offset[0]) + Math.abs(offset[1]);
+      if (squares > 0 && (offset[0] === 0 || offset[1] === 0) && before[1].length === after[1].length
+        && before[1].every(([a, b]) => hasPosition(after[1], [a + offset[0], b + offset[1]]))) {
+        return `The ${before[1].length} tracked rail outlines shifted ${squares} ${squares === 1 ? 'square' : 'squares'} ${directionName(offset)} together.`;
+      }
+      const arrivals = after[1].filter(point => !hasPosition(before[1], point));
+      const departures = before[1].filter(point => !hasPosition(after[1], point));
+      if (!arrivals.length) return `The tracked rail outlines went from ${before[1].length} positions to ${after[1].length}.`;
+      const count = (n: number, singular: string, plural: string) => `${n} ${n === 1 ? singular : plural}`;
+      const emptied = departures.length ? `${count(departures.length, 'previous rail position is', 'previous rail positions are')} now empty.`
+        : 'The earlier rail positions are still occupied.';
+      return `${emptied} ${count(arrivals.length, 'new position shows', 'new positions show')} a rail outline, including ${boardPlace(local, arrivals[0]!)}.`;
     }
     const from = before[1][0]!, to = after[1][0]!, [x, y] = from, [u, v] = to;
     if (x === u && y === v) return `The ${name} stayed on the same square.`;
@@ -175,7 +188,17 @@ function verifyCarrierReductionFinish(choice: Choice, local: State, current: Pac
     model.token, rows => {
       const measured = reductionScan(rows, model);
       return same(packed(view ? mergeReductionScene(known!, measured, model, view.offset) : measured), effect);
-    });
+    }, { allowPartial: true });
+}
+
+function describeUnseenFinalJump(choice: Choice, local: State, current: Packed) {
+  const { stage, landing, source, intermediate, effect } = choice;
+  if (stage !== 'jump' || !source || !landing || !effect) return undefined;
+  const from = boardPlace(local, source), to = boardPlace(local, landing);
+  const reduced = effect[0].length < current[0].length;
+  const over = intermediate ? ` over the piece or support at ${boardPlace(local, intermediate)}` : '';
+  const expected = reduced ? ` SIC expected the jump to leave ${effect[0].length} ${effect[0].length === 1 ? 'piece' : 'pieces'} in the tracked group.` : '';
+  return { reviewEvidence: `The final command targeted a jump from ${from} to ${to}${over}.${expected} The level advanced before the landing and the remaining pieces could be verified.` };
 }
 
 const origin: ReductionPoint = [0, 0];
@@ -595,7 +618,8 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
       const local = index > 0 && state?.epoch === before.level_epoch ? state : proposal.local;
       const choice = proposal.directionalSeries?.[index] ?? proposal.choice;
       const scored = after.levels_completed > before.levels_completed;
-      const completion = scored ? verifyCarrierReductionFinish(choice, local, current, first, frames) : undefined;
+      const completion = scored ? verifyCarrierReductionFinish(choice, local, current, first,
+        completionAnimationOnOldBoard(before, after, first, second, frames)) ?? describeUnseenFinalJump(choice, local, current) : undefined;
       if (scored && choice.stage === 'jump') {
         const { unit, pitch, token } = local.model;
         witness = { epoch: after.level_epoch, unit, pitch, token, refs: [...local.refs.slice(-4), before.observation_ref, after.observation_ref] };
