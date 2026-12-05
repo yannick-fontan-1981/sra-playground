@@ -1,7 +1,10 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLineDrop, landing, lineAt, type DropChoice, type LineCell } from './column-alignment-plan.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { resolveNavigationPrimitives } from './navigation-primitives.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { solidRegionValue } from './observed-click-regions.ts';
 import { sicNeedId } from './need-identity.ts';
 
@@ -186,9 +189,20 @@ export function createSicColumnAlignment(): NativeFamily<Proposal> {
         satisfactionContract: 'official_progress_after_a_measured_supported_line' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = columnAlignmentId + ':' + need.id, [x, y] = point, action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
+      const column = choice.cell[1] + 1;
+      const resolutionExplanation = choice.reason === 'complete' ? {
+        why: `The drop in column ${column} fills the remaining cell in a line of ${memory.minimum} pieces of the same color.`,
+        expected: 'Check whether the new piece fills that cell and completes the line before the game advances.',
+      } : choice.reason === 'block' ? {
+        why: `The opponent can complete a line at the supported cell in column ${column}. Occupying that cell prevents the immediate completion.`,
+        expected: 'Check the chosen landing and whether the opponent places a piece in another cell.',
+      } : {
+        why: `The search compared possible replies to the supported drops. Column ${column} is the next move in the selected continuation.`,
+        expected: 'Check the first landing and the opponent’s reply so the next decision can use the returned board.',
+      };
       return { status: 'proposed', kind: columnAlignmentId, memory, cells, choice, needId: need.id, actions,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, point_binding: binding, expected_after: target }],
+        steps: [{ action, point_binding: binding, expected_after: target, resolutionExplanation }],
         sicSituationCard: { strategy, need: 'Complete a supported line while defending against the opponent',
           mode, situation: reason, evidence, agenda: nav.entries, triggerCard: nav.card,
           target, line: choice.line.map(cell => box(memory.grid, cell)), defensive: choice.reason === 'block' },
@@ -209,10 +223,25 @@ export function createSicColumnAlignment(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: matched ? 'supported_drop_and_opponent_reply_observed' : 'placement_prediction_contradicted' };
     },
     record(before, after, command, first, second, proposal, _index, frames = []) {
-      const matched = after.levels_completed > before.levels_completed || before.state === after.state && verifiedPlacement(proposal, second);
+      const won = after.levels_completed > before.levels_completed;
+      const matched = won || before.state === after.state && verifiedPlacement(proposal, second);
       if (!matched && state) state = { ...state, stopped: true };
       else learn(before, after, command, first, second, frames);
-      return { events: [] };
+      const { memory, choice, cells } = proposal;
+      if (won && choice.reason === 'complete' && memory.colors && choice.line.length >= memory.minimum) {
+        const { colors, grid, minimum } = memory, valid = new Set(publicCompletionFrames(before, after, second, frames));
+        const bounds = encloseReturnRegions(box(grid, choice.cell), choice.line.map(cell => box(grid, cell)));
+        const witness = observedCompletionFrame(frames, bounds, frame => {
+          if (!valid.has(frame) || solitaryDrop(cells, frame, memory, choice.cell)?.color !== colors.player) return false;
+          const returned = cellsOf(frame, grid);
+          return !!returned && lineAt(normalized(returned, colors, memory.empty), choice.cell, 1).length >= minimum;
+        });
+        if (witness) return { events: [], resolutionCompletion: witness,
+          reviewEvidence: `The winning animation shows the new piece complete a line of at least ${minimum} matching pieces.` };
+      }
+      return won ? { events: [] } : { events: [], reviewEvidence: matched
+        ? 'The new piece landed in the projected cell and the opponent’s reply is visible on the returned board.'
+        : 'The returned drop or reply differed from the forecast. The current plan stops.' };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone((value.state as Memory | null | undefined) ?? null); },

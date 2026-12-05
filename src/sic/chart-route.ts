@@ -143,7 +143,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         : positions.length > 1 ? `All ${positions.length} possible locations give the same next direction toward the marker that matches the starting one.`
           : offer.distance === 1 ? 'The matching marker is one connection away in the measured chart.'
             : `The measured chart gives a route of ${offer.distance} moves to the marker that matches the starting one.`;
-      const expected = provisional ? 'Check whether this direction really leads through the suggested connection.'
+      const isFinalLink = !isPrerequisite && offer.edges.every(edge => same(edge.to, offer.target.center));
+      const expected = isFinalLink ? 'Check whether this last connection advances the game, and look for a position mark that confirms the landing.'
+        : provisional ? 'Check whether this direction really leads through the suggested connection.'
         : isPrerequisite && offer.distance === 1 ? `Check whether reaching this marker adds ${ink} to a visible slot.`
           : 'Compare the returned room and any visible position mark with the next link in the chart.';
       const goal = { kind: 'reach_corresponding_chart_marker', scope: chart.evidence[0]!, subjects: ['linked_nodes', 'matching_marker'],
