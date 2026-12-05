@@ -6,6 +6,8 @@ import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } fr
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
+import { publicActionLabels } from './public-command-label.ts';
 import { measurePhasedSupport, observePhaseStep, phaseAffectedSupport, phaseFootprint, planPhasedSupport,
   type PhasedSupport, type PhaseStep } from './phased-support-route.ts';
 import { measureCarriedSupport, nextCarriedStep, observeCarriedStep, type CarriedMeasurement, type CarriedStep, type CarriedSupport } from './carried-support-route.ts';
@@ -75,36 +77,40 @@ function editBounds(edits: readonly Edit[]): NativeBox {
     [Math.min(l, u), Math.min(t, v), Math.max(r, u), Math.max(b, v)], [x, y, x, y]);
 }
 
-function explainRouteStep(local: State, move: Move, stepsLeft: number, acquisition?: Acquisition) {
+function explainRouteStep(local: State, move: Move, stepsLeft: number, palette: readonly string[], acquisition?: Acquisition) {
   const { actor, target, effects } = local;
   if (!actor) return {
-    why: 'Both visible pieces have support in this direction. One trial can distinguish which piece responds to the movement command.',
+    why: `${publicActionLabels[move.command.action_ref]} has a supported landing next to the pieces at ${local.scene.candidates.map(piece => position(piece.at)).join(' and ')}. Testing that direction can distinguish which piece receives the command.`,
     expected: 'One piece should shift by one cell while the other keeps its position.',
   };
   if (move.transfer) return {
     why: local.transferred
-      ? 'An earlier use of the matching control moved the active piece between the two patterned pads.'
-      : 'The active piece is on one of two matching pads. The matching control is a candidate for crossing the gap between them.',
+      ? `An earlier use of the matching control moved the active piece between the patterned pads. Repeating it can take the piece across the gap to ${position(move.landing!)}.`
+      : `The active piece is on one of two matching pads. This control matches the pair and is a candidate for reaching the other pad at ${position(move.landing!)}.`,
     expected: `Check whether the piece appears on the other pad at ${position(move.landing!)} and whether the passage layout stays fixed.`,
   };
   if (move.control !== null) {
     const edits = effects[move.control];
-    const matchingRegion = local.scene.supports.includes(local.scene.controls[move.control]!.color);
+    const selected = local.scene.controls[move.control]!;
+    const matchingRegion = local.scene.supports.includes(selected.color);
+    const at = position(center(selected.box));
     return edits?.length ? {
-      why: `The route needs a different support layout. An earlier test linked this control to ${pixelCount(edits.length)} of the passage, and the active piece can stay on its current cell.`,
-      expected: 'The measured part of the passage should switch layout while the two pieces stay in place.',
+      why: `An earlier click at ${at} changed ${pixelCount(edits.length)} near ${position(origin(editBounds(edits)))}. This route needs that change to continue, and the active piece can wait on its current support.`,
+      expected: 'Compare the measured passage region before and after the click while the two pieces stay in place.',
     } : {
-      why: matchingRegion ? 'This control shares a color with a passage region and its effect is still unknown. The active piece is on a different kind of support during the test.'
-        : 'Contact with a marker revealed this control. Its effect on the passage can be tested while the active piece stays on a different kind of support.',
+      why: matchingRegion ? `The ${colorName(selected.color, palette)} control at ${at} matches a passage region. The active piece has a different kind of support, so SIC can test the effect while it waits.`
+        : `Contact with a marker revealed the control at ${at}. Test its effect on the passage while the piece waits on its current support.`,
       expected: 'Check whether a distant part of the passage changes while the two pieces stay in place.',
     };
   }
   const destination = acquisition ? `the marker at ${position(acquisition.at)}`
     : `the other piece at ${position(target!.at)}`;
   const route = `The current measured route to ${destination} has ${stepsLeft} ${stepsLeft === 1 ? 'action' : 'actions'} left.`;
+  const next = position(move.landing!);
+  const support = move.floor === null ? 'visible' : colorName(move.floor, palette);
   return {
-    why: acquisition ? `The missing control shares the marker’s color. ${route}`
-      : `${route} The next position aligns with the support grid used to plan it.`,
+    why: acquisition ? `The route goes to a marker whose color has no matching control yet. The ${support} tile at ${next} is the next step toward it. ${route}`
+      : `The ${support} tile at ${next} supports the whole piece on the way to ${destination}. ${route}`,
     expected: acquisition && same(move.landing!, acquisition.at)
       ? `The piece should reach ${position(move.landing!)}. Check whether contact adds a matching control to the panel.`
       : `The piece should move to ${position(move.landing!)} and expose the support beneath its previous position.`,
@@ -119,31 +125,35 @@ function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
     };
     case 'button': {
       const destination = step.expectedTool && position(step.expectedTool);
+      const at = position(step.point);
       return {
         why: model.grip === 'held' && destination
-          ? `The passage plan uses the support with the tool at ${destination}. This control can move it toward that placement while the cursor waits.`
+          ? `The tool and support have already moved together. Clicking at ${at} can take the tool to ${destination} on the planned route while the cursor waits.`
           : step.approachesGrip
-            ? 'Of the observed movements, this one brings the tool’s opening closest to the handle.'
-            : 'The cursor can stay in place while this control tests how the tool moves and whether the support moves with it.',
+            ? `The movement measured for the control at ${at} brings the tool’s opening closest to the handle among the available movements.`
+            : `The cursor can stay on its current support. Clicking at ${at} tests where the tool moves and whether the support follows it.`,
         expected: destination ? `Check whether the tool reaches ${destination}, with the cursor still on its current cell.`
           : 'Compare the tool and support positions before and after the command while the cursor stays in place.',
       };
     }
-    case 'walk': return {
-      why: step.discoveryInk !== undefined ? 'The marked cell lies on a supported route. Reaching it can test whether the mark grants another control.'
-        : step.carried ? 'The placed support covers the next footprint across the gap.'
-          : 'The next cell has terrain that can support the cursor on the current route.',
-      expected: step.discoveryInk !== undefined ? `Check for a new matching control after the cursor reaches ${position(step.expectedActor)}.`
-        : `The cursor should move to ${position(step.expectedActor)} with the tool in the same position.`,
-    };
+    case 'walk': {
+      const landing = position(step.expectedActor);
+      return {
+        why: step.discoveryInk !== undefined ? `The supported route reaches the mark at ${landing}. Entering it can test whether it grants another control.`
+          : step.carried ? `The placed support covers the entire landing at ${landing}, giving the cursor a step across the gap.`
+            : `The measured terrain can support the entire cursor at ${landing}. It can advance while the tool stays put.`,
+        expected: step.discoveryInk !== undefined ? `Check for a new matching control after the cursor reaches ${landing}.`
+          : `The cursor should move to ${landing} with the tool in the same position.`,
+      };
+    }
     case 'portal': return {
       why: 'The cursor has reached one of two matching pads. The paired control provides a route to the other side.',
       expected: `Check whether the cursor appears on the other pad at ${position(step.expectedActor)} while the tool stays in place.`,
     };
     case 'switch': return {
-      why: step.measureCycle ? 'The cursor is on stable ground, where repeated uses can reveal the order of the support positions.'
-        : step.probe ? 'The cursor is on a stable cell. This command is still untested for this passage layout from this position.'
-          : 'A measured change of the terrain is part of the selected route, and the cursor has a foothold for the switch.',
+      why: step.measureCycle ? `The cursor’s position is stable during the switch at ${position(step.point)}. Repeated uses can reveal which support layouts follow each other.`
+        : step.probe ? `The switch at ${position(step.point)} is still untested from this position with the current passage layout. The cursor has stable support for the test.`
+          : `The planned way across uses the measured layout that follows a click at ${position(step.point)}. The cursor has a stable place to wait during that change.`,
       expected: step.expectedPhase === undefined ? 'Check what changes in the passage and whether the cursor keeps its footing throughout the return.'
         : `The passage should match measured layout ${step.expectedPhase + 1}, with the cursor remaining on its current cell.`,
     };
@@ -193,7 +203,7 @@ function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, remaining: num
   const target = position(origin(phaseFootprint(scene.terrain, scene.target)));
   const landing = position(origin(phaseFootprint(scene.terrain, step.next.cell)));
   if ('control' in step && step.probing) return {
-    why: 'The order of this support’s positions is still being measured. The cursor can wait on its current cell while the control is tested.',
+    why: `The support’s layout order is still being measured. The cursor can wait at ${landing} while SIC tests the control at ${position(center(scene.controls[step.control]!))}.`,
     expected: 'Check whether the terrain takes a new layout or returns to its starting layout, with the cursor still in place.',
   };
   if ('control' in step) return {
@@ -205,7 +215,7 @@ function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, remaining: num
     expected: `The cursor should land on the matching pad at ${landing} with the terrain in the same layout.`,
   };
   return {
-    why: `The measured route to ${target} has ${remaining} ${remaining === 1 ? 'action' : 'actions'} left. The current layout supports the next cell.`,
+    why: `The current layout supports the whole cursor at ${landing}. This is the next tile of the measured route to ${target}, with ${remaining} ${remaining === 1 ? 'action left' : 'actions left'} including this one.`,
     expected: `The cursor should land at ${landing} with the terrain in the same layout.`,
   };
 }
@@ -744,7 +754,7 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
           const measuredAt = step.control === null ? null : local.effectRefs?.[step.control];
           return { action: step.command, expected_after: step.landing,
             ...(pointBinding ? { point_binding: pointBinding } : step.control !== null && laterControl ? { point_binding: laterControl } : {}),
-            resolutionExplanation: { ...explainRouteStep(local, step, (path?.length ?? 1) - index, acquisition),
+            resolutionExplanation: { ...explainRouteStep(local, step, (path?.length ?? 1) - index, observation.palette ?? [], acquisition),
               evidence: measuredAt && !evidence.includes(measuredAt) ? [...evidence, measuredAt] : evidence } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
