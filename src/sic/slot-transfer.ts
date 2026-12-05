@@ -1,6 +1,7 @@
 import { measureSlotLayout, readSlotState, type SlotState } from '../logos-engine/v6-slot-substitution.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
@@ -93,7 +94,11 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       const pointBinding = address ? await ObservedInputDomain.makeLocusWitness(observation, rows, point(address), { reason: label, evidence }) : null;
       if (address && !pointBinding) return null;
       return { status: 'proposed', kind: slotTransferId, actions, local, move, needId: need.id,
-        steps: [{ action: move.command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}) }],
+        steps: [{ action: move.command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}),
+          ...(move.stage === 'submit_completed_sequence' ? { resolutionExplanation: {
+            why: 'The filled slots now match the visible reference. The command submits that arrangement for the game to check.',
+            expected: 'Check whether the game accepts the submitted sequence and advances the level.',
+          } } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -116,14 +121,24 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: matched === null ? 'submission_did_not_score'
         : matched ? 'slot_transfer_confirmed' : 'slot_transfer_contradicted' };
     },
-    record(before, after, _command, _first, second, proposal) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, _command, first, second, proposal) {
       const { local, move } = proposal;
+      let result: NativeRecordResult = { events: [] };
+      if (after.levels_completed > before.levels_completed && move.stage === 'submit_completed_sequence') {
+        const contents = readState(first, local.layout)?.[1];
+        const { slots, targets } = local.layout;
+        if (slots.length && contents?.length === targets.length && targets.every((value, index) => contents[index] === value)) {
+          result = { events: [],
+            reviewEvidence: `The sequence submitted to the game matched the reference in all ${slots.length} visible slots.`,
+            resolutionCompletion: { frameIndex: null, bounds: encloseReturnRegions(slots[0]!, slots.slice(1)) } };
+        }
+      }
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return result;
       const matched = !!move.expected && sameState(move.expected, readState(second, local.layout));
       const confirmed = matched ? [...new Set([...(local.confirmed ?? []), witness(move)])] : local.confirmed;
       state = { ...local, evidence: [local.evidence[0]!, ...local.evidence.slice(-2).filter(ref => ref !== local.evidence[0]), after.observation_ref],
         stopped: !matched, ...(confirmed ? { confirmed } : {}) };
-      return { events: [] };
+      return result;
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

@@ -1800,7 +1800,7 @@ export class NativeV6Runtime implements NativeV6Backend {
         recordedEffects.set(transition.after.observation_ref, record.reviewEvidence);
         const completion = record.resolutionCompletion;
         if (completion && transition.after.levels_completed > transition.before.levels_completed
-          && transition.second.frame_packet[completion.frameIndex]) {
+          && (completion.frameIndex === null || transition.second.frame_packet[completion.frameIndex])) {
           resolutionCompletions.set(transition.after.observation_ref, completion);
         }
       }
