@@ -30,7 +30,7 @@ import { addressedCommandLabel } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
 import { repeatedInputTargets } from './repeated-input-targets.ts';
-import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, observedTravelActor, observeTravel,
+import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, travelSquare, observedTravelActor, observeTravel,
   readTravelGrid, type MarkContact, type ObservedTravel } from './observed-travel-frontier.ts';
 import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn,
   describeCoveragePullRefutation, hasObservedCoverage,
@@ -41,7 +41,7 @@ import { choosePushAccess, explainPushAccessStep, matchesPushAccess, observePush
   type PushAccessBinding, type PushAccessKnowledge, type PushAccessMemory, type PushAccessPlan } from './observed-push-access.ts';
 import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesPullCircuitDeadlock, witnessedPullCircuitReturn,
   type PullCircuitBinding, type PullCircuitPlan, type PullKnowledge } from './observed-pull-circuits.ts';
-import { describeCoveragePullReturn, describePullCircuitReturn, explainCoveragePullStep, explainPullCircuitStep,
+import { describeCoveragePullReturn, describePullCircuitReturn, explainCoverageMovementStep, explainPullCircuitStep,
   observePullCircuitCompletion, observePullCircuitInteraction } from './pull-circuit-explanation.ts';
 import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
   fieldResourceRestored, observeFieldCarry, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
@@ -1374,7 +1374,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           : mechanism ? `This route leads to the known footing at ${panelPosition(walkTarget)} where the control can affect the nearby mechanism.`
             : approach ? `The marker at ${panelPosition(walkTarget)} matches the available panel control. Take this route to test the control while the piece covers that marker.`
               : `The route leads to the visible object at ${panelPosition(walkTarget)}. Reaching it lets SIC test what contact changes.`);
-      const steps = series ? series.map(step => ({ action: step.command, expected_after: step.to }))
+      const travelExplanation = frontier === travelFrontier && travel && 'explanation' in travel ? travel.explanation : undefined;
+      const steps = series ? series.map(step => ({ action: step.command, expected_after: step.to, ...(travelExplanation && local.travel ? {
+        resolutionExplanation: { why: travelExplanation.why,
+          expected: `Check the controlled piece at ${travelSquare(local.travel.grid, [step.to[0], step.to[1]])} before continuing toward the mark.`, evidence: proof },
+      } : {}) }))
         : walk ? walk.route.map(step => ({ action: step.command, expected_after: step.to, ...(walkPurpose ? {
           resolutionExplanation: { why: walkPurpose, expected: `Check the piece at ${panelPosition(step.to)} and watch for any change to the visible controls.`, evidence: proof },
         } : {}) }))
@@ -1382,8 +1386,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           resolutionExplanation: explainExchangeSeriesStep(exchangeSeries, index, proof) }))
         : (pushSeries ?? pullSeries?.steps ?? contactSeries?.steps)?.map((step, index) => ({
           action: step.command, expected_after: visibleCellBox(step.after.actor),
-          ...(pullSeries && selectedCoverage && local.travel ? {
-            resolutionExplanation: explainCoveragePullStep(pullSeries, index, selectedCoverage.marks, local.travel.grid, proof),
+          ...((pushSeries || pullSeries) && selectedCoverage && local.travel ? {
+            resolutionExplanation: explainCoverageMovementStep((pushSeries ?? pullSeries!.steps), selectedCoverage.motion, index,
+              selectedCoverage.marks, local.travel.grid, proof),
           } : {}),
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
@@ -1410,6 +1415,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: 'Each of the ' + selectedCoverage.marks.length + ' pressure marks is occupied by a movable piece. SIC can follow the route toward the visible exit and check whether that arrangement is sufficient.',
         expected: 'Check the next position of the controlled piece and whether the pressure marks remain occupied.',
       } : undefined;
+      const placementExplanation = selectedCoverage && !selectedCoverage.covered && !selectedCoverage.verifyBarrier ? {
+        why: `The placement plan uses the measured ${selectedCoverage.motion} effect to cover all ${selectedCoverage.marks.length} visible controls.`,
+        expected: 'Check where the controlled piece and the other pieces end up and which controls are now held.',
+        evidence: proof,
+      } : undefined;
       const panelExplanation = contextualCommand === frontier.action && (comparison ? {
         why: `The piece is on the matching marker at ${panelPosition(comparison.marker)}. Testing the panel control here checks whether the marker determines where the piece lands.`,
         expected: comparison.peer ? `Check whether the piece reaches the projected landing at ${panelPosition(comparison.peer)}.`
@@ -1432,7 +1442,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       } : undefined);
       const resolutionExplanation = selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
         : coverageExplanation ?? (panelExplanation ? { ...panelExplanation, evidence: proof }
-          : probeExplanation ? { ...probeExplanation, evidence: proof } : comparisonExplanation);
+          : probeExplanation ? { ...probeExplanation, evidence: proof }
+            : travelExplanation ? { ...travelExplanation, evidence: proof } : placementExplanation ?? comparisonExplanation);
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;

@@ -33,21 +33,21 @@ function changes(field: Field, before: Pose, after: Pose) {
   };
 }
 
-export function explainCoveragePullStep(series: CoveragePullSeries, index: number, marks: string[],
+export function explainCoverageMovementStep(steps: readonly CoverageMovementStep[], motion: 'push' | 'pull', index: number, marks: string[],
   grid: PullCircuitPlan['roles']['grid'], evidence: string[]) {
-  const step = series.steps[index]!, prior = step.before.arrangement.split(';'), returned = step.after.arrangement.split(';');
+  const step = steps[index]!, prior = step.before.arrangement.split(';'), returned = step.after.arrangement.split(';');
   const gained = marks.filter(mark => returned.includes(mark) && !prior.includes(mark));
-  const pulls = step.before.arrangement !== step.after.arrangement;
-  const futurePull = series.steps.slice(index + 1).some(next => next.before.arrangement !== next.after.arrangement);
+  const moved = returned.find(cell => !prior.includes(cell)), origin = prior.find(cell => !returned.includes(cell));
+  const future = steps.slice(index + 1).find(next => next.before.arrangement !== next.after.arrangement);
   let purpose = 'Approach the next position in the placement route';
-  let why = futurePull ? 'This walk puts the controlled piece in position for the next pull in the route.'
-    : 'The previous tests establish this part of the walking route while the movable pieces stay where they are.';
+  let why = future ? `This walk prepares the next ${motion} from ${square(future.before.actor, grid)}.`
+    : `The route uses ${square(step.after.actor, grid)} while the placed pieces hold their positions.`;
   if (gained.length) {
     purpose = 'Leave a piece on a marked control';
-    why = 'A movable piece can hold the mark after the controlled piece moves away. This pull puts a piece onto a control the route needs.';
-  } else if (pulls) {
-    purpose = 'Pull a piece toward its placement';
-    why = 'Earlier movement showed that the piece behind the actor follows it into the square it leaves. This route uses that effect to move a piece toward the marked controls.';
+    why = `This ${motion} places a piece on the control at ${square(gained[0]!, grid)}. It can hold the control when the moving piece leaves.`;
+  } else if (moved && origin) {
+    purpose = motion === 'pull' ? 'Pull a piece toward its placement' : 'Push a piece toward its placement';
+    why = `The measured ${motion} repositions the piece from ${square(origin, grid)} to ${square(moved, grid)} for a later placement on the marks.`;
   }
   const current = marks.filter(mark => returned.includes(mark)).length;
   return { purpose, why, expected: `The controlled piece should reach ${square(step.after.actor, grid)}. ${current} of the ${marks.length} marked controls should hold a movable piece.`,

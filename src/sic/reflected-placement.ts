@@ -222,7 +222,7 @@ function countProjectedCoverage(world: World) {
 
 function explainSingleReflection(before: World, expected: World | null, strategy: Strategy) {
   if (strategy === 'select_reflected_contributor') return {
-    why: 'The cover plan needs a different piece or the mirror to move. This command tests which contributor becomes selected.',
+    why: 'The cover plan needs another piece or the line of reflection to move. This command tests which one becomes selected.',
     expected: 'Compare the selection marker and check that the other positions stay fixed.',
   };
   if (!expected) return {
@@ -231,12 +231,13 @@ function explainSingleReflection(before: World, expected: World | null, strategy
   };
   const covered = countProjectedCoverage(expected), total = expected.targets.size;
   const setup = expected.axis !== before.axis
-    ? `The cover plan moves the mirror from ${before.dim === 0 ? 'column' : 'row'} ${before.axis + 1} to ${expected.axis + 1} on this step.`
+    ? `The cover plan moves the line of reflection from ${before.dim === 0 ? 'column' : 'row'} ${before.axis + 1} to ${expected.axis + 1} on this step.`
     : 'The cover plan moves this piece so its reflected copy can reach marked cells.';
   const previous = countProjectedCoverage(before);
   return {
     why: setup + (covered === previous ? ' This step keeps the current coverage while setting up the remaining moves.'
-      : ` The projected coverage changes from ${previous} to ${covered} of ${total} marked cells.`),
+      : covered < previous ? ` Coverage temporarily goes from ${previous} to ${covered} of ${total} marked cells while the piece and its reflection approach the planned alignment.`
+        : ` The projected coverage changes from ${previous} to ${covered} of ${total} marked cells.`),
     expected: `Compare the returned piece and reflection positions. This step projects coverage of ${covered} of ${total} marked cells.`,
   };
 }
@@ -295,14 +296,14 @@ function orthogonalProposal(family: string, local: OrthogonalState, ref: string,
       ? offset > 0 ? 'right' : 'left' : offset > 0 ? 'down' : 'up'}`,
   ] : []);
   const desiredPosition = desired === 'piece' ? `shift the piece ${shifts.join(' and ')} from its current position`
-    : `move the ${desired === 0 ? 'vertical mirror to column' : 'horizontal mirror to row'} ${layout.axes[desired] + 1}`;
+    : `move the ${desired === 0 ? 'vertical line of reflection to column' : 'horizontal line of reflection to row'} ${layout.axes[desired] + 1}`;
   const steps = actions.map((item, i) => {
     const prediction = predictions[i];
     const covered = prediction ? countProjectedOrthogonalCoverage(prediction) : null;
     return { action: item, expected_after: prediction ?? null,
       resolutionExplanation: {
         why: `The arrangement that covers all ${target} marked cells needs SIC to ${desiredPosition}.`,
-        expected: covered === null ? 'Check which piece or mirror receives the selection marker while the arrangement stays in place.'
+        expected: covered === null ? 'Check whether a piece or a line of reflection receives the selection marker while the arrangement stays in place.'
           : `Compare the new positions of the reflected copies. The model projects coverage of ${covered} of ${target} marked cells at this step.`,
       },
     };
