@@ -2,6 +2,7 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
+import { cropCompletionWitness } from './completion-evidence.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
@@ -55,7 +56,7 @@ type Landmark = { readonly priority: number; readonly step: ResolutionStep; read
   readonly measured?: readonly string[] };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>;
-  readonly recordedEffects: Map<number, string>; };
+  readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof'] }>; };
 
 export function recordedExplorationOutcome(reason: string | null | undefined): string | null {
   switch (reason) {
@@ -372,12 +373,16 @@ export class ResolutionHistory {
     level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true, measured });
   }
 
-  recordEffects(sessionId: string, returns: readonly RecordedResolutionReturn[]): void {
+  recordEffects(sessionId: string, returns: readonly RecordedResolutionReturn[], animation?: {
+    readonly action: number; readonly before: NativeRows; readonly frames: readonly NativeRows[];
+  }): void {
     if (sessionId !== this.session) return;
-    for (const { level, action, effect } of returns) {
+    for (const { level, action, effect, completion } of returns) {
       const current = this.levels.get(level);
       if (current?.actionsByNumber.has(action) && !current.recordedEffects.has(action)) {
-        current.recordedEffects.set(action, effect);
+        const proof = completion && current.completedAt === action && animation?.action === action
+          ? cropCompletionWitness(completion, animation.before, animation.frames) : undefined;
+        current.recordedEffects.set(action, { text: effect, ...(proof ? { proof: { action, ...proof } } : {}) });
       }
     }
   }
@@ -389,11 +394,12 @@ export class ResolutionHistory {
         const recovery = record.recoveries.get(step.action);
         const effect = record.recordedEffects.get(step.action);
         if (!effect) return { priority, step: recovery ? { ...step, recovery } : step };
-        const texts = [...(measured ?? []), effect].map(explanationText);
+        const texts = [...(measured ?? []), effect.text].map(explanationText);
         const unique = [...new Map(texts.map(value => [value.toLowerCase().replace(/[.!?]+$/, ''), value])).values()];
         if (step.completed) unique.push('The game recorded another completed level.');
         return { priority: Math.max(priority, 82), step: { ...step,
           ...(recovery ? { recovery } : {}),
+          ...(effect.proof ? { proof: effect.proof } : {}),
           recordedEffect: true as const,
           result: unique.map(value => /[.!?]$/.test(value) ? value : value + '.').join(' '),
         } };
