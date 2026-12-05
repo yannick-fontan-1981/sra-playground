@@ -37,7 +37,7 @@ export function createResolutionAudit() {
     const seed = { sessionId: session, sequence, command: action.id, fromLevel: before.level, toLevel: next.level, frameCount: Math.max(1, next.frames.length),
       ...(restart ? { restart } : {}),
       ...(detailed && native ? { decision: captureDecisionSprites(native, before.frame, boundary ? null : next.frame) } : {}) };
-    const receipt = observeDirectionalReturn(seed, before.frame, next.frame, boundary, detailed ? previous : undefined);
+    const receipt = observeDirectionalReturn(seed, before.frame, next.frame, boundary, detailed ? previous : undefined, { before, after: next });
     if (detailed) previous = receipt;
     const discoveries = detailed && !boundary && native?.frameContact && next.palette ? measureContactDiscoveries(before.frame, next.frame,
       next.frames, next.palette, next.availableActionIds.map(id => 'ACTION' + id), native.frameContact) : null;
@@ -82,7 +82,7 @@ export function createResolutionAudit() {
       expected: capped(phase?.expected), evidence: phase?.evidence?.length ?? 0,
       experimentVerdict: outcome?.experimentVerdict ?? null,
       changedPlanAfter: phase?.revision?.action ?? null, completionWitness: !!completionEvidence,
-      displayedAlternatives: phase?.alternatives?.length ?? 0,
+      displayedAlternatives: phase?.alternatives?.length ?? 0, publicResponse: Boolean(phase?.publicResponse),
       measured: !!outcome?.observed || !!receipt.translation || !!receipt.stationary || !!completionEvidence,
       proof: !!phase?.proof, detailed };
     const rows = actions.get(before.level) ?? [];
