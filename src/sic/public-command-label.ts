@@ -5,3 +5,8 @@ export function observedCommandLabel(key: string): string | undefined {
   const [input] = key.split(':', 1);
   return input ? publicActionLabels[input] : undefined;
 }
+
+export function addressedCommandLabel(key: string): string | undefined {
+  const click = /^ACTION6:(\d+),(\d+)$/.exec(key);
+  return click ? `Click at (${click[1]}, ${click[2]})` : observedCommandLabel(key);
+}

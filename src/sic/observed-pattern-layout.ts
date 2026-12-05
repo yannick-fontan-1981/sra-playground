@@ -35,11 +35,30 @@ const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2
 const size = ([l, t, r, b]: NativeBox): NativePoint => [r - l + 1, b - t + 1];
 const same = ([x, y]: NativePoint, [u, v]: NativePoint) => x === u && y === v;
 const key = ([x, y]: NativePoint) => `${x},${y}`;
+const namedCell = ([column, row]: NativePoint) => `row ${row + 1}, column ${column + 1}`;
 const direction = /^ACTION[1-4]$/;
 const goalSatisfied = (scene: Scene, pieces: Piece[]) => pieces.length === scene.preview.length
   && pieces.every(piece => !!scene.goals[piece.color] && same(piece.cell, scene.goals[piece.color]!));
 const cellBox = (grid: Grid, [c, r]: NativePoint): NativeBox =>
   [grid.xs[c]!, grid.ys[r]!, grid.xs[c + 1]! - 1, grid.ys[r + 1]! - 1];
+
+function previewStepExplanation(intent: PatternStep['intent'], piece: Piece, goal: NativePoint,
+  move: PatternStep['move'], covered?: Piece) {
+  const destination = namedCell(goal);
+  const why = {
+    align: `The piece matches the example's color at ${destination}. The measured controls give it a route of ${move.length} ${move.length === 1 ? 'step' : 'steps'} there.`,
+    park: `The piece is surplus to the example. The measured route lets SIC put it at ${destination} so a matching piece can later cover it.`,
+    uncover: `A color required by the example is missing from the visible pieces. Moving this top piece toward ${destination} can reveal what is underneath.`,
+    clear: `This piece occupies a position needed by the example. It can be moved toward the free cell at ${destination} to make that position available.`,
+  }[intent];
+  return {
+    why: piece.selected ? why : `${why} The piece needs to be selected before a direction can move it.`,
+    expected: !piece.selected ? `The selection mark should move to the piece at ${namedCell(piece.cell)}. The pieces should stay in place.`
+      : covered ? `Check which color is visible when both pieces occupy ${namedCell(move.step)}.`
+      : intent === 'uncover' ? `Check that the top piece reaches ${namedCell(move.step)} and look for a piece at its former position.`
+      : `The selected piece should reach ${namedCell(move.step)} while the unrelated pieces keep their positions.`,
+  };
+}
 
 function runStarts(values: readonly number[], offset: number): number[] {
   return [...values.flatMap((value, index) => index === 0 || value !== values[index - 1] ? [offset + index] : []), offset + values.length];
@@ -318,7 +337,8 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = `preview-layout:${need.id}`;
     return { status: 'proposed', kind: observedPatternLayoutId, actions, stack, pieces, choice, destination, refs: evidence, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-      steps: [{ action, ...(point ? { point_binding: point } : {}), expected_after: destination }],
+      steps: [{ action, ...(point ? { point_binding: point } : {}), expected_after: destination,
+        resolutionExplanation: previewStepExplanation(intent, piece, choice.goal, move, covered) }],
       sicSituationCard: { strategy, need: 'Match the visible pieces to the example', situation: label,
         mode: intent === 'uncover' ? 'exploration' : piece.selected ? 'solving' : 'assimilation', evidence, agenda: [], focus,
         destination: cellBox(grid, choice.goal), example: goals.find(sample => same(sample.cell, choice.goal))?.box ?? null,
@@ -405,7 +425,8 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedPatternLayoutId, actions, scene, piece, destination, refs: evidence, needId: need.id,
         ...(piece.selected && covered ? { covered } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: destination }],
+        steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: destination,
+          resolutionExplanation: previewStepExplanation(scene.goals[piece.color] ? 'align' : 'park', piece, target, move, covered) }],
         sicSituationCard: { strategy, need: 'Match the arrangement shown in the example', situation: label,
           mode: piece.selected ? covered ? 'exploration' : 'solving' : 'assimilation', evidence, agenda: [], focus,
           destination: cellBox(scene.grid, target), example: scene.preview.find(sample => sample.color === piece.color)?.box ?? null,
@@ -424,16 +445,24 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const matched = before.level_epoch === after.level_epoch && !!(isStack(proposal) ? confirmedStack(proposal, second) : confirmed(proposal, second));
-      return { matched, seal_prefix: true, reason: matched ? 'observed_selection_or_step' : 'preview_placement_prediction_contradicted' };
+      const piece = isStack(proposal) ? proposal.choice.piece : proposal.piece;
+      return { matched, seal_prefix: true, reason: matched ? 'observed_selection_or_step' : 'preview_placement_prediction_contradicted',
+        ...(matched ? { observed: proposal.destination
+          ? `The selected piece reached ${namedCell(proposal.destination)}.`
+          : `The selection mark appeared on the piece at ${namedCell(piece.cell)}.` } : {}) };
     },
     record(before, after, _action, _first, second, proposal, _index, frames) {
       if (isStack(proposal)) {
         if (after.levels_completed > before.levels_completed) {
-          if (witness && frames.some(frame => {
+          const matchedFrame = witness ? frames.findIndex(frame => {
             const pieces = readTopPieces(frame, proposal.stack.grid);
             return pieces?.length === proposal.stack.goals.length && proposal.stack.goals.every(goal =>
               pieces.some(piece => piece.color === goal.color && same(piece.cell, goal.cell)));
-          })) witness = { ...witness, epoch: after.level_epoch, score: after.levels_completed, refs: [...proposal.refs.slice(-3), after.observation_ref] };
+          }) : -1;
+          if (witness && matchedFrame >= 0) {
+            witness = { ...witness, epoch: after.level_epoch, score: after.levels_completed, refs: [...proposal.refs.slice(-3), after.observation_ref] };
+            return { events: [], reviewEvidence: `Animation frame ${matchedFrame + 1} shows all ${proposal.stack.goals.length} visible pieces in the colors and cells shown by the example.` };
+          }
           return { events: [] };
         }
         const pieces = before.level_epoch === after.level_epoch ? confirmedStack(proposal, second) : null;
@@ -443,12 +472,14 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
         return { events: [], ...(result?.exposed ? { reviewEvidence: 'Moving the top piece revealed another piece on its previous cell.' } : {}) };
       }
       if (after.levels_completed > before.levels_completed) {
-        if (witness && frames.some(frame => {
+        const matchedFrame = witness ? frames.findIndex(frame => {
           const observed = readPieces(frame, proposal.scene.grid);
           return observed && goalSatisfied(proposal.scene, observed);
-        })) {
+        }) : -1;
+        if (witness && matchedFrame >= 0) {
           witness = { ...witness, epoch: after.level_epoch, score: after.levels_completed,
             refs: [...proposal.refs.slice(-3), after.observation_ref] };
+          return { events: [], reviewEvidence: `Animation frame ${matchedFrame + 1} shows all ${proposal.scene.preview.length} visible pieces in the colors and cells shown by the example.` };
         }
         return { events: [] };
       }

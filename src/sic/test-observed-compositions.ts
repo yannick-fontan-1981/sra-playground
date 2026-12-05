@@ -12,6 +12,7 @@ import type {
 } from '../logos-engine/v6-native-types.ts';
 import { composeRewrites, effectSite, learnRewrites, observedRewrite, recordCompositionCoverage, type CompositionCoverage, type Rewrite } from './rewrite-composition.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
+import { addressedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { actionRelation, type Step } from './composition-context.ts';
 import {learnOperands,newOperandMemory,operandMatches,operandPlan,type OperandMemory,type OperandPlan} from './operand-composition.ts';
@@ -88,7 +89,10 @@ function orderedBefore(a: number[], b: number[]) {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! < b[i]!;
   return false;
 }
-export function chooseSequence(history: Step[], current: string, inputs: readonly NativeCommand[]) {
+type RankedInput = { command: NativeCommand; score: number[] };
+
+export function chooseSequence(history: Step[], current: string, inputs: readonly NativeCommand[],
+  reportChoice?: (chosen: RankedInput, alternative: RankedInput | undefined, depth: number) => void) {
   const previous = history.at(-1),
     symbols = history.map((s) => s.key.split(':')[0]!);
   const contexts = new Map<string, number>();
@@ -102,7 +106,7 @@ export function chooseSequence(history: Step[], current: string, inputs: readonl
       contexts.set(k, (contexts.get(k) ?? 0) + 1);
     }
   }
-  let best: { command: NativeCommand; score: number[] } | undefined;
+  let best: RankedInput | undefined, alternative: RankedInput | undefined;
   for (const command of inputs) {
     const key = observedCommandKey(command),
       op = command.action_ref;
@@ -116,14 +120,38 @@ export function chooseSequence(history: Step[], current: string, inputs: readonl
       count(history, (s) => s.key === key),
       -rank
     );
-    if (!best || orderedBefore(score, best.score)) best = { command, score };
+    if (!best || orderedBefore(score, best.score)) {
+      if (reportChoice) alternative = best;
+      best = { command, score };
+    } else if (reportChoice && (!alternative || orderedBefore(score, alternative.score))) alternative = { command, score };
   }
+  if (reportChoice && best) reportChoice(best, alternative, depth);
   return best?.command;
+}
+
+function explainSequence(chosen: RankedInput, alternative: RankedInput | undefined, depth: number) {
+  const command = addressedCommandLabel(observedCommandKey(chosen.command));
+  const other = alternative && addressedCommandLabel(observedCommandKey(alternative.command));
+  if (!command || alternative && !other) return undefined;
+  const difference = alternative ? chosen.score.findIndex((score, index) => score !== alternative.score[index]) : -1;
+  const why = !alternative ? `${command} is the only command admitted for this comparison.`
+    : difference === 0 ? `${command} is untried on this board. SIC has already seen a return for ${other} here.`
+    : difference === 1 ? `${command} has been tried less often than ${other} on this board.`
+    : difference >= 2 && difference <= depth + 1
+      ? `After the same preceding ${difference === 2 ? 'command' : `${difference - 1} commands`}, SIC has fewer returns for ${command} than for ${other}.`
+    : difference === depth + 2 || difference === depth + 3
+      ? `The comparison on this board is tied. SIC has fewer recorded uses of ${command} than of ${other} across its recent tests.`
+    : difference === depth + 4
+      ? `The observed counts are tied. The strategy's default preference for continuing this kind of sequence favors ${command} over ${other}.`
+      : `${command} and ${other} are tied on the tested criteria. SIC uses the first available choice in its order.`;
+  return { purpose: `Test the next effect of ${command}`, why,
+    expected: 'Compare the visible pieces and controls with their state after the preceding command.', mode: 'measurement' };
 }
 function relationTrial(state: State, observation: NativeObservation, inputs: readonly NativeCommand[]) {
   const ops = new Map(inputs.map((command) => [command.action_ref, command]));
   const candidates = observation.entities;
   let best: { command: NativeCommand; goal: Goal; score: number[]; evidence: string } | undefined;
+  let alternative: number[] | undefined;
   for (const motion of state.motions) {
     const actor = candidates.find((e) => !e.identity_ambiguous && e.signature === motion.actor);
     const command = ops.get(motion.op);
@@ -145,17 +173,27 @@ function relationTrial(state: State, observation: NativeObservation, inputs: rea
       const pair = actor.signature + '>' + at(target);
       const continued = state.active?.pair === pair && distance < state.active.gap;
       const score = [continued ? 0 : 1, state.tests[pair] ?? 0, Number(known.length > 0), next, distance];
-      if (!best || orderedBefore(score, best.score))
+      if (!best || orderedBefore(score, best.score)) {
+        alternative = best?.score;
         best = {
           command,
           score,
           goal: { pair, actor: actor.signature, target: at(target), gap: distance },
           evidence: motion.evidence,
         };
+      } else if (!alternative || orderedBefore(score, alternative)) alternative = score;
     }
   }
-  return best;
+  return best && { ...best, priority: alternative ? best.score.findIndex((score, index) => score !== alternative![index]) : null };
 }
+
+const relationReasons = [
+  'This pair was already getting closer, so SIC continues that test.',
+  'This pair has had fewer trials than the next candidate.',
+  'This command is untried on the current board.',
+  'This movement predicts the smallest remaining gap among candidates with the same trial history.',
+  'The candidates predict the same final gap. This pair starts closer together.',
+] as const;
 
 export function createCompositionTrials(): NativeFamily<Offer> {
   let state = initial();
@@ -194,7 +232,9 @@ export function createCompositionTrials(): NativeFamily<Offer> {
       if (group !== cycleGroup && group !== exhaustedGroup && !follow && !returning) return null;
       // The input domain decides which unaddressed controls can be composed.
       // An advertised command with no admitted input can have a recovery effect.
-      const sequence = chooseSequence(history, scene(observation), inputs);
+      let sequenceChoice: Parameters<typeof explainSequence> | undefined;
+      const sequence = chooseSequence(history, scene(observation), inputs,
+        (...choice) => { sequenceChoice = choice; });
       let program=state.pendingProgram;
       if(program&&!readyStep(program.steps[program.index]!,rows))program=undefined;
       if(follow&&!program&&!continuing)return null;
@@ -239,6 +279,20 @@ export function createCompositionTrials(): NativeFamily<Offer> {
         : goal
         ? 'Test whether an observed movement brings two visible components together'
         : 'Test an underexplored continuation of the observed action sequence';
+      const explanation = operand ? {
+        why: 'This site matches the conditions for a previously observed change. The other sites already have a result that this step needs to preserve.',
+        expected: operand.steps[operand.index]!.at
+          ? 'Check that the piece reaches the required position and the earlier changes remain visible.'
+          : 'Check that the new site changes in the measured way and that the earlier sites stay as they are.',
+      } : program ? {
+        why: 'The current board contains the conditions seen before this recorded change. The change can prepare the next operation in the sequence.',
+        expected: 'Check whether the cells used in the earlier observation change in the same way.',
+      } : relational ? {
+        why: `An earlier return suggests this movement could reduce the gap from ${relational.goal.gap} to ${relational.score[3]} board pixels. ${relational.priority === null
+          ? 'It is the only candidate projected to bring two pieces closer.' : relationReasons[relational.priority] ?? 'The candidates tie, so SIC keeps the first in its order.'}`,
+        expected: 'Check that the same two pieces are closer in the returned board.',
+        evidence: [relational.evidence],
+      } : sequenceChoice ? explainSequence(...sequenceChoice) : undefined;
       const parent = 'G_official_completion',
         ref = observation.observation_ref;
       const question = {
@@ -275,7 +329,8 @@ export function createCompositionTrials(): NativeFamily<Offer> {
         needId: need.id,
         steps: [{ action: command, expected_after: operand?{target:operand.target,
           target_value:operand.steps[operand.index]!.at?operand.before:operand.after,...(operand.steps[operand.index]!.at?{actor_position:operand.steps[operand.index]!.at}:{}),
-          preserved_sites:operand.kept,preserved_value:operand.after}:program?{observed_changes:program.steps[program.index]!.changes}:null, ...(witness ? { point_binding: witness } : {}) }],
+          preserved_sites:operand.kept,preserved_value:operand.after}:program?{observed_changes:program.steps[program.index]!.changes}:null,
+          ...(witness ? { point_binding: witness } : {}), ...(explanation ? { resolutionExplanation: explanation } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: {
           strategy: 'test_composition',
@@ -317,19 +372,24 @@ export function createCompositionTrials(): NativeFamily<Offer> {
       const won = a.levels_completed > b.levels_completed;
       const actor = p.goal && a.entities.find((e) => !e.identity_ambiguous && e.signature === p.goal!.actor);
       const target = p.goal && a.entities.find((e) => at(e) === p.goal!.target);
+      const actualGap = actor && target ? gap(actor.bbox, target.bbox) : undefined;
       const matched = won
         ? true
         : p.fieldForecast ? fieldMatches(p.fieldForecast,first,second)
         : p.operand ? operandMatches(p.operand,a,second)
         : p.program ? observedRewrite(p.program.steps[p.program.index]!,first,second)
         : p.goal
-          ? actor && target
-            ? gap(actor.bbox, target.bbox) < p.goal.gap
-            : null
+          ? actualGap !== undefined ? actualGap < p.goal.gap : null
           : null;
+      const observed = p.goal && !won && a.level_epoch === b.level_epoch && a.state === b.state
+        ? actualGap === undefined ? 'SIC could not track both chosen pieces closely enough to compare the distance.'
+          : actualGap === p.goal.gap ? `The gap between the chosen pieces stayed at ${actualGap} board pixels.`
+          : `The gap between the chosen pieces ${actualGap < p.goal.gap ? 'shrunk' : 'grew'} from ${p.goal.gap} to ${actualGap} board pixels.`
+        : undefined;
       return {
         matched,
         seal_prefix: true,
+        ...(observed ? { observed } : {}),
         reason: won
           ? 'official_boundary'
           : p.fieldForecast ? (matched?'joint_field_relations_confirmed':'joint_field_relations_refuted')
