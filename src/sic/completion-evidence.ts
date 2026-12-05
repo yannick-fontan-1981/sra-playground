@@ -1,8 +1,9 @@
-import type { NativeAnimationWitness, NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import type { NativeAnimationWitness, NativeBox, NativeCommand, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn, encloseReturnRegions, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { unchangedOutside } from './plan-step.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export interface CompletionEvidence {
   readonly observation: string;
@@ -56,6 +57,7 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
   if (!proof) return undefined;
   return {
     ...proof, label: 'Completion animation',
+    ...(witness.effectOnly ? { caption: 'Visible reaction before the level changed' } : {}),
     beforeLabel: beforeFrameIndex === undefined ? 'Before the winning action' : 'Animation frame ' + (beforeFrameIndex + 1) + ' from the winning action',
     afterLabel: 'Animation frame ' + (frameIndex + 1) + ' from the winning action',
   };
@@ -145,15 +147,51 @@ function observeAddedShape(before: NativeRows, frames: readonly NativeRows[], li
   if (!shape?.later || shape.positions.size === moving[1]?.positions.size) return;
   const position = ({ bounds: [x, y] }: ObservedPlacement) => `column ${x + 1}, row ${y + 1}`;
   return {
-    resolutionCompletion: { frameIndex: shape.later.frameIndex, beforeFrameIndex: shape.first.frameIndex,
+    resolutionCompletion: { frameIndex: shape.later.frameIndex, beforeFrameIndex: shape.first.frameIndex, effectOnly: true as const,
       bounds: encloseReturnRegions(shape.first.bounds, clicked ? [shape.later.bounds, clicked] : [shape.later.bounds]) },
     reviewEvidence: `An added shape appears at ${position(shape.first)} and is then visible at ${position(shape.later)} with the same outline and color. The exact winning condition remains open.`,
   };
 }
 
+function observeRepeatedLocalRecolor(before: NativeRows, frames: readonly NativeRows[], limit: number,
+  [x, y]: NativePoint, palette: readonly string[]) {
+  const maximumArea = before.length * before[0]!.length / 8;
+  const found = new Map<string, ObservedPlacement & { count: number; pixels: number; oldInk: number; newInk: number }>();
+  for (let frameIndex = 0; frameIndex < limit; frameIndex++) {
+    const frame = frames[frameIndex]!;
+    const near = measureChangedRegions(before, frame).regions.filter(({ box: [l, t, r, b], pixels }) =>
+      pixels >= 4 && pixels <= maximumArea && pixels === (r - l + 1) * (b - t + 1)
+      && x >= l - 3 && x <= r + 3 && y >= t - 3 && y <= b + 3);
+    const patch = near[0];
+    if (!patch || patch.pixels <= (near[1]?.pixels ?? 0)) continue;
+    const old = cropReturn(before, patch.box, 1), current = cropReturn(frame, patch.box, 1);
+    const oldInk = old[0]![0]!, newInk = current[0]![0]!;
+    if (!old.every(row => row.every(ink => ink === oldInk)) || !current.every(row => row.every(ink => ink === newInk))) continue;
+    const signature = JSON.stringify([patch.box, oldInk, newInk]);
+    const previous = found.get(signature);
+    if (previous) previous.count++;
+    else found.set(signature, { bounds: patch.box, frameIndex, count: 1, pixels: patch.pixels, oldInk, newInk });
+  }
+  const stable = [...found.values()].filter(patch => patch.count >= 2)
+    .sort((a, b) => b.count - a.count || b.pixels - a.pixels);
+  const patch = stable[0];
+  if (!patch || (patch.count === stable[1]?.count && patch.pixels === stable[1]?.pixels)) return;
+  const { bounds, frameIndex, oldInk, newInk } = patch;
+  const oldColor = colorName(oldInk, palette), newColor = colorName(newInk, palette);
+  const [from, to] = oldColor === newColor ? [`${oldColor} (color ${oldInk})`, `${newColor} (color ${newInk})`] : [oldColor, newColor];
+  const [left, top, right, bottom] = bounds;
+  return {
+    resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(bounds, [[x, y, x, y]]), effectOnly: true as const },
+    reviewEvidence: `A ${right - left + 1} by ${bottom - top + 1} pixel patch near the click changed from ${from} to ${to}. The new color is visible in multiple frames before the level advances. The exact winning condition remains open.`,
+  };
+}
+
 /** Bind a visible response on the old board to an officially completed action. */
-export function observeFinalInputReaction(before: NativeRows, frames: readonly NativeRows[], clicked?: NativeBox) {
+export function observeFinalInputReaction(before: NativeRows, frames: readonly NativeRows[], options: {
+  clicked?: NativeBox; command?: NativeCommand; palette?: readonly string[];
+} = {}) {
   if (frames.length < 2 || !before.length || !before[0]?.length) return;
+  const { clicked, command, palette = [] } = options;
   const boundary = firstSceneChange(before, frames);
   const limit = boundary < 0 ? frames.length - 1 : Math.min(boundary, frames.length - 1);
   const area = before.length * before[0].length;
@@ -171,12 +209,16 @@ export function observeFinalInputReaction(before: NativeRows, frames: readonly N
     const start = `column ${first.from.bbox[0] + 1}, row ${first.from.bbox[1] + 1}`;
     const landing = `column ${first.to.bbox[0] + 1}, row ${first.to.bbox[1] + 1}`;
     return {
-      resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(related[0]!, related.slice(1)) },
+      resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(related[0]!, related.slice(1)), effectOnly: true as const },
       reviewEvidence: `${moved.length === 1 ? `Before the level changed, a shape moved from ${start} to ${landing}.`
         : `${moved.length} shapes moved before the level changed, including one from ${start} to ${landing}.`} The exact winning condition remains open.`,
     };
   }
-  return observeAddedShape(before, frames, limit, clicked);
+  const added = observeAddedShape(before, frames, limit, clicked);
+  if (added || command?.action_ref !== 'ACTION6') return added;
+  const { x, y } = command.data;
+  return x !== undefined && y !== undefined && Number.isInteger(x) && Number.isInteger(y) && before[y]?.[x] !== undefined
+    ? observeRepeatedLocalRecolor(before, frames, limit, [x, y], palette) : undefined;
 }
 
 /** Describe a visible event at an already verified score increase. A visual pattern alone cannot certify the winning rule. */

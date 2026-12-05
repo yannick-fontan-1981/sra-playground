@@ -2666,7 +2666,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.dataset.sicPhase = `${level.level}:${phase.action}:observation`;
         detail.open = expanded.get(detail.dataset.sicPhase) ?? (phase.completed === true);
         if (phase.completed) detail.className = 'sic-resolution-completion';
-        caption.textContent = proof.label;
+        caption.textContent = proof.caption ?? proof.label;
         detail.append(caption, figures);
         row.append(detail);
       }

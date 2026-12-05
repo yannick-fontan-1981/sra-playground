@@ -106,6 +106,8 @@ export interface NativeCompletionWitness {
   readonly frameIndex: number | null;
   /** Compare against an earlier frame of the same action when it shows the cause of the final effect. */
   readonly beforeFrameIndex?: number;
+  /** The animation establishes a visible effect while the winning condition remains open. */
+  readonly effectOnly?: true;
   readonly bounds: NativeBox;
 }
 

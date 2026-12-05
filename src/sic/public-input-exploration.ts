@@ -153,14 +153,25 @@ function explainInputChoice(choice: ObservedCommandChoice, depth: number,
     : choice.criterion === 'deferred' && prior ? `${prior} changed the board. ${alternate} would reverse that direction, so SIC tests ${probe} first.`
     : choice.criterion === 'fewer_returns' ? `${probe} has fewer recorded returns across explored boards than ${alternate} (${choice.witnessedReturns} vs ${choice.alternativeReturns}).`
     : `${tied} ${visibleOrder}`;
+  const alternatives = choice.nearestAlternatives.flatMap(candidate => {
+    const name = addressedCommandLabel(candidate.action);
+    if (!name) return [];
+    const reason = candidate.deferred ? (prior ? `This direction could undo the change observed after ${prior}.`
+      : 'SIC deferred this command in the current arrangement.')
+      : candidate.returns > choice.witnessedReturns ? `${candidate.returns} recorded ${candidate.returns === 1 ? 'return' : 'returns'} across explored boards. SIC tests ${probe} first because it has ${choice.witnessedReturns}.`
+        : `It has the same number of recorded returns as ${probe} and comes later in the candidate order.`;
+    return [{ id: name, applicability: 'applicable', result: 'lower_priority', reason }];
+  });
+  const further = choice.otherInputs > alternatives.length ? ` Other inputs at the same distance also remain untried (${choice.otherInputs} alternatives in total).` : '';
   return {
     purpose: depth ? `Return to a known board to test ${probe}` : `Test ${probe} on this board`,
-    why: `${location} ${comparison}`,
+    why: `${location} ${comparison}${further}`,
     expected: depth ? 'Check that this command reaches the previously observed arrangement before continuing to the test.'
       : target?.shape ? 'Check whether the clicked region changes, another part of the board reacts, or a command becomes available.'
         : 'Compare the pieces and available commands before and after this input.',
     ...(depth ? {} : { mode: 'measurement' }),
     ...(choice.criterion === 'deferred' && change ? { evidence: [change.evidence] } : {}),
+    ...(alternatives.length ? { alternatives } : {}),
   };
 }
 
@@ -1972,7 +1983,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const receiver = !earlierCompletion && !fallbackCompletion && fallback && scored && command.action_ref === 'ACTION5'
         && before.available_action_refs.includes('ACTION6') && frames.length >= 3 ? configuredScene(rows) : null;
       const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames) : undefined);
-      const reaction = !evidence && !fallbackCompletion && scored ? observeFinalInputReaction(rows, frames, proposal.selectedBox) : undefined;
+      const reaction = !evidence && !fallbackCompletion && scored
+        ? observeFinalInputReaction(rows, frames, { clicked: proposal.selectedBox, command, palette: before.palette }) : undefined;
       const completion = evidence ? { events: [], ...evidence } : fallbackCompletion ?? (reaction ? { events: [], ...reaction } : undefined);
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       enterEpoch(before.level_epoch);
