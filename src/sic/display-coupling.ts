@@ -1,5 +1,6 @@
 import { framedRows, value } from '../logos-engine/v6-coupled-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -7,11 +8,12 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseCascade, measureLogicCascade, readCascade, type Cascade, type CascadeChoice, type CascadeReading } from './logic-cascade.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 export const displayCouplingId = 'sic_display_coupling';
 export const displayCouplingStrategies = {
   P05: navigationPrimitives.P05,
-  test_aligned_switch: 'Test a switch near a distinct indicator',
+  test_aligned_switch: 'Test a marked control near a distinct indicator',
   vary_coupled_switches: 'Compare another switch after the indicator row changes',
   recheck_scored_switch_spacing: 'Recheck the switch spacing that previously aligned the indicators',
 } as const;
@@ -201,8 +203,13 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
     const situation = choice.distance > 1 ? `Prepare an untested setting in ${choice.distance} switch changes and compare the intermediate signals.`
       : layout.terminals ? 'Test the new switch setting and compare its effect on every terminal lamp.'
         : 'Test the new switch setting and compare the intermediate signals with the final lamp.';
+    const why = `${choice.hypotheses} candidate signal rules are still compatible with the measurements. ${choice.distance === 1
+      ? 'This click reaches the selected setting for the next comparison.'
+      : `This is the first of ${choice.distance} control changes needed for the selected setting.`}`;
+    const expected = 'The selected control changes state. Compare the intermediate signals and the terminal indicators against their earlier states.';
     return { status: 'proposed', kind: displayCouplingId, actions, needId: need.id, cascade: { local, current, choice },
-      steps: [{ action: command, expected_after: { setting: choice.setting }, point_binding: witness }],
+      steps: [{ action: command, expected_after: { setting: choice.setting }, point_binding: witness,
+        resolutionExplanation: { why, expected, evidence } }],
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -259,13 +266,20 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
       }, planners: { test_aligned_switch: () => command, vary_coupled_switches: () => command, recheck_scored_switch_spacing: () => command } });
       if (!selected) return null;
       const strategy = selected.id, label = displayCouplingStrategies[strategy], parent = 'G_official_completion';
+      const alignment = option.repeated ? `Its center is ${option.distance / 2} pixels horizontally from an indicator with a less common value.`
+        : `Among the controls that project a new setting, this one is closest to an indicator with a less common value, at ${option.distance / 2} pixels horizontally.`;
+      const why = candidate && analogy ? `The previously successful pattern put an active control every ${analogy.period} positions. This setting still differs from that pattern.`
+        : local.coupled ? `An earlier click changed both its own control and the remote row. ${alignment}`
+          : `${alignment} A click can test whether that alignment corresponds to an interaction.`;
+      const expected = 'Compare the color of the selected control and the values in the separate indicator row after the click.';
       const objective = { kind: 'learn_remote_indicator_effect', scope: ref.split(':revision:', 1)[0]!, subjects: ['switches', 'separate_indicators'],
         parentObjective: parent, satisfactionContract: 'observe_how_switches_change_separate_indicators_and_confirm_progress' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = `display-coupling:${need.id}`, actions = [command];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, option.point, { reason: label, evidence });
       return { status: 'proposed', kind: displayCouplingId, actions, local, index: option.index, controls, receivers, attempt: option.attempt, needId: need.id,
-        steps: [{ action: command, expected_after: null, point_binding: binding }], binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+        steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: { why, expected, evidence } }],
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Understand how to change the indicators', mode: candidate ? 'assimilation' : 'exploration',
           situation: !candidate && local.coupled ? 'A previous click changed the switch and the remote row. The rule linking them is still uncertain.' : label,
           agenda: entries, evidence, control: local.controls[option.index], receivers: local.receivers },
@@ -289,11 +303,25 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
       }
       return { matched: null, seal_prefix: true, reason: 'measure_switch_and_remote_indicators' };
     },
-    record(before, after, _command, _first, second, proposal, _index, frames) {
+    record(before, after, _command, first, second, proposal, _index, frames) {
       if (proposal.cascade) {
         const ref = after.observation_ref;
-        if (after.levels_completed > before.levels_completed) return { events: [], reviewEvidence: proposal.cascade.local.layout.terminals
-          ? 'The joint switch setting activated every terminal lamp.' : 'The joint switch setting activated the final lamp.' };
+        if (after.levels_completed > before.levels_completed) {
+          const { layout } = proposal.cascade.local, { choice, current } = proposal.cascade;
+          const terminals = layout.terminals ?? [{ gate: layout.terminal, lamp: layout.lamp }];
+          const bounds = encloseReturnRegions(layout.controls[0]!, [...layout.controls, ...layout.gates.map(gate => gate.box),
+            ...terminals.map(terminal => terminal.lamp)]);
+          const witness = observedCompletionFrame(frames, bounds, frame => {
+            if (frame.length !== first.length || frame.some((row, y) => row.length !== first[y]?.length)) return false;
+            const returned = readCascade(frame, layout);
+            return !!returned && returned.setting === choice.setting && terminals.every(({ gate }, i) =>
+              returned.active[gate] && (returned.lamps?.[i] ?? returned.lamp) !== layout.initial)
+              && terminals.some(({ gate }) => !current.active[gate]);
+          });
+          return { events: [], ...(witness ? { resolutionCompletion: witness, reviewEvidence: terminals.length > 1
+            ? 'The winning animation shows the chosen setting and every terminal indicator active.'
+            : 'The winning animation shows the chosen setting and the final indicator active.' } : {}) };
+        }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const { local, current, choice } = proposal.cascade, returned = readCascade(second, local.layout);
         const prior = returned ? local.samples.find(sample => sample.setting === returned.setting) : null;
@@ -315,7 +343,11 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
       }
       if (after.levels_completed > before.levels_completed) {
         scored = scoreSpacing(proposal, after, frames);
-        return { events: [] };
+        const { controls, receivers } = proposal.local;
+        const witness = scored ? observedCompletionFrame(frames, encloseReturnRegions(controls[0]!, [...controls, ...receivers]),
+          frame => scoreSpacing(proposal, after, [frame]) !== null) : undefined;
+        return { events: [], ...(witness ? { resolutionCompletion: witness,
+          reviewEvidence: 'The winning animation shows the selected control changing and the separate indicators reaching a common value.' } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { local, index } = proposal, controls = values(second, local.controls), receivers = values(second, local.receivers);
@@ -329,7 +361,9 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
         attempts: [...local.attempts, proposal.attempt], inert: unchanged ? [...local.inert, index] : local.inert,
         visited: [...local.visited, JSON.stringify(proposal.controls)], evidence: [...local.evidence.slice(-4), after.observation_ref] };
       return { events: [{ status: coupled ? 'remote_indicator_change_observed' : unchanged ? 'no_visible_change' : 'other_visible_change',
-        control: index, changed_indicators: remoteChanges, evidence: [before.observation_ref, after.observation_ref] }] };
+        control: index, changed_indicators: remoteChanges, evidence: [before.observation_ref, after.observation_ref] }],
+      ...(coupled ? { reviewEvidence: `The clicked control changed color. ${remoteChanges.length} of the ${local.receivers.length} separate indicators changed too.` }
+        : unchanged ? { reviewEvidence: 'The visible board returned to the same configuration after this click.' } : {}) };
     },
     state: () => ({ state, scored, cascade }),
     restore(value: NativeRecord) {

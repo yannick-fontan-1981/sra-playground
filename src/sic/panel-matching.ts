@@ -148,11 +148,11 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         const goal = { kind: 'schedule_counted_stock_with_cooling', scope: ref.split(':revision:', 1)[0]!, subjects: ['measured_workshop_stock'],
           parentObjective: 'G_official_completion', satisfactionContract: 'official_progress_after_consuming_the_materials' };
         const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = 'panel-matching:' + need.id;
-        const job = edit && turn.jobs[edit.panel], label = !edit ? 'Run the reserved jobs and compare the remaining stock and furnace readiness'
+        const job = edit && turn.jobs[edit.panel], label = !edit ? 'Run the reserved jobs and compare the remaining stock and station readiness'
           : edit.pause ? 'Pause this worker to leave the reserved crates available'
             : edit.cell.col === 0 ? 'Select the material reserved for this worker'
               : job?.kind === 'move' ? 'Prepare the transfer to a room with a free slot'
-                : job?.kind === 'rewrite' ? 'Prepare the local recipe' : 'Select the furnace that can accept the reserved crate';
+                : job?.kind === 'rewrite' ? 'Prepare the local transformation' : 'Select the station that can accept the reserved material';
         const activeJobs = turn.jobs.filter(Boolean).length;
         const explanation = !edit ? {
           why: `The current selections match the ${activeJobs} planned jobs. The plan accounts for the available stock, room capacity and whether each receiver is ready.`,
@@ -337,7 +337,7 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         const canReplan = recovered && local.workshop && measureWorkshopState(second, recovered, local.workshop);
         state = { ...base, attempts: [...local.attempts, proposal.attempt], evidence: [...local.evidence.slice(-4), after.observation_ref],
           stopped: !matched && !canReplan, ...(matched && isEdit && workshopTurn ? { workshopTurn, verifiedEditRef: after.observation_ref } : {}) };
-        return { events: [], ...(matched && !isEdit ? { reviewEvidence: 'The return confirms the exact crate counts, worker rooms and furnace cooldowns.' } : {}) };
+        return { events: [], ...(matched && !isEdit ? { reviewEvidence: 'The return confirms the predicted material counts, worker locations and wait times before the stations can be reused.' } : {}) };
       }
       const chainVerified = proposal.chainEdit || proposal.chainReturn ? observedChain(proposal, second) : null;
       const verifiedEdit = proposal.chainEdit ? !!chainVerified : !!proposal.expected && measuredMatch(proposal, second);
