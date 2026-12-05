@@ -1,4 +1,4 @@
-import { observedCommandLabel } from './public-command-label.ts';
+import { addressedCommandLabel, observedCommandLabel } from './public-command-label.ts';
 import {preparedSpatialSeries,spatialStance,type SpatialStep} from './prepared-spatial-series.ts';
 import {preparedWalk,preparedStance,preparedExperimentAt} from './prepared-walking-series.ts';
 import {walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-walking-series.ts';
@@ -122,6 +122,26 @@ function preparedExplanation(experiment: Experiment) {
   if (experiment.mechanism) return {
     why: 'The previous attempt stalled. Moving the mechanism gives SIC a specific change to test before trying access again.',
     expected: 'Check that the mechanism moves and whether the next part of the route becomes reachable.',
+  };
+  if (experiment.witnessedPreview && tested) {
+    const preview = experiment.witnessedPreview;
+    const site = `(${preview.indicated.join(', ')})`;
+    const context = preview.basis === 'observed_in_previous_level' ? 'in an earlier level' : 'earlier in this level';
+    const action = addressedCommandLabel(preview.command) ?? tested;
+    return {
+      purpose: `Test whether ${action} reaches the indicated site`,
+      why: `The same kind of marker predicted an arrival ${context}. It now points to ${site}, and ${action} is the command that produced the earlier arrival.`,
+      expected: `Check whether the same piece reaches ${site} while the other matching pieces keep their positions.`,
+    };
+  }
+  if (experiment.configurationTrial) return {
+    why: 'SIC found a short route to an arrangement it has yet to test. This command uses a control linked to one of the local changes needed for that route.',
+    expected: 'Check that the addressed part takes its projected state while the other parts keep theirs.',
+    mode: 'measurement',
+  };
+  if (experiment.frontier && experiment.phase === 'frontierRoute') return {
+    why: 'The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.',
+    expected: 'Look for the previously reached board arrangement and the controls it made available.',
   };
   return undefined;
 }

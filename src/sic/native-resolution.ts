@@ -371,7 +371,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
   const predicted = expectedText(step?.expected_after);
   const expected = label(explanation?.expected) ?? (predicted?.startsWith('Position (') ? predicted : null);
   const observations = new Map<number, { level: number; action: number }>();
-  for (const refs of [selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
+  for (const refs of [explanation?.evidence, selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
     if (!Array.isArray(refs)) continue;
     for (const ref of refs.slice(0, 16)) {
       if (typeof ref !== 'string' || !ref.startsWith(scope)) continue;
