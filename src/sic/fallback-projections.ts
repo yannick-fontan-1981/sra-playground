@@ -18,7 +18,7 @@ import { observeRecalledCapture, projectRecalledCapture, type CaptureRecollectio
 import { observeRecalledSwitch, projectRecalledSwitch, type DisplayAcquisition } from './display-coupling.ts';
 import { observeMarkerStep, projectMarkerStep } from './marker-coverage.ts';
 import { chooseVisibleOccurrence, observeVisibleOccurrence, retainOccurrenceChoice, type OccurrenceTransfer } from './occurrence-recall.ts';
-import { matchesChannelOpening, nextChannelTile, planDistinctChannels, selectSeparatedLayout } from './paired-channels.ts';
+import { explainChannelOpening, matchesChannelOpening, nextChannelTile, observeChannelOpening, planDistinctChannels, selectSeparatedLayout } from './paired-channels.ts';
 import { measurePointReach, pointReachActor, pointReachReserve, pointReachStep } from './point-reach.ts';
 import { directProfileStep, matchesDirectProfileStep, measureProfileTransfer, prepareProfile, profileTransferStrategies, receiverFilled, workshopState, type ProfileTransferEvidence } from './profile-transfer.ts';
 import { rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
@@ -108,8 +108,9 @@ type Check =
   | { kind: 'marker'; step: MarkerStep };
 
 export type FallbackProjection = { command: NativeCommand; box: NativeBox; goal: NativeBox; label: string;
-  objective: string; evidence: string[]; recurring?: string; novelty?: string; check: Check };
-type ProjectionReceipt = { matched: boolean | null; memory?: FallbackProjectionMemory };
+  objective: string; evidence: string[]; recurring?: string; novelty?: string; check: Check;
+  explanation?: { why: string; expected: string } };
+type ProjectionReceipt = { matched: boolean | null; memory?: FallbackProjectionMemory; observed?: string };
 
 const traceOptions = { distinguishCellSupport: true };
 const click = ([x, y]: NativePoint): NativeCommand => ({ action_ref: 'ACTION6', data: { x, y } });
@@ -328,6 +329,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         const recalled = transfer?.kind === 'channel' && transfer.pitch === plan.layout.pitch ? transfer : null;
         if (tile) return { command: click(center(tile.tile.box)), box: tile.tile.box, goal: tile.pair.to.box,
           label: evidence.length ? 'Open the next cell on the route to the matching endpoint' : 'Test whether selecting a closed cell opens a channel',
+          explanation: explainChannelOpening(plan.layout, plan.threads, tile, rows, (prior?.spent ?? 0) > 0),
           objective: 'connect_visible_endpoint_pairs', evidence: recalled && !evidence.length ? recalled.refs : evidence,
           ...(recalled && !evidence.length ? { recurring: 'Open a channel cell and verify its connection' } : {}),
           ...(recalled && plan.layout.pairs.some(pair => pair.other || pair.branches?.length)
@@ -534,8 +536,10 @@ export async function assessFallbackProjection(projection: FallbackProjection, f
   }
   if (check.kind === 'channel') {
     const { memory, tile } = check;
-    const matched = matchesChannelOpening(first, second, memory.plan.layout, tile);
-    return { matched, memory: state({ ...memory, spent: memory.spent + 1 }, !matched) };
+    const { layout } = memory.plan;
+    const matched = matchesChannelOpening(first, second, layout, tile);
+    return { matched, memory: state({ ...memory, spent: memory.spent + 1 }, !matched),
+      ...(matched ? { observed: observeChannelOpening(first, second, layout, tile) } : {}) };
   }
   const { memory, scene, offer, target } = check;
   const next = measureProfileTransfer(after, second, false, scene.receiverAnchor);
