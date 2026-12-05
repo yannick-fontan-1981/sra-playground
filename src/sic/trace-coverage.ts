@@ -5,6 +5,7 @@ import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { LocusWitness } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { sicNeedId } from './need-identity.ts';
 
@@ -21,6 +22,7 @@ type Proposal = NativeProposal & { local: State; scene: Scene; from: NativePoint
   route?: readonly TraceLeg[] };
 const options = { distinguishCellSupport: true };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const tracePosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
 function predictedExtension(proposal: Proposal, index: number, before: NativeRows, after: NativeRows) {
   const scene = index === 0 ? proposal.scene : measureTraceField(before, proposal.scene.geometry, options);
@@ -29,6 +31,31 @@ function predictedExtension(proposal: Proposal, index: number, before: NativeRow
   if (!localTraceEffect(scene, from, to, before, after)) return false;
   const next = measureTraceField(after, scene.geometry, options);
   return next !== null && next.geometry_ref === scene.geometry_ref && equal(next.prefix, [...scene.prefix, to]);
+}
+
+function completedTrace(proposal: Proposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
+  const scene = index === 0 ? proposal.scene : measureTraceField(first, proposal.scene.geometry, options);
+  if (!scene || scene.geometry_ref !== proposal.scene.geometry_ref) return undefined;
+  const { geometry } = scene, [columns, rows] = geometry.shape as NativePoint;
+  const target = proposal.route?.[index]?.to ?? proposal.to, count = scene.prefix.length;
+  if (count + 1 !== columns * rows || !equal(target, scene.receiver_hypothesis.cell)
+    || scene.prefix.some((cell: NativePoint) => equal(cell, target))) return undefined;
+  const from = scene.head.cell, ink = scene.head.center_value;
+  const edges = scene.edge_measurements as { cells: NativePoint[]; midpoint: NativePoint; value: number }[];
+  const last = edges.find(edge => edge.cells.some(cell => equal(cell, from)) && edge.cells.some(cell => equal(cell, target)));
+  if (!last || last.value === ink || edges.filter(edge => edge.value === ink).length !== count - 1) return undefined;
+  const bounds = geometry.bbox as NativeBox;
+  const [left, top, right, bottom] = bounds;
+  const witness = observedCompletionFrame(frames, bounds, frame =>
+    frame[top]![left] === geometry.outer_value && frame[bottom]![right] === geometry.outer_value
+    && edges.every(edge => {
+      const [x, y] = edge.midpoint;
+      return (frame[y]?.[x] === ink) === (edge === last || edge.value === ink);
+    }));
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: `The winning animation shows the missing link reaching the marked endpoint. The measured trace now connects all ${count + 1} cells in order.` };
+  return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+    reviewEvidence: `The board at submission shows the trace covering ${count} of ${count + 1} cells, next to the marked endpoint. The last link remains unverified in the animation.` };
 }
 
 export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
@@ -84,8 +111,15 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
       };
       return { status: 'proposed', kind: verifyTraceCoverageId, actions, local: initial, scene, from, to, needId: need.id,
         ...(route.length > 1 ? { route } : {}),
-        steps: route.length > 1 ? route.map(leg => ({ action: leg.action, expected_after: leg.to, point_binding: leg.binding }))
-          : [{ action: command, expected_after: null, point_binding: binding }],
+        steps: route.map((leg, index) => {
+          const count = scene.prefix.length + index, remainingCells = estimate!.path.length - count;
+          return { action: leg.action, expected_after: route.length > 1 ? leg.to : null, point_binding: leg.binding,
+            resolutionExplanation: {
+              why: remainingCells === 1 ? `The trace has covered ${count} cells. The marked endpoint is the only remaining cell.`
+                : `The trace has covered ${count} cells. This neighbor keeps a route through the ${remainingCells} remaining cells to the marked endpoint.`,
+              expected: `The trace should extend to ${tracePosition(leg.to)} while its earlier links stay visible.`,
+            } };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -118,12 +152,15 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'local_trace_extension_observed' : 'trace_extension_unconfirmed' };
     },
-    record(before, after, _command, first, second, proposal, index) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, _command, first, second, proposal, index, frames) {
+      const completion = after.levels_completed > before.levels_completed ? completedTrace(proposal, index, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
-      state = { ...local, count: local.count + 1, stopped: !predictedExtension(proposal, index, first, second),
+      const matched = predictedExtension(proposal, index, first, second);
+      state = { ...local, count: local.count + 1, stopped: !matched,
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
-      return { events: [] };
+      return completion ?? { events: [], ...(matched ? { reviewEvidence:
+        `The trace extended to ${tracePosition(proposal.route?.[index]?.to ?? proposal.to)} and the previous links stayed in place.` } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
