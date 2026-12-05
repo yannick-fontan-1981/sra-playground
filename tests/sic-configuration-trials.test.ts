@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { nextConfiguration, newConfigurationMemory, observeConfiguration } from '../src/sic/configuration-trials.ts';
+import { explainConfigurationTrial, reviewConfigurationTrial } from '../src/sic/configuration-trial-explanation.ts';
+import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
 
 const board = (left: number, right: number) => [[left, 3, 3, 3, right]];
 const left = 'ACTION6:0,0', right = 'ACTION6:4,0';
@@ -30,6 +32,29 @@ test('records interference in its context and preserves a route from a different
   assert.deepEqual(memory.failures, ['01/'+left]);
   assert.equal(nextConfiguration(memory, board(3,6), ['ACTION6'])?.action, right);
   assert.equal(nextConfiguration(memory, board(8,3), ['ACTION6'])?.action, right);
+});
+
+test('compares the actual combination, including interference outside the addressed site', () => {
+  const memory = observedPair(), before = board(3,6);
+  const trial = nextConfiguration(memory, before, ['ACTION6'])!;
+  const observation = { level: 1, level_epoch: 1, levels_completed: 0, state: 'NOT_FINISHED' } as NativeObservation;
+  const explanation = explainConfigurationTrial(trial, memory)!;
+  assert.match(explanation.why, /untried combination with color 8 at column 1, row 1/);
+  const accepted = reviewConfigurationTrial(trial, memory, observation, observation, before, board(8,6), []);
+  assert.equal(accepted?.resolutionFinding?.verdict, 'supported');
+  const interference = reviewConfigurationTrial(trial, memory, observation, observation, before, board(8,3), []);
+  assert.equal(interference?.resolutionFinding?.verdict, 'refuted');
+  assert.match(interference?.reviewEvidence ?? '', /color 3 is visible at column 5, row 1/);
+});
+
+test('a matching new board cannot confirm the previous combination', () => {
+  const memory = observedPair(), first = board(3,6), second = board(8,6);
+  const trial = nextConfiguration(memory, first, ['ACTION6'])!;
+  const before = { level: 1, level_epoch: 1, levels_completed: 0 } as NativeObservation;
+  const after = { ...before, level: 2, level_epoch: 2, levels_completed: 1 };
+  const review = reviewConfigurationTrial(trial, memory, before, after, first, second, [first, second]);
+  assert.match(review?.reviewEvidence ?? '', /before that combination could be verified/);
+  assert.equal(review?.resolutionCompletion, undefined);
 });
 
 test('requires two distinct controls, an available command and a known local value', () => {

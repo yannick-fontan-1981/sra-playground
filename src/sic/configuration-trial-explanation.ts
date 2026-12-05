@@ -1,0 +1,77 @@
+import type { NativeBox, NativeObservation, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { colorName } from './contact-discoveries.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import type { ConfigurationMemory, ConfigurationTrial } from './configuration-trials.ts';
+import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
+
+function trialSites(trial: ConfigurationTrial | undefined, memory: ConfigurationMemory | undefined) {
+  if (!trial || !memory || trial.from.length !== memory.factors.length) return undefined;
+  const sites = memory.factors.map(({ site, values }, index) => ({
+    site,
+    from: values[Number(trial.from[index]) as 0 | 1],
+    expected: values[Number(trial.expected[index]) as 0 | 1],
+    target: values[Number(trial.target[index]) as 0 | 1],
+  }));
+  if (sites.some(site => site.from === undefined || site.expected === undefined || site.target === undefined)) return undefined;
+  const addressed = sites.find(site => site.from !== site.expected);
+  return addressed ? { sites, addressed } : undefined;
+}
+
+const position = ([column, row]: readonly [number, number]) => `column ${column + 1}, row ${row + 1}`;
+
+export function explainConfigurationTrial(trial: ConfigurationTrial, memory: ConfigurationMemory | undefined,
+  palette: readonly string[] = []) {
+  const view = trialSites(trial, memory);
+  if (!view) return undefined;
+  const { sites, addressed } = view;
+  const color = (value: number) => colorName(value, palette);
+  const targetChanges = sites.filter(site => site.from !== site.target);
+  const target = targetChanges.slice(0, 3).map(site => `${color(site.target)} at ${position(site.site)}`).join(' and ');
+  const otherTargets = targetChanges.length > 3 ? `, with ${targetChanges.length - 3} more sites to change` : '';
+  return {
+    purpose: `Test a new combination across ${sites.length} tracked sites`,
+    why: `Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with ${target}${otherTargets}.`,
+    expected: `Look for ${color(addressed.from)} to become ${color(addressed.expected)} at ${position(addressed.site)} while the other tracked sites keep their colors.`,
+    mode: 'measurement' as const,
+  };
+}
+
+export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, memory: ConfigurationMemory | undefined,
+  before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows,
+  frames: readonly NativeRows[]): Pick<NativeRecordResult, 'reviewEvidence' | 'resolutionFinding' | 'resolutionCompletion'> | undefined {
+  const view = trialSites(trial, memory);
+  if (!view) return undefined;
+  const { sites, addressed } = view;
+  const read = (rows: NativeRows, [x, y]: readonly [number, number]) => rows[y]?.[x];
+  if (!sites.every(site => read(first, site.site) === site.from)) return undefined;
+  const color = (value: number) => colorName(value, before.palette ?? []);
+  const expected = `${color(addressed.expected)} at ${position(addressed.site)}`;
+  const reachedTarget = sites.every(site => site.expected === site.target);
+  const matches = (rows: NativeRows) => sites.every(site => read(rows, site.site) === site.expected);
+  if (after.levels_completed > before.levels_completed) {
+    const xs = sites.map(({ site }) => site[0]), ys = sites.map(({ site }) => site[1]);
+    const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    const witness = observedCompletionFrame(completionAnimationOnOldBoard(before, after, first, second, frames), bounds, matches);
+    return witness ? {
+      resolutionCompletion: { ...witness, effectOnly: true },
+      reviewEvidence: `The animation shows ${expected}. The other tracked sites keep their colors. ${reachedTarget ? 'The planned combination appears' : 'This was a step toward the planned combination'}. The winning condition remains open.`,
+    } : {
+      reviewEvidence: `SIC expected ${expected} with the other tracked colors unchanged. The level advanced before that combination could be verified.`,
+    };
+  }
+  if (before.level_epoch !== after.level_epoch || before.state !== after.state) return undefined;
+  const unexpected = sites.filter(site => read(second, site.site) !== site.expected);
+  if (!unexpected.length) {
+    const observed = `The return shows ${expected}. The other tracked sites keep their colors. ${reachedTarget ? 'The planned combination is now visible.' : 'The expected intermediate combination is visible.'}`;
+    return { reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed } };
+  }
+  const actual = unexpected.slice(0, 3).map(({ site }) => {
+    const value = read(second, site);
+    return value === undefined ? `the site at ${position(site)} is outside the returned image` : `${color(value)} is visible at ${position(site)}`;
+  }).join(' and ');
+  const more = unexpected.length > 3 ? `, with ${unexpected.length - 3} other differences` : '';
+  const missing = unexpected.every(site => read(second, site.site) === undefined);
+  const conclusion = missing ? 'The return leaves the expected combination unverified.' : 'The returned colors differ from that projection.';
+  const observed = `SIC expected ${expected} with the other tracked colors unchanged. ${conclusion} In the return, ${actual}${more}.`;
+  return { reviewEvidence: observed, resolutionFinding: { verdict: missing ? 'undecided' : 'refuted', observed } };
+}
