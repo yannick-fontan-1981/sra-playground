@@ -39,6 +39,7 @@ import {
   selectExperiment,
   recordExperiment,
   type Experiment,
+  type Outcome,
 } from './preparation-experiments.ts';
 import { sicNeedId } from './need-identity.ts';
 import { exhaustedGroup } from './test-observed-compositions.ts';
@@ -68,6 +69,8 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
     expected: 'Check that the controlled piece reaches its next square and the object to be pushed stays in place for this step.',
   };
 }
+const pointLabel = (point: readonly number[]) => '(' + point.join(', ') + ')';
+
 function preparedExplanation(experiment: Experiment) {
   const tested = observedCommandLabel(experiment.b), preparation = observedCommandLabel(experiment.a);
   if (tested && preparation) {
@@ -156,6 +159,74 @@ function preparedExplanation(experiment: Experiment) {
     why: 'The previous attempt stalled. Moving the mechanism gives SIC a specific change to test before trying access again.',
     expected: 'Check that the mechanism moves and whether the next part of the route becomes reachable.',
   };
+  const mobility = experiment.mobilityProbe;
+  if (mobility) {
+    const sites = mobility.sites.map(site => pointLabel(site.at)).join(', ');
+    const previous = mobility.cause.tag === 'stagnation_repeated_cycle'
+      ? 'The previous sequence brought the piece back to the same local arrangement.'
+      : 'The previous moves kept the piece in the same region.';
+    const best = mobility.sites[0];
+    const reason = best && best.priorMove !== null
+      ? `The part at ${pointLabel(best.at)} has moved before, so SIC tests an unused control from this arrangement.`
+      : best?.contact
+        ? `The part at ${pointLabel(best.at)} is within one measured move, so SIC tests an unused control from here.`
+        : 'Nearby parts have stayed in place so far. SIC tests an unused control to see whether any can be moved.';
+    return { why: `${previous} ${reason}`, expected: `Compare the parts at ${sites} before and after the command.`, mode: 'measurement' };
+  }
+  const unread = experiment.unreadIndicator;
+  if (unread) {
+    const { cue, stationary, moved } = unread;
+    const site = pointLabel(cue.site);
+    const precedent = stationary > 0
+      ? `Earlier uses of this input left the piece in place ${stationary} ${stationary === 1 ? 'time' : 'times'} and moved it ${moved} ${moved === 1 ? 'time' : 'times'}.`
+      : 'SIC has yet to measure this input with the indicator in this arrangement.';
+    return {
+      purpose: `Test whether the similar-looking indicator marks an arrival at ${site}`,
+      why: `The piece has moved before without an indicator. The indicator is now visible at ${site}. ${precedent}`,
+      expected: `Check whether the piece at ${pointLabel(cue.origin)} arrives at the indicator or responds somewhere else.`,
+      mode: 'measurement',
+    };
+  }
+  const territorial = experiment.territorial;
+  const territoryStep = territorial?.plan.program[territorial.cursor];
+  if (territorial && territoryStep) {
+    const { plan, goal } = territorial;
+    const target = pointLabel(plan.landing);
+    const boundary = `SIC is looking for access beyond the measured walking boundary near ${pointLabel(goal.rim)}.`;
+    const position = territoryStep.to ? `Check whether the piece reaches ${pointLabel(territoryStep.to)}.` : 'Measure where the piece stops.';
+    switch (territoryStep.stage) {
+      case 'approach': return { why: `${boundary} This step brings the piece closer to the position needed for the test.`, expected: position };
+      case 'challenge': return { why: `${boundary} This move tests whether normal movement can continue from here.`, expected: position, mode: 'measurement' };
+      case 'displace': return { why: `${boundary} Moving a part is one way to test whether the current layout is limiting access.`,
+        expected: territoryStep.expectedMarker ? `Look for the part to move to ${pointLabel(territoryStep.expectedMarker)}.` : 'Look for a change in the part’s position.', mode: 'measurement' };
+      case 'interact': return { why: `${boundary} The piece is in position to test whether this interaction changes access.`,
+        expected: 'Check whether the piece reaches the contact, the nearby part moves, or the new region becomes reachable.', mode: 'measurement' };
+      case 'land': return { why: `${boundary} The route projects an arrival near ${target}. This input tests that crossing.`,
+        expected: 'Check whether the piece enters the region beyond the old boundary.', mode: 'measurement' };
+      case 'explore': return { why: 'Having reached the region, SIC can use an observed move to check where it can go inside it.', expected: position };
+      case 'capacity_input': return { why: `${boundary} SIC is setting up another command sequence to test a change at the boundary.`,
+        expected: 'Check that the level stays in play while SIC completes the sequence.' };
+      case 'capacity_read': return { why: 'The sequence has reached the input that can reveal whether the setup affects access.',
+        expected: plan.ideal ? `Look for the part at the boundary to reach ${pointLabel(plan.ideal)} or for the piece to cross into the region.` : 'Look for the piece to cross into the region.', mode: 'measurement' };
+      case 'capacity_return': return { why: 'To compare two command sequences, SIC needs the same starting arrangement.',
+        expected: 'Check that the board returns to the saved arrangement.' };
+    }
+  }
+  const transfer = experiment.transfer;
+  const transferStep = transfer?.plan.steps[transfer.index];
+  if (transfer && transferStep) {
+    const { plan } = transfer;
+    const sites = `the two matching sites at ${pointLabel(plan.entry)} and ${pointLabel(plan.exit)}`;
+    const arrival = `Check that the piece reaches ${pointLabel(transferStep.to)}.`;
+    switch (transferStep.stage) {
+      case 'prepare': return { why: `SIC needs to put ${sites} in the planned arrangement before testing a transfer.`,
+        expected: `${arrival} Check that the two sites have the projected arrangement.` };
+      case 'approach': return { why: `This move brings the piece to the entry for a transfer test between ${sites}.`, expected: arrival };
+      case 'cross': return { why: `The positions of ${sites} give SIC a predicted arrival to test.`, expected: arrival, mode: 'measurement' };
+      case 'use': return { why: 'The transfer reached the predicted position. A further move tests whether the transferred piece can use the new position.',
+        expected: arrival };
+    }
+  }
   if (experiment.witnessedPreview && tested) {
     const preview = experiment.witnessedPreview;
     const site = `(${preview.indicated.join(', ')})`;
@@ -176,6 +247,57 @@ function preparedExplanation(experiment: Experiment) {
     why: 'The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.',
     expected: 'Look for the previously reached board arrangement and the controls it made available.',
   };
+  const frontier = experiment.frontier;
+  if (frontier) {
+    const { question } = frontier;
+    const prediction = frontier.after ? question.after : frontier.use ? question.use : question.arrival;
+    return {
+      why: frontier.after ? 'The first move after arrival matched the projection. This input tests the next predicted effect.'
+        : frontier.use ? 'The arrival matched the projection. This input tests whether the piece can use its new position.'
+          : 'The board is in an arrangement SIC knows how to reach. This control has yet to be measured in this arrangement.',
+      expected: prediction ? `Check whether the piece at ${pointLabel(prediction.from)} reaches ${pointLabel(prediction.to)}.`
+        : 'Check which pieces and controls change after the input.',
+      mode: 'measurement',
+    };
+  }
+  return undefined;
+}
+
+function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding'] {
+  const mobility = outcome.mobilityProbe;
+  if (mobility && !mobility.won) {
+    const moved = mobility.outcomes.flatMap(part => part.status === 'moved' && part.actual
+      ? [`from ${pointLabel(part.at)} to ${pointLabel(part.actual)}`] : []);
+    if (moved.length) return { verdict: 'supported', observed: `The command moved ${moved.length} tracked ${moved.length === 1 ? 'part' : 'parts'} ${moved.join(' and ')}.` };
+    if (mobility.outcomes.every(part => part.status === 'still')) return { verdict: 'refuted', observed: 'All tracked parts stayed in place after this command.' };
+    return { verdict: 'undecided', observed: 'The return did not identify a moved part among the candidates.' };
+  }
+  const indicator = outcome.unreadIndicator;
+  if (indicator && indicator.status !== 'inapplicable') {
+    const site = pointLabel(indicator.test.cue.site);
+    if (indicator.status === 'realized') return { verdict: 'supported', observed: `The piece arrived at the indicated position ${site}.` };
+    if (indicator.actual) return { verdict: 'refuted', observed: `The piece was at ${pointLabel(indicator.actual)} after this command. The indicated arrival was ${site}.` };
+    return { verdict: 'undecided', observed: 'SIC could not locate the piece in this return, so the indicated arrival remains unverified.' };
+  }
+  const territory = outcome.territorial;
+  if (territory && !territory.won) {
+    if (territory.crossed && territory.landed) return { verdict: 'supported', observed: `The piece reached ${pointLabel(territory.landed)} inside the region being tested.` };
+    if (territory.stage === 'displace' && territory.success && territory.marker) {
+      return { verdict: 'supported', observed: `The nearby part moved to the predicted position ${pointLabel(territory.marker)}. Entry to the region still needs a test.` };
+    }
+    if (territory.stage === 'land' && territory.landed) {
+      return { verdict: 'refuted', observed: `The piece was at ${pointLabel(territory.landed)} after the command, outside the region being tested.` };
+    }
+  }
+  const transfer = outcome.transfer;
+  if (transfer && !transfer.official) {
+    if (transfer.matched) return { verdict: 'supported',
+      observed: transfer.stage === 'prepare' ? 'The piece and the two sites reached their projected arrangement. The crossing still needs a test.'
+        : `The piece reached the projected position ${pointLabel(transfer.to)}.` };
+    if (transfer.actual && !transfer.geometry) return { verdict: 'refuted', observed: 'The two sites did not reach the positions required for the transfer test.' };
+    if (transfer.actual) return { verdict: 'refuted', observed: `The piece was at ${pointLabel(transfer.actual)} after the command. SIC expected ${pointLabel(transfer.to)}.` };
+    return { verdict: 'undecided', observed: 'SIC could not identify the piece after this command. Its projected arrival remains unverified.' };
+  }
   return undefined;
 }
 
@@ -775,7 +897,9 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const proof = m.contactFrontier?.deadlock;
       const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
         && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
-      const finding = localFinding ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
+      const measuredFinding = outcome && a.level_epoch === b.level_epoch && a.state === b.state && a.levels_completed === b.levels_completed
+        ? measuredPreparationFinding(outcome) : undefined;
+      const finding = localFinding ?? measuredFinding ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
       const route = trial.contactProject?.project;
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
       const completion = reached ?? (a.levels_completed > b.levels_completed
@@ -785,7 +909,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
-          : relationReturn || localFinding ? { reviewEvidence: relationReturn ?? localFinding?.observed } : {}),
+          : relationReturn || localFinding || measuredFinding ? { reviewEvidence: relationReturn ?? localFinding?.observed ?? measuredFinding?.observed } : {}),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),

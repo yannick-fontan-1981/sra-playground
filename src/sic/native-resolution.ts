@@ -254,6 +254,7 @@ export interface SicObjective {
 const record = (value: unknown): Record<string, unknown> | null =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 const label = (value: unknown) => typeof value === 'string' && value.length <= 320 ? value : null;
+const explanationText = (value: unknown) => typeof value === 'string' && value.length <= 720 ? value : null;
 const natural = (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
 
 function readAgenda<Id extends string>(value: unknown, accepts: (id: unknown) => id is Id): AgendaEntry<Id>[] {
@@ -376,13 +377,13 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
   const step = index === null || !Array.isArray(proposal.steps) ? null : record(proposal.steps[index]);
   const explanation = record(step?.resolutionExplanation);
   const purpose = label(explanation?.purpose) ?? label(question?.reason) ?? label(card?.situation) ?? label(template?.purpose);
-  const why = label(explanation?.why)
+  const why = explanationText(explanation?.why)
     ?? selected?.reason
     ?? (strategy === 'P07' && source?.routeSupported === true ? 'SIC has measured the control needed for this approach and can check its next projected position.'
       : strategy === 'P02' && (source?.knownInteraction === true || source?.repeatSupportedInteraction === true) ? 'The interaction is supported by an earlier measured effect. SIC can test whether it still applies here.'
       : strategy === 'P05' && (source?.eligibleProbe === true || source?.probeNeededInteraction === true) ? 'SIC needs the effect of this control in the current configuration before extending the plan.' : null);
   const predicted = expectedText(step?.expected_after);
-  const expected = label(explanation?.expected) ?? (predicted?.startsWith('Position (') ? predicted : null);
+  const expected = explanationText(explanation?.expected) ?? (predicted?.startsWith('Position (') ? predicted : null);
   const observations = new Map<number, { level: number; action: number }>();
   for (const refs of [explanation?.evidence, selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
     if (!Array.isArray(refs)) continue;
