@@ -1,12 +1,15 @@
-import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseContactDemand, contactMobileBox, measureContactDemand, observeContactDemand, type ContactChoice,
   type ContactDemand } from './contact-demand.ts';
-import { calibrateMixedMotion, chooseMixedDemand, measureMixedDemand, observeMixedDemand, type MixedChoice, type MixedDemand } from './mixed-demand.ts';
+import { calibrateMixedMotion, chooseMixedDemand, measureMixedDemand, observeMixedDemand, observedRequestedGlyphs,
+  type MixedChoice, type MixedDemand } from './mixed-demand.ts';
 
 export const mergeForDemandId = 'sic_merge_to_meet_visible_demand';
 
@@ -48,6 +51,102 @@ const piece = (part: NativeEntity): Piece => ({ color: part.palette_value, side:
 const matches = (a: Pick<Piece, 'color' | 'side'>, b: Pick<Piece, 'color' | 'side'>) => a.color === b.color && a.side === b.side;
 const samePiece = (a: Piece, b: Piece) => matches(a, b) && same(a.point, b.point);
 const paletteRank = (scene: Scene, color: number) => scene.samples.findIndex(sample => sample.color === color);
+
+function describeSquare(ink: number, side: number, palette: readonly string[]) {
+  return `${colorName(ink, palette)} ${side} × ${side} square`;
+}
+
+function explainMaterialClick(choice: Choice, memory: Memory, palette: readonly string[]) {
+  const member = describeSquare(choice.member.color, choice.member.side, palette);
+  const demand = choice.delivery?.demand ?? memory.scene.demand;
+  if (choice.intent === 'divert') return { why: `A moving piece is approaching material needed for the ${describeSquare(demand.color, demand.side, palette)}. Click away from the material to draw the moving piece aside.`,
+    expected: 'The moving piece should leave more room while the material stays in place.' };
+  if (choice.intent === 'merge') {
+    const output = choice.expected && describeSquare(choice.expected.output, choice.expected.outputSide, palette);
+    return { why: output ? `An earlier merge of two ${member}s produced a ${output}. Use that effect again to make the requested material.`
+      : `Two ${member}s are close enough to test a merge. A larger square may help meet the displayed request.`,
+    expected: output ? `Look for one ${output} in place of the two inputs.` : 'Check whether the two inputs become one larger square.' };
+  }
+  if (choice.intent === 'deliver') return { why: `The ${member} matches the request. This click is aimed to draw it toward the receiver.`,
+    expected: 'The requested square should move closer to the receiver. Check whether its arrival advances the level.' };
+  return { why: `The next merge needs two ${member}s within reach of the same click. Approach the matching partner first.`,
+    expected: 'The two matching squares should be closer after the click.' };
+}
+
+function checkDelivery(rows: NativeRows, receivers: readonly NativeBox[], wanted: readonly Pick<Piece, 'color' | 'side'>[],
+  glyphReceivers?: (zone: NativeBox) => boolean) {
+  const parts = geometricComponents(rows).filter(part => part.rectangular && width(part.bbox) === height(part.bbox));
+  const options = wanted.map(request => receivers.flatMap((zone, i) => parts.some(part =>
+    part.color === request.color && width(part.bbox) === request.side && enclosed(zone, part.bbox)) ? [i] : []));
+  if (glyphReceivers) options.push(receivers.flatMap((zone, i) => glyphReceivers(zone) ? [i] : []));
+  const assign = (index: number, used: number): boolean => index === options.length || options[index]!.some(slot =>
+    !(used & (1 << slot)) && assign(index + 1, used | (1 << slot)));
+  return assign(0, 0);
+}
+
+type SquareRequest = Pick<Piece, 'color' | 'side'>;
+
+function squareArrivals(rows: NativeRows, receivers: readonly NativeBox[], wanted: readonly SquareRequest[]) {
+  const squares = geometricComponents(rows).filter(part => part.rectangular && width(part.bbox) === height(part.bbox));
+  return wanted.map(request => Math.max(0, ...squares.filter(part => part.color === request.color && width(part.bbox) === request.side)
+    .flatMap(({ bbox: [l, t, r, b] }) => receivers.map(([left, top, right, bottom]) =>
+      Math.max(0, 1 + Math.min(r, right) - Math.max(l, left)) * Math.max(0, 1 + Math.min(b, bottom) - Math.max(t, top))))));
+}
+
+function deliveryProof(proposal: Proposal | ContactProposal | MixedProposal, before: NativeRows, frames: readonly NativeRows[], palette: readonly string[]) {
+  let matchesFrame: (rows: NativeRows) => boolean;
+  let reviewEvidence: string;
+  let receivers: readonly NativeBox[];
+  let wanted: readonly SquareRequest[];
+  if (isMixedProposal(proposal)) {
+    const { layout } = proposal.mixed;
+    receivers = layout.receivers;
+    wanted = (layout.requirements ?? [layout.square]).flatMap(item =>
+      Array.from({ length: item.count }, () => ({ color: item.ink, side: item.side })));
+    matchesFrame = rows => {
+      const glyphs = observedRequestedGlyphs(rows, layout);
+      return checkDelivery(rows, receivers, wanted, zone => glyphs.some(glyph => enclosed(zone, glyph.box)));
+    };
+    reviewEvidence = 'The winning animation shows the requested squares and the requested marked shape in separate receivers at the same time.';
+  } else if (isContactProposal(proposal)) {
+    const { scene } = proposal.contact, [left, top, right, bottom] = scene.stencil.extent;
+    receivers = scene.receivers.map(receiver => receiver.box);
+    wanted = [{ color: scene.palette[scene.requestedRank]!, side: scene.requestedSide }];
+    matchesFrame = rows => checkDelivery(rows, receivers, wanted, ([l, t, r, b]) => {
+        for (let y = t - top; y <= b - bottom; y++) for (let x = l - left; x <= r - right; x++) {
+          if (scene.stencil.pixels.every(([dx, dy, ink]) => rows[y + dy]?.[x + dx] === ink)) return true;
+        }
+        return false;
+      });
+    reviewEvidence = 'The winning animation shows the requested square in one receiver and the matching mobile shape in the other.';
+  } else {
+    const { scene } = proposal.memory;
+    receivers = scene.receivers ?? [scene.receptor];
+    wanted = scene.requirements ?? [scene.demand];
+    matchesFrame = rows => checkDelivery(rows, receivers, wanted);
+    reviewEvidence = scene.requirements ? 'The winning animation shows all requested squares in their receivers at the same time.'
+      : 'The winning animation shows a square of the requested color and size inside the receiver.';
+  }
+  if (matchesFrame(before)) return undefined;
+  const bounds: NativeBox = [0, 0, before[0]!.length - 1, before.length - 1];
+  const resolutionCompletion = observedCompletionFrame(frames, bounds, matchesFrame);
+  if (resolutionCompletion) return { resolutionCompletion, reviewEvidence };
+
+  const earlier = squareArrivals(before, receivers, wanted);
+  let best: { frameIndex: number; square: SquareRequest; pixels: number; fraction: number } | undefined;
+  for (const [frameIndex, rows] of frames.entries()) {
+    if (rows.length !== before.length || rows.some((row, y) => row.length !== before[y]!.length)) continue;
+    for (const [i, pixels] of squareArrivals(rows, receivers, wanted).entries()) {
+      const square = wanted[i]!, fraction = pixels / square.side ** 2;
+      if (pixels > earlier[i]! && fraction >= 0.5 && (!best || fraction > best.fraction)) best = { frameIndex, square, pixels, fraction };
+    }
+  }
+  if (!best) return undefined;
+  const { frameIndex, square, pixels, fraction } = best, piece = describeSquare(square.color, square.side, palette);
+  const arrival = fraction === 1 ? `The ${piece} is inside a receiver.`
+    : `The ${piece} overlaps a receiver, with ${pixels} of its ${square.side ** 2} pixels inside.`;
+  return { resolutionAnimation: { frameIndex, bounds }, reviewEvidence: `${arrival} The exact winning condition remains open.` };
+}
 
 function readStock(observation: NativeObservation, scene: Scene): Piece[] {
   const [top, bottom] = scene.field;
@@ -504,7 +603,11 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
     const [x, y] = picked.point, action = { action_ref: 'ACTION6', data: { x, y } };
     return { status: 'proposed', kind: mergeForDemandId, contact: local, contactChoice: picked, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-      steps: [{ action, point_binding: pointBinding, expected_after: null }],
+      steps: [{ action, point_binding: pointBinding, expected_after: null,
+        resolutionExplanation: { why: situation + '.', expected: delivering
+          ? 'Compare the square and the mobile with their projected positions. Look for both receivers occupied at the same time.'
+          : picked.intent === 'advance' ? 'Look for the mobile to advance while the square stays in place.'
+            : 'Check whether the square and the mobile get close enough for the square to change color or size.' } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: 'Prepare the requested square and deliver both pieces together', situation, evidence, mode,
@@ -546,9 +649,17 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       satisfactionContract: 'accept_requested_products_of_both_kinds_simultaneously' };
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = mergeForDemandId + ':' + need.id;
     const [x, y] = choice.point, action = { action_ref: 'ACTION6', data: { x, y } };
+    const expected = choice.joint ? 'Check each requested piece against its projected position and look for their simultaneous arrival.' : {
+      produce_square: 'Look for one additional square of the requested color and size.',
+      produce_glyph: 'The two inputs should give way to a new shape, and the other pieces should stay available.',
+      gather_pair: 'Check whether the chosen input moved closer to its partner while the other products remained available.',
+      redirect_contact: 'Check whether the mobile approaches the material and whether contact changes its color or size.',
+      deliver_square: 'Look for the requested square inside the receiver.',
+      deliver_glyph: 'Look for the requested shape inside the receiver.',
+    }[choice.intent];
     return { status: 'proposed', kind: mergeForDemandId, mixed: plan.local, mixedChoice: choice, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-      steps: [{ action, point_binding: pointBinding, expected_after: null }],
+      steps: [{ action, point_binding: pointBinding, expected_after: null, resolutionExplanation: { why: situation + '.', expected } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: 'Prepare and preserve the requested products together', situation, evidence, mode, agenda: [],
@@ -633,7 +744,8 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       return {
         status: 'proposed', kind: mergeForDemandId, memory, stock, choice, needId: need.id, attempt: attemptKey(stock, choice.point),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, point_binding: witness, expected_after: prediction }],
+        steps: [{ action, point_binding: witness, expected_after: prediction,
+          resolutionExplanation: explainMaterialClick(choice, memory, observation.palette ?? []) }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
           edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
         sicSituationCard: { strategy, need: 'Make the displayed product and bring it to the receiver', situation, evidence, agenda: [],
@@ -658,11 +770,20 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (isMixedProposal(proposal)) {
         const result = transfer && observeMixedDemand(proposal.mixed, proposal.mixedChoice, after, second, transfer);
-        return { matched: result?.matched ?? false, seal_prefix: true, reason: result?.reason ?? 'mixed_demand_calibration_missing' };
+        const observed = result?.matched ? {
+          joint_delivery_projection_confirmed: 'Each requested piece was found at its projected position.',
+          intermediate_glyph_observed: 'The two inputs gave way to the intermediate shape.',
+          selected_pair_became_requested_glyph: 'The two inputs gave way to the requested shape.',
+          additional_requested_square_observed: 'There is one more square of the requested color and size.',
+          observed_piece_approached_its_target: 'The chosen piece moved closer to the position it was aimed at.',
+        }[result.reason] : undefined;
+        return { matched: result?.matched ?? false, seal_prefix: true, ...(observed ? { observed } : {}), reason: result?.reason ?? 'mixed_demand_calibration_missing' };
       }
       if (isContactProposal(proposal)) {
         const returned = observeContactDemand(proposal.contact, proposal.contactChoice, after, second);
-        return { matched: returned?.confirmed ?? false, seal_prefix: true, reason: returned?.converted ? 'contact_lowered_square_rank'
+        const observed = returned?.converted ? 'After the two pieces met, the square changed to a lower rank and the mobile remained visible.'
+          : returned?.confirmed ? 'Both pieces reached the positions predicted for this click.' : undefined;
+        return { matched: returned?.confirmed ?? false, seal_prefix: true, ...(observed ? { observed } : {}), reason: returned?.converted ? 'contact_lowered_square_rank'
           : returned?.confirmed ? 'both_bodies_remeasured_after_click' : 'contact_or_transport_not_confirmed' };
       }
       if (proposal.choice.intent === 'divert') {
@@ -677,23 +798,27 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       const reason = effect?.recipe ? 'two_inputs_consumed_and_output_observed'
         : effect && 'parallelChange' in effect && effect.parallelChange ? 'material_approached_despite_surplus_change'
           : effect ? 'material_approached_destination' : 'expected_material_effect_not_observed';
-      return { matched: !!effect, seal_prefix: true, reason };
+      const observed = effect?.recipe ? `The two inputs gave way to one ${describeSquare(effect.recipe.output, effect.recipe.outputSide, before.palette ?? [])}.`
+        : effect ? proposal.choice.intent === 'deliver' ? 'The requested square moved toward its receiver.'
+          : 'The matching squares came closer together.' : undefined;
+      return { matched: !!effect, seal_prefix: true, ...(observed ? { observed } : {}), reason };
     },
-    record(before, after, _command, _first, _second, proposal, _index, frames) {
+    record(before, after, _command, _first, _second, proposal, _index, frames = []) {
+      const completion = after.levels_completed > before.levels_completed ? deliveryProof(proposal, _first, frames, before.palette ?? []) : undefined;
       if (isMixedProposal(proposal)) {
-        if (!transfer || before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+        if (!transfer || before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
         const result = observeMixedDemand(proposal.mixed, proposal.mixedChoice, after, _second, transfer);
         const motion = calibrateMixedMotion(result.local, proposal.mixedChoice, _first, frames, transfer, after);
         mixed = motion ? { ...result.local, motion } : result.local;
         return { events: [], ...(result.matched && result.reason === 'selected_pair_became_requested_glyph'
-          ? { reviewEvidence: 'The selected pair produced the requested glyph and the unselected mobile remained in play.' } : {}) };
+          ? { reviewEvidence: 'The selected pair produced the requested glyph and the unselected mobile remained in play.' } : {}), ...completion };
       }
       if (isContactProposal(proposal)) {
-        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
         const returned = observeContactDemand(proposal.contact, proposal.contactChoice, after, _second);
         contact = returned?.next ?? { ...proposal.contact, stopped: true };
         return { events: [], ...(returned?.converted
-          ? { reviewEvidence: 'The square changed to a lower rank after the encounter and the requested mobile remained visible.' } : {}) };
+          ? { reviewEvidence: 'The square changed to a lower rank after the encounter and the requested mobile remained visible.' } : {}), ...completion };
       }
       const { memory, choice: { member } } = proposal;
       if (after.levels_completed > before.levels_completed && memory.radius && memory.recipes.length) {
@@ -701,13 +826,13 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         transfer = { palette: memory.scene.samples.map(sample => sample.color), recipes: memory.recipes, motion: memory.motion, radius: memory.radius,
           ...(mobile?.travel && mobile.diversion ? { mobileEffect: { travel: mobile.travel, diversion: mobile.diversion, refs: mobile.refs } } : {}) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const mobile = pressureReturn(proposal, after);
       const crowd = multiplePressureReturn(proposal, after);
       const pressure: Pressure | undefined = mobile?.pressure ?? (memory.pressure ? { ...memory.pressure, lost: true } : undefined);
       if (proposal.choice.intent === 'divert') {
         state = { ...memory, count: memory.count + 1, ...(pressure ? { pressure } : {}), ...(crowd ? { mobiles: crowd.mobiles } : {}) };
-        return { events: [], ...(mobile?.widened || crowd?.widened ? { reviewEvidence: 'The mobile moved away and the material stayed in place.' } : {}) };
+        return { events: [], ...(mobile?.widened || crowd?.widened ? { reviewEvidence: 'The mobile moved away and the material stayed in place.' } : {}), ...completion };
       }
       const effect = measureReturn(proposal, after), recipe = effect?.recipe;
       const previous = memory.motion.find(item => matches(item, member));
@@ -721,10 +846,10 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       state = { ...memory, motion, recipes, count: memory.count + 1, tried: [...memory.tried, proposal.attempt], ...(radius ? { radius } : {}),
         ...(pressure ? { pressure } : {}), ...(crowd ? { mobiles: crowd.mobiles } : {}) };
       if (effect && 'parallelChange' in effect && effect.parallelChange && memory.parallelContact) {
-        return { events: [], reviewEvidence: 'The planned material changed as expected, and another piece changed during the same click.' };
+        return { events: [], reviewEvidence: 'The planned material changed as expected, and another piece changed during the same click.', ...completion };
       }
       return { events: [], ...(memory.pressure?.travel === 0 && mobile?.pressure.travel ?
-        { reviewEvidence: 'The mobile changed position during the material action.' } : {}) };
+        { reviewEvidence: 'The mobile changed position during the material action.' } : {}), ...completion };
     },
     state: () => ({ state, transfer, ...(contact ? { contact } : {}), ...(mixed ? { mixed } : {}) }),
     restore(value: NativeRecord) {

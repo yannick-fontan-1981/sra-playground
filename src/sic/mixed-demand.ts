@@ -102,6 +102,10 @@ function requestedStock(stock: readonly Item[], requirements: readonly SquareDem
   return requirements.flatMap(demand => stock.filter(piece => ofDemand(piece, demand)).slice(0, demand.count));
 }
 
+export function observedRequestedGlyphs(rows: NativeRows, layout: MixedDemand['layout']) {
+  return glyphs(rows, layout.arena, [layout.request.ink]).filter(glyph => glyph.stamp === layout.request.stamp);
+}
+
 export function calibrateMixedMotion(local: MixedDemand, choice: MixedChoice, first: NativeRows,
   frames: readonly NativeRows[], known: Calibration, observation: NativeObservation): JointMotion | undefined {
   if (!local.layout.requirements || !frames.length || !known.mobileEffect?.travel) return local.motion;

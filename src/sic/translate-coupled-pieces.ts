@@ -1,13 +1,14 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { contactBox, identifyContactRoute, identifyMaskedContactRoute, identifyRelayContactRoute, observeContactRoute, planContacts, selectionPoint,
   type ContactCalibration, type ContactRoute, type ContactRouteMove } from './rectangular-contact-route.ts';
-import { calibratedPeriodicContact, choosePeriodicSample, matchesPeriodicContact, measurePeriodicContact, observePeriodicContact,
+import { calibratedPeriodicContact, choosePeriodicSample, matchesPeriodicContact, matchesPeriodicPlacements, measurePeriodicContact, observePeriodicContact,
   periodicContactBox, planPeriodicContact, projectPeriodicSnapshot,
   type PeriodicContactRoute, type PeriodicContactMove } from './periodic-contact-route.ts';
 import { planPeriodicRelay } from './periodic-relay-planner.ts';
@@ -42,6 +43,36 @@ const label = (p: NativePoint) => p.join(',');
 const advance = ([x,y]: NativePoint, dx: number, dy: number): NativePoint => [x + dx, y + dy];
 const key = (p: Position) => p.selected + '/' + p.pieces.map(label).join(';');
 const size = ([l, t, r, b]: NativeBox) => [r - l + 1, b - t + 1] as const;
+const boardPosition = ([x, y]: readonly number[]) => `(${x}, ${y})`;
+
+function explainPairStep(local: State, move: Move, supported: boolean, towardContact: boolean) {
+  const selected = move.position.selected, destination = move.position.pieces[selected]!;
+  if (move.click) return { why: `The next part of the route requires moving the piece at ${boardPosition(destination)}. Select it first.`,
+    expected: 'Check whether its center mark changes to show selection while both pieces stay in place.' };
+  if (move.contact !== undefined) return {
+    why: supported ? 'An earlier contact moved the other piece across the separator. Use that contact again to bring it toward its opening.'
+      : 'The other piece has a target across the separator. Test whether approaching it from this side sends it across.',
+    expected: `The other piece should reach ${boardPosition(move.position.pieces[move.contact]!)} while the controlled piece stays in place.`,
+  };
+  const placed = local.model.targets.some(goal => eq(goal, destination));
+  return { why: placed ? 'This move places the selected piece inside one of the matching openings.'
+    : towardContact ? 'Bring the selected piece into position to send the other piece across the separator.'
+      : 'Advance the selected piece along the route to the matching opening.',
+  expected: `The selected piece should reach ${boardPosition(destination)} while the other piece stays in place.` };
+}
+
+function explainTimedStep(route: PeriodicContactRoute, move: PeriodicContactMove, timed: boolean, reason: string, index: number) {
+  if (!timed) return { why: `${reason}. The rhythm determines when the direct route can be used.`,
+    expected: 'Compare where the controlled piece lands and how far the nearby edges extend or retract.' };
+  const where = (cell: number) => boardPosition(periodicContactBox(route, cell));
+  const pose = move.pose;
+  const expected = move.direction[0] === 'ACTION6' ? `The selection marker should move to the piece at ${where(pose.actor)}.`
+    : move.carrierContact !== undefined ? `The contacted piece should reach ${where(pose.carriers![move.carrierContact]!)}, with control still on the current piece.`
+      : move.payloadContact !== undefined ? `The shaped piece should reach ${where(pose.payloads![move.payloadContact]!)}, its planned position.`
+        : move.contact !== null ? `The contacted pusher should move to ${where(pose.sources[move.contact]!)}, clearing its prior position.`
+          : `Check that the controlled piece reaches ${where(pose.actor)} ${move.automatic.length ? 'during the projected extension' : 'while the measured moving edges advance through their next positions'}.`;
+  return { why: index ? 'Continue toward the opening while the current gap is available.' : reason + '.', expected };
+}
 
 function measure(rows: NativeRows): { model: Model; position: Position } | null {
   const parts = geometricComponents(rows), layouts = [];
@@ -223,10 +254,14 @@ async function proposeContactRoute(id: string, observation: NativeObservation, r
   const composition = id + ':' + need.id;
   const action: NativeCommand = { action_ref: move.input, data: click ? { x: click[0], y: click[1] } : {} };
   const actions = [action];
+  const expected = click ? `The piece at ${boardPosition(points[chosen]!)} should show the selection mark. The pieces should stay in place.`
+    : move.contact !== null ? `The contacted piece should reach ${boardPosition(points[goalIndex]!)} while the controlled piece stays available.`
+      : `The selected piece should reach ${boardPosition(points[chosen]!)} and the other pieces should stay in place.`;
   return {
     status: 'proposed', kind: id, contactRoute: route, contactMove: move, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-    steps: [{ action, expected_after: points, ...(witness ? { point_binding: witness } : {}) }],
+    steps: [{ action, expected_after: points, resolutionExplanation: { why: `${situation}. The plan uses ${route.path.length} remaining ${route.path.length === 1 ? 'command' : 'commands'} to fit the pieces into their openings.`, expected },
+      ...(witness ? { point_binding: witness } : {}) }],
     sicSituationCard: { strategy: choice.selected.id, need: fixed ? 'Fit the controlled piece and pushed cargo into their openings'
       : 'Fill each opening while keeping the remaining launchers available',
       situation, evidence, agenda: choice.entries, mode, triggerCard: choice.card,
@@ -297,6 +332,7 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
     periodicMoves: batch, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: route.epoch },
     steps: actions.map((action, i) => ({ action, expected_after: timed ? batch[i]!.pose : null,
+      resolutionExplanation: explainTimedStep(route, batch[i]!, timed, reason, i),
       ...(witness ? { point_binding: witness } : {}) })),
     sicSituationCard: { strategy: choice.selected.id, need: 'Reach the matching opening through periodic contact', situation: reason,
       evidence, agenda: choice.entries, mode, triggerCard: choice.card,
@@ -408,6 +444,7 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
         ...(walk.length > 1 ? { walk, focusValues: visibleFocus } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: (walk[index] ?? move).position.pieces,
+          resolutionExplanation: explainPairStep(local, walk[index] ?? move, supportedContact === true, path!.slice(index + 1).some(step => step.contact !== undefined)),
           ...(witness ? { point_binding: witness } : {}) })),
         sicSituationCard: { strategy: selected.id, need: 'Place the pieces in the matching openings', situation, evidence, agenda: entries, mode,
           triggerCard: card, focus: box(local.position.pieces[move.position.selected]!),
@@ -452,7 +489,19 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
         const prediction = calibratedPeriodicContact(local) ? proposal.periodicMoves[index] : undefined;
         const observed = after.level_epoch === before.level_epoch && after.state === before.state
           && observePeriodicContact(local, second, frames ?? [], after.observation_ref, prediction);
+        const description = observed && (() => {
+          const position = boardPosition(periodicContactBox(local, observed.pose.actor));
+          if (prediction?.direction[0] === 'ACTION6') return `The selection marker moved to the piece at ${position}.`;
+          if (prediction?.payloadContact !== undefined) return `The shaped piece reached ${boardPosition(periodicContactBox(local, observed.pose.payloads![prediction.payloadContact]!))}.`;
+          if (prediction?.carrierContact !== undefined) return `The contacted piece reached ${boardPosition(periodicContactBox(local, observed.pose.carriers![prediction.carrierContact]!))}.`;
+          if (prediction && prediction.contact !== null) return `The contacted pusher reached ${boardPosition(periodicContactBox(local, observed.pose.sources[prediction.contact]!))}.`;
+          const movement = observed.pose.actor === local.pose.actor ? `The controlled piece stayed at ${position}.` : `The controlled piece reached ${position}.`;
+          const wrapped = observed.pose.phases.filter((phase, i) => phase === 0 && (local.pose.phases[i] ?? 0) > 0).length;
+          return movement + (wrapped ? ` ${wrapped === 1 ? 'One moving edge finished' : `${wrapped} moving edges finished`} an extension and returned to the starting phase.`
+            : prediction ? ' The moving edges were in their projected positions.' : ' SIC checked the position of each moving edge to learn its rhythm.');
+        })();
         return { matched: observed ? prediction ? true : null : false, seal_prefix: !observed || !prediction,
+          ...(description ? { observed: description } : {}),
           reason: !observed ? 'periodic_contact_projection_contradicted'
             : prediction ? 'compare_step_contact_and_periodic_response' : 'measure_actuator_phases_and_actual_controlled_pose' };
       }
@@ -464,7 +513,13 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
           : !matched ? 'shape_footprint_prediction_contradicted'
             : scene.carriers && proposal.contactMove.input === 'ACTION6' ? 'carrier_selection_confirmed'
               : proposal.contactMove.contact === null ? 'carrier_moved_and_cargo_preserved' : 'cargo_translated_and_carrier_held_position';
-        return { matched, seal_prefix: true, reason };
+        const { contactMove: move } = proposal;
+        const moved = move.contact ?? move.position.selected;
+        const position = boardPosition(contactBox(scene, move.position.pieces[moved]!, moved));
+        const observed = matched ? move.input === 'ACTION6' ? `The piece at ${position} was selected. The pieces stayed in place.`
+          : move.contact !== null ? `The contacted piece reached ${position}. The selected piece kept its position.`
+            : `The selected piece reached ${position}. All other pieces stayed in place.` : result ? 'The tracked pieces stayed in their previous positions.' : undefined;
+        return { matched, ...(observed ? { observed } : {}), seal_prefix: true, reason };
       }
       const step = leg(proposal, index), result = returned(second, step);
       const matched = result !== null && (key(result) === key(step.move.position) || step.move.contact !== undefined && key(result) !== key(step.local.position));
@@ -472,14 +527,27 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
       const boxes = index + 1 < proposal.actions.length ? [step.local.position.pieces[selected]!, step.move.position.pieces[selected]!]
         .map(([x, y]): NativeBox => [x, y, x + side - 1, y + side - 1]) : [];
       const stable = boxes.length > 0 && unchangedOutside(first, second, boxes);
-      return { matched, seal_prefix: !matched || !stable, reason: matched ? 'piece_positions_observed' : 'piece_projection_unconfirmed' };
+      const moved = result && result.pieces.flatMap((part, i) => eq(part, step.local.position.pieces[i]!) ? [] : [part]);
+      const observed = moved ? moved.length ? `The ${moved.length === 1 ? 'piece reached' : 'pieces reached'} ${moved.map(boardPosition).join(' and ')}.`
+        : matched && step.move.click ? 'The selection mark changed while both pieces stayed in place.' : 'Both pieces stayed in place.' : undefined;
+      return { matched, ...(observed ? { observed } : {}), seal_prefix: !matched || !stable,
+        reason: matched ? 'piece_positions_observed' : 'piece_projection_unconfirmed' };
     },
-    record(before, after, _action, first, second, proposal, index, frames) {
+    record(before, after, _action, first, second, proposal, index, frames = []) {
+      const scored = after.levels_completed > before.levels_completed;
+      const bounds: NativeBox = [0, 0, first[0]!.length - 1, first.length - 1];
       if (isPeriodic(proposal)) {
         const local = index > 0 && periodic?.epoch === before.level_epoch ? periodic : proposal.periodicRoute;
-        if (after.levels_completed > before.levels_completed) {
+        if (scored) {
           periodic = { ...local, evidence: [...local.evidence.slice(-5), after.observation_ref] };
-          return { events: [], reviewEvidence: 'The measured phase route reached the opening and advanced the level.' };
+          const pose = proposal.periodicMoves[index]?.pose;
+          const placed = pose && (local.payloads ?? []).every((body, i) => body.goal === pose.payloads?.[i])
+            && (local.carriers ? local.carriers.every((body, i) => body.goal === pose.carriers?.[i]) : pose.actor === local.goal);
+          const resolutionCompletion = placed && observedCompletionFrame(frames, bounds, frame => matchesPeriodicPlacements(local, frame, pose));
+          return resolutionCompletion ? { events: [], resolutionCompletion,
+            reviewEvidence: local.carriers || local.payloads?.length
+              ? 'The winning animation shows the projected pieces inside their matching openings.'
+              : 'The winning animation shows the controlled piece in the matching opening after the timed approach.' } : { events: [] };
         }
         const prediction = calibratedPeriodicContact(local) ? proposal.periodicMoves[index] : undefined;
         const observed = after.level_epoch === before.level_epoch && after.state === before.state
@@ -488,14 +556,29 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
         return { events: [] };
       }
       if (isRoute(proposal)) {
-        if (after.levels_completed > before.levels_completed) {
+        if (scored) {
           route = { ...proposal.contactRoute, position: proposal.contactMove.position, path: [],
             evidence: [...proposal.contactRoute.evidence.slice(-5), after.observation_ref] };
+          const { contactRoute: previous, contactMove: move } = proposal;
+          const placed = previous.scene.pieces.every((piece, i) => (piece.goalOptions ?? [piece.goal]).includes(move.position.pieces[i]!));
+          const resolutionCompletion = placed && observedCompletionFrame(frames, bounds, frame =>
+            observeContactRoute(frame, previous, move, after.observation_ref)?.position === move.position);
+          if (resolutionCompletion) return { events: [], resolutionCompletion,
+            reviewEvidence: 'The winning animation shows all the tracked pieces occupying their matching openings.' };
         } else if (before.level_epoch === after.level_epoch && before.state === after.state) {
           route = observeContactRoute(second, proposal.contactRoute, proposal.contactMove, after.observation_ref) ??
             { ...proposal.contactRoute, stopped: true };
         }
         return { events: [] };
+      }
+      if (scored) {
+        const step = leg(proposal, index), { targets } = step.local.model;
+        const resolutionCompletion = observedCompletionFrame(frames, bounds, frame => {
+          const measured = returned(frame, step);
+          return !!measured && targets.every(target => measured.pieces.some(piece => eq(piece, target)));
+        });
+        if (resolutionCompletion) return { events: [], resolutionCompletion,
+          reviewEvidence: 'The winning animation shows the two pieces in the two matching openings.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const step = leg(proposal, index), local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? step.local;
