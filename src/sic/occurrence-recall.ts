@@ -90,15 +90,69 @@ function singleChoice(scene: Scene, predictions: readonly Prediction[]) {
   return votes.size === 1 ? scene.occurrences.find(part => votes.has(part.id)) ?? null : null;
 }
 
-function progress(before: Scene, after: Scene | null) {
-  if (!after || after.key === before.key || after.indicators.length !== before.indicators.length) return false;
-  let changed = 0;
+function changedIndicator(before: Scene, after: Scene) {
+  if (after.key === before.key || after.indicators.length !== before.indicators.length) return null;
+  let changed: number | null = null;
   for (const [index, { bbox, value }] of before.indicators.entries()) {
     const next = after.indicators[index]!;
-    if (bbox.some((coordinate, i) => coordinate !== next.bbox[i])) return false;
-    if (value !== next.value) changed++;
+    if (bbox.some((coordinate, i) => coordinate !== next.bbox[i])) return null;
+    if (value === next.value) continue;
+    if (changed !== null) return null;
+    changed = index;
   }
-  return changed === 1;
+  return changed;
+}
+
+function indicatorReturn(index: number) {
+  return `Segment ${index + 1} from the left changed color. The other progress segments stayed the same.`;
+}
+
+function correspondence(key: string) {
+  const [, relation, withColor, ...variants] = key.split(':');
+  const pattern = withColor === 'true' ? 'shape and color' : 'shape';
+  const reference = relation === 'previous' ? 'a figure on the previous board'
+    : relation === 'chosen' ? 'the last figure clicked'
+    : relation === 'unchosen' ? 'a figure left unclicked on the previous board' : 'a figure seen earlier';
+  const orientation = variants.includes('rotation'), size = variants.includes('scale');
+  const allowance = orientation && size ? ', allowing turns and changes in size'
+    : orientation ? ', allowing turns' : size ? ', allowing changes in size' : '';
+  return `the ${pattern} of ${reference}${allowance}`;
+}
+
+function explainingPrediction(predictions: readonly Prediction[], chosen: Occurrence) {
+  return predictions.find(prediction => prediction.resized?.includes(chosen.id))
+    ?? predictions.find(prediction => prediction.turned?.includes(chosen.id))
+    ?? predictions.find(prediction => prediction.key.split(':')[1] === 'unchosen') ?? predictions[0];
+}
+
+function correspondenceReason(scene: Scene, chosen: Occurrence, predictions: readonly Prediction[], testing: boolean) {
+  const rule = explainingPrediction(predictions, chosen);
+  if (!rule) return undefined;
+  const count = scene.occurrences.length;
+  const match = count === 1 ? 'The only visible figure matches' : `Of ${count} figures, only this one matches`;
+  if (testing) return `${match} ${correspondence(rule.key)}. Earlier clicks worked with ${rule.scaledFrom ? 'figures of the same size' : 'figures facing the same way'}. This click tests the new match.`;
+  return `${match} ${correspondence(rule.key)}. ${predictions.length > 1
+    ? 'The other supported rules that singled out a figure also chose this one.' : 'Earlier successful clicks support this rule.'}`;
+}
+
+function occurrenceFinding(proposal: Proposal, learned: State) {
+  const { local, scene, chosen, predictions } = proposal;
+  if (proposal.scaleTest) return 'The click advanced the sequence even though the matching figure changed size.';
+  if (proposal.rotationTest) return 'The click advanced the sequence even though the matching figure was turned.';
+  if (!local.context) return 'Clicking the only visible figure advances the opening board.';
+  if (scene.occurrences.length < 2) return undefined;
+  const rejected = predictions.find(({ key, candidates }) => !local.rules[key]?.contradicted
+    && learned.rules[key]?.contradicted && (candidates.length === 1 || (local.rules[key]?.supports.length ?? 0) > 0
+      || key.endsWith(':chosen:false')));
+  if (rejected) {
+    const conflict = rejected.candidates.length === 0 ? 'found no matching figure on this board'
+      : rejected.candidates.length === 1 ? 'picked a different figure' : 'excluded this figure';
+    return `This click counts against matching ${correspondence(rejected.key)}. That rule ${conflict}.`;
+  }
+  const previous = occurrenceEvidence(local), next = occurrenceEvidence(learned);
+  const gained = predictions.find(({ key, minimum, orientedKey, scaledFrom }) => !orientedKey && !scaledFrom
+    && !previous.established(key, minimum) && next.established(key, minimum));
+  return gained ? `Matching ${correspondence(gained.key)} has now singled out the successful click on ${gained.minimum === 1 ? 'one board' : `${gained.minimum} boards`}.` : undefined;
 }
 
 function occurrenceEvidence(local: State) {
@@ -169,7 +223,7 @@ export function chooseVisibleOccurrence(previous: State | undefined, observation
 export function observeVisibleOccurrence({ local, scene, chosen, predictions }: NonNullable<ReturnType<typeof chooseVisibleOccurrence>>,
   after: NativeObservation, rows: NativeRows) {
   const next = measureOccurrenceScene(rows, after, scene.calibration, occurrenceMeasurement) as Scene | null;
-  return next && progress(scene, next) && !local.visited.includes(next.key)
+  return next && changedIndicator(scene, next) !== null && !local.visited.includes(next.key)
     ? learnOccurrenceChoice(local, scene, chosen, predictions, after) : null;
 }
 
@@ -190,9 +244,13 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
       const local = prior ?? { ...empty(observation.level_epoch), calibration: recalled?.calibration ?? null, rules: recalled?.rules ?? {} };
       if (local.stopped || local.visited.length >= 48) return null;
       let measured = measureOccurrenceScene(rows, observation, local.calibration, occurrenceMeasurement) as Scene | null;
+      let recalibratedSize = false;
       if (recalled && !prior && !measured?.occurrences.length) {
         const scaled = measureOccurrenceScene(rows, observation, local.calibration, { ...occurrenceMeasurement, inferIntegerScale: true }) as Scene | null;
-        if (scaled?.occurrences.length === 1 && (scaled.calibration.foreground_scale ?? 1) > 1) measured = scaled;
+        if (scaled?.occurrences.length === 1 && (scaled.calibration.foreground_scale ?? 1) > 1) {
+          measured = scaled;
+          recalibratedSize = true;
+        }
       }
       if (!measured || !hasMeter(measured) || measured.occurrences.length > 16 || local.visited.includes(measured.key)) return null;
       const scene = identifyShapes(measured);
@@ -242,9 +300,16 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
       const [x, y] = chosen.point;
       const command = { action_ref: 'ACTION6', data: { x, y } }, actions = [command];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, chosen.point, { reason: label, evidence });
+      const why = strategy === 'P02' ? correspondenceReason(scene, chosen, supported, false)
+        : visible ? scene.occurrences.length === 1 ? 'The only visible figure has a frame around it. The frame is the cue for this click.'
+          : `Of the ${scene.occurrences.length} visible figures, this is the only one with a frame around it. The frame is the cue for this test.`
+        : start && recalled ? `The previous level advanced after a click on its only opening figure and was later completed. This board also starts with one figure.${recalibratedSize
+          ? ' SIC found it by checking the earlier shape dimensions at a larger scale.' : ''}`
+        : correspondenceReason(scene, chosen, rotationTest ? turns : scales, true);
       return { status: 'proposed', kind: verifyOccurrenceChoiceId, actions, local, scene, chosen, predictions, needId: need.id,
         ...(rotationTest ? { rotationTest: true } : {}), ...(scaleTest ? { scaleTest: true } : {}),
-        steps: [{ action: command, expected_after: null, point_binding: binding }],
+        steps: [{ action: command, expected_after: null, point_binding: binding,
+          resolutionExplanation: { why, evidence, expected: 'Look for exactly one segment of the progress strip changing color. If the level ends, check the game’s completion counter.' } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -267,31 +332,43 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       const next = measureOccurrenceScene(second, after, proposal.scene.calibration, occurrenceMeasurement) as Scene | null;
-      const matched = !!next && progress(proposal.scene, next) && !proposal.local.visited.includes(next.key);
-      return { matched, seal_prefix: true, reason: matched ? 'one_visible_indicator_changed' : 'occurrence_progress_not_confirmed' };
+      const changed = next && !proposal.local.visited.includes(next.key) ? changedIndicator(proposal.scene, next) : null;
+      return { matched: changed !== null, seal_prefix: true,
+        reason: changed !== null ? 'one_visible_indicator_changed' : 'occurrence_progress_not_confirmed',
+        observed: changed !== null ? indicatorReturn(changed)
+          : 'The return did not show exactly one segment changing on an unseen board. SIC dropped this selection to reassess.' };
     },
     record(before, after, _command, first, second, proposal, _index, frames) {
       const { local, scene, chosen, predictions } = proposal;
       if (after.levels_completed > before.levels_completed && local.singletonStart) {
         transfer = retainOccurrenceChoice(local, scene, after);
+        let changed: number | null = null;
         const witness = scene.indicators.length ? observedCompletionFrame(frames,
           encloseReturnRegions(chosen.bbox, scene.indicators.map(({ bbox }) => bbox)), frame => {
             if (frame.length !== first.length || frame.some((row, y) => row.length !== first[y]?.length)) return false;
             const returned = measureOccurrenceScene(frame, before, scene.calibration, occurrenceMeasurement) as Scene | null;
-            return !!returned && progress(scene, returned) && !local.visited.includes(returned.key);
+            changed = returned && !local.visited.includes(returned.key) ? changedIndicator(scene, returned) : null;
+            return changed !== null;
           }) : undefined;
-        return { events: [], ...(witness ? { resolutionCompletion: witness,
-          reviewEvidence: 'One sequence indicator changed after the selected occurrence was clicked.' } : {}) };
+        return { events: [], ...(witness && changed !== null ? { resolutionCompletion: witness,
+          reviewEvidence: indicatorReturn(changed) } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = measureOccurrenceScene(second, after, scene.calibration, occurrenceMeasurement) as Scene | null;
-      if (!next || !progress(scene, next) || local.visited.includes(next.key)) {
+      const changed = next && !local.visited.includes(next.key) ? changedIndicator(scene, next) : null;
+      if (changed === null || !next) {
         state = { ...local, stopped: true };
         return { events: [] };
       }
       state = learnOccurrenceChoice(local, scene, chosen, predictions, after);
-      return { events: [], ...(proposal.scaleTest ? { reviewEvidence: 'The visible sequence advanced after selecting an occurrence at a different size' }
-        : proposal.rotationTest ? { reviewEvidence: 'The visible sequence advanced after selecting the rotated occurrence' } : {}) };
+      const finding = occurrenceFinding(proposal, state);
+      if (!finding) return { events: [] };
+      const witness = observedCompletionFrame(frames, encloseReturnRegions(chosen.bbox, scene.indicators.map(({ bbox }) => bbox)), frame => {
+        const returned = measureOccurrenceScene(frame, after, scene.calibration, occurrenceMeasurement) as Scene | null;
+        return returned?.key === next.key;
+      });
+      return { events: [], reviewEvidence: finding,
+        ...(witness?.frameIndex != null ? { resolutionAnimation: { frameIndex: witness.frameIndex, bounds: witness.bounds } } : {}) };
     },
     state: () => ({ ...state, transfer }),
     restore(value: NativeRecord) {
