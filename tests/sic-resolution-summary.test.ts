@@ -390,6 +390,25 @@ test('the final input can show an added shape in motion before the next scene', 
   assert.equal(observeFinalInputReaction(before, [first, second]), undefined);
 });
 
+test('matching movement before completion stays visible alongside a small separate change', () => {
+  const board = (top: number, remainingMark: boolean, extraMark = false) => Array.from({ length: 20 }, (_, y) =>
+    Array.from({ length: 20 }, (_, x) => {
+      if (remainingMark && x === 16 && (y === 16 || y === 17)) return 4;
+      if (extraMark && x === 18 && y === 4) return 5;
+      if (4 <= x && x <= 7 && top <= y && y < top + 4) return y < top + 2 ? 1 : 2;
+      return 0;
+    }));
+  const before = board(6, true), after = board(3, false), next = before.map(row => row.map(() => 9));
+  const up = { command: { action_ref: 'ACTION1' }, settledNext: next };
+  const reaction = observeFinalInputReaction(before, [after, next], up);
+  assert.deepEqual(reaction?.resolutionCompletion, { frameIndex: 0, effectOnly: true, bounds: [4, 3, 7, 9] });
+  assert.match(reaction?.reviewEvidence ?? '', /2 shapes kept their outlines and moved 3 pixels up together/);
+  assert.match(reaction?.reviewEvidence ?? '', /2-pixel region also changed.*winning condition remains open/);
+  assert.equal(observeFinalInputReaction(before, [after, next], { ...up, command: { action_ref: 'ACTION2' } }), undefined);
+  assert.equal(observeFinalInputReaction(before, [board(3, false, true), next], up), undefined);
+  assert.equal(observeFinalInputReaction(before, [next, after], up), undefined);
+});
+
 test('a repeatable recolor near the winning click can support the observed response', () => {
   const board = (ink: number) => Array.from({ length: 12 }, (_, y) =>
     Array.from({ length: 14 }, (_, x) => x >= 6 && x <= 8 && y >= 4 && y <= 5 ? ink : 0));
