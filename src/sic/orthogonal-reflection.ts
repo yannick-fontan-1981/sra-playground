@@ -180,10 +180,22 @@ function reconcile(world: OrthogonalWorld, measured: Cell[], previous?: Orthogon
   return { ...world, targets: [...targets] };
 }
 
-export function reconcileOrthogonalReflection(world: OrthogonalWorld, rows: NativeRows, previous = world): OrthogonalWorld | null {
+function visibleLattice(world: OrthogonalWorld, rows: NativeRows): boolean {
   const { pitch, phase, size } = world;
-  if (rows.length < phase[1] + size[1] * pitch || !rows[0] || rows[0].length < phase[0] + size[0] * pitch) return null;
-  return reconcile(world, cells(rows, world), previous);
+  return rows.length >= phase[1] + size[1] * pitch && (rows[0]?.length ?? 0) >= phase[0] + size[0] * pitch;
+}
+
+export function reconcileOrthogonalReflection(world: OrthogonalWorld, rows: NativeRows, previous = world): OrthogonalWorld | null {
+  return visibleLattice(world, rows) ? reconcile(world, cells(rows, world), previous) : null;
+}
+
+export function coversOrthogonalTargets(world: OrthogonalWorld, rows: NativeRows, previous: OrthogonalWorld): boolean {
+  if (!visibleLattice(world, rows)) return false;
+  const measured = cells(rows, world);
+  const returned = reconcile(world, measured, previous);
+  if (!returned?.targets.length) return false;
+  const covered = new Set(measured.filter(({ ink }) => ink === world.direct || ink === world.image).map(({ key }) => key));
+  return returned.targets.every(key => covered.has(key));
 }
 
 export function selectOrthogonalContributor(world: OrthogonalWorld, rows: NativeRows): OrthogonalWorld | null {
