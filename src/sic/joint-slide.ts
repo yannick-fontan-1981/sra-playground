@@ -13,7 +13,8 @@ type Board = { origin: NativePoint; pitch: number; width: number; height: number
 type Direction = readonly [string, NativePoint];
 export type JointSlide = { epoch: number; board: Board; world: World; rules: Rule[]; refs: string[]; inputs?: readonly Direction[] };
 type SlideProjection = { next: World; crossedSeam: boolean; reachedSlot: boolean };
-export type JointSlideStep = SlideProjection & { input: string; rule: Rule; distance: number; temporarilyVacatesSeat: boolean };
+export type JointSlideStep = SlideProjection & { input: string; direction: NativePoint; rule: Rule; distance: number;
+  goal: 'contact' | 'settle'; temporarilyVacatesSeat: boolean };
 type Part = ReturnType<typeof supportParts>[number];
 type Bounds = Part['bbox'];
 
@@ -216,19 +217,20 @@ export function chooseJointSlide(local: JointSlide, remaining: number, preferCon
   };
 
   for (const rule of rules) {
-    const queue: { world: World; first: (SlideProjection & { input: string }) | null; distance: number }[] =
+    const queue: { world: World; first: (SlideProjection & { input: string; direction: NativePoint }) | null; distance: number }[] =
       [{ world, first: null, distance: 0 }];
     const visited = new Set([JSON.stringify(world)]);
     for (let i = 0; i < queue.length && i < (board.open ? 14_000 : 2_000); i++) {
       const node = queue[i]!;
-      if (node.first && atGoal(node.world)) return { ...node.first, rule, distance: node.distance,
+      if (node.first && atGoal(node.world)) return { ...node.first, rule, distance: node.distance, goal: 'settle',
         temporarilyVacatesSeat: world.pieces.some(seated) && !node.first.next.pieces.some(seated) };
       if (node.distance >= Math.min(remaining, 64)) continue;
       for (const [input, delta] of local.inputs ?? moves) {
         const prediction = advance(node.world, delta, rule);
         if (!prediction) continue;
-        const { next, reachedSlot } = prediction, first = node.first ?? { input, ...prediction };
-        if (!board.open && preferContact && reachedSlot) return { ...first, rule, distance: node.distance + 1, temporarilyVacatesSeat: false };
+        const { next, reachedSlot } = prediction, first = node.first ?? { input, direction: delta, ...prediction };
+        if (!board.open && preferContact && reachedSlot) return { ...first, rule, distance: node.distance + 1,
+          goal: 'contact', temporarilyVacatesSeat: false };
         const stamp = JSON.stringify(next);
         if (visited.has(stamp)) continue;
         visited.add(stamp);

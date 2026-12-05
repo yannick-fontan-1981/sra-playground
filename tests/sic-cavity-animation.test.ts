@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { animationSlideDirection } from '../src/sic/cavity-access.ts';
+import { animationSlideDirection, observeSlideOpenings } from '../src/sic/cavity-access.ts';
 import { acquireTemporalOpening, movingOpeningMask } from '../src/sic/temporal-cavity.ts';
 import { observedCommandFrontier, rememberCommandReturn, type ObservedCommandGraph } from '../src/sic/observed-command-frontier.ts';
 import { pairedOpenings } from '../src/sic/paired-opening.ts';
 import { measureSlideBoundary, rectangularSlideInteriors } from '../src/sic/slide-boundary.ts';
-import { chooseJointSlide, observeJointSlide, readSingleSlide } from '../src/sic/joint-slide.ts';
+import { chooseJointSlide, observeJointSlide, readSingleSlide, type JointSlide } from '../src/sic/joint-slide.ts';
 import { supportParts } from '../src/logos-engine/v6-support-measurements.ts';
 import type { NativeObservation, NativePoint } from '../src/logos-engine/v6-native-types.ts';
 
@@ -27,6 +27,36 @@ test('slide direction follows local steps across a wrap even if overall displace
   assert.deepEqual(animationSlideDirection([[26, 48], [22, 48], [18, 48], [6, 48], [50, 48], [46, 48]], 4, 4), [-1, 0]);
   assert.deepEqual(animationSlideDirection([[46, 48], [50, 48], [6, 48], [10, 48], [38, 48]], 4, 4), [1, 0]);
   assert.equal(animationSlideDirection([[26, 48], [22, 48], [26, 48]], 4, 4), null);
+});
+
+test('a painted opening needs a visible approach before it can witness contact', () => {
+  for (const spacing of [2, 3]) {
+    const transpose = spacing === 3, ink = transpose ? 11 : 5;
+    const orient = (x: number, y: number): NativePoint => transpose ? [y, x] : [x, y];
+    const colored = { at: orient(4, 2), ink }, piece = { at: orient(0, 2), ink };
+    const layout: JointSlide = {
+      epoch: 1, refs: ['measured'], inputs: [[transpose ? 'ACTION2' : 'ACTION4', orient(1, 0)]],
+      board: { origin: [1, 1], pitch: spacing, width: 8, height: 8, colored, paint: {},
+        floor: Array.from({ length: 64 }, (_, cell) => `${cell % 8},${Math.floor(cell / 8)}`) },
+      world: { pieces: [piece], patrols: [] }, rules: [{ wrap: false, reverseAndMove: true, reservePreviousMask: false }],
+    };
+    const frame = (position?: NativePoint) => Array.from({ length: 8 * spacing + 2 }, (_, y) =>
+      Array.from({ length: 8 * spacing + 2 }, (_, x) => {
+        const column = Math.floor((x - 1) / spacing), row = Math.floor((y - 1) / spacing);
+        return [position, colored.at].some(at => at?.[0] === column && at[1] === row) ? ink : 0;
+      }));
+    const before = frame(piece.at), step = chooseJointSlide(layout, 1);
+    assert.ok(step && step.goal === 'contact');
+    assert.equal(observeSlideOpenings(layout, step, before, [frame()]), undefined);
+    const contact = frame(orient(3, 2));
+    assert.equal(observeSlideOpenings(layout, step, before, [contact]), undefined);
+    const witness = observeSlideOpenings(layout, step, before, [frame(orient(2, 2)), contact]);
+    assert.equal(witness?.proof.frameIndex, 1);
+    assert.equal(witness?.contactOnly, true);
+    const [edgeX, edgeY] = orient(3, 2);
+    contact[1 + edgeY * spacing]![1 + edgeX * spacing] = 0;
+    assert.equal(observeSlideOpenings(layout, step, before, [frame(orient(2, 2)), contact])?.proof.frameIndex, 1);
+  }
 });
 
 for (const variant of [
