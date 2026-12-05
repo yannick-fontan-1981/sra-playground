@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { NativeObservation, NativePoint } from '../src/logos-engine/v6-native-types.ts';
-import { beginRecording, chooseRecording, observeRecording, type RecordingScene } from '../src/sic/recorded-replay-access.ts';
+import { beginRecording, chooseRecording, observeRecording, recordingPulseEvidence, type RecordingScene } from '../src/sic/recorded-replay-access.ts';
 
 const start: NativePoint = [1, 1], entrance: NativePoint = [4, 1], landing: NativePoint = [10, 1];
 const goal: NativePoint = [13, 1];
@@ -32,12 +32,14 @@ test('a contact must produce an animated change inside the link to be recorded a
   const choice = chooseRecording(observation(start), rows, startRecording())!;
   assert.deepEqual(choice.expected, entrance);
   assert.equal(observeRecording(choice, observation(entrance), rows, rows, [rows, rows]), null);
+  assert.equal(observeRecording(choice, observation(entrance), rows, rows, [rows.slice(0, 1), rows.slice(0, 1)]), null);
   const pulse = rows.map(row => [...row]);
   pulse[1]![7] = 3;
   pulse[1]![8] = 3;
   const seen = observeRecording(choice, observation(entrance), rows, rows, [rows, pulse, pulse, rows]);
   assert.equal(seen?.pendingPulse?.tick, 1);
   assert.equal(seen?.pending.length, 0);
+  assert.deepEqual(recordingPulseEvidence(choice, rows, rows, [rows, pulse, pulse, rows]), { frameIndex: 1, bounds: scene.transfer!.channel });
 });
 
 test('a second visible link cannot certify the first contact with its own animation', () => {
