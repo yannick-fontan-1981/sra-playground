@@ -8,7 +8,7 @@ import { rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-
 import { cropReturn } from '../src/logos-engine/v6-public-return-visuals.ts';
 
 const capped = (text, size = 420) => typeof text === 'string' && text ? text.slice(0, size) : undefined;
-const compactStep = ({ proof, contactFindings, ...step }) => ({ ...step, ...(proof ? { proof: { label: proof.label, action: proof.action } } : {}) });
+const compactStep = ({ proof, contactFindings, ...step }) => ({ ...step, ...(proof ? { proof: { label: proof.label, action: proof.action, afterLabel: proof.afterLabel } } : {}) });
 const historyDetailsLimit = 96;
 const terms = /\b(?:crate|water|mirror|door|gate|button|pressure plate|platform|enemy|key|furnace|carrier|switch|teleport)\b/gi;
 
@@ -106,10 +106,11 @@ export function createResolutionAudit() {
       if (last && !last.acquired && state.sessionId === session && last.sequence === state.sequence
         && state.actions === last.sequence && state.status !== 'error') {
         last.acquired = state;
-        history.recordEffects(session, readRecordedResolutionReturns(state), {
-          action: last.sequence, before: last.before.frame,
-          frames: last.next.frames.length ? last.next.frames : [last.next.frame],
-        });
+        for (const effect of readRecordedResolutionReturns(state)) {
+          const action = effect.action === last.sequence ? last : pending.find(draft => draft.sequence === effect.action);
+          history.recordEffects(session, [effect], action ? { action: action.sequence, before: action.before.frame,
+            frames: action.next.frames.length ? action.next.frames : [action.next.frame] } : undefined);
+        }
       }
     },
     recovered(state, method, level) {
@@ -129,6 +130,11 @@ export function createResolutionAudit() {
         if (step?.completed && (step.proof?.label === 'Completion animation' || step.proof?.label === 'Submitted arrangement')) {
           row.completionWitness = true;
           row.completionFrame = step.proof.afterLabel ?? null;
+          row.proof = true;
+        }
+        if (step?.proof?.label === 'Observed animation' && step.proof.action === row.sequence) {
+          row.animationFrame = step.proof.afterLabel ?? null;
+          row.animationWitness = true;
           row.proof = true;
         }
         if (step?.recordedEffect) {
