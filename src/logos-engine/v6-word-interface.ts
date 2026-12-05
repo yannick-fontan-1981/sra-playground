@@ -5,12 +5,14 @@
  */
 import { compareUnicode } from './canonical.ts';
 import { projection, v6Digest } from './v6-native-observer.ts';
-import type { NativePublicObservation, NativeRows } from './v6-native-types.ts';
+import type { NativeBox, NativePublicObservation, NativeRows } from './v6-native-types.ts';
 export type WordRecord = Record<string, any>;
 export interface WordCommand extends WordRecord { action_ref: string; data?: Record<string, number> }
 export interface WordObservation extends WordRecord { entities: readonly WordRecord[]; level_epoch: number; levels_completed: number; observation_ref: string; frame_hash: string; state: string }
 export type WordState = readonly [word: readonly string[], focus: number];
 export interface TypedWordRule { input_type_ref: string; output_type_ref: string; left: readonly string[]; right: readonly string[]; rule_ref: string; provenance_refs: readonly string[] }
+type RuleSpan = readonly [inputStart: number, inputEnd: number, outputStart: number, outputEnd: number, ruleRef: string];
+export type WordRuleUse = { inputStart: number; inputEnd: number; outputStart: number; outputEnd: number; box: NativeBox };
 const keyOf = (value: unknown): string => JSON.stringify(value);
 const addressed = (action: WordCommand): boolean => !!action.data && Object.keys(action.data).length > 0;
 const modulo = (a: number, n: number) => (a % n + n) % n;
@@ -111,9 +113,9 @@ function composeTypedWord(word: readonly string[], rules: readonly TypedWordRule
     byType.set(rule.input_type_ref, outputs);
   }
   const budget = new WordBudget(32768);
-  const outputs = new Map<string, { word: string[]; stages: number }>();
-  type SearchState = { word: readonly string[]; types: readonly string[] };
-  const pending: SearchState[] = [{ word, types: [from] }];
+  const outputs = new Map<string, { word: string[]; stages: number; derivation: RuleSpan[][] }>();
+  type SearchState = { word: readonly string[]; types: readonly string[]; derivation: RuleSpan[][] };
+  const pending: SearchState[] = [{ word, types: [from], derivation: [] }];
   const seen = new Set<string>();
   for (let cursor = 0; cursor < pending.length; cursor++) {
     const state = pending[cursor]!, last = state.types.at(-1)!;
@@ -125,16 +127,17 @@ function composeTypedWord(word: readonly string[], rules: readonly TypedWordRule
       if (!complete || budget.reached) return null;
       for (const parse of parses) {
         const translated = parse.output_word as string[];
+        const derivation = [...state.derivation, parse.derivation as RuleSpan[]];
         if (type === to) {
           if (translated.length !== goalLength) continue;
           const key = keyOf(translated), prior = outputs.get(key);
-          if (!prior || types.length - 1 < prior.stages) outputs.set(key, { word: translated, stages: types.length - 1 });
+          if (!prior || types.length - 1 < prior.stages) outputs.set(key, { word: translated, stages: types.length - 1, derivation });
           if (outputs.size > 1) return null;
         } else {
           const key = keyOf([types, translated]);
           if (seen.has(key)) continue;
           seen.add(key);
-          pending.push({ word: translated, types });
+          pending.push({ word: translated, types, derivation });
         }
       }
     }
@@ -204,14 +207,24 @@ export async function measureWordScene(observation: WordObservation, rows: Nativ
   const from = String(source.type), to = String(editable.type);
   const [parses, , complete] = parseTypedWord(word, rules, from, to, maximum, states, budget);
   const outputs = new Map(parses.filter(parse => parse.output_word.length === maximum).map(parse => [keyOf(parse.output_word), parse.output_word]));
+  const describe = (derivation: RuleSpan[][]) => {
+    const ruleBoxes = new Map(rules.map((rule, i) => [rule.rule_ref, table[i]![0].box as NativeBox]));
+    return { ruleBoxes: table.flatMap(pair => pair.map(item => item.box as NativeBox)), derivation: derivation.map(stage => stage.flatMap(
+      ([inputStart, inputEnd, outputStart, outputEnd, ruleRef]): WordRuleUse[] => {
+        const box = ruleBoxes.get(ruleRef);
+        return box ? [{ inputStart, inputEnd, outputStart, outputEnd, box }] : [];
+      })) };
+  };
   if (allowComposition && !outputs.size && !budget.reached
     && !rules.some(rule => rule.input_type_ref === from && rule.output_type_ref === to)) {
     const composed = composeTypedWord(word, rules, from, to, maximum);
     if (composed) return { editable, source, cursor, ink, target: composed.word, rule_count: rules.length,
-      bounded_derivations_complete: true, goal_length: maximum, translation_stages: composed.stages };
+      bounded_derivations_complete: true, goal_length: maximum, translation_stages: composed.stages, ...describe(composed.derivation) };
   }
   if (outputs.size !== 1 || budget.reached) return null;
-  return { editable, source, cursor, ink, target: [...outputs.values()][0], rule_count: rules.length, parse_count: parses.length, bounded_derivations_complete: complete, goal_length: maximum };
+  const derivation = parses.find(parse => parse.output_word.length === maximum)?.derivation as RuleSpan[] | undefined;
+  return { editable, source, cursor, ink, target: [...outputs.values()][0], rule_count: rules.length, parse_count: parses.length,
+    bounded_derivations_complete: complete, goal_length: maximum, ...(allowComposition && derivation ? describe([derivation]) : {}) };
 }
 
 export function wordEditPath(graph: ReadonlyMap<string, ReadonlyMap<string, string>>, start: string, goal: string): string[] | null {
