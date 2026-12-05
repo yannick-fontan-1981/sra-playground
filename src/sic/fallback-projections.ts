@@ -300,16 +300,16 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       const { model } = compartment, layout = prior?.layout ?? measureCompartments(rows);
       const choice = layout && selectCompartmentInteraction(layout, rows, model);
       if (layout && choice) {
-        const label = choice.phase === 'feed' ? 'Open the gate between the feeding group and its resources'
+        const label = choice.phase === 'feed' ? 'Open the passage between the feeding group and its resources'
           : choice.phase === 'grow' ? 'Advance growth while keeping the larger reference isolated'
-            : 'Open the gate to the reference once both sprites have compatible sizes';
+            : 'Open the passage to the reference once the size comparison supports an encounter';
         const purpose = choice.phase === 'connect'
           ? 'The size comparison supports testing an encounter. The selected passage can connect the two pieces’ compartments.'
           : 'The selected passage can let the smaller pieces reach their resources while the larger reference stays isolated.';
         return { command: click(choice.gate.point), box: pointBox(choice.gate.point), goal: choice.threshold.box,
           objective: 'grow_before_connecting_to_larger_sprite', label, evidence: [...new Set([...model.evidence, ...evidence])],
           explanation: explainCompartmentExperiment(choice, purpose),
-          recurring: 'Use the measured effects of feeding, growth and opening gates',
+          recurring: 'Use the measured effects of feeding, growth and opening passages',
           ...(!prior && compartment.calibration?.layout.rooms.length !== layout.rooms.length
             ? { novelty: 'The current gate network has a different number of compartments' } : {}),
           check: { kind: 'compartment', plan: { local: { epoch: observation.level_epoch, layout, evidence },
