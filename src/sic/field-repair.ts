@@ -107,6 +107,7 @@ function checkRewrite(repair: Repair, before: NativeRows, after: NativeRows) {
   const [left, top, right, bottom] = repair.bounds;
   let fieldMatched = before.length === after.length;
   let peripheralChanges = 0;
+  let otherFieldPixelsChanged = 0;
   before.forEach((row, yy) => row.forEach((value, xx) => {
     const returned = after[yy]?.[xx];
     if (xx < left || right <= xx || yy < top || bottom <= yy) {
@@ -114,9 +115,27 @@ function checkRewrite(repair: Repair, before: NativeRows, after: NativeRows) {
       return;
     }
     const target = x <= xx && xx < x + width && y <= yy && yy < y + height;
+    if (!target && returned !== value) otherFieldPixelsChanged++;
     if (returned !== (target ? repair.expected : value)) fieldMatched = false;
   }));
-  return { fieldMatched, peripheralChanges };
+  return { fieldMatched, peripheralChanges, otherFieldPixelsChanged };
+}
+
+function describeRepairReturn(repair: Repair, rows: NativeRows, palette: readonly string[], check: ReturnType<typeof checkRewrite>) {
+  const [x, y] = repair.point;
+  const value = rows[y]?.[x];
+  const label = `The selected cell at ${boardPixel(repair.point)}`;
+  const actualName = value === undefined ? undefined : colorName(value, palette);
+  const expectedName = colorName(repair.expected, palette);
+  const ambiguous = value !== repair.expected && actualName === expectedName;
+  const actual = ambiguous ? `${actualName} (color ${value})` : actualName;
+  const expected = ambiguous ? `${expectedName} (color ${repair.expected})` : expectedName;
+  const cell = value === undefined ? 'The selected cell could not be located in the return.'
+    : !hasValue(rows, repair.point, repair.size, value) ? `${label} is no longer a single color. The predicted ${expected} fill did not appear.`
+    : value === repair.before ? `${label} stayed ${actual}. SIC expected ${expected}.`
+    : `${label} turned ${actual}${value === repair.expected ? ' as predicted.' : `. SIC expected ${expected}.`}`;
+  const field = check.otherFieldPixelsChanged ? 'Other parts of the pattern changed too.' : 'The rest of the pattern stayed unchanged.';
+  return [cell, field, check.peripheralChanges ? 'The area outside the pattern also changed.' : ''].filter(Boolean).join(' ');
 }
 
 export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<FieldProposal> {
@@ -223,8 +242,12 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
       const repair = proposal.route?.[index] ?? proposal.repair;
       const { point, before: value, expected } = repair;
       attempts.push(trialKey(repair));
-      if (before.level_epoch === after.level_epoch && before.state === after.state && checkRewrite(repair, oldRows, newRows).fieldMatched) {
-        known.push({ point, before: value, expected, ref: after.observation_ref });
+      const sameLevel = before.level_epoch === after.level_epoch && before.state === after.state;
+      const checked = sameLevel ? checkRewrite(repair, oldRows, newRows) : undefined;
+      if (checked?.fieldMatched) known.push({ point, before: value, expected, ref: after.observation_ref });
+      if (checked && after.levels_completed === before.levels_completed && oldRows.length === newRows.length
+        && oldRows.every((row, y) => row.length === newRows[y]?.length)) {
+        return { events: [], reviewEvidence: describeRepairReturn(repair, newRows, before.palette ?? [], checked) };
       }
       if (after.levels_completed > before.levels_completed && hasValue(oldRows, point, repair.size, value)) {
         const [left, top, right, bottom] = repair.bounds;
