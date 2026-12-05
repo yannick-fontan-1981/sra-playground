@@ -3,6 +3,7 @@ import { exactJointPath, jointLayers, jointStatePair, measureJointTransport, typ
 import type { NativeBox, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { bestContactPlan, contactScene, newContactHistory, observeContact, type ContactBasis, type ContactHistory } from './contact-induced-layout.ts';
@@ -62,18 +63,25 @@ const sprite = ({ scale, offset: [ox, oy] }: Geometry, [x, y]: NativePoint): Nat
 };
 const sitesOccupied = (geometry: Geometry, bodies: readonly NativePoint[]) =>
   geometry.targets.filter(target => bodies.some(([x, y]) => x === target[0] && y === target[1])).length;
+const transportSquare = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
 function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush: number) {
   if (!leg.push) return {
-    why: movesToPush > 0 ? `The next planned push needs the controlled piece on the opposite side of the body. The approach takes ${movesToPush} ${movesToPush === 1 ? 'move' : 'moves'}.`
+    purpose: 'Walk to the next position without pushing',
+    why: movesToPush > 0 ? `The route goes through ${transportSquare(leg.predicted[0])} to get behind the piece before pushing it. The approach takes ${movesToPush} ${movesToPush === 1 ? 'move' : 'moves'}.`
       : 'This move tests the approach while leaving the other bodies in place.',
-    expected: 'Check that the controlled piece reaches the next position and the other bodies stay where they are.',
+    expected: `Check that the controlled piece reaches ${transportSquare(leg.predicted[0])} and the other pieces stay in place.`,
   };
   const occupied = sitesOccupied(geometry, leg.before[1]), projected = sitesOccupied(geometry, leg.predicted[1]);
-  const reason = projected > occupied ? `This contact is predicted to fill another marked site, bringing the total to ${projected} of ${geometry.targets.length}.`
+  const landing = leg.predicted[1].find(target => !leg.before[1].some(from => equal(from, target)));
+  const place = landing ? ` at ${transportSquare(landing)}` : '';
+  const reason = projected > occupied ? `The push is projected to fill the marked site${place}, bringing the total to ${projected} of ${geometry.targets.length}.`
     : projected < occupied ? 'The planned route frees this marked site temporarily to reposition the body for the remaining placements.'
       : 'The planned route needs this push to reposition the body before a later placement.';
-  return { why: reason, expected: 'Check that the controlled piece and the body move together and the other positions stay as projected.' };
+  return { purpose: projected > occupied ? 'Push a movable piece onto a marked site' : 'Push a movable piece to prepare the route',
+    why: reason, expected: landing
+      ? `Check the controlled piece at ${transportSquare(leg.predicted[0])} and the pushed piece${place}.`
+      : 'Compare the returned positions of the controlled piece and the body with the projection.' };
 }
 
 export function createSicTransportContact(family = transportContactId): NativeFamily<Proposal> {
@@ -203,21 +211,29 @@ export function createSicTransportContact(family = transportContactId): NativeFa
     record(before, after, command, first, second, proposal, index, frames) {
       const { geometry, route } = proposal, leg = route[index]!;
       const appearance = state.appearance;
-      if (after.levels_completed > before.levels_completed && state.appearance && state.pushRef && state.inputRefs) {
+      const won = after.levels_completed > before.levels_completed;
+      if (won && state.appearance && state.pushRef && state.inputRefs) {
         retained = { completed: after.levels_completed, appearance: state.appearance,
           evidence: [state.pushRef, ...state.evidence.slice(-3), after.observation_ref], inputRefs: state.inputRefs };
       }
-      if (after.levels_completed > before.levels_completed && leg.push && geometry.targets.length && !proposal.contactBasis
-        && sitesOccupied(geometry, leg.before[1]) < geometry.targets.length && sitesOccupied(geometry, leg.predicted[1]) === geometry.targets.length) {
+      let finishExplanation: string | undefined;
+      const total = geometry.targets.length, occupied = sitesOccupied(geometry, leg.before[1]);
+      if (won && leg.push && total > 0 && occupied === total - 1 && sitesOccupied(geometry, leg.predicted[1]) === total) {
         const bounds = encloseReturnRegions(sprite(geometry, leg.before[0]), geometry.targets.map(point => sprite(geometry, point)));
-        const witness = observedCompletionFrame(frames ?? [], bounds, frame => {
+        const visible = new Set(publicCompletionFrames(before, after, second, frames ?? []));
+        const witness = !proposal.contactBasis && observedCompletionFrame(frames ?? [], bounds, frame => {
+          if (!visible.has(frame)) return false;
           const observed = (appearance ? measureWithAppearance(frame, geometry, appearance) : null) ?? measure(frame, geometry.targets);
           return !!observed && sameGeometry(layers(observed), geometry) && equal(jointStatePair(observed), leg.predicted);
         });
         if (witness) return { events: [], resolutionCompletion: witness,
           reviewEvidence: 'The winning animation shows every marked site occupied after the last push.' };
+        const remaining = geometry.targets.find(target => !leg.before[1].some(body => equal(body, target)))!;
+        finishExplanation = `The last board had ${occupied} of ${total} marked sites occupied. The final push targeted the empty mark at ${transportSquare(remaining)}. Its occupancy remains unverified in the winning animation.`;
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        return { events: [], ...(finishExplanation ? { reviewEvidence: finishExplanation } : {}) };
+      }
       if (state.epoch !== before.level_epoch) state = empty(before.level_epoch);
       const scene = proposal.contactBasis ? contactScene(proposal.contactBasis,after,second) : proposal.usesRetainedAppearance && retained
         ? measureWithAppearance(second, proposal.geometry, retained.appearance) : measure(second, proposal.geometry.targets);
@@ -243,7 +259,8 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         state.refuted.push(contextKey(proposal.geometry,leg.before));
         if(proposal.contactBasis)state={...empty(after.level_epoch),strictEntry:false,refuted:state.refuted};
       }
-      return { events: [], reviewEvidence: 'The return differed from the projected positions. SIC discarded this route from the current arrangement.' };
+      return { events: [], reviewEvidence: finishExplanation
+        ?? 'The return differed from the projected positions. SIC discarded this route from the current arrangement.' };
     },
     state: () => ({ ...state, ...(retained ? { retained } : {}) }),
     restore(value: NativeRecord) {

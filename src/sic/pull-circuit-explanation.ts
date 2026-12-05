@@ -101,7 +101,11 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
     return next.after.bodies.some(cell => !prior.bodies.includes(cell))
       || next.after.closed.some((closed, i) => closed !== prior.closed[i]);
   });
-  let why = 'The controlled piece can use this mapped passage while leaving the other pieces in place.';
+  const remaining = plan.steps.length - index - 1;
+  const exitRoute = plan.steps.at(-1)?.after.actor === field.goal;
+  let why = exitRoute
+    ? `The route goes through ${square(after.actor, grid)} toward the exit at ${square(field.goal, grid)}. It takes ${count(remaining, 'more move')} after this step.`
+    : `The route goes through ${square(after.actor, grid)} while the other pieces keep their positions.`;
   if (approach > 0) {
     const stance = plan.steps[approach - 1]!.after, next = plan.steps[approach]!.after;
     const upcoming = changes(field, stance, next);
@@ -127,7 +131,9 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
     why = 'A movable piece can hold the control after the actor walks away. The selected movement brings a piece onto that mark.';
   } else if (effect.bodies.length) {
     purpose = 'Pull a movable piece into position';
-    why = 'The piece behind the controlled piece can follow it into the square it leaves. This uses the measured pull to reposition the piece for the route.';
+    why = effect.bodies.length === 1 && effect.vacatedBodies.length === 1
+      ? `The measured pull moves the piece from ${square(effect.vacatedBodies[0]!, grid)} to ${square(effect.bodies[0]!, grid)}${effect.bodies[0] === before.actor ? ', the square the controlled piece leaves' : ''}.`
+      : `The projected pull leaves movable pieces at ${effect.bodies.map(cell => square(cell, grid)).join(' and ')}.`;
   }
   const route = index === 0 && routeEvidence ? routeEvidence.retained
     ? `The previous return supports continuing the projected route with ${count(routeEvidence.commands, 'command')} left.`
