@@ -1,6 +1,6 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { outlineSameBox } from '../logos-engine/v6-outline-geometry.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeCompletionWitness, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
@@ -15,6 +15,9 @@ export type RouteInterventionWitness = {
   rivalCount?: number;
 };
 
+export type RouteCompletionReview = (before: NativeObservation, after: NativeObservation, rows: NativeRows,
+  frames: readonly NativeRows[]) => { resolutionCompletion: NativeCompletionWitness; reviewEvidence: string } | undefined;
+
 type Grid = { bounds: NativeBox; pitch: number; width: number; height: number; floor: number; inset: number; frame: number };
 type Rival = { id: string; color: number; cell: number; cue: number | null };
 type Scene = { actor: number; carrier: number; exit: number; cue: number | null; walls: number[]; rails: number[];
@@ -22,7 +25,7 @@ type Scene = { actor: number; carrier: number; exit: number; cue: number | null;
 type Shelter = { phase: 'meet' | 'hold' | 'exit'; cell: number }
   | { phase: 'release' | 'seal'; cell: number; opening: number };
 type ApproachProtection = { cage: { cell: number; rival: Rival } | null };
-type Memory = { epoch: number; grid: Grid; cells: Pick<Scene, 'walls' | 'rails' | 'exit'> & { rivals?: Rival[] };
+type Memory = { epoch: number; grid: Grid; cells: Pick<Scene, 'walls' | 'rails' | 'exit'> & Partial<Pick<Scene, 'carrier' | 'rivals'>>;
   visited: number[]; intercept: string | null; caged: string[]; refs: string[]; count: number;
   lastMatched?: boolean | null;
   forecast?: boolean; opening?: number; shield?: { cell: number; rivalId: string };
@@ -571,7 +574,7 @@ function interventionWitness(scene: Scene, next: Scene, choice: Choice, grid: Gr
   return witness?.frameIndex == null ? undefined : { frameIndex: witness.frameIndex, bounds };
 }
 
-function routeCompletion(scene: Scene, grid: Grid, roles: RouteInterventionWitness, before: NativeRows, frames: readonly NativeRows[]) {
+function routeCompletion(scene: Pick<Scene, 'carrier' | 'exit'>, grid: Grid, roles: RouteInterventionWitness, before: NativeRows, frames: readonly NativeRows[]) {
   const origin = cellBox(grid, scene.carrier), target = cellBox(grid, scene.exit);
   const core = (rows: NativeRows, [left, top, right, bottom]: NativeBox) => {
     let matches = 0;
@@ -582,19 +585,29 @@ function routeCompletion(scene: Scene, grid: Grid, roles: RouteInterventionWitne
   };
   const body = core(before, origin);
   // The outline already shares the body's color. Check its interior and the vacated square.
-  if (scene.carrier === scene.exit || body <= 1 || core(before, target) >= body) return { events: [] };
+  if (scene.carrier === scene.exit || body <= 1 || core(before, target) >= body) return undefined;
   const witness = observedCompletionFrame(frames, encloseReturnRegions(origin, [target]), frame =>
     outlineSameBox(frame, grid.bounds, grid.frame) && core(frame, target) >= body && core(frame, origin) < body);
-  return witness ? { events: [], resolutionCompletion: witness,
-    reviewEvidence: 'The animation shows the marked piece leave its last square and appear inside the matching outline.' }
-    : { events: [] };
+  return witness ? { resolutionCompletion: witness,
+    reviewEvidence: 'The animation shows the marked piece leave its last square and appear inside the matching outline.' } : undefined;
 }
 
-export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & { learn(witness: RouteInterventionWitness): void } {
+export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
+  learn(witness: RouteInterventionWitness): void;
+  reviewCompletion: RouteCompletionReview;
+} {
   let state: Memory | null = null, roles: RouteInterventionWitness | null = null;
   return {
     id: observedRouteInterventionId,
     learn(witness) { roles = witness; },
+    reviewCompletion(before, after, rows, frames) {
+      if (!roles || !state || after.levels_completed <= before.levels_completed || roles.score !== before.levels_completed
+        || roles.epoch !== before.level_epoch || state.epoch !== before.level_epoch
+        || state.refs.at(-1) !== before.observation_ref || state.lastMatched !== true) return undefined;
+      const { carrier, exit } = state.cells;
+      if (carrier === undefined) return undefined;
+      return routeCompletion({ carrier, exit }, state.grid, roles, rows, frames);
+    },
     async proposeInGroup(group, observation, rows, inputs, remaining, execution) {
       if (group !== observedPressureRecoveryGroup) return this.propose(observation, rows, inputs, remaining, execution);
       const prior = state?.epoch === observation.level_epoch ? state : null, refs = prior?.refs ?? roles?.refs;
@@ -696,7 +709,7 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
         roles = { ...roles, epoch: after.level_epoch, score: after.levels_completed,
           refs: [...memory.refs.slice(-5), after.observation_ref], routeVerified: roles.routeVerified || memory.opening !== undefined,
           rivalCount: Math.max(memory.rivalCount ?? 0, scene.rivals.length) };
-        return proof;
+        return { events: [], ...proof };
       }
       if (!roles || before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const overlapping = Boolean(memory.shelter);
