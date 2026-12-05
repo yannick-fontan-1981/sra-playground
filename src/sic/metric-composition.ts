@@ -88,8 +88,10 @@ export function createSicMetricComposition(family = metricCompositionId): Native
       const label = 'Select a piece and follow its measured supports toward the reference arrangement';
       const actions: NativeCommand[] = planned.actions.map(action => ({ ...action, data: action.data ?? {} }));
       const plan = planned.support_plan as MetricPlan;
-      const steps = planned.steps.map((step, index) => ({ ...step, action: actions[index]!,
-        resolutionExplanation: describeMetricStep(plan, index, actions[index]!.action_ref in solver.directions) }));
+      const steps = planned.steps.map((step, index) => {
+        const action = actions[index]!, resolutionExplanation = describeMetricStep(plan, index, action.action_ref in solver.directions);
+        return { ...step, action, ...(resolutionExplanation ? { resolutionExplanation } : {}) };
+      });
       return { ...planned, kind: family, route_refs: evidence, actions, steps,
         bundle_template: { ...planned.bundle_template, actions },
         sicSituationCard: { strategy: 'P07', need: 'Reproduce the reference arrangement', situation: label,

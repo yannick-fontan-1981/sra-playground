@@ -167,7 +167,8 @@ export function createSicObservedPrefixQuotas(): NativeFamily<Proposal> {
       const observed = matched && edit
         ? `The clicked tube now has ${proposal.expected[edit.chain]} filled cells. The other tube lengths and the required counts stayed the same.`
         : undefined;
-      return { matched, seal_prefix: true, observed, reason: matched ? 'prefix_and_quota_marks_confirmed' : 'prefix_or_quota_prediction_contradicted' };
+      return { matched, seal_prefix: true, ...(observed ? { observed } : {}),
+        reason: matched ? 'prefix_and_quota_marks_confirmed' : 'prefix_or_quota_prediction_contradicted' };
     },
     record(before, after, _command, first, second, proposal, _index, frames = []) {
       if (after.levels_completed > before.levels_completed && witness) {
