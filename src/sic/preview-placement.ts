@@ -1,4 +1,5 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { PreviewPackingIncomplete, previewPackingAssignments, previewPackingTransform } from '../logos-engine/v6-preview-packing-calculus.ts';
 import { previewPackingMeasureScene, previewPackingPointFor, previewPackingPose, previewPackingSample } from '../logos-engine/v6-preview-packing-geometry.ts';
 import type { PreviewPackingCell as Cell, PreviewPackingControl as Control, PreviewPackingPiece as Piece,
@@ -37,6 +38,46 @@ function bounds(scene: Scene, pose: Pose): NativeBox {
   const [top, left] = scene.offset, q = scene.q;
   return [left + Math.min(...cols) * q, top + Math.min(...rows) * q,
     left + (Math.max(...cols) + 1) * q - 1, top + (Math.max(...rows) + 1) * q - 1];
+}
+
+function explainPreviewStep(phase: Strategy, local: State, predicted: Pose | null, stepsLeft: number) {
+  if (phase === 'switch_to_complementary_piece') return {
+    why: 'The current piece fits its part of the frame. Select the next piece assigned to the remaining area.',
+    expected: 'Check that the fitted piece stays in place as the next piece takes on the selection color.',
+  };
+  if (phase === 'select_piece_for_partition') return {
+    why: `The measured layout assigns this ${local.piece.mask.length}-cell shape to a part of the empty area.`,
+    expected: 'Look for the piece to change to a selection color while keeping the same outline.',
+  };
+  if (!predicted) return {
+    why: 'The piece is selected, so this input can show how to move or turn its outline.',
+    expected: 'Compare the piece’s position and outline before and after the input.',
+  };
+  const arrives = poseKey(predicted) === poseKey(local.goal);
+  return {
+    why: arrives ? 'This movement is projected to fit the piece exactly into its part of the frame.'
+      : `This is the next step on a route made of tested inputs. ${stepsLeft === 1 ? 'One input remains' : `${stepsLeft} inputs remain`} after this one.`,
+    expected: arrives ? 'Check whether the piece fills its assigned space and preserves the pieces already in the frame.'
+      : 'Compare the returned outline and position with the next placement predicted for this input.',
+  };
+}
+
+function observeFittedPartition(local: State, first: NativeRows, frames: readonly NativeRows[]) {
+  const { scene, piece, goal } = local;
+  const placed = scene.pieces.filter(other => other.id !== piece.id);
+  const cells = ({ mask, anchor }: Pose): Cell[] => mask.map(([row, col]) => [anchor[0] + row, anchor[1] + col]);
+  const occupied = [...cells(goal), ...placed.flatMap(cells)];
+  if (occupied.length !== scene.board.length) return;
+  const board = new Set(occupied.map(key));
+  if (!scene.board.every(cell => board.has(key(cell)))) return;
+  const piecesPreserved = (rows: NativeRows) => placed.every(other => cells(other).every(cell =>
+    previewPackingSample(rows, scene, cell)[0] === other.color));
+  if (!piecesPreserved(first)) return;
+  const onTarget = (rows: NativeRows) => {
+    const outline = previewPackingPose(rows, scene);
+    return !!outline && poseKey(outline) === poseKey(goal) && piecesPreserved(rows);
+  };
+  return onTarget(first) ? undefined : observedCompletionFrame(frames, scene.frame, onTarget);
 }
 
 function previewRoute(scene: Scene, goal: Pose, controls: State['controls'], current: Pose,
@@ -194,7 +235,9 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
         ...(nextPiece ? { nextPiece } : {}),
         needId: need.id,
         steps: actions.map((action, index) => ({ action, expected_after: series?.[index]?.pose ?? null,
-          ...(binding ? { point_binding: binding } : {}) })),
+          ...(binding ? { point_binding: binding } : {}),
+          resolutionExplanation: explainPreviewStep(phase, local, series?.[index]?.pose ?? selectedRoute?.pose ?? null,
+            (path?.length ?? 1) - index - 1) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -232,12 +275,15 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
       return { matched, seal_prefix: matched !== true || index + 1 === proposal.actions.length, reason: matched === null ? 'observe_preview_control_return'
         : matched ? 'preview_pose_confirmed' : 'preview_pose_contradicted' };
     },
-    record(before, after, command, _first, second, proposal, index) {
+    record(before, after, command, first, second, proposal, index, animation) {
       const local = index > 0 ? state ?? proposal.local : proposal.local;
       if (after.levels_completed > before.levels_completed) {
         transfer = { completed: after.levels_completed, controls: local.controls,
           evidence: [...local.evidence.slice(-4), after.observation_ref] };
-        return { events: [] };
+        const proof = observeFittedPartition(local, first, animation ?? []);
+        return proof ? { events: [], resolutionCompletion: proof,
+          reviewEvidence: 'The winning animation shows the last open part of the frame covered by the selected piece’s pattern. The other pieces kept their positions.' }
+          : { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { strategy } = proposal;
@@ -249,13 +295,13 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
         const scene = switchedPiece(second, local, proposal.nextPiece);
         state = scene ? { ...next, ...proposal.nextPiece, scene, pending: local.pending!.slice(1), tried: [] }
           : { ...next, stopped: true };
-        return { events: [] };
+        return { events: [], ...(scene ? { reviewEvidence: 'The fitted piece stayed where it was and the complementary piece became selected.' } : {}) };
       }
       if (strategy === 'select_piece_for_partition') {
         const color = selection(second, local.scene, local.piece);
         state = color === null ? { ...next, stopped: true }
           : { ...next, scene: { ...local.scene, selected: local.piece.id, preview_color: color } };
-        return { events: [] };
+        return { events: [], ...(color === null ? {} : { reviewEvidence: 'The piece took on a selection color across its outline.' }) };
       }
       const observed = previewPackingPose(second, local.scene);
       if (!observed || predicted && poseKey(predicted) !== poseKey(observed)) {
@@ -265,7 +311,8 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
       const effect = measureEffect(current, observed, [before.observation_ref, after.observation_ref]);
       state = { ...next, tried: [...local.tried, attempt],
         controls: effect ? { ...local.controls, [command.action_ref]: effect } : local.controls };
-      return { events: [] };
+      return { events: [], ...(effect ? { reviewEvidence: effect.kind === 'translation'
+        ? 'The outline moved one cell without changing shape.' : 'The outline changed orientation while its anchor stayed in place.' } : {}) };
     },
     state: () => ({ state, transfer }),
     restore(value: NativeRecord) {

@@ -1,6 +1,7 @@
 import { measureFramedWindow } from '../logos-engine/v6-framed-window-observation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 
@@ -66,6 +67,14 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       if (decision?.result !== strategy) return null;
       const command = viewInput, parent = 'G_official_completion';
       const label = unique ? framedSearchStrategies.point_to_unique_window : stableReferenceStrategies[strategy];
+      const explanation = unique ? {
+        why: `Only one of the ${scene.examined_windows} positions in this view matches the ${width} × ${height} sample pixel for pixel.`,
+        expected: 'Click inside the matching area to see whether the game accepts it and advances.',
+      } : {
+        why: repeat ? 'The same direction previously changed the larger view while the sample stayed in place.'
+          : 'The sample has no exact match in the current view. This direction is still untested on this view.',
+        expected: 'Check whether the larger view changes, the sample stays in place and a matching area comes into view.',
+      };
       const objective = { kind: 'find_framed_reference', scope: ref.split(':revision:', 1)[0]!, subjects: ['framed_sample', 'search_view'],
         parentObjective: parent, satisfactionContract: 'official_progress_after_pointing_to_exact_reference_match' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
@@ -73,7 +82,7 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       const binding = window ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : undefined;
       return { status: 'proposed', kind: stableReferenceId, actions, local, command, window, repeat,
         attempt: key(command.action_ref), needId: need.id,
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}) }],
+        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: explanation }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -103,13 +112,22 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       return { matched: proposal.window ? false : null, seal_prefix: true, reason: proposal.window ? 'exact_window_not_accepted' : 'compare_framed_view_return' };
     },
     record(before, after, _command, first, second, proposal) {
+      const { local, window } = proposal;
+      if (after.levels_completed > before.levels_completed && window) {
+        const [left, top, right, bottom] = local.reference;
+        const sample = crop(first, [left + 1, top + 1, right - 1, bottom - 1]);
+        if (equal(sample, crop(first, window))) return { events: [],
+          resolutionCompletion: { frameIndex: null, bounds: encloseReturnRegions(local.reference, [window]) },
+          reviewEvidence: 'The board at submission shows the framed sample and the same pixel pattern at the clicked position. The game accepted the selection.' };
+      }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const { local } = proposal;
       const { preserved, changed } = compareView(local, first, second);
       state = { ...local, priorDirection: changed && preserved && !proposal.window ? proposal.command.action_ref : null,
         tried: [...local.tried, proposal.attempt], stopped: !preserved || !!proposal.window,
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
-      return { events: [] };
+      if (window) return { events: [], reviewEvidence: 'The click on the measured match did not advance the game in this view.' };
+      return { events: [], reviewEvidence: changed && preserved ? 'The larger view changed and the framed sample stayed in place.'
+        : preserved ? 'The larger view and the sample both stayed in place.' : 'The framed sample changed during this test.' };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

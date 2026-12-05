@@ -22,7 +22,7 @@ jobs:
           node-version: 24
       - id: inventory
         run: |
-          git fetch origin 71da40cd64a8489a5a7117d69fd7d70c370460b6
+          git fetch origin 656efc769a8b87e0af156c00339dfab73958ee0a
           mkdir audit
           matrix="$(node scripts/sic-resolution-audit-manifest.mjs audit/manifest.json)"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
