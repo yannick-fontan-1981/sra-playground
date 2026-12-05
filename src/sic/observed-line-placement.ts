@@ -2,7 +2,9 @@ import { cellPatchCenter, cellPatchChanges, measureCellPatchFields, projectCellP
   type CellPatchGeometry } from '../logos-engine/v6-cell-patch-observation.ts';
 import { lineWindows, NativeLineSearchDomainError, NativeLineSearchWorkBoundError, searchLines } from '../logos-engine/v6-supported-lines.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const observedLinePlacementId = 'sic_prepare_line_from_observed_responses';
@@ -20,8 +22,9 @@ type Training = { epoch: number; fields: Field[]; model: Marks | null };
 type Witness = { epoch: number; model: Marks; boundary: string; shape?: readonly number[] };
 type FieldStart = { geometry: CellPatchGeometry; initial: string };
 type Local = { epoch: number; geometry: CellPatchGeometry; initial: string; tried: Record<string, number>; stopped: boolean;
-  model?: Marks; needsConfirmation?: boolean; earlierFields?: FieldStart[] };
-type Proposal = NativeProposal & { local: Local; model: Marks; field: Field; point: NativePoint; trial: string; needId: string };
+  model?: Marks; needsConfirmation?: boolean; earlierFields?: FieldStart[];
+  returnedToStart?: { ref: string; arrangement: string } };
+type Proposal = NativeProposal & { local: Local; model: Marks; field: Field; point: NativePoint; trial: string; needId: string; witnessReply: boolean };
 const encode = (grid: readonly string[][]) => JSON.stringify(grid);
 const samePoint = ([x, y]: readonly number[], [a, b]: readonly number[]) => x === a && y === b;
 const sameShape = (geometry: CellPatchGeometry, shape?: readonly number[]) =>
@@ -87,9 +90,68 @@ function fitMarkRoles(field: Field, rows: NativeRows, model: Marks, allowPartial
     ? { ...model, own, other, empty } : null;
 }
 
-function completesLine(field: Field, point: NativePoint, mark: string): boolean {
-  return lineWindows(field.grid, Math.min(...field.geometry.shape)).some(window => window.some(cell => samePoint(cell, point))
+function lineThrough(field: Field, point: NativePoint, mark: string) {
+  return lineWindows(field.grid, Math.min(...field.geometry.shape)).find(window => window.some(cell => samePoint(cell, point))
     && window.every(cell => samePoint(cell, point) || field.grid[cell[1]!]?.[cell[0]!] === mark));
+}
+
+const completesLine = (field: Field, point: NativePoint, mark: string) => !!lineThrough(field, point, mark);
+
+function lineDirection(line: readonly NativePoint[]) {
+  return line[0]![0] === line[1]![0] ? 'vertical' : line[0]![1] === line[1]![1] ? 'horizontal' : 'diagonal';
+}
+
+function cellLocation([x, y]: NativePoint) {
+  return `row ${y + 1}, column ${x + 1}`;
+}
+
+function completedLineEvidence(field: Field, point: NativePoint, mark: string, frames: readonly NativeRows[]) {
+  const line = lineThrough(field, point, mark);
+  if (!line || line.length < 2) return undefined;
+  const [first, ...others] = line.map(cell => cellBounds(field.geometry, cell));
+  const witness = observedCompletionFrame(frames, encloseReturnRegions(first!, others), frame => {
+    const visible = projectCellPatch(frame, field.geometry);
+    return !!visible && line.every(([x, y]) => visible.grid[y]?.[x] === mark);
+  });
+  return witness ? { resolutionCompletion: witness,
+    reviewEvidence: `The new mark completes a ${lineDirection(line)} line of ${line.length} matching marks in the animation.` } : undefined;
+}
+
+export function contrastLineCompletion(first: NativeRows, [x, y]: NativePoint, frames: readonly NativeRows[]) {
+  const candidates = fieldCandidates(first).flatMap(field => {
+    const cell = pointInField(field, x, y);
+    if (!cell) return [];
+    const patterns = new Set(field.grid.flat());
+    patterns.delete(field.grid[cell[1]]![cell[0]]!);
+    return [...patterns].flatMap(mark => {
+      const effect = completedLineEvidence(field, cell, mark, frames);
+      return effect ? [effect] : [];
+    });
+  });
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
+type RankedPlacement = { point: NativePoint; value: number; immediate_goal: boolean; geometric_windows: number };
+
+function placementReason(field: Field, model: Marks, selected: RankedPlacement, tied: readonly RankedPlacement[],
+  state: Local, attempts: (point: NativePoint) => number) {
+  if (state.needsConfirmation) return 'The earlier board distinguished the clicked mark from the other side’s reply. This layout looks different. One click checks that the two roles still apply before SIC relies on them.';
+  const point = selected.point, line = lineThrough(field, point, model.own);
+  if (line && line.length > 1) return `This square joins the other ${line.length - 1} marks to complete a ${lineDirection(line)} line immediately.`;
+  if (attempts(point) < Math.max(...tied.map(candidate => attempts(candidate.point)))) {
+    return 'Several squares are tied even against the strongest reply SIC considered. This one has been tried fewer times on this arrangement, so it can break the repetition.';
+  }
+  if (completesLine(field, point, model.other)) return `This square blocks the other side from completing a line at ${cellLocation(point)} on its next click. SIC ranks placements against the strongest reply it can foresee.`;
+  if (tied.length === 1) {
+    const open = lineWindows(field.grid, Math.min(...field.geometry.shape)).filter(line => line.some(cell => samePoint(cell, point))
+      && line.every(([x, y]) => field.grid[y]?.[x] !== model.other)).length;
+    return 'This square leaves the best position against the strongest reply SIC considered.'
+      + (open === 1 ? ' One line through this mark is open before the reply.' : open ? ` ${open} lines through this mark are open before the reply.` : '');
+  }
+  const fewerLines = tied.some(candidate => candidate.geometric_windows < selected.geometric_windows);
+  return `Several squares have the same forecast against the strongest reply. ${fewerLines
+    ? `This square lies on ${selected.geometric_windows} possible line paths, so geometry breaks the tie.`
+    : 'SIC uses the first of them in its fixed board order.'}`;
 }
 
 function independentField(a: CellPatchGeometry, b: CellPatchGeometry): boolean {
@@ -150,7 +212,7 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
     if (returned && current) {
       const verified = fitMarkRoles(current as Field, rows, model);
       if (verified && returned.own === verified.own && returned.other === verified.other && returned.empty === verified.empty) {
-        return { matched: true, next: null, verified };
+        return { matched: true, next: null, verified, reply: returned.reply };
       }
     }
     for (const earlier of state.earlierFields ?? []) {
@@ -193,9 +255,10 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
         throw error;
       }
       const trialKey = (point: NativePoint) => [field.geometry.origin, board, point].join('|');
+      const arrangement = [field.geometry.origin, board].join('|');
       const attempts = (point: NativePoint) => state.tried[trialKey(point)] ?? state.tried[board + '|' + point.join(',')] ?? 0;
-      const selected = ranked.filter(candidate => candidate.value === ranked[0]?.value)
-        .sort((a, b) => attempts(a.point) - attempts(b.point))[0];
+      const tied = ranked.filter(candidate => candidate.value === ranked[0]?.value) as RankedPlacement[];
+      const selected = tied.sort((a, b) => attempts(a.point) - attempts(b.point))[0];
       if (!selected) return null;
       const point = selected.point as NativePoint, trial = trialKey(point);
       const strategy = state.needsConfirmation ? 'verify_resized_marks' : selected.immediate_goal ? 'complete_observed_line'
@@ -211,8 +274,16 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = 'line-placement:' + need.id;
       return { status: 'proposed', kind: observedLinePlacementId, actions, local: state, model, field, point, trial, needId: need.id,
+        witnessReply: !previous || strategy === 'verify_resized_marks' || strategy === 'contrast_equivalent_line_preparation',
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, point_binding: binding, expected_after: null }],
+        steps: [{ action, point_binding: binding, expected_after: null, resolutionExplanation: {
+          why: placementReason(field, model, selected, tied, state, attempts), evidence,
+          expected: selected.immediate_goal ? 'Look for the clicked square completing the line and check whether the game advances.'
+            : `Look for the controlled mark at ${cellLocation(point)} and a different mark at the square chosen in reply.`,
+          ...(state.returnedToStart?.arrangement === arrangement && strategy === 'contrast_equivalent_line_preparation' ? { revision: {
+            observationRef: state.returnedToStart.ref, explanation: 'The earlier return restored the starting arrangement. SIC gives another equally ranked square a turn.',
+          } } : {}),
+        } }],
         sicSituationCard: { strategy, need: 'Prepare a complete line while accounting for the other marks',
           situation: label, mode: state.needsConfirmation || strategy === 'contrast_equivalent_line_preparation' ? 'exploration' : 'solving', evidence,
           agenda: [], target: cellBounds(field.geometry, point), ownMark: sampleMark(field, model.own),
@@ -231,18 +302,26 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
       if (after.levels_completed > before.levels_completed) {
         return { matched: true, seal_prefix: true, reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       }
-      const { matched, next } = placementEffect(proposal, first, second);
-      if (next && matched) return { matched: true, seal_prefix: true, reason: 'field_completed_and_another_field_visible' };
+      const { matched, next, reply } = placementEffect(proposal, first, second);
+      if (next && matched) return { matched: true, seal_prefix: true, reason: 'field_completed_and_another_field_visible',
+        observed: 'The mark appeared at the clicked square. A separate board with free squares is visible, so SIC will check the marks on that board.' };
       return { matched, seal_prefix: true, reason: matched === null ? 'observed_return_to_initial_arrangement'
-        : matched ? 'local_mark_and_opposing_reply_confirmed' : 'mark_or_reply_prediction_contradicted' };
+        : matched ? 'local_mark_and_opposing_reply_confirmed' : 'mark_or_reply_prediction_contradicted',
+        observed: reply ? `The controlled mark appeared at ${cellLocation(proposal.point)}. The reply appeared at ${cellLocation(reply)}.`
+          : matched === null ? 'The return restored an earlier starting arrangement. SIC records the clicked square as tried.'
+            : 'The return differs from the proposed mark and reply. SIC stopped this line plan to reassess.' };
     },
-    record(before, after, _action, first, second, proposal) {
+    record(before, after, _action, first, second, proposal, _index, frames) {
       const [x, y] = cellPatchCenter(proposal.field.geometry, proposal.point) as [number, number];
       learnPlacement(before, after, first, second, [x, y], proposal.field);
-      if (before.level_epoch !== after.level_epoch) return { events: [] };
+      const completion = after.levels_completed > before.levels_completed
+        ? completedLineEvidence(proposal.field, proposal.point, proposal.model.own, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch) return { events: [], ...completion };
       const state = proposal.local, tried = state.tried;
-      const { matched, next, verified } = placementEffect(proposal, first, second);
+      const { matched, next, verified, reply } = placementEffect(proposal, first, second);
       local = { ...state, stopped: matched === false, needsConfirmation: state.needsConfirmation === true && matched !== true,
+        ...(matched === null ? { returnedToStart: { ref: after.observation_ref,
+          arrangement: [proposal.field.geometry.origin, encode(proposal.field.grid)].join('|') } } : {}),
         tried: { ...tried, [proposal.trial]: (tried[proposal.trial] ?? 0) + 1 } };
       if (next) {
         const earlierFields = (state.earlierFields ?? []).filter(item => independentField(item.geometry, next.field.geometry));
@@ -251,7 +330,16 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
       } else if (matched === true) {
         local.model = { ...(verified ?? proposal.model), refs: [...proposal.model.refs.slice(-4), before.observation_ref, after.observation_ref] };
       }
-      return { events: [] };
+      if (proposal.witnessReply && reply && !completion) {
+        const field = proposal.field;
+        const bounds = encloseReturnRegions(cellBounds(field.geometry, proposal.point), [cellBounds(field.geometry, reply)]);
+        const proof = observedCompletionFrame(frames, bounds, frame => {
+          const change = placedAndAnswered(field, frame, proposal.point);
+          return !!change && samePoint(change.reply, reply) && change.own === verified?.own && change.other === verified?.other;
+        });
+        if (proof?.frameIndex != null) return { events: [], resolutionAnimation: { frameIndex: proof.frameIndex, bounds } };
+      }
+      return { events: [], ...completion };
     },
     state: () => ({ training, witness, local }),
     restore(value: NativeRecord) {
