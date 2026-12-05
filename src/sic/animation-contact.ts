@@ -41,7 +41,7 @@ const samePoint = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === 
 const position = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.round((l + r) / 2), Math.round((t + b) / 2)];
 
-function regulatedExplanation(choice: RegulatedChoice) {
+function regulatedExplanation(choice: RegulatedChoice, witness: CurveWitness) {
   const { strategy, count, projected } = choice;
   const target = position(center(choice.peer));
   const aim = projected ? position(projected) : 'this aim';
@@ -61,12 +61,18 @@ function regulatedExplanation(choice: RegulatedChoice) {
       : `Follow the motion through the animation and check where it ends relative to the target at ${target}.`
     : choice.expectedSign === 1 ? 'Check that the gauge grows while both pieces stay in place.'
       : 'Compare the filled length of the gauge and both pieces’ positions before and after the input.';
-  return { why: descriptions[strategy], expected };
+  const preceding = strategy === 'test_regulated_contact' && projected
+    && witness.attempted.some(shot => {
+      const [setting, x, y] = shot.split(',').map(Number);
+      return setting === count && Number.isInteger(x) && Number.isInteger(y) && (x !== projected[0] || y !== projected[1]);
+    });
+  const why = preceding ? `A previous aim at this setting did not complete the level. ${descriptions[strategy]}` : descriptions[strategy];
+  return { why, expected };
 }
 
 function observeWinningContact(first: NativeRows, frames: readonly NativeRows[], source: NativeBox | null, peer: NativeBox | null,
   curve: CurveWitness | null) {
-  const sample = curve?.model.track[0];
+  const sample = curve?.model.track?.[0];
   if (!source || !peer || !sample || frames.length < 4 || frames.length > 190) return undefined;
   const previous = supportParts(first), oldIds = new Set(previous.map(part => part.component_id));
   const intendedTarget = previous.find(({ bbox }) => bbox.left === peer[0] && bbox.top === peer[1] && bbox.right === peer[2] && bbox.bottom === peer[3]);
@@ -117,7 +123,8 @@ function hasUniquePairBelowAim(entities: readonly NativeEntity[], [x, y]: Native
   return pairs.length === 1;
 }
 
-async function regulatedProposal(observation: NativeObservation, rows: NativeRows, choice: RegulatedChoice, family: string): Promise<Proposal | null> {
+async function regulatedProposal(observation: NativeObservation, rows: NativeRows, choice: RegulatedChoice, witness: CurveWitness,
+  family: string): Promise<Proposal | null> {
   const ref = observation.observation_ref, parent = 'G_official_completion';
   const label = choice.avoidedPortals && choice.shot ? 'Test an arc that reaches the target while avoiding the perpendicular portals'
     : regulatedContactStrategies[choice.strategy];
@@ -133,7 +140,7 @@ async function regulatedProposal(observation: NativeObservation, rows: NativeRow
   return { status: 'proposed', kind: family, regulated: choice, actions, needId: need.id,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
-      resolutionExplanation: regulatedExplanation(choice) }],
+      resolutionExplanation: regulatedExplanation(choice, witness) }],
     sicSituationCard: { strategy: choice.strategy, need: 'Find a trajectory that reaches the stationary piece',
       situation: label, evidence, agenda: [], mode: choice.shot && !['extend_trajectory_measurement', 'compare_nearby_trajectory'].includes(choice.strategy) ? 'solving' : 'exploration',
       source: choice.source, peer: choice.peer, meter: choice.meter, point: choice.projected ? [...choice.projected, ...choice.projected] : null,
@@ -171,7 +178,7 @@ export function createSicAnimationContact(family = animationContactId, transferO
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       if ((!learns || transferObservedContact) && curve && mayRegulateContact(curve, observation)) {
         const choice = chooseRegulatedContact(curve, observation, rows, transferObservedContact, execution?.regulatedTrialRef);
-        return choice ? regulatedProposal(observation, rows, choice, family) : null;
+        return choice ? regulatedProposal(observation, rows, choice, curve, family) : null;
       }
       const previous = state?.epoch === observation.level_epoch ? state : null;
       const receipt = learns && previous?.evidence.at(-1) !== observation.observation_ref ? execution?.readAnimatedContact?.() : null;

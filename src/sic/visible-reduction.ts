@@ -11,7 +11,7 @@ type Tile = { box: NativeBox; point: NativePoint };
 type Layout = { tiles: Tile[]; width: number; pitch: number; empty: number; piece: number; mask: readonly NativePoint[] };
 type Board = { occupied: number[]; selected: number | null };
 type Jump = { from: number; over: number; to: number };
-type Step = { tile: Tile; before: Board; after: Board; jump: Jump };
+type Step = { tile: Tile; before: Board; after: Board; jump?: Jump };
 type Proposal = NativeProposal & { layout: Layout; route: Step[]; needId: string; entry: string };
 const key = ([x, y]: NativePoint) => x + ',' + y;
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
@@ -153,8 +153,9 @@ export function createSicVisibleReduction(family = visibleReductionId): NativeFa
         const selecting = step.after.occupied.length === step.before.occupied.length;
         const value = selecting ? layout.piece : layout.empty;
         const point_binding = value === measured.palette_value ? measured : await ObservedInputDomain.projectLocusWitness(measured, value);
-        const start = position(layout.tiles[step.jump.from]!.point), middle = position(layout.tiles[step.jump.over]!.point);
-        const landing = position(layout.tiles[step.jump.to]!.point);
+        const { from, over, to } = step.jump!;
+        const start = position(layout.tiles[from]!.point), middle = position(layout.tiles[over]!.point);
+        const landing = position(layout.tiles[to]!.point);
         const why = selecting ? `The piece at ${start} can jump over the piece at ${middle} to the open square at ${landing}. Select it to prepare that jump.`
           : `The landing at ${landing} is open and this jump is on a shortest measured route to one remaining piece.`;
         const expected = selecting ? 'Check for the selection outline around this piece while the pieces stay in place.'
@@ -195,10 +196,10 @@ export function createSicVisibleReduction(family = visibleReductionId): NativeFa
         reason: matched ? 'predicted_selection_or_reduction_observed' : 'reduction_projection_changed', observed };
     },
     record(before, after, _command, first, rows, proposal, index, frames) {
-      const step = proposal.route[index]!, { layout } = proposal, { from, over, to } = step.jump;
+      const step = proposal.route[index]!, { layout } = proposal, { jump } = step;
       const scored = after.levels_completed > before.levels_completed;
-      const completion = scored && step.before.occupied.length === 2 && step.after.occupied.length === 1
-        ? observeFinalReduction(first, frames, layout.tiles[from]!.box, layout.tiles[over]!.box, layout.tiles[to]!.box, layout.piece,
+      const completion = scored && jump && step.before.occupied.length === 2 && step.after.occupied.length === 1
+        ? observeFinalReduction(first, frames, layout.tiles[jump.from]!.box, layout.tiles[jump.over]!.box, layout.tiles[jump.to]!.box, layout.piece,
           frame => same(read(frame, layout)?.occupied, step.after.occupied)) : undefined;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const matched = same(read(rows, layout), step.after);
