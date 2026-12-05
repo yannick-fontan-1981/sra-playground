@@ -401,9 +401,35 @@ test('a repeatable recolor near the winning click can support the observed respo
   assert.match(observed?.reviewEvidence ?? '', /winning condition remains open/);
   assert.equal(observeFinalInputReaction(before, [changed, nextLevel], clicked), undefined);
   assert.equal(observeFinalInputReaction(before, [changed, nextLevel, changed], clicked), undefined);
+  assert.equal(observeFinalInputReaction(before, [changed, changed, changed], { ...clicked, settledNext: changed }), undefined);
   assert.equal(observeFinalInputReaction(before, [changed, before, changed, nextLevel], {
     ...clicked, command: { action_ref: 'ACTION6', data: { x: 0, y: 0 } },
   }), undefined);
+});
+
+test('a color exchange is supported by the two old-board groups and their measured counts', () => {
+  const before = Array.from({ length: 14 }, (_, y) => Array.from({ length: 14 }, (_, x) =>
+    x === 3 && y >= 3 && y <= 8 ? 1 : x >= 8 && x <= 10 && y >= 5 && y <= 6 ? 2 : 0));
+  const exchange = before.map(row => row.map(ink => ink === 1 ? 2 : ink === 2 ? 1 : ink));
+  const next = before.map(row => row.map(() => 4));
+  const palette = ['#000000', '#ef4141', '#2765d3'];
+  const observed = observeFinalInputReaction(before, [exchange, exchange, next], { palette, settledNext: next });
+  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 0, bounds: [3, 3, 10, 8], effectOnly: true });
+  assert.match(observed?.reviewEvidence ?? '', /6 red pixels became blue, and 6 blue pixels became red/);
+  assert.equal(observeFinalInputReaction(before, [exchange, exchange, exchange], { palette, settledNext: exchange }), undefined);
+  assert.equal(observeFinalInputReaction(before, [exchange, before, next], { palette, settledNext: next }), undefined);
+});
+
+test('the final animation can identify a stable recolor across a nonrectangular outline', () => {
+  const before = Array.from({ length: 14 }, (_, y) => Array.from({ length: 14 }, (_, x) =>
+    (x === 4 && y >= 3 && y <= 7) || (y === 7 && x >= 5 && x <= 7) ? 1 : 0));
+  const changed = before.map(row => row.map(ink => ink === 1 ? 2 : ink));
+  const next = before.map(row => row.map(() => 4));
+  const observed = observeFinalInputReaction(before, [changed, changed, next], { palette: ['#000000', '#ef4141', '#2765d3'] });
+  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 0, bounds: [4, 3, 7, 7], effectOnly: true });
+  assert.match(observed?.reviewEvidence ?? '', /red shape at column 5, row 4 became blue across its full outline/);
+  const alongEdge = (rows: number[][]) => rows.map(row => [...row.slice(4), ...row.slice(0, 4)]);
+  assert.equal(observeFinalInputReaction(alongEdge(before), [alongEdge(changed), alongEdge(changed), next]), undefined);
 });
 
 test('a plan change links to a real prior return in the same session', () => {

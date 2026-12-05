@@ -2013,7 +2013,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const walked = !evidence && !fallbackCompletion && scored && state.panelWalker
         ? observeWinningPanelWalk(proposal, state.panelWalker, index, before, after, rows, afterRows, frames) : undefined;
       const reaction = !evidence && !fallbackCompletion && !walked?.resolutionCompletion && scored
-        ? observeFinalInputReaction(rows, frames, { clicked: proposal.selectedBox, command, palette: before.palette }) : undefined;
+        ? observeFinalInputReaction(rows, frames, { clicked: proposal.selectedBox, command, palette: before.palette,
+          settledNext: before.level_epoch === after.level_epoch && before.level === after.level ? undefined : afterRows }) : undefined;
       const completion = evidence ? { events: [], ...evidence } : fallbackCompletion ?? (reaction ? {
         events: [], ...reaction, reviewEvidence: [walked?.reviewEvidence, reaction.reviewEvidence].filter(Boolean).join(' '),
       } : walked);
