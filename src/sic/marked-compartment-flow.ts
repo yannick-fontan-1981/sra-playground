@@ -1,5 +1,6 @@
 import { measureContextualCompartments } from '../logos-engine/v6-contextual-compartments.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
@@ -19,8 +20,12 @@ type OutletRelease = { box: NativeBox; pigments: number[]; empty: number[] };
 type Witness = { epoch: number; mark: number; normal: number; background: number; chambers: NativeBox[]; wins?: number;
   outlet: NativeBox; refs: [string, string]; concurrentDelivery?: true; control?: OutletControl };
 type Flow = { sources: NativeBox[]; used: number[]; pending?: { chamber: Chamber; waits: number } };
+type CompartmentReview = Pick<Witness, 'mark' | 'normal' | 'background' | 'chambers'> & {
+  box: NativeBox; filled: number; outlet?: OutletRelease;
+};
 type Proposal = NativeProposal & { changedRegion: NativeBox; concurrentRegion?: NativeBox; attempt: string; needId: string;
-  sicSituationCard: NativeRecord & { strategy: keyof typeof markedCompartmentStrategies };
+  sicSituationCard: NativeRecord & { strategy: keyof typeof markedCompartmentStrategies; chamber: NativeBox };
+  review?: CompartmentReview;
   flow?: Flow; source?: number; startBatch?: true; startProcess?: Chamber; delivery?: true; wait?: true; release?: OutletRelease };
 
 const boxKey = (box: NativeBox) => box.join(',');
@@ -324,13 +329,26 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       const [x, y] = selected.choice.point;
       const action: NativeCommand = wait ? { action_ref: 'ACTION5', data: {} } : { action_ref: 'ACTION6', data: { x, y } };
       const actions = [action];
+      const outlet = isOutlet(choice);
+      const why = wait ? 'A previously started process is still being tracked. Give it a turn and check whether its compartment changes.'
+        : outlet ? 'This marked chamber contains material and the same outlet produced official progress on an earlier board.'
+          : startsBatch(choice) ? 'The marked chamber can start the next batch. Its position and contents match the preparation for the downstream outlet.'
+            : sourceAt(choice) >= 0 ? 'This marked source is part of the current batch and its input is still available to try.'
+              : available(choice) ? `The chamber is marked and contains ${choice.filled} visible material pixels, so its input is ready to test.`
+                : 'The marked chamber is an available control for advancing the process, with its material effect still to be checked.';
+      const expected = outlet ? 'The outlet should release its visible contents. Check whether the return also advances the level.'
+        : concurrent ? 'Check the selected input and the downstream compartment during the same turn.'
+          : 'Compare the compartment and its immediate surroundings after the turn.';
+      const review = { box: choice.box, filled: choice.filled, mark: scene.mark, normal: scene.normal, background: scene.background,
+        chambers: memory.chambers, ...(outlet ? { outlet: selected.release ?? { box: choice.box,
+          pigments: choice.contents.map(([pigment]) => pigment), empty: [scene.background, scene.normal, scene.mark] } } : {}) };
       const pointBinding = wait ? null : await ObservedInputDomain.makeLocusWitness(observation, rows, selected.choice.point, { reason: label, evidence });
       const goal = { kind: 'maintain_flow_toward_confirmed_outlet', scope: ref.split(':revision:', 1)[0]!,
         subjects: ['marked_control', 'previous_scoring_outlet'], parentObjective: parent,
         satisfactionContract: 'confirm_local_transition_then_official_delivery' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `marked-compartment:${need.id}`;
-      return { status: 'proposed', kind: markedCompartmentFlowId, actions, changedRegion: localRegion(choice.box, rows),
+      return { status: 'proposed', kind: markedCompartmentFlowId, actions, changedRegion: localRegion(choice.box, rows), review,
         ...(selected.release ? { release: selected.release } : {}),
         ...(batching ? { flow: batching, source: sourceAt(choice),
           ...(!wait && startsBatch(choice) ? { startBatch: true } : {}),
@@ -338,7 +356,8 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
           ...(isOutlet(choice) ? { delivery: true } : {}), ...(wait ? { wait: true } : {}) } : {}),
         ...(concurrent ? { concurrentRegion: concurrent.box } : {}),
         attempt: wait ? `wait:${pending.waits}:${attemptFor(choice)}` : attemptFor(choice), needId: need.id,
-        steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null }],
+        steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
+          resolutionExplanation: { why, expected, evidence } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Advance material toward the outlet that led to progress',
           situation, mode: strategy === 'deliver_from_confirmed_outlet' ? 'solving' : 'assimilation',
@@ -364,11 +383,25 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         : matched ? 'local_compartment_change_observed' : 'no_local_compartment_change' };
     },
     async record(before, after, command, first, second, proposal, _index, frames = []) {
-      if (after.levels_completed > before.levels_completed) await this.observePublicOutcome!(before, after, command, first, second, frames);
-      else {
+      const { review } = proposal;
+      if (after.levels_completed > before.levels_completed) {
+        await this.observePublicOutcome!(before, after, command, first, second, frames);
+        if (review?.outlet) {
+          const oldBoardFrames = new Set(publicCompletionFrames(before, after, second, frames));
+          for (const [frameIndex, frame] of frames.entries()) {
+            if (!oldBoardFrames.has(frame) || !releaseConfirmed(first, frame, review.outlet)) continue;
+            const returned = await measureContextualCompartments(frame, review.mark) as Scene | null;
+            if (!returned || !continuationOf(returned, review)) continue;
+            const released = returned.frames.filter(chamber => sameChamberSite(chamber.box, review.box));
+            if (released.length !== 1 || released[0]!.filled !== 0) continue;
+            return { events: [], reviewEvidence: 'The winning animation shows the outlet emptying while the earlier compartments remain visible.',
+              resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(review.box, [proposal.sicSituationCard.chamber]) } };
+          }
+        }
+      } else {
         attempted = [...attempted, proposal.attempt];
+        const confirmed = proposal.release ? releaseConfirmed(first, second, proposal.release) : changed(first, second, proposal.changedRegion);
         if (proposal.flow) {
-          const confirmed = proposal.release ? releaseConfirmed(first, second, proposal.release) : changed(first, second, proposal.changedRegion);
           const used = confirmed && proposal.startBatch ? [] : confirmed && (proposal.source ?? -1) >= 0
             ? [...proposal.flow.used, proposal.source!] : proposal.flow.used;
           const previous = proposal.flow.pending;
@@ -376,6 +409,16 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ? { chamber: proposal.startProcess, waits: 0 } : proposal.wait && previous
               ? { ...previous, waits: previous.waits + 1 } : previous;
           flow = { sources: proposal.flow.sources, used, ...(pending ? { pending } : {}) };
+        }
+        if (review && confirmed && before.level_epoch === after.level_epoch) {
+          const downstream = proposal.concurrentRegion && changed(first, second, proposal.concurrentRegion);
+          const returned = await measureContextualCompartments(second, review.mark) as Scene | null;
+          const chambers = returned && continuationOf(returned, review) ? returned.frames.filter(chamber => sameChamberSite(chamber.box, review.box)) : [];
+          const filled = chambers.length === 1 ? chambers[0]!.filled : null;
+          const observation = proposal.release ? 'The measured outlet released its visible contents.'
+            : filled !== null && filled !== review.filled ? `The contents of the selected compartment changed from ${review.filled} to ${filled} visible material pixels.`
+              : 'The area around the selected compartment changed after the turn.';
+          return { events: [], reviewEvidence: observation + (downstream ? ' The downstream compartment also changed during this turn.' : '') };
         }
       }
       return { events: [] };
