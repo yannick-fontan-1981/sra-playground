@@ -15,6 +15,8 @@ import { acquireCompartmentReturn, type CompartmentAcquisition } from './compart
 import { acquireCaptureReturn, type CaptureRecollection } from './observed-capture-transfer.ts';
 import { assessFallbackProjection, chooseFallbackProjection, observeFallbackCompletion, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { configuredScene } from '../logos-engine/v6-configured-arrivals.ts';
+import { observeReceiverApproach } from './shared-receiver-evidence.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -1919,8 +1921,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const relation = !witness && !survival && !fallbackCompletion && scored ? observeSharedTrialCompletion(before, command, rows, frames) : undefined;
       const exchangeCompletion = !witness && !survival && !relation && !fallbackCompletion && scored
         ? observeLocalExchangeArrival(state.exchange, state.travel, rows, command, frames ?? []) : undefined;
-      const completion = witness || survival || relation || exchangeCompletion
-        ? { events: [], ...(witness ?? survival ?? relation ?? exchangeCompletion) } : fallbackCompletion;
+      const earlierCompletion = witness ?? survival ?? relation ?? exchangeCompletion;
+      const receiver = !earlierCompletion && !fallbackCompletion && fallback && scored && command.action_ref === 'ACTION5'
+        && before.available_action_refs.includes('ACTION6') && frames.length >= 3 ? configuredScene(rows) : null;
+      const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames) : undefined);
+      const completion = evidence ? { events: [], ...evidence } : fallbackCompletion;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       enterEpoch(before.level_epoch);
       let accessAnimation: ReturnType<typeof observePushAccessAnimation>;
