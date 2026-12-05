@@ -72,6 +72,9 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
   const { geometry, held } = local;
   if (step.delivery) {
     const { part, receiver, actions, alternatives } = step.delivery;
+    if (step.intent === 'release' && same(part, receiver)) {
+      return `The part is already over the receiving cell at ${deliveryPosition(receiver)}. Releasing it tests whether it stays there in its resting state.`;
+    }
     const required = actions - index;
     return `The selected delivery takes the part from ${deliveryPosition(part)} to the receiver at ${deliveryPosition(receiver)}. `
       + `${required} ${required === 1 ? 'action remains' : 'actions remain'} on the selected route. It has the fewest actions among ${alternatives} ${alternatives === 1 ? 'route' : 'routes'} the model could complete.`;
@@ -132,11 +135,35 @@ function deliveryCompletion(proposal: Proposal, before: NativeRows, frames: read
     return tile?.every((row, y) => row.every((ink, x) => ink === (x === 0 || y === 0 || x === outer || y === outer
       ? geometry.rest_shell : geometry.core))) ?? false;
   };
-  if (!goals.length || goals.every(target => deposited(before, target))) return undefined;
+  if (!goals.length) return undefined;
   const bounds = encloseReturnRegions(tileBox(geometry, goals[0]!), goals.slice(1).map(target => tileBox(geometry, target)));
+  const vacant = goals.filter(target => !deposited(before, target));
+  if (!vacant.length) return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+    reviewEvidence: `All ${goals.length} measured receiving ${goals.length === 1 ? 'cell already held a resting part' : 'cells already held resting parts'} before the winning command.` };
   const witness = observedCompletionFrame(frames, bounds, frame => goals.every(target => deposited(frame, target)));
   if (witness) return { events: [], resolutionCompletion: witness,
     reviewEvidence: `The winning animation shows all ${goals.length} measured receiving ${goals.length === 1 ? 'cell' : 'cells'} occupied by parts in their resting appearance.` };
+
+  const part = vacant.flatMap(target => {
+    const bounds = tileBox(geometry, target);
+    const frameIndex = observedCompletionFrame(frames, bounds, frame => deposited(frame, target))?.frameIndex;
+    return frameIndex == null ? [] : [{ target, bounds, frameIndex }];
+  }).sort((a, b) => a.frameIndex - b.frameIndex)[0];
+  if (part) {
+    const occupied = goals.filter(target => deposited(frames[part.frameIndex]!, target)).length;
+    return { events: [], resolutionAnimation: { frameIndex: part.frameIndex, bounds: part.bounds },
+      reviewEvidence: `In the winning animation, the receiving cell at ${deliveryPosition(part.target)} now shows a resting part. ${occupied} of ${goals.length} measured receiving cells show a resting part in this frame. The full winning arrangement remains open.` };
+  }
+
+  const receiver = proposal.step.intent === 'release' ? proposal.step.target : null;
+  if (receiver && vacant.some(target => same(target, receiver)) && same(local.held, receiver)) {
+    const scene = orientedCouplingScene(before, geometry, local.color) as Scene | null;
+    if (scene && same(sceneHeld(scene), receiver)) {
+      const releaseBounds = encloseReturnRegions(tileBox(geometry, scene.pose), [tileBox(geometry, receiver)]);
+      return { events: [], resolutionCompletion: { frameIndex: null, bounds: releaseBounds },
+        reviewEvidence: `The board at submission shows the attached part on the receiving cell at ${deliveryPosition(receiver)}. Its resting appearance after release remains unverified.` };
+    }
+  }
   return undefined;
 }
 
