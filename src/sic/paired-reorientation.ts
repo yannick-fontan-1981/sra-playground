@@ -1,6 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
+import { measuredCoupledCompletion } from './observed-pole-pair.ts';
 
 export const pairedReorientationId = 'sic_align_opposing_faces';
 export const learnPairedReorientationId = 'sic_learn_observed_reorientation';
@@ -127,7 +128,17 @@ export function createSicPairedReorientation(family = pairedReorientationId): Na
       for (const { action, expected } of route) {
         const witness = action.action_ref === 'ACTION6' ? await ObservedInputDomain.makeLocusWitness(observation, rows,
           [action.data.x!, action.data.y!], { reason: label, evidence }) : null;
-        steps.push({ action, expected_after: expected, ...(witness ? { point_binding: witness } : {}) });
+        const resolutionExplanation = {
+          why: witness ? 'Only one piece has its marked faces on the line through the target. Select the other piece so a quarter-turn can bring its marked faces onto that line.'
+            : expected ? 'Use the quarter-turn measured from the earlier return. Check the orientation before releasing the next turn in the plan.'
+              : learns ? 'The first turn matched the measured orientation. Repeat the measured command to test whether the final alignment reaches the marked cell.'
+              : 'The intended piece has the selection mark. This turn tests whether matching the other piece’s face orientation moves a piece onto the marked cell.',
+          expected: witness ? 'The selection mark should appear without any change to the pieces’ positions or orientations.'
+            : expected ? 'The selected piece should turn in place. The other piece should hold its position and orientation.'
+              : 'Check whether a piece reaches the marked cell and the game records completion.',
+          evidence,
+        };
+        steps.push({ action, expected_after: expected, ...(witness ? { point_binding: witness } : {}), resolutionExplanation });
       }
       return { status: 'proposed', kind: family, actions, steps, route, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -150,13 +161,18 @@ export function createSicPairedReorientation(family = pairedReorientationId): Na
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const expected = proposal.route[index]!.expected;
       const matched = !!expected && matches(measure(rows), expected);
+      const observed = matched ? proposal.route[index]!.action.action_ref === 'ACTION6'
+        ? 'The intended piece gained the selection mark. Neither piece moved or turned.'
+        : 'The selected piece turned in place. The other piece kept its position and orientation.'
+        : expected ? 'The measured pieces differ from the forecast. SIC stops the prepared sequence.'
+          : 'The game did not record completion. SIC stops this sequence and reassesses the return.';
       return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
-        reason: matched ? 'intermediate_orientation_confirmed' : 'pair_prediction_requires_replanning' };
+        reason: matched ? 'intermediate_orientation_confirmed' : 'pair_prediction_requires_replanning', observed };
     },
-    record(before, after, _command, _old, rows, proposal, index) {
+    record(before, after, _command, oldRows, rows, proposal, index, frames) {
       const expected = proposal.route[index]!.expected;
       if (before.level_epoch === after.level_epoch && (!expected || !matches(measure(rows), expected))) rejected = before.level_epoch;
-      return { events: [] };
+      return { events: [], ...(after.levels_completed > before.levels_completed ? measuredCoupledCompletion(before, oldRows, frames) : undefined) };
     },
     state: () => ({ measured, rejected }),
     restore(value: NativeRecord) {
