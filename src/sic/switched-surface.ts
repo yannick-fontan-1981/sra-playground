@@ -5,7 +5,7 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { blockedRouteStep, rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
 import { sicNeedId } from './need-identity.ts';
-import { maximumCommittedActions } from './plan-step.ts';
+import { maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { emptySurfaceMemory, measureSurface, observedPassageContinuation, observedSurfacePassage, planSurfaceRoute, preferredPassageContext, rememberSurface, rememberSurfaceStep,
   sameSurfaceAddress, surfaceDirections, surfacePoint, surfaceStepCurrent,
@@ -154,22 +154,27 @@ const boardPosition = ([x, y]: NativePoint) => `(${x}, ${y})`;
 const squarePosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
 function explainSurfaceStep(route: SurfaceRoute, step: SurfacePlan, index: number) {
-  const prospect = route.probe && squarePosition(route.probe.focus.cell);
-  const reason = route.goal ? prospect
-    ? `A passage at ${prospect} has a matching opening on another surface. That possible link gives a route to the destination.`
-    : `The mapped cells and passages give a route to the destination in ${route.length} ${route.length === 1 ? 'move' : 'moves'}.`
-    : route.preferred ? 'Earlier passages with this approach left a way onward. The route leads to an untested opening with the same kind of approach.'
-      : 'The mapped passages leave the destination disconnected. Explore the next reachable passage.';
-  const progress = index === 0 ? reason : `Continue the planned ${route.goal ? 'route to the destination' : 'approach to the untested passage'}.`;
+  const milestone = nextPlanMilestone(route.steps, index, leg => leg.kind !== 'move');
+  const opening = milestone?.step ?? route.probe;
+  const distance = (moves: number) => `${moves} ${moves === 1 ? 'move' : 'moves'}`;
+  const purpose = route.goal && route.probe
+    ? 'A matching opening on another surface could connect this route to the destination.'
+    : route.preferred ? 'Earlier openings with the same approach left a way onward.'
+      : !route.goal ? 'The destination is still disconnected on the current map.' : '';
   if (!step.expected) return {
-    why: `${progress} Test the opening at ${squarePosition(step.focus.cell)}.`,
+    why: `${purpose} Test the opening at ${squarePosition(step.focus.cell)} to find where it leads.`,
     expected: 'Check whether the controlled piece arrives on a different surface and what is reachable from there.',
   };
   const target = squarePosition(step.expected.cell);
   return step.kind === 'linked' ? {
-    why: `${progress} This opening is linked to a previously observed surface.`,
+    why: `An earlier crossing showed where the opening at ${squarePosition(step.focus.cell)} leads. Use it to reach the other surface on the selected route.`,
     expected: `The controlled piece should cross and appear at ${target} on that surface.`,
-  } : { why: progress, expected: `The controlled piece should reach ${target} on the current surface.` };
+  } : {
+    why: opening
+      ? `Follow the mapped cells toward the ${opening.kind === 'probe' ? 'untested' : 'linked'} opening at ${squarePosition(opening.focus.cell)}${milestone ? `, ${distance(milestone.moves)} away including the crossing` : ''}.${purpose ? ` ${purpose}` : ''}`
+      : `The mapped route to the destination has ${distance(route.length - index)} left. This step stays on the current surface.`,
+    expected: `The controlled piece should reach ${target} on the current surface.`,
+  };
 }
 
 function explainInitialStep(scene: Scene, step: Step, index: number) {
@@ -430,6 +435,14 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
         if (view && next) mapped = { epoch: local.epoch,
           memory: rememberSurfaceStep(rememberSurface(prior.memory, view), view, next, walk[index]!),
           refs: [...prior.refs.slice(-6), before.observation_ref, after.observation_ref] };
+        if (view && next && next.address.floor !== view.address.floor) {
+          const expected = walk[index]!.expected;
+          if (!expected) return { events: [], reviewEvidence: next.surface.goal
+            ? `The destination marker is visible on this surface at ${squarePosition(next.surface.goal)}.`
+            : 'The next route can use the link revealed by this crossing.' };
+          return { events: [], reviewEvidence: sameSurfaceAddress(next.address, expected)
+            ? 'This arrival confirms the earlier link on the current board.' : 'The arrival differs from the projected link. The new surface needs to be checked before continuing.' };
+        }
         return { events: [] };
       }
       const step = proposal.walk?.[index] ?? proposal.step;

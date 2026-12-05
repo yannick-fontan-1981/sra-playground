@@ -1,6 +1,23 @@
-import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 export const maximumCommittedActions = 16;
+
+/** The next planned test or transition, counting the action that reaches it. */
+export function nextPlanMilestone<T>(route: readonly T[], from: number, matches: (step: T) => boolean) {
+  for (let index = from; index < route.length; index++) {
+    const step = route[index]!;
+    if (matches(step)) return { step, moves: index - from + 1 };
+  }
+  return null;
+}
+
+export function describeAxisTranslation([x, y]: NativePoint, [nextX, nextY]: NativePoint) {
+  const dx = nextX - x, dy = nextY - y;
+  if ((!dx && !dy) || (dx && dy)) return null;
+  const distance = Math.abs(dx || dy);
+  const direction = dx ? dx < 0 ? 'left' : 'right' : dy < 0 ? 'up' : 'down';
+  return `${distance} ${distance === 1 ? 'pixel' : 'pixels'} ${direction}`;
+}
 
 /** The plan stays open only while its next step can still be checked in the current situation. */
 export function decidePlanContinuation(input: {

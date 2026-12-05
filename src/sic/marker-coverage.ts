@@ -8,8 +8,10 @@ import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeP
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { colorName } from './contact-discoveries.ts';
 import { markerAcquisitionRisk, markerContactKey, measureMarkerMaterialRegions, nextMarkerMaterialMove, type MaterialContact } from './marker-material-route.ts';
 import { sicNeedId } from './need-identity.ts';
+import { describeAxisTranslation } from './plan-step.ts';
 import { measureUnassignedMaterial, rememberExposedMarkers } from './marker-layers.ts';
 import { describeStopReturn, isStopProposal, observeStopCompletion, observeStopPlacement, proposeStopPlacement, stopProjectionMatches,
   type StopControls, type StopMemory, type StopProposal } from './marker-stop-planning.ts';
@@ -33,6 +35,7 @@ const phaseLabels = {
 type Step = { action: NativeCommand; cursor: Point; mode: 'acquire' | 'calibrate' | 'cycle' | 'move';
   poses?: readonly Point[]; expected_after: readonly Point[] | null; acquisition_focus_projection?: Point; unobserved_support_pixels?: number;
   materialContact?: MaterialContact };
+type PlacementExplanation = { pose: Point; markers: number; color: string };
 type RigidProposal = NativeProposal & { steps: readonly Step[]; measured: NativeRecord; count: number; needId: string; dismissedContacts?: readonly string[] };
 type Proposal = RigidProposal | StopProposal;
 
@@ -72,20 +75,26 @@ function contactObserved(measured: ConstellationEvidence, step: Step, rows: Nati
   return constellationAgreement(rows, model, bodies, step.expected_after, pose, active);
 }
 
-function explainMarkerStep(step: Step, active: number | null, destination: NativeBox | null, colorSource: NativeBox | undefined,
+function explainMarkerStep(step: Step, active: number | null, placement: PlacementExplanation | undefined, colorSource: NativeBox | undefined,
   knownSelector: boolean, evidence: string[]) {
   if (step.materialContact) return {
-    why: `The projected move touches the color source at ${location(step.materialContact.region.box)}. The piece needs a matching color to cover its assigned markers.`,
+    why: `The projected move touches the color source at ${location(step.materialContact.region.box)}. ${placement
+      ? `The piece needs ${placement.color} to cover its ${placement.markers} matching markers.` : 'The piece needs a matching color to cover its assigned markers.'}`,
     expected: 'Compare the piece’s color after contact and verify that the other pieces keep their positions.', evidence,
   };
   const next = active === null ? undefined : step.expected_after?.[active];
-  if (next) return {
-    why: colorSource ? `The piece needs the marker color. This move follows the route toward a possible source at ${location(colorSource)}.`
-      : destination ? `The projected placement at ${location(destination)} brings the piece onto compatible markers. This move advances toward that placement.`
-        : 'The model advances the selected piece toward the compatible markers using a measured input.',
-    expected: `Check the selected piece at ${position(next)} and the surrounding pieces in their previous positions.${step.unobserved_support_pixels
-      ? ' Part of the projected outline extends beyond the observed play area.' : ''}`, evidence,
-  };
+  if (next) {
+    const from = active === null ? step.cursor : step.poses?.[active] ?? step.cursor;
+    const shift = describeAxisTranslation(from, next);
+    const marks = placement ? `${placement.markers} ${placement.color} ${placement.markers === 1 ? 'marker' : 'markers'}` : 'the matching markers';
+    const closer = placement && distance(constellationMinus(next, placement.pose)) < distance(constellationMinus(from, placement.pose));
+    return {
+      why: colorSource ? `The piece needs the right color for ${marks}. This move follows the route to a possible source at ${location(colorSource)}.`
+        : `${closer ? 'This move reduces the gap' : 'This move follows the projected route'} to a placement covering ${marks}. The other pieces can stay where they are.`,
+      expected: `${shift ? `The selected piece should move ${shift}` : `Check the selected piece at ${position(next)}`} while the other pieces stay in place.${step.unobserved_support_pixels
+        ? ' Part of the projected outline extends beyond the observed play area.' : ''}`, evidence,
+    };
+  }
   if (step.mode === 'cycle') return {
     why: knownSelector ? 'The route needs control of a different piece. An earlier test associated this input with a change of selection.'
       : 'The directional controls are measured. SIC tests a remaining input to see if it selects another piece.',
@@ -99,7 +108,9 @@ function explainMarkerStep(step: Step, active: number | null, destination: Nativ
 
 function describeMarkerReturn(measured: ConstellationEvidence, step: Step, rows: NativeRows, matched: boolean | null) {
   if (matched === true && measured.active !== null && step.expected_after) {
-    return `The selected piece reached ${position(step.expected_after[measured.active]!)} and the other tracked pieces fit their previous positions.`;
+    const next = step.expected_after[measured.active]!, from = step.poses?.[measured.active] ?? step.cursor;
+    const shift = describeAxisTranslation(from, next);
+    return `The selected piece ${shift ? `moved ${shift}` : `reached ${position(next)}`} and the other tracked pieces fit their previous positions.`;
   }
   if (matched === false) return 'The visible shapes or selection differ from the projected arrangement. SIC stops this route.';
   const focus = measured.model && constellationFocus(rows, measured.model);
@@ -285,7 +296,16 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       let destination: NativeBox | null = null;
       let finalPlacement: NativeBox | null = null;
       let colorSource: NativeBox | undefined;
+      let placement: PlacementExplanation | undefined;
       const active = measured.active;
+      const palette = observation.palette ?? [];
+      const explainPlacement = (pose: Point, color: number, owner: number): PlacementExplanation | undefined => {
+        const targets = model.targets.get(color);
+        if (!targets) return;
+        const body = measured.bodies[owner]!;
+        const markers = [...targets].filter(point => body.mask.has(constellationMinus(point, pose))).length;
+        return markers ? { pose, markers, color: colorName(color, palette) } : undefined;
+      };
       if (!measured.complete) step = nextMarkerProbe(measured, rows, cursor, keys);
       else if (active !== null && constellationAgreement(rows, model, measured.bodies, measured.poses, cursor, active)) {
         if (model.materialRegions) {
@@ -298,6 +318,8 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
             finalPlacement = bounds(constellationBodyPixels(measured.bodies[active]!, next.goal));
             colorSource = next.source;
             destination = next.contact?.region.box ?? colorSource ?? finalPlacement;
+            const material = colorSource && model.materialRegions.find(region => region.box.every((value, i) => value === colorSource?.[i]));
+            placement = explainPlacement(next.goal, material?.color ?? measured.bodies[active]!.color, active);
             step = { action: command(next.key), cursor, mode: 'move', poses: measured.poses,
               expected_after: poses, ...(next.contact ? { materialContact: next.contact } : {}) };
           }
@@ -309,6 +331,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
           if (!goal || measured.poses.every((pose, i) => samePoint(pose, goal[i]!))) return null;
           const delta = constellationMinus(goal[active]!, measured.poses[active]!);
           destination = bounds(constellationBodyPixels(measured.bodies[active]!, goal[active]!));
+          placement = explainPlacement(goal[active]!, measured.bodies[active]!.color, active);
           if (distance(delta) === 0) {
             if (measured.selector && keys.includes(measured.selector)) step = { action: command(measured.selector), cursor, mode: 'cycle',
               poses: measured.poses, expected_after: null };
@@ -352,7 +375,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       const id = 'marker-coverage:' + need.id, steps = route.length ? route : [step];
       const actions = steps.map(leg => leg.action);
       return { status: 'proposed', kind: verifyMarkerPlacementId, actions,
-        steps: steps.map(leg => ({ ...leg, resolutionExplanation: explainMarkerStep(leg, active, destination, colorSource,
+        steps: steps.map(leg => ({ ...leg, resolutionExplanation: explainMarkerStep(leg, active, placement, colorSource,
           measured.selector === leg.action.action_ref, evidence) })),
         measured: measured.state(), count: issued, needId: need.id,
         dismissedContacts: dismissed,
