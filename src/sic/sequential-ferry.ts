@@ -16,7 +16,7 @@ function nearestPickupRow(object: NativeBox, row: number, height: number, step: 
   return first <= last ? Math.max(first, Math.min(row, last)) : null;
 }
 
-const area = (rows: NativeRows, box: NativeBox, palette: number) => {
+export const deliveryPigment = (rows: NativeRows, box: NativeBox, palette: number) => {
   const [l, t, r, b] = box;
   let count = 0;
   for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (rows[y]?.[x] === palette) count++;
@@ -106,10 +106,10 @@ export function assessDelivery(state: DeliveryState, step: DeliveryStep, observa
   const actual = find_body(observation, state.model.actor) as NativeEntity | null;
   if (!actual || !boxEqual(actual.bbox, step.expect)) return null;
   for (const pair of state.cargo.slice(0, state.delivered)) {
-    if (area(rows, pair.frame.interior_bbox, pair.object.palette_value) < Math.ceil(pair.object.area / 2)) return null;
+    if (deliveryPigment(rows, pair.frame.interior_bbox, pair.object.palette_value) < Math.ceil(pair.object.area / 2)) return null;
   }
   for (const { object } of state.cargo.slice(state.delivered + 1)) {
-    if (area(rows, object.bbox, object.palette_value) < Math.ceil(object.area / 2)) return null;
+    if (deliveryPigment(rows, object.bbox, object.palette_value) < Math.ceil(object.area / 2)) return null;
   }
   const { object, frame } = state.cargo[state.delivered]!;
   const retained = { ...state, refs: [...state.refs.slice(-5), observation.observation_ref] };
@@ -123,9 +123,9 @@ export function assessDelivery(state: DeliveryState, step: DeliveryStep, observa
         entity.area === object.area
         && entity.bbox[2] - entity.bbox[0] === object.bbox[2] - object.bbox[0]
         && entity.bbox[3] - entity.bbox[1] === object.bbox[3] - object.bbox[1]
-        && area(rows, entity.bbox, object.palette_value) - area(before, entity.bbox, object.palette_value) >= eligibleArea
+        && deliveryPigment(rows, entity.bbox, object.palette_value) - deliveryPigment(before, entity.bbox, object.palette_value) >= eligibleArea
       )));
-    return candidates.length === 1 && area(rows, object.bbox, object.palette_value) < eligibleArea
+    return candidates.length === 1 && deliveryPigment(rows, object.bbox, object.palette_value) < eligibleArea
       ? { state: { ...retained, held: candidates[0]!.bbox }, reason: 'object_left_source_and_is_bound_to_the_carrier' } : null;
   }
   if (step.phase === 'release') {
@@ -139,14 +139,14 @@ export function assessDelivery(state: DeliveryState, step: DeliveryStep, observa
       const reach = shiftBox(actual.bbox, [0, state.held[1] - actor[1]]);
       const candidates = observation.entities.filter(entity => entity.palette_value === object.palette_value
         && intersects(entity.bbox, reach)
-        && area(rows, entity.bbox, object.palette_value) - area(before, entity.bbox, object.palette_value) >= eligibleArea);
-      return candidates.length === 1 && area(rows, state.held, object.palette_value) < eligibleArea
+        && deliveryPigment(rows, entity.bbox, object.palette_value) - deliveryPigment(before, entity.bbox, object.palette_value) >= eligibleArea);
+      return candidates.length === 1 && deliveryPigment(rows, state.held, object.palette_value) < eligibleArea
         ? { state: { ...retained, held: candidates[0]!.bbox }, reason: 'carrier_crossed_and_object_appeared_at_receiver' } : null;
     }
     const newHeld = shiftBox(state.held, [actual.bbox[0] - actor[0], actual.bbox[1] - actor[1]]);
-    if (area(rows, newHeld, object.palette_value) < eligibleArea) return null;
+    if (deliveryPigment(rows, newHeld, object.palette_value) < eligibleArea) return null;
     return { state: { ...retained, held: newHeld }, reason: 'object_verified_at_the_new_carrier_position' };
   }
-  if (area(rows, object.bbox, object.palette_value) < eligibleArea) return null;
+  if (deliveryPigment(rows, object.bbox, object.palette_value) < eligibleArea) return null;
   return { state: retained, reason: step.phase === 'return' ? 'unloaded_return_preserved_the_delivery' : 'carrier_at_predicted_position' };
 }

@@ -1,6 +1,6 @@
 import { center, contains, find_body } from '../logos-engine/v6-object-binding-geometry.ts';
 import type { NativeBox, NativeEntity, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { startRecoveredDelivery, type DeliveryModel } from './sequential-ferry.ts';
+import { deliveryPigment, startRecoveredDelivery, type DeliveryModel } from './sequential-ferry.ts';
 
 type Bank = 0 | 1;
 type Passenger = { ink: number; area: number; shape: NativeBox; berths: readonly [NativeBox, NativeBox]; centers: readonly [NativePoint, NativePoint] };
@@ -174,14 +174,70 @@ export function planGuardedFerry(run: GuardedFerry, remaining: number): FerryLeg
   return null;
 }
 
-const mass = (rows: NativeRows, [l, t, r, b]: NativeBox, ink: number) => {
-  let count = 0;
-  for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (rows[y]?.[x] === ink) count++;
-  return count;
-};
+export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLeg[], index: number, name: (passenger: number) => string) {
+  const leg = plan[index]!;
+  const at = plan[index - 1]?.expect ?? run.at;
+  const nextIndex = plan.findIndex((step, i) => i > index && step.role !== 'move');
+  const next = plan[nextIndex];
+  const onBoard = at.held === null ? null : name(at.held);
+  const crossingSide = (bank: Bank) => bank === 0 ? 'starting side' : 'receiving side';
+  const stepCount = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+  switch (leg.role) {
+    case 'move': {
+      const pickup = next?.role === 'take' && next.expect.held !== null ? name(next.expect.held) : null;
+      const target = pickup ? `reach the ${pickup}` : next?.role === 'release' && onBoard
+        ? `reach the place where the ${onBoard} can be set down` : 'reach the crossing';
+      return {
+        purpose: pickup ? `Move into reach of the ${pickup}` : onBoard ? `Move the ${onBoard} toward the next transfer point`
+          : next ? 'Move into position for the crossing' : 'Reach the final position in the route',
+        why: next ? `The current plan uses ${stepCount(nextIndex - index)} to ${target}. This step uses a movement SIC has already measured.`
+          : 'A measured move reaches the last position in the current plan.',
+        expected: onBoard ? `Check that the carrier and the ${onBoard} move together and the other passengers stay in place.`
+          : 'Check that the carrier reaches the next position while the passengers stay in place.',
+      };
+    }
+    case 'take': {
+      const index = leg.expect.held!;
+      const passenger = name(index);
+      const pair = next?.role === 'cross' && next.expect.bank !== at.bank
+        ? run.hazards.find(hazard => hazard.includes(index) && pairBank(at, hazard) === at.bank) : undefined;
+      const ref = pair && run.hazardRefs?.[run.hazards.indexOf(pair)];
+      return {
+        purpose: at.bank === 1 ? `Take the ${passenger} back from the receiving side` : `Pick up the ${passenger}`,
+        why: pair ? `Crossing alone would leave the ${name(pair[0])} and the ${name(pair[1])} together without the carrier. SIC linked that arrangement to an earlier reset. Taking the ${passenger} on the return trip keeps them apart.`
+          : `The ${passenger} is the nearest passenger within reach. The plan picks it up here so it can be moved${next?.role === 'cross' ? ` to the ${crossingSide(next.expect.bank)}` : ''}.`,
+        expected: `Check that the ${passenger} leaves its waiting position and appears next to the carrier.`,
+        ...(ref ? { evidence: [ref], revision: { observationRef: ref,
+          explanation: 'The plan changes the order of the deliveries to avoid repeating the pairing that led to the reset.' } } : {}),
+      };
+    }
+    case 'cross': {
+      const side = crossingSide(leg.expect.bank);
+      return {
+        purpose: onBoard ? `Carry the ${onBoard} to the ${side}` : `Cross to the ${side} with the carrier empty`,
+        why: onBoard ? `SIC has observed this crossing. The current plan uses it while holding the ${onBoard}, with the other passengers in the predicted arrangement.`
+          : 'SIC has observed this crossing. The carrier can use it empty in the current plan because the passengers can stay in their predicted positions.',
+        expected: onBoard ? `Check that both the carrier and the ${onBoard} arrive on the ${side}.`
+          : `Check that the carrier arrives on the ${side} and the passengers stay in place.`,
+      };
+    }
+    case 'release': {
+      const passenger = name(at.held!);
+      const pickup = next?.role === 'take' && next.expect.held !== null ? name(next.expect.held) : null;
+      return {
+        purpose: `Set down the ${passenger} on the ${crossingSide(at.bank)}`,
+        why: wins(leg.expect) ? 'The plan predicts that this release leaves all passengers on the receiving side.'
+          : pickup ? `Setting down the ${passenger} frees the carrier to pick up the ${pickup} next.`
+            : `The plan leaves the ${passenger} on this side and continues with the carrier empty.`,
+        expected: wins(leg.expect) ? `Check whether the ${passenger} reaches its place and the game credits the completed level.`
+          : `Check that the ${passenger} appears in its matching position on this side and the carrier is free.`,
+      };
+    }
+  }
+}
 
 export function observeGuardedFerry(run: GuardedFerry, leg: FerryLeg, after: NativeObservation, rows: NativeRows,
-  frames: readonly NativeRows[]) {
+  frames: readonly NativeRows[]): { run: GuardedFerry; reason: string; resetPair?: Hazard } | null {
   const { ferry, at } = run, { expect, role } = leg;
   const actor = find_body(after, ferry.model.actor) as NativeEntity | null;
   if (!actor) return null;
@@ -201,7 +257,8 @@ export function observeGuardedFerry(run: GuardedFerry, leg: FerryLeg, after: Nat
     const hazardRefs = added ? [...(run.hazardRefs ?? []), after.observation_ref] : run.hazardRefs;
     const { heldBox: _discarded, ...rest } = retained;
     return { run: { ...rest, at: ferry.initial, hazards, ...(hazardRefs?.length ? { hazardRefs } : {}), radius, plan: [],
-      rejected: [...run.rejected, positionKey(at) + '/' + leg.input] }, reason: learned ? 'animated_reset_identified_an_unsafe_pair' : 'animated_reset_rejected_transition' };
+      rejected: [...run.rejected, positionKey(at) + '/' + leg.input] }, reason: learned ? 'animated_reset_identified_an_unsafe_pair' : 'animated_reset_rejected_transition',
+      ...(learned ? { resetPair: learned } : {}) };
   }
   if (!same(observed, expect.actor)) return null;
   let heldBox: NativeBox | undefined;
@@ -218,7 +275,7 @@ export function observeGuardedFerry(run: GuardedFerry, leg: FerryLeg, after: Nat
       const x = observed[0] - at.actor[0], y = observed[1] - at.actor[1];
       const before = midpoint(run.heldBox);
       heldBox = shift(run.heldBox, role === 'cross' ? x - 2 * (before[0] - at.actor[0]) : x, y);
-      if (mass(rows, heldBox, passenger.ink) < threshold) return null;
+      if (deliveryPigment(rows, heldBox, passenger.ink) < threshold) return null;
     }
     if (!heldBox) return null;
   }
@@ -231,7 +288,7 @@ export function observeGuardedFerry(run: GuardedFerry, leg: FerryLeg, after: Nat
       const point: NativeBox = [x, y, x, y];
       if (rows[y]?.[x] !== passenger.ink && (contains(actor.bbox, point) || heldBox && contains(heldBox, point))) hidden++;
     }
-    return mass(rows, passenger.berths[bank], passenger.ink) + hidden >= Math.ceil(passenger.area / 2);
+    return deliveryPigment(rows, passenger.berths[bank], passenger.ink) + hidden >= Math.ceil(passenger.area / 2);
   })) return null;
   const { heldBox: _discarded, ...rest } = retained;
   return { run: { ...rest, at: expect, ...(heldBox ? { heldBox } : {}), plan: run.plan.slice(1) },
