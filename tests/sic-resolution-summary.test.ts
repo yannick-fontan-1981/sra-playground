@@ -106,6 +106,32 @@ test('an observed submission shows the prepared board without borrowing a later 
   });
 });
 
+test('a measured animation stays attached to the intermediate action that produced it', () => {
+  const sessionId = 'trial', action = 2, history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: action, command: 6, completed: false });
+  history.observe({ sessionId, level: 1, sequence: 3, command: 6, completed: true });
+  history.capture({ ...receipt(action, 1, 'scope_unresolved', false),
+    nativeCheck: { family: 'fixture', reason: 'scope_unresolved', matched: false, experimentVerdict: 'undecided' },
+  }, null);
+  const returns = readRecordedResolutionReturns({ sessionId, sequence: 3, trace: [{
+    kind: 'sealed_prefix', through_action: 3, acquired_actions: 2, recorded_returns: [{
+      action, before: 'trial:epoch:1:revision:2:frame:before', after: 'trial:epoch:1:revision:3:frame:after',
+      effect: 'The response remained within the selected group.',
+      animation: { frameIndex: 1, bounds: [0, 0, 1, 0] },
+    }],
+  }] });
+  history.recordEffects(sessionId, returns, { action, before: [[2, 2]], frames: [[[0, 0]], [[1, 2]]] });
+  const [level] = history.within(sessionId);
+  assert.deepEqual(level?.timeline[0]?.proof, {
+    action, label: 'Observed animation', beforeLabel: 'Before the tested action',
+    afterLabel: 'Animation frame 2 from the tested action', before: [[2, 2]], after: [[1, 2]],
+  });
+  assert.equal(level?.timeline[0]?.completed, undefined);
+  assert.equal(level?.timeline[0]?.check?.experimentVerdict, 'undecided');
+  assert.equal(level?.contradictions, 0);
+  assert.equal(level?.timeline[1]?.proof, undefined);
+});
+
 test('the action number identifies a native return after a recovery has advanced the observation revision', () => {
   const result = readNativeResolution({ sessionId: 'trial', sequence: 5, level: 2, lastDecision: 'fixture',
     proposal: null, phase: 'acquired', trace: [

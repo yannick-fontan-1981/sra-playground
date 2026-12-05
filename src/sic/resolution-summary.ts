@@ -2,7 +2,7 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
-import { cropCompletionWitness } from './completion-evidence.ts';
+import { cropCompletionWitness, cropObservedAnimation } from './completion-evidence.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
@@ -218,7 +218,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const opening = receipt.contactDiscoveries?.findings[0];
   const why = statedReason(receipt, plan);
   const checkResult = recordedExplorationOutcome(result);
-  const contradicted = check?.matched === false || check?.experimentVerdict === 'refuted';
+  const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
@@ -377,11 +377,12 @@ export class ResolutionHistory {
     readonly action: number; readonly before: NativeRows; readonly frames: readonly NativeRows[];
   }): void {
     if (sessionId !== this.session) return;
-    for (const { level, action, effect, completion } of returns) {
+    for (const { level, action, effect, completion, animation: observed } of returns) {
       const current = this.levels.get(level);
       if (current?.actionsByNumber.has(action) && !current.recordedEffects.has(action)) {
-        const proof = completion && current.completedAt === action && animation?.action === action
-          ? cropCompletionWitness(completion, animation.before, animation.frames) : undefined;
+        const proof = animation?.action === action ? (completion && current.completedAt === action
+          ? cropCompletionWitness(completion, animation.before, animation.frames)
+          : observed ? cropObservedAnimation(observed, animation.before, animation.frames) : undefined) : undefined;
         current.recordedEffects.set(action, { text: effect, ...(proof ? { proof: { action, ...proof } } : {}) });
       }
     }

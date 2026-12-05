@@ -2574,7 +2574,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       showField(row, 'Observed', phase.result);
       if (phase.possibleWinningCondition) showField(row, 'Possible winning condition', phase.possibleWinningCondition);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
-      else if (phase.check?.matched === false || phase.check?.experimentVerdict === 'refuted') row.dataset.sicResolutionStatus = 'contradicted';
+      else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {
+        row.dataset.sicResolutionStatus = 'contradicted';
+      }
       const verdict = phase.completed ? 'Game confirmed level completion.'
         : phase.returnedToStart ? 'The attempted route returned to the start.'
         : phase.check?.experimentVerdict === 'supported' ? 'This test supports the proposed effect here.'
@@ -2652,22 +2654,22 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         [proof.beforeLabel ?? `${proof.label} before action ${proof.action}`, proof.before],
         [proof.afterLabel ?? `${proof.label} after action ${proof.action}`, proof.after],
       ], palette) : null;
-      const hasCompletionProof = phase.completed && proof && figures
-        && (proof.label === 'Completion animation' || proof.label === 'Submitted arrangement');
-      if (hasCompletionProof) {
+      const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || phase.completed
+        && (proof.label === 'Completion animation' || proof.label === 'Submitted arrangement'));
+      if (dedicatedProof) {
         const detail = document.createElement('details'), caption = document.createElement('summary');
-        detail.dataset.sicPhase = `${level.level}:${phase.action}:completion`;
+        detail.dataset.sicPhase = `${level.level}:${phase.action}:observation`;
         detail.open = open.has(detail.dataset.sicPhase);
         caption.textContent = proof.label;
         detail.append(caption, figures);
         row.append(detail);
       }
-      const otherProof = hasCompletionProof ? null : proof;
+      const otherProof = dedicatedProof ? null : proof;
       if (phase.alternatives?.length || otherProof || phase.check?.reason) {
         const detail = document.createElement('details'), summary = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}`;
         detail.open = open.has(detail.dataset.sicPhase);
-        summary.textContent = phase.alternatives?.length ? (hasCompletionProof ? 'Alternatives' : 'Alternatives and evidence')
+        summary.textContent = phase.alternatives?.length ? (dedicatedProof ? 'Alternatives' : 'Alternatives and evidence')
           : otherProof ? (otherProof.label === 'Door' ? 'Door evidence' : 'Board evidence') : 'Engine check';
         detail.append(summary);
         for (const option of phase.alternatives ?? []) {
