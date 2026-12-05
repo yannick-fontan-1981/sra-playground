@@ -231,6 +231,24 @@ test('summarize only contiguous verified steps and keep contradictions, stopping
   assert.equal(level?.phases.at(-1)?.action, 17);
 });
 
+test('the summary gives a command with an animation its own row inside a larger plan', () => {
+  const history = new ResolutionHistory();
+  for (let sequence = 3; sequence <= 5; sequence++) {
+    history.observe({ sessionId: 'trial', level: 2, sequence, command: 4, completed: false });
+    history.capture(receipt(sequence, 2, 'walk_confirmed', true), authorized(sequence - 1, 'walk', sequence - 3));
+  }
+  history.recordEffects('trial', [
+    { level: 2, action: 3, effect: 'The piece moved.' },
+    { level: 2, action: 4, effect: 'The piece moved.', animation: { frameIndex: 0, bounds: [0, 0, 0, 0] } },
+    { level: 2, action: 5, effect: 'The piece moved.' },
+  ], { action: 4, before: [[7]], frames: [[[4]]] });
+  const [level] = history.within('trial');
+  const witness = level?.phases.find(step => step.action === 4);
+  assert.equal(witness?.count, 1);
+  assert.equal(witness?.proof?.action, 4);
+  assert.equal(witness?.proof?.label, 'Observed animation');
+});
+
 test('retain the winning test and its measurement alongside official progression', () => {
   const history = new ResolutionHistory();
   history.observe({ sessionId: 'trial', sequence: 3, level: 2, command: 4, completed: true });

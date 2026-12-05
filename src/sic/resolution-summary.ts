@@ -301,6 +301,7 @@ function sameExecution(previous: ResolutionStep, next: ResolutionStep): boolean 
     && previous.title === next.title && previous.check?.matched === true && next.check?.matched === true
     && !previous.check.experimentVerdict && !next.check.experimentVerdict
     && !previous.completed && !next.completed && !previous.recovery && !next.recovery
+    && previous.proof?.label !== 'Observed animation' && next.proof?.label !== 'Observed animation'
     && previous.recordedEffect === next.recordedEffect && (!next.recordedEffect || previous.result === next.result)
     && !previous.returnedToStart && !next.returnedToStart;
 }

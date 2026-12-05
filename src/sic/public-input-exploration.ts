@@ -29,9 +29,10 @@ import { repeatedInputTargets } from './repeated-input-targets.ts';
 import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, observedTravelActor, observeTravel,
   readTravelGrid, type MarkContact, type ObservedTravel } from './observed-travel-frontier.ts';
 import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn, hasObservedCoverage,
-  observeCoverage, observedCoverageDeadlock, rememberCoverageWin, retainCoverageAfterReset,
+  observeCoverage, observeCoverageCompletion, observedCoverageDeadlock, rememberCoverageWin, retainCoverageAfterReset,
   type CoverageLearning, type CoverageMovementStep, type CoveragePullSeries, type CoverageTransfer, type PullStep } from './observed-coverage.ts';
-import { choosePushAccess, matchesPushAccess, observePushAccess, pushAccessBindingAfter, pushAccessBox, rebindPushAccess, rememberPushAccess,
+import { choosePushAccess, explainPushAccessStep, matchesPushAccess, observePushAccess, observedPushAccessStep, observePushAccessAnimation,
+  observePushAccessCompletion, pushAccessBindingAfter, pushAccessBox, rebindPushAccess, rememberPushAccess,
   type PushAccessBinding, type PushAccessKnowledge, type PushAccessMemory, type PushAccessPlan } from './observed-push-access.ts';
 import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesPullCircuitDeadlock, witnessedPullCircuitReturn,
   type PullCircuitBinding, type PullCircuitPlan, type PullKnowledge } from './observed-pull-circuits.ts';
@@ -232,6 +233,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   fieldCarryPlan?: FieldCarryPlan;
   coveragePushSeries?: readonly CoverageMovementStep[];
+  checkCoverageExit?: true;
   coveragePullSeries?: CoveragePullSeries;
   contactPullSeries?: CoveragePullSeries;
   pullCircuitPlan?: PullCircuitPlan;
@@ -829,7 +831,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     return {
       status: 'proposed', kind: publicInputExplorationId, actions, pushAccessPlan: { ...plan, travel, roles },
       source: explorationKey(observation, rows), candidates: inputs.map(commandKey), needId: need.id,
-      steps: plan.steps.map(step => ({ action: step.command, expected_after: pushAccessBox(step.after.actor, pitch) })),
+      steps: plan.steps.map((step, index) => ({ action: step.command, expected_after: pushAccessBox(step.after.actor, pitch),
+        resolutionExplanation: explainPushAccessStep(plan, index) })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
       compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${completion}`] }],
@@ -1355,12 +1358,18 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const comparisonExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange) : undefined;
-      const resolutionExplanation = selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof } : comparisonExplanation;
+      const coverageExplanation = selectedCoverage?.covered && !selectedCoverage.verifyBarrier ? {
+        why: 'Each of the ' + selectedCoverage.marks.length + ' pressure marks is occupied by a movable piece. SIC can follow the route toward the visible exit and check whether that arrangement is sufficient.',
+        expected: 'Check the next position of the controlled piece and whether the pressure marks remain occupied.',
+      } : undefined;
+      const resolutionExplanation = selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
+        : coverageExplanation ?? comparisonExplanation;
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;
       return {
         status: 'proposed', kind: publicInputExplorationId, actions, ...(series?{walkingSeries:series}:{}), source, candidates: keys, needId: need.id,
+        ...(coverageExplanation ? { checkCoverageExit: true as const } : {}),
         ...(pushSeries ? { coveragePushSeries: pushSeries } : {}),
         ...(pullSeries ? { coveragePullSeries: pullSeries } : {}),
         ...(contactSeries ? { contactPullSeries: contactSeries } : {}),
@@ -1392,7 +1401,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(transport?.bridge ? { bridgeTarget: { tool: transport.motion.tool, target: transport.bridge.target } } : {}),
         ...(opening ? { accessGoal: opening.goal } : {}),
         ...(frontier.first?.destination ? { expected: frontier.first.destination } : {}),
-        steps: steps ?? [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
+        steps: (coverageExplanation && steps ? steps.map(step => ({ ...step, resolutionExplanation: coverageExplanation })) : steps)
+          ?? [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
           ...(resolutionExplanation ? { resolutionExplanation } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -1599,6 +1609,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const matched = matchesPushAccess(access.roles, access.travel, afterRows, access, access.steps[index]!.after);
         return { matched: scored || matched, seal_prefix: scored || !matched,
           reason: scored ? 'official_boundary' : matched ? 'push_access_step_confirmed' : 'push_access_model_contradicted',
+          ...(!scored ? { observed: matched ? observedPushAccessStep(access, index, access.roles, access.travel, rows, afterRows).observed
+            : 'The board differs from the projected arrangement. SIC stopped this route and will check what changed.' } : {}),
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       const push = proposal.coveragePushSeries?.[index];
@@ -1814,13 +1826,20 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const retained = retainFallbackLevelKnowledge(proposal.fallbackProjection, before, after, state.fallbackTransfer);
         if (retained) state.fallbackTransfer = retained;
       }
-      const fallbackCompletion = proposal.fallbackProjection && after.levels_completed > before.levels_completed
-        ? observeFallbackCompletion(proposal.fallbackProjection, rows, frames ?? []) : undefined;
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return fallbackCompletion ?? { events: [] };
+      const scored = after.levels_completed > before.levels_completed;
+      const accessCompletion = access && scored ? observePushAccessCompletion(access, index, access.roles, access.travel, rows, frames ?? []) : undefined;
+      const coverageCompletion = proposal.checkCoverageExit && scored
+        ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
+      const fallbackCompletion = proposal.fallbackProjection && scored ? observeFallbackCompletion(proposal.fallbackProjection, rows, frames ?? []) : undefined;
+      const witness = accessCompletion ?? coverageCompletion;
+      const completion = witness ? { events: [], ...witness } : fallbackCompletion;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       enterEpoch(before.level_epoch);
+      let accessAnimation: ReturnType<typeof observePushAccessAnimation>;
       if (access) {
         const expected = access.steps[index]!.after;
         if (matchesPushAccess(access.roles, access.travel, afterRows, access, expected)) {
+          accessAnimation = observePushAccessAnimation(access, index, access.roles, access.travel, rows, afterRows, frames ?? []);
           state.travel ??= access.travel;
           state.pushAccess = access.roles;
           state.pushAccessBinding = pushAccessBindingAfter(access, index);
@@ -2132,7 +2151,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           translations: translations.map(({ from, to, displacement }) => ({ from: from.bbox, to: to.bbox, displacement })),
           evidence: [before.observation_ref, after.observation_ref] });
       }
-      return fallbackCompletion ? { ...fallbackCompletion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}), ...accessAnimation };
     },
     requestedStopReason(observation) {
       if (state.fieldLoss?.ref === observation.observation_ref) {
