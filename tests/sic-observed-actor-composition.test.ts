@@ -696,7 +696,8 @@ for (const fixture of [
     assert.deepEqual(next.offer.approach, plan.offer.approach);
     assert.equal(next.steps[0]!.to, plan.steps[1]!.to);
     assert.equal(next.steps.length, plan.steps.length - 1);
-    assert.match(next.steps[0]!.resolutionExplanation!.why, /route to the same contact test/);
+    assert.match(next.steps[0]!.resolutionExplanation!.why, /can still reach the same contact test at row \d+, column \d+ in \d+ commands?/);
+    assert.match(next.steps[0]!.resolutionExplanation!.why, /earlier plan had \d+ commands? left when the square .* changed appearance/);
     assert.equal(next.steps[0]!.resolutionExplanation!.revision?.observationRef, observation.observation_ref);
     for (const [i, command] of next.actions.entries()) {
       const prior = i === 0 ? { packet, observation } : await game.observed();
