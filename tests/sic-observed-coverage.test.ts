@@ -8,6 +8,7 @@ import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPr
 import { matchesPullCircuit, planPullCircuit, witnessedPullCircuitReturn,
   type PullCircuitBinding, type PullKnowledge } from '../src/sic/observed-pull-circuits.ts';
 import { createSicPublicInputExploration, observedPressureRecoveryGroup } from '../src/sic/public-input-exploration.ts';
+import { observePullCircuitInteraction } from '../src/sic/pull-circuit-explanation.ts';
 import { chooseTravelTrial, observeTravel, readTravelGrid, type ObservedTravel } from '../src/sic/observed-travel-frontier.ts';
 
 test('placement observes a pair of targets, verifies an irreversible corner and reuses evidence after RESET', async () => {
@@ -335,6 +336,7 @@ for (const mirrored of [false, true]) test(`pull and exit roles transfer to guar
   const reveal = proposal?.pullCircuitPlan;
   assert.ok(proposal && reveal?.revelation?.length === 4 && reveal.steps.length === 1);
   assert.ok(reveal.evidence.includes(witnessedRoles.actuatorRef));
+  assert.match(proposal.steps?.[0]?.resolutionExplanation?.why ?? '', /all 4 projected orientations/);
   const revealCommand = reveal.steps[0]!.action;
   const side = actionIds.get(revealCommand.action_ref);
   assert.ok(side === 3 || side === 4);
@@ -346,6 +348,10 @@ for (const mirrored of [false, true]) test(`pull and exit roles transfer to guar
   wrongReveal[y]![x] = roles.grid.floor;
   assert.equal(witnessedPullCircuitReturn(reveal, 0, wrongReveal), undefined);
   let at = observation(2, 7);
+  const comparison = await pistonFamily.after(proposal, 0, entry, at, startRows, uncovered);
+  assert.match(comparison.observed ?? '', /Exactly one projected orientation/);
+  assert.equal(observePullCircuitInteraction(reveal, 0, revealed, uncovered, [startRows]), undefined);
+  assert.equal(observePullCircuitInteraction(reveal, 0, revealed, uncovered, [startRows, uncovered])?.resolutionAnimation.frameIndex, 1);
   await pistonFamily.record!(entry, at, revealCommand, startRows, uncovered, proposal, 0);
   const trap = `${side === 3 ? 4 : 3}241113321`;
   for (const [index, digit] of [...trap].entries()) {
