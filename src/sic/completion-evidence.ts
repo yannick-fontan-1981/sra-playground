@@ -9,14 +9,31 @@ export interface CompletionEvidence {
   readonly after: NativeRows;
 }
 
+function coversRegion(rows: NativeRows, [left, top, right, bottom]: NativeBox): boolean {
+  return left >= 0 && top >= 0 && left <= right && top <= bottom
+    && bottom < rows.length && rows.slice(top, bottom + 1).every(row => right < row.length);
+}
+
+/** Reuse the measured pre-transition condition on the actual ordered animation. */
+export function observedCompletionFrame(frames: readonly NativeRows[], bounds: NativeBox,
+  matches: (frame: NativeRows) => boolean): NativeCompletionWitness | undefined {
+  const frameIndex = frames.findIndex(frame => coversRegion(frame, bounds) && matches(frame));
+  return frameIndex < 0 ? undefined : { frameIndex, bounds };
+}
+
 export function cropCompletionWitness(witness: NativeCompletionWitness,
   before: NativeRows, frames: readonly NativeRows[]) {
+  if (!coversRegion(before, witness.bounds)) return undefined;
+  if (witness.frameIndex === null) {
+    return {
+      label: 'Submitted arrangement',
+      beforeLabel: 'Board at submission',
+      before: cropReturn(before, witness.bounds, 1),
+      after: null,
+    };
+  }
   const after = frames[witness.frameIndex];
-  if (!after) return undefined;
-  const [left, top, right, bottom] = witness.bounds;
-  if (left < 0 || top < 0 || right < left || bottom < top) return undefined;
-  const covers = (rows: NativeRows) => bottom < rows.length && rows.slice(top, bottom + 1).every(row => right < row.length);
-  if (!covers(before) || !covers(after)) return undefined;
+  if (!after || !coversRegion(after, witness.bounds)) return undefined;
   return {
     label: 'Completion animation',
     beforeLabel: 'Before the winning action',

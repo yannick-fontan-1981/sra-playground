@@ -1,6 +1,7 @@
 import { extractFields, measuredFields, periodicHypotheses, symmetryEvidence, type ConstraintTable,
   type RegularField, type SymmetryPolicy } from '../logos-engine/v6-field-constraints.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { resolveStrategyGraph, compileStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -9,6 +10,7 @@ import { fieldConsensus } from './field-consensus.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import type { SicNeed } from './need-registry.ts';
 import { protectedWindowBoxes } from './binary-field-effects.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 export const fieldRepairId = 'sic_field_repair';
 const objective = 'G_official_completion';
@@ -78,6 +80,11 @@ function hasValue(rows: NativeRows, [x, y]: NativePoint, [width, height]: Native
 }
 
 const trialKey = (repair: Repair) => JSON.stringify([repair.point, repair.before, repair.expected]);
+const explainRepair = (supported: boolean) => ({
+  why: supported ? 'The supported pattern calls for a different value here, and the same kind of local edit was observed earlier.'
+    : 'The supported pattern calls for a different value here. This click tests whether the cell can be repaired in place.',
+  expected: 'The cell should take the value predicted by the pattern while the other cells in the field stay unchanged.',
+});
 
 function checkRewrite(repair: Repair, before: NativeRows, after: NativeRows) {
   const [x, y] = repair.point, [width, height] = repair.size;
@@ -142,7 +149,8 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
           : 'Test whether this command restores the correspondence in the selected cell';
         const facts = { unanimous_target: true, local_command_bound: true };
         const locus = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof });
-        const route = [repair], actions = [command], steps = [{ action: command, expected_after: { value: repair.expected }, point_binding: locus }];
+        const route = [repair], actions = [command], steps = [{ action: command, expected_after: { value: repair.expected },
+          point_binding: locus, resolutionExplanation: explainRepair(effectKnown) }];
         if (support.length && locus && fields.length === 1) {
           const field = fields[0]!, projected = { ...field, values: new Map(field.values) };
           const changed = new Set<string>();
@@ -159,7 +167,7 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
             if (!binding) break;
             route.push(next);
             actions.push(action);
-            steps.push({ action, expected_after: { value: next.expected }, point_binding: binding });
+            steps.push({ action, expected_after: { value: next.expected }, point_binding: binding, resolutionExplanation: explainRepair(true) });
           }
         }
         return { status: 'proposed', kind: fieldRepairId, repair, actions,
@@ -193,13 +201,25 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
         reason: fieldMatched ? 'local_correspondence_restored' : 'local_repair_prediction_contradicted',
         peripheral_changes: peripheralChanges, sic_need: { id: proposal.sicLocalDecision.need.id, status: fieldMatched ? 'satisfied' : 'refuted' } };
     },
-    record(before, after, _command, oldRows, newRows, proposal, index) {
+    record(before, after, _command, oldRows, newRows, proposal, index, frames = []) {
       if (level !== before.level_epoch) { level = before.level_epoch; attempts = []; known = []; }
       const repair = proposal.route?.[index] ?? proposal.repair;
       const { point, before: value, expected } = repair;
       attempts.push(trialKey(repair));
       if (before.level_epoch === after.level_epoch && before.state === after.state && checkRewrite(repair, oldRows, newRows).fieldMatched) {
         known.push({ point, before: value, expected, ref: after.observation_ref });
+      }
+      if (after.levels_completed > before.levels_completed && hasValue(oldRows, point, repair.size, value)) {
+        const [left, top, right, bottom] = repair.bounds;
+        const completion = observedCompletionFrame(frames, [left, top, right - 1, bottom - 1],
+          frame => checkRewrite(repair, oldRows, frame).fieldMatched);
+        if (completion) {
+          const [width, height] = repair.size;
+          const cell = ([x, y]: NativePoint): NativeBox => [x, y, x + width - 1, y + height - 1];
+          return { events: [], reviewEvidence: 'The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged.',
+            resolutionCompletion: { ...completion,
+              bounds: encloseReturnRegions(cell(point), repair.sources.slice(0, 2).map(source => cell(source.point))) } };
+        }
       }
       return { events: [] };
     },
