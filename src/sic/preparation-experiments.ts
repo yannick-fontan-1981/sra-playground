@@ -238,7 +238,7 @@ export type Outcome = {
   relativePlacement?:Record<string,unknown>;
   cueSearch?:Pick<CueTest,'binding'|'probe'|'target'|'routing'> & {visible:boolean};
   mobilityProbe?:ReturnType<typeof measureMobility>;
-  mechanism?:Record<string,unknown>;
+  mechanism?:ReturnType<typeof finishMechanism>;
   unreadIndicator?:ReturnType<typeof measureUnreadIndicator>;
   witnessedPreview?:ReturnType<typeof checkWitnessedPreview>;
   occupancy?:Record<string,unknown>;

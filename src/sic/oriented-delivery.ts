@@ -36,9 +36,12 @@ type Motion = { input: string; prediction: Move };
 type ParallelDelivery = { ink: number; ref: string; track?: NativePoint; returns: Record<string, Record<string, number>>;
   probes: Record<string, string[]>; approach: Motion[]; waits: Record<string, number> };
 type Intent = 'motion' | 'attach' | 'release';
+type TransferRoute = { part: NativePoint; contact: NativePoint; landing: NativePoint; handoff: boolean };
 type Step = { input: string; intent: Intent; prediction: Move | null; target: NativePoint | null; waitForTransport?: true;
   intercept?: true;
-  route?: Motion[]; delivery?: { part: NativePoint; receiver: NativePoint; actions: number; alternatives: number } };
+  route?: Motion[]; delivery?: { part: NativePoint; receiver: NativePoint; actions: number; alternatives: number };
+  transfer?: TransferRoute & { alternatives: number } };
+type TransferOption = { step: Step; cost: number; transfer: TransferRoute };
 type WalkStep = { input: string; before: Scene; after: Scene; cargoBefore: NativePoint | null; cargoAfter: NativePoint | null;
   withdrawnContact?: NativePoint };
 type PeerGuard = { landings: { point: NativePoint; pixels: number[] | null }[][]; floorSamples: string[]; protectedCells: NativePoint[] };
@@ -69,12 +72,12 @@ function deliveryPosition([x, y]: NativePoint) {
 }
 
 function deliveryMovement(scene: Scene, motion: Move | null) {
-  if (!motion) return 'Compare the carrier’s position and facing after this input.';
+  if (!motion) return 'Compare the controlled piece’s position and facing after this input.';
   const landing = deliveryPosition(motion.pose);
   const [x, y] = motion.face;
   const facing = x < 0 ? 'left' : x > 0 ? 'right' : y < 0 ? 'up' : 'down';
   const position = same(scene.pose, motion.pose) ? 'stay at' : 'reach';
-  const pose = `The carrier should ${position} ${landing}${Math.abs(x) + Math.abs(y) === 1 ? ` facing ${facing}` : ''}.`;
+  const pose = `The controlled piece should ${position} ${landing}${Math.abs(x) + Math.abs(y) === 1 ? ` facing ${facing}` : ''}.`;
   return motion.cargo ? `${pose} The attached part should follow to ${deliveryPosition(motion.cargo)}.` : pose;
 }
 
@@ -97,6 +100,19 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
       : 'Waiting holds the carrier’s position and gives the other carriers a turn. This tests whether a delivery advances from the current arrangement.';
   }
   if (step.intercept) return 'The other carrier is directly in front. A contact here tests whether it can be removed from the delivery route.';
+  if (step.transfer) {
+    const { part, contact, landing, handoff, alternatives } = step.transfer;
+    const destination = handoff ? `the handoff tile at ${deliveryPosition(landing)}` : `the receiving cell at ${deliveryPosition(landing)}`;
+    if (step.intent === 'release') return `The part is at ${destination}. Check whether it stays there after detaching.`;
+    if (step.intent === 'attach') return `The part at ${deliveryPosition(part)} is in front. Test whether it attaches so it can be brought to ${destination}.`;
+    const remaining = step.route ? step.route.length - index : 0;
+    const progress = remaining ? ` This leg has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.` : '';
+    const comparison = index === 0 && alternatives > 1 ? ` SIC chose the fewest movement commands among ${alternatives} projected routes.` : '';
+    const purpose = handoff ? ' The other piece can then try collecting it from the other side.' : '';
+    return (held ? `Carry the attached part toward ${destination}. The route has room for both pieces.`
+      : `Approach ${deliveryPosition(contact)} to face the part at ${deliveryPosition(part)} before carrying it to ${destination}.`)
+      + purpose + progress + comparison;
+  }
   if (step.intent === 'attach') return `The part at ${deliveryPosition(add(scene.pose, scene.face))} is in front of the controlled piece. Test for attachment while it keeps its current facing.`;
   if (step.intent === 'release' && step.target) {
     const point = deliveryPosition(step.target);
@@ -733,6 +749,11 @@ function onSendingSide(relay: Relay, site: NativePoint): boolean {
   return (site[relay.axis] - relay.line) * relay.direction[relay.axis] < 0;
 }
 
+function chosenTransfer(options: TransferOption[]): Step | null {
+  const selected = options[0];
+  return selected ? { ...selected.step, transfer: { ...selected.transfer, alternatives: options.length } } : null;
+}
+
 function planPassage(local: State, scene: Scene, commands: Readonly<Record<string, NativePoint>>, peers: NativePoint[]): Step | null {
   const passage = local.passage!;
   const parts = positions(scene), held = local.held;
@@ -743,7 +764,7 @@ function planPassage(local: State, scene: Scene, commands: Readonly<Record<strin
   const current: Move = { pose: scene.pose, face: scene.face, cargo: held };
   const floor = new Set(passage.floor), source = new Set(passage.source);
   const handoff = pending.length > 1 && source.has(key(scene.pose));
-  const options: { step: Step; cost: number }[] = [];
+  const options: TransferOption[] = [];
   for (const part of work) {
     if (handoff && !held && (!source.has(key(part)) || passage.staging.includes(key(part)))) continue;
     const surface = handoff ? source : floor;
@@ -759,11 +780,12 @@ function planPassage(local: State, scene: Scene, commands: Readonly<Record<strin
       if (!stage?.end.cargo) continue;
       const step = approach.step ?? (held ? stage.step ?? { input: 'ACTION5', intent: 'release', prediction: null, target: stage.end.cargo }
         : { input: 'ACTION5', intent: 'attach', prediction: null, target: part });
-      options.push({ step: { ...step, target: step.target ?? stage.end.cargo }, cost: approach.length + stage.length });
+      options.push({ step: { ...step, target: step.target ?? stage.end.cargo }, cost: approach.length + stage.length,
+        transfer: { part, contact: approach.end.pose, landing: stage.end.cargo, handoff } });
     }
   }
   options.sort((a, b) => a.cost - b.cost);
-  if (options.length) return options[0]!.step;
+  if (options.length) return chosenTransfer(options);
   if (held && !handoff) {
     const fixed = new Set([...parts.filter(part => !same(part, held)), ...peers].map(key));
     const rest = shortest(current, fixed, floor, commands, parked => {
@@ -867,10 +889,11 @@ function planRelay(local: State, scene: Scene, rows: NativeRows, commands: Reado
     if (!stage?.end.cargo) return [];
     const step: Step = approach.step ?? (held ? stage.step ?? { input: 'ACTION5', intent: 'release', prediction: null, target: stage.end.cargo }
       : { input: 'ACTION5', intent: 'attach', prediction: null, target: part });
-    return [{ step: { ...step, target: step.target ?? stage.end.cargo }, cost: approach.length + stage.length, part }];
+    return [{ step: { ...step, target: step.target ?? stage.end.cargo }, cost: approach.length + stage.length,
+      transfer: { part, contact: approach.end.pose, landing: stage.end.cargo, handoff: true } }];
   });
-  choices.sort((a, b) => a.cost - b.cost || compare(a.part, b.part));
-  if (choices.length) return choices[0]!.step;
+  choices.sort((a, b) => a.cost - b.cost || compare(a.transfer.part, b.transfer.part));
+  if (choices.length) return chosenTransfer(choices);
   if (held || parts.some(site => onSendingSide(relay, site)) || (local.waits ?? 0) >= 48 || (local.stalledWaits ?? 0) >= 6) return null;
   const input = Object.entries(commands).find(([, delta]) => same(delta, relay.direction))?.[0];
   if (!input) return null;
@@ -911,11 +934,12 @@ function planSectorRelay(local: State, scene: Scene, commands: Readonly<Record<s
       if (!stage?.end.cargo) return [];
       const step: Step = approach.step ?? (held ? stage.step ?? { input: 'ACTION5', intent: 'release', prediction: null, target: stage.end.cargo }
         : { input: 'ACTION5', intent: 'attach', prediction: null, target: part });
-      return [{ step: { ...step, target: step.target ?? stage.end.cargo }, cost: approach.length + stage.length, part }];
+      return [{ step: { ...step, target: step.target ?? stage.end.cargo }, cost: approach.length + stage.length,
+        transfer: { part, contact: approach.end.pose, landing: stage.end.cargo, handoff: true } }];
     });
   });
-  choices.sort((a, b) => a.cost - b.cost || compare(a.part, b.part));
-  if (choices.length) return choices[0]!.step;
+  choices.sort((a, b) => a.cost - b.cost || compare(a.transfer.part, b.transfer.part));
+  if (choices.length) return chosenTransfer(choices);
   if (held || parts.some(part => floor.has(key(part))) || (local.waits ?? 0) >= 48 || (local.stalledWaits ?? 0) >= 6) return null;
   const blocked = Object.keys(scene.boxes);
   const delays = Object.entries(commands);
@@ -1273,16 +1297,16 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       if (decision?.result !== strategy) return null;
       const label = navigationPrimitives[strategy], parent = 'G_official_completion';
       const sectorSituation = localTargets?.length
-        ? timedInterception?.step === step ? step.intercept ? 'Intercept the carrier and leave its crate in place'
+        ? timedInterception?.step === step ? step.intercept ? 'Intercept the carrier and leave its part in place'
           : 'Move into position for the carrier’s next approach'
         : step.waitForTransport ? 'Keep the route clear while the cooperating carrier finishes its delivery'
-        : sectorStep ? step.intent === 'release' ? 'Set down the crate on the shared strip'
-          : 'Prepare the crate for the carrier on the other side of the strip'
-        : step.intent === 'release' ? 'Release the crate in the local receiver' : 'Bring the crate to a local receiver'
+        : sectorStep ? step.intent === 'release' ? 'Set down the part on the shared strip'
+          : 'Prepare the part for the carrier on the other side of the strip'
+        : step.intent === 'release' ? 'Release the part in the local receiver' : 'Bring the part to a local receiver'
         : null;
-      const situation = sectorSituation ?? (parallel && step.intercept ? 'Compare contact with the carrier in front while other crates keep moving'
+      const situation = sectorSituation ?? (parallel && step.intercept ? 'Compare contact with the carrier in front while other parts keep moving'
         : parallel && step.waitForTransport ? 'Leave the approach free while the other carrier completes its movement'
-        : parallel && !local.held && local.parallel?.approach.length ? 'Keep the observed approach open for the last crate'
+        : parallel && !local.held && local.parallel?.approach.length ? 'Keep the observed approach open for the last part'
         : step.intercept ? geometry.transferPads ? 'Test contact with the carrier at the observed frontal position'
         : 'Test contact with the carrier that removed a part from the receiver'
         : carrier && step.waitForTransport ? 'Keep the approach clear and check whether the carrier moves in front'
