@@ -63,9 +63,20 @@ const issues = {
   lexicalUnqualified: 'Nom de rôle ou de décor employé sans indice visible sur son origine',
   opaque: 'Statut technique ou nom interne visible sans explication',
   terminalGap: 'Victoire officielle sans retour qui explique sa condition',
-  finishClaimWithoutBoard: 'Effet gagnant décrit sans image de fin associée à cette mesure',
+  finishClaimWithoutBoard: 'Retour de fin décrit, avec ou sans image d’une réaction partielle',
   unpublishedAlternatives: 'Alternatives publiées côté moteur sans comparaison visible dans le résumé',
 };
+
+const endingLabels = {
+  animation: 'Image de l’effet attendu',
+  reaction: 'Image d’une réaction partielle',
+  submission: 'État au moment de la dernière commande',
+  projected: 'Effet final encore à vérifier',
+  claimed: 'Effet annoncé sans image associée',
+  official: 'Verdict officiel seul',
+};
+const endingScores = { animation: 5, reaction: 3, submission: 3, projected: 1, claimed: 0, official: 0 };
+const unverifiedEnding = /unverified|before the (?:planned|actual)|one projected move|could not be|before .* could be (?:checked|verified)/i;
 
 function rate(level) {
   const audit = level.audit;
@@ -113,7 +124,12 @@ function rate(level) {
   if (finishingEvidence === 'official') issue('terminalGap', done);
   if (finishingEvidence === 'described') issue('finishClaimWithoutBoard', done);
   const plannedOfficialFinish = finishingEvidence === 'official' && Boolean(done.expected && done.why);
-  const completion = finishingEvidence === null ? null : finishingEvidence === 'board' ? 5 : finishingEvidence === 'described' ? 2.5 : 0;
+  const finishingSupport = !done ? null : done.finishingImage
+    ?? (done.completionWitness ? 'animation' : done.animationWitness ? 'reaction'
+      : finishingEvidence === 'official' ? 'official' : unverifiedEnding.test(done.result ?? '') ? 'projected' : 'claimed');
+  const completion = finishingSupport === null ? null : endingScores[finishingSupport];
+  const finalCheck = done ? { action: done.sequence, expected: done.expected, observed: done.result,
+    image: done.completionFrame ?? done.animationFrame ?? null } : null;
 
   const objectiveClarity = row => {
     const title = row.title ?? '';
@@ -143,7 +159,7 @@ function rate(level) {
   const notes = { objective, rationale, evidence, test, continuity, completion, alternatives, vocabulary, recovery: recoveryScore };
   return { level: level.level, won: level.won, actions: level.actions, auditable: true, rows: rows.length, heads: heads.length,
     choicePoints: use.length, priorChoicePoints: use.filter(row => row.prior.length).length,
-    finishingEvidence, plannedOfficialFinish,
+    finishingEvidence, plannedOfficialFinish, finishingSupport, finalCheck,
     summary: audit.summary, lexicon: audit.lexicon, recoveries, scores: notes,
     issues: Object.fromEntries(Object.entries(problems).filter(([, item]) => item.count)) };
 }
@@ -200,6 +216,9 @@ summary.finishingEvidence = {
   officialWithExpectedEffect: reviewedLevels.filter(level => level.plannedOfficialFinish).length,
 };
 
+summary.finishingSupport = Object.fromEntries(Object.keys(endingLabels).map(kind => [
+  kind, reviewedLevels.filter(level => level.finishingSupport === kind).length,
+]));
 mkdirSync(output, { recursive: true });
 const save = (file, contents) => writeFileSync(join(output, file), contents);
 const csv = fields => fields.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',');
@@ -214,6 +233,11 @@ save('notes-jeux.csv', [csv(['Jeu', 'Groupe', 'Niveaux du catalogue', 'Niveaux r
 save('notes-niveaux.csv', [csv(['Jeu', 'Niveau', 'Gagné', 'Actions', 'Motif si non noté', ...Object.values(criteria)]),
 ...rounds.flatMap(game => game.levelResults.map(level => csv([game.code, level.level, level.won, level.actions, level.reason,
   ...scoreNames.map(key => level.scores?.[key])])) )].join('\n') + '\n');
+save('preuves-de-fin.csv', [csv(['Jeu', 'Niveau', 'Action finale', 'Type de preuve', 'Image associée', 'Retour affiché', 'Effet attendu']),
+...rounds.flatMap(game => game.levelResults.filter(level => level.finalCheck).map(level => {
+  const check = level.finalCheck;
+  return csv([game.code, level.level, check.action, endingLabels[level.finishingSupport], check.image, check.observed, check.expected]);
+}))].join('\n') + '\n');
 const line = (text = '') => String(text).replace(/\s+/g, ' ').replaceAll('|', '\\|').trim();
 const md = [
   '# Revue de Resolution summary',
@@ -221,6 +245,9 @@ const md = [
   'Version du moteur ' + manifest.source + '. Le collecteur rejoue la projection de la synthèse à partir des commandes natives. Il ne mesure pas la lisibilité visuelle du navigateur.',
   '',
   summary.gamesReceived + '/' + summary.gamesExpected + ' jeux reçus, ' + summary.levelsAudited + ' niveaux notés, ' + summary.levelsWon + ' niveaux gagnés.',
+  '',
+  'La note de fin vaut 5 pour l’effet attendu visible, 3 pour une réaction partielle ou l’état observé à la dernière commande, 1 pour une prévision explicite encore à vérifier et 0 pour un verdict ou une affirmation sans preuve associée. Une image de l’effet attendu ne suffit pas à établir une règle de victoire universelle.',
+  'Les observations de fin, les images associées et les prévisions sont listées dans [preuves-de-fin.csv](preuves-de-fin.csv).',
   '',
   'Sur ' + summary.projectedActions + ' actions projetées : ' + summary.publicPlans + ' plans retenus, ' + summary.statedReasons
     + ' raisons affichées et ' + summary.checkedReturns + ' retours vérifiés dans la synthèse.',

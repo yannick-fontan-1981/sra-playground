@@ -44,6 +44,7 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
     if (!coversRegion(before, witness.bounds)) return undefined;
     return {
       label: 'Submitted arrangement',
+      ...(witness.effectOnly ? { caption: 'Visible arrangement at submission' } : {}),
       beforeLabel: 'Board at submission',
       before: cropReturn(before, witness.bounds, 1),
       after: null,
@@ -123,11 +124,12 @@ export function firstSceneChange(before: NativeRows, frames: readonly NativeRows
 
 type ObservedPlacement = { frameIndex: number; bounds: NativeBox };
 
-function observeAddedShape(before: NativeRows, frames: readonly NativeRows[], limit: number, clicked?: NativeBox) {
+function observeAddedShape(before: NativeRows, frames: readonly NativeRows[], clicked?: NativeBox) {
   const observed = new Map<string, { first: ObservedPlacement; later?: ObservedPlacement; positions: Set<string> }>();
   const maxArea = before.length * before[0]!.length / 4;
-  for (let frameIndex = 0; frameIndex < limit; frameIndex++) {
+  for (let frameIndex = 0; frameIndex < frames.length; frameIndex++) {
     const frame = frames[frameIndex]!;
+    if (!frame.length) continue;
     const added = geometricComponents(frame).filter(part => part.area > 1 && part.area < maxArea
       && part.mask.every(([x, y]) => before[part.bbox[1] + y]?.[part.bbox[0] + x] !== part.color)
       && unchangedOutside(before, frame, clicked ? [part.bbox, clicked] : [part.bbox]));
@@ -153,12 +155,13 @@ function observeAddedShape(before: NativeRows, frames: readonly NativeRows[], li
   };
 }
 
-function observeRepeatedLocalRecolor(before: NativeRows, frames: readonly NativeRows[], limit: number,
+function observeRepeatedLocalRecolor(before: NativeRows, frames: readonly NativeRows[],
   [x, y]: NativePoint, palette: readonly string[]) {
   const maximumArea = before.length * before[0]!.length / 8;
   const found = new Map<string, ObservedPlacement & { count: number; pixels: number; oldInk: number; newInk: number }>();
-  for (let frameIndex = 0; frameIndex < limit; frameIndex++) {
+  for (let frameIndex = 0; frameIndex < frames.length; frameIndex++) {
     const frame = frames[frameIndex]!;
+    if (!frame.length) continue;
     const near = measureChangedRegions(before, frame).regions.filter(({ box: [l, t, r, b], pixels }) =>
       pixels >= 4 && pixels <= maximumArea && pixels === (r - l + 1) * (b - t + 1)
       && x >= l - 3 && x <= r + 3 && y >= t - 3 && y <= b + 3);
@@ -177,8 +180,7 @@ function observeRepeatedLocalRecolor(before: NativeRows, frames: readonly Native
   const patch = stable[0];
   if (!patch || (patch.count === stable[1]?.count && patch.pixels === stable[1]?.pixels)) return;
   const { bounds, frameIndex, oldInk, newInk } = patch;
-  const oldColor = colorName(oldInk, palette), newColor = colorName(newInk, palette);
-  const [from, to] = oldColor === newColor ? [`${oldColor} (color ${oldInk})`, `${newColor} (color ${newInk})`] : [oldColor, newColor];
+  const [from, to] = distinctColors(oldInk, newInk, palette);
   const [left, top, right, bottom] = bounds;
   return {
     resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(bounds, [[x, y, x, y]]), effectOnly: true as const },
@@ -186,18 +188,96 @@ function observeRepeatedLocalRecolor(before: NativeRows, frames: readonly Native
   };
 }
 
+function distinctColors(from: number, to: number, palette: readonly string[]) {
+  const a = colorName(from, palette), b = colorName(to, palette);
+  return a === b ? [`${a} (color ${from})`, `${b} (color ${to})`] : [a, b];
+}
+
+function observePaletteExchange(before: NativeRows, frames: readonly NativeRows[], palette: readonly string[]) {
+  const width = before[0]!.length, height = before.length;
+  for (let index = 1; index < frames.length; index++) {
+    const earlier = frames[index - 1], later = frames[index];
+    if (!earlier?.length || !later?.length) continue;
+    const changes = new Map<string, { from: number; to: number; points: NativePoint[] }>();
+    let stable = 0;
+    for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
+      const from = before[y]![x]!, to = earlier[y]?.[x];
+      if (to === undefined || to === from || to !== later[y]?.[x]) continue;
+      const key = `${from}/${to}`;
+      let entry = changes.get(key);
+      if (!entry) {
+        entry = { from, to, points: [] };
+        changes.set(key, entry);
+      }
+      entry.points.push([x, y]);
+      stable++;
+    }
+    const exchanges = [...changes.values()].flatMap(entry => {
+      if (entry.from >= entry.to || entry.points.length < 6) return [];
+      const opposite = changes.get(`${entry.to}/${entry.from}`);
+      if (!opposite || opposite.points.length < 6) return [];
+      const a = entry.points.length, b = opposite.points.length;
+      const total = a + b;
+      if (Math.min(a, b) * 3 < Math.max(a, b) * 2 || total * 3 < stable || total > width * height / 4) return [];
+      return [{ entry, opposite, total }];
+    }).sort((a, b) => b.total - a.total);
+    const exchange = exchanges[0];
+    if (!exchange || exchange.total === exchanges[1]?.total) continue;
+    const { entry, opposite } = exchange;
+    const regions: NativeBox[] = [...entry.points, ...opposite.points].map(([x, y]) => [x, y, x, y]);
+    const bounds = encloseReturnRegions(regions[0]!, regions.slice(1));
+    const [from, to] = distinctColors(entry.from, entry.to, palette);
+    return { resolutionCompletion: { frameIndex: index - 1, bounds, effectOnly: true as const },
+      reviewEvidence: `Two groups of pixels swapped colors before the level advanced. ${entry.points.length} ${from} pixels became ${to}, and ${opposite.points.length} ${to} pixels became ${from}. The exact winning condition remains open.` };
+  }
+  return undefined;
+}
+
+function observeWholeShapeRecolor(before: NativeRows, frames: readonly NativeRows[], palette: readonly string[],
+  click?: NativePoint) {
+  const height = before.length, width = before[0]!.length, maxArea = height * width / 8;
+  // Edges can contain score ticks or a victory border rather than a part of the interaction.
+  const shapes = geometricComponents(before).filter(({ bbox: [l, t, r, b], area }) => area >= 6 && area <= maxArea
+    && l >= 2 && t >= 2 && r < width - 2 && b < height - 2
+    && (!click || click[0] >= l - 3 && click[0] <= r + 3 && click[1] >= t - 3 && click[1] <= b + 3));
+  if (!shapes.length) return undefined;
+  for (let index = 1; index < frames.length; index++) {
+    const earlier = frames[index - 1], later = frames[index];
+    if (!earlier?.length || !later?.length) continue;
+    const candidates = shapes.flatMap(shape => {
+      const [l, t] = shape.bbox;
+      const [dx, dy] = shape.mask[0]!;
+      const ink = earlier[t + dy]?.[l + dx];
+      if (ink === undefined || ink === shape.color || !shape.mask.every(([x, y]) =>
+        earlier[t + y]?.[l + x] === ink && later[t + y]?.[l + x] === ink)) return [];
+      return [{ shape, ink }];
+    }).sort((a, b) => b.shape.area - a.shape.area);
+    const changed = candidates[0];
+    if (!changed || changed.shape.area === candidates[1]?.shape.area) continue;
+    const { shape, ink } = changed;
+    const [from, to] = distinctColors(shape.color, ink, palette);
+    const [l, t] = shape.bbox;
+    return { resolutionCompletion: { frameIndex: index - 1, bounds: shape.bbox, effectOnly: true as const },
+      reviewEvidence: `The area occupied by the ${from} shape at column ${l + 1}, row ${t + 1} became ${to} across its full outline in two consecutive frames. The exact winning condition remains open.` };
+  }
+  return undefined;
+}
+
 /** Bind a visible response on the old board to an officially completed action. */
 export function observeFinalInputReaction(before: NativeRows, frames: readonly NativeRows[], options: {
-  clicked?: NativeBox; command?: NativeCommand; palette?: readonly string[];
+  clicked?: NativeBox; command?: NativeCommand; palette?: readonly string[]; settledNext?: NativeRows;
 } = {}) {
   if (frames.length < 2 || !before.length || !before[0]?.length) return;
   const { clicked, command, palette = [] } = options;
   const boundary = firstSceneChange(before, frames);
   const limit = boundary < 0 ? frames.length - 1 : Math.min(boundary, frames.length - 1);
+  const next = options.settledNext;
+  const old = frames.slice(0, limit).map(frame => next && unchangedOutside(next, frame, []) ? [] : frame);
   const area = before.length * before[0].length;
   let later: NativeRows | undefined;
-  for (let frameIndex = limit - 1; frameIndex >= 0; frameIndex--) {
-    const frame = frames[frameIndex]!;
+  for (let frameIndex = old.length - 1; frameIndex >= 0; frameIndex--) {
+    const frame = old[frameIndex]!;
+    if (!frame.length) continue;
     if (later && unchangedOutside(later, frame, [])) continue;
     later = frame;
     const moved = measureComponentTranslations(before, frame, part => part.area > 1 && part.area * 4 < area);
@@ -214,11 +294,14 @@ export function observeFinalInputReaction(before: NativeRows, frames: readonly N
         : `${moved.length} shapes moved before the level changed, including one from ${start} to ${landing}.`} The exact winning condition remains open.`,
     };
   }
-  const added = observeAddedShape(before, frames, limit, clicked);
-  if (added || command?.action_ref !== 'ACTION6') return added;
-  const { x, y } = command.data;
-  return x !== undefined && y !== undefined && Number.isInteger(x) && Number.isInteger(y) && before[y]?.[x] !== undefined
-    ? observeRepeatedLocalRecolor(before, frames, limit, [x, y], palette) : undefined;
+  const added = observeAddedShape(before, old, clicked);
+  if (added) return added;
+  const { x, y } = command?.data ?? {};
+  const click: NativePoint | undefined = command?.action_ref === 'ACTION6' && x !== undefined && y !== undefined
+    && Number.isInteger(x) && Number.isInteger(y) && before[y]?.[x] !== undefined ? [x, y] : undefined;
+  const local = click && observeRepeatedLocalRecolor(before, old, click, palette);
+  if (local) return local;
+  return observePaletteExchange(before, old, palette) ?? observeWholeShapeRecolor(before, old, palette, click);
 }
 
 /** Describe a visible event at an already verified score increase. A visual pattern alone cannot certify the winning rule. */

@@ -515,12 +515,21 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const [x, y] = point, radius = (local.scene.side - 1) / 2;
       const id = linkedGroupRouteId + ':' + need.id, action = { action_ref: 'ACTION6', data: { x, y } };
-      const destination = pickup ? `the next source of color at ${location(pickup.point)}` : `the marked destination at ${location(group.goal)}`;
+      const destinationPoint = pickup?.point ?? group.goal;
+      const destination = pickup ? `the next source of color at ${location(destinationPoint)}` : `the marked destination at ${location(destinationPoint)}`;
+      const nextCenter = selecting ? centroid(moveAnchor(group.anchors, move)) : prediction;
+      const movesAfterThis = local.route.length - 1;
+      const routeProgress = same(nextCenter, destinationPoint)
+        ? `That puts the piece on ${destination}.`
+        : `From there the route has ${movesAfterThis} more marker ${movesAfterThis === 1 ? 'move' : 'moves'} to ${destination}.`;
+      const clearance = local.groups.length > 1
+        ? ' The projected movement has room for the full piece and leaves the other groups in place.'
+        : ' The projected movement has room for the full piece.';
       const resolutionExplanation = selecting ? {
-        why: `Select the marker at ${location(anchor)} so it can move to ${location(move.point)}. That is the next change on the route to ${destination}.`,
+        why: `SIC chose the marker at ${location(anchor)} because moving it to ${location(move.point)} projects the piece at ${location(nextCenter)}. ${routeProgress}${clearance}`,
         expected: 'Check that the selected marker changes and the central pieces stay in place.',
       } : {
-        why: `${supported ? 'The central piece has followed the average position of its linked markers.' : 'The central piece starts at the average position of its linked markers.'} Moving this marker to ${location(move.point)} puts that average at ${location(prediction)} on the route to ${destination}.`,
+        why: `${supported ? 'Earlier moves showed that the central piece follows the average position of its markers.' : 'The central piece starts at the average position of its linked markers.'} Moving this marker to ${location(move.point)} puts that average at ${location(nextCenter)}. ${routeProgress}${clearance}`,
         expected: pickup && same(prediction, pickup.point) ? 'Check whether the central piece takes on the expected colors and keeps its other colors.'
           : same(prediction, group.goal) ? 'Check for contact and a change at this destination while earlier contacts stay in place.'
             : 'Check the piece at the projected center and verify that earlier contacts stay in place.',

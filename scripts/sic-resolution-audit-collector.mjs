@@ -130,11 +130,14 @@ export function createResolutionAudit() {
         if (step?.completed && (step.proof?.label === 'Completion animation' || step.proof?.label === 'Submitted arrangement')) {
           row.completionWitness = true;
           row.completionFrame = step.proof.afterLabel ?? null;
+          row.finishingImage = step.proof.label === 'Submitted arrangement' ? 'submission'
+            : step.proof.caption || step.possibleWinningCondition ? 'reaction' : 'animation';
           row.proof = true;
         }
         if (step?.proof?.label === 'Observed animation' && step.proof.action === row.sequence) {
           row.animationFrame = step.proof.afterLabel ?? null;
           row.animationWitness = true;
+          if (row.completed && !row.finishingImage) row.finishingImage = 'reaction';
           row.proof = true;
         }
         if (step?.recordedEffect) {

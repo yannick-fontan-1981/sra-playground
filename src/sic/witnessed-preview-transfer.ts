@@ -2,8 +2,8 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { same, diff, type XY } from './access-terrain.ts';
 import { poseRole } from './occupancy-programs.ts';
-import { firstSceneChange, observedPatternArrival } from './completion-evidence.ts';
-import { publicCompletionFrames } from './observed-role-completion.ts';
+import { observedPatternArrival } from './completion-evidence.ts';
+import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 
 import {
   rememberMotion,
@@ -526,11 +526,9 @@ export function observeWinningPreviewArrival(x: ReadOffer, before: NativeObserva
   const peers = bodies.filter(entity => x.peers.some(site => same(center(entity), site)));
   if (origins.length !== 1 || peers.length !== x.peers.length || bodies.length !== peers.length + 1) return undefined;
   const origin = origins[0]!;
-  const visible = new Set(publicCompletionFrames(before, after, returned, frames));
-  const boundary = firstSceneChange(rows, frames);
-  for (let index = 0; index < (boundary < 0 ? frames.length : boundary); index++) {
-    const frame = frames[index]!;
-    if (!visible.has(frame) || peers.some(peer => peer.mask.some(([dx, dy]) =>
+  const active = completionAnimationOnOldBoard(before, after, rows, returned, frames);
+  for (const [index, frame] of active.entries()) {
+    if (!frame.length || peers.some(peer => peer.mask.some(([dx, dy]) =>
       frame[peer.bbox[1] + dy]?.[peer.bbox[0] + dx] !== peer.palette_value))) continue;
     const targets = geometricComponents(frame).filter(part => part.color === origin.palette_value
       && part.area === origin.mask.length && covers({ box: part.bbox }, x.indicated));

@@ -258,7 +258,7 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
         if (won) state = freshLevel(after.level_epoch, local.learned);
         else state = { ...local, count: local.count + 1, stopped: !matched, evidence: [...local.evidence.slice(-4), after.observation_ref],
           ...(matched ? { transaction: advanceSymbolTransaction(proposal.transfer.transaction, proposal.transfer.step) } : {}) };
-        return won ? observeWinningRequest(proposal, first, frames ?? []) : { events: [] };
+        return won ? observeWinningRequest(proposal, first, frames ?? []) : symbolReturn(proposal, confirmation, second, after.palette);
       }
       const { x, y } = proposal.actions[0]!.data;
       const examples = matched ? rememberSymbolExample(local.examples ?? {}, proposal.strategy, [x!, y!], first, after.observation_ref) : local.examples;
@@ -270,11 +270,28 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
       const confirmed = matched ? [...new Set([...(local.confirmed ?? []), proposal.strategy])] : local.confirmed;
       state = { ...local, count: local.count + 1, stopped: !matched, ...(confirmed ? { confirmed } : {}),
         appearance: proposal.appearance, evidence: [...local.evidence.slice(-4), after.observation_ref], ...(examples ? { examples } : {}) };
-      return { events: [] };
+      return symbolReturn(proposal, confirmation, second, after.palette);
     },
     state: () => ({ ...state }),
     restore(value: NativeRecord) { state = structuredClone(value as State); },
   };
+}
+
+function symbolReturn(proposal: Proposal, confirmation: string | null, rows: NativeRows, palette: readonly string[] = []) {
+  if (!confirmation) return { events: [] };
+  const { x, y } = proposal.actions[0]!.data;
+  const located = x !== undefined && y !== undefined;
+  const value = located ? rows[y]?.[x] : undefined;
+  const at = located ? `at row ${y + 1}, column ${x + 1}` : 'at the indicated position';
+  const color = value === undefined ? 'a different color' : colorName(value, palette);
+  const inputs = proposal.transfer ? 'The input slots cleared' : 'Both input positions changed together';
+  const reviewEvidence = {
+    select_indicated_symbol: `A selection outline appeared around the stocked symbol ${at}.`,
+    load_indicated_operand: `The input slot ${at} now shows ${color}. The selection outline disappeared.`,
+    apply_indicated_transformation: `${inputs}. The new symbols included the colors and quantities shown in the recipe.`,
+    deliver_matching_symbol: `The matching request ${at} now shows ${color}. The selection outline disappeared.`,
+  }[proposal.strategy];
+  return { events: [], reviewEvidence };
 }
 
 function confirmedEffect(proposal: Proposal, first: NativeRows, second: NativeRows): string | null {

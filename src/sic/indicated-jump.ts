@@ -24,6 +24,16 @@ const square = (p: Component) => p.bbox[2] - p.bbox[0] === p.bbox[3] - p.bbox[1]
 const within = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => l <= x && x <= r && t <= y && y <= b;
 const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
 const jumpCount = (count: number) => `${count} ${count === 1 ? 'jump' : 'jumps'}`;
+const jumpLocation = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+
+function describeJumpReturn(from: Arrow | undefined, next: Scene | null, target: NativePoint) {
+  if (!next || !from) return `SIC aimed for ${jumpLocation(target)}. The return leaves the arrow and its landing unverified.`;
+  const { point, face } = next.actor;
+  if (same(point, from.point)) return `The arrow stayed at ${jumpLocation(point)}. The projected landing was ${jumpLocation(target)}.`;
+  if (!same(point, target)) return `The arrow reached ${jumpLocation(point)}. SIC had projected a landing at ${jumpLocation(target)}.`;
+  const heading = face[0] < 0 ? 'left' : face[0] > 0 ? 'right' : face[1] < 0 ? 'up' : 'down';
+  return `The arrow landed at ${jumpLocation(point)} as expected. It ${same(face, from.face) ? 'still points' : 'now points'} ${heading}, which determines the next landings SIC can test.`;
+}
 
 function readArrow(component: Component): Arrow | null {
   const [w, h] = size(component.bbox);
@@ -238,7 +248,7 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
       const attempt = from ? attemptKey(from, target) : proposal.attempt;
       state = { ...local, count: local.count + 1, tried: [...local.tried, attempt],
         refs: moved ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
-      return completion ?? { events: [] };
+      return completion ?? { events: [], reviewEvidence: describeJumpReturn(from, next, target) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

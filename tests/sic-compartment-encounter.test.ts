@@ -6,7 +6,8 @@ import type { NativeCommand, NativeProgramRegistry } from '../src/logos-engine/v
 import { V6AgentService } from '../src/runtime/v6-agent-service.ts';
 import { toV6PublicObservation } from '../src/runtime/v6-agent-protocol.ts';
 import type { GameObservation } from '../src/runtime/browser-games.ts';
-import { acquireCompartmentReturn, createSicVerifyCompartmentGrowth, measureCompartments, type CompartmentAcquisition } from '../src/sic/compartment-growth.ts';
+import { acquireCompartmentReturn, createSicVerifyCompartmentGrowth, measureCompartments, observeResolvedCompartment,
+  selectCompartmentInteraction, type CompartmentAcquisition } from '../src/sic/compartment-growth.ts';
 import { nativeAfterPublicBoundaries } from './helpers/sic-native-public-boundaries.ts';
 
 async function encounterRoom(variant = false) {
@@ -168,4 +169,23 @@ test('the new-level raster cannot confirm an old encounter even when it coincide
   await room.family.observePublicOutcome!(before, after, room.command(2), first, second, frames);
   assert.deepEqual((room.family.state() as Record<string, any>).model, original);
   assert.deepEqual(acquireCompartmentReturn(room.acquisition, before, after, room.command(2), first, second, frames)?.model, original);
+});
+
+test('a visible passage opening can show progress while contact remains unverified', async () => {
+  const room = await completedRoom(), first = room.frame(2), opened = room.frame(3), second = room.frame(0);
+  const before = await room.observe(first, 5, 2), after = await room.observe(second, 6, 3);
+  const layout = measureCompartments(room.frame(0)), model = room.acquisition?.model;
+  assert.ok(layout && model);
+  const choice = selectCompartmentInteraction(layout, first, model);
+  assert.equal(choice?.phase, 'connect');
+  assert.ok(choice);
+  const plan = { local: { layout, epoch: before.level_epoch, evidence: [] }, choice, grower: model.grower };
+  const result = observeResolvedCompartment(plan, before, after, first, second, [opened, second]);
+  assert.equal(result?.resolutionCompletion?.frameIndex, 0);
+  assert.equal(result?.resolutionCompletion?.effectOnly, true);
+  assert.match(result?.reviewEvidence ?? '', /opens in the animation.*final contact remains unverified/);
+  const newScene = await room.observe(opened, 6, 3);
+  const unavailable = observeResolvedCompartment(plan, before, newScene, first, opened, [opened]);
+  assert.equal(unavailable?.resolutionCompletion, undefined);
+  assert.match(unavailable?.reviewEvidence ?? '', /board transition leaves that contact unverified/);
 });
