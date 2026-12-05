@@ -34,7 +34,7 @@ import { RankedWorkshop } from './v6-ranked-workshop.ts';
 import { compileRecoveryPack, isRecoveryStop } from '../sic/active-recovery.ts';
 import { nativePlanReceipt } from '../sic/native-plan-receipt.ts';
 import { buildVictoryReview, victoryReviewNodeId, type SicVictoryReview } from '../sic/victory-review.ts';
-import { observeFinalInputReaction } from '../sic/completion-evidence.ts';
+import { observeFinalInputReaction, observeSettledWinningResponse } from '../sic/completion-evidence.ts';
 import { createSicFieldRepair } from '../sic/field-repair.ts';
 import { createSicVerifyContactOrder, learnContactOrderId } from '../sic/ordered-contact.ts';
 import { createSicSupportTransfer } from '../sic/support-transfer.ts';
@@ -1903,13 +1903,19 @@ export class NativeV6Runtime implements NativeV6Backend {
     const recordedReturns = prefix.sicPlan?.authority === 'sicOnly' ? prefix.witnessed.flatMap((transition, offset) => {
       const selectedEffect = recordedEffects.get(transition.after.observation_ref);
       // This observation is only for the public summary. Policy and acquired facts use the selected owner's record.
-      const reaction = !selectedEffect && transition.after.levels_completed > transition.before.levels_completed
+      const scored = transition.after.levels_completed > transition.before.levels_completed;
+      const reaction = !selectedEffect && scored
         ? observeFinalInputReaction(transition.first.frame_rows, transition.second.frame_packet,
           { command: transition.command, palette: transition.before.palette,
             settledNext: transition.before.level_epoch === transition.after.level_epoch && transition.before.level === transition.after.level
               ? undefined : transition.second.frame_rows }) : undefined;
-      const effect = selectedEffect ?? reaction?.reviewEvidence;
-      const completion = resolutionCompletions.get(transition.after.observation_ref) ?? reaction?.resolutionCompletion;
+      const witnessedCompletion = resolutionCompletions.get(transition.after.observation_ref) ?? reaction?.resolutionCompletion;
+      const settled = scored && !witnessedCompletion
+        ? observeSettledWinningResponse(transition.before, transition.after, transition.first.frame_rows,
+          transition.second.frame_rows, transition.second.frame_packet, transition.command) : undefined;
+      const effect = settled ? [selectedEffect, settled.reviewEvidence].filter(Boolean).join(' ')
+        : selectedEffect ?? reaction?.reviewEvidence;
+      const completion = witnessedCompletion ?? settled?.resolutionCompletion;
       const animation = resolutionAnimations.get(transition.after.observation_ref);
       return effect ? [{ action: this.actions - prefix.witnessed.length + offset + 1, before: transition.before.observation_ref,
         after: transition.after.observation_ref, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }] : [];

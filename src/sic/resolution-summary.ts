@@ -1,4 +1,5 @@
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import { describeMeasuredPatch } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -49,6 +50,10 @@ export interface ResolutionLevel {
   readonly stop?: string;
   readonly recentObjectives?: { readonly commands: number; readonly repeated: readonly { readonly title: string; readonly count: number }[] };
   readonly omitted: number;
+}
+
+export function isCompletionProof(label: string | undefined): boolean {
+  return label === 'Completion animation' || label === 'Submitted arrangement' || label === 'Final board';
 }
 
 type PublicAction = { readonly sessionId: string; readonly level: number; readonly sequence: number;
@@ -185,25 +190,8 @@ function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null)
   return undefined;
 }
 
-function measuredPatch(changes: NonNullable<DirectionalReturn['changes']>) {
-  const sample = changes.samples[0];
-  if (!sample) return undefined;
-  const [left, top, right, bottom] = sample.box;
-  const location = left === right && top === bottom ? `row ${top + 1}, column ${left + 1}`
-    : `between row ${top + 1}, column ${left + 1} and row ${bottom + 1}, column ${right + 1}`;
-  const shifts = sample.stride === 1 ? sample.before.flatMap((row, y) => row.flatMap((from, x) => {
-    const to = sample.after[y]?.[x];
-    return to === undefined || to === from ? [] : [`${from},${to}`];
-  })) : [];
-  const recolored = shifts.length === sample.pixels && new Set(shifts).size === 1;
-  const local = sample.pixels === 1 ? `One pixel changed at ${location}.`
-    : `A patch of ${sample.pixels} connected pixels ${recolored ? 'changed from one color to another' : 'changed'} ${location}.`;
-  const elsewhere = changes.regionCount - 1;
-  return elsewhere > 0 ? `${local} ${elsewhere} other ${elsewhere === 1 ? 'region changed' : 'regions changed'}.` : local;
-}
-
 function boardObservation(receipt: DirectionalReturn): string | undefined {
-  const patch = receipt.changes?.totalPixels ? measuredPatch(receipt.changes) : undefined;
+  const patch = receipt.changes?.totalPixels ? describeMeasuredPatch(receipt.changes) : undefined;
   if (receipt.translation) {
     const { from, to } = receipt.translation;
     const motion = `A visible shape moved from (${from[0]}, ${from[1]}) to (${to[0]}, ${to[1]}) in board pixels.`;
@@ -219,9 +207,11 @@ function explainResult(receipt: DirectionalReturn, won: boolean): string {
   const opening = receipt.contactDiscoveries?.findings[0]?.observation;
   const check = receipt.nativeCheck, reason = check?.reason;
   const measured = check?.observed ?? opening ?? recordedExplorationOutcome(reason) ?? (reason ? checkDescriptions[reason] : undefined);
+  const immediateNext = receipt.fromLevel !== receipt.toLevel && receipt.frameCount === 1
+    ? ' The returned image shows the next level.' : '';
   if (won) return [measured, receipt.completionEvidence?.observation,
     measured || receipt.completionEvidence ? 'The game recorded another completed level.'
-      : 'The game recorded another completed level after this action. The exact winning condition is still open.',
+      : `The game recorded another completed level after this action.${immediateNext} The exact winning condition is still open.`,
   ].filter(Boolean).join(' ');
   if (measured) return measured;
   if (receipt.restart) return 'The command returned the board to an earlier arrangement.';
