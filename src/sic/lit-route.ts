@@ -177,6 +177,16 @@ function checkedPhase(clock: LightTiming, { scene, plan }: Proposal, rows: Nativ
     ? { ...clock, elapsed } : null;
 }
 
+function explainLightRoute(plan: Plan, scene: Scene) {
+  if (plan.wait) return plan.timed
+    ? 'The current tile stays clear until the next crossing window in the measured patrol cycle.'
+    : 'Keeping the piece in place gives SIC another view of the patrol positions to test for a repeating pattern.';
+  if (plan.refuge) return 'The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.';
+  if (plan.timed) return 'The measured patrol cycle predicts that each tile on this route will be clear when the piece reaches it.';
+  if (same(plan.target, scene.goal)) return 'Every tile in the selected corridor to the exit is unlit in the current view.';
+  return `The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. ${plan.toward} ${plan.toward === 1 ? 'tile remains' : 'tiles remain'} from there.`;
+}
+
 export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
   const learns = family === learnLitRouteId;
   let memory: Memory | null = null;
@@ -250,8 +260,7 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
           why: 'Use the rest of the route once the new view confirms that each tile on the corridor is unlit.',
           expected: 'Check whether the controlled piece reaches the striped exit and the game advances.',
         } : {
-          why: plan.wait || plan.timed || plan.refuge || same(plan.target, scene.goal) ? `${situation}.`
-            : `The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. ${plan.toward} ${plan.toward === 1 ? 'tile remains' : 'tiles remain'} from there.`,
+          why: explainLightRoute(plan, scene),
           expected: plan.wait ? 'Watch how the light and patrols move while the controlled piece stays on its tile.'
             : `Check whether the controlled piece reaches ${same(plan.target, scene.goal) ? 'the striped exit' : 'the selected stopping tile'} as the lighting changes.`,
         } })),
