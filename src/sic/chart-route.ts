@@ -6,6 +6,7 @@ import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureCompactChart } from './compact-chart.ts';
 import { colorName } from './contact-discoveries.ts';
+import { publicActionLabels } from './public-command-label.ts';
 
 export const chartRouteId = 'sic_chart_route';
 export const learnChartRouteId = 'sic_follow_observed_links';
@@ -23,7 +24,7 @@ const graph = compileStrategyGraph({ id: 'route_by_visible_links_and_prerequisit
 const directions = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION4: [1, 0] } as const;
 type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; visited: string[]; attempts: string[];
   evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[] };
-type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string };
+type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
 
 function boundaryAdmission(edge: ChartEdge, color: number, chart: MeasuredChart, frames: readonly NativeRows[], final: NativeRows) {
@@ -138,13 +139,17 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const provisional = Array.isArray(chart.unconfirmed) && offer.edges.some(edge => chart.unconfirmed.includes(chartEdgeKey(edge)));
       const reason = provisional ? 'Test the next connection suggested by touching rooms on the compact chart' : label;
       const isPrerequisite = strategy === 'visit_visible_prerequisite';
+      const landingOptions = isPrerequisite ? 0 : offer.edges.filter(edge => same(edge.to, offer.target.center)).length;
+      const isFinalLink = landingOptions === offer.edges.length;
       const ink = colorName(offer.target.inside!, observation.palette ?? []);
-      const why = isPrerequisite ? `The reachable ${ink} marker shares its color with a link. Visit the marker first to test whether it supplies that color in a slot.`
-        : positions.length > 1 ? `All ${positions.length} possible locations give the same next direction toward the marker that matches the starting one.`
-          : offer.distance === 1 ? 'The matching marker is one connection away in the measured chart.'
-            : `The measured chart gives a route of ${offer.distance} moves to the marker that matches the starting one.`;
-      const isFinalLink = !isPrerequisite && offer.edges.every(edge => same(edge.to, offer.target.center));
+      const direction = publicActionLabels[offer.action.action_ref];
+      const why = isPrerequisite
+        ? `Visit the ${ink} marker before the destination. Its color matches a link and is absent from the visible slots. ${direction} starts the ${offer.distance === 1 ? 'one-move' : `${offer.distance}-move`} route to the marker.`
+        : isFinalLink ? `${direction} takes every location still consistent with the return through the final connection to the ${ink} marker matching the start.`
+          : positions.length > 1 ? `The room could be at ${positions.length} chart positions. The shortest usable routes from all of them start with ${direction}, so SIC can continue before resolving the location.`
+            : `${direction} starts the shortest usable route of ${offer.distance} moves to the ${ink} marker matching the start. The route avoids links whose matching color is still missing.`;
       const expected = isFinalLink ? 'Check whether this last connection advances the game, and look for a position mark that confirms the landing.'
+        : landingOptions > 0 ? 'This direction could already reach the marker on one of the plausible routes. Check for a position mark or an advance to the next level.'
         : provisional ? 'Check whether this direction really leads through the suggested connection.'
         : isPrerequisite && offer.distance === 1 ? `Check whether reaching this marker adds ${ink} to a visible slot.`
           : 'Compare the returned room and any visible position mark with the next link in the chart.';
@@ -157,7 +162,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         chartOrigin: chart.nodes.find(node => same(node.center, chart.origin))?.bbox,
         chartPosition: chart.nodes.find(node => same(node.center, chart.current))?.bbox,
       } : {};
-      return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id,
+      return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
         steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -188,6 +193,10 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
     },
     record(before, after, _command, first, second, proposal, _index, frames) {
       const { local, edges } = proposal;
+      if (after.levels_completed > before.levels_completed && proposal.landingOptions > 0) return { events: [],
+        reviewEvidence: proposal.landingOptions === edges.length
+          ? 'SIC took the last connection predicted to reach the marker matching the start. The landing on that marker remains unverified in the return.'
+          : 'The chosen direction could reach the marker matching the start from one of the plausible locations. The final location remains unverified in the return.' };
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const from = chartInventory(first, local.chart);
       const changed = chartScene(first, local.chart) !== chartScene(second, local.chart);
@@ -233,7 +242,12 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
           : 'The visible position and the shared starting mark register this chart fragment with the previous map.'
           : opened ? 'An inventory color disappeared as the animation opened the matching boundary.'
             : located?.inside != null && gained.includes(located.inside)
-              ? `A visible slot gained ${colorName(located.inside, before.palette ?? [])}, matching the marker at the inferred map position.` : undefined;
+              ? `A visible slot gained ${colorName(located.inside, before.palette ?? [])}, matching the marker at the inferred map position.`
+              : reset ? 'The starting chart returned. SIC resumed from its starting marker.'
+                : changed ? positions.length > 1
+                  ? `The room display changed. The route leaves ${positions.length} possible chart positions, so the landing is still uncertain.`
+                  : 'The room display changed after that input. The chart predicts one location, which still needs a visible position mark.'
+                  : 'The room display stayed the same. The return leaves the position unresolved.';
       return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state }),

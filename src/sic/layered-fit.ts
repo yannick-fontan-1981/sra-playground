@@ -6,6 +6,8 @@ import { sicNeedId } from './need-identity.ts';
 import { markerDisplacement, singleChangedPoint } from './observed-click-regions.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseSharedColorMove, measureSharedColorPanes, observeSharedColorMove, type SharedColorPanes } from './shared-color-panes.ts';
+import { colorName } from './contact-discoveries.ts';
+import { publicActionLabels } from './public-command-label.ts';
 
 export const layeredFitId = 'sic_layered_fit';
 export const learnLayeredFitId = 'sic_learn_layered_fit';
@@ -419,10 +421,28 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
         : local.stage === 'measure' ? 'Measure one translation and recover the portion hidden at the edge'
           : completesOverlap ? 'Align the final pane to complete the colors formed by all three layers'
             : 'Apply the next measured transform toward the matching reference layer';
+      const layer = colorName(pane.color, observation.palette ?? []);
+      const command = publicActionLabels[action_ref];
+      const active = local.index ? ` ${local.index} ${local.index === 1 ? 'layer already matches' : 'layers already match'} the reference.` : '';
+      const explanation = stage === 'select' ? {
+        why: shared ? `Two pieces share the ${layer} color. This click tests control of one piece so SIC can place the two outlines independently.`
+          : `SIC needs to place the ${layer} layer against its part of the reference.${active} The click tests whether this layer can be selected independently.`,
+        expected: 'Look for a selection mark on the clicked piece while the other layers stay in place.',
+      } : stage === 'measure' ? {
+        why: `The selection mark gives SIC a position to track. ${command} tests how far the ${layer} layer moves${clipped(pane, workArea(rows, scene.reference))
+          ? ' and can bring the edge of its outline into view' : ' on one input'}.`,
+        expected: 'Compare the mark and the visible outline before and after the move.',
+      } : {
+        why: shared ? `${command} is the next step of the measured route that places both ${layer} pieces over their shared part of the reference.`
+          : `${command} is the next measured transform for the ${layer} layer. ${completesOverlap
+            ? 'This final layer must complete the overlap colors in the reference.'
+            : `The route places the layer over its reference pattern.${active}`}`,
+        expected: 'Check whether the layer follows the predicted transform and whether the overlap colors agree with the reference.',
+      };
       return { status: 'proposed', kind: family, local, pane, stage, marker: local.marker, ...(shared ? { shared } : {}),
         delta: stage === 'measure' ? [direction[1], direction[2]] : null, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: null, ...(witness ? { point_binding: witness } : {}) }],
+        steps: [{ action, expected_after: null, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: explanation }],
         sicSituationCard: { strategy: selected.id, need: 'Match the visible superposition to the reference', situation, evidence, agenda: entries, mode,
           triggerCard: card, pane: pane.box, canvas: scene.canvas, reference: scene.reference,
           ...(shared ? { sharedPanes: shared.state.panes.map(piece => piece.box) } : {}),
@@ -464,7 +484,17 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = observeReturn(first, second, proposal);
       memory = { ...next, refs: [...next.refs.slice(-4), after.observation_ref] };
-      return { events: [] };
+      const layer = colorName(proposal.pane.color, before.palette ?? []);
+      if (next.failed) return { events: [], reviewEvidence: 'The returned selection or shape did not confirm the predicted layer configuration.' };
+      if (next.index > proposal.local.index) return { events: [], reviewEvidence: `The ${layer} layer now matches its part of the reference.` };
+      if (proposal.stage === 'select' && next.marker) return { events: [],
+        reviewEvidence: `The click on the ${layer} piece revealed a selection mark at column ${next.marker[0] + 1}, row ${next.marker[1] + 1}.` };
+      if (proposal.stage === 'measure' && proposal.marker && next.marker) {
+        const dx = next.marker[0] - proposal.marker[0], dy = next.marker[1] - proposal.marker[1];
+        return { events: [], reviewEvidence: `The selection mark moved ${Math.abs(dx) + Math.abs(dy)} pixels. The return supports a ${layer} outline for the next placement step.` };
+      }
+      return { events: [], reviewEvidence: proposal.shared ? 'The return agrees with the separate-piece placement being tested.'
+        : 'The return agrees with this step of the layer transform. SIC can continue toward the reference.' };
     },
     state: () => ({ memory, relation: relation ?? null }),
     restore(value: NativeRecord) {

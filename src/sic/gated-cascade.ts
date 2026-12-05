@@ -34,6 +34,41 @@ const patch = (rows: NativeRows, [x, y]: NativePoint) => rows.slice(y, y + 3).fl
 const isCursor = (c: number[]) => c[0] !== c[4] && [1, 2, 3, 5, 6, 7, 8].every(i => c[i] === c[0]);
 const isJunction = (c: number[]) => [1, 3, 5, 7].every(i => c[i] === c[4])
   && c[0] !== c[4] && [2, 6, 8].every(i => c[i] === c[0]);
+const tilePosition = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
+
+function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, selectFocus: boolean) {
+  if (selectFocus) return {
+    why: 'The planned placement needs control of another outlined piece. Changing selection lets SIC find out which piece it can move next.',
+    expected: 'Look for the selection color to transfer between pieces while their positions stay fixed.',
+  };
+  const target = tilePosition(layout.target);
+  const landing = tilePosition(at);
+  if (!layout.channel && !layout.setup) {
+    const blocker = tilePosition(layout.gate);
+    return launch ? {
+      why: `The cursor now occupies ${blocker} on the shorter branch. SIC tests whether holding that arrival back lets the longer branch continue from the junction toward the target at ${target}.`,
+      expected: 'Check which branch reaches the junction and whether the target changes to the activated appearance.',
+    } : {
+      why: `Two directed chains enter the same junction. The route moves the cursor to ${blocker} to test whether blocking the earlier arrival leaves the branch aligned with the target at ${target}.`,
+      expected: `Check whether the cursor moves to the square starting at ${landing}.`,
+    };
+  }
+  const preparation = layout.setup?.preparation;
+  const covered = preparation?.reveal ?? layout.channel?.covered;
+  if (covered) return {
+    why: `A piece covers the possible link at ${tilePosition(covered)}. Moving it aside can reveal whether the chain continues toward ${target}.`,
+    expected: `Check whether control moves to ${landing} and whether the covered link becomes visible.`,
+  };
+  const setup = preparation?.setup;
+  const guards = setup?.guards.length ?? 0;
+  const path = setup && guards > 0 ? `The proposed route uses ${guards} ${guards === 1 ? 'piece to hold back a competing arrival' : 'pieces to hold back competing arrivals'} and a relay at ${tilePosition(setup.gap)}.`
+    : setup ? `The proposed route uses the piece at ${tilePosition(setup.gap)} to carry the reaction across a missing link.`
+      : `The marked links lead toward the target at ${target}.`;
+  return launch ? { why: `${path} Advancing the reaction tests the route to the marked target${layout.targets && layout.targets.length > 1 ? 's' : ''}.`,
+    expected: 'Compare each marked target with its standing appearance and look for the next activated link.' }
+    : { why: `${path} Moving to ${landing} prepares that route.`,
+      expected: `Check whether the selected piece reaches ${landing}.` };
+}
 
 function domino(point: NativePoint, colors: number[], ink: number): Domino | null {
   const tip = colors.indexOf(ink);
@@ -324,8 +359,11 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         ...(selectFocus ? { selectFocus: true } : {}),
         ...(walk && walk.length > 1 ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: actions.map((action, index) => ({ action, expected_after: interaction ? null : walk?.[index]?.at ?? step.at,
-          ...(focusWitness ? { point_binding: focusWitness } : {}) })),
+        steps: actions.map((action, index) => {
+          const at = walk?.[index]?.at ?? step.at;
+          return { action, expected_after: interaction ? null : at, ...(focusWitness ? { point_binding: focusWitness } : {}),
+            resolutionExplanation: explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus) };
+        }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Keep the cascade going toward the target', situation, evidence, agenda: navigation?.entries ?? [],
@@ -389,12 +427,23 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         state = { ...local, failed: !matched && channelChanged(first, second, local.layout.cells),
           focusTrials: [...local.focusTrials ?? [], key(proposal.scene.cursor)],
           ...(matched ? { focusRef: after.observation_ref } : {}) };
-        return { events: [] };
+        return { events: [], reviewEvidence: matched ? `The selection moved to the piece at ${tilePosition(next!.cursor)} while the pieces stayed in place.`
+          : 'The intended change of selection remains unresolved in the return.' };
       }
       state = { ...local, failed: !matched, routeRef: matched && !launch ? after.observation_ref : local.routeRef,
         burstRef: matched && launch ? after.observation_ref : local.burstRef,
         ...(launch && local.layout.targets ? { burstStates: [...(local.burstStates ?? []).slice(-15), cascadePhase(first, local.layout)] } : {}) };
-      return { events: [] };
+      if (!launch) return { events: [], reviewEvidence: matched ? `The cursor reached ${tilePosition(next!.cursor)}.`
+        : `The cursor’s landing at ${tilePosition(proposal.walk?.[index]?.at ?? proposal.next)} remains unverified.` };
+      const { layout } = local;
+      const targets = layout.targets ?? [layout.target];
+      const roles = layout.roles;
+      const activated = roles ? targets.filter(at => cascadeTargetState(first, at, roles) !== 'activated'
+        && cascadeTargetState(second, at, roles) === 'activated').length : 0;
+      const links = layout.branch.filter(at => channelChanged(first, second, [at])).length;
+      return { events: [], reviewEvidence: activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.`
+        : links ? `The reaction changed ${links} ${links === 1 ? 'cell' : 'cells'} along the projected branch. A new target activation remains unverified.`
+          : 'The return did not show a change along the projected branch. Whether it reaches the target remains open.' };
     },
     state: () => ({ state, knowledge }),
     restore(value: NativeRecord) {
