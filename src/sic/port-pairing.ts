@@ -1,6 +1,7 @@
 import { maximumCommittedActions } from './plan-step.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeCompletionWitness, NativeExecution, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { assemblePorts, compatiblePorts, inferPortPoses, measurePortLayout, placedPorts, portAccessPath, portAgreement, portCells,
   updatePorts, type PortModel, type PortPose } from '../logos-engine/v6-port-assembly.ts';
 import { PointSet, pointKey, type Point, type PointSetState } from '../logos-engine/v6-point-set.ts';
@@ -10,6 +11,7 @@ import { chooseInteraction, interactionModule } from './observed-interaction-car
 import { motionIntoFootprint } from './observed-translation.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureGeometryControl, measureSelectedGeometryControl, observeGeometryControl, type GeometryControl } from './port-geometry-control.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 export const portPairingId = 'sic_port_pairing';
 export const learnPortPairingId = 'sic_connect_pieces_after_observed_motion';
@@ -54,6 +56,52 @@ function tileBounds(model: PortModel, cells: PointSet): NativeBox {
   const xs = [...cells].map(([x]) => model.phase[0] + x * model.unit);
   const ys = [...cells].map(([, y]) => model.phase[1] + y * model.unit);
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs) + model.unit - 1, Math.max(...ys) + model.unit - 1];
+}
+
+const positionLabel = ([, x, y]: PortPose) => `(${x}, ${y})`;
+
+function completesPortPairing(model: PortModel, poses: readonly PortPose[]) {
+  if (model.bodies.some(body => !body.known)) return 0;
+  const placements = new Map<number, PortPose>();
+  const counts = new Map<string, number>();
+  for (const [index, pose] of poses.entries()) {
+    if (!compatiblePorts(model, index, pose, placements)) return 0;
+    placements.set(index, pose);
+    for (const point of placedPorts(model, index, pose)[1]) {
+      const key = pointKey(point);
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  return [...counts.values()].every(count => count === 2) ? counts.size : 0;
+}
+
+function describePortStep(strategy: Strategy, step: Choice, prior: readonly PortPose[], goal: readonly PortPose[] | null) {
+  if (strategy === 'learn_piece_motion') return {
+    why: 'There is no measured displacement for this command. The visible shapes provide a way to track which piece responds.',
+    expected: 'Compare each piece’s position and orientation to learn which piece the command controls.',
+  };
+  if (strategy === 'test_piece_geometry') return {
+    why: 'A separate cell is attached to the selected piece. Testing it can show whether that piece can change shape before arranging its connectors.',
+    expected: 'Compare the selected piece and its connection points while the other pieces keep their positions.',
+  };
+  if (strategy === 'reveal_piece_connectors') return {
+    why: 'SIC needs to identify or control a different piece before it can place all the connection points.',
+    expected: 'Check that the selected piece changes appearance while the pieces stay in place.',
+  };
+  const part = step.part;
+  const target = part === null ? undefined : goal?.[part];
+  if (strategy === 'orient_piece_for_matching' && target) return {
+    why: 'The planned pairing requires this piece to turn before its connectors can meet the other pieces.',
+    expected: 'Compare the orientation with the planned fit and check that the other pieces stay in place.',
+  };
+  const from = part === null ? undefined : prior[part];
+  const to = part === null ? undefined : step.expected?.[part];
+  if (!from || !to || !target) return undefined;
+  return {
+    why: step.overlapping ? 'The route with the solid parts separated is blocked. SIC tests whether it can move through a temporary overlap on the way to the final fit.'
+      : `SIC has measured this input. It advances the route to grid position ${positionLabel(target)}, where the connectors are projected to line up.`,
+    expected: `Check that the piece moves from grid position ${positionLabel(from)} to ${positionLabel(to)} while the other pieces stay in place.`,
+  };
 }
 
 function selectionChanged(local: Local, part: number, first: NativeRows, second: NativeRows) {
@@ -203,13 +251,11 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [choice.command.data.x!, choice.command.data.y!], { reason: label, evidence }) : undefined;
       if ((learns && strategy === 'reveal_piece_connectors' || strategy === 'test_piece_geometry') && !binding) return null;
       return { status: 'proposed', kind: family, actions, local: { ...local, model: packModel(model) }, choices, strategy, needId: need.id,
-        steps: choices.map(step => ({ action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-          ...(strategy === 'learn_piece_motion' ? { resolutionExplanation: {
-            why: 'There is no measured displacement for this command. The visible shapes provide a way to track which piece responds.',
-            expected: 'Compare each piece’s position and orientation to learn which piece the command controls.',
-          } } : step.expected ? { resolutionExplanation: {
-            expected: 'The returned piece positions and orientations should match the proposed arrangement.',
-          } } : {}) })),
+        steps: choices.map((step, index) => {
+          const explanation = describePortStep(strategy, step, choices[index - 1]?.expected ?? poses, goal);
+          return { action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
+            ...(explanation ? { resolutionExplanation: { ...explanation, evidence } } : {}) };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -238,7 +284,9 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       const measured = { ...local, model: unpackModel(local.model) };
       if (strategy === 'test_piece_geometry' && local.control) {
         const matched = !!observeGeometryControl(after, first, second, measured.model, local.poses, local.control);
-        return { matched, seal_prefix: true, reason: matched ? 'piece_geometry_changed_at_local_control' : 'local_control_did_not_verify_piece_geometry' };
+        return { matched, seal_prefix: true, reason: matched ? 'piece_geometry_changed_at_local_control' : 'local_control_did_not_verify_piece_geometry',
+          observed: matched ? 'The selected piece changed shape while the other pieces kept their positions.'
+            : 'The return did not verify a shape change caused by the attached cell.' };
       }
       const matched = choice.expected ? portAgreement(second, measured.model, choice.expected) &&
         (strategy !== 'reveal_piece_connectors' || selectionChanged(measured, choice.part!, first, second)) : null;
@@ -252,13 +300,33 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         });
         observed = moved ? moved.join(' ') || 'The tracked pieces stayed in the same positions and orientations.'
           : 'The return did not establish a unique match for the visible piece positions.';
+      } else if (strategy === 'translate_piece_for_matching' && choice.part !== null && choice.expected) {
+        observed = matched ? `The visible pieces match the projection with the moved piece at grid position ${positionLabel(choice.expected[choice.part]!)}.`
+          : 'The visible arrangement differs from the projected move. SIC ends this route and checks the new arrangement.';
+      } else if (strategy === 'reveal_piece_connectors') {
+        observed = matched ? 'The selected piece changed appearance while the pieces kept their positions.'
+          : 'The return did not verify a selection change for this piece.';
       }
       return { matched, seal_prefix: !matched || index + 1 >= proposal.choices.length, reason: 'compare_visible_rigid_piece_poses',
         ...(observed ? { observed } : {}) };
     },
-    record(before, after, issued, first, second, proposal, index) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, issued, first, second, proposal, index, frames) {
       const { local: saved, strategy } = proposal, choice = proposal.choices[index]!;
+      let completion: { resolutionCompletion: NativeCompletionWitness; reviewEvidence: string } | undefined;
+      if (after.levels_completed > before.levels_completed && strategy === 'translate_piece_for_matching' && choice.expected) {
+        const model = unpackModel(saved.model);
+        const expected = choice.expected;
+        const pairs = completesPortPairing(model, expected);
+        if (pairs && !portAgreement(first, model, expected)) {
+          const positions = proposal.choices[index - 1]?.expected ?? saved.poses;
+          const regions = [...positions, ...expected].map((pose, i) => tileBounds(model, placedPorts(model, i % positions.length, pose)[0]));
+          const resolutionCompletion = observedCompletionFrame(frames ?? [], encloseReturnRegions(regions[0]!, regions.slice(1)),
+            frame => portAgreement(frame, model, expected));
+          if (resolutionCompletion) completion = { resolutionCompletion,
+            reviewEvidence: `The winning animation shows the predicted piece positions. The connectors measured earlier form ${pairs} ${pairs === 1 ? 'pair' : 'pairs'} in this arrangement, with the solid parts separate.` };
+        }
+      }
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const local = (index > 0 && state?.frame === before.frame_hash ? state : null) ?? { ...saved, model: unpackModel(saved.model) };
       const { model } = local;
       if (strategy === 'test_piece_geometry' && local.control) {
@@ -291,7 +359,7 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         blockedOverlap: local.blockedOverlap || !!choice.overlapping && same(next, local.poses), stopped: !next,
         frame: after.frame_hash, attempts: [...local.attempts, contextKey(before.frame_hash, choice.command.action_ref, choice.part)],
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ state: state && { ...state, model: packModel(state.model) } }),
     restore(value: NativeRecord) {
