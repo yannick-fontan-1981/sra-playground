@@ -5,7 +5,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { placeCascadePeers, planCascadeSetup, planParallelCascadeSetup } from './cascade-setup.ts';
 import type { CascadePeer, CascadePreparation, CascadeTile } from './cascade-setup.ts';
 
@@ -412,12 +412,30 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
           evidence: [before.observation_ref, after.observation_ref] };
         const targets = layout.targets ?? [layout.target], roles = layout.roles!;
         const beforeTargets = targets.map(at => cascadeTargetState(first, at, roles));
+        const bounds = encloseReturnRegions(square(layout.junction), targets.map(square));
         const witness = proposal.launch && beforeTargets.includes('standing') ? observedCompletionFrame(frames,
-          encloseReturnRegions(square(layout.junction), targets.map(square)), frame =>
-            targets.every(at => cascadeTargetState(frame, at, roles) === 'activated')) : undefined;
-        return { events: [], ...(witness ? { resolutionCompletion: witness,
+          bounds, frame => targets.every(at => cascadeTargetState(frame, at, roles) === 'activated')) : undefined;
+        if (witness) return { events: [], resolutionCompletion: witness,
           reviewEvidence: targets.length === 1 ? 'The winning animation shows the standing target changing to its activated state.'
-            : `The winning animation shows all ${targets.length} target pieces in their activated state.` } : {}) };
+            : `The winning animation shows all ${targets.length} target pieces in their activated state.` };
+        if (!proposal.launch || targets.length < 2) return { events: [] };
+        // A chain can reach several targets on different turns. Bind the specific
+        // reaction visible during the winning action to the earlier board.
+        const transition = firstSceneChange(first, frames);
+        const oldFrames = transition < 0 ? frames : frames.slice(0, transition);
+        const newlyActivated = targets.filter((_, i) => beforeTargets[i] === 'standing');
+        const activated = observedCompletionFrame(oldFrames, bounds, frame => newlyActivated.some(at =>
+          cascadeTargetState(frame, at, roles) === 'activated'));
+        if (activated) return { events: [], resolutionCompletion: activated,
+          reviewEvidence: 'A target changed from its standing outline to its activated appearance during the winning action. The exact winning condition for the group remains open.' };
+        const changing = targets.filter((_, i) => beforeTargets[i] === 'activated');
+        const retired = observedCompletionFrame(oldFrames, bounds, frame => changing.some(at => {
+          const pixels = patch(frame, at);
+          return pixels.length === 9 && pixels.every(ink => ink === pixels[0]);
+        }));
+        if (retired) return { events: [], resolutionCompletion: retired,
+          reviewEvidence: 'A target that was already activated lost its outline during the winning action. The exact winning condition for the group remains open.' };
+        return { events: [], reviewEvidence: 'SIC advanced the prepared chain toward the marked targets. The final response at those targets remains unverified in the return.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local, { launch } = proposal;

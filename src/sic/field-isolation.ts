@@ -1,10 +1,12 @@
 import { acquireFields, fieldDirections, fieldStates, linkedControl, pairedControls } from '../logos-engine/v6-field-service-observation.ts';
 import { framedPatterns, type FramedPattern } from '../logos-engine/v6-geometric-scene.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
-import { acquireSupplyCalibration, bindSupply, chooseSupplyCommand, consolidateSupply, observeSupplyRelease, supplyOutcome,
+import { acquireSupplyCalibration, bindSupply, chooseSupplyCommand, consolidateSupply, observeDirectSupplyDelivery, observeSupplyRelease, supplyOutcome,
   type SupplyCalibration, type SupplyChoice, type SupplyLayout, type SupplyModel } from './supply-distribution.ts';
 
 export const fieldIsolationId = 'sic_field_isolation';
@@ -58,6 +60,25 @@ const extent = ([l, t, r, b]: NativeBox) => [r - l + 1, b - t + 1];
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const matches = (a: Snapshot, b: Snapshot) => Object.keys(a).every(id => a[id]?.appearance_digest === b[id]?.appearance_digest);
 const locate = (pattern: FramedPattern): Target => ({ bbox: pattern.bbox, point: pattern.center });
+const position = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
+
+function explainIsolation(phase: Phase, target: Target, local: State) {
+  const at = position(target.point);
+  switch (phase) {
+    case 'discover': return { why: `The smallest framed square is a distinct control candidate at ${at}. Clicking it measures whether it has an effect elsewhere.`,
+      expected: 'Compare the regions outside the clicked square and record which of them change.' };
+    case 'repeat': return { why: `The first click changed ${local.fields.length} fields. Repeat the same input to test which changes recur and which depend on the current contents.`,
+      expected: 'Compare the direction and appearance of the changes in each previously affected field.' };
+    case 'reverse': return { why: `The contrasting control at ${at} has the same size as the first one. It is a candidate for reversing the repeated field changes.`,
+      expected: 'Check whether the fields recover the appearances they had after the first click.' };
+    case 'restore': return { why: 'The contrasting control reversed the last change. Use it again to recover the starting contents before isolating one field.',
+      expected: 'Compare the two fields with their original appearances.' };
+    case 'isolate': return { why: `One field showed a distinct replacement. The control at ${at} lines up with the other field and could isolate that field before the next trial.`,
+      expected: 'Look for the aligned control to turn while the contents of the fields stay fixed.' };
+    case 'serve': return { why: 'The aligned control turned while the fields stayed fixed. Applying the previously measured input again tests whether the other field can now be preserved.',
+      expected: 'Check that the useful field changes and compare the isolated field with its previous appearance.' };
+  }
+}
 
 function firstControl(patterns: FramedPattern[], rows: NativeRows) {
   const compact = patterns.filter(pattern => {
@@ -170,7 +191,8 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = `${learns ? family : 'field-isolation'}:${need.id}`;
       const actions = [command], binding = await ObservedInputDomain.makeLocusWitness(observation, rows, target.point, { reason: label, evidence });
       return { status: 'proposed', kind: family, actions, local, target, needId: need.id,
-        steps: [{ action: command, expected_after: null, point_binding: binding }], binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+        steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: explainIsolation(phase, target, local) }],
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Change the useful field while preserving the other field',
           mode: phase === 'serve' ? 'solving' : 'exploration', situation: label, agenda: entries, evidence, control: target.bbox,
           fields: local.fields.map(field => field.bbox), ...(click ? { clickSource: click.family, observedPoint: click.point } : {}) },
@@ -208,6 +230,13 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
             return { events: [], reviewEvidence: `The animation shows material leaving storage and reaching ${release.receivers} receiving areas.`,
               resolutionCompletion: { frameIndex: release.frameIndex, bounds: release.bounds } };
           }
+          if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+            const direct = observeDirectSupplyDelivery(prior.layout, first, frames, proposal.choice);
+            if (direct) return { events: [], resolutionCompletion: direct,
+              reviewEvidence: `The visible stock decreased while ${direct.receivers} open ${direct.receivers === 1 ? 'receiver gained' : 'receivers gained'} material in the same animation frame.` };
+            if (proposal.choice.kind === 'deliver') return { events: [],
+              reviewEvidence: 'SIC sent a delivery from the measured stock toward the open receivers. The final distribution remains unverified in the return.' };
+          }
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const received = supplyOutcome(proposal.choice, prior.layout, first, second);
@@ -220,6 +249,23 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
       const { local, target } = proposal, { phase } = local;
       if (after.levels_completed > before.levels_completed && phase === 'serve') {
         supply = consolidateSupply(local.supplyCalibration ?? null, local.forward.bbox, after.levels_completed, after.observation_ref);
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+          const isolated = local.fields.find(field => field.id === local.other);
+          if (isolated) {
+            const previous = fieldStates(first, local.fields);
+            const transition = firstSceneChange(first, frames);
+            const oldFrames = transition < 0 ? frames : frames.slice(0, transition);
+            const bounds = encloseReturnRegions(isolated.bbox, local.fields.map(field => field.bbox));
+            const proof = observedCompletionFrame(oldFrames, bounds, frame => {
+              const returned = fieldStates(frame, local.fields);
+              return returned[isolated.id]?.appearance_digest === previous[isolated.id]?.appearance_digest
+                && local.fields.some(field => field !== isolated && returned[field.id]?.appearance_digest !== previous[field.id]?.appearance_digest);
+            });
+            if (proof) return { events: [], resolutionCompletion: proof,
+              reviewEvidence: 'The animation shows a change in the active field while the isolated field keeps its previous appearance. The exact winning condition remains open.' };
+          }
+          return { events: [], reviewEvidence: 'SIC repeated the measured field control after turning the isolating control. The separate effects on the fields remain unverified in the final return.' };
+        }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const evidence = [...local.evidence.slice(-4), after.observation_ref];
@@ -257,7 +303,15 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
         }
       }
       state = next;
-      return { events: [] };
+      const reviewEvidence = next.stopped ? 'The observed fields or control did not match the current prediction.' : {
+        discover: `${next.fields.length} separate fields changed after the click.`,
+        repeat: 'The same input changed the tracked fields again in a compatible direction or changed their appearance.',
+        reverse: 'The tracked fields returned to their appearances after the first click.',
+        restore: 'The fields returned to their starting appearances. An aligned control was found for one field.',
+        isolate: 'The aligned control turned while the contents of the fields stayed fixed.',
+        serve: 'The measured input changed the active contents while the isolated field kept its previous appearance.',
+      }[phase];
+      return { events: [], reviewEvidence };
     },
     state: () => ({ state, supply, distribution }),
     restore(value: NativeRecord) {
