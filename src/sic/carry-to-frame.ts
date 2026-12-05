@@ -251,10 +251,51 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         }
       }
       const actions = walk.length > 1 ? walk.map(() => command) : [command];
+      const motionCheck = (index: number, moving: NativeBox, destination: NativeBox, displacement: NativePoint) => {
+        const start = walk[index]?.from ?? moving;
+        const end = walk[index]?.to ?? shift(start, displacement);
+        const beforeDistance = distance(center(start), center(destination));
+        const afterDistance = distance(center(end), center(destination));
+        const carrying = strategy === 'carry_toward_frame';
+        const targetName = carrying ? 'the frame' : 'the matching object';
+        return {
+          why: `The measured move brings ${carrying ? 'the carried object' : 'the controlled shape'} closer to ${targetName}. It reduces the horizontal and vertical gap between their centers from ${beforeDistance} to ${afterDistance} pixels, the smallest projected gap among the measured moves considered.`,
+          expected: carrying ? 'The object moves with the controlled shape toward the frame.'
+            : 'The controlled shape moves closer while the matching object stays in place.',
+        };
+      };
+      const explain = (index: number) => {
+        switch (strategy) {
+          case 'measure_transport_control':
+            return {
+              why: movesCloser(unit[action]!)
+                ? 'This command has no measured effect yet. Its nominal direction points toward the visible target, so it is tried ahead of directions that do not.'
+                : 'This command has no measured effect yet. The candidate directions are tied and SIC tries the first available one.',
+              expected: 'Check which visible shape moves, in which direction, and by how many pixels.',
+            };
+          case 'test_transport_interaction':
+            return {
+              why: 'The controlled shape and the object that fits the frame are now in contact. That gives SIC a place to test the interaction command.',
+              expected: 'If the command takes hold of the object, it changes position near the controlled shape, which stays in place.',
+            };
+          case 'test_delivery_at_frame':
+            return {
+              why: 'The object moved with the controlled shape and now reaches its matching frame. The command that took hold of the object can now test delivery.',
+              expected: 'The frame retains the delivered object or the game confirms progress.',
+            };
+          case 'carry_toward_frame':
+          case 'approach_matching_object':
+            return current && delta ? motionCheck(index, current, target, delta) : undefined;
+        }
+      };
       return { status: 'proposed', kind: family, actions, local, actor, subject, strategy, needId: need.id,
         ...(walk.length > 1 ? { walk } : {}),
         attempt: JSON.stringify([observation.frame_hash, command.action_ref]),
-        steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.to ?? null })),
+        steps: actions.map((action, index) => {
+          const explanation = explain(index);
+          return { action, expected_after: walk[index]?.to ?? null,
+            ...(explanation ? { resolutionExplanation: { ...explanation, evidence } } : {}) };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation } } : {}),
