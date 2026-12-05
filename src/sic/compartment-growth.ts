@@ -333,6 +333,22 @@ export function selectCompartmentInteraction(layout: CompartmentLayout, rows: Na
     ? { gate: next.gate, phase: 'feed', focus: [...next.pair.actors, ...next.pair.food], threshold } : null;
 }
 
+export function explainCompartmentExperiment(choice: Choice | TimedCompartmentChoice, purpose: string, turns: number | null = null) {
+  const meeting = ['encounter', 'connect', 'open_encounter', 'advance_encounter'].includes(choice.phase);
+  const size = choice.focus[0]?.area;
+  const reserve = turns === null ? '' : ` The reserve shows ${turns} ${turns === 1 ? 'turn' : 'turns'} left.`;
+  const [x, y] = choice.gate.point;
+  const at = `column ${x + 1}, row ${y + 1}`;
+  const why = meeting && size !== undefined ? `The pieces measure ${size} and ${choice.threshold.area} pixels. ${purpose}`
+    : choice.phase === 'grow' && size !== undefined
+      ? `The largest piece in this group covers ${size} pixels and the isolated reference covers ${choice.threshold.area}. The control at ${at} gives the group another turn while the reference stays isolated.`
+      : purpose;
+  const expected = meeting ? `Check whether the passage at ${at} opens and whether the grown piece reaches the isolated one.`
+    : choice.phase === 'feed' || choice.phase === 'feed_route' ? `Check whether the passage at ${at} opens and the small pieces use any of the reachable resources.`
+      : 'Compare the size of the growing piece and whether the planned passage stays available.';
+  return { why: `${why}${reserve}`, expected };
+}
+
 function clickInterface(observation: NativeObservation): boolean {
   return observation.available_action_refs.includes('ACTION6')
     && !observation.available_action_refs.some(ref => /^ACTION[1-5]$/.test(ref));
@@ -548,7 +564,7 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
       const id = compartmentGrowthId + ':' + need.id;
       const reason = {
         encounter: 'Test the matching participants through a latch whose opening effect was observed. The outcome of their encounter is unknown.',
-        connect: 'The grown sprite matches the size of the isolated reference. Open a route between them.',
+        connect: 'The size comparison supports testing an encounter. Open a route between the growing piece and the reference.',
         grow: 'Two growth candidates share a compartment. Open a remote gate and check whether the candidates change.',
         feed: 'Open access between the feeding group and the resources, keeping the larger sprite isolated.',
         feed_route: 'Open the next passage toward resources that the small sprites can reach.',
@@ -559,22 +575,12 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
         open_encounter: 'Connect the prepared route when the growing sprite reaches the required size.',
         advance_encounter: 'Pay for another turn through a gate that preserves access between the two sprites.',
       }[choice.phase];
-      const meeting = ['encounter', 'connect', 'open_encounter', 'advance_encounter'].includes(choice.phase);
-      const size = choice.focus[0]?.area;
-      const reserve = turns === null ? '' : ` The reserve shows ${turns} ${turns === 1 ? 'turn' : 'turns'} left.`;
-      const expected = meeting ? 'Compare the opened route and check whether the grown piece reaches the isolated one.'
-        : choice.phase === 'feed' || choice.phase === 'feed_route' ? 'Check whether the small pieces get access to the resources and whether any resource is used.'
-          : 'Compare the size of the growing piece and whether the planned passage stays available.';
       return { status: 'proposed', kind: compartmentGrowthId, local: prior ?? { epoch: observation.level_epoch, layout, evidence: [] },
         choice, needId: need.id, food: reusable?.food ?? acquiring!.feeding!.food,
         grower: reusable?.grower ?? acquiring!.encounter!.color, actions: [action],
         ...((timed || encounter) && meter && turns !== null ? { timing: { meter, turns } } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: target, expected_after: null,
-          resolutionExplanation: {
-            why: meeting && size !== undefined
-              ? `The pieces measure ${size} and ${choice.threshold.area} pixels. ${reason}${reserve}`
-              : `${reason}${reserve}`, expected, evidence,
-          } }],
+          resolutionExplanation: { ...explainCompartmentExperiment(choice, reason, turns), evidence } }],
         sicSituationCard: { strategy, need: encounter ? 'Test an encounter made reachable by an observed opening' : 'Grow a sprite before opening access to the isolated reference', situation: reason,
           evidence, agenda: [], mode, triggerCard: chooseLanding, target: [x, y, x, y], focus: choice.focus.map(sprite => sprite.box),
           threshold: choice.threshold.box, ...(timed ? { turnsLeft: turns, gateOpens: timed.expectedOpen,
