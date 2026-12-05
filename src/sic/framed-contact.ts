@@ -13,7 +13,7 @@ import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, obse
   pixelsAt, pointKey, reserveSteps, stripUnits, type FramedReserve, type FramedRotation, type FramedTransport, type ManagedFramedPlan } from './managed-framed-access.ts';
 import { chooseCycleStep, cycleSubject, learnCycleGauge, observeCycleStep, readCycleLayout, readCycleReserve, readCycleSymbol,
   type CycleGauge, type CycleKnowledge, type CycleState, type CycleStep } from './inset-cycle-route.ts';
-import { chooseCompositeCycleStep, observeCompositeCycleStep, readCompositeCycle, sampleCycleGlyph,
+import { chooseCompositeCycleStep, observeCompositeCycleStep, readCompositeCycle, readCompositeCycleDisplay, sampleCycleGlyph,
   type CompositeCycleEvidence, type CompositeCycleState, type CompositeCycleStep } from './inset-composite-route.ts';
 import { chooseOrientedCycleStep, hasOrientation, observeOrientedCycleStep, orientedGlyph, readOrientedCycle,
   type OrientedCycleState, type OrientedGlyph } from './inset-oriented-cycle.ts';
@@ -21,7 +21,7 @@ import { carriedBandInks, chooseGlyphRoute, observeGlyphRoute, readGlyph, readGl
   type Glyph, type GlyphRouteMemory, type GlyphRouteState, type GlyphRouteStep } from './managed-glyph-access.ts';
 import { chooseGlyphWorkshopStep, observeGlyphWorkshop, readGlyphWorkshop,
   type GlyphWorkshopState, type GlyphWorkshopStep } from './managed-glyph-workshop.ts';
-import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphPrediction, observeFogGlyphStep, readFogGlyphRoute,
+import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
   type FogGlyphCarry, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 
@@ -135,6 +135,35 @@ function orientedExitEvidence(local: OrientedCycleState, step: CompositeCycleSte
   const bounds = encloseReturnRegions(footprint(at, layout.pitch), [footprint(request.at, layout.pitch), display]);
   return { events: [], resolutionCompletion: { frameIndex: null, bounds },
     reviewEvidence: 'The board at submission shows the display and the exit with matching shape, color and orientation.' };
+}
+
+function compositeExitEvidence(local: CompositeCycleState, step: CompositeCycleStep, first: NativeRows, frames: readonly NativeRows[]) {
+  if (step.purpose !== 'exit') return undefined;
+  if (hasOrientation(local)) return orientedExitEvidence(local, step, first, frames);
+  const { layout, at } = local;
+  if (pointKey(step.step) !== pointKey(layout.exit)) return undefined;
+  const { point: origin, side, scale } = layout.display;
+  const display = footprint(origin, side * scale);
+  const witness = observedGlyphArrival(layout.exit, at, layout.pitch, layout.body, display, first, frames, rows => {
+    const glyph = readCompositeCycleDisplay(rows, layout);
+    return glyph?.mask === layout.wanted.mask && glyph.ink === layout.wanted.ink;
+  });
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The winning animation shows the piece at the exit while the display matches its measured shape and color.' };
+  return undefined;
+}
+
+function fogExitEvidence(local: FogGlyphRoute, step: FogGlyphStep, first: NativeRows, frames: readonly NativeRows[]) {
+  const { carry, target, at } = local;
+  if (!target || pointKey(target.at) !== pointKey(step.to)) return undefined;
+  const { memory: { pitch, actor }, display } = carry;
+  const witness = observedGlyphArrival(target.at, at, pitch, actor, display.box, first, frames, rows => {
+    const glyph = readFogDisplay(rows, carry, local.hiddenInk);
+    return glyph?.mask === target.glyph.mask && glyph.ink === target.glyph.ink && glyph.turn === target.glyph.turn;
+  });
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The winning animation shows the piece at the exit found on the partial map, with the matching motif on the display.' };
+  return undefined;
 }
 
 function sameLanding(first: NativeRows, second: NativeRows, { at, pitch, floor, colors }: Body, landing: NativePoint,
@@ -660,10 +689,11 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         local: index > 0 && cycle ? cycle : proposal.cycle.local, step: cycleLeg(proposal.cycle.step, index) } };
       if (after.levels_completed > before.levels_completed) {
         if (proposal.fogGlyph) {
-          const { local } = proposal.fogGlyph;
+          const { local, step } = proposal.fogGlyph;
           fogCarry = { epoch: after.level_epoch, knowledge: { ...local.carry, shapes: local.shapes, colors: local.colors,
             memory: { ...local.carry.memory, epoch: before.level_epoch, evidence: after.observation_ref } } };
-          return { events: [], reviewEvidence: 'The matching motif opened the exit retained on the partial map.' };
+          return fogExitEvidence(local, step, first, frames) ?? { events: [], ...(step.need === 'exit'
+            ? { reviewEvidence: 'The final action followed the route to the exit on the partial map. The visible return leaves the arrival unverified.' } : {}) };
         }
         if (proposal.glyphWorkshop) {
           const { local, step } = proposal.glyphWorkshop;
@@ -687,6 +717,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             reviewEvidence: 'The winning animation shows the piece at the final frame with the matching displayed motif.' };
           return { events: [], reviewEvidence: 'All observed exit frames accepted their matching motifs.' };
         }
+        const compositeEvidence = proposal.composite
+          ? compositeExitEvidence(proposal.composite.local, proposal.composite.step, first, frames) : undefined;
         const transitions = proposal.composite?.local.transitions;
         if (proposal.composite && transitions) {
           const { local } = proposal.composite;
@@ -699,8 +731,9 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             if (knowledge) fogCarry = { epoch: after.level_epoch, knowledge };
           }
           const step = proposal.composite.step;
+          if (compositeEvidence) return compositeEvidence;
           if (hasOrientation(local) && step.purpose === 'exit') {
-            return orientedExitEvidence(local, step, first, frames) ?? { events: [],
+            return { events: [],
               reviewEvidence: 'The final action followed a route to an exit for the matching shape, color and orientation. The board transition leaves the arrival unverified.' };
           }
           return { events: [] };
@@ -737,8 +770,9 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           }
           transfer = { epoch: before.level_epoch, rotation, confirmedMoves: state.confirmedMoves, victory: after.observation_ref };
           meter.observe(after.level_epoch, after.observation_ref, second);
-          return { events: [], reviewEvidence: 'The exit was reached after alignment. Retain the selective rotation for the next layout.' };
+          return compositeEvidence ?? { events: [], reviewEvidence: 'The exit was reached after alignment. Retain the selective rotation for the next layout.' };
         }
+        if (compositeEvidence && (after.level_epoch !== before.level_epoch || after.state !== before.state)) return compositeEvidence;
         const step = proposal.cycle?.step;
         if (learned && step?.purpose === 'exit' && pointKey(step.step) === pointKey(learned.layout.exit)
           && (after.level_epoch !== before.level_epoch || after.state !== before.state)) {
