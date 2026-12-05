@@ -1,9 +1,11 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { placeCascadePeers, planCascadeSetup, planParallelCascadeSetup } from './cascade-setup.ts';
 import type { CascadePeer, CascadePreparation, CascadeTile } from './cascade-setup.ts';
 
@@ -360,7 +362,7 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         : transfer ? 'cursor_focus_transferred' : 'cursor_landing_confirmed'
         : proposal.launch ? 'cascade_stalled_or_reset' : proposal.selectFocus ? 'focus_change_unconfirmed' : 'cursor_did_not_reach_predicted_cell' };
     },
-    record(before, after, _action, first, second, proposal, index) {
+    record(before, after, _action, first, second, proposal, index, frames) {
       if (after.levels_completed > before.levels_completed && proposal.local.layout.roles) {
         const { layout } = proposal.local;
         const priorMark = knowledge?.epoch === before.level_epoch - 1 ? knowledge.blockerMark : undefined;
@@ -370,9 +372,14 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
           ? (blockerMark === undefined ? undefined : before.observation_ref) : knowledge?.blockerRef;
         knowledge = { roles: layout.roles!, epoch: before.level_epoch, blockerMark, blockerRef,
           evidence: [before.observation_ref, after.observation_ref] };
-        return { events: [], reviewEvidence: layout.targets
-          ? 'The cascade fulfilled the combined target requirement and advanced the level.'
-          : 'The observed cascade reached the target and advanced the level.' };
+        const targets = layout.targets ?? [layout.target], roles = layout.roles!;
+        const beforeTargets = targets.map(at => cascadeTargetState(first, at, roles));
+        const witness = proposal.launch && beforeTargets.includes('standing') ? observedCompletionFrame(frames,
+          encloseReturnRegions(square(layout.junction), targets.map(square)), frame =>
+            targets.every(at => cascadeTargetState(frame, at, roles) === 'activated')) : undefined;
+        return { events: [], ...(witness ? { resolutionCompletion: witness,
+          reviewEvidence: targets.length === 1 ? 'The winning animation shows the standing target changing to its activated state.'
+            : `The winning animation shows all ${targets.length} target pieces in their activated state.` } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local, { launch } = proposal;

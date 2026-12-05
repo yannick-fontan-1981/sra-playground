@@ -1,8 +1,10 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { markerDisplacement, singleChangedPoint } from './observed-click-regions.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseSharedColorMove, measureSharedColorPanes, observeSharedColorMove, type SharedColorPanes } from './shared-color-panes.ts';
 
 export const layeredFitId = 'sic_layered_fit';
@@ -28,6 +30,18 @@ const height = ([, t, , b]: NativeBox) => b - t + 1;
 const inside = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => x >= l && y >= t && x <= r && y <= b;
 const mid = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const inset = ([l, t, r, b]: NativeBox): NativeBox => [l + 1, t + 1, r - 1, b - 1];
+
+function matchesReference(rows: NativeRows, first: NativeRows, { canvas, reference }: Scene): boolean {
+  if (width(canvas) !== width(reference) || height(canvas) !== height(reference)) return false;
+  for (let y = 0; y < height(canvas); y++) {
+    for (let x = 0; x < width(canvas); x++) {
+      const ink = first[reference[1] + y]?.[reference[0] + x];
+      if (ink === undefined || rows[reference[1] + y]?.[reference[0] + x] !== ink
+        || rows[canvas[1] + y]?.[canvas[0] + x] !== ink) return false;
+    }
+  }
+  return true;
+}
 
 function colorsIn(rows: NativeRows, region: NativeBox): Map<number, NativePoint[]> {
   const map = new Map<number, NativePoint[]>();
@@ -433,17 +447,19 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
           : proposal.stage === 'measure' ? 'translation_and_candidate_shape_confirmed' : 'observed_transform_changed_layer',
         ...(next.index > proposal.local.index ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
     },
-    record(before, after, _action, first, second, proposal) {
+    record(before, after, _action, first, second, proposal, _index, frames) {
       if (after.levels_completed > before.levels_completed) {
-        const { panes, mixed, composite } = proposal.local.scene;
+        const { scene } = proposal.local, { panes, mixed, composite } = scene;
         const step = composite?.step ?? proposal.local.motionStep;
         const blends = composite?.possibilities[0]?.filter(blend => composite.possibilities.every(choice => choice.some(candidate =>
           candidate.color === blend.color && candidate.layers.length === blend.layers.length
           && blend.layers.every(layer => candidate.layers.includes(layer)))));
         relation = { colors: panes.map(pane => pane.color), mixed, learnedAt: before.level_epoch,
           evidence: [before.observation_ref, after.observation_ref], ...(step ? { motionStep: step } : {}), ...(blends ? { blends } : {}) };
-        return { events: [], reviewEvidence: composite ? 'Official advancement confirmed the fit of the composed layers.'
-          : 'Official advancement confirmed the fit of the two overlapping layers.' };
+        const witness = !matchesReference(first, first, scene) ? observedCompletionFrame(frames,
+          encloseReturnRegions(scene.canvas, [scene.reference]), frame => matchesReference(frame, first, scene)) : undefined;
+        return { events: [], ...(witness ? { resolutionCompletion: witness,
+          reviewEvidence: 'The winning animation shows the assembled colors matching the reference in every cell.' } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = observeReturn(first, second, proposal);

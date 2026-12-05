@@ -4,6 +4,7 @@ import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeP
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { actionFootprint, binaryChanges, binaryEffectClass, followsBinaryEffect, readBinaryField, solveBinaryField,
   type BinaryField, type FieldChange } from './binary-field-effects.ts';
@@ -213,7 +214,24 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
       if (!pointBinding) return null;
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
-      const steps = [{ action, point_binding: pointBinding, expected_after: cell.expected }];
+      const explain = (target: Cell) => {
+        if (target.binary) {
+          const count = target.binary.changes.length;
+          return { evidence, why: target.expected === null
+            ? 'The marks identify a candidate control. Its effect is still needed to plan a repair of the field.'
+            : 'The full repair uses this control because its measured footprint contributes to the required changes.',
+          expected: `Check whether the ${count} predicted cell${count === 1 ? '' : 's'} change while the rest of the field stays unchanged.` };
+        }
+        const count = target.sourcePoints.length;
+        const mismatch = count === 1 ? 'A visible example gives a constraint that this cell violates.'
+          : `${count} example positions constrain this cell, whose current value disagrees with those constraints.`;
+        return { evidence, why: mismatch + (target.expected === null ? ' SIC still needs to measure the effect of the click.'
+          : target.intermediate ? ' A measured rewrite gives an intermediate value on the way to a match.'
+            : ' The measured rewrite leads to a value allowed by the examples.'),
+          expected: target.expected === null ? 'Measure the new cell value and check whether the other cells stay in place.'
+            : 'The selected cell should take the next measured value while the other cells stay unchanged.' };
+      };
+      const steps = [{ action, point_binding: pointBinding, expected_after: cell.expected, resolutionExplanation: explain(cell) }];
       const referencesFor = (cell: Cell) => cell.sourcePoints.flatMap(point => {
         const box = cellBox(point, field.size), observed = cellRows(rows, box);
         return observed ? [{ box, rows: observed }] : [];
@@ -234,7 +252,7 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
           const command = { action_ref: 'ACTION6', data: { x, y } };
           route.push({ cell: next, references });
           actions.push(command);
-          steps.push({ action: command, point_binding: projected, expected_after: next.expected });
+          steps.push({ action: command, point_binding: projected, expected_after: next.expected, resolutionExplanation: explain(next) });
           if (next.intermediate) break;
         }
       }
@@ -281,12 +299,22 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length
         || !fieldUnchangedOutside(proposal.field, cell.box, first, second), reason: 'compare_local_cell_return' };
     },
-    record(before, after, _command, first, second, proposal, index) {
+    record(before, after, _command, first, second, proposal, index, frames) {
       const { field } = proposal, cell = proposal.route?.[index]?.cell ?? proposal.cell;
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       if (after.levels_completed > before.levels_completed) {
         transfer = { epoch: before.level_epoch, rule: local.rule, evidence: [local.firstRef, before.observation_ref, after.observation_ref] };
-        return { events: [], reviewEvidence: 'The field matched the window constraints and advanced the level.' };
+        const [left, top, right, bottom] = field;
+        const bounds: NativeBox = [Math.max(0, left), Math.max(0, top), Math.min(first[0]!.length - 1, right), Math.min(first.length - 1, bottom)];
+        const fieldEdits = cell.binary?.changes;
+        const fieldBound = !!fieldEdits?.length && fieldEdits.every(({ box: [x, y], from, to }) => from !== to && first[y]?.[x] === from);
+        const witness = observedCompletionFrame(frames, bounds, frame => cell.binary
+          ? fieldBound && followsBinaryEffect(field, cell.binary.changes, first, frame)
+          : cell.expected !== null && cell.expected !== cell.actual && uniformValue(frame, cell.box) === cell.expected
+            && fieldUnchangedOutside(field, cell.box, first, frame));
+        return { events: [], ...(witness ? { resolutionCompletion: witness, reviewEvidence: cell.binary
+          ? 'The winning animation shows all the predicted field edits, with the other cells preserved.'
+          : 'The winning animation shows the selected cell taking the value predicted by the examples, with the other cells preserved.' } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       if (cell.binary && local.grouped) {
