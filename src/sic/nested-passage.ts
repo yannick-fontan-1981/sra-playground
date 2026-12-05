@@ -339,6 +339,14 @@ function completedPassage(proposal: Proposal, first: NativeRows, frames: readonl
     reviewEvidence: 'The winning animation draws one continuous line from the source through the aligned room openings to the exit.' };
 }
 
+function roomMovement(before: Position, move: Move) {
+  const selection = move.position.selected;
+  const [dx, dy] = sub(move.position.rooms[selection]!, before.rooms[selection]!);
+  if (dx) return dx < 0 ? 'left' : 'right';
+  if (dy) return dy < 0 ? 'up' : 'down';
+  return null;
+}
+
 export function createSicNestedPassage(family = nestedPassageId): NativeFamily<Proposal> {
   const learns = family === learnNestedPassageId;
   let state: State | null = null;
@@ -392,13 +400,20 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const { layout, position } = local;
       const p = layout.pitch, [sx, sy] = add(layout.origin, add(position.rooms[layout.source.room]!, layout.source.point).map(v => v * p) as [number, number]);
       const [gx, gy] = add(layout.origin, layout.exit.map(v => v * p) as [number, number]);
+      const room = layout.rooms[move.position.selected]!;
+      const direction = roomMovement(position, move);
+      const placement = route?.length ? `The projected connection takes ${route.length} ${route.length === 1 ? 'command' : 'commands'} from here.`
+        : 'The search checked arrangements in order of command count until it found a continuous passage.';
+      const why = move.click ? `The route needs to move the ${room.width} × ${room.height} room separately from its enclosing room. Select it before moving its openings. ${placement}`
+        : move.input === 'ACTION5' ? 'The measured openings already give the source a continuous route to the exit. Test that connection with the rooms in place.'
+          : `This move shifts the ${room.width} × ${room.height} room${direction ? ` ${direction}` : ''} as part of the arrangement that connects the source to the exit. ${placement}`;
       return {
         status: 'proposed', kind: family, local, move, needId: need.id, attempt: positionKey(position) + '/' + positionKey(move.position),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why: situation,
+        steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why,
           expected: move.click ? 'The chosen room should become highlighted and the walls should stay in place.'
             : move.input === 'ACTION5' ? 'Check whether a path appears from the source to the exit.'
-              : 'The selected room and its contents should shift together by one cell. Check whether the openings now connect.' },
+              : `The selected room and its contents should shift together by one cell${direction ? ` ${direction}` : ''}. Check the new alignment of its openings.` },
           ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: situationFacts } } : {}),
@@ -429,7 +444,10 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       state = { ...local, position: matched ? move.position : local.position, refs: matched ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: matched ? local.rejected : [...local.rejected, proposal.attempt],
         ...(local.route ? { route: matched ? local.route.slice(1) : [], routeFrame: after.frame_hash } : {}) };
-      return completion ?? { events: [] };
+      const direction = matched ? roomMovement(local.position, move) : null;
+      return completion ?? { events: [], ...(direction ? {
+        reviewEvidence: `The selected room’s walls shifted one cell ${direction} and match their projected layout.`,
+      } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
