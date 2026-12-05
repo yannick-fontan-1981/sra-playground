@@ -484,6 +484,31 @@ export function coveragePullReturn(local: CoverageLearning, travel: ObservedTrav
   return matchesPullGates(series, travel, after) && coveragePushReturn(local, travel, before, after, series.steps[index]!);
 }
 
+export function describeCoveragePullRefutation(local: CoverageLearning, travel: ObservedTravel, rows: NativeRows,
+  series: CoveragePullSeries, index: number) {
+  const { grid } = travel;
+  const changedGates = series.gates.flatMap(gate => {
+    const returned = stamp(readTravelCell(rows, grid, at(gate.cell)));
+    return gate.pixels !== returned ? [{ before: gate.pixels, returned }] : [];
+  });
+  const latch = local.pressureLatch;
+  const opened = latch && changedGates.some(({ before, returned }) => before === latch.closed && returned === latch.open);
+  const closed = latch && changedGates.some(({ before, returned }) => before === latch.open && returned === latch.closed);
+  const stop = 'SIC stops the prepared route to check the new board.';
+  if (opened && !closed) return `A barrier opened where the plan expected it to stay fixed. ${stop}`;
+  if (closed && !opened) return `A barrier closed where the plan expected it to stay fixed. ${stop}`;
+  if (changedGates.length) return `The appearance of ${changedGates.length === 1 ? 'a barrier changed' : `${changedGates.length} barriers changed`} during a segment that expected fixed barriers. ${stop}`;
+  const board = readTravelGrid(rows, grid), forecast = series.steps[index]!.after;
+  if (board.pieces.length !== 1 || board.pieces[0] !== forecast.actor) {
+    return `SIC could not identify the controlled piece at the predicted landing. ${stop}`;
+  }
+  if (!local.body) return `The movable piece pattern still needs confirmation. ${stop}`;
+  if (arrangementOf(bodiesAt(board.cells, local.body, local.layout)) !== forecast.arrangement) {
+    return `The movable pieces occupy a different arrangement from the proposed pull. ${stop}`;
+  }
+  return `The predicted pieces reached their expected positions. A change outside the predicted area interrupted the route. ${stop}`;
+}
+
 export function searchPullCoverage(actor: string, pieces: Set<string>, layout: Pick<Layout, 'marks' | 'gate' | 'exit'>,
   ground: ReadonlySet<string>, moves: readonly Move[], refusals: readonly string[], pressureBudget?: number):
   { route?: PullStep[]; exhausted: boolean } {

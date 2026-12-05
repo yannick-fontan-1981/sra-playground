@@ -30,7 +30,8 @@ import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } f
 import { repeatedInputTargets } from './repeated-input-targets.ts';
 import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, observedTravelActor, observeTravel,
   readTravelGrid, type MarkContact, type ObservedTravel } from './observed-travel-frontier.ts';
-import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn, hasObservedCoverage,
+import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn,
+  describeCoveragePullRefutation, hasObservedCoverage,
   observeCoverage, observeCoverageCompletion, observedCoverageDeadlock, rememberCoverageWin, retainCoverageAfterReset,
   type CoverageLearning, type CoverageMovementStep, type CoveragePullSeries, type CoverageTransfer, type PullStep } from './observed-coverage.ts';
 import { choosePushAccess, explainPushAccessStep, matchesPushAccess, observePushAccess, observedPushAccessStep, observePushAccessAnimation,
@@ -38,6 +39,8 @@ import { choosePushAccess, explainPushAccessStep, matchesPushAccess, observePush
   type PushAccessBinding, type PushAccessKnowledge, type PushAccessMemory, type PushAccessPlan } from './observed-push-access.ts';
 import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesPullCircuitDeadlock, witnessedPullCircuitReturn,
   type PullCircuitBinding, type PullCircuitPlan, type PullKnowledge } from './observed-pull-circuits.ts';
+import { describeCoveragePullReturn, describePullCircuitReturn, explainCoveragePullStep, explainPullCircuitStep,
+  observePullCircuitCompletion, observePullCircuitInteraction } from './pull-circuit-explanation.ts';
 import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, fieldResourceRestored, observeFieldCarry, observeFieldConsumption,
   planFieldCarry, planFieldRecoveryProbe, type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption, type FieldResourceLoss } from './observed-field-carry.ts';
 import { assessExchange, chooseExchange, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeThreat,
@@ -860,7 +863,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     const target = pushAccessBox(plan.field.goal, pullKnowledge.grid.pitch);
     const actions = plan.steps.map(step => step.action);
     const pressure = plan.field.gates.some(gate => 'pattern' in gate);
-    const label = plan.route ? 'Release the matched control, align the crates and trigger the press to open the exit'
+    const label = plan.route ? 'Release the matched control, position the movable pieces and trigger the press to open the exit'
       : plan.revelation ? 'Reveal the direction of the occupied gate with a guarded pull or displacement'
       : pressure ? 'Free the passages and hold the matched pressure controls to reach the exit'
       : 'Match the marked controls to the gates, then combine pulling and gate movement to reach the exit';
@@ -872,7 +875,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     const id = `pull-circuit:${need.id}`;
     return { status: 'proposed', kind: publicInputExplorationId, actions, pullCircuitPlan: plan,
       source: explorationKey(observation, rows), candidates: inputs.map(commandKey), needId: need.id,
-      steps: plan.steps.map(step => ({ action: step.action, expected_after: pushAccessBox(step.after.actor, pullKnowledge.grid.pitch) })),
+      steps: plan.steps.map((step, index) => ({ action: step.action, expected_after: pushAccessBox(step.after.actor, pullKnowledge.grid.pitch),
+        resolutionExplanation: explainPullCircuitStep(plan, index, evidence) })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
       compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${completion}`] }],
       sicSituationCard: { strategy: goal.kind, mode: 'solving', need: label, situation: label, target, evidence },
@@ -1355,7 +1359,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const steps = series ? series.map(step => ({ action: step.command, expected_after: step.to }))
         : walk ? walk.route.map(step => ({ action: step.command, expected_after: step.to }))
         : exchangeSeries ? exchangeSeries.steps.map(step => ({ action: { action_ref: step.command, data: {} }, expected_after: visibleCellBox(step.pose.actor) }))
-        : (pushSeries ?? pullSeries?.steps ?? contactSeries?.steps)?.map(step => ({ action: step.command, expected_after: visibleCellBox(step.after.actor) }));
+        : (pushSeries ?? pullSeries?.steps ?? contactSeries?.steps)?.map((step, index) => ({
+          action: step.command, expected_after: visibleCellBox(step.after.actor),
+          ...(pullSeries && selectedCoverage && local.travel ? {
+            resolutionExplanation: explainCoveragePullStep(pullSeries, index, selectedCoverage.marks, local.travel.grid, proof),
+          } : {}),
+        }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
       const comparisonExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
@@ -1602,9 +1611,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }
       const circuit = proposal.pullCircuitPlan;
       if (circuit) {
-        const matched = !!witnessedPullCircuitReturn(circuit, index, afterRows);
+        const witnessed = witnessedPullCircuitReturn(circuit, index, afterRows), matched = !!witnessed;
         return { matched: scored || matched, seal_prefix: scored || !matched,
-          reason: scored ? 'official_boundary' : matched ? 'pull_circuit_step_confirmed' : 'pull_circuit_prediction_refuted' };
+          reason: scored ? 'official_boundary' : matched ? 'pull_circuit_step_confirmed' : 'pull_circuit_prediction_refuted',
+          ...(!scored ? { observed: witnessed ? describePullCircuitReturn(circuit, index, witnessed)
+            : 'The return differs from the projected piece positions or barrier state. SIC stops this route and checks the returned board.' } : {}) };
       }
       const access = proposal.pushAccessPlan;
       if (access) {
@@ -1626,8 +1637,14 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const pull = proposal.coveragePullSeries;
       if (pull) {
         const matched = !!state.coverage && !!state.travel && coveragePullReturn(state.coverage, state.travel, rows, afterRows, pull, index);
+        const layout = state.coverage?.layout;
+        const observed = state.coverage && state.travel ? matched
+          ? describeCoveragePullReturn(pull.steps[index]!, layout?.marks ?? [], state.travel.grid)
+          : describeCoveragePullRefutation(state.coverage, state.travel, afterRows, pull, index)
+          : 'The current placement model could not verify the return. SIC stops this route.';
         return { matched: scored || matched, seal_prefix: scored || !matched,
           reason: scored ? 'official_boundary' : matched ? 'coverage_pull_confirmed' : 'coverage_pull_contradicted',
+          ...(!scored ? { observed } : {}),
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       if (push) {
@@ -1782,20 +1799,20 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           const pressureLatch = state.coverageTransfer?.pressureLatch;
           state.coverageTransfer = { epoch: before.level_epoch, motion: 'pull', exitPattern: circuit.field.goalPixels,
             ref: after.observation_ref, ...(pressureLatch ? { pressureLatch } : {}) };
-        } else {
-          const witnessed = witnessedPullCircuitReturn(circuit, index, afterRows);
-          if (witnessed) {
-            state.pullCircuit = witnessed;
-            if (circuit.steps[index]!.actuated && !state.pullKnowledge?.actuatorRef) {
-              state.pullKnowledge = { ...circuit.roles, actuatorRef: after.observation_ref };
-            }
-          } else {
-            state.pullCircuit = { field: circuit.field, pose: index === 0 ? circuit.start : circuit.steps[index - 1]!.after };
-            acquirePullCircuitOutcome(before, after, rows, afterRows);
-            if (!state.pullCircuitDeadlock) delete state.pullCircuit;
-            state.pullCircuitRefuted = true;
-          }
+          return { events: [], ...observePullCircuitCompletion(circuit, index, rows, frames ?? []) };
         }
+        const witnessed = witnessedPullCircuitReturn(circuit, index, afterRows);
+        if (witnessed) {
+          state.pullCircuit = witnessed;
+          if (circuit.steps[index]!.actuated && !state.pullKnowledge?.actuatorRef) {
+            state.pullKnowledge = { ...circuit.roles, actuatorRef: after.observation_ref };
+          }
+          return { events: [], ...observePullCircuitInteraction(circuit, index, witnessed, afterRows, frames ?? []) };
+        }
+        state.pullCircuit = { field: circuit.field, pose: index === 0 ? circuit.start : circuit.steps[index - 1]!.after };
+        acquirePullCircuitOutcome(before, after, rows, afterRows);
+        if (!state.pullCircuitDeadlock) delete state.pullCircuit;
+        state.pullCircuitRefuted = true;
         return { events: [] };
       }
       acquireCoverageTransfer(before, after, command, rows);
