@@ -2,6 +2,7 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { outlineBoxes, outlineSameBox, type OutlineBox } from '../logos-engine/v6-outline-geometry.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -118,6 +119,19 @@ function inspectCompanion(rows: NativeRows, local: State) {
   return { body: body?.bbox ?? null, marker, merged };
 }
 
+function outlineFillCompletion(before: NativeRows, frames: readonly NativeRows[], target: Pose) {
+  const [left, top, right, bottom] = target.box;
+  const filled = (rows: NativeRows) => {
+    for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+      if (rows[y]?.[x] !== target.color) return false;
+    }
+    return true;
+  };
+  if (filled(before)) return undefined;
+  const boundary = firstSceneChange(before, frames);
+  return observedCompletionFrame(boundary < 0 ? frames : frames.slice(0, boundary), target.box, filled);
+}
+
 const frameOpened = (rows: NativeRows, local: State) => !outlineSameBox(rows, local.frame.box, local.frame.color);
 
 function markerReached(rows: NativeRows, local: State, marker: NativeBox) {
@@ -206,7 +220,13 @@ export function createSicOutlineService(family = outlineServiceId,
       const actions = route.map(leg => leg.command);
       return { status: 'proposed', kind: family, actions, strategy, local, route, needId: need.id,
         turnMarker: strategy === 'test_marker_turn' ? companion?.marker ?? null : null,
-        steps: route.map(leg => ({ action: leg.command, expected_after: leg.landing })),
+        steps: route.map(leg => ({ action: leg.command, expected_after: leg.landing,
+          ...(strategy === 'verify_outline_contact' ? { resolutionExplanation: {
+            purpose: label,
+            why: 'The marked piece and matching outline now form one visible shape. This command previously changed the frame when the moving outline fit inside it, so SIC tests what it does at this contact.',
+            expected: 'Watch for a change at the joined shape and check whether the game advances.',
+          } } : {}),
+        })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -252,14 +272,20 @@ export function createSicOutlineService(family = outlineServiceId,
       }
       return { matched: null, seal_prefix: true, reason: 'merged_outline_did_not_score' };
     },
-    record(before, after, command, first, second, proposal, index) {
+    record(before, after, command, first, second, proposal, index, frames) {
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const { strategy } = proposal, move = proposal.route[index]!, [pitch] = size(local.actor.box);
-      if (after.levels_completed > before.levels_completed && local.opened && local.turned && local.wall !== undefined) {
+      const scored = after.levels_completed > before.levels_completed;
+      if (scored && local.opened && local.turned && local.wall !== undefined) {
         learnRoute?.({ epoch: after.level_epoch, score: after.levels_completed, actor: local.actor.color, carrier: local.target.color,
           wall: local.wall, pitch, refs: [...local.evidence, after.observation_ref] });
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const witness = scored && strategy === 'verify_outline_contact' && inspectCompanion(first, local).merged
+        ? outlineFillCompletion(first, frames, local.target) : undefined;
+      const receipt = witness ? { events: [], resolutionCompletion: witness,
+        reviewEvidence: 'The marked piece was already joined to the outline. After the command, the animation shows the entire square fill with the outline’s color.' }
+        : { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return receipt;
       const landing = move.landing;
       const moved = landing && measuredTranslation(first, second, local.actor, landing);
       const opened = local.opened || (proposal.strategy === 'test_framed_operator'
@@ -281,7 +307,7 @@ export function createSicOutlineService(family = outlineServiceId,
         turned, ...(wall === undefined ? {} : { wall }),
         lastDirection: moved ? command.action_ref : local.lastDirection,
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [] };
+      return receipt;
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

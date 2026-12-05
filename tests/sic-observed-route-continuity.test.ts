@@ -140,6 +140,28 @@ test('opening preparation respects the remaining budget and requires a completed
   assert.equal(unknown.proposal.actions.length, 1);
 });
 
+test('a scoring return selected by another family can use the current escort observation', async () => {
+  const { family, proposal, observation } = await proposed();
+  const { scene } = proposal;
+  const [left, top] = origin(scene.carrier), [right, bottom] = origin(scene.exit);
+  const first = fixture.opening[1].before.frame;
+  const arrived = structuredClone(first);
+  for (let dy = 1; dy < grid.pitch - 1; dy++) for (let dx = 1; dx < grid.pitch - 1; dx++) {
+    arrived[top! + dy][left! + dx] = grid.inset;
+    arrived[bottom! + dy][right! + dx] = roles.carrier;
+  }
+  const scored = { ...observation, levels_completed: observation.levels_completed + 1 };
+  const state = structuredClone(family.state!());
+  const proof = family.reviewCompletion(observation, scored, first, [first, arrived]);
+  assert.ok(proof);
+  assert.equal(proof.resolutionCompletion.frameIndex, 1);
+  assert.match(proof.reviewEvidence, /inside the matching outline/);
+  assert.equal(family.reviewCompletion(observation, scored, first, [first]), undefined);
+  assert.equal(family.reviewCompletion(observation, observation, first, [arrived]), undefined);
+  assert.equal(family.reviewCompletion({ ...observation, observation_ref: 'different-return' }, scored, first, [arrived]), undefined);
+  assert.deepEqual(family.state!(), state);
+});
+
 for (const condition of ['moved-carrier', 'new-cue', 'removed-wall', 'ambiguous-actor', 'wrong-actor', 'rival-cue'] as const)
   test('opening preparation closes when its public premise changes: ' + condition, async () => {
     const { family, proposal, observation } = await proposed(), state = structuredClone(family.state!());

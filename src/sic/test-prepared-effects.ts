@@ -49,7 +49,24 @@ import { freshCapabilities } from './derive-capabilities.ts';
 import { newSpatialMemory } from './spatial-access.ts';
 import {newFrontierMemory} from './experimental-frontier.ts';
 import { newProjectionMemory } from './projected-affordances.ts';
+import type { RouteCompletionReview } from './observed-route-intervention.ts';
 type Offer = NativeProposal & { experiment: Experiment; walkingSeries?:BoundWalkingStep[]; spatialSeries?:SpatialStep[] };
+function contactGoalExplanation(experiment: Experiment, index: number) {
+  const trial = experiment.contactProject;
+  if (!trial || trial.project.purpose !== 'reach_goal') return undefined;
+  const step = trial.project.steps[index];
+  if (!step) return undefined;
+  const firstPush = trial.project.steps.slice(index + 1).find(candidate => candidate.role && !candidate.passenger && !candidate.boundary);
+  if (step.role || !firstPush) return undefined;
+  const returning = trial.project.site === step.from;
+  return {
+    purpose: returning ? 'Approach the movable piece before returning to the witnessed contact' : 'Approach the stance needed to push the movable piece',
+    why: (trial.priorContact ? 'An earlier level completed after a contact that SIC is trying to reproduce here. ' : '')
+      + (returning ? 'The projected route leaves this square to get into position for a push, then returns to this square.'
+        : 'The next push on the projected route requires approaching the movable piece from the correct side.'),
+    expected: 'Check that the controlled piece reaches its next square and the object to be pushed stays in place for this step.',
+  };
+}
 function preparedExplanation(experiment: Experiment) {
   const tested = observedCommandLabel(experiment.b), preparation = observedCommandLabel(experiment.a);
   if (tested && preparation) {
@@ -229,7 +246,8 @@ const labels: Record<Experiment['phase'], string> = {
 };
 import {completionContacts} from './terminal-contact.ts';
 import {exposedUnderParts} from './controlled-parts.ts';
-export function createPreparedEffects(informationPreference?:InformationPreference,limits?:{maxDepth:number;maxNodes:number}): NativeFamily<Offer> {
+export function createPreparedEffects(informationPreference?: InformationPreference, limits?: { maxDepth: number; maxNodes: number },
+  reviewRouteCompletion?: RouteCompletionReview): NativeFamily<Offer> {
   const comparePreparations=informationPreference?.mode==='active' &&
     informationPriority({strategy:'motion_contrast',distinctOutcomes:2},informationPreference)>0;
   const recallMotions=comparePreparations && informationPreference?.strategy==='bind_earlier_motions_to_registered_subjects';
@@ -648,11 +666,11 @@ export function createPreparedEffects(informationPreference?:InformationPreferen
         ...(experiment.frontier ? { reachable_experiment: experiment.frontier } : {}),
         ...(experiment.condition ? { conditional_placement: experiment.condition } : {}),
         ...(capability ? { capability_equation: capability } : {}),
-        steps: series ? series.map(step => ({ action: step.command, expected_after: step.to, resolutionExplanation: {
+        steps: series ? series.map((step, index) => ({ action: step.command, expected_after: step.to, resolutionExplanation: contactGoalExplanation(experiment, index) ?? {
           why: 'This known movement brings the piece closer to the position required for the planned experiment.',
           expected: 'The piece should reach the next square while the experiment’s other conditions stay in place.',
         } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
-          resolutionExplanation: preparedExplanation(experiment) ?? null }],
+          resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment) ?? null }],
         binding: { observation_ref: ref, level_epoch: o.level_epoch },
         sicSituationCard: {
           strategy: phase,
@@ -723,12 +741,16 @@ export function createPreparedEffects(informationPreference?:InformationPreferen
     observePublicOutcome(b, a, c, r, n) {
       acquire(b, a, c, r, n);
     },
-    record(b, a, c, r, n, p, index) {
+    record(b, a, c, r, n, p, index, frames) {
       const trial=p.walkingSeries||p.spatialSeries?preparedExperimentAt(p.experiment,index,b):p.experiment;
       const outcome = acquire(b, a, c, r, n, trial);
       const proof = m.contactFrontier?.deadlock;
       const finding = outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined;
+      const route = trial.contactProject?.project;
+      const completion = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
       return {
+        ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
+          + (route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') } : {}),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
