@@ -2,6 +2,9 @@ import { measure } from '../logos-engine/v6-topological-recolor-geometry.ts';
 import { isJsonObject } from '../logos-engine/canonical.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { checkExampleWorkflow, matchExampleModule, matchExampleOperations, matchExampleWorkflow } from './legend-recolor-card.ts';
@@ -54,6 +57,14 @@ function preservesPigmentContext(scene: Scene, first: NativeRows, second: Native
     if (first[y]?.[x] !== second[y]?.[x]) return false;
   }
   return scene.wells.every(well => well.cells.every(point => at(second, point) === well.value));
+}
+
+function observedLegendCompletion({ local: { scene }, body, selecting }: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
+  if (selecting || body.cells.every(point => at(first, point) === body.target)) return;
+  const bounds = encloseReturnRegions(scene.field, [scene.legend]);
+  return observedCompletionFrame(frames, bounds, frame =>
+    scene.bodies.every(region => region.cells.every(point => at(frame, point) === region.target))
+    && preservesPigmentContext(scene, first, frame));
 }
 
 export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<Proposal> {
@@ -122,10 +133,20 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
         needsColor: { value: selecting, evidence }, ready: { value: !selecting, evidence },
       }, planners: { acquire_legend_pigment: () => command, apply_legend_pigment: () => command } }).entries;
       const label = legendRecolorStrategies[strategy], parent = 'G_official_completion';
+      const spaces = body.pocket_count === 1 ? 'one enclosed space' : `${body.pocket_count} enclosed spaces`;
       const topology = body.relation_kind === 'pocket' ? 'The corresponding example shows a single color inside its pockets.'
         : body.relation_kind === 'surround' ? 'The surrounding regions of the example and the field correspond.'
-        : body.partial_topology ? `${body.pocket_count} closed pockets are visible. The contour meets the field edge.`
-          : `The region has ${body.pocket_count} enclosed pockets.`;
+        : body.partial_topology ? `The visible outline meets the edge of the field and has ${spaces}.`
+          : `The region and its example both have ${spaces}.`;
+      const pigment = colorName(body.target, observation.palette ?? []);
+      const remainingRegions = unfinished.length === 1 ? 'This is the last region still needing its example color.'
+        : `${unfinished.length} regions still need their example colors.`;
+      const explanation = {
+        why: selecting ? `${topology} The example uses ${pigment} here, so select that swatch before painting.`
+          : `${topology} The selected ${pigment} matches that example. ${remainingRegions}`,
+        expected: selecting ? `Check whether the ${pigment} swatch gains the selection border while the field stays in place.`
+          : `Check whether the region takes on ${pigment} while regions assigned a different color keep their appearance.`,
+      };
       const layout = scene.reduced_examples ? 'The smaller matching examples mark the legend. ' : '';
       const goal = { kind: 'match_visible_legend_colors', scope: ref.split(':revision:', 1)[0]!, subjects: ['legend_and_regions'],
         parentObjective: parent, satisfactionContract: 'observe_official_progress_after_matching_regions' };
@@ -133,7 +154,7 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       const id = `legend-recolor:${need.id}`, actions = [command];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
       return { status: 'proposed', kind: family, actions, local, body, selecting, needId: need.id,
-        steps: [{ action: command, expected_after: null, point_binding: binding }],
+        steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: explanation }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(srcDecision ? { sicSrcDecision: srcDecision } : {}),
         sicSituationCard: { strategy, need: 'Give each region the color of its matching example',
@@ -160,7 +181,13 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       return { matched, seal_prefix: true, reason: matched ? 'legend_color_effect_observed' : 'legend_color_effect_contradicted',
         ...(checked ? { src_check: { workflow: checked.receipt.workflow, hash: checked.receipt.src_hash, ...facts } } : {}) };
     },
-    record(before, after, _command, first, second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, animation) {
+      if (after.levels_completed > before.levels_completed) {
+        const witness = observedLegendCompletion(proposal, first, animation ?? []);
+        return witness ? { events: [], resolutionCompletion: witness,
+          reviewEvidence: 'A frame of the winning animation shows every measured region in its matching example color. The legend still has the same examples.' }
+          : { events: [] };
+      }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { local, body, selecting } = proposal;
       const matched = lastVerified?.ref === after.observation_ref ? lastVerified.matched : returned(proposal, first, second);
@@ -169,7 +196,10 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
       if (matched && selecting && preservesPigmentContext(local.scene, first, second)) state.selectionRef = after.observation_ref;
       else delete state.selectionRef;
-      return { events: [] };
+      const pigment = colorName(body.target, before.palette ?? []);
+      return { events: [], ...(matched ? { reviewEvidence: selecting
+        ? `The ${pigment} swatch had the selection border after the click and the field stayed in place.`
+        : `The selected region took on ${pigment}. Any other recolored region was assigned the same color.` } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
