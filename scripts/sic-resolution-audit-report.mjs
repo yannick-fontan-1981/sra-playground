@@ -31,6 +31,15 @@ const ratio = (number, count) => count ? number / count : null;
 const normalize = text => text?.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() ?? '';
 const distinct = (why, title) => Boolean(normalize(why) && normalize(why) !== normalize(title));
 const causes = /\b(?:because|evidence|earlier|suggest|reference|observed|shown|showed|only|needs?|keeps?|compare|permits?|allows?|reachable|before|after|leave|opens?|would|predicted|if|blocked|shorter|closer|required|first in a sequence)\b/i;
+const explicitChoice = /\b(?:can distinguish|tests? whether|fewest|nearest|least visible exposure|(?:model|projection) predicts|(?:uses|needs) (?:it|this piece) to (?:move|reach|open|prepare|test)|so it can|to enable|enables|at the cost of)\b/i;
+const routeProgressOnly = /^the route toward [^.]+ has \d+ moves? left in this leg\. the route (?:leaves the other parts in place|allows room for both the carrier and its part)\.$/i;
+function rationaleQuality(row) {
+  if (!distinct(row.why, row.title)) return 0;
+  const clue = !routeProgressOnly.test(row.why) && (causes.test(row.why) || explicitChoice.test(row.why));
+  if (!clue) return .45;
+  return row.prior.length && row.evidence ? 1 : .8;
+}
+
 const vague = /^(?:the (?:settled board|native check|game increased|game recorded another|game returned)|a command return was recorded|part of the board changed|this action has no comparable)/i;
 const roles = /\b(?:crate|water|mirror|door|gate|button|pressure plate|platform|enemy|key|furnace|carrier|switch|teleport)\b/i;
 const opaque = /\b(?:[a-z]+_[a-z_]+|(?:OP|ACTION|P)\d+|observation_ref|native check matched)\b/i;
@@ -40,7 +49,7 @@ const vagueTarget = /^(?:(?:measure|test|probe|check) (?:a |an |the )?(?:input|d
 
 const criteria = {
   objective: 'Objectif concret et identifié dans la scène',
-  rationale: 'Raison du choix, distincte du titre de l’action',
+  rationale: 'Indices d’une raison du choix, distincte du titre de l’action',
   evidence: 'Lien visible vers une preuve pertinente',
   test: 'Effet attendu et retour expliqué',
   continuity: 'Lien entre étapes, changements de plan et fin',
@@ -54,7 +63,8 @@ const issues = {
   missingPlan: 'Décision exécutée dont le plan est absent de la projection',
   hiddenNative: 'Question ou motif natif présent, justification absente du résumé',
   missingNative: 'Justification absente du résumé et des champs natifs collectés',
-  restatedAction: 'Raison faible, répétition du titre ou lien causal implicite',
+  restatedAction: 'Motif qui répète le titre de l’action',
+  selectionReview: 'Lien entre le choix et son objectif à relire',
   implicitEvidence: 'Référence à un retour antérieur côté moteur, preuve difficile à retrouver dans le résumé',
   vagueReturn: 'Retour décrit par un statut, des pixels ou une validation générique',
   untranslatedReturn: 'Retour natif absent ou sans verdict lors d’une action intermédiaire',
@@ -97,7 +107,8 @@ function rate(level) {
   for (const row of use) {
     if (!row.plan && !row.nativeQuestion && !row.wanted) issue('missingPlan', row);
     if (!row.why) issue(row.nativeQuestion || row.prior.length || (row.wanted && !/^G_/i.test(row.wanted)) ? 'hiddenNative' : 'missingNative', row);
-    else if (!distinct(row.why, row.title) || !causes.test(row.why)) issue('restatedAction', row);
+    else if (!distinct(row.why, row.title)) issue('restatedAction', row);
+    else if (rationaleQuality(row) < .8) issue('selectionReview', row);
     if (row.prior.length && !row.evidence && !row.proof && !/\b(?:action|source|prior|evidence)\b/i.test(row.why ?? '')) issue('implicitEvidence', row);
     if (vague.test(row.result ?? '')) issue('vagueReturn', row);
     if (opaque.test([row.title, row.result].join(' '))) issue('opaque', row);
@@ -139,7 +150,7 @@ function rate(level) {
   };
   const ranked = use.filter(row => distinct(row.why, row.title));
   const objective = onFive(mean(use.map(objectiveClarity)));
-  const rationale = onFive(mean(use.map(row => distinct(row.why, row.title) ? causes.test(row.why) ? 1 : .45 : 0)));
+  const rationale = onFive(mean(use.map(rationaleQuality)));
   const evidence = onFive(mean(use.map(row => row.evidence || row.prior.length && /\b(?:action|source|evidence)\b/i.test(row.why ?? '') ? 1
     : row.proof && row.why ? .8 : row.proof ? .5 : row.prior.length ? .25 : 0)));
   const test = onFive(mean(use.map(row => row.matched !== null && row.result && !vague.test(row.result) ? 1
@@ -248,6 +259,7 @@ const md = [
   '',
   'La note de fin vaut 5 pour l’effet attendu visible, 3 pour une réaction partielle ou l’état observé à la dernière commande, 1 pour une prévision explicite encore à vérifier et 0 pour un verdict ou une affirmation sans preuve associée. Une image de l’effet attendu ne suffit pas à établir une règle de victoire universelle.',
   'Les observations de fin, les images associées et les prévisions sont listées dans [preuves-de-fin.csv](preuves-de-fin.csv).',
+  'La note de justification distingue le titre répété, un motif à relire, un lien explicite et un lien également rattaché à un retour antérieur. Les signalements orientent la lecture humaine des exemples.',
   '',
   'Sur ' + summary.projectedActions + ' actions projetées : ' + summary.publicPlans + ' plans retenus, ' + summary.statedReasons
     + ' raisons affichées et ' + summary.checkedReturns + ' retours vérifiés dans la synthèse.',

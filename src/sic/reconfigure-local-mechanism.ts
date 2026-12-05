@@ -587,10 +587,9 @@ export function finishMechanism(
     actual = named(a, next, t.plan);
   const won = a.levels_completed > b.levels_completed || a.state === 'WIN',
     live = b.state === a.state && a.level_epoch === b.level_epoch;
+  const premise = live && atCurrent(step, before, t.plan.pitch) && op === step.op;
   const matched = !!(
-    live &&
-    atCurrent(step, before, t.plan.pitch) &&
-    op === step.op &&
+    premise &&
     actual.actor &&
     cellMatches(actual.actor, step.to, t.plan.pitch) &&
     (step.stage === 'read' ||
@@ -627,5 +626,5 @@ export function finishMechanism(
   if (matched && !won && step.stage === 'read' && t.plan.otherSurface && actual.actor)
     state.foreignArrival = { actor: t.plan.p, at: actual.actor, revision: a.revision };
   state.active = matched && !won && t.index + 1 < t.plan.steps.length ? { ...t, index: t.index + 1 } : null;
-  return { trial: t, stage: step.stage, matched, won, actual, continued: !!state.active };
+  return { trial: t, stage: step.stage, premise, matched, won, before, actual, continued: !!state.active };
 }
