@@ -2,7 +2,7 @@ import { measureCompletionBars } from '../src/sic/completion-evidence.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { DirectionalReturn } from '../src/sic/directional-return.ts';
-import { readNativeResolution } from '../src/sic/native-resolution.ts';
+import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
@@ -46,6 +46,49 @@ test('summary keeps separate decisions with the same finding and keeps completed
   assert.equal(pending?.completedAt, undefined);
   history.observe({ sessionId: 'restart', level: 1, sequence: 1, command: 2, completed: false });
   assert.deepEqual(history.within('trial'), []);
+});
+
+test('a sealed prefix supplies earlier observations without moving them to the winning command', () => {
+  const history = new ResolutionHistory();
+  const seal = { kind: 'sealed_prefix', through_action: 5, acquired_actions: 4, recorded_returns: [
+    { action: 2, before: 'trial:epoch:1:revision:3:frame:a', after: 'trial:epoch:1:revision:4:frame:b',
+      effect: 'The red mark stayed visible.' },
+    { action: 3, before: 'other:epoch:1:revision:4:frame:b', after: 'trial:epoch:1:revision:5:frame:c',
+      effect: 'A stale observation should never appear.' },
+    { action: 4, before: 'trial:epoch:1:revision:5:frame:c', after: 'trial:epoch:1:revision:6:frame:d',
+      effect: 'internal_owner_tag' },
+    { action: 5, before: 'trial:epoch:1:revision:6:frame:d', after: 'trial:epoch:2:revision:7:frame:e',
+      effect: 'The moving piece landed on the marked platform.' },
+  ] };
+  for (let sequence = 2; sequence <= 5; sequence++) {
+    history.observe({ sessionId: 'trial', level: 1, sequence, command: 4, completed: sequence === 5 });
+  }
+  history.capture({ ...receipt(2, 1, 'projection_refuted', false),
+    nativeCheck: { family: 'fixture', reason: 'projection_refuted', matched: false, observed: 'The red mark stayed visible' },
+  }, null);
+  const input = { sessionId: 'trial', sequence: 5, trace: [seal] };
+  assert.deepEqual(readRecordedResolutionReturns({ ...input, sequence: 4 }), []);
+  assert.deepEqual(readRecordedResolutionReturns({ ...input, trace: [seal, { kind: 'sealed_prefix' }] }), []);
+  history.recordEffects('trial', readRecordedResolutionReturns(input));
+  history.capture(receipt(5, 1, 'official_boundary'), null);
+  const [level] = history.within('trial');
+  assert.equal(level?.completedAt, 5);
+  assert.equal(level?.contradictions, 1);
+  assert.equal(level?.timeline[0]?.result, 'The red mark stayed visible.');
+  assert.equal(level?.timeline[0]?.check?.matched, false);
+  assert.equal(level?.timeline[1]?.recordedEffect, undefined);
+  assert.equal(level?.timeline[2]?.recordedEffect, undefined);
+  assert.equal(level?.timeline[3]?.result, 'The moving piece landed on the marked platform. The game recorded another completed level.');
+});
+
+test('the action number identifies a native return after a recovery has advanced the observation revision', () => {
+  const result = readNativeResolution({ sessionId: 'trial', sequence: 5, level: 2, lastDecision: 'fixture',
+    proposal: null, phase: 'acquired', trace: [
+      { kind: 'actual_outcome', action: 5, observation_ref: 'trial:epoch:2:revision:8:frame:board',
+        family: 'fixture', matched: true, reason: 'walk_confirmed' },
+    ] });
+  assert.equal(result?.outcome?.reason, 'walk_confirmed');
+  assert.equal(result?.history.at(-1)?.sequence, 5);
 });
 
 test('summary attributes physical Undo and Reset to the action that consumed the reserved material', () => {
