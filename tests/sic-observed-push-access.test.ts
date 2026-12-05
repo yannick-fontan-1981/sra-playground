@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { NativeCommand, NativeRows } from '../src/logos-engine/v6-native-types.ts';
-import { observeCoverage, rememberCoverageWin, type CoverageLearning, type CoverageTransfer } from '../src/sic/observed-coverage.ts';
-import { choosePushAccess, matchesPushAccess, observePushAccess, pushAccessBindingAfter, rebindPushAccess, rememberPushAccess,
+import { observeCoverage, observeCoverageCompletion, rememberCoverageWin, type CoverageLearning, type CoverageTransfer } from '../src/sic/observed-coverage.ts';
+import { choosePushAccess, explainPushAccessStep, matchesPushAccess, observePushAccess, observePushAccessCompletion,
+  pushAccessBindingAfter, rebindPushAccess, rememberPushAccess,
   type PushAccessBinding, type PushAccessKnowledge } from '../src/sic/observed-push-access.ts';
 import { observeTravel, readTravelGrid, type ObservedTravel } from '../src/sic/observed-travel-frontier.ts';
 import { createGameDispatcher } from '../src/runtime/native-game-dispatcher.ts';
@@ -64,6 +65,9 @@ for (const mirrored of [false, true]) {
     assert.equal(first.blocked.blockedBy.action_ref, 'ACTION4');
     assert.ok(first.steps.length > 1);
     assert.equal(first.steps.at(-1)?.pushed, true);
+    const explanation = explainPushAccessStep(first, 0);
+    assert.match(explanation.why, /Right from another stance would leave a piece in a narrow passage/);
+    assert.ok(explanation.why.length <= 320);
     assert.ok(matchesPushAccess(knowledge, travel, observed(board.frame), first, first.start));
     assert.equal(matchesPushAccess(knowledge, travel, observed(board.frame), first, first.steps[0]!.after), false);
     assert.equal(choosePushAccess(knowledge, transfer, travel, observed(board.frame), inputs, 1), undefined);
@@ -72,9 +76,16 @@ for (const mirrored of [false, true]) {
       const plan = choosePushAccess(knowledge, transfer, travel, observed(board.frame), inputs, 120 - actions,
         { field: first.field, supports: [] });
       assert.ok(plan);
-      for (const step of plan.steps) {
+      for (const [index, step] of plan.steps.entries()) {
+        const before = observed(board.frame), roles = knowledge, controls = travel;
         await act(step.command);
         if (board.level === 2) assert.ok(knowledge && travel && matchesPushAccess(knowledge, travel, observed(board.frame), plan, step.after));
+        else {
+          assert.ok(roles && controls);
+          const completion = observePushAccessCompletion(plan, index, roles, controls, before, board.frames.map(observed));
+          assert.ok(completion?.resolutionCompletion);
+          assert.equal(observePushAccessCompletion(plan, index, roles, controls, before, [before]), undefined);
+        }
       }
     }
     assert.equal(board.levelsCompleted, 1);
@@ -101,6 +112,9 @@ for (const { name, levels, observe } of supportVariants) test(`support planning 
     board = await game.dispatch({ type: 'action', actionId });
     if (board.levelsCompleted > 0) {
       transfer = rememberCoverageWin(coverage, travel, before, command, 1, ref);
+      const completion = observeCoverageCompletion(coverage, travel, command, before, board.frames.map(observe));
+      assert.ok(completion?.resolutionCompletion);
+      assert.equal(observeCoverageCompletion(coverage, travel, command, before, [before]), undefined);
       witnessRows = before;
       break;
     }
