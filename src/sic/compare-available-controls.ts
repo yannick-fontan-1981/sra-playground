@@ -1,7 +1,10 @@
 import { digest } from '../logos-engine/canonical.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { situationChoiceWorkflow } from './situation-choice-workflow.ts';
+import { colorName } from './contact-discoveries.ts';
+import { measureDirectionalMotion } from './observed-translation.ts';
+import { publicActionLabels } from './public-command-label.ts';
 
 export const compareAvailableControlsId = 'sic_compare_available_controls';
 export const compareAvailableControlsStrategies = {
@@ -11,6 +14,12 @@ export const compareAvailableControlsStrategies = {
 const moduleId = 'sic.compare_available_controls';
 export const chooseAvailableControl = moduleId + '.choose';
 type Proposal = NativeProposal & { needId: string; initial: boolean };
+
+function displacementLabel([x, y]: NativePoint) {
+  const distance = (step: number) => `${Math.abs(step)} ${Math.abs(step) === 1 ? 'pixel' : 'pixels'}`;
+  return [x ? `${distance(x)} ${x < 0 ? 'left' : 'right'}` : '', y ? `${distance(y)} ${y < 0 ? 'up' : 'down'}` : '']
+    .filter(Boolean).join(' and ');
+}
 
 export async function availableControlsModule() {
   const workflows = [situationChoiceWorkflow(chooseAvailableControl, [
@@ -53,6 +62,8 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
       const command: NativeCommand = { action_ref: key, data: {} };
       const evidence = [ref, ...(initial || !comparison ? [] : [comparison.beforeRef])];
       const subject: NativeBox | null = initial ? null : moves[0]?.to ?? null;
+      const candidate = publicActionLabels[key];
+      const prior = comparison && moves[0];
       const parent = 'G_official_completion';
       const label = initial ? 'Test a visible input before assigning its effect' : 'Test the other input after a distinct observed displacement';
       const goal = { kind: 'compare_two_control_effects', scope: ref.split(':revision:', 1)[0]!,
@@ -60,9 +71,9 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       return { status: 'proposed', kind: compareAvailableControlsId, initial, needId: need.id, actions: [command],
         steps: [{ action: command, expected_after: null, resolutionExplanation: {
-          why: initial ? 'Two directional controls are available. There is no measured return yet to assign either an effect.'
-            : 'The first control produced a distinct diagonal displacement. Comparing the other input can distinguish the two controls.',
-          expected: 'Observe which shape moves and measure its displacement, if a shape can be tracked.',
+          why: prior && comparison ? `${publicActionLabels[comparison.command]} moved a ${colorName(prior.color, observation.palette ?? [])} shape ${displacementLabel(prior.displacement)}. Test ${candidate} to see which shape responds and compare its movement with that first return.`
+            : `The board offers two unmeasured directions. ${candidate} comes first in the available control order. Testing it provides a baseline for comparing the other one.`,
+          expected: 'Compare the returned position of each shape and check whether the command moved the same shape, moved another, or had no visible effect.',
         } }], binding: { observation_ref: ref, level_epoch: epoch },
         sicSrcDecision: { workflow: audit.workflow, hash: audit.src_hash, instructions: audit.instructions,
           edited: 'edited' in audit && audit.edited === true, situation },
@@ -84,9 +95,17 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
         ? { matched: true, seal_prefix: true, reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } }
         : { matched: null, seal_prefix: true, reason: 'observe_response_to_available_input' };
     },
-    record(before, _after, _command, _first, _second, proposal) {
+    record(before, after, command, first, second, proposal) {
       if (proposal.initial) probedEpoch = before.level_epoch;
       else stoppedEpoch = before.level_epoch;
+      if (before.level_epoch === after.level_epoch && before.state === after.state) {
+        const receipt = measureDirectionalMotion(first, second, { command: command.action_ref, family: compareAvailableControlsId,
+          beforeRef: before.observation_ref, afterRef: after.observation_ref, levelEpoch: before.level_epoch });
+        if (receipt.translations.length === 1) {
+          const { color, displacement } = receipt.translations[0]!;
+          return { events: [], reviewEvidence: `The ${colorName(color, before.palette ?? [])} shape moved ${displacementLabel(displacement)} after this input.` };
+        }
+      }
       return { events: [] };
     },
     state: () => ({ probedEpoch, stoppedEpoch }),

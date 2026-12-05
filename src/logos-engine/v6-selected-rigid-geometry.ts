@@ -37,6 +37,21 @@ function insetInk(rows: NativeRows, left: number, top: number, q: number): reado
   return mostCommon(inside);
 }
 
+export function selectedRigidBodyVisible(rows: NativeRows, { q, origin: [ox, oy] }: SelectedRigidGeometry,
+  body: SelectedRigidBody, [x, y]: Cell): boolean {
+  if (!body.mask.length || q < 3) return false;
+  const occupied = new Set(body.mask.map(cellKey));
+  const width = Math.max(...body.mask.map(([dx]) => dx)) + 1, height = Math.max(...body.mask.map(([, dy]) => dy)) + 1;
+  const left = ox + x * q, top = oy + y * q, bottom = top + height * q;
+  if (left < 0 || top < 0 || bottom > rows.length || rows.slice(top, bottom).some(row => left + width * q > row.length)) return false;
+  for (let dy = 0; dy < height; dy++) for (let dx = 0; dx < width; dx++) {
+    const [ink, coverage] = insetInk(rows, left + dx * q, top + dy * q, q);
+    const colored = ink === body.color && coverage >= (q - 2) ** 2 * 0.55;
+    if (colored !== occupied.has(cellKey([dx, dy]))) return false;
+  }
+  return true;
+}
+
 function outlinedAccess(rows: NativeRows, geometry: SelectedRigidGeometry, body: SelectedRigidBody,
   position: Cell, maskWidth: number, maskHeight: number): Cell[] | null {
   const { q, origin: [ox, oy], size: [width, height] } = geometry, [gx, gy] = position;
