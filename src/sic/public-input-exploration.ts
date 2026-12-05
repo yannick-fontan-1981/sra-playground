@@ -9,6 +9,7 @@ import { acquireRelationReturn, type RelationsAcquisition } from './observed-sha
 import { acquireRevealedNavigation, type NavigationAcquisition } from './navigate-revealed-grid.ts';
 import { acquireRelayReturn, type RelayAcquisition } from './observed-relay-route.ts';
 import { observeRelayTrialCompletion } from './relay-configuration.ts';
+import { observeSurvivalTrialCompletion } from './observed-survival.ts';
 import { acquireDisplayReturn, type DisplayAcquisition } from './display-coupling.ts';
 import { acquireCompartmentReturn, type CompartmentAcquisition } from './compartment-growth.ts';
 import { acquireCaptureReturn, type CaptureRecollection } from './observed-capture-transfer.ts';
@@ -1833,7 +1834,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
       const fallbackCompletion = proposal.fallbackProjection && scored ? observeFallbackCompletion(proposal.fallbackProjection, rows, frames ?? []) : undefined;
       const witness = accessCompletion ?? coverageCompletion ?? (scored ? observeRelayTrialCompletion(before, command, rows, frames ?? []) : undefined);
-      const completion = witness ? { events: [], ...witness } : fallbackCompletion;
+      const survival = !witness && !fallbackCompletion && scored ? observeSurvivalTrialCompletion(before, command.action_ref, rows, frames) : undefined;
+      const completion = witness || survival ? { events: [], ...(witness ?? survival) } : fallbackCompletion;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       enterEpoch(before.level_epoch);
       let accessAnimation: ReturnType<typeof observePushAccessAnimation>;
