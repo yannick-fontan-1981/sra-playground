@@ -17,7 +17,10 @@ type Actor = { ink: number; cell: Cell; marker: number | null };
 type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
-type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string };
+type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string; exchanges?: RemoteExchange[] };
+type ExchangePair = readonly [Cell, Cell];
+type RemoteExchange = { action: string; offsets: readonly [Point, Point]; patterns: readonly [string, string]; evidence: string };
+type ExchangeTrial = { cells: ExchangePair; glyphs: readonly [string, string]; sample: RemoteExchange };
 type SupportLaw = { medium: string; pattern: readonly string[]; evidence: string; subject?: readonly string[] };
 type RoleTransfer = { interface: string; motif: string; roles: Record<string, Role>; directions: Direction[]; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; goalColor?: string };
 type History = {
@@ -49,6 +52,8 @@ type History = {
   relayPurpose?:string;
   materialLoss?:{evidence:string;choice:string;test?:string};
   rejectedLossChoices?:string[];
+  exchangeTrial?: ExchangeTrial;
+  contradictedExchanges?: string[];
 };
 type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boolean; plate: boolean;
   mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null };
@@ -60,8 +65,10 @@ type AccessPlan = { readonly source: NativeBox; readonly footing: NativeBox; rea
 type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   cargoReceipt?: { from: Cell; to: Cell; glyph: string };
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
-  roster?: {ink:number;cell:Cell}[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell; };
-type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; access?: AccessPlan };
+  roster?: {ink:number;cell:Cell}[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
+  exchangeTrial?: ExchangeTrial; };
+type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; access?: AccessPlan;
+  contactContrast?: string; exchangeScope?: string };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
@@ -1259,14 +1266,123 @@ function atOpportunity(scene:Scene,h:History,actor:Actor,steps:Step[],kind:strin
   return {ink:actor.ink,steps:actor.ink===scene.active.ink?steps:[actorSwitch(scene,h,actor),...steps],kind,score,test,target};
 }
 
+function remoteSwap(before: Scene, after: Scene, excluded?: Cell): ExchangePair | undefined {
+  if (before.active.ink !== after.active.ink || before.actors.length !== after.actors.length
+    || before.actors.some(actor => !after.actors.some(peer => peer.ink === actor.ink && peer.cell === actor.cell && peer.marker === actor.marker))) return;
+  const changed = [...before.tiles].filter(([cell, tile]) => tileKey(tile) !== tileKey(after.tiles.get(cell)));
+  if (changed.length !== 2) return;
+  const [first, left] = changed[0]!, [second, right] = changed[1]!;
+  if (left.uniform || right.uniform || first === excluded || second === excluded
+    || before.actors.some(actor => actor.cell === first || actor.cell === second)) return;
+  if (tileKey(left) === tileKey(after.tiles.get(second)) && tileKey(right) === tileKey(after.tiles.get(first))) return [first, second];
+}
+
+const patternColors = (o: NativeObservation, tile: Tile | undefined) => JSON.stringify(tile?.pixels.map(ink => color(o, ink)) ?? []);
+const exchangeTrialKey = (actor: number, sample: RemoteExchange) =>
+  JSON.stringify(['remote_exchange', actor, sample.action, sample.offsets, [...sample.patterns].sort()]);
+
+function observedRemoteTrial(before: Scene, after: Scene, contact: Cell, action: string, o: NativeObservation): ExchangeTrial | undefined {
+  const cells = remoteSwap(before, after, contact);
+  if (!cells) return;
+  const [x, y] = point(before.active.cell);
+  const offset = (cell: Cell): Point => { const [u, v] = point(cell); return [u - x, v - y]; };
+  const [first, second] = cells;
+  return {
+    cells,
+    glyphs: [tileKey(after.tiles.get(first)), tileKey(after.tiles.get(second))],
+    sample: { action, offsets: [offset(first), offset(second)],
+      patterns: [patternColors(o, after.tiles.get(first)), patternColors(o, after.tiles.get(second))], evidence: o.observation_ref },
+  };
+}
+
+function matchingRemoteExchange(scene: Scene, h: History, o: NativeObservation, actor: Actor, stance: Cell, action: string) {
+  return h.roles[actor.ink]?.exchanges?.find(sample => {
+    if (sample.action !== action || h.contradictedExchanges?.includes(exchangeTrialKey(actor.ink, sample))) return false;
+    const first = next(stance, sample.offsets[0]), second = next(stance, sample.offsets[1]);
+    if (scene.actors.some(peer => peer.cell === first || peer.cell === second)) return false;
+    const a = patternColors(o, scene.tiles.get(first)), b = patternColors(o, scene.tiles.get(second));
+    const [left, right] = sample.patterns;
+    return (a === left && b === right) || (a === right && b === left);
+  });
+}
+
+function visibleRemoteExchanges(scene: Scene, h: History, o: NativeObservation, actor: Actor) {
+  const exchanges = new Map<string, string>();
+  const samples = h.roles[actor.ink]?.exchanges;
+  if (!samples?.length) return exchanges;
+  const patterns = new Set(samples.flatMap(sample => sample.patterns));
+  const locations = new Map<string, Cell[]>();
+  for (const [cell, tile] of scene.tiles) {
+    if (tile.uniform || scene.actors.some(peer => peer.cell === cell)) continue;
+    const glyph = patternColors(o, tile);
+    if (!patterns.has(glyph)) continue;
+    const cells = locations.get(glyph) ?? [];
+    cells.push(cell);
+    locations.set(glyph, cells);
+  }
+  for (const sample of samples) {
+    if (h.contradictedExchanges?.includes(exchangeTrialKey(actor.ink, sample))) continue;
+    const [a, b] = sample.patterns.map(pattern => locations.get(pattern));
+    if (a?.length !== 1 || b?.length !== 1) continue;
+    const [[x, y], [u, v]] = sample.offsets;
+    if (next(a[0]!, [u - x, v - y]) === b[0] || next(b[0]!, [u - x, v - y]) === a[0]) {
+      exchanges.set(sample.action, sample.evidence);
+    }
+  }
+  return exchanges;
+}
+
+function boundExchange(scene: Scene, trial: ExchangeTrial) {
+  return trial.cells.every((cell, index) => tileKey(scene.tiles.get(cell)) === trial.glyphs[index]);
+}
+
+function reversedExchange(before: Scene, after: Scene, trial: ExchangeTrial) {
+  return boundExchange(before, trial) && !!remoteSwap(before, after)?.every((cell, index) => cell === trial.cells[index]);
+}
+
+function showRemoteExchange(shape: Shape, scene: Scene, pair: ExchangePair, frames: readonly NativeRows[], contact?: Cell) {
+  const visible = [...pair, scene.active.cell, ...(contact ? [contact] : [])].map(cell => {
+    const [cx, cy] = point(cell);
+    return { x: shape.phase[0] + cx * shape.pitch, y: shape.phase[1] + cy * shape.pitch, pixels: scene.tiles.get(cell)!.pixels };
+  });
+  const frameIndex = frames.findIndex(frame => visible.every(({ x, y, pixels }) => pixels.every((ink, i) =>
+    frame[y + Math.floor(i / shape.pitch)]?.[x + i % shape.pitch] === ink)));
+  if (frameIndex < 0) return;
+  const xs = visible.map(cell => cell.x), ys = visible.map(cell => cell.y);
+  const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs) + shape.pitch - 1, Math.max(...ys) + shape.pitch - 1];
+  return { frameIndex, bounds };
+}
+
+function checkLearnedExchange(before: Scene, after: Scene, h: History, o: NativeObservation, action: string) {
+  const actor = before.active;
+  const sample = matchingRemoteExchange(before, h, o, actor, actor.cell, action);
+  if (!sample) return;
+  const first = next(actor.cell, sample.offsets[0]), second = next(actor.cell, sample.offsets[1]);
+  if (after.actors.some(peer => peer.cell === first || peer.cell === second)) return;
+  if (tileKey(before.tiles.get(first)) === tileKey(after.tiles.get(second))
+    && tileKey(before.tiles.get(second)) === tileKey(after.tiles.get(first))) return;
+  (h.contradictedExchanges ??= []).push(exchangeTrialKey(actor.ink, sample));
+}
+
+function reverseExchangeOffer(scene: Scene, h: History, o: NativeObservation): Offer | undefined {
+  const trial = h.exchangeTrial;
+  if (!trial || trial.sample.evidence !== o.observation_ref || !o.available_action_refs.includes(trial.sample.action)
+    || !boundExchange(scene, trial)) return;
+  const { ink, cell } = scene.active;
+  return { ink, kind: 'verify_remote_exchange_reversal', score: 150,
+    steps: [{ action: command(trial.sample.action), actor: ink, from: cell, exchangeTrial: trial }] };
+}
+
 function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:readonly ObservedObject[]):Offer|undefined{
   const opportunities:Offer[]=[];
+  let contrast: { score: number; evidence: string } | undefined;
   const occupied=new Set(objects.map(object=>object.cell));
   const commands=h.available?.filter(ref=>ref!=='ACTION6')??[];
   for(const actor of scene.actors){
     if(actor.ink!==scene.active.ink&&h.guarded.includes(JSON.stringify([scene.active.ink,scene.active.cell,'ACTION6',actor.ink])))continue;
     const reachable=walks(scene,h,actor,occupied);
     const directions=observedDirections(h,actor.ink);
+    const knownExchanges = visibleRemoteExchanges(scene, h, o, actor);
     for(const object of objects){
       if(object.cell===actor.cell)continue;
       for(const axis of cardinal){
@@ -1284,15 +1400,27 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
           const probeLanding=landing?{cell:landing,glyph:tileKey(tile)}:undefined;
           const test=JSON.stringify(['object_interaction',object.cell,object.glyph,actor.ink,stance,ref,probeLanding?.glyph??null]);
           if(h.guarded.includes(test))continue;
+          const score = 45 + (object.kind === 'undetermined' ? 20 : 0) - approach.route.length;
+          const remote = !motion && matchingRemoteExchange(scene, h, o, actor, stance, ref);
+          if (remote) {
+            if (!contrast || score > contrast.score) contrast = { score, evidence: remote.evidence };
+            continue;
+          }
+          const exchangeScope = !motion ? knownExchanges.get(ref) : undefined;
+          if (exchangeScope && (!contrast || score > contrast.score)) contrast = { score, evidence: exchangeScope };
           const contact={action:command(ref),actor:actor.ink,from:stance,contact:object.cell,tile:object.glyph,
             ...(probeLanding?{probeLanding}:{})};
-          opportunities.push(atOpportunity(scene,h,actor,[...approach.route,contact],'test_observed_object_interaction',
-            45+(object.kind==='undetermined'?20:0)-approach.route.length,test,object.cell));
+          const offer = atOpportunity(scene,h,actor,[...approach.route,contact],'test_observed_object_interaction',
+            exchangeScope ? score - 24 : score,test,object.cell);
+          if (exchangeScope) offer.exchangeScope = exchangeScope;
+          opportunities.push(offer);
         }
       }
     }
   }
-  return opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
+  const chosen = opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
+  if (chosen && !chosen.exchangeScope && contrast && contrast.score >= chosen.score) chosen.contactContrast = contrast.evidence;
+  return chosen;
 }
 
 function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
@@ -1647,6 +1775,11 @@ function appearance(observation: NativeObservation, ink: number): string {
 
 function describeActorStep(o: NativeObservation, offer: Offer, step: Step) {
   const actor = appearance(o, step.select ?? step.actor);
+  if (step.exchangeTrial) return {
+    mode: 'measurement',
+    why: 'The previous command made two distant patterns trade places while the selected piece and the nearby object stayed in place. Repeat the command once from the same square to check whether it reverses that exchange.',
+    expected: 'Both patterns should return to their original squares. The selected piece should stay where it is.',
+  };
   if (step.select !== undefined) return {
     why: 'The next route or experiment uses a different piece. SIC needs to see which piece receives the controls before continuing.',
     expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
@@ -1673,12 +1806,19 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step) {
     expected: 'The ' + actor + ' should take the next step toward the mark while any already positioned pieces stay put.',
   };
   if (step.to) return {
-    why: 'A movement SIC has already observed gives this piece a route to the next interaction.',
+    why: (offer.exchangeScope ? 'The command already produced a distant exchange. This route changes where it is tested. '
+      : offer.contactContrast ? 'SIC gives an unmeasured contact priority because another available command already produced a distant exchange. ' : '')
+      + 'A movement SIC has already observed gives this piece a route to the next interaction.',
     expected: 'The ' + actor + ' should reach the next square on that route.',
   };
   if (step.contact && offer.kind === 'test_observed_object_interaction') return {
-    why: 'The object is within reach. Its response to contact at this position is still open.',
-    expected: 'Look for entry into the marked square, movement of the object, or another visible change.',
+    why: offer.exchangeScope
+      ? 'This command already made two distant patterns exchange places. From a different square, SIC can test whether it still affects those patterns or changes something near the selected piece.'
+      : offer.contactContrast
+      ? 'Another available command already produced a distant exchange. SIC gives this unmeasured contact priority to learn what the nearby object does.'
+      : 'The object is within reach. Its response to contact at this position is still open.',
+    expected: offer.exchangeScope ? 'Compare the two distant patterns and the nearby object across the boards.'
+      : 'Look for entry into the marked square, movement of the object, or another visible change.',
   };
   return undefined;
 }
@@ -1710,7 +1850,8 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       : offer.access.committing ? `Build the crossing to the ${offer.access.region} platform` : `Reserve a movable object for the ${offer.access.region} platform`
     : offer.kind === 'calibrate_actor_action' ? 'Learn what this control does to the selected piece'
       : offer.kind === 'bring_actor_to_unoccupied_destination' ? 'Move a piece toward an empty marked destination'
-        : offer.kind.replaceAll('_',' ');
+        : steps[0]?.exchangeTrial ? 'Check whether the same command reverses the distant exchange'
+          : offer.kind === 'test_observed_object_interaction' ? 'Test how a nearby object responds to a command' : offer.kind.replaceAll('_',' ');
   const objectTest=offer.kind==='test_observed_object_interaction'&&offer.target!==undefined;
   const goal={kind:offer.kind,scope:o.observation_ref.split(':revision:',1)[0]!,
     subjects:offer.destinations?.map(cell=>'destination@'+cell)??(objectTest?[String(offer.ink),'object@'+offer.target]:[String(offer.ink)]),
@@ -1807,11 +1948,12 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const directed=scene.goals.length&&direct&&direct.score>155?direct:undefined;
       const generic=!planned&&!directed&&h.directions.length>=4?testObservedObjects(scene,h,o,objects):undefined;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
-      const offer=[planned,directed,interaction,...frontier,direct].find(candidate=>candidate
+      const offer=[planned,directed,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const evidence=[...new Set([o.observation_ref,...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
+        ...(offer.contactContrast ? [offer.contactContrast] : []),...(offer.exchangeScope ? [offer.exchangeScope] : []),
         ...Object.values(h.roles).flatMap(role=>role.pull?[role.pull]:[]),
         ...Object.values(h.releasedControls??{}),...Object.values(h.circuitTrials??{}),...Object.values(h.controlTrials??{}).map(trial=>trial.evidence),...(h.transfer?.triggerEvidence?[h.transfer.triggerEvidence]:[]),
         ...(h.transfer?.gateReaction?[h.transfer.gateReaction]:[]),...(h.transfer?.support?[h.transfer.support.evidence]:[])])];
@@ -1850,7 +1992,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const rosterBound=!step.roster||step.roster.every(actor=>scene?.actors.some(part=>part.ink===actor.ink&&part.cell===actor.cell));
       const platformBound=!platform||!!scene&&!!h.platformField&&platformAgreement(scene,h,o,h.platformField,platform.before)
         && (!platform.projected.length||[...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)).map(encode).sort((a,b)=>a-b).join(',')===platform.projected.join(','));
-      const valid=admitted&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound;
+      const exchangeBound=!step.exchangeTrial||!!scene&&boundExchange(scene,step.exchangeTrial);
+      const valid=admitted&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&exchangeBound;
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
     after(p,index,b,a,first,second) {
@@ -1876,18 +2019,21 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const circuitPressed=step.circuitTrial!==undefined&&scene&&step.relay
         &&step.relay.after.actors.every((cell,index)=>scene.actors.some(actor=>actor.ink===h.shape!.inks[index]&&encode(actor.cell)===cell))
         &&(pressureHeld(scene,decodeCell(step.circuitTrial))||!!relayPose(scene,h)?.subjects?.includes(step.circuitTrial));
-      const matched=boundary|| (step.circuitTrial!==undefined?!!circuitPressed:step.pressureTrial?!!moved
+      const reversed = !!step.exchangeTrial && !!prior && !!scene && reversedExchange(prior, scene, step.exchangeTrial);
+      const matched=boundary|| (step.exchangeTrial?reversed:step.circuitTrial!==undefined?!!circuitPressed:step.pressureTrial?!!moved
         :platform?!!scene&&!!h.platformField&&platformAgreement(scene,h,a,h.platformField,platform.after)
         :control?!!scene&&releasedPressure(scene,control)
         :forecast!==undefined?forecast:joint!==undefined?joint:step.select!==undefined?selected:step.to!==undefined?moved&&othersStayed:b.frame_hash!==a.frame_hash);
       const sealed=boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
-      const observed = prior && scene && !step.relay && !step.platform && !step.supportAccess && !p.offer.access
+      const observed = step.exchangeTrial ? (reversed ? 'The same two patterns returned to their starting squares. The selected piece stayed in place.'
+          : 'The two patterns did not visibly return to their starting squares under the same command.')
+        : prior && scene && !step.relay && !step.platform && !step.supportAccess && !p.offer.access
         ? describeActorReturn(a,step,prior,scene,matched) : undefined;
       return {matched,seal_prefix:sealed,...(observed ? { observed } : {}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
-    record(b,a,action,first,second,p,index) {
+    record(b,a,action,first,second,p,index,frames) {
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[]};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before||!after) return {events:[]};
@@ -1896,6 +2042,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         return {events:[]};
       }
       keepMotionEvidence(h,b,a,before,after);
+      checkLearnedExchange(before, after, h, b, action.action_ref);
       const actor=before.active, observed=after.active;
       const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
       if(p.offer.destinations&&p.offer.destinations.every(cell=>after.actors.some(part=>part.cell===cell)))
@@ -2048,8 +2195,38 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
       if((p.offer.kind==='test_reachable_chain_composition'||p.offer.kind==='test_extended_chain_capacity')&&step.select===undefined&&step.to===undefined)
         h.seenChain=true;
+      if (step.exchangeTrial) {
+        delete h.exchangeTrial;
+        const trial = step.exchangeTrial;
+        h.guarded.push(exchangeTrialKey(actor.ink, trial.sample));
+        if (reversedExchange(before, after, trial)) {
+          (role.exchanges ??= []).push({ ...trial.sample, evidence: a.observation_ref });
+          const observed = 'The same command restored both patterns while the selected piece stayed put. This confirms a reversible exchange in this arrangement.';
+          const witness = showRemoteExchange(h.shape, after, trial.cells, frames);
+          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+            ...(witness ? { resolutionAnimation: witness } : {}) };
+        }
+        return { events: [], resolutionFinding: { verdict: 'refuted',
+          observed: 'The same command did not restore both patterns in this test. SIC has no verified way to reverse this exchange.' } };
+      }
       if(p.offer.kind==='test_observed_object_interaction'&&step.contact&&p.offer.test){
         h.guarded.push(p.offer.test);
+        if (!expectedDirection) {
+          const trial = observedRemoteTrial(before, after, step.contact, action.action_ref, a);
+          if (trial && !h.guarded.includes(exchangeTrialKey(actor.ink, trial.sample))) {
+            h.exchangeTrial = trial;
+            const observed = 'The nearby object and the selected piece stayed in place. Two distant patterns traded places. A repeat from the same square can test whether the exchange reverses.';
+            const witness = showRemoteExchange(h.shape, after, trial.cells, frames, step.contact);
+            return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed },
+              ...(witness ? { resolutionAnimation: witness } : {}) };
+          }
+        }
+        if (p.offer.contactContrast && !after.actors.some(part => part.cell === step.contact)
+          && tileKey(before.tiles.get(step.contact)) === tileKey(after.tiles.get(step.contact))) {
+          const observed = describeActorReturn(a, step, before, after, false) + ' The nearby object kept its position and appearance.';
+          observeMirrorTraction(h,before,after,a,action.action_ref);
+          return { events: [], resolutionFinding: { verdict: 'undecided', observed } };
+        }
       }else if(p.offer.test && step.contact && p.offer.target) {
         const delta=tileKey(before.tiles.get(step.contact))!==tileKey(after.tiles.get(step.contact));
         if(delta){ role.contact=true; role.effects[p.offer.kind+':'+action.action_ref]=a.observation_ref; }
@@ -2083,10 +2260,13 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       observeMirrorTraction(h,before,after,a,action.action_ref);
       return {events:[]};
     },
-    observePublicOutcome(b,a,_command,first,second) {
+    observePublicOutcome(b,a,action,first,second) {
       if(h.epoch!==b.level_epoch||!h.shape||b.level_epoch!==a.level_epoch)return;
       const before=decode(first,h.shape,h),after=decode(second,h.shape,h);
-      if(before&&after)keepMotionEvidence(h,b,a,before,after);
+      if(before&&after){
+        keepMotionEvidence(h,b,a,before,after);
+        checkLearnedExchange(before, after, h, b, action.action_ref);
+      }
     },
     requestedStopReason(o) {
       if(h.materialLoss?.evidence===o.observation_ref)return sicObservedUnplannedMaterialLoss;
