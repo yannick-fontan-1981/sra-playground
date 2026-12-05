@@ -1,6 +1,6 @@
 import { measureCompletionBars } from '../src/sic/completion-evidence.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
-import { readNativeResolution, captureDecisionSprites } from '../src/sic/native-resolution.ts';
+import { readNativeResolution, readRecordedResolutionReturns, captureDecisionSprites } from '../src/sic/native-resolution.ts';
 import { observeDirectionalReturn } from '../src/sic/directional-return.ts';
 import { measureContactDiscoveries } from '../src/sic/contact-discoveries.ts';
 import { observeLs20Restart } from '../src/sic/recovery.ts';
@@ -104,7 +104,10 @@ export function createResolutionAudit() {
       if (state.status === 'stopped' && state.sessionId === session && state.reason) history.recordStop(session, state.level, state.reason);
       const last = pending.at(-1);
       if (last && !last.acquired && state.sessionId === session && last.sequence === state.sequence
-        && state.actions === last.sequence && state.status !== 'error') last.acquired = state;
+        && state.actions === last.sequence && state.status !== 'error') {
+        last.acquired = state;
+        history.recordEffects(session, readRecordedResolutionReturns(state));
+      }
     },
     recovered(state, method, level) {
       if (!state.sessionId || !state.reason) return;
@@ -117,6 +120,15 @@ export function createResolutionAudit() {
       while (pending.length) project(pending.shift(), true);
       const visible = history.within(session).find(item => item.level === level);
       const rows = actions.get(level) ?? [];
+      const timelineByAction = new Map(visible?.timeline.map(item => [item.action, item]));
+      for (const row of rows) {
+        const step = timelineByAction.get(row.sequence);
+        if (step?.recordedEffect) {
+          row.result = capped(step.result);
+          row.recordedEffect = true;
+          row.measured = true;
+        }
+      }
       const phases = visible?.phases.map(compactStep) ?? [];
       const lexicon = [...new Set(phases.flatMap(phase => [phase.title, phase.rationale, phase.result]
         .flatMap(part => part?.match(terms)?.map(word => word.toLowerCase()) ?? [])))].sort();
