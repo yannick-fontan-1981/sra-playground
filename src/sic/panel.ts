@@ -2540,6 +2540,11 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     content.replaceChildren(title, paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
     if (review?.hypothesis) showField(content, 'Goal supported by the return', nativeLabel(review.hypothesis.label));
     if (level.stop) showField(content, 'Why the run stopped', level.stop);
+    if (level.recentObjectives) {
+      const { commands, repeated } = level.recentObjectives;
+      const objectives = repeated.map(({ title, count }) => `${count} pursued “${title}”`).join(' and ');
+      showField(content, 'Recent decisions', `Of the last ${commands} commands, ${objectives}.`);
+    }
     if (level.contradictions) content.append(paragraph(`${level.contradictions} prediction${level.contradictions === 1 ? ' was' : 's were'} contradicted. Each is shown below at the point it happened.`));
     const full = view.value === 'full';
     const steps = full ? level.timeline : level.phases;

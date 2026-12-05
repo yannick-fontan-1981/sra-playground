@@ -47,13 +47,14 @@ export interface ResolutionLevel {
   readonly phases: readonly ResolutionStep[];
   readonly timeline: readonly ResolutionStep[];
   readonly stop?: string;
+  readonly recentObjectives?: { readonly commands: number; readonly repeated: readonly { readonly title: string; readonly count: number }[] };
   readonly omitted: number;
 }
 
 type PublicAction = { readonly sessionId: string; readonly level: number; readonly sequence: number;
   readonly command: number; readonly completed: boolean };
 type Landmark = { readonly priority: number; readonly step: ResolutionStep; readonly captured?: true;
-  readonly measured?: readonly string[] };
+  readonly measured?: readonly string[]; readonly decided?: boolean };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof'] }>; };
@@ -327,6 +328,18 @@ function selectPhases(actions: readonly Landmark[]): readonly ResolutionStep[] {
   return grouped.filter(item => selected.has(item)).map(item => item.step);
 }
 
+function countRecentObjectives(actions: readonly Landmark[]) {
+  const recent = actions.slice(-20);
+  const counts = new Map<string, number>();
+  for (const action of recent) if (action.decided) {
+    const title = action.step.title;
+    counts.set(title, (counts.get(title) ?? 0) + 1);
+  }
+  const repeated = [...counts].filter(([, count]) => count > 1).sort((a, b) => b[1] - a[1])
+    .slice(0, 2).map(([title, count]) => ({ title, count }));
+  return repeated.length ? { commands: recent.length, repeated } : undefined;
+}
+
 /** Keep every executed command in order. Group only consecutive, checked steps of one released plan. */
 export class ResolutionHistory {
   private session: string | null = null;
@@ -370,11 +383,12 @@ export class ResolutionHistory {
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
     const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
-    if (receipt.decision || plan) level.decisions++;
+    const decided = !!(receipt.decision || plan);
+    if (decided) level.decisions++;
     if (why) level.reasons++;
     if (checked) level.checks++;
     if (contradicted) level.contradictions++;
-    level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true, measured });
+    level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true, measured, decided });
   }
 
   recordEffects(sessionId: string, returns: readonly RecordedResolutionReturn[], animation?: {
@@ -395,7 +409,8 @@ export class ResolutionHistory {
   within(sessionId: string | null | undefined): readonly ResolutionLevel[] {
     if (!sessionId || sessionId !== this.session) return [];
     return [...this.levels].map(([level, record]) => {
-      const entries = [...record.actionsByNumber.values()].map(({ step, priority, measured }) => {
+      const history = [...record.actionsByNumber.values()];
+      const entries = history.map(({ step, priority, measured }) => {
         const recovery = record.recoveries.get(step.action);
         const effect = record.recordedEffects.get(step.action);
         if (!effect) return { priority, step: recovery ? { ...step, recovery } : step };
@@ -410,7 +425,8 @@ export class ResolutionHistory {
         } };
       });
       const { actions, decisions, reasons, checks, contradictions, completedAt, stop } = record;
-      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop,
+      const recentObjectives = stop ? countRecentObjectives(history) : undefined;
+      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, recentObjectives,
         phases: selectPhases(entries), timeline: entries.map(item => item.step), omitted: actions - decisions };
     });
   }

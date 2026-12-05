@@ -240,7 +240,7 @@ export type Outcome = {
   mobilityProbe?:ReturnType<typeof measureMobility>;
   mechanism?:Record<string,unknown>;
   unreadIndicator?:ReturnType<typeof measureUnreadIndicator>;
-  witnessedPreview?:Record<string,unknown>;
+  witnessedPreview?:ReturnType<typeof checkWitnessedPreview>;
   occupancy?:Record<string,unknown>;
   instrument?:Record<string,unknown>;
   retained?:Record<string,unknown>;
