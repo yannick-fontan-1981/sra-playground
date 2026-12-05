@@ -1,7 +1,7 @@
 import { freshReceptionModels, pathToReceptions } from '../logos-engine/v6-exposed-reception-access.ts';
 import { measureExposedReception, measureRetainedExposedReception } from '../logos-engine/v6-exposed-reception-observation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { motionIntoFootprint } from './observed-translation.ts';
 import { chooseReception, receptionMotionModule } from './reception-motion-card.ts';
@@ -13,6 +13,8 @@ import { exposureBearing, exposureLayout, exposureMatches, exposureMoves, exposu
 import { observeExposureConditions, type ExposureObservations } from './observed-exposure-conditions.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { continueRoleAfterPublicCompletion, publicCompletionFrames } from './observed-role-completion.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { observeMatchedReceivers, receiverBounds, receiverMatchCount, receptionCellBox as cellBox } from './receiver-completion.ts';
 
 export const directionalReceptionId = 'sic_directional_reception';
 export const learnDirectionalReceptionId = 'sic_learn_reception_from_motion';
@@ -56,10 +58,6 @@ const command = (action_ref: string): Choice => ({ command: { action_ref, data: 
 const length = ([x, y]: NativePoint) => Math.abs(x) + Math.abs(y);
 const directionOf = ([x, y]: NativePoint): NativePoint => [Math.sign(x), Math.sign(y)];
 const alongAxis = ([x, y]: NativePoint) => (x === 0) !== (y === 0);
-function cellBox({ origin, pitch }: Scene, [x, y]: NativePoint): NativeBox {
-  const left = origin[0] + x * pitch, top = origin[1] + y * pitch;
-  return [left, top, left + pitch - 1, top + pitch - 1];
-}
 function pointScore(vector: NativePoint, direction: NativePoint) {
   return (vector[0] * direction[0] + vector[1] * direction[1]) / Math.hypot(...vector);
 }
@@ -143,6 +141,102 @@ function confirmedNextLayout(rows: NativeRows, frames: readonly NativeRows[], me
   const next = measureExposedReception(rows) as Scene | null;
   if (!next || next.layout === memory.scene.layout || next.pitch !== memory.scene.pitch) return null;
   return frames.some(frame => observeExposure(frame, memory, expected)) ? next : null;
+}
+
+const squareName = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+const bearings = ['up', 'up and right', 'right', 'down and right', 'down', 'down and left', 'left', 'up and left'];
+const occupiedReceivers = (board: ExposureBoard, state: ExposureState) => board.goals.filter(goal =>
+  state.pieces.some(piece => piece.cell === goal.cell && piece.color === goal.color));
+
+function exposureStepSummary(board: ExposureBoard, before: ExposureState, after: ExposureState) {
+  const beforeMatches = occupiedReceivers(board, before);
+  const afterMatches = occupiedReceivers(board, after);
+  const newMatches = afterMatches.filter(goal => !beforeMatches.includes(goal));
+  const moved = after.pieces.filter(piece => !before.pieces.some(other => other.cell === piece.cell));
+  const recolored = after.pieces.filter(piece => before.pieces.some(other => other.cell === piece.cell && other.color !== piece.color));
+  return { filled: afterMatches.length, previous: beforeMatches.length, newMatches, moved, recolored };
+}
+
+function explainExposureStep(board: ExposureBoard, before: ExposureState, after: ExposureState, operation: number, evidence: string[]) {
+  const { filled, previous, newMatches, moved, recolored } = exposureStepSummary(board, before, after);
+  const movingCursor = after.actor !== before.actor;
+  const heading = bearings[after.facing];
+  const destination = squareName(exposurePoint(after.actor, board.width));
+  const action = operation >= 5 ? `Turn the beam ${heading}` : operation === 4 ? 'Keep the beam pointed in its current direction'
+    : `Move the cursor toward ${destination}`;
+  const purpose = filled === board.goals.length ? 'Complete the remaining receiver matches'
+    : filled < previous ? 'Temporarily free a receiver to continue the route' : action;
+  const firstMatch = newMatches[0];
+  const why = filled > previous && firstMatch ? `${action} to make ${newMatches.length === 1 ? 'a new match' : `${newMatches.length} new matches`}. The model expects the receiver at ${squareName(exposurePoint(firstMatch.cell, board.width))} to hold the required color.`
+    : filled < previous ? 'The route temporarily releases a filled receiver. It uses the changed arrangement to work on the others before restoring all required matches.'
+    : moved.length ? `${action} because the measured interaction can reposition a piece for the next part of the route.`
+      : recolored.length ? `${action} because the measured beam changes which pieces have the colors needed by their receivers.`
+        : `${action} to prepare the position or aim needed for a later placement.`;
+  const cursor = movingCursor ? `The cursor should reach ${destination}.` : 'The cursor should stay in place.';
+  const movement = moved.length ? ` Look for pieces in ${moved.length} new ${moved.length === 1 ? 'square' : 'squares'}.` : '';
+  const colors = recolored.length ? ` Look for changed colors in ${recolored.length} occupied ${recolored.length === 1 ? 'square' : 'squares'}.` : '';
+  return { purpose, why, expected: `${cursor}${movement}${colors} The model expects ${filled} of the ${board.goals.length} receivers to match.`, evidence };
+}
+
+function describeExposureReturn(board: ExposureBoard, before: ExposureState, after: ExposureState) {
+  const { filled, moved, recolored } = exposureStepSummary(board, before, after);
+  const cursor = before.actor === after.actor ? 'The cursor stayed in place.'
+    : `The cursor reached ${squareName(exposurePoint(after.actor, board.width))}.`;
+  const facing = before.facing === after.facing ? '' : ` The beam points ${bearings[after.facing]}.`;
+  const movement = moved.length ? ` Pieces occupy ${moved.length} new ${moved.length === 1 ? 'square' : 'squares'}.` : '';
+  const colors = recolored.length ? ` The visible color changed in ${recolored.length} occupied ${recolored.length === 1 ? 'square' : 'squares'}.` : '';
+  return `${cursor}${facing}${movement}${colors} ${filled} of the ${board.goals.length} receivers match in position and color.`;
+}
+
+function explainVisibleReception(scene: Scene, choice: Choice, direction: NativePoint | undefined,
+  measured: boolean, evidence: string[]) {
+  const { effect, dial, target } = choice;
+  if (effect) {
+    const receiver = squareName(effect.receiver.pos), landing = squareName(effect.body.pos);
+    const why = effect.kind === 'follow'
+      ? `An adjacent piece can follow the cursor outside the beam. This movement brings it closer to the receiver at ${receiver}.`
+      : effect.kind === 'continue'
+        ? `The beam is already aimed along the measured path to the receiver at ${receiver}. Keeping its aim can move the piece another square.`
+        : `This orientation aligns the beam with the piece’s path to the receiver at ${receiver}. Testing it here can move the piece toward that target.`;
+    return { why, expected: effect.kind === 'follow'
+      ? `Check that the moving piece keeps its offset from the cursor and reaches ${landing}.`
+      : `Check that the piece reaches ${landing} while the cursor stays in place.`, evidence };
+  }
+  if (dial && target) return {
+    why: `A piece occupies the receiver at ${squareName(target.pos)} with a different color. This is the available orientation closest to its direction from the cursor.`,
+    expected: 'Check whether the beam changes the piece to the receiver’s color while it stays on the same square.', evidence,
+  };
+  const landing = direction ? squareName(plus(scene.actor, direction)) : 'the next square on the projected route';
+  return measured ? {
+    why: `The geometric route toward the receivers starts at ${landing}. An earlier command measured the displacement needed to reach it.`,
+    expected: `Check the cursor at ${landing} and compare the movement of neighboring pieces.`, evidence,
+  } : {
+    why: `The geometric route toward the receivers needs a step toward ${landing}. This input is available and still needs a movement measurement.`,
+    expected: 'Compare the cursor and the pieces before and after the command to identify its displacement.', evidence,
+  };
+}
+
+function describeVisibleReception(before: Scene, choice: Choice, returned: Scene | null, matched?: boolean) {
+  if (!returned || returned.layout !== before.layout) return 'This return could not be compared with the earlier receiver layout.';
+  if (matched === false) return 'The positions, colors or beam direction differ from the forecast. SIC checks the returned arrangement.';
+  const cursor = same(before.actor, returned.actor) ? 'The cursor kept its position.'
+    : `The cursor reached ${squareName(returned.actor)}.`;
+  const previous = before.dial.find(dial => dial.active), actual = returned.dial.find(dial => dial.active);
+  const heading = actual && bearings[exposureBearing(actual.vector)];
+  const direction = heading && (!previous || !same(previous.point, actual.point))
+    ? ` The active beam now points ${heading}.` : '';
+  const effect = choice.effect?.kind === 'follow' && matched ? ' The adjacent piece kept its measured offset.'
+    : choice.effect && matched ? ' The beam moved the piece to its projected position.' : '';
+  return `${cursor}${direction}${effect} ${receiverMatchCount(returned)} of the ${returned.slots.length} receivers match in position and color.`;
+}
+
+function observeExposureCompletion(proposal: ExposureProposal, index: number, frames: readonly NativeRows[]) {
+  const { exposure: memory, forecasts } = proposal, expected = forecasts[index]!;
+  const prior = forecasts[index - 1] ?? memory.current;
+  if (!finishedExposure(memory.board, expected) || finishedExposure(memory.board, prior)) return undefined;
+  const proof = observedCompletionFrame(frames, receiverBounds(memory.scene), frame => observeExposure(frame, memory, expected));
+  return proof ? { resolutionCompletion: proof,
+    reviewEvidence: `The winning animation shows all ${memory.board.goals.length} receivers holding pieces of the required colors in the same frame.` } : undefined;
 }
 
 export function createSicDirectionalReception(family = directionalReceptionId, transferObservedReception = false): NativeFamily<Proposal | ExposureProposal> {
@@ -252,7 +346,7 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
     const mode = execution?.reasoningMode ?? 'solving', offer = { input: action.action_ref, expected: exposurePoint(expected.actor, board.width), evidence };
     const navigation = resolveNavigationPrimitives({ mode, evidence, probe: null, access: movement ? offer : null, interaction: movement ? null : offer });
     if (!navigation.selected) return null;
-    const satisfied = (value: ExposureState) => board.goals.filter(goal => value.pieces.some(piece => piece.cell === goal.cell && piece.color === goal.color)).length;
+    const satisfied = (value: ExposureState) => occupiedReceivers(board, value).length;
     const changes = current.pieces.filter((piece, index) => piece.cell !== expected.pieces[index]!.cell || piece.color !== expected.pieces[index]!.color);
     const newLinks = current.pieces.filter((piece, index) => piece.color === board.colors.released
       && expected.pieces[index]!.color === board.colors.linked).length;
@@ -283,7 +377,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
       }
       const forecast = rules.project(prior, operation);
       actions.push(command);
-      steps.push({ action: command, expected_after: forecast, ...(binding ? { point_binding: binding } : {}) });
+      steps.push({ action: command, expected_after: forecast, ...(binding ? { point_binding: binding } : {}),
+        resolutionExplanation: explainExposureStep(board, prior, forecast, operation, evidence) });
       forecasts.push(forecast);
       prior = forecast;
     }
@@ -343,6 +438,7 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
       const effectChoice = proposal && available(proposal) ? proposal : null;
       const mismatch = scene.bodies.find(body => scene.slots.some(slot => same(slot.pos, body.pos) && slot.color !== body.color));
       let orientation: Choice | null = null, route: Choice | null = null, trial: Choice | null = null;
+      let desired: NativePoint | undefined;
       if (!effectChoice && mismatch) {
         const direction = minus(mismatch.pos, scene.actor);
         const dial = [...scene.dial].filter(control => !control.active).sort((a, b) =>
@@ -359,6 +455,7 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
         });
         const delta = result.path[0]?.[0];
         if (!delta) return null;
+        desired = delta;
         const learned = keys.find(action => local.directions[action] && same(local.directions[action]!, delta) && available(command(action)));
         if (learned) route = command(learned);
         const unknown = keys.filter(action => !local.directions[action] && available(command(action)));
@@ -385,7 +482,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = `directional-reception:${need.id}`;
       const actions = [choice.command];
       const binding = choice.dial && await ObservedInputDomain.makeLocusWitness(observation, rows, choice.dial.point, { reason: label, evidence });
-      const steps = [{ action: choice.command, expected_after: null as Site | null, ...(binding ? { point_binding: binding } : {}) }];
+      const steps = [{ action: choice.command, expected_after: null as Site | null, ...(binding ? { point_binding: binding } : {}),
+        resolutionExplanation: explainVisibleReception(scene, choice, desired, choice === route, evidence) }];
       const pair = orientation === choice && remaining >= 2 && local.count < 31 && binding ? pairedAims(scene, choice) : null;
       const last = pair?.[1];
       const witness = last?.choice.dial && await ObservedInputDomain.makeLocusWitness(observation, rows, last.choice.dial.point,
@@ -394,7 +492,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
       if (aims && witness && last) {
         actions.push(last.choice.command);
         steps[0]!.expected_after = aims[0]!.receiver;
-        steps.push({ action: last.choice.command, expected_after: last.receiver, point_binding: witness });
+        steps.push({ action: last.choice.command, expected_after: last.receiver, point_binding: witness,
+          resolutionExplanation: explainVisibleReception(last.scene, last.choice, undefined, false, evidence) });
       }
       return { status: 'proposed', kind: family, actions, local, scene, choice, attempt: key(choice.command), needId: need.id,
         steps, ...(aims ? { aims } : {}),
@@ -437,28 +536,34 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
         const expected = proposal.forecasts[index]!;
         const matched = observeExposure(second, proposal.exposure, expected);
         if (!matched && learns && confirmedNextLayout(second, frames, proposal.exposure, expected))
-          return { matched: true, seal_prefix: true, reason: 'receiver_completed_before_new_layout' };
+          return { matched: true, seal_prefix: true, reason: 'receiver_completed_before_new_layout',
+            observed: 'The animation shows the projected receiver matches before the layout changes.' };
         return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
-          reason: matched ? 'cursor_exposure_and_piece_positions_confirmed' : 'coupled_exposure_prediction_contradicted' };
+          reason: matched ? 'cursor_exposure_and_piece_positions_confirmed' : 'coupled_exposure_prediction_contradicted',
+          observed: matched ? describeExposureReturn(proposal.exposure.board, proposal.forecasts[index - 1] ?? proposal.exposure.current, expected)
+            : 'The returned cursor, beam or pieces differ from the projection. SIC stops this route to check the board.' };
       }
+      const returned = measureExposedReception(second) as Scene | null;
       if (proposal.aims?.[index]) {
         const current = proposal.aims[index]!, next = proposal.aims[index + 1];
         const predicted = next?.scene ?? { ...current.scene, bodies: current.scene.bodies.map(body =>
           same(body.pos, current.receiver.pos) ? current.receiver : body) };
-        const matched = matchesAim(measureExposedReception(second) as Scene | null, predicted, current.choice.dial!);
-        return { matched, seal_prefix: !matched || !next, reason: matched ? 'receiver_color_match_observed' : 'receiver_recolor_prediction_diverged' };
+        const matched = matchesAim(returned, predicted, current.choice.dial!);
+        return { matched, seal_prefix: !matched || !next, reason: matched ? 'receiver_color_match_observed' : 'receiver_recolor_prediction_diverged',
+          observed: describeVisibleReception(current.scene, current.choice, returned, matched) };
       }
       if (proposal.choice.effect) {
-        const next = measureExposedReception(second) as Scene | null;
-        if (next?.layout === proposal.scene.layout) {
-          const matched = returnedEffect(next, proposal.choice.effect);
+        if (returned?.layout === proposal.scene.layout) {
+          const matched = returnedEffect(returned, proposal.choice.effect);
           const success = proposal.choice.effect.kind === 'follow' ? 'adjacent_piece_kept_its_offset' : 'light_moved_piece_while_cursor_stayed';
-          return { matched, seal_prefix: true, reason: matched ? success : 'piece_or_control_return_contradicted' };
+          return { matched, seal_prefix: true, reason: matched ? success : 'piece_or_control_return_contradicted',
+            observed: describeVisibleReception(proposal.scene, proposal.choice, returned, matched) };
         }
       }
-      return { matched: null, seal_prefix: true, reason: 'remeasure_piece_receiver_and_orientation' };
+      return { matched: null, seal_prefix: true, reason: 'remeasure_piece_receiver_and_orientation',
+        observed: describeVisibleReception(proposal.scene, proposal.choice, returned) };
     },
-    record(before, after, issued, _first, second: NativeRows, proposal, index, frames) {
+    record(before, after, issued, _first, second: NativeRows, proposal, index, frames = []) {
       if (isExposure(proposal)) {
         const local = proposal.exposure, expected = proposal.forecasts[index]!;
         if (after.levels_completed > before.levels_completed && known && photo && local.refs.length && finishedExposure(local.board, expected)
@@ -468,7 +573,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
           known = { ...known, completed: after.levels_completed, pitch: local.scene.pitch, ref: after.observation_ref };
           photo = { ...photo, epoch: before.level_epoch };
         }
-        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+        const proof = after.levels_completed > before.levels_completed ? observeExposureCompletion(proposal, index, frames) : undefined;
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...proof };
         const matched = observeExposure(second, local, expected);
         if (learns && observations?.calibrated && !matched) {
           const next = confirmedNextLayout(second, frames, local, expected);
@@ -484,7 +590,7 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
         const priorRefs = index > 0 && exposure ? exposure.refs : local.refs;
         exposure = { ...local, current: matched ? expected : local.current, route: matched ? local.route.slice(index + 1) : [],
           refs: matched ? [...priorRefs.slice(-4), after.observation_ref] : priorRefs, stopped: !matched, lastRef: after.observation_ref };
-        return { events: [] };
+        return { events: [], ...proof };
       }
       const local = index > 0 ? state ?? proposal.local : proposal.local;
       learnConditions(before, after, issued, _first, second);
@@ -495,7 +601,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
             ...local.evidence, before.observation_ref, after.observation_ref])],
           ...(transferObservedReception ? { measuredAt: local.evidence.at(-1) ?? before.observation_ref } : {}) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const proof = after.levels_completed > before.levels_completed ? observeMatchedReceivers(_first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...proof };
       const { scene, choice } = proposal.aims?.[index] ?? proposal;
       const attempt = index > 0 ? JSON.stringify([before.frame_hash, issued]) : proposal.attempt;
       const returned = measureExposedReception(second) as Scene | null;
@@ -518,7 +625,7 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
           tried: [...local.tried, attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
         const status = terminal ? 'receiver_filled_in_animation_before_layout_changed' : changed ? 'receiver_layout_changed'
           : matched ? 'observed_reception_effect_confirmed' : 'observed_reception_effect_contradicted';
-        return { events: [{ status, evidence: [before.observation_ref, after.observation_ref] }] };
+        return { events: [{ status, evidence: [before.observation_ref, after.observation_ref] }], ...proof };
       }
       let colorMatched = false;
       if (returned?.layout === scene.layout) {
@@ -539,7 +646,7 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
       state = { ...local, directions, coupled: [...new Set(coupled)], count: local.count + 1,
         tried: [...local.tried, attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
       const status = returned?.layout !== scene.layout ? 'receiver_layout_changed' : colorMatched ? 'receiver_color_match_observed' : 'receiver_return_measured';
-      return { events: [{ status, evidence: [before.observation_ref, after.observation_ref] }] };
+      return { events: [{ status, evidence: [before.observation_ref, after.observation_ref] }], ...proof };
     },
     observePublicOutcome(before, after, input, first, second, frames = []) {
       if (learns && state?.epoch === before.level_epoch) learnConditions(before, after, input, first, second);
