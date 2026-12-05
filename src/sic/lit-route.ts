@@ -1,5 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { collectLightTiming, exposureMask, sampledExposureSites, searchLightTiming } from './lit-route-timing.ts';
 import type { LightTiming } from './lit-route-timing.ts';
@@ -24,6 +26,24 @@ const box = ([x, y]: NativePoint): NativeBox => [x, y, x + pitch - 1, y + pitch 
 
 function tilePixels(rows: NativeRows, [x, y]: NativePoint) {
   return rows.slice(y, y + pitch).flatMap(row => row.slice(x, x + pitch));
+}
+
+function matchesStripe(rows: NativeRows, point: NativePoint, colors: Scene['stripe'], axis: 0 | 1) {
+  const pixels = tilePixels(rows, point);
+  return pixels.length === pitch ** 2 && pixels.every((color, index) =>
+    color === colors[(axis === 0 ? Math.floor(index / pitch) : index % pitch) % 2]);
+}
+
+function observedLitArrival(proposal: Proposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
+  const { scene, plan } = proposal;
+  const origin = index === 0 ? scene.actor : plan.target;
+  const landing = index === 0 ? plan.target : scene.goal;
+  if (!same(landing, scene.goal) || !matchesStripe(first, origin, scene.stripe, 0)
+    || !matchesStripe(first, landing, scene.stripe, 1)) return;
+  const witness = observedCompletionFrame(frames, encloseReturnRegions(box(origin), [box(landing)]), frame =>
+    matchesStripe(frame, landing, scene.stripe, 0) && !matchesStripe(frame, origin, scene.stripe, 0));
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The horizontal stripes of the controlled piece take the place of the vertical exit stripes in the winning animation.' };
 }
 
 function stripes(rows: NativeRows, colors: [number, number], axis: 0 | 1, phase?: NativePoint): NativePoint[] {
@@ -225,7 +245,16 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       return {
         status: 'proposed', kind: family, local, scene, plan, attempt: key(scene.actor) + '/' + key(plan.target), needId: need.id,
         ...(finish?.length ? { finish } : {}),
-        binding: { observation_ref: ref, level_epoch: before.level_epoch }, actions, steps,
+        binding: { observation_ref: ref, level_epoch: before.level_epoch }, actions,
+        steps: steps.map((step, index) => ({ ...step, resolutionExplanation: index > 0 ? {
+          why: 'Use the rest of the route once the new view confirms that each tile on the corridor is unlit.',
+          expected: 'Check whether the controlled piece reaches the striped exit and the game advances.',
+        } : {
+          why: plan.wait || plan.timed || plan.refuge || same(plan.target, scene.goal) ? `${situation}.`
+            : `The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. ${plan.toward} ${plan.toward === 1 ? 'tile remains' : 'tiles remain'} from there.`,
+          expected: plan.wait ? 'Watch how the light and patrols move while the controlled piece stays on its tile.'
+            : `Check whether the controlled piece reaches ${same(plan.target, scene.goal) ? 'the striped exit' : 'the selected stopping tile'} as the lighting changes.`,
+        } })),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Reach the exit past the changing light', situation, evidence, agenda: navigation?.entries ?? [],
@@ -264,7 +293,8 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         ? proposal.plan.wait ? 'stationary_observation_returned' : 'safe_stopping_point_observed' : 'path_refused_or_interrupted' };
     },
     record(before, after, _action, first, second, proposal, index, frames) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const completion = after.levels_completed > before.levels_completed ? observedLitArrival(proposal, index, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const local = (index > 0 && memory?.epoch === before.level_epoch ? memory : null) ?? proposal.local;
       const scene = index === 0 ? proposal.scene : measure(first, proposal.scene) ?? { ...proposal.scene, actor: proposal.plan.target };
       const plan = index === 0 ? proposal.plan : { target: scene.goal, route: proposal.finish!, lit: 0, toward: 0 } as Plan;
@@ -299,7 +329,7 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       if (plan.wait && !plan.timed && recovery?.seeking && recovery !== local.recovery) {
         return { events: [], reviewEvidence: 'The wait interrupted the sequence of patrol observations. Measure again from another stopping point.' };
       }
-      return { events: [] };
+      return completion ?? { events: [] };
     },
     state: () => ({ memory, observation, timing }),
     restore(value: NativeRecord) {
