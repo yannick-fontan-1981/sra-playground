@@ -345,6 +345,12 @@ export const passageKey = ({ quantities, carried }: PassagePosition, action: num
 export const samePassage = (a: PassagePosition, b: PassagePosition | null) =>
   !!b && same(a.carried, b.carried) && same(a.quantities, b.quantities);
 
+export function passageTargetsAligned({ markers }: PassageLayout, { carried, quantities }: PassagePosition): boolean {
+  return markers.every(({ targets }, i) => Array.isArray(targets)
+    ? targets.some(({ band, amount }) => carried[i] === band && quantities[band] === amount)
+    : targets.bands.includes(carried[i]!) && quantities[carried[i]!] === targets.amount);
+}
+
 export function hasCompoundPassages(layout: PassageLayout): boolean {
   return !!layout.depths && layout.markers.length >= 3
     && layout.controls.filter(control => control.kind === 'door').length >= 3;
@@ -359,9 +365,7 @@ export function findPassage(layout: PassageLayout, initial: PassageReading, sens
   const queue: Entry[] = [{ ...initialState, depth: 0, command: -1, previous: null, gate: null }], seen = new Set([key(initialState)]);
   for (const entry of queue) {
     const { depth, carried, quantities } = entry;
-    if (depth && markers.every(({ targets }, i) => Array.isArray(targets)
-      ? targets.some(({ band, amount }) => carried[i] === band && quantities[band] === amount)
-      : targets.bands.includes(carried[i]!) && quantities[carried[i]!] === targets.amount)) {
+    if (depth && passageTargetsAligned(layout, entry)) {
       const steps: PassageStep[] = [];
       for (let item = entry; item.previous; item = item.previous) {
         steps.push({ index: item.command, next: { quantities: item.quantities, carried: item.carried } });

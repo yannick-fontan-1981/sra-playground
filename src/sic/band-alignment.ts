@@ -4,7 +4,8 @@ import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeP
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { findPassage, hasCompoundPassages, measurePassage, passageAction, passageBox, passageCommand, passageKey, passageThresholds, readPassage, samePassage,
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { findPassage, hasCompoundPassages, measurePassage, passageAction, passageBox, passageCommand, passageKey, passageTargetsAligned, passageThresholds, readPassage, samePassage,
   type IntakeLimit, type LegacyPassageLayout, type PassageLayout, type PassageStep, type PassageReading } from './band-passage.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 
@@ -121,11 +122,21 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
       ? plan.steps.slice(0, Math.min(maximumCommittedActions, nextDoor < 0 ? plan.steps.length : nextDoor)) : [move];
     const actions: NativeCommand[] = [], steps: NativeRecord[] = [];
     for (const step of batch) {
-      const action = passageCommand(layout, layout.controls[step.index]!);
+      const operation = layout.controls[step.index]!;
+      const action = passageCommand(layout, operation);
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, [action.data.x!, action.data.y!], { reason: label, evidence });
       if (!witness) break;
+      const remainingMoves = plan.distance - actions.length;
+      const reachesReference = passageTargetsAligned(layout, step.next);
+      const why = operation.kind === 'door' ? (probe
+        ? 'The two compartments have reached the measured passage levels. A click can now test whether the passage moves the markers.'
+        : 'The compartments are at the levels where this passage was observed to move a marker.')
+        : `${remainingMoves === 1 ? 'One transfer remains' : `The measured route has ${remainingMoves} moves left`}. This control produces the next quantities required by the route.`;
+      const expected = reachesReference ? 'The transported markers reach their reference heights in the expected compartments.'
+        : operation.kind === 'door' ? 'The predicted markers move between compartments while the quantities stay the same.'
+          : 'The two affected quantities change by the measured amount and the markers follow the material levels.';
       actions.push(action);
-      steps.push({ action, point_binding: witness, expected_after: step.next });
+      steps.push({ action, point_binding: witness, expected_after: step.next, resolutionExplanation: { why, expected, evidence } });
     }
     if (!actions.length) return null;
     return { status: 'proposed', kind: verifyBandTransferId, actions, needId: need.id,
@@ -267,7 +278,7 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
         reason: scored ? 'official_boundary' : matched === false ? 'band_transfer_contradicted' : 'observed_band_return',
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
-    record(before, after, _command, _first, second, proposal, index) {
+    record(before, after, _command, _first, second, proposal, index, frames) {
       if (proposal.passage) {
         const { state: source, moves } = proposal.passage, move = moves[index]!;
         const local = index > 0 && passage?.epoch === before.level_epoch ? passage : source;
@@ -275,7 +286,13 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
         const ref = after.observation_ref;
         if (after.levels_completed > before.levels_completed) {
           retained = { epoch: after.level_epoch, score: after.levels_completed, sense: local.sense, refs: [...local.refs.slice(-3), ref] };
-          return { events: [], reviewEvidence: 'The transported marker reached the height of its reference.' };
+          const { layout } = local, { view } = layout;
+          const bounds = passageBox(view, [0, 0, view.breadth - 1, view.depth - 1]);
+          const witness = !passageTargetsAligned(layout, current) && passageTargetsAligned(layout, move.next)
+            ? observedCompletionFrame(frames, bounds, frame => samePassage(move.next, readPassage(frame, layout))) : undefined;
+          return { events: [], ...(witness ? { resolutionCompletion: witness, reviewEvidence: layout.markers.length === 1
+            ? 'The winning animation shows the transported marker at the reference height in a matching compartment.'
+            : `The winning animation shows all ${layout.markers.length} markers at their reference heights in matching compartments.` } : {}) };
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const returned = readPassage(second, local.layout), matched = samePassage(move.next, returned);
