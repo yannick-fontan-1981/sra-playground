@@ -1,7 +1,7 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { currentRelayControl, inferRelayBindings, planRelayRoute, readRelayScene, recordRelayCalibration, relayPhase, relaySelection, retainScoredRelay, sameRelayLayout,
-  type RelayCalibration, type RelayRoute, type RelayScene, type RelayWitness } from './relay-configuration.ts';
+  type RelayCalibration, type RelayLeg, type RelayRoute, type RelayScene, type RelayWitness } from './relay-configuration.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const observedRelayRouteId = 'sic_configure_observed_relay_route';
@@ -16,9 +16,10 @@ type Strategy = keyof typeof observedRelayStrategies;
 type Local = { epoch: number; scene: RelayScene; route: RelayRoute; bindings: Record<number, string>; selected: number | null;
   directions: Record<number, number>; seen: Record<number, string[]>; facts: string[]; stopped: boolean;
   phaseDirections?: Record<string, number | null>; pendingPhases?: Record<number, string[]> };
-type Decision = { strategy: Strategy; command: NativeCommand; slot: number | null; phase: string | null; direction: number | null };
+type Decision = { strategy: Strategy; command: NativeCommand; slot: number | null; phase: string | null; direction: number | null;
+  leg?: RelayLeg; turns?: { chosen: number; other: number } };
 type Proposal = NativeProposal & { decision: Decision; local: Local; needId: string };
-type Result = { valid: boolean; body?: string; direction?: number | null; phase?: string };
+type Result = { valid: boolean; body?: string; direction?: number | null; phase?: string; recognized?: boolean };
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const command = (action_ref: string): NativeCommand => ({ action_ref, data: {} });
@@ -36,19 +37,53 @@ function chooseRelay(local: Local, view: RelayScene, rows: NativeRows, witness: 
   const control = currentRelayControl(view, local.scene.controls[slot]!);
   if (!control) return null;
   if (local.selected !== slot) {
-    return { strategy: 'identify_relay_control', command: point(control.point), slot, phase: null, direction: null };
+    return { strategy: 'identify_relay_control', command: point(control.point), slot, phase: null, direction: null, leg: next };
   }
   const { direction: measured, phase } = relayPhase(rows, control, witness, witness.sourceMark ? local.phaseDirections : undefined);
   const current = measured ?? local.directions[slot];
   if (current === undefined) {
     if (local.seen[slot]?.includes(phase)) return null;
-    return { strategy: 'find_observed_relay_phase', command: command(witness.reverse), slot, phase, direction: null };
+    return { strategy: 'find_observed_relay_phase', command: command(witness.reverse), slot, phase, direction: null, leg: next };
   }
   const gap = mod(next.direction - current, witness.count);
   if (gap === 0) return null;
   const forward = gap <= witness.count / 2;
   return { strategy: 'align_relay_with_receiver', command: command(forward ? witness.forward : witness.reverse), slot, phase,
-    direction: mod(current + (forward ? 1 : -1), witness.count) };
+    direction: mod(current + (forward ? 1 : -1), witness.count), leg: next,
+    turns: forward ? { chosen: gap, other: witness.count - gap } : { chosen: witness.count - gap, other: gap } };
+}
+
+function receiverDirection({ body, receiver }: RelayLeg) {
+  const [x, y] = body.point, [u, v] = receiver.point;
+  const vertical = Math.abs(v - y) <= 1 ? '' : v < y ? 'above' : 'below';
+  const horizontal = Math.abs(u - x) <= 1 ? '' : u < x ? 'to the left' : 'to the right';
+  return [vertical, horizontal].filter(Boolean).join(' and ');
+}
+
+function explainRelayChoice(decision: Decision, state: Local, linkedControl: boolean) {
+  const n = state.route.legs.length;
+  if (decision.strategy === 'launch_configured_relay_route') return {
+    why: n ? `The ${n === 1 ? 'relay setting matches' : n + ' relay settings match'} the shortest chain found using measured headings. SIC can now test the complete route with one launch.`
+      : 'The measured emitter direction points straight at the receiver. SIC can test the contact without turning a relay.',
+    expected: 'Watch whether the signal travels along the prepared route and reaches the receiver, then check the game’s progress.',
+  };
+  if (decision.strategy === 'identify_relay_control') return {
+    why: linkedControl ? 'The visible link connects this control to the relay needed next. Selecting it can check that connection before turning the relay.'
+      : decision.slot !== null && state.bindings[decision.slot]
+        ? 'An earlier selection showed that this control operates the next relay in the route. SIC selects it again so the rotation acts on the correct relay.'
+        : 'The chain needs another relay to turn. This is the first control without a known mapping. Its return can show which relay it selects.',
+    expected: 'Look for a change on exactly one relay and use it to identify which relay this control selects.',
+  };
+  if (decision.strategy === 'find_observed_relay_phase') return {
+    why: 'The selected relay’s current appearance has no recognized direction. Turning it using the measured control can bring it to a known appearance and establish its heading.',
+    expected: 'Check whether the new appearance matches a heading measured earlier. A new appearance alone leaves the heading open.',
+  };
+  const { turns, leg } = decision;
+  if (!turns || !leg) return undefined;
+  const bearing = receiverDirection(leg), target = bearing ? `the next receiver ${bearing}` : 'the next receiver';
+  const comparison = turns.chosen === turns.other ? `Both directions take ${turns.chosen} turns. SIC uses the forward control in a tie.`
+    : `This direction takes ${turns.chosen} ${turns.chosen === 1 ? 'turn' : 'turns'} to align with ${target}. The other direction takes ${turns.other}.`;
+  return { why: comparison, expected: 'Check that the relay changes to the next heading expected for this turn.' };
 }
 
 function inspectRelayReturn(proposal: Pick<Proposal, 'decision' | 'local'>, witness: RelayWitness, first: NativeRows, second: NativeRows): Result {
@@ -64,10 +99,23 @@ function inspectRelayReturn(proposal: Pick<Proposal, 'decision' | 'local'>, witn
     const other = Object.keys(local.bindings).some(index => Number(index) !== slot && local.bindings[Number(index)] === body?.ref);
     if (!body || other || body.ref === local.scene.goal.ref || body.ref === local.route.source.ref
       || local.bindings[slot] && local.bindings[slot] !== body.ref) return { valid: false };
-    return { valid: true, body: body.ref, direction, phase };
+    return { valid: true, body: body.ref, direction, phase, recognized: direction !== null };
   }
   return { valid: phase !== decision.phase && (direction === null || decision.direction === null || direction === decision.direction),
-    direction: direction ?? decision.direction, phase };
+    direction: direction ?? decision.direction, phase, recognized: direction !== null };
+}
+
+function describeRelayReturn(strategy: Strategy, returned: Result | null) {
+  if (strategy === 'launch_configured_relay_route') return 'The launch did not produce official progress. This route closes so SIC can reassess the board.';
+  if (!returned?.valid) return 'The board did not confirm the expected selection or change of heading. SIC ended this route to check the state again.';
+  if (strategy === 'identify_relay_control') return returned.recognized
+    ? 'The selected relay changed appearance in response to the control. Its appearance also matches a measured heading.'
+    : 'The control selected a single visible relay. Its heading is still open.';
+  if (returned.recognized) return strategy === 'find_observed_relay_phase'
+    ? 'The relay changed to a recognized appearance. SIC can now use the heading associated with it.'
+    : 'The returned appearance matches the projected next heading.';
+  return strategy === 'find_observed_relay_phase' ? 'The relay changed appearance. Its direction is still open.'
+    : 'The relay changed appearance as expected. Its new heading is projected from the measured turn.';
 }
 
 function rememberRelayPhases(state: Local, decision: Decision, returned: Result, slot: number, count: number) {
@@ -168,7 +216,8 @@ export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
       const id = 'relay-route:' + need.id;
       return { status: 'proposed', kind: observedRelayRouteId, actions, local: state, decision, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: decision.direction }],
+        steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: decision.direction,
+          resolutionExplanation: explainRelayChoice(decision, state, Boolean(traceableControl)) }],
         sicSituationCard: { strategy: decision.strategy, need: 'Prepare a visible path from the emitter to the receiver',
           situation: label, mode: decision.strategy === 'identify_relay_control' ? 'assimilation' : 'solving', evidence, agenda: [],
           source: route.source.bbox, control: control?.bbox ?? null, receivers: route.legs.map(leg => leg.receiver.bbox) },
@@ -186,16 +235,19 @@ export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
       if (after.levels_completed > before.levels_completed) {
         return { matched: true, seal_prefix: true, reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       }
-      const matched = !!witness && inspectRelayReturn(proposal, witness, first, second).valid;
-      return { matched, seal_prefix: true, reason: matched ? 'relay_selection_or_phase_confirmed' : 'relay_prediction_unconfirmed' };
+      const returned = witness ? inspectRelayReturn(proposal, witness, first, second) : null;
+      const matched = !!returned?.valid;
+      return { matched, seal_prefix: true, reason: matched ? 'relay_selection_or_phase_confirmed' : 'relay_prediction_unconfirmed',
+        observed: describeRelayReturn(proposal.decision.strategy, returned) };
     },
     record(before, after, _action, first, second, proposal, _index, frames) {
-      if (witness && after.levels_completed > before.levels_completed && proposal.decision.strategy === 'launch_configured_relay_route') {
-        witness = retainScoredRelay(witness, proposal.local.route, before, after, first, frames, proposal.local.phaseDirections, proposal.local.scene) ?? witness;
+      const reviewed = witness && after.levels_completed > before.levels_completed && proposal.decision.strategy === 'launch_configured_relay_route'
+        ? retainScoredRelay(witness, proposal.local.route, before, after, first, frames, proposal.local.phaseDirections, proposal.local.scene) : null;
+      witness = reviewed?.retained ?? witness;
+      if (witness && before.level_epoch === after.level_epoch) {
+        local = observeRecalledRelay(proposal, witness, first, second, after.observation_ref).local;
       }
-      if (!witness || before.level_epoch !== after.level_epoch) return { events: [] };
-      local = observeRecalledRelay(proposal, witness, first, second, after.observation_ref).local;
-      return { events: [] };
+      return { events: [], ...reviewed?.proof };
     },
     state: () => ({ calibration, witness, local }),
     restore(value: NativeRecord) {
