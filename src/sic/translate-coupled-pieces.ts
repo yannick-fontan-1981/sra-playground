@@ -5,7 +5,7 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
+import { describeAxisTranslation, maximumCommittedActions, nextPlanMilestone, unchangedOutside } from './plan-step.ts';
 import { contactBox, identifyContactRoute, identifyMaskedContactRoute, identifyRelayContactRoute, observeContactRoute, planContacts, selectionPoint,
   type ContactCalibration, type ContactRoute, type ContactRouteMove } from './rectangular-contact-route.ts';
 import { calibratedPeriodicContact, choosePeriodicSample, matchesPeriodicContact, matchesPeriodicPlacements, measurePeriodicContact, observePeriodicContact,
@@ -74,17 +74,35 @@ function explainPairStep(local: State, path: readonly Move[], index: number, sup
   expected: `The selected piece should reach ${boardPosition(destination)} while the other piece stays in place.` };
 }
 
-function explainTimedStep(route: PeriodicContactRoute, move: PeriodicContactMove, timed: boolean, reason: string, index: number) {
+function distinctPeriodicStep(move: PeriodicContactMove) {
+  return move.contact !== null || move.automatic.length > 0 || move.payloadContact !== undefined
+    || move.carrierContact !== undefined || move.direction[0] === 'ACTION6';
+}
+
+function explainTimedStep(route: PeriodicContactRoute, move: PeriodicContactMove, timed: boolean, reason: string,
+  path: readonly PeriodicContactMove[], index: number) {
   if (!timed) return { why: `${reason}. The rhythm determines when the direct route can be used.`,
     expected: 'Compare where the controlled piece lands and how far the nearby edges extend or retract.' };
   const where = (cell: number) => boardPosition(periodicContactBox(route, cell));
   const pose = move.pose;
+  const before = index ? path[index - 1]!.pose : route.pose;
+  const [x, y] = periodicContactBox(route, before.actor), [u, v] = periodicContactBox(route, pose.actor);
+  const shift = describeAxisTranslation([x, y], [u, v]);
   const expected = move.direction[0] === 'ACTION6' ? `The selection marker should move to the piece at ${where(pose.actor)}.`
     : move.carrierContact !== undefined ? `The contacted piece should reach ${where(pose.carriers![move.carrierContact]!)}, with control still on the current piece.`
       : move.payloadContact !== undefined ? `The shaped piece should reach ${where(pose.payloads![move.payloadContact]!)}, its planned position.`
         : move.contact !== null ? `The contacted pusher should move to ${where(pose.sources[move.contact]!)}, clearing its prior position.`
-          : `Check that the controlled piece reaches ${where(pose.actor)} ${move.automatic.length ? 'during the projected extension' : 'while the measured moving edges advance through their next positions'}.`;
-  return { why: index ? 'Continue toward the opening while the current gap is available.' : reason + '.', expected };
+          : `${shift ? `The piece should move ${shift} to ${where(pose.actor)}` : `The piece should ${pose.actor === before.actor ? 'stay at' : 'reach'} ${where(pose.actor)}`} as the moving edges advance.`;
+  if (distinctPeriodicStep(move)) return { why: `${reason}.`, expected };
+  const next = nextPlanMilestone(path, index, distinctPeriodicStep);
+  const turns = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+  const why = next?.step.direction[0] === 'ACTION6'
+    ? `The plan moves this piece through the available gap in ${turns(next.moves - 1)} before selecting the other piece.`
+    : next?.step.automatic.length
+      ? `The approach uses the gap before a measured moving edge is projected to carry the piece in ${turns(next.moves)}.`
+      : next ? `Walking through this gap sets up the next contact in ${turns(next.moves)}, including the contact itself.`
+        : `The measured rhythm keeps a route available for the remaining ${turns(path.length - index)} to fit the pieces into their openings.`;
+  return { why, expected };
 }
 
 function measure(rows: NativeRows): { model: Model; position: Position } | null {
@@ -301,12 +319,10 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
     : route.payloads && !timed ? [] : planPeriodicContact(route, keys, Math.min(remaining, route.payloads ? 96 : 48));
   const first = timed ? path[0] : choosePeriodicSample(route, path, keys);
   if (!first) return null;
-  const distinctStep = (move: PeriodicContactMove) => move.contact !== null || move.automatic.length > 0
-    || move.payloadContact !== undefined || move.carrierContact !== undefined || move.direction[0] === 'ACTION6';
-  const contact = distinctStep(first);
+  const contact = distinctPeriodicStep(first);
   const batch = [first];
   if (timed && !contact) for (const move of path.slice(1, Math.min(maximumCommittedActions, remaining))) {
-    if (distinctStep(move)) break;
+    if (distinctPeriodicStep(move)) break;
     batch.push(move);
   }
   const ref = observation.observation_ref;
@@ -345,7 +361,7 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
     periodicMoves: batch, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: route.epoch },
     steps: actions.map((action, i) => ({ action, expected_after: timed ? batch[i]!.pose : null,
-      resolutionExplanation: explainTimedStep(route, batch[i]!, timed, reason, i),
+      resolutionExplanation: explainTimedStep(route, batch[i]!, timed, reason, path, i),
       ...(witness ? { point_binding: witness } : {}) })),
     sicSituationCard: { strategy: choice.selected.id, need: 'Reach the matching opening through periodic contact', situation: reason,
       evidence, agenda: choice.entries, mode, triggerCard: choice.card,
