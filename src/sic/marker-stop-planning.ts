@@ -6,7 +6,7 @@ import { colorName } from './contact-discoveries.ts';
 import { assignStopTargets, coversStopMarkers, measureMaterialStopScene, measureStopScene, planStopPlacement,
   reconcileStopMaterial, stopEdgeKey, stopSceneMatches, stopShapeBox,
   type StopLayout, type StopScene, type StopStep } from './marker-stop-placement.ts';
-import { maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
+import { describeAxisTranslation, maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export type StopControls = { motion: [string, Point][]; selector: string; refs: string[] };
@@ -22,10 +22,7 @@ const glyph = (shape: StopScene['pieces'][number]['shape']) => shape.kind === 'c
 const numberOf = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
 
 function shiftDescription(before: NativeBox, after: NativeBox) {
-  const dx = after[0] - before[0], dy = after[1] - before[1];
-  if (dx !== 0 && dy === 0) return `${numberOf(Math.abs(dx), 'pixel')} ${dx < 0 ? 'left' : 'right'}`;
-  if (dy !== 0 && dx === 0) return `${numberOf(Math.abs(dy), 'pixel')} ${dy < 0 ? 'up' : 'down'}`;
-  return null;
+  return describeAxisTranslation([before[0], before[1]], [after[0], after[1]]);
 }
 
 function explainStopStep(prior: StopScene, step: StopStep, route: readonly StopStep[], index: number,
