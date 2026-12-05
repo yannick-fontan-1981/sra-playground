@@ -60,12 +60,17 @@ function bracketMatches(rows: NativeRows, box: NativeBox, model: Bracket) {
 export async function readRuleSynthesis(rows: NativeRows, layout: RuleSynthesis): Promise<WordState | null> {
   const focus = layout.sides.flatMap((item, i) => bracketMatches(rows, item.box, layout.bracket) ? [i] : []);
   if (focus.length !== 1) return null;
+  const symbols = await readRuleSymbols(rows, layout);
+  return symbols ? [symbols, focus[0]!] : null;
+}
+
+export async function readRuleSymbols(rows: NativeRows, layout: RuleSynthesis): Promise<string[] | null> {
   const values = await Promise.all([...layout.sides, ...layout.examples].map(item => glyphs(rows, item, layout.ink)));
   const observed = values.slice(0, layout.sides.length);
   if (!equal(values.slice(layout.sides.length), layout.words)
     || observed.some((word, i) => word.length !== layout.sides[i]!.arity
       || (layout.middleType === undefined && word.some(glyph => glyph !== word[0])))) return null;
-  return [observed.map(word => layout.middleType === undefined ? word[0]! : JSON.stringify(word)), focus[0]!];
+  return observed.map(word => layout.middleType === undefined ? word[0]! : JSON.stringify(word));
 }
 
 export async function measureRuleSynthesis(observation: WordObservation, rows: NativeRows): Promise<RuleSynthesis | null> {

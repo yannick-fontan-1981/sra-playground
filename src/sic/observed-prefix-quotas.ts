@@ -3,6 +3,7 @@ import { measureRootedLengths } from '../logos-engine/v6-rooted-quota-observatio
 import { currentRootedMarkSupportMatches, measureRootedQuotaWithMarkSupport } from '../logos-engine/v6-rooted-quota-mark-support.ts';
 import { propagateRootedQuota, stepRootedQuota } from '../logos-engine/v6-rooted-quota-mechanics.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const observedPrefixQuotasId = 'sic_satisfy_observed_prefix_quotas';
@@ -17,7 +18,7 @@ type Model = {
 type Trial = { epoch: number; scene: Scene | null; model: Model | null };
 type Witness = { epoch: number; model: Model; boundary: string };
 type Edit = { chain: number; rank: number; point: NativePoint; bounds: NativeBox };
-type Proposal = NativeProposal & { scene: Scene; model: Model; expected: number[]; needId: string };
+type Proposal = NativeProposal & { scene: Scene; model: Model; expected: number[]; needId: string; completesCounts?: boolean };
 const same = (first: unknown, second: unknown) => JSON.stringify(first) === JSON.stringify(second);
 
 function measureScene(rows: NativeRows, empty: number | null = null): Scene | null {
@@ -131,9 +132,20 @@ export function createSicObservedPrefixQuotas(): NativeFamily<Proposal> {
         satisfactionContract: 'observe_expected_prefix_and_official_progress' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = 'prefix-quota:' + need.id;
-      return { status: 'proposed', kind: observedPrefixQuotasId, actions, scene, model, expected: step.values.filled_lengths, needId: need.id,
+      const expected = step.values.filled_lengths as number[], counts = step.values.marginal_counts;
+      const [column, row] = scene.chains[chain].cells[rank] as NativePoint;
+      const lengthBefore = old[chain]!, operation = lengthBefore < length ? 'extends' : 'shortens';
+      const completesCounts = same(expected, desired);
+      const forecast = completesCounts
+        ? 'If the click behaves as measured, every row and column count should match its marks.'
+        : `After this click, row ${row + 1} should have ${counts[`row:${row}`] ?? 0} of its ${scene.row_marks[row]} required cells and column ${column + 1} should have ${counts[`column:${column}`] ?? 0} of its ${scene.column_marks[column]}.`;
+      return { status: 'proposed', kind: observedPrefixQuotasId, actions, scene, model, expected, needId: need.id, completesCounts,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, point_binding: binding, expected_after: step.values.filled_lengths }],
+        steps: [{ action, point_binding: binding, expected_after: expected,
+          resolutionExplanation: {
+            why: `The row and column marks leave one set of tube lengths. The first tube still out of place has ${lengthBefore} filled cells and needs ${length}. This click ${operation} it to that length using the edit observed earlier.`,
+            expected: forecast,
+          } }],
         sicSituationCard: { strategy, need: 'Make the filled cells satisfy the visible row and column counts',
           situation: label, mode: 'solving', evidence, agenda: [], target: edit.bounds, fromLength: old[chain], toLength: length },
         question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
@@ -151,11 +163,22 @@ export function createSicObservedPrefixQuotas(): NativeFamily<Proposal> {
         return { matched: true, seal_prefix: true, reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       }
       const matched = confirmQuotaReturn(proposal, second);
-      return { matched, seal_prefix: true, reason: matched ? 'prefix_and_quota_marks_confirmed' : 'prefix_or_quota_prediction_contradicted' };
+      const edit = editForPoint(proposal.scene, proposal.actions[0]!);
+      const observed = matched && edit
+        ? `The clicked tube now has ${proposal.expected[edit.chain]} filled cells. The other tube lengths and the required counts stayed the same.`
+        : undefined;
+      return { matched, seal_prefix: true, ...(observed ? { observed } : {}),
+        reason: matched ? 'prefix_and_quota_marks_confirmed' : 'prefix_or_quota_prediction_contradicted' };
     },
-    record(before, after, _command, _first, second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, frames = []) {
       if (after.levels_completed > before.levels_completed && witness) {
         witness = { ...witness, epoch: after.level_epoch, boundary: after.observation_ref };
+        if (proposal.completesCounts) {
+          const resolutionCompletion = observedCompletionFrame(frames, [0, 0, first[0]!.length - 1, first.length - 1],
+            rows => confirmQuotaReturn(proposal, rows));
+          if (resolutionCompletion) return { events: [], resolutionCompletion,
+            reviewEvidence: 'The winning animation shows the predicted tube lengths and the same row and column marks. The filled cells now match every marked count.' };
+        }
       } else if (!confirmQuotaReturn(proposal, second)) stopped = before.level_epoch;
       return { events: [] };
     },

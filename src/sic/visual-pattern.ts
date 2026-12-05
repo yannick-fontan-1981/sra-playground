@@ -1,6 +1,9 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { explainVisual, visualInterior, visualLayout, visualSequenceConfiguration } from '../logos-engine/v6-visual-sequences.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { chooseFromFeedback, feedbackChoiceFacts, feedbackChoiceModule } from './feedback-choice-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { visualRelation, visualRelationDescriptions } from './visual-sequence-relations.ts';
@@ -24,6 +27,40 @@ function combinedCycles(explanation: Awaited<ReturnType<typeof explainVisual>>) 
   return periods.length > 1 ? `Match the independent cycles of ${periods.join(' and ')} cards at the missing rank` : null;
 }
 
+type Rule = { model?: string; period?: number; quarter_turn_step?: number; support_ranks?: number[] };
+
+function repeatEvidence(rule: Rule | undefined, missing: number, subject: string): string | undefined {
+  if (!rule?.period) return undefined;
+  if (rule.period === 1) return `${subject} stays the same across the visible cards.`;
+  const sample = rule.support_ranks?.filter(rank => (rank - missing) % rule.period! === 0)
+    .sort((a, b) => Math.abs(a - missing) - Math.abs(b - missing))[0];
+  return `${subject} repeats every ${rule.period} cards.` + (sample !== undefined ? ` At the gap it should match card ${sample + 1}.` : '');
+}
+
+function geometryEvidence(rules: Rule[] | undefined, missing: number, subject: string): string | undefined {
+  const rule = rules?.[0];
+  if (!rule) return undefined;
+  switch (rule.model) {
+    case 'mask_cycle': return repeatEvidence(rule, missing, subject);
+    case 'rigid_card_rotation': {
+      const turn = ((rule.quarter_turn_step! % 4) + 4) % 4;
+      return turn ? `${subject} turns ${turn === 2 ? 'halfway around' : `a quarter turn ${turn === 1 ? 'clockwise' : 'counterclockwise'}`} from card to card.` : undefined;
+    }
+    case 'center_preserving_solid_rectangle': return `${subject} keeps the same center, with width and height following the visible pattern.`;
+    case 'identical_unit_count_on_measured_lattice': return `${subject} follows the measured count of identical pieces and their observed spacing.`;
+    case 'shape_and_enclosed_fill': return `${subject} follows both the outer shape pattern and the pattern of filled interiors.`;
+  }
+}
+
+function describePattern(explanation: Awaited<ReturnType<typeof explainVisual>>, missing: number, palette: readonly string[]) {
+  if (!explanation) return '';
+  const { color_laws, geometry_laws, layers } = explanation as { color_laws?: Rule[]; geometry_laws?: Rule[];
+    layers?: { palette_value: number; laws: Rule[] }[] };
+  const descriptions = layers?.map(({ palette_value, laws }) => geometryEvidence(laws, missing, `The ${colorName(palette_value, palette)} shape`))
+    ?? [repeatEvidence(color_laws?.[0], missing, 'The color'), geometryEvidence(geometry_laws, missing, 'The shape')];
+  return descriptions.filter(Boolean).join(' ');
+}
+
 export function fillsTarget(proposal: Pick<Proposal, 'target' | 'preserve' | 'expected'>, first: NativeRows, second: NativeRows) {
   return sameRaster(visualInterior(second, proposal.target), proposal.expected) &&
     proposal.preserve.every(box => sameRaster(visualInterior(first, box), visualInterior(second, box)));
@@ -40,11 +77,13 @@ export async function uniquePatternOption(observation: NativeObservation, rows: 
   let choice: (typeof options)[number] | undefined;
   let relation: ReturnType<typeof visualRelation> = null;
   let cycles: string | null = null;
+  let pattern = '';
   for (const option of options) {
     const explanation = await explainVisual(cards, active.missing, option.raster, background, config);
     if (!explanation) continue;
     if (choice) return null;
     choice = option;
+    pattern = describePattern(explanation, active.missing, observation.palette ?? []);
     if (!strict) cycles = combinedCycles(explanation);
   }
   if (!choice) {
@@ -57,7 +96,7 @@ export async function uniquePatternOption(observation: NativeObservation, rows: 
     }
   }
   if (!choice) return null;
-  return { layout, choice, relation, cycles };
+  return { layout, choice, relation, cycles, pattern };
 }
 
 export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
@@ -75,7 +114,7 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       if (prior?.stopped) return null;
       const measured = await uniquePatternOption(observation, rows, configuration ??= visualSequenceConfiguration());
       if (!measured) return null;
-      const { layout, choice, relation, cycles } = measured, { active, options } = layout;
+      const { layout, choice, relation, cycles, pattern } = measured, { active, options } = layout;
       const [l, t, r, b] = choice.box;
       const point: NativePoint = [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
       const command = { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } };
@@ -94,14 +133,21 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `visual-pattern:${need.id}`, actions = [command];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
+      const orbit = relation?.orbit;
+      const reading = pattern || (orbit ? `The ${colorName(orbit.ink, observation.palette ?? [])} marker moves around ${orbit.period} landmarks. This card fits the pattern of increasing each clockwise step by ${orbit.difference}, counting around the ring.`
+        : relation ? `${visualRelationDescriptions[relation.kind]}.` : 'The colors and shapes on the visible cards predict which one fills the gap.');
       return { status: 'proposed', kind: verifyPatternChoiceId, actions, target, preserve, expected: choice.raster, needId: need.id,
-        steps: [{ action: command, expected_after: null, point_binding: binding }],
+        steps: [{ action: command, expected_after: null, point_binding: binding,
+          resolutionExplanation: {
+            why: `${reading} Only one of the ${options.length} available cards fits at position ${active.missing + 1}.`,
+            expected: 'The missing space should show the chosen card. The other cards should stay the same.',
+          } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
         sicSituationCard: { strategy, need: 'Fill the missing card', mode,
-          situation: relation ? visualRelationDescriptions[relation] : cycles
+          situation: relation ? visualRelationDescriptions[relation.kind] : cycles
             ?? `One of ${options.length} options fits the measured color and shape relations. Acceptance still needs a return.`,
           agenda: [], evidence, triggerCard: decision.receipt.workflow,
           target, option: choice.box, examples: active.boxes.filter(box => box !== target) },
@@ -119,12 +165,20 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       const boundary = after.levels_completed > before.levels_completed;
       const matched = boundary || fillsTarget(proposal, first, second);
       return { matched, seal_prefix: true, reason: boundary ? 'official_boundary' : matched ? 'predicted_card_observed' : 'predicted_card_unconfirmed',
+        ...(!boundary && matched ? { observed: 'The missing space now shows the chosen card. The other cards stayed the same.' } : {}),
         ...(matched ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
-    record(before, after, _command, first, second, proposal) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const previous = state?.epoch === before.level_epoch ? state.evidence : [];
-      state = { epoch: before.level_epoch, stopped: !fillsTarget(proposal, first, second), evidence: [...previous.slice(-3), after.observation_ref] };
+    record(before, after, _command, first, second, proposal, _index, frames = []) {
+      if (before.level_epoch === after.level_epoch && before.state === after.state) {
+        const previous = state?.epoch === before.level_epoch ? state.evidence : [];
+        state = { epoch: before.level_epoch, stopped: !fillsTarget(proposal, first, second), evidence: [...previous.slice(-3), after.observation_ref] };
+      }
+      if (after.levels_completed > before.levels_completed) {
+        const resolutionCompletion = observedCompletionFrame(frames, encloseReturnRegions(proposal.target, proposal.preserve),
+          frame => fillsTarget(proposal, first, frame));
+        if (resolutionCompletion) return { events: [], resolutionCompletion,
+          reviewEvidence: 'The winning animation shows the predicted card filling the gap. The other cards in the pattern stayed the same.' };
+      }
       return { events: [] };
     },
     state: () => ({ state }),
