@@ -13,9 +13,10 @@ import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, obse
   pixelsAt, pointKey, reserveSteps, stripUnits, type FramedReserve, type FramedRotation, type FramedTransport, type ManagedFramedPlan } from './managed-framed-access.ts';
 import { chooseCycleStep, cycleSubject, learnCycleGauge, observeCycleStep, readCycleLayout, readCycleReserve, readCycleSymbol,
   type CycleGauge, type CycleKnowledge, type CycleState, type CycleStep } from './inset-cycle-route.ts';
-import { chooseCompositeCycleStep, observeCompositeCycleStep, readCompositeCycle,
+import { chooseCompositeCycleStep, observeCompositeCycleStep, readCompositeCycle, sampleCycleGlyph,
   type CompositeCycleEvidence, type CompositeCycleState, type CompositeCycleStep } from './inset-composite-route.ts';
-import { chooseOrientedCycleStep, hasOrientation, observeOrientedCycleStep, readOrientedCycle } from './inset-oriented-cycle.ts';
+import { chooseOrientedCycleStep, hasOrientation, observeOrientedCycleStep, orientedGlyph, readOrientedCycle,
+  type OrientedCycleState, type OrientedGlyph } from './inset-oriented-cycle.ts';
 import { carriedBandInks, chooseGlyphRoute, observeGlyphRoute, readGlyph, readGlyphRoute,
   type Glyph, type GlyphRouteMemory, type GlyphRouteState, type GlyphRouteStep } from './managed-glyph-access.ts';
 import { chooseGlyphWorkshopStep, observeGlyphWorkshop, readGlyphWorkshop,
@@ -95,18 +96,45 @@ function explainCycleChoice(step: CycleStep | CompositeCycleStep | GlyphRouteSte
   return { why: `${goal} ${route}`, expected: `The next position is ${position(landing)}. ${check}` };
 }
 
-function glyphArrival(target: NativePoint, source: NativePoint, pitch: number, actor: readonly number[],
-  display: NativeBox, scale: number, wanted: Glyph, first: NativeRows, frames: readonly NativeRows[]) {
+function observedGlyphArrival(target: NativePoint, source: NativePoint, pitch: number, actor: readonly number[],
+  display: NativeBox, first: NativeRows, frames: readonly NativeRows[], matchesDisplay: (rows: NativeRows) => boolean) {
   if (pointKey(source) === pointKey(target) || actor.length !== pitch ** 2
     || !pixelsAt(first, source, pitch).every((value, i) => value === actor[i])
     || pixelsAt(first, target, pitch).every((value, i) => value === actor[i])) return undefined;
   const bounds = encloseReturnRegions(footprint(source, pitch), [footprint(target, pitch), display]);
-  return observedCompletionFrame(frames, bounds, frame => {
+  return observedCompletionFrame(frames, bounds, frame => matchesDisplay(frame)
+    && pixelsAt(frame, target, pitch).every((value, i) => value === actor[i])
+    && pixelsAt(frame, source, pitch).some((value, i) => value !== actor[i]));
+}
+
+function glyphArrival(target: NativePoint, source: NativePoint, pitch: number, actor: readonly number[],
+  display: NativeBox, scale: number, wanted: Glyph, first: NativeRows, frames: readonly NativeRows[]) {
+  return observedGlyphArrival(target, source, pitch, actor, display, first, frames, frame => {
     const shown = readGlyph(frame, display, scale);
-    return shown?.mask === wanted.mask && shown.ink === wanted.ink
-      && pixelsAt(frame, target, pitch).every((value, i) => value === actor[i])
-      && pixelsAt(frame, source, pitch).some((value, i) => value !== actor[i]);
+    return shown?.mask === wanted.mask && shown.ink === wanted.ink;
   });
+}
+
+function orientedExitEvidence(local: OrientedCycleState, step: CompositeCycleStep, first: NativeRows, frames: readonly NativeRows[]) {
+  const { layout, at } = local;
+  const requests = layout.requests ?? [{ at: layout.exit, wanted: layout.wanted }];
+  const request = step.purpose === 'exit' && requests.find(candidate => pointKey(candidate.at) === pointKey(step.step));
+  if (!request) return undefined;
+  const { point: origin, side, scale } = layout.display;
+  const display = footprint(origin, side * scale);
+  const matches = (glyph: OrientedGlyph | null) => glyph?.mask === request.wanted.mask && glyph.ink === request.wanted.ink
+    && glyph.turn === request.wanted.turn;
+  const matchesDisplay = (rows: NativeRows) =>
+    matches(orientedGlyph(sampleCycleGlyph(rows, origin, side, scale), side, layout.anchorInk, layout.displayGround));
+  const witness = observedGlyphArrival(request.at, at, layout.pitch, layout.body, display, first, frames, matchesDisplay);
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The winning animation shows the piece at the exit with matching shape, color and orientation on the display.' };
+  const inset: NativePoint = [request.at[0] + 1, request.at[1] + 1];
+  const observedRequest = orientedGlyph(sampleCycleGlyph(first, inset, side, 1), side, layout.anchorInk, layout.exitRim);
+  if (!matchesDisplay(first) || !matches(observedRequest)) return undefined;
+  const bounds = encloseReturnRegions(footprint(at, layout.pitch), [footprint(request.at, layout.pitch), display]);
+  return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+    reviewEvidence: 'The board at submission shows the display and the exit with matching shape, color and orientation.' };
 }
 
 function sameLanding(first: NativeRows, second: NativeRows, { at, pitch, floor, colors }: Body, landing: NativePoint,
@@ -670,7 +698,12 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             const knowledge = carryOrientedFogGlyph(local, first, after.observation_ref);
             if (knowledge) fogCarry = { epoch: after.level_epoch, knowledge };
           }
-          return { events: [], ...(hasOrientation(local) ? { reviewEvidence: 'The matched shape, color and orientation opened the exit.' } : {}) };
+          const step = proposal.composite.step;
+          if (hasOrientation(local) && step.purpose === 'exit') {
+            return orientedExitEvidence(local, step, first, frames) ?? { events: [],
+              reviewEvidence: 'The final action followed a route to an exit for the matching shape, color and orientation. The board transition leaves the arrival unverified.' };
+          }
+          return { events: [] };
         }
         if (proposal.glyphRoute) {
           const { local, step } = proposal.glyphRoute;
@@ -705,6 +738,16 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           transfer = { epoch: before.level_epoch, rotation, confirmedMoves: state.confirmedMoves, victory: after.observation_ref };
           meter.observe(after.level_epoch, after.observation_ref, second);
           return { events: [], reviewEvidence: 'The exit was reached after alignment. Retain the selective rotation for the next layout.' };
+        }
+        const step = proposal.cycle?.step;
+        if (learned && step?.purpose === 'exit' && pointKey(step.step) === pointKey(learned.layout.exit)
+          && (after.level_epoch !== before.level_epoch || after.state !== before.state)) {
+          const { layout, at } = learned, { exit, pitch, body, symbol } = layout;
+          const display = footprint(symbol.point, symbol.side * symbol.scale);
+          const witness = observedGlyphArrival(exit, at, pitch, body, display, first, frames,
+            frame => readCycleSymbol(frame, layout) === symbol.target);
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows the piece at the exit while the displayed motif matches the measured exit motif.' };
         }
       }
       if (after.level_epoch !== before.level_epoch || after.state !== before.state) return { events: [] };

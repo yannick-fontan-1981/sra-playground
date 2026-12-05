@@ -1,7 +1,9 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { searchCoverageRoute } from './coverage-route.ts';
@@ -31,6 +33,7 @@ const boxHeight = ([, top, , bottom]: NativeBox) => bottom - top + 1;
 const center = ([left, top, right, bottom]: NativeBox): NativePoint => [Math.ceil((left + right) / 2), Math.ceil((top + bottom) / 2)];
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const key = (point: NativePoint) => point.join(',');
+const positionLabel = ([x, y]: NativePoint) => `(${x}, ${y})`;
 const aligned = (tile: Tile, origin: Tile, pitch: number) =>
   (tile.point[0] - origin.point[0]) % pitch === 0 && (tile.point[1] - origin.point[1]) % pitch === 0;
 const asTile = (part: Part): Tile => ({ box: part.bbox, point: center(part.bbox), color: part.color });
@@ -307,6 +310,48 @@ function distances(scene: Scene): Map<Tile, number> {
   return reachable;
 }
 
+function exitEvidence(proposal: Proposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
+  const { scene, memory } = proposal;
+  const from = proposal.route?.[index - 1] ?? scene.actor;
+  const landing = proposal.route?.[index] ?? proposal.arrival ?? proposal.target;
+  if (!same(landing.point, scene.goal.point) || same(from.point, landing.point)) return undefined;
+  const before = geometricComponents(first);
+  const actor = before.find(part => part.color === memory.ground && same(center(part.bbox), from.point)
+    && boxWidth(part.bbox) === boxWidth(scene.actor.box) && boxHeight(part.bbox) === boxHeight(scene.actor.box));
+  if (!actor) return undefined;
+  const mask = new Set(actor.mask.map(key));
+  const looksLikeActor = (part: Part) => part.color === actor.color && part.area === actor.area
+    && part.mask.every(pixel => mask.has(key(pixel)));
+  const goal = before.find(part => same(center(part.bbox), landing.point)
+    && boxWidth(part.bbox) === boxWidth(scene.goal.box) && hasCenteredInset(part, before));
+  if (!goal || looksLikeActor(goal)) return undefined;
+  const bounds = encloseReturnRegions(actor.bbox, [goal.bbox]);
+  const witness = observedCompletionFrame(frames, bounds, frame => {
+    const positions = geometricComponents(frame).filter(looksLikeActor).map(part => center(part.bbox));
+    return positions.some(point => same(point, landing.point)) && !positions.some(point => same(point, from.point));
+  });
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The winning animation shows the moving piece at the previously marked exit.' };
+  const source = cropReturn(first, actor.bbox, 1).flat();
+  const marked = cropReturn(first, goal.bbox, 1).flat();
+  const color = actor.color, total = source.filter(ink => ink === color).length;
+  let matching = 0;
+  const partial = source.length === marked.length && observedCompletionFrame(frames, bounds, frame => {
+    const arrived = cropReturn(frame, goal.bbox, 1).flat();
+    if (arrived.some((ink, i) => ink !== source[i] && ink !== marked[i])) return false;
+    const newInk = arrived.some((ink, i) => ink === color && source[i] === color && marked[i] !== color);
+    if (!newInk || cropReturn(frame, actor.bbox, 1).flat().every((ink, i) => ink === source[i])) return false;
+    matching = arrived.filter((ink, i) => ink === color && source[i] === color).length;
+    return matching > total / 2;
+  });
+  if (partial && partial.frameIndex !== null) return { events: [],
+    resolutionAnimation: { frameIndex: partial.frameIndex, bounds },
+    reviewEvidence: `The starting pattern changed. At the exit, ${matching} of the piece’s ${total} colored pixels match the projected landing. The unmatched positions keep the exit’s earlier appearance.` };
+  if (goal.color === memory.highlight) return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+    reviewEvidence: 'The board at submission shows the marked exit available as a highlighted jump. The arrival itself remains unverified in the animation.' };
+  return undefined;
+}
+
 export function createSicHighlightedRoute(family = highlightedRouteId): NativeFamily<Proposal> {
   const learns = family === learnHighlightedRouteId;
   let state: Memory | null = null;
@@ -419,7 +464,17 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         ...(transfer ? { arrival: landing } : {}),
         ...(route.length > 1 ? { route } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps,
+        steps: steps.map((ticket, index) => {
+          const next = route[index] ?? target;
+          const left = distance?.get(next);
+          const atExit = same(ticket.expected_after, scene.goal.point);
+          const why = transfer ? `The marked entrance may transfer the piece to ${positionLabel(landing.point)}. That landing is the position the route needs to check.`
+            : atExit ? 'The exit is a highlighted landing for the measured jump. Reaching it tests whether the frame accepts the piece.'
+              : left !== undefined ? `The measured jump connects to this square. The shortest projected route from it has ${left} ${left === 1 ? 'jump' : 'jumps'} left to the exit.`
+                : situation + '.';
+          return { ...ticket, resolutionExplanation: { why,
+            expected: `The piece should appear at ${positionLabel(ticket.expected_after)}. ${atExit ? 'Check the marked exit and whether the level advances.' : 'Check the next highlights from that position.'}` } };
+        }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: memory.collection || phased ? 'Collect the seals and reach the exit' : 'Reach the framed marker',
@@ -477,17 +532,19 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'landing_and_next_highlights_confirmed' : 'landing_or_next_highlights_diverged' };
     },
-    record(before, after, _action, first, second, proposal, index) {
+    record(before, after, _action, first, second, proposal, index, frames) {
       const memory = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.memory;
       const from = proposal.route?.[index - 1]?.point ?? proposal.scene.actor.point;
       const target = proposal.route?.[index] ?? proposal.target;
+      let completion;
       if (after.levels_completed > before.levels_completed) {
+        completion = exitEvidence(proposal, index, first, frames);
         if (proposal.switching && known) {
           known = { ...known, completed: after.levels_completed, ref: after.observation_ref };
-          return { events: [] };
+          return completion ?? { events: [] };
         }
         const scene = index > 0 && proposal.route ? measure(first, memory)?.scene : proposal.scene;
-        if (!scene) return { events: [] };
+        if (!scene) return completion ?? { events: [] };
         const parts = geometricComponents(first);
         const actor = parts.find(part => part.color === memory.ground && same(center(part.bbox), from)
           && boxWidth(part.bbox) === boxWidth(scene.actor.box));
@@ -496,13 +553,13 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         if (actor && goal) known = { completed: after.levels_completed, side: boxWidth(scene.actor.box), actorArea: actor.area,
           goalArea: goal.area, ground: memory.ground, highlight: memory.highlight, offsets: scene.offsets, ref: after.observation_ref };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       if (proposal.switching) {
         const { memory, switching: { previous, step } } = proposal;
         const reason = observeSwitchingJump(second, previous, step);
         state = { ...memory, evidence: [...memory.evidence.slice(-5), after.observation_ref],
           blocked: reason ? memory.blocked : [...memory.blocked, proposal.attempt] };
-        return { events: [] };
+        return completion ?? { events: [] };
       }
       const next = proposal.memory.collection && known ? measureCollection(second, known, proposal.memory.collection, proposal.memory.portal,
         proposal.memory.supports, proposal.memory.gateLayout)
@@ -519,7 +576,10 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         ...(receipt ? { collection: receipt.collection } : {}),
         ...(supports ? { supports } : {}),
         ...(acquired && proposal.arrival ? { checkedTransfers: [...new Set([...(memory.checkedTransfers ?? []), key(proposal.target.point)])] } : {}) };
-      return { events: [], ...(acquired && proposal.arrival ? { reviewEvidence: 'The piece emerged at the other entrance and the new highlights belong to that landing.' } : {}) };
+      const reviewEvidence = acquired && next ? proposal.arrival
+        ? 'The piece emerged at the other entrance and the new highlights belong to that landing.'
+        : `The piece landed at ${positionLabel(next.actor.point)}. The board shows ${next.moves.length} highlighted ${next.moves.length === 1 ? 'landing' : 'landings'} from there.` : null;
+      return completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state, known }),
     restore(value: NativeRecord) {
