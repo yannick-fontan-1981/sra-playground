@@ -1,9 +1,11 @@
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { acquireQueuedField, activeQueueMemberCount, portableQueueHypothesis } from '../logos-engine/v6-queued-field-models.ts';
-import { measureQueuedField, queuedFieldGrid } from '../logos-engine/v6-queued-field-observation.ts';
+import { queuedFieldClosure, queuedFieldPlacement, type QueuedFieldValues } from '../logos-engine/v6-queued-field-mechanics.ts';
+import { measureQueuedField, queuedFieldBoard, queuedFieldGrid } from '../logos-engine/v6-queued-field-observation.ts';
 import { chooseQueuedField } from '../logos-engine/v6-queued-field-search.ts';
 import { seekQueueHorizon } from './queue-horizon.ts';
-import type { NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -49,6 +51,42 @@ function visibleQueueInks(scene: NonNullable<ReturnType<typeof measureQueuedFiel
     .filter(ink => ink !== empty).sort((a, b) => a - b);
 }
 
+function fieldBounds(geometry: NonNullable<ReturnType<typeof measureQueuedField>>['geometry']): NativeBox {
+  const [left, top] = geometry.origin, [width, height] = geometry.shape;
+  const [dx, dy] = geometry.pitch, [cellWidth, cellHeight] = geometry.size;
+  return [left, top, left + (width - 1) * dx + cellWidth - 1, top + (height - 1) * dy + cellHeight - 1];
+}
+
+function receivedGroup(proposal: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
+  const model = proposal.model;
+  if (!model || !Number.isInteger(model.empty) || ![-1, 1].includes(model.gravity)) return;
+  const scene = measureQueuedField(first, proposal.geometry, activeQueueMemberCount(model));
+  if (!scene?.mark) return;
+  const { mark, geometry } = scene;
+  const placed = queuedFieldPlacement(queuedFieldBoard(scene, model.empty), mark.values, mark.column, model.gravity);
+  if (!placed) return;
+  const bounds = fieldBounds(geometry);
+  const rendered = (board: QueuedFieldValues) => board.map(row => row.map(value => value ?? model.empty));
+  const placedGrid = rendered(placed);
+  const receipt = (frame: NativeRows) => {
+    const phase = measureQueuedField(frame, geometry, mark.values.length);
+    return phase && !phase.mark ? phase.grid : null;
+  };
+  const placement = observedCompletionFrame(frames, bounds, frame => equal(receipt(frame), placedGrid));
+  if (!placement) return;
+  const clears = (model.closure_models ?? []).map((rule: NativeRecord) => queuedFieldClosure(placed, rule))
+    .filter((result: NativeRecord) => result.closed && typeof result.removed === 'number' && result.removed > 0)
+    .map((result: NativeRecord) => ({ grid: rendered(result.board as QueuedFieldValues), removed: result.removed as number }));
+  for (let index = placement.frameIndex + 1; index < frames.length; index++) {
+    const phase = measureQueuedField(frames[index]!, geometry, mark.values.length);
+    if (!phase || phase.mark) break;
+    const match = clears.find((item: { grid: Grid }) => equal(item.grid, phase.grid));
+    if (match) return { placement, clear: { frameIndex: index, beforeFrameIndex: placement.frameIndex, bounds },
+      column: mark.column + 1, count: mark.values.length, removed: match.removed };
+  }
+  return { placement, column: mark.column + 1, count: mark.values.length };
+}
+
 export function createSicQueuedPlacement(family = queuedPlacementId): NativeFamily<Proposal> {
   const learns = family === learnQueuedPlacementId;
   let state: Model = null;
@@ -91,8 +129,9 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
       const now = execution?.now ?? (() => performance.now());
       const horizon = local?.wholeQueue && complete ? seekQueueHorizon(scene, local,
         Math.min(execution?.remainingLevelActions ?? remaining, 64), Math.min(execution?.deadlineMs ?? Infinity, now() + 1800), now) : null;
-      const plan = horizon ?? (local && complete ? chooseQueuedField(scene, local, Math.min(remaining, 16),
-        Math.min(execution?.deadlineMs ?? Infinity, now() + 1200), 24000, 3, now) : null);
+      const direct = !horizon && local && complete ? chooseQueuedField(scene, local, Math.min(remaining, 16),
+        Math.min(execution?.deadlineMs ?? Infinity, now() + 1200), 24000, 3, now) : null;
+      const plan = horizon ?? direct;
       const first = plan?.actions[0]?.action_ref as string | undefined;
       const ambiguous = available.filter(action => controls[action]?.kind === 'reorder' && controls[action].permutations.length > 1);
       const untried = available.filter(action => !Object.hasOwn(controls, action));
@@ -138,13 +177,30 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
           preparations.push(preparation);
         }
       }
-      const [left, top] = scene.geometry.origin, [width, height] = scene.geometry.shape;
-      const [dx, dy] = scene.geometry.pitch, [cellWidth, cellHeight] = scene.geometry.size;
-      const field = [left, top, left + (width - 1) * dx + cellWidth - 1, top + (height - 1) * dy + cellHeight - 1];
+      const field = fieldBounds(scene.geometry);
+      const placementColumn = direct?.column ?? mark.column;
+      const directOutcomes: readonly { removed: number }[] = direct?.outcomes ?? [];
+      const reason = horizon
+        ? horizon.groups === 1
+          ? `This placement leads the options evaluated. It is projected to clear ${horizon.projected} cells with the current group.`
+          : `This placement starts the best plan found for the ${horizon.groups} visible groups. The plan projects ${horizon.projected} cleared cells across those placements.`
+        : local?.closure_models?.length && direct
+          ? `Column ${placementColumn + 1} starts the plan that clears the most cells under the least favorable rule still in play. SIC projects ${direct.rank[0]} cleared cells, including later placements it could evaluate.`
+          : `In column ${placementColumn + 1}, this arrangement clears cells under ${directOutcomes.filter(outcome => outcome.removed > 0).length} of ${directOutcomes.length} tested rules. The planner favors placements that work under more of those rules.`;
       return { status: 'proposed', kind: family, actions, model: local, geometry: scene.geometry, preparations,
         ...(visibleInks ? { visibleInks } : {}),
         preview: scene.preview_alternatives, needId: need.id,
-        steps: actions.map(action => ({ action, expected_after: null })), binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+        steps: actions.map((action, index) => {
+          const change = preparations[index], control = controls[action.action_ref];
+          const resolutionExplanation = change && control?.kind === 'translate' ? {
+            why: reason, expected: `The group should shift to column ${change.column + 1} and keep the same order.`,
+          } : change && control?.kind === 'reorder' ? {
+            why: reason, expected: `The group should reorder within column ${change.column + 1} while the settled cells stay in place.`,
+          } : control?.kind === 'receive' ? {
+            why: reason, expected: `The group should settle in column ${(preparations[index - 1]?.column ?? mark.column) + 1}. Watch which occupied cells clear.`,
+          } : { why: label, expected: 'Compare the column, the order of the group and the settled cells after this input.' };
+          return { action, expected_after: null, resolutionExplanation };
+        }), binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Place each incoming group where it contributes to the field', mode: first ? 'solving' : 'exploration',
           situation: horizon ? 'Prepare this group for the projected clears across the visible queue' : label,
           agenda: resolved?.entries ?? [], evidence, field, activeGroup: mark.bbox,
@@ -179,12 +235,19 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
     record(before, after, command, first, second, proposal, index, frames) {
       // The acquisition kernel uses source-shaped commands in its attempt receipts.
       const previous = index > 0 && state?.epoch === before.level_epoch ? state : proposal.model;
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const boundary = before.level_epoch !== after.level_epoch || before.state !== after.state;
+      const observed = after.levels_completed > before.levels_completed && proposal.model?.controls[command.action_ref]?.kind === 'receive'
+        ? receivedGroup(proposal, first, frames) : undefined;
+      const resolution = observed?.clear ? { resolutionCompletion: observed.clear,
+        reviewEvidence: `The animation shows the group of ${observed.count} settle in column ${observed.column}. Then ${observed.removed} occupied cells clear.` }
+        : observed ? { resolutionAnimation: observed.placement,
+          reviewEvidence: `The animation shows the group of ${observed.count} settle in column ${observed.column}. Which cells cleared before the transition remains open.` } : {};
+      if (boundary) return { events: [], ...resolution };
       state = acquireQueuedField(previous, before, after, { action_ref: command.action_ref }, first, second, frames) ?? previous;
       if (state && proposal.visibleInks) state = { ...state,
         levelsCompleted: before.levels_completed,
         observedInks: [...new Set<number>([...state.observedInks ?? [], ...proposal.visibleInks])].sort((a, b) => a - b) };
-      return { events: [] };
+      return { events: [], ...resolution };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as Model); },

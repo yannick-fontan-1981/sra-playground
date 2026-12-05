@@ -239,7 +239,7 @@ function projectedPhase(layout: CollectionGates | undefined, arrival: Tile, phas
   return layout.groups.find(group => group !== phase);
 }
 
-function routeToSeals(scene: Scene, collection: Collection, memory: Memory, remaining: number): Tile | null {
+function routeToSeals(scene: Scene, collection: Collection, memory: Memory, remaining: number): readonly Tile[] | null {
   const { actor, goal, tiles, offsets, moves } = scene;
   const bits = new Map(collection.goals.map((point, i) => [key(point), 1 << i]));
   const supports = new Map(memory.supports?.sites.filter(site => !memory.supports!.persistent.includes(key(site.point)))
@@ -259,7 +259,7 @@ function routeToSeals(scene: Scene, collection: Collection, memory: Memory, rema
         phase: projectedPhase(scene.gateLayout, landing, phase) };
     }
   }, undefined, scene.phase);
-  return route && (!scene.portal && !scene.supports && !scene.gateLayout || route.length <= remaining) ? route[0]! : null;
+  return route && (!scene.portal && !scene.supports && !scene.gateLayout || route.length <= remaining) ? route : null;
 }
 
 function assessSupports(previous: Scene, next: Scene, rows: NativeRows, ground: number): Supports | null {
@@ -396,7 +396,8 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
       const options = distance ? scene.moves.filter(p => distance.has(p) && !memory.blocked.includes(attemptFor(p)))
         .sort((a, b) => distance.get(a)! - distance.get(b)!) : scene.moves;
       const step = phased ? chooseSwitchingJump(phased, remaining, memory.blocked) : null;
-      const target = phased ? step?.target : memory.collection ? routeToSeals(scene, memory.collection, memory, remaining) : options[0];
+      const collectionRoute = !phased && memory.collection ? routeToSeals(scene, memory.collection, memory, remaining) : null;
+      const target = phased ? step?.target : memory.collection ? collectionRoute?.[0] : options[0];
       if (!target) return null;
       const landing = settledTile(scene, target);
       const transfer = !same(landing.point, target.point);
@@ -468,12 +469,20 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
           const next = route[index] ?? target;
           const left = distance?.get(next);
           const atExit = same(ticket.expected_after, scene.goal.point);
+          const switched = step?.switches || projectedPhase(scene.gateLayout, landing, scene.phase) !== scene.phase;
+          const mark = (scene.seals ?? []).some(tile => same(tile.point, ticket.expected_after));
+          const projectedJumps = step?.distance ?? collectionRoute?.length;
           const why = transfer ? `The marked entrance may transfer the piece to ${positionLabel(landing.point)}. That landing is the position the route needs to check.`
-            : atExit ? 'The exit is a highlighted landing for the measured jump. Reaching it tests whether the frame accepts the piece.'
-              : left !== undefined ? `The measured jump connects to this square. The shortest projected route from it has ${left} ${left === 1 ? 'jump' : 'jumps'} left to the exit.`
-                : situation + '.';
+            : atExit ? 'The exit is a highlighted landing within the measured jump. Reaching it tests whether the frame accepts the piece in the current arrangement.'
+              : left !== undefined ? `The measured jump connects to this square. It keeps a shortest projected route to the exit with ${left} ${left === 1 ? 'jump' : 'jumps'} left after landing.`
+                : switched ? 'The model predicts that this switch changes which passages are available. Check the new highlights before relying on them to reach the other marks.'
+                  : mark ? 'This highlighted landing reaches a still visible mark while keeping a projected route to the exit.'
+                    : projectedJumps ? `The route through the remaining marks and the exit takes ${projectedJumps} ${projectedJumps === 1 ? 'jump' : 'jumps'}. This highlight keeps that route available under the measured jump rule.`
+                      : 'The destination highlight gives a position to test. Compare the returned position and the next highlights to measure the jump rule.';
           return { ...ticket, resolutionExplanation: { why,
-            expected: `The piece should appear at ${positionLabel(ticket.expected_after)}. ${atExit ? 'Check the marked exit and whether the level advances.' : 'Check the next highlights from that position.'}` } };
+            expected: `The piece should appear at ${positionLabel(ticket.expected_after)}. ${atExit ? 'Check the marked exit and whether the level advances.'
+              : mark ? 'Check whether the mark disappears and stays absent after departure.'
+                : 'Check the next highlights from that position.'}` } };
         }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -578,7 +587,11 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         ...(acquired && proposal.arrival ? { checkedTransfers: [...new Set([...(memory.checkedTransfers ?? []), key(proposal.target.point)])] } : {}) };
       const reviewEvidence = acquired && next ? proposal.arrival
         ? 'The piece emerged at the other entrance and the new highlights belong to that landing.'
-        : `The piece landed at ${positionLabel(next.actor.point)}. The board shows ${next.moves.length} highlighted ${next.moves.length === 1 ? 'landing' : 'landings'} from there.` : null;
+        : receipt?.reason === 'seal_absent_after_landing_pending_departure'
+          ? `The mark at ${positionLabel(next.actor.point)} is no longer visible after landing. Moving away can test whether it was collected.`
+          : receipt?.reason === 'seal_collection_persists_after_departure'
+            ? `The previously reached mark stayed absent after departure. The piece landed at ${positionLabel(next.actor.point)}.`
+            : `The piece landed at ${positionLabel(next.actor.point)}. The board shows ${next.moves.length} highlighted ${next.moves.length === 1 ? 'landing' : 'landings'} from there.` : null;
       return completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state, known }),

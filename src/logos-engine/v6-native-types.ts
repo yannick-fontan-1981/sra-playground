@@ -104,6 +104,8 @@ export interface NativeAfterResult {
 export interface NativeCompletionWitness {
   /** Null witnesses a visible arrangement at submission, rather than a later animation frame. */
   readonly frameIndex: number | null;
+  /** Compare against an earlier frame of the same action when it shows the cause of the final effect. */
+  readonly beforeFrameIndex?: number;
   readonly bounds: NativeBox;
 }
 

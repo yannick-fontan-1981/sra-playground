@@ -1,6 +1,9 @@
 import { measure, plansCooperative } from '../logos-engine/v6-window-question-geometry.ts';
-import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
@@ -28,7 +31,7 @@ const model = { maximal_group_required: false, one_use_for_run: true, configurat
 const linkedModel = { ...model, configuration_bound: 2 ** 19 };
 type Field = 'capacity' | 'filter' | 'second_field';
 type Value = number | null;
-type Window = RailWindow & { capacity: number; capacity_domain: number[]; filter: Value; filter_domain: number[];
+type Window = RailWindow & { capacity: number; capacity_domain: number[]; filter: Value; filter_domain: number[]; filter_point: NativePoint;
   second_field: { value: number; domain: number[] } | null };
 type Measured = { boxes: Window[]; word: { bbox: NativeBox; value: number }[]; colors: number[] };
 type Edit = { box: number; field: Field; point: NativePoint; desired: Value };
@@ -81,6 +84,46 @@ function verifiesEdit(proposal: Proposal, rows: NativeRows) {
     return untouched.every(field => equal(value(previous, field), value(current, field))) &&
       (i !== edit.box || value(current, edit.field) === expected);
   });
+}
+
+const fieldNames: Record<Field, string> = { capacity: 'capacity', filter: 'color filter', second_field: 'output color' };
+const fieldLabel = (field: Field, setting: Value, palette: readonly string[]) =>
+  setting === null ? 'any color' : field === 'capacity' ? String(setting) : colorName(setting, palette);
+
+function measureLaunch(measurement: Measured, first: NativeRows, frames: readonly NativeRows[]) {
+  const { word, boxes } = measurement;
+  const sequence = encloseReturnRegions(word[0]!.bbox, word.slice(1).map(unit => unit.bbox));
+  const [left, top, right] = sequence;
+  const strips = geometricComponents(first).filter(part => {
+    const [l, t, r, b] = part.bbox;
+    return part.rectangular && b < top && l <= left && r >= right && r - l > 2 * (b - t + 1)
+      && word.every(unit => unit.value !== part.color);
+  });
+  if (strips.length !== 1) return undefined;
+  const strip = strips[0]!, background = strip.color;
+  const bounds = encloseReturnRegions(strip.bbox, [sequence, ...boxes.map(box => box.bbox)]);
+  const width = strip.bbox[2] - strip.bbox[0] + 1;
+  let sawIntermediate = false;
+  const witness = observedCompletionFrame(frames, bounds, frame => {
+    if (boxes.some(({ filter_point: [x, y] }) => frame[y]?.[x] !== first[y]?.[x])) return false;
+    let replaced = 0;
+    for (const unit of word) {
+      const pixels = cropReturn(frame, unit.bbox, 1).flat();
+      if (pixels.every(ink => ink === background)) replaced++;
+      else if (!pixels.every(ink => ink === unit.value)) return false;
+    }
+    const band = cropReturn(frame, strip.bbox, 1);
+    const fill = band[0]?.[0], count = Math.floor(width * replaced / word.length);
+    if (!count || fill === background || !band.every(row => row.every((ink, x) => ink === (x < count ? fill : background)))) return false;
+    if (replaced < word.length) {
+      sawIntermediate = true;
+      return false;
+    }
+    return sawIntermediate;
+  });
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: `In the winning animation the strip fills as the sequence indicators change. The last frame of that measurement shows all ${word.length} units marked and the strip full.` };
+  return undefined;
 }
 
 export function createSicWindowCoverage(family = windowCoverageId): NativeFamily<Proposal> {
@@ -161,8 +204,18 @@ export function createSicWindowCoverage(family = windowCoverageId): NativeFamily
       const binding = edit && !reused && await ObservedInputDomain.makeLocusWitness(observation, rows, edit.point, { reason: label, evidence });
       const word = measurement.word.map(unit => unit.bbox);
       const sequence = [word[0]![0], word[0]![1], word.at(-1)![2], word.at(-1)![3]];
+      const palette = observation.palette ?? [];
+      const captures = goal.coverage.filter((event: NativeRecord) => (event.action ?? event.operation_hypothesis) === 'CAPTURE').length;
+      const paints = goal.coverage.filter((event: NativeRecord) => (event.action ?? event.operation_hypothesis) === 'PAINT').length;
+      const resolutionExplanation = edit ? {
+        why: `The projected arrangement covers all ${word.length} units. It needs receiver ${edit.box + 1} to use ${fieldNames[edit.field]} ${fieldLabel(edit.field, edit.desired, palette)}.`,
+        expected: `The ${fieldNames[edit.field]} should change from ${fieldLabel(edit.field, value(measurement.boxes[edit.box]!, edit.field), palette)} to ${fieldLabel(edit.field, expected, palette)}. The sequence and the other settings should stay in place.`,
+      } : {
+        why: `The model covers all ${word.length} units with ${captures} ${captures === 1 ? 'capture' : 'captures'}${paints ? ` and ${paints} color ${paints === 1 ? 'change' : 'changes'}` : ''} using the current settings. Launch tests that prediction.`,
+        expected: 'Watch whether the sequence is processed completely and whether the level advances.',
+      };
       return { status: 'proposed', kind: family, actions, local, measurement, edit, expected, attempt, needId: need.id,
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}) }],
+        steps: [{ action: command, expected_after: null, resolutionExplanation, ...(binding ? { point_binding: binding } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -191,13 +244,17 @@ export function createSicWindowCoverage(family = windowCoverageId): NativeFamily
       const matched = verifiesEdit(proposal, second);
       return { matched, seal_prefix: true, reason: matched ? 'receiver_edit_observed' : 'receiver_coverage_unconfirmed' };
     },
-    record(before, after, command, _first, second, proposal) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, command, first, second, proposal, _index, frames) {
+      const completion = after.levels_completed > before.levels_completed && !proposal.edit
+        ? measureLaunch(proposal.measurement, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const { control, ...local } = proposal.local;
+      const matched = verifiesEdit(proposal, second);
       state = { ...local, ...(control?.command === command.action_ref ? { control } : {}),
-        tried: [...local.tried, proposal.attempt], stopped: !verifiesEdit(proposal, second),
+        tried: [...local.tried, proposal.attempt], stopped: !matched,
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [] };
+      return completion ?? { events: [], ...(matched && proposal.edit ? { reviewEvidence:
+        `Receiver ${proposal.edit.box + 1} changed its ${fieldNames[proposal.edit.field]} to ${fieldLabel(proposal.edit.field, proposal.expected, after.palette ?? [])}. The sequence and the other settings stayed in place.` } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
