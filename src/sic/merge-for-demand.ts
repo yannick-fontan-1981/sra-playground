@@ -593,6 +593,9 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
     const situation = delivering ? 'Bring both requested pieces into their receivers during the same return'
       : picked.intent === 'advance' ? 'Let the nearby mobile advance while leaving both bodies outside the click field'
         : 'Bring the square and mobile close enough to test a type change';
+    const why = delivering ? 'Both pieces match their requests. This click uses their projected motion to meet the two receiver conditions together.'
+      : picked.intent === 'advance' ? 'The moving shape can close the gap on its own. The selected point is outside the range that would pull either piece away.'
+        : 'The square still needs to match the request. Bringing the shapes together tests whether contact supplies the missing change.';
     const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, picked.point, { reason: situation, evidence });
     if (!pointBinding) return null;
     const parent = 'G_official_completion';
@@ -604,7 +607,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
     return { status: 'proposed', kind: mergeForDemandId, contact: local, contactChoice: picked, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
       steps: [{ action, point_binding: pointBinding, expected_after: null,
-        resolutionExplanation: { why: situation + '.', expected: delivering
+        resolutionExplanation: { why, expected: delivering
           ? 'Compare the square and the mobile with their projected positions. Look for both receivers occupied at the same time.'
           : picked.intent === 'advance' ? 'Look for the mobile to advance while the square stays in place.'
             : 'Check whether the square and the mobile get close enough for the square to change color or size.' } }],
@@ -657,9 +660,17 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       deliver_square: 'Look for the requested square inside the receiver.',
       deliver_glyph: 'Look for the requested shape inside the receiver.',
     }[choice.intent];
+    const why = choice.joint ? 'All requested pieces are available. The click follows the measured motion toward a placement that meets the receiver conditions together.' : {
+      produce_square: `The request needs another ${describeSquare(plan.local.layout.square.ink, plan.local.layout.square.side, observation.palette ?? [])}. This pair matches a measured way to make it.`,
+      produce_glyph: 'The requested shape is still missing. These two pieces have the input color being tested for producing it.',
+      gather_pair: 'The two matching inputs are too far apart for the same click. Moving one closer prepares the merge test.',
+      redirect_contact: 'The available square is one color step above the request. Contact with the remaining mobile offers a way to test the lower color.',
+      deliver_square: 'The square already meets the color and size of a request. An open receiver can take it without spending the other pieces.',
+      deliver_glyph: 'The available shape matches the request. Bringing it to the receiver tests whether the current placement is accepted.',
+    }[choice.intent];
     return { status: 'proposed', kind: mergeForDemandId, mixed: plan.local, mixedChoice: choice, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-      steps: [{ action, point_binding: pointBinding, expected_after: null, resolutionExplanation: { why: situation + '.', expected } }],
+      steps: [{ action, point_binding: pointBinding, expected_after: null, resolutionExplanation: { why, expected } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: 'Prepare and preserve the requested products together', situation, evidence, mode, agenda: [],

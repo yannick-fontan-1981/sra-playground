@@ -1,7 +1,10 @@
 import { FrameGrid, measureConcentricFrames, type ConcentricFrame } from '../logos-engine/v5-concentric-frames.ts';
 import { DiagramBoundExceeded, measureDiagramCandidate, measureDiagramRows, measureDiagramTransition } from '../logos-engine/v5-symbolic-diagrams.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
@@ -36,6 +39,49 @@ const transferLabels: Record<SymbolStep['kind'], string> = {
   deliver: 'Fill the open request with the matching symbol',
   transform: 'Test the displayed recipe that supplies a missing symbol',
 };
+
+function explainSymbolChoice(strategy: VisibleInstruction, transfer: Transfer | null, palette: readonly string[]) {
+  const value = transfer && colorName(transfer.step.value, palette);
+  switch (strategy) {
+    case 'select_indicated_symbol': return {
+      why: transfer ? `The ${value} symbol in stock is needed ${'recipe' in transfer.step.job ? 'as an input for the planned operation' : 'to fill the open request'}.`
+        : 'The visible guide points to a full symbol while the workspace has no marked selection.',
+      expected: 'Check whether a selection outline appears around the stocked symbol.',
+    };
+    case 'load_indicated_operand': return {
+      why: transfer ? `The selected ${value} symbol is the next input shown by the recipe. Its operand slot is empty.`
+        : 'The guide points to an operand position while a symbol is selected. This tests whether the symbol can fill that position.',
+      expected: 'Check whether the symbol appears in the operand slot and the selection outline goes away.',
+    };
+    case 'apply_indicated_transformation': return {
+      why: transfer?.step.intermediate ? 'The loaded inputs match an operation that can make a symbol needed in a later recipe.'
+        : 'The loaded inputs match the input side of the visible diagram, which gives a specific operation to test.',
+      expected: 'Compare the emptied input slots and the symbols returned to stock with the output side of the diagram.',
+    };
+    case 'deliver_matching_symbol': return {
+      why: transfer ? `The selected ${value} symbol matches the open request, so it can be delivered without another operation.`
+        : 'The color of the selected stock symbol matches the hollow request indicated by the guide.',
+      expected: 'Look for the request to fill, then check whether the game advances.',
+    };
+  }
+}
+
+function observeWinningRequest(proposal: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
+  if (proposal.strategy !== 'deliver_matching_symbol') return { events: [] };
+  const { transfer, guide, appearance } = proposal;
+  const selected = measureConcentricFrames(new FrameGrid(first)).filter(frame => frame.maximum_equal_padding === 1 && frame.outer_value === appearance);
+  if (selected.length !== 1) return { events: [] };
+  const bounds = encloseReturnRegions(guide, [frameBox(selected[0]!)]);
+  if (transfer?.step.kind === 'deliver') {
+    const { step, transaction, learned } = transfer;
+    const proof = observedCompletionFrame(frames, bounds, rows => rows[step.point[1]]?.[step.point[0]] === step.value
+      && verifySymbolStep(step, transaction.workspace, first, rows, learned.selectionOutline) === 'request_filled');
+    if (proof) return { events: [], resolutionCompletion: proof,
+      reviewEvidence: 'The animation shows the requested symbol fill its matching place. The selection outline over stock disappears.' };
+  }
+  return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+    reviewEvidence: 'The board at submission shows the selected symbol alongside its matching request. The game accepted the delivery.' };
+}
 
 // Let other families consume the public return when this optional
 // measurement has exceeded its own extraction budget.
@@ -176,7 +222,8 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
       if (!binding) return null;
       return { status: 'proposed', kind: symbolContributionId, strategy, guide: focus, appearance,
         ...(transfer ? { transfer } : {}),
-        actions, needId: need.id, steps: [{ action: command, expected_after: null, point_binding: binding }],
+        actions, needId: need.id, steps: [{ action: command, expected_after: null, point_binding: binding,
+          resolutionExplanation: explainSymbolChoice(strategy, transfer, observation.palette ?? []) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -201,7 +248,7 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
       const confirmation = confirmedEffect(proposal, first, second);
       return { matched: confirmation !== null, seal_prefix: true, reason: confirmation ?? 'symbol_contribution_contradicted' };
     },
-    record(before, after, _command, first, second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, frames) {
       const won = after.levels_completed > before.levels_completed;
       if (!won && (before.level_epoch !== after.level_epoch || before.state !== after.state)) return { events: [] };
       const local = state.epoch === before.level_epoch ? state : freshLevel(before.level_epoch, state.learned);
@@ -211,14 +258,14 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
         if (won) state = freshLevel(after.level_epoch, local.learned);
         else state = { ...local, count: local.count + 1, stopped: !matched, evidence: [...local.evidence.slice(-4), after.observation_ref],
           ...(matched ? { transaction: advanceSymbolTransaction(proposal.transfer.transaction, proposal.transfer.step) } : {}) };
-        return { events: [] };
+        return won ? observeWinningRequest(proposal, first, frames ?? []) : { events: [] };
       }
       const { x, y } = proposal.actions[0]!.data;
       const examples = matched ? rememberSymbolExample(local.examples ?? {}, proposal.strategy, [x!, y!], first, after.observation_ref) : local.examples;
       if (won) {
         const learned = consolidateSymbolWorkspace(examples ?? {}, proposal.appearance);
         state = freshLevel(after.level_epoch, learned ?? local.learned);
-        return { events: [] };
+        return observeWinningRequest(proposal, first, frames ?? []);
       }
       const confirmed = matched ? [...new Set([...(local.confirmed ?? []), proposal.strategy])] : local.confirmed;
       state = { ...local, count: local.count + 1, stopped: !matched, ...(confirmed ? { confirmed } : {}),

@@ -5,6 +5,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureCompactChart } from './compact-chart.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const chartRouteId = 'sic_chart_route';
 export const learnChartRouteId = 'sic_follow_observed_links';
@@ -136,6 +137,15 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const label = chartRouteStrategies[strategy], parent = 'G_official_completion';
       const provisional = Array.isArray(chart.unconfirmed) && offer.edges.some(edge => chart.unconfirmed.includes(chartEdgeKey(edge)));
       const reason = provisional ? 'Test the next connection suggested by touching rooms on the compact chart' : label;
+      const isPrerequisite = strategy === 'visit_visible_prerequisite';
+      const ink = colorName(offer.target.inside!, observation.palette ?? []);
+      const why = isPrerequisite ? `The reachable ${ink} marker shares its color with a link. Visit the marker first to test whether it supplies that color in a slot.`
+        : positions.length > 1 ? `All ${positions.length} possible locations give the same next direction toward the marker that matches the starting one.`
+          : offer.distance === 1 ? 'The matching marker is one connection away in the measured chart.'
+            : `The measured chart gives a route of ${offer.distance} moves to the marker that matches the starting one.`;
+      const expected = provisional ? 'Check whether this direction really leads through the suggested connection.'
+        : isPrerequisite && offer.distance === 1 ? `Check whether reaching this marker adds ${ink} to a visible slot.`
+          : 'Compare the returned room and any visible position mark with the next link in the chart.';
       const goal = { kind: 'reach_corresponding_chart_marker', scope: chart.evidence[0]!, subjects: ['linked_nodes', 'matching_marker'],
         parentObjective: parent, satisfactionContract: 'official_progress_after_following_visible_links' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
@@ -146,7 +156,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         chartPosition: chart.nodes.find(node => same(node.center, chart.current))?.bbox,
       } : {};
       return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id,
-        steps: [{ action: offer.action, expected_after: null }], binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected } }],
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Reach the marker that matches the starting one',
@@ -218,7 +229,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const reviewEvidence = opened && compact ? 'An inventory color disappeared as the animation opened the matching boundary.'
         : fragment ? compact ? 'The start and position marks register the touching nodes with the previous chart.'
           : 'The visible position and the shared starting mark register this chart fragment with the previous map.'
-          : opened ? 'An inventory color disappeared as the animation opened the matching boundary.' : undefined;
+          : opened ? 'An inventory color disappeared as the animation opened the matching boundary.'
+            : located?.inside != null && gained.includes(located.inside)
+              ? `A visible slot gained ${colorName(located.inside, before.palette ?? [])}, matching the marker at the inferred map position.` : undefined;
       return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state }),
