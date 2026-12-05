@@ -1,11 +1,14 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const observedSurvivalId = 'sic_preserve_room_to_survive';
 export const learnCorridorAdvanceId = 'sic_learn_corridor_advance';
 
 const moves = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], ['ACTION4', 1, 0]] as const;
+const directionLabel = { ACTION1: 'Up', ACTION2: 'Down', ACTION3: 'Left', ACTION4: 'Right' } as const;
 const key = ([x, y]: NativePoint) => `${x},${y}`;
 const inside = ([x, y]: NativePoint, [l, t, r, b]: NativeBox) => l <= x && x <= r && t <= y && y <= b;
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -17,6 +20,7 @@ type Context = { epoch: number; arena: Arena; horizon: Horizon | null; rounds: n
 type Scene = { actor: NativePoint; rivals: NativePoint[]; open: Set<string> };
 type Move = { action: typeof moves[number][0]; to: NativePoint };
 type CorridorStep = { actor: NativePoint; rival: NativePoint; to: NativePoint; rivalNext: NativePoint };
+type RatedMove = { move: Move; immediate: number; cost: number };
 type Proposal = NativeProposal & { move: Move; needId: string; turns: number;
   corridor?: { arena: Arena; steps: CorridorStep[] } };
 type Part = ReturnType<typeof geometricComponents>[number];
@@ -105,7 +109,7 @@ function options(scene: Scene, at: NativePoint, visited: ReadonlySet<string>): M
   });
 }
 
-function survivalMove(scene: Scene, turns: number): Move | null {
+function rankSurvivalMoves(scene: Scene, turns: number): RatedMove[] {
   const exposure = (at: NativePoint) => scene.rivals.reduce((total, rival) => {
     const steps = distance(at, rival);
     return total + (steps <= 1 ? 10 : 1 / (steps * steps));
@@ -116,13 +120,89 @@ function survivalMove(scene: Scene, turns: number): Move | null {
     return moves.length ? Math.min(...moves.map(({ to }) => exposure(to) + 0.45 * forecast(to, remaining - 1, new Set([...visited, key(to)])))) : 20;
   }
   const visited = new Set([key(scene.actor)]);
-  return options(scene, scene.actor, visited).map(move => ({
-    move, cost: exposure(move.to) + 0.45 * forecast(move.to, Math.min(turns - 1, 3), new Set([...visited, key(move.to)])),
-  })).sort((a, b) => a.cost - b.cost)[0]?.move ?? null;
+  return options(scene, scene.actor, visited).map((move): RatedMove => {
+    const immediate = exposure(move.to);
+    return { move, immediate, cost: immediate + 0.45 * forecast(move.to, Math.min(turns - 1, 3), new Set([...visited, key(move.to)])) };
+  }).sort((a, b) => a.cost - b.cost);
 }
 
 function box({ bounds: [l, t], pitch }: Arena, [x, y]: NativePoint): NativeBox {
   return [l + x * pitch, t + y * pitch, l + (x + 1) * pitch - 1, t + (y + 1) * pitch - 1];
+}
+
+const roundCount = (turns: number) => turns === 1 ? 'one round' : `${turns} rounds`;
+const cellDistance = (steps: number) => steps === 1 ? 'one cell step' : `${steps} cell steps`;
+
+function survivalReason(scene: Scene, turns: number, selected: RatedMove, alternative?: RatedMove) {
+  const horizon = `The visible counter has ${roundCount(turns)} left.`;
+  if (!alternative) return horizon + ' This is the only adjacent square measured as open.';
+  const direction = directionLabel[alternative.move.action];
+  const nearest = (at: NativePoint) => cellDistance(Math.min(...scene.rivals.map(rival => distance(at, rival))));
+  const couldContinue = turns > 1 ? ` SIC uses the current rival positions to compare up to ${Math.min(turns, 4)} moves.` : '';
+  if (selected.cost === alternative.cost) return `${horizon} This move and ${direction} tie in the exposure comparison. SIC uses the first in its fixed move order.`;
+  if (selected.immediate < alternative.immediate) return `${horizon} SIC estimates less exposure here than with ${direction}. The nearest rival is ${nearest(selected.move.to)} away, compared with ${nearest(alternative.move.to)} if SIC went ${direction.toLowerCase()}.${couldContinue}`;
+  const start = selected.immediate === alternative.immediate ? 'The first squares have equal estimated exposure.'
+    : `This square is initially more exposed than the square reached by ${direction}.`;
+  return `${horizon} ${start} The continuation from this square has lower total exposure than ${direction}.${couldContinue}`;
+}
+
+function corridorReturn(scene: Scene | null, step: CorridorStep) {
+  if (scene?.rivals.length !== 1 || !same(scene.actor, step.to) || !same(scene.rivals[0]!, step.rivalNext)) return undefined;
+  return `Both pieces reached their projected squares. They are ${cellDistance(distance(scene.actor, scene.rivals[0]!))} apart.`;
+}
+
+function completionProof(first: NativeRows, frames: readonly NativeRows[], arena: Arena, horizon: Horizon, to: NativePoint,
+  requireArrival = false) {
+  if (roundsLeft(first, horizon) !== 1) return undefined;
+  const { row, start, completed, pending, spacing } = horizon;
+  let last = start;
+  while (first[row]![last] === completed) last += spacing;
+  if (first[row]![last] !== pending) return undefined;
+  const target = box(arena, to), counter: NativeBox = [start, row, last, row];
+  const bounds = encloseReturnRegions(target, [counter]);
+  const hasFinalMark = (frame: NativeRows) => frame[row]?.[last] === completed && roundsLeft(frame, horizon) === 0;
+  const arrived = observedCompletionFrame(frames, bounds, frame => {
+    const scene = hasFinalMark(frame) && readRoom(frame, arena);
+    return !!scene && same(scene.actor, to);
+  });
+  if (arrived) return { resolutionCompletion: arrived,
+    reviewEvidence: 'The controlled piece reached the chosen square and the final visible round marker changed to its completed appearance in the same animation frame.' };
+  if (requireArrival) return undefined;
+  const marker = observedCompletionFrame(frames, bounds, frame => hasFinalMark(frame) && !!readRoom(frame, arena));
+  return marker ? { resolutionCompletion: marker,
+    reviewEvidence: 'The final visible round marker changed to its completed appearance while the arena was still visible.' } : undefined;
+}
+
+export function observeSurvivalTrialCompletion(before: Pick<NativeObservation, 'available_action_refs'>, action: string,
+  first: NativeRows, frames: readonly NativeRows[]) {
+  const movement = moves.find(([input]) => input === action);
+  if (!movement || frames.length < 4 || before.available_action_refs.includes('ACTION6')) return undefined;
+  const arena = measureArena(first), scene = arena && readRoom(first, arena);
+  if (!arena || !scene) return undefined;
+  const to: NativePoint = [scene.actor[0] + movement[1], scene.actor[1] + movement[2]];
+  if (!scene.open.has(key(to))) return undefined;
+  const matched = new Map<string, Horizon>();
+  for (const frame of frames) for (let row = arena.bounds[3] + 1; row < first.length; row++) {
+    const original = first[row]!, returned = frame[row];
+    if (returned?.length !== original.length) continue;
+    const changed = original.flatMap((value, x) => value === returned[x] ? [] : [x]);
+    if (changed.length !== 1) continue;
+    const x = changed[0]!, completed = returned[x]!, pending = original[x]!;
+    const previous = original.lastIndexOf(completed, x - 1);
+    const spacing = x - previous;
+    if (previous < 0 || spacing < 2 || original[x + spacing] === pending || original[x + spacing] === completed) continue;
+    let start = x, repeated = 0;
+    while (original[start - spacing] === completed && original.slice(start - spacing + 1, start)
+      .every((value, offset) => value === original[x + 1 + offset])) {
+      start -= spacing;
+      repeated++;
+    }
+    if (repeated >= 3) matched.set(`${row}:${start}:${spacing}`, { row, start, spacing, pending, completed });
+  }
+  if (matched.size !== 1) return undefined;
+  const proof = completionProof(first, frames, arena, [...matched.values()][0]!, to, true);
+  return proof ? { ...proof,
+    reviewEvidence: 'The controlled piece moved one square in the tested direction. The final visible round marker changed to its completed appearance in the same animation frame.' } : undefined;
 }
 
 function corridorSteps(prior: Scene, current: Scene, [, dx, dy]: typeof moves[number]): CorridorStep[] {
@@ -211,7 +291,12 @@ export function createSicObservedSurvival(family = observedSurvivalId): NativeFa
         return { status: 'proposed', kind: family, actions, corridor: { arena, steps },
           move: { action: direction[0], to: steps[0]!.to }, needId: need.id, turns: steps.length,
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-          steps: steps.map(step => ({ action, expected_after: { actor: step.to, rival: step.rivalNext } })),
+          steps: steps.map((step, index) => ({ action, expected_after: { actor: step.to, rival: step.rivalNext },
+            resolutionExplanation: {
+              why: index === 0 ? `The last command moved both pieces one square toward each other. Both next landings are open, and repeating the command twice projects a separation of ${cellDistance(distance(steps[1]!.to, steps[1]!.rivalNext))} after the second move.`
+                : 'The first move confirmed both landings. The same direction is still open for both pieces and the projected positions remain separated.',
+              expected: `Check that both pieces take their projected squares and finish ${cellDistance(distance(step.to, step.rivalNext))} apart.`, evidence,
+            } })),
           sicSituationCard: { strategy: 'P07', mode: 'solving', need: 'Keep enough space to react on the next turn',
             situation: reason, evidence, agenda: [], controlledPiece: box(arena, scene.actor),
             addressedRegion: box(arena, steps.at(-1)!.to), nearestRival: box(arena, scene.rivals[0]!) },
@@ -223,8 +308,9 @@ export function createSicObservedSurvival(family = observedSurvivalId): NativeFa
       }
       const { arena, refs, horizon } = context, scene = readRoom(rows, arena), turns = roundsLeft(rows, horizon);
       if (!scene || turns === null || turns < 1) return null;
-      const move = survivalMove(scene, turns), action = inputs.find(input => input.action_ref === move?.action);
-      if (!move || !action) return null;
+      const [selected, alternative] = rankSurvivalMoves(scene, turns);
+      const move = selected?.move, action = inputs.find(input => input.action_ref === move?.action);
+      if (!selected || !move || !action) return null;
       const ref = observation.observation_ref, parent = 'G_official_completion';
       const evidence: [string, ...string[]] = [ref, ...refs.filter(value => value !== ref)];
       const objective = { kind: 'preserve_continuation_until_rounds_complete', scope: ref.split(':revision:', 1)[0]!,
@@ -235,7 +321,11 @@ export function createSicObservedSurvival(family = observedSurvivalId): NativeFa
       const actions = [action];
       return { status: 'proposed', kind: observedSurvivalId, actions, move, turns, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, expected_after: { position: move.to, rounds_left: turns - 1 } }],
+        steps: [{ action, expected_after: { position: move.to, rounds_left: turns - 1 }, resolutionExplanation: {
+          why: survivalReason(scene, turns, selected, alternative), evidence,
+          expected: turns === 1 ? 'Look for the controlled piece on the selected square and the last round marker completing.'
+            : `Look for the controlled piece on the selected square and ${roundCount(turns - 1)} remaining on the counter.`,
+        } }],
         sicSituationCard: { strategy: 'P07', mode: 'solving', need: 'Stay alive until the visible round counter is complete',
           situation: reason, evidence, agenda: [], controlledPiece: box(arena, scene.actor),
           addressedRegion: box(arena, move.to), nearestRival: box(arena, nearest), turns },
@@ -260,18 +350,35 @@ export function createSicObservedSurvival(family = observedSurvivalId): NativeFa
       const corridor = proposal.corridor, step = corridor?.steps[index];
       if (corridor && step) {
         const scene = readRoom(second, corridor.arena);
-        const matched = !!scene && scene.rivals.length === 1 && same(scene.actor, step.to) && same(scene.rivals[0]!, step.rivalNext);
+        const returned = corridorReturn(scene, step), matched = returned !== undefined;
         return { matched, seal_prefix: !matched || index + 1 === corridor.steps.length,
-          reason: matched ? 'both_corridor_landings_confirmed' : 'corridor_projection_changed' };
+          reason: matched ? 'both_corridor_landings_confirmed' : 'corridor_projection_changed',
+          observed: returned ?? 'One or both pieces ended outside their projected squares. SIC ended the two-step approach.' };
       }
       const scene = context && readRoom(second, context.arena);
       const matched = !!scene && same(scene.actor, proposal.move.to) && !!context?.horizon
         && roundsLeft(second, context.horizon) === proposal.turns - 1;
-      return { matched, seal_prefix: true, reason: matched ? 'position_and_round_confirmed' : 'survival_projection_contradicted' };
+      return { matched, seal_prefix: true, reason: matched ? 'position_and_round_confirmed' : 'survival_projection_contradicted',
+        observed: matched ? `The controlled piece reached the selected square. The counter now shows ${roundCount(proposal.turns - 1)} left.`
+          : 'The return differed from the projected position or round counter. SIC ended this decision to reassess.' };
     },
-    record(before, after, _command, first, second, _proposal) {
+    record(before, after, _command, first, second, proposal, index, frames) {
+      const scoring = after.levels_completed > before.levels_completed;
+      const corridor = proposal.corridor, step = corridor?.steps[index];
+      if (step && corridor) {
+        const bounds = encloseReturnRegions(box(corridor.arena, step.actor),
+          [box(corridor.arena, step.rival), box(corridor.arena, step.to), box(corridor.arena, step.rivalNext)]);
+        const proof = observedCompletionFrame(frames, bounds, frame => !!corridorReturn(readRoom(frame, corridor.arena), step));
+        observe(before, after, first, second);
+        if (proof?.frameIndex != null && scoring) return { events: [], resolutionCompletion: proof,
+          reviewEvidence: `The animation shows both projected landings with the pieces ${cellDistance(distance(step.to, step.rivalNext))} apart.` };
+        if (proof?.frameIndex != null) return { events: [], resolutionAnimation: { frameIndex: proof.frameIndex, bounds } };
+        return { events: [] };
+      }
+      const proof = scoring && context?.epoch === before.level_epoch && context.horizon && proposal.turns === 1
+        ? completionProof(first, frames, context.arena, context.horizon, proposal.move.to) : undefined;
       observe(before, after, first, second);
-      return { events: [] };
+      return { events: [], ...proof };
     },
     state: () => ({ context, ...(family === learnCorridorAdvanceId ? { animatedApproach } : {}) }),
     restore(value: NativeRecord) {
