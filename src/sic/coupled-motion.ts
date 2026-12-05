@@ -7,7 +7,8 @@ import { auxiliarySubjects, measureAuxiliaryRoute, verifyAuxiliaryStep, type Aux
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { firstSceneChange } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { confirmedPressureControl, measurePressureField, planPressureRoute, pressureCellBox, pressureOpen,
@@ -73,6 +74,19 @@ function describeCoupledProbe(rows: NativeRows, previous: CoupledPair): string {
   return match.deltas.map(([dy, dx], index) => dx || dy
     ? `Piece ${index + 1} moved (Δx ${dx}, Δy ${dy} pixels).`
     : `Piece ${index + 1} stayed in place.`).join(' ');
+}
+
+function explainPairedMove(route: NonNullable<Candidate['route']>, pair: CoupledPair, index: number) {
+  const previous = route.expected[index - 1] ?? pair.boxes, planned = route.expected[index];
+  if (!planned || planned.length !== 2) return { why: 'The measured controls give both pieces a route to a common position.',
+    expected: 'Compare the position of both pieces after the command.' };
+  const gap = (boxes: CoupledPairBox[]) => Math.abs(boxes[0]![0] - boxes[1]![0]) + Math.abs(boxes[0]![1] - boxes[1]![1]);
+  const prior = gap(previous), next = gap(planned), moves = route.actions.length - index;
+  const along = next < prior ? 'This command brings the two pieces closer using their measured displacements.'
+    : 'This command repositions the two pieces for a later approach on the measured route.';
+  return { why: `${along} The plan has ${moves} ${moves === 1 ? 'move' : 'moves'} left.`,
+    expected: next === 0 ? 'Check whether the two pieces reach the same place.'
+      : 'Check the two returned positions against the projected landing squares.' };
 }
 
 function observeCoupledContact(before: NativeRows, frames: readonly NativeRows[], pair: CoupledPair) {
@@ -255,10 +269,31 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       subjects: ['first_piece', 'second_piece', 'pressure_plates', 'held_passages'], parentObjective: parent,
       satisfactionContract: 'official_progress_after_the_joint_meeting_test' };
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = 'coupled-pressure:' + need.id;
+    const explainPressure = (index: number) => {
+      const step = steps[index], previous = steps[index - 1]?.positions ?? positions;
+      const hasHolder = step && field.relations.some(relation => previous.some((cell, member) =>
+        cell === step.positions[member] && relation.plates.includes(cell)));
+      if (probe || !step) return { why: 'This direction is still untested with the two pieces in these positions.',
+        expected: 'Compare the movement of both pieces and any passage that changes.' };
+      if (stopStep) return { why: stopStep.command === 'ACTION6' ? (stopStep.pose.selected
+        ? 'The route needs to reposition the separate stop while leaving the two pieces in place.'
+        : 'The stop is in its planned spot. Select the pair again so its next direction can use that stop.')
+        : held !== undefined ? 'The relocated stop holds one piece in place so the same direction can move the other.'
+          : 'The stop must move before the two pieces can use the planned passage.',
+        expected: 'Compare the returned stop and piece positions with the planned configuration.' };
+      return {
+        why: step.gateCrossings.length ? 'This move uses the predicted opening to get one piece across the passage.'
+          : step.changes.length ? 'One piece reaches or leaves a marked surface. Its position is predicted to change the matching passage.'
+            : hasHolder ? 'Keeping one piece on the marked surface lets the other advance without closing the passage.'
+              : 'The measured response to this direction moves the pair to the next positions on the route to meet.',
+        expected: 'Check both projected positions and whether the connected passages stay open or change as predicted.',
+      };
+    };
     return { status: 'proposed', kind: verifyCoupledRouteId, actions, pressure: local, pressureSteps: steps, needId: need.id,
       ...(stop ? { pressureStop: stop } : {}),
       binding: { observation_ref: ref, level_epoch: epoch },
-      steps: actions.map((action, i) => ({ action, expected_after: steps[i] ?? null, ...(witness ? { locus_witness: witness } : {}) })),
+      steps: actions.map((action, i) => ({ action, expected_after: steps[i] ?? null,
+        ...(witness ? { locus_witness: witness } : {}), resolutionExplanation: explainPressure(i) })),
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: 'Keep the passages open so the two pieces can meet',
@@ -334,9 +369,19 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         satisfactionContract: 'official_progress_after_the_joint_meeting_test' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = 'coupled-motion:' + need.id, subjects = auxiliarySubjects(local);
+      const resolutionExplanation = {
+        why: step.click ? step.auxiliary === undefined
+          ? 'The obstacle is in its planned position. Select a matching piece to return the direction commands to the pair.'
+          : 'The obstacle occupies part of the route. Selecting it can allow the direction commands to move it independently.'
+          : step.stoppedMember !== undefined ? 'The obstacle limits the movement of one piece. The other can use the same command to move nearer.'
+            : step.auxiliary !== undefined ? 'Moving the selected obstacle clears space for the pair while its positions stay fixed.'
+              : 'The measured directions give the two pieces a route through the space now available.',
+        expected: step.click ? 'Check which pieces have the selection color and whether their positions stay fixed.'
+          : 'Compare the positions of the two pieces and the obstacle against the plan.',
+      };
       return { status: 'proposed', kind: verifyCoupledRouteId, auxiliary: local, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: epoch },
-        steps: [{ action, expected_after: subjects, ...(witness ? { point_binding: witness } : {}) }],
+        steps: [{ action, expected_after: subjects, ...(witness ? { point_binding: witness } : {}), resolutionExplanation }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -401,8 +446,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((action, index) => ({ action, expected_after: candidate.route?.expected[index] ?? null,
           resolutionExplanation: candidate.route
-            ? { why: 'SIC has measured displacements for both pieces. This path uses those shared controls to bring the pieces together.',
-              expected: 'Check both piece positions against the joint route forecast.' }
+            ? explainPairedMove(candidate.route, local.pair, index)
             : { why: 'The two pieces have matching appearances. Testing an unmeasured direction can reveal whether the same command moves them both.',
               expected: 'Compare the individual displacement of each piece before inferring a shared control.' } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -476,10 +520,23 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         ...(!expected ? { observed: describeCoupledProbe(second, { ...proposal.local.pair, boxes }) } : {}) };
     },
     record(before, after, command, first, second, proposal, index, frames) {
+      const won = after.levels_completed > before.levels_completed;
+      const visible = won && new Set(publicCompletionFrames(before, after, second, frames));
       if (isPressure(proposal)) {
         const local = index > 0 && pressure?.epoch === before.level_epoch ? pressure : proposal.pressure;
-        if (after.levels_completed > before.levels_completed) return { events: [],
-          reviewEvidence: 'Holding the passages allowed both pieces to reach the same position.' };
+        if (visible) {
+          const { field } = local, expected = proposal.pressureSteps[index];
+          const prior = proposal.pressureSteps[index - 1]?.positions ?? local.positions;
+          const stop = proposal.pressureStop, stopStep = stop?.remaining[0];
+          if (expected && expected.positions[0] === expected.positions[1] && prior[0] !== prior[1]) {
+            const bounds = encloseReturnRegions(pressureCellBox(field, expected.positions[0]), prior.map(cell => pressureCellBox(field, cell)));
+            const witness = observedCompletionFrame(frames, bounds, frame => visible.has(frame) && (stop && stopStep
+              ? !!verifyPressureStop(frame, field, stop, stopStep.pose) : verifyPressureFrame(frame, field, expected.positions)));
+            if (witness) return { events: [], resolutionCompletion: witness,
+              reviewEvidence: 'The winning animation shows one shape at the projected meeting square.' };
+          }
+          return { events: [] };
+        }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const stop = proposal.pressureStop, stopStep = stop?.remaining[0];
         const proof = stop && stopStep ? verifyPressureStop(second, local.field, stop, stopStep.pose) : null;
@@ -503,16 +560,36 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
             : 'The matching passage closed when the last member left its plate.',
         } : {}) };
       }
-      if (proposal.auxiliary && after.levels_completed > before.levels_completed) {
-        const { field, focusPaint, initialLeftFirst, steps, epoch, evidence } = proposal.auxiliary;
+      if (proposal.auxiliary && visible) {
+        const { field, focusPaint, initialLeftFirst, steps, epoch, evidence, position } = proposal.auxiliary;
         const [a, b] = steps[0]!.position.members;
         if (a === b && focusPaint && initialLeftFirst !== undefined && field.floorColor !== undefined) {
           auxiliaryTransfer = { epoch, pairColor: field.pairColor, auxiliaryColor: field.auxiliaryColor, floor: field.floorColor,
             leftFirst: initialLeftFirst, controls: field.controls, evidence: [...evidence.slice(-7), after.observation_ref] };
         }
+        if (a === b && position.members[0] !== position.members[1]) {
+          const subjects = auxiliarySubjects(proposal.auxiliary);
+          const bounds = encloseReturnRegions(subjects.nextMembers[0]!, subjects.members);
+          const witness = observedCompletionFrame(frames, bounds,
+            frame => visible.has(frame) && !!verifyAuxiliaryStep(proposal.auxiliary!, first, frame));
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows one visible shape where the route predicted the two pieces would meet.' };
+        }
       }
-      const contact = !proposal.auxiliary && after.levels_completed > before.levels_completed
-        ? observeCoupledContact(first, frames, proposal.local.pair) : undefined;
+      let contact;
+      if (!proposal.auxiliary && visible) {
+        const { local, candidate } = proposal, planned = candidate.route?.expected[index];
+        const boxes = candidate.route?.expected[index - 1] ?? local.pair.boxes;
+        const pair = { ...local.pair, boxes };
+        contact = observeCoupledContact(first, frames, pair);
+        if (!contact && planned?.length === 2 && same(planned[0], planned[1]) && pairVisible(first, pair.value, boxes)) {
+          const landing = planned[0]!, bounds = encloseReturnRegions(displayBox(landing), boxes.map(displayBox));
+          const witness = observedCompletionFrame(frames, bounds, frame => visible.has(frame) && matchProjection(first, frame, pair, planned)
+            && boxes.every(box => same(box, landing) || !pairVisible(frame, pair.value, [box])));
+          if (witness) contact = { resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows one shape at the projected meeting point of the two pieces.' };
+        }
+      }
       const receipt = { events: [], ...contact };
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return receipt;
       if (proposal.auxiliary) {
@@ -536,7 +613,11 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         evidence: [...local.evidence.slice(-7), after.observation_ref], stopped: route ? !projected : !match,
         remainingRoute: projected && route && route.actions.length > index + 1
           ? { actions: route.actions.slice(index + 1), expected: route.expected.slice(index + 1) } : null };
-      return receipt;
+      if (contact) return receipt;
+      return { events: [], reviewEvidence: route ? projected
+        ? 'Both pieces reached their projected positions.'
+        : 'The returned positions differ from the joint forecast. SIC stops the planned sequence.'
+        : describeCoupledProbe(second, previous) };
     },
     state: () => ({ state, auxiliary, auxiliaryTransfer, ...(pressure ? { pressure } : {}), ...(pressureStop ? { pressureStop } : {}) }),
     restore(value: NativeRecord) {
