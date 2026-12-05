@@ -24,6 +24,7 @@ const offsets = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
 const key = (p: NativePoint) => p.join(',');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const box = ([x, y]: NativePoint): NativeBox => [x, y, x + pitch - 1, y + pitch - 1];
+const place = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
 
 function tilePixels(rows: NativeRows, [x, y]: NativePoint) {
   return rows.slice(y, y + pitch).flatMap(row => row.slice(x, x + pitch));
@@ -49,7 +50,7 @@ function observedLitArrival(proposal: Proposal, index: number, first: NativeRows
     && (matchesStripe(first, origin, scene.stripe, 0) || frames.slice(0, index).some(earlier => matchesStripe(earlier, origin, scene.stripe, 0))));
   if (witness) return { events: [], resolutionCompletion: { ...witness, ...(exitFrame >= 0 ? { beforeFrameIndex: exitFrame } : {}) },
     reviewEvidence: 'The horizontal stripes of the controlled piece take the place of the vertical exit stripes in the winning animation.' };
-  return { events: [], reviewEvidence: `SIC aimed for the striped exit at column ${landing[0] + 1}, row ${landing[1] + 1}. The level advanced before the arrival could be verified.` };
+  return { events: [], reviewEvidence: `SIC aimed for the striped exit at ${place(landing)}. The level advanced before the arrival could be verified.` };
 }
 
 function stripes(rows: NativeRows, colors: [number, number], axis: 0 | 1, phase?: NativePoint): NativePoint[] {
@@ -268,7 +269,7 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         } : {
           why: explainLightRoute(plan, scene),
           expected: plan.wait ? 'Watch how the light and patrols move while the controlled piece stays on its tile.'
-            : `Check whether the controlled piece reaches ${same(plan.target, scene.goal) ? 'the striped exit' : 'the selected stopping tile'} as the lighting changes.`,
+            : `Check whether the controlled piece reaches ${same(plan.target, scene.goal) ? 'the striped exit' : 'the stopping tile'} at ${place(plan.target)} as the lighting changes.`,
         } })),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -345,7 +346,18 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       if (plan.wait && !plan.timed && recovery?.seeking && recovery !== local.recovery) {
         return { events: [], reviewEvidence: 'The wait interrupted the sequence of patrol observations. Measure again from another stopping point.' };
       }
-      return completion ?? { events: [] };
+      if (completion) return completion;
+      if (actor.length !== 1) return { events: [], reviewEvidence: 'The return leaves the position of the tracked striped piece uncertain.' };
+      const at = actor[0]!;
+      const position = same(at, scene.actor) ? `The striped piece was still at ${place(at)} in the return.`
+        : `The striped piece moved from ${place(scene.actor)} to ${place(at)}.`;
+      const missed = reached ? '' : ` The planned stopping tile was at ${place(plan.target)}.`;
+      const cycle = plan.timed && reached && clock ? timingObserved
+        ? ' The light matched the next state predicted by the measured cycle.' : ' The predicted state of the light was unconfirmed.'
+        : plan.wait && timingObserved ? timing?.period
+          ? ` The observations support a repeating light pattern after ${timing.period} sampled frames.`
+          : ' SIC recorded more lighting changes to check for a repeating pattern.' : '';
+      return { events: [], reviewEvidence: `${position}${missed}${cycle}` };
     },
     state: () => ({ memory, observation, timing }),
     restore(value: NativeRecord) {
