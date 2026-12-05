@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { measureCompletionBars, observedPatternArrival, observeFinalInputReaction } from '../src/sic/completion-evidence.ts';
-import type { DirectionalReturn } from '../src/sic/directional-return.ts';
+import { observeDirectionalReturn, type DirectionalReturn } from '../src/sic/directional-return.ts';
 import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
@@ -23,6 +23,25 @@ function receipt(sequence: number, fromLevel: number, reason: string, matched: b
     nativeCheck: { reason, matched, family: 'fixture' },
   };
 }
+
+test('an unclassified return shows where the board changed and distinguishes a uniform recolor', () => {
+  const before = Array.from({ length: 6 }, () => Array<number>(8).fill(0));
+  const after = before.map(row => [...row]);
+  after[1]![2] = 3;
+  after[1]![3] = 3;
+  after[4]![6] = 7;
+  const summarize = (frame: number[][]) => {
+    const history = new ResolutionHistory();
+    history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 6, completed: false });
+    history.capture(observeDirectionalReturn({ sessionId: 'trial', sequence: 1, command: 6, fromLevel: 1, toLevel: 1 }, before, frame, false), null);
+    return history.within('trial')[0]?.phases[0]?.result;
+  };
+  assert.equal(summarize(after),
+    'A patch of 2 connected pixels changed from one color to another between row 2, column 3 and row 2, column 4. 1 other region changed.');
+  after[1]![3] = 4;
+  assert.equal(summarize(after),
+    'A patch of 2 connected pixels changed between row 2, column 3 and row 2, column 4. 1 other region changed.');
+});
 
 test('summary records a real score increase and reports incomplete explanation coverage', () => {
   const history = new ResolutionHistory();

@@ -185,13 +185,32 @@ function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null)
   return undefined;
 }
 
+function measuredPatch(changes: NonNullable<DirectionalReturn['changes']>) {
+  const sample = changes.samples[0];
+  if (!sample) return undefined;
+  const [left, top, right, bottom] = sample.box;
+  const location = left === right && top === bottom ? `row ${top + 1}, column ${left + 1}`
+    : `between row ${top + 1}, column ${left + 1} and row ${bottom + 1}, column ${right + 1}`;
+  const shifts = sample.stride === 1 ? sample.before.flatMap((row, y) => row.flatMap((from, x) => {
+    const to = sample.after[y]?.[x];
+    return to === undefined || to === from ? [] : [`${from},${to}`];
+  })) : [];
+  const recolored = shifts.length === sample.pixels && new Set(shifts).size === 1;
+  const local = sample.pixels === 1 ? `One pixel changed at ${location}.`
+    : `A patch of ${sample.pixels} connected pixels ${recolored ? 'changed from one color to another' : 'changed'} ${location}.`;
+  const elsewhere = changes.regionCount - 1;
+  return elsewhere > 0 ? `${local} ${elsewhere} other ${elsewhere === 1 ? 'region changed' : 'regions changed'}.` : local;
+}
+
 function boardObservation(receipt: DirectionalReturn): string | undefined {
+  const patch = receipt.changes?.totalPixels ? measuredPatch(receipt.changes) : undefined;
   if (receipt.translation) {
     const { from, to } = receipt.translation;
-    return `A visible shape moved from (${from[0]}, ${from[1]}) to (${to[0]}, ${to[1]}) in board pixels.`;
+    const motion = `A visible shape moved from (${from[0]}, ${from[1]}) to (${to[0]}, ${to[1]}) in board pixels.`;
+    return patch ? `${motion} ${patch}` : motion;
   }
-  if (receipt.stationary) return 'The previously tracked shape stayed in place.';
-  if (receipt.changes?.totalPixels) return 'Part of the board changed. See the before-and-after crop for the observed region.';
+  if (receipt.stationary) return patch ? `The previously tracked shape stayed in place. ${patch}` : 'The previously tracked shape stayed in place.';
+  if (patch) return patch;
   if (receipt.changes) return 'The settled board showed no visible change.';
   return undefined;
 }
