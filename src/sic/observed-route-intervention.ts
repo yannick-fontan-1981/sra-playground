@@ -1,6 +1,8 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { outlineSameBox } from '../logos-engine/v6-outline-geometry.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
@@ -28,8 +30,9 @@ type Memory = { epoch: number; grid: Grid; cells: Pick<Scene, 'walls' | 'rails' 
 type ShelterAction = 'meet' | 'hold' | 'prepare' | 'release' | 'seal' | 'escort';
 type Intervention = 'contain' | 'divert' | 'open' | 'accompany' | 'shield' | ShelterAction
   | 'reach_interceptor' | 'cage_interceptor' | 'clear_interceptor';
+type RouteBasis = { kind: 'heading' } | { kind: 'entrance'; lead: number; approach: number };
 type Choice = { kind: Intervention; target: number; action: string; actor: number; carrier: number | null;
-  toggle: boolean; rival: Scene['rivals'][number] | null };
+  toggle: boolean; rival: Scene['rivals'][number] | null; basis?: RouteBasis };
 type Proposal = NativeProposal & { memory: Memory; scene: Scene; choice: Choice; route?: Choice[]; needId: string };
 
 const directions = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], ['ACTION4', 1, 0]] as const;
@@ -244,7 +247,7 @@ function entranceOptions(scene: Scene, grid: Grid, path: number[]) {
   }).sort((a, b) => b.lead - a.lead || a.actorDistance - b.actorDistance);
 }
 
-function selectIntervention(scene: Scene, memory: Memory): Pick<Choice, 'kind' | 'target' | 'rival'> | null {
+function selectIntervention(scene: Scene, memory: Memory): Pick<Choice, 'kind' | 'target' | 'rival' | 'basis'> | null {
   const { grid, visited, caged } = memory, path = shortCorridor(grid, scene, visited);
   if (path.length < 2) return null;
   const shield = memory.shield;
@@ -254,7 +257,8 @@ function selectIntervention(scene: Scene, memory: Memory): Pick<Choice, 'kind' |
   }
   if (memory.forecast && memory.opening !== undefined && !shield) {
     const option = entranceOptions(scene, grid, path)[0];
-    if (option) return { kind: 'shield', target: option.cell, rival: option.rival };
+    if (option) return { kind: 'shield', target: option.cell, rival: option.rival,
+      basis: { kind: 'entrance', lead: option.lead, approach: option.actorDistance } };
   }
   // Follow an announced local corridor before diverting to a separate threat.
   if (memory.forecast && memory.opening === undefined && scene.carrier !== scene.exit) {
@@ -274,7 +278,7 @@ function selectIntervention(scene: Scene, memory: Memory): Pick<Choice, 'kind' |
         at = next;
       }
       if (continuation !== undefined && !path.slice(1, 3).some(at => scene.rivals.some(rival => rival.cue === at))) {
-        return { kind: 'open', target: continuation, rival: null };
+        return { kind: 'open', target: continuation, rival: null, basis: { kind: 'heading' } };
       }
     }
   }
@@ -469,6 +473,123 @@ const purposes = {
   clear_interceptor: 'Reopen the destination rail and check that the contained rival is gone',
 };
 
+function routeMotive(scene: Scene, memory: Memory, choice: Choice) {
+  const { grid } = memory;
+  switch (choice.kind) {
+    case 'contain': {
+      if (choice.toggle) return 'The cursor now shares a square with the interfering piece. Closing this square tests whether that piece can be held out of the route.';
+      const competing = choice.rival?.id === memory.intercept
+        ? 'The piece selected for interception is still moving.'
+        : 'This piece, or its next-position mark, is the first conflict on the near part of the route toward the outline.';
+      const point = choice.rival?.cue === choice.target
+        ? 'The announced square is as close to the cursor as the piece itself or closer.'
+        : 'The cursor approaches the piece where it is visible now.';
+      return `${competing} ${point}`;
+    }
+    case 'divert': return 'A side branch appears before the blocked square on the selected route. The cursor can reach it at least as quickly as the wall. Closing the branch first tests whether the marked piece will continue toward the outline.';
+    case 'open': return choice.basis?.kind === 'heading'
+      ? 'A wall blocks the continuation of the marked piece’s observed heading. The current rival markers leave the nearby route clear, so SIC attempts to open the way.'
+      : 'SIC compares corridors to the outline, favoring the visible rail and routes with fewer walls. This is the first wall along the selected corridor.';
+    case 'accompany': {
+      const distanceToExit = distance(grid, choice.actor, scene.exit);
+      const tied = neighbors(grid, scene.actor).filter(({ cell }) => cell !== scene.cue && cell !== scene.carrier
+        && distance(grid, cell, scene.exit) === distanceToExit).length > 1;
+      return 'This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free.'
+        + (tied ? ' Another square is equally close, so SIC uses the first eligible direction in its usual order.' : ' The announced move can proceed.');
+    }
+    case 'shield': return choice.basis?.kind === 'entrance'
+      ? `The model lets the interfering piece enter the corridor here ${choice.basis.lead} ${choice.basis.lead === 1 ? 'turn' : 'turns'} before the marked piece passes. `
+        + (choice.basis.approach === 0 ? 'The cursor is already there and can close it.'
+          : `The cursor can reach the entrance in ${choice.basis.approach} ${choice.basis.approach === 1 ? 'move' : 'moves'} in time to close it.`)
+      : 'The side entrance chosen earlier is still open. SIC keeps the plan to close it while the rival remains visible.';
+    case 'meet': return memory.shelter?.phase === 'meet' && memory.shelter.cell === choice.target
+      ? 'The cursor continues toward the previously selected meeting square before trying to hold the marked piece there.'
+      : 'The marked piece and a rival could reach the same square. The forecast gives the cursor time to reach that square on the predicted turn.';
+    case 'hold': return 'The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out.';
+    case 'prepare': return 'The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.';
+    case 'release': return choice.toggle
+      ? 'The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece.'
+      : 'The new passage is open. The cursor must reach the square holding the marked piece before it can release it.';
+    case 'seal': return scene.carrier === choice.target
+      ? 'The marked piece is still at this square. SIC moves the cursor in preparation and leaves the passage open until the piece moves through.'
+      : 'The marked piece has left this square. The cursor can close the passage behind it to reduce the chance of a rival following.';
+    case 'escort': return scene.cue === null
+      ? 'The cursor follows the route toward the matching outline. The next return can show where the marked piece intends to move.'
+      : 'The marked piece has announced its next square. The cursor follows toward the matching outline and checks that announced move.';
+    case 'reach_interceptor': return 'A visible rival is on the open rail to the outline or has announced a square on it. SIC gives priority to the threat closest to the outline, then to the one the cursor can reach sooner.';
+    case 'cage_interceptor': return 'The cursor shares a square with the rival on the route to the outline. The marked piece and its next-position mark are clear of that square, so SIC can test containing the rival here.';
+    case 'clear_interceptor': return 'The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.';
+  }
+}
+
+function explainRouteStep(observation: NativeObservation, scene: Scene, memory: Memory, choice: Choice) {
+  const why = routeMotive(scene, memory, choice);
+  const { grid } = memory;
+  const marked = choice.carrier === null ? 'Check where the marked piece goes.' : choice.carrier === scene.carrier
+    ? 'The marked piece should stay in place.' : 'The marked piece should move to the projected square.';
+  let expected = `The cursor should reach row ${row(grid, choice.actor) + 1}, column ${column(grid, choice.actor) + 1}. ${marked}`;
+  if (choice.toggle) {
+    const effect = choice.kind === 'contain' || choice.kind === 'cage_interceptor'
+      ? 'Check whether the rival stays in this square and whether its next-position marker is still visible.'
+      : choice.kind === 'hold' ? 'Check whether the marked piece stays and the rival is kept out.'
+        : choice.kind === 'clear_interceptor' ? 'Check whether the rail reopens and the rival is absent.'
+          : opensWall(choice.kind) ? 'Check whether the selected wall opens.' : 'Check whether the selected square becomes a wall.';
+    expected = choice.kind === 'hold' ? effect : `${effect} ${marked}`;
+  }
+  const reasonChanged = choice.toggle && (choice.kind === 'release' || choice.kind === 'clear_interceptor')
+    ? { observationRef: observation.observation_ref, explanation: choice.kind === 'release'
+      ? 'The latest marker points through the new opening.' : 'The latest board places the cursor on the contained rival’s square.' }
+    : undefined;
+  return { why, expected, ...(reasonChanged ? { revision: reasonChanged } : {}) };
+}
+
+function observedRouteReturn(scene: Scene, next: Scene, choice: Choice, grid: Grid, matched: boolean | null) {
+  const motion = next.carrier === scene.carrier ? 'The marked piece stayed in place.'
+    : next.carrier === scene.cue ? 'The marked piece moved to its announced square.'
+      : `The marked piece moved to row ${row(grid, next.carrier) + 1}, column ${column(grid, next.carrier) + 1}.`;
+  if (!choice.toggle) return `${next.actor === choice.actor ? 'The cursor reached its next planned square.' : 'The cursor ended away from the proposed square.'} ${motion}`;
+  if (choice.kind === 'contain' || choice.kind === 'cage_interceptor') {
+    const rival = next.rivals.find(piece => piece.id === choice.rival?.id && piece.cell === choice.target);
+    if (rival) return `${rival.cue === null ? 'The rival stayed in the target square and no next-position mark was visible.'
+      : 'The rival stayed in the target square and a next-position mark was still visible.'} ${motion}`;
+  }
+  if (choice.kind === 'hold' && matched !== false) return `${motion} The rival did not enter the held square in this return.`;
+  if (choice.kind === 'clear_interceptor' && matched === true) return `The rail reopened and the contained rival was no longer visible there. ${motion}`;
+  if (matched === true) return `${opensWall(choice.kind) ? 'The target changed from a wall to an open square.' : 'The target changed to a wall.'} ${motion}`;
+  return `${motion} The expected change at the selected square could not be verified.`;
+}
+
+function interventionWitness(scene: Scene, next: Scene, choice: Choice, grid: Grid, after: NativeRows, frames: readonly NativeRows[]) {
+  const bounds = encloseReturnRegions(cellBox(grid, choice.target), [cellBox(grid, scene.carrier), cellBox(grid, next.carrier)]);
+  const [left, top, right, bottom] = bounds;
+  const witness = observedCompletionFrame(frames, bounds, frame => {
+    for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+      if (frame[y]?.[x] !== after[y]?.[x]) return false;
+    }
+    return true;
+  });
+  return witness?.frameIndex == null ? undefined : { frameIndex: witness.frameIndex, bounds };
+}
+
+function routeCompletion(scene: Scene, grid: Grid, roles: RouteInterventionWitness, before: NativeRows, frames: readonly NativeRows[]) {
+  const origin = cellBox(grid, scene.carrier), target = cellBox(grid, scene.exit);
+  const core = (rows: NativeRows, [left, top, right, bottom]: NativeBox) => {
+    let matches = 0;
+    for (let y = top + 1; y < bottom; y++) for (let x = left + 1; x < right; x++) {
+      if (rows[y]?.[x] === roles.carrier) matches++;
+    }
+    return matches;
+  };
+  const body = core(before, origin);
+  // The outline already shares the body's color. Check its interior and the vacated square.
+  if (scene.carrier === scene.exit || body <= 1 || core(before, target) >= body) return { events: [] };
+  const witness = observedCompletionFrame(frames, encloseReturnRegions(origin, [target]), frame =>
+    outlineSameBox(frame, grid.bounds, grid.frame) && core(frame, target) >= body && core(frame, origin) < body);
+  return witness ? { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The animation shows the marked piece leave its last square and appear inside the matching outline.' }
+    : { events: [] };
+}
+
 export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & { learn(witness: RouteInterventionWitness): void } {
   let state: Memory | null = null, roles: RouteInterventionWitness | null = null;
   return {
@@ -525,7 +646,8 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
         memory: canTransfer ? { ...memory, approach: { cage: null } } : memory, scene, choice, needId: need.id,
         ...(route ? { route } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: (route ?? [choice]).map((leg, index) => ({ action: actions[index]!, expected_after: { cursor: leg.actor, markedBody: leg.carrier } })),
+        steps: (route ?? [choice]).map((leg, index) => ({ action: actions[index]!, expected_after: { cursor: leg.actor, markedBody: leg.carrier },
+          resolutionExplanation: { ...explainRouteStep(observation, scene, memory, leg), evidence } })),
         sicSituationCard: { strategy, mode: choice.toggle ? 'exploration' : 'solving', need: 'Bring the autonomous body to its matching outline',
           situation: reason, evidence, agenda: [], controlledPiece: cellBox(grid, scene.actor), addressedRegion: cellBox(grid, choice.target),
           markedBody: cellBox(grid, scene.carrier), marker: scene.cue === null ? null : cellBox(grid, scene.cue),
@@ -559,18 +681,22 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
       const retained = !proposal.route || last || openingStillWaiting(proposal, scene, step.choice.actor);
       return { matched, seal_prefix: last || matched !== true || !retained, reason: matched === null ? 'intervention_covered_by_mobile'
         : !retained ? 'opening_preparation_premise_changed'
-        : matched ? 'projected_route_effect_observed' : 'projected_route_effect_differs' };
+        : matched ? 'projected_route_effect_observed' : 'projected_route_effect_differs',
+        observed: scene ? observedRouteReturn(step.scene, scene, step.choice, step.memory.grid, matched)
+          + (!retained ? ' The next step needs a new check because the situation has changed.' : '')
+          : 'SIC could not verify the pieces and their route on the returned board.' };
     },
-    record(before, after, _command, first, second, proposal, index) {
+    record(before, after, _command, first, second, proposal, index, frames = []) {
       const memory = index > 0 && state?.epoch === before.level_epoch ? state : proposal.memory;
       const scene = index > 0 && roles ? measuredRouteScene(first, memory.grid, roles, memory.cells) : proposal.scene;
       if (!scene) return { events: [] };
       const choice = proposal.route?.[index] ?? proposal.choice, step = { ...proposal, memory, scene, choice };
       if (roles && after.levels_completed > before.levels_completed) {
+        const proof = routeCompletion(scene, memory.grid, roles, first, frames);
         roles = { ...roles, epoch: after.level_epoch, score: after.levels_completed,
           refs: [...memory.refs.slice(-5), after.observation_ref], routeVerified: roles.routeVerified || memory.opening !== undefined,
           rivalCount: Math.max(memory.rivalCount ?? 0, scene.rivals.length) };
-        return { events: [] };
+        return proof;
       }
       if (!roles || before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const overlapping = Boolean(memory.shelter);
@@ -602,6 +728,12 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
       } else if (choice.kind === 'release' && choice.toggle && memory.shelter?.phase === 'release') {
         state.shelter = { ...memory.shelter, phase: 'seal' };
       } else if (choice.kind === 'seal' && choice.toggle) state.shelter = { phase: 'exit', cell: choice.target };
+      if (choice.toggle && verified !== false) {
+        const observed = observedRouteReturn(scene, next, choice, memory.grid, verified);
+        const witness = interventionWitness(scene, next, choice, memory.grid, second, frames);
+        return { events: [], reviewEvidence: observed, ...(witness ? { resolutionAnimation: witness } : {}),
+          ...(verified === null ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
+      }
       return { events: [] };
     },
     state: () => ({ state, roles }),
