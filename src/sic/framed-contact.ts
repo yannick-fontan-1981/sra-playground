@@ -94,10 +94,13 @@ function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null,
   if (!plan) return { why: 'The board offers directional commands, and SIC still needs to identify which piece responds to one.',
     expected: 'Compare the positions of the shapes and check for one that moves by a regular step.' };
   const landing = step?.landing ?? plan.landing, arrives = pointKey(landing) === pointKey(plan.target);
+  const destination = position(plan.target);
   if (!managed) return {
-    why: inset ? 'The small motif has the right dimensions for the moving piece. Reach it to test whether that fit grants access.'
-      : plan.contact ? 'The moving motif matches the candidate destination. Approach it over the measured floor.'
-        : 'A different surface lies within reach of the measured movement. Entering it can show what changes in the motif.',
+    why: inset ? `The small motif at ${destination} has the dimensions of the moving piece. Reach it to test whether that fit grants access.`
+      : plan.contact ? `The moving motif matches the candidate destination at ${destination}. ${arrives
+        ? 'This is the first step that tests contact with it.' : `The measured floor at ${position(landing)} gives the next tile on the approach.`}`
+        : `The surface at ${destination} differs from the floor used so far. ${arrives
+          ? 'Entering it tests whether it changes the moving motif.' : `The next supported tile at ${position(landing)} brings the piece closer to that test.`}`,
     expected: `Check the piece at ${position(landing)}. ${arrives ? 'Compare its motif and check whether contact changes access.' : 'Check that the route remains open.'}`,
   };
   const objective = {
@@ -113,7 +116,7 @@ function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null,
     transport: 'Check the actual landing after the transfer.',
   }[managed.obligation]);
   const budget = step?.remainingReserve;
-  return { why: `${objective} The planned route still takes ${moves(Math.max(1, managed.steps - index))}.`,
+  return { why: `${objective} The route to ${destination} takes ${moves(Math.max(1, managed.steps - index))} from here via ${position(landing)}.`,
     expected: `Check the piece at ${position(landing)}. ${change || (budget === undefined ? 'Compare the movement reserve after the step.' : `The projected reserve after this step covers ${moves(budget)}.`)}` };
 }
 

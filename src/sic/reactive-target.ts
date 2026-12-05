@@ -213,6 +213,35 @@ function choose(at: Pair, local: Memory): { first: Plan; tail: Leg } | null {
   return probe;
 }
 
+function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readonly Leg[], index: number) {
+  const { actor, peer } = plan.target;
+  if (plan.condition === 'contact') return {
+    why: `The controlled piece can reach ${location(from.peer)}, which is the target’s current tile. That lets SIC test direct contact.`,
+    expected: 'Check whether the target disappears, moves away, or remains on the tile.',
+  };
+  const destination = route.at(-1);
+  const remaining = route.length - index;
+  const distance = `${remaining} ${remaining === 1 ? 'move' : 'moves'}`;
+  const visits = destination ? local.visits[pairKey(destination.plan.target)] ?? 0 : 0;
+  const nextTest = destination?.plan.condition === 'contact' ? `The modeled route can attempt contact in ${distance}.`
+    : destination ? `The chosen test takes ${distance}. Its predicted arrangement is ${visits ? `one SIC has seen ${visits} ${visits === 1 ? 'time' : 'times'}` : 'new'}.`
+      : 'SIC takes the first supported direction with an untested response from this arrangement.';
+  const receipt = local.edges[edgeKey(from, plan.input)];
+  if (plan.condition === 'route' && receipt) return {
+    why: `From these two positions, this command already moved the controlled piece to ${location(actor)}, with the target ending at ${location(peer)}. ${nextTest}`,
+    expected: 'Check whether both pieces reach those same positions. A different response would require a new route.',
+    evidence: [receipt.evidence],
+  };
+  const top = local.hypotheses[0]!.matches;
+  const reactions = new Set(local.hypotheses.filter(hypothesis => hypothesis.matches === top)
+    .map(hypothesis => key(prediction(local.layout, actor, from.peer, hypothesis.order))));
+  return {
+    why: `This direction lets the controlled piece reach ${location(actor)} and tests the target’s response there. ${nextTest}`,
+    expected: reactions.size > 1 ? `Check which of the ${reactions.size} predicted target positions appears after this move.`
+      : `Check whether the controlled piece reaches ${location(actor)} and the target reaches ${location(peer)} as predicted.`,
+  };
+}
+
 function fitReactiveReturns(local: Memory, input: Direction, first: NativeRows, second: NativeRows, ref: string,
   retained: Calibration | null): Calibration | null {
   const { layout } = local, [x, y] = layout.goals[0]!;
@@ -482,12 +511,8 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => {
           const attempted = walk?.[index]?.plan ?? plan;
-          const why = attempted.condition === 'contact' ? 'The measured direction can reach the tile the tracked target currently occupies.'
-            : attempted.condition === 'route' ? 'This command previously moved the controlled piece and the target from these positions. Reuse that observed result.'
-              : 'The target has room to retreat. This move tests which of its possible reactions occurs for the current positions.';
-          const expected = attempted.condition === 'contact' ? 'Check whether contact removes the target or it retreats again.'
-            : `Check for the controlled piece at ${location(attempted.target.actor)} and the target at ${location(attempted.target.peer)}.`;
-          return { action, expected_after: walk?.[index]?.predicted ?? plan.target, resolutionExplanation: { why, expected } };
+          return { action, expected_after: walk?.[index]?.predicted ?? plan.target,
+            resolutionExplanation: explainTrackedStep(walk?.[index]?.from ?? at, attempted, local, legs, index) };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

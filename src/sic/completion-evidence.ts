@@ -1,5 +1,8 @@
 import type { NativeAnimationWitness, NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
+import { measureComponentTranslations } from './observed-translation.ts';
+import { unchangedOutside } from './plan-step.ts';
 
 export interface CompletionEvidence {
   readonly observation: string;
@@ -114,6 +117,66 @@ export function firstSceneChange(before: NativeRows, frames: readonly NativeRows
     previous = frame;
   }
   return -1;
+}
+
+type ObservedPlacement = { frameIndex: number; bounds: NativeBox };
+
+function observeAddedShape(before: NativeRows, frames: readonly NativeRows[], limit: number, clicked?: NativeBox) {
+  const observed = new Map<string, { first: ObservedPlacement; later?: ObservedPlacement; positions: Set<string> }>();
+  const maxArea = before.length * before[0]!.length / 4;
+  for (let frameIndex = 0; frameIndex < limit; frameIndex++) {
+    const frame = frames[frameIndex]!;
+    const added = geometricComponents(frame).filter(part => part.area > 1 && part.area < maxArea
+      && part.mask.every(([x, y]) => before[part.bbox[1] + y]?.[part.bbox[0] + x] !== part.color)
+      && unchangedOutside(before, frame, clicked ? [part.bbox, clicked] : [part.bbox]));
+    if (added.length !== 1) continue;
+    const [part] = added;
+    const identity = JSON.stringify([part!.color, part!.mask]);
+    const bounds = part!.bbox, at = bounds.join(',');
+    const previous = observed.get(identity);
+    if (!previous) observed.set(identity, { first: { frameIndex, bounds }, positions: new Set([at]) });
+    else if (at !== previous.first.bounds.join(',')) {
+      previous.later = { frameIndex, bounds };
+      previous.positions.add(at);
+    }
+  }
+  const moving = [...observed.values()].filter(shape => shape.later).sort((a, b) => b.positions.size - a.positions.size);
+  const shape = moving[0];
+  if (!shape?.later || shape.positions.size === moving[1]?.positions.size) return;
+  const position = ({ bounds: [x, y] }: ObservedPlacement) => `column ${x + 1}, row ${y + 1}`;
+  return {
+    resolutionCompletion: { frameIndex: shape.later.frameIndex, beforeFrameIndex: shape.first.frameIndex,
+      bounds: encloseReturnRegions(shape.first.bounds, clicked ? [shape.later.bounds, clicked] : [shape.later.bounds]) },
+    reviewEvidence: `An added shape appears at ${position(shape.first)} and is then visible at ${position(shape.later)} with the same outline and color. The exact winning condition remains open.`,
+  };
+}
+
+/** Bind a visible response on the old board to an officially completed action. */
+export function observeFinalInputReaction(before: NativeRows, frames: readonly NativeRows[], clicked?: NativeBox) {
+  if (frames.length < 2 || !before.length || !before[0]?.length) return;
+  const boundary = firstSceneChange(before, frames);
+  const limit = boundary < 0 ? frames.length - 1 : Math.min(boundary, frames.length - 1);
+  const area = before.length * before[0].length;
+  let later: NativeRows | undefined;
+  for (let frameIndex = limit - 1; frameIndex >= 0; frameIndex--) {
+    const frame = frames[frameIndex]!;
+    if (later && unchangedOutside(later, frame, [])) continue;
+    later = frame;
+    const moved = measureComponentTranslations(before, frame, part => part.area > 1 && part.area * 4 < area);
+    if (!moved.length) continue;
+    const related = moved.flatMap(({ from, to }) => [from.bbox, to.bbox]);
+    if (clicked) related.push(clicked);
+    if (!unchangedOutside(before, frame, related)) continue;
+    const first = moved[0]!;
+    const start = `column ${first.from.bbox[0] + 1}, row ${first.from.bbox[1] + 1}`;
+    const landing = `column ${first.to.bbox[0] + 1}, row ${first.to.bbox[1] + 1}`;
+    return {
+      resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(related[0]!, related.slice(1)) },
+      reviewEvidence: `${moved.length === 1 ? `Before the level changed, a shape moved from ${start} to ${landing}.`
+        : `${moved.length} shapes moved before the level changed, including one from ${start} to ${landing}.`} The exact winning condition remains open.`,
+    };
+  }
+  return observeAddedShape(before, frames, limit, clicked);
 }
 
 /** Describe a visible event at an already verified score increase. A visual pattern alone cannot certify the winning rule. */

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { measureCompletionBars, observedPatternArrival } from '../src/sic/completion-evidence.ts';
+import { measureCompletionBars, observedPatternArrival, observeFinalInputReaction } from '../src/sic/completion-evidence.ts';
 import type { DirectionalReturn } from '../src/sic/directional-return.ts';
 import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
@@ -353,6 +353,22 @@ test('completion looks at the disappearing board and keeps the winning condition
   const action = history.within('trial')[0]?.timeline[0];
   assert.match(action?.result ?? '', /same height.*completed level/);
   assert.match(action?.proof?.afterLabel ?? '', /Animation frame 2/);
+});
+
+test('the final input can show an added shape in motion before the next scene', () => {
+  const board = (left: number, top: number, extraMark = false) => Array.from({ length: 10 }, (_, y) =>
+    Array.from({ length: 12 }, (_, x) => {
+      if (extraMark && x === 10 && y === 8) return 3;
+      return (x === left && y === top + 1) || (y === top && (x === left || x === left + 1)) ? 7 : 0;
+    }));
+  const before = board(-3, -3), first = board(1, 2), second = board(6, 5);
+  const next = before.map(row => row.map(() => 6));
+  const observed = observeFinalInputReaction(before, [first, second, next]);
+  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 1, beforeFrameIndex: 0, bounds: [1, 2, 7, 6] });
+  assert.match(observed?.reviewEvidence ?? '', /same outline and color.*winning condition remains open/);
+  assert.equal(observeFinalInputReaction(before, [first, next, second]), undefined);
+  assert.equal(observeFinalInputReaction(before, [first, board(6, 5, true), next]), undefined);
+  assert.equal(observeFinalInputReaction(before, [first, second]), undefined);
 });
 
 test('a plan change links to a real prior return in the same session', () => {
