@@ -201,10 +201,11 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
         const refs = [...prior.refs.slice(-5), after.observation_ref];
         if (after.levels_completed > before.levels_completed && supply) {
           supply = { ...supply, completed: after.levels_completed, refs, continued: true };
-          const receivers = observeSupplyRelease(prior.layout, first, frames, proposal.choice);
-          if (receivers) {
+          const release = observeSupplyRelease(prior.layout, first, frames, proposal.choice);
+          if (release) {
             supply = { ...supply, releaseObserved: true };
-            return { events: [], reviewEvidence: `The animation shows material leaving storage and reaching ${receivers} receiving areas.` };
+            return { events: [], reviewEvidence: `The animation shows material leaving storage and reaching ${release.receivers} receiving areas.`,
+              resolutionCompletion: { frameIndex: release.frameIndex, bounds: release.bounds } };
           }
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };

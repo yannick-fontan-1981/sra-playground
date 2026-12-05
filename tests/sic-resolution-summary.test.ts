@@ -52,13 +52,13 @@ test('a sealed prefix supplies earlier observations without moving them to the w
   const history = new ResolutionHistory();
   const seal = { kind: 'sealed_prefix', through_action: 5, acquired_actions: 4, recorded_returns: [
     { action: 2, before: 'trial:epoch:1:revision:3:frame:a', after: 'trial:epoch:1:revision:4:frame:b',
-      effect: 'The red mark stayed visible.' },
+      effect: 'The red mark stayed visible.', completion: { frameIndex: 1, bounds: [1, 0, 1, 1] } },
     { action: 3, before: 'other:epoch:1:revision:4:frame:b', after: 'trial:epoch:1:revision:5:frame:c',
       effect: 'A stale observation should never appear.' },
     { action: 4, before: 'trial:epoch:1:revision:5:frame:c', after: 'trial:epoch:1:revision:6:frame:d',
       effect: 'internal_owner_tag' },
     { action: 5, before: 'trial:epoch:1:revision:6:frame:d', after: 'trial:epoch:2:revision:7:frame:e',
-      effect: 'The moving piece landed on the marked platform.' },
+      effect: 'The moving piece landed on the marked platform.', completion: { frameIndex: 1, bounds: [1, 0, 1, 1] } },
   ] };
   for (let sequence = 2; sequence <= 5; sequence++) {
     history.observe({ sessionId: 'trial', level: 1, sequence, command: 4, completed: sequence === 5 });
@@ -69,16 +69,24 @@ test('a sealed prefix supplies earlier observations without moving them to the w
   const input = { sessionId: 'trial', sequence: 5, trace: [seal] };
   assert.deepEqual(readRecordedResolutionReturns({ ...input, sequence: 4 }), []);
   assert.deepEqual(readRecordedResolutionReturns({ ...input, trace: [seal, { kind: 'sealed_prefix' }] }), []);
-  history.recordEffects('trial', readRecordedResolutionReturns(input));
+  history.recordEffects('trial', readRecordedResolutionReturns(input), {
+    action: 5, before: [[0, 2], [0, 2]],
+    frames: [[[0, 3], [0, 3]], [[0, 4], [0, 5]], [[0, 6], [0, 6]]],
+  });
   history.capture(receipt(5, 1, 'official_boundary'), null);
   const [level] = history.within('trial');
   assert.equal(level?.completedAt, 5);
   assert.equal(level?.contradictions, 1);
   assert.equal(level?.timeline[0]?.result, 'The red mark stayed visible.');
   assert.equal(level?.timeline[0]?.check?.matched, false);
+  assert.equal(level?.timeline[0]?.proof, undefined);
   assert.equal(level?.timeline[1]?.recordedEffect, undefined);
   assert.equal(level?.timeline[2]?.recordedEffect, undefined);
   assert.equal(level?.timeline[3]?.result, 'The moving piece landed on the marked platform. The game recorded another completed level.');
+  assert.deepEqual(level?.timeline[3]?.proof, {
+    action: 5, label: 'Completion animation', beforeLabel: 'Before the winning action',
+    afterLabel: 'Animation frame 2 from the winning action', before: [[2], [2]], after: [[4], [5]],
+  });
 });
 
 test('the action number identifies a native return after a recovery has advanced the observation revision', () => {
