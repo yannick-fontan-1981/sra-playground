@@ -1,6 +1,7 @@
 import { alternatingDescription, alternatingHistogram, alternatingOverlays, measureAlternatingGraph,
   type AlternatingActor, type AlternatingBox, type AlternatingPosition } from '../logos-engine/v6-alternating-graph-observation.ts';
 import { alternatingTopology, instrumentalAlternatingContact, type AlternatingGuard } from '../logos-engine/v6-alternating-graph-questions.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -12,6 +13,7 @@ import { observeGuardDiversion, planGuardDiversion, type GuardDiversion, type Gu
   type PursuitProfile } from './material-route-diversion.ts';
 import { observeCombinedEncounter, planCombinedEncounter, type EncounterMemory, type EncounterStep } from './material-route-encounter.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 export const materialRouteId = 'sic_material_route';
 export const verifyConnectedRouteId = 'sic_verify_connected_route';
@@ -337,12 +339,19 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
     },
     record(before, after, command, first, second, proposal, index, frames = []) {
       const local = index > 0 ? state ?? proposal.local : proposal.local;
+      const { actor, choice } = proposal.walk?.[index] ?? proposal;
       if (after.levels_completed > before.levels_completed) {
         state = { ...local, completed: { nextEpoch: after.level_epoch, score: after.levels_completed, evidence: after.observation_ref } };
+        const { to, floor } = choice;
+        if (to && floor !== null && (choice.ordinary || choice.guarded)) {
+          const completion = observedCompletionFrame(frames, encloseReturnRegions(displayBox(actor.bbox), [displayBox(to)]),
+            frame => matchOrdinary(first, frame, actor, to, floor));
+          if (completion) return { events: [], reviewEvidence: 'The controlled piece reached the planned tile and vacated its previous tile.',
+            resolutionCompletion: completion };
+        }
         return { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const { actor, choice } = proposal.walk?.[index] ?? proposal;
       if (choice.encounter) {
         const encounter = observeCombinedEncounter(choice.encounter, actor, second, frames, after.observation_ref);
         state = { ...local, count: local.count + 1, stopped: !encounter, ...(encounter ? { encounter } : {}) };

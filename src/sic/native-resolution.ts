@@ -345,10 +345,10 @@ export function readRecordedResolutionReturns(agent: {
     if (!action || action > agent.sequence || action <= agent.sequence - count || !before || !after
       || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
     const raw = record(item?.completion);
-    const frameIndex = natural(raw?.frameIndex);
+    const frameIndex = raw?.frameIndex === null ? null : natural(raw?.frameIndex) ?? undefined;
     const box = Array.isArray(raw?.bounds) && raw.bounds.length === 4 && raw.bounds.every(value => natural(value) !== null)
       ? raw.bounds as unknown as NativeBox : null;
-    const completion = frameIndex !== null && box && box[0] <= box[2] && box[1] <= box[3]
+    const completion = frameIndex !== undefined && box && box[0] <= box[2] && box[1] <= box[3]
       ? { frameIndex, bounds: box } : undefined;
     return [{ level: Number(before[1]), action, effect, ...(completion ? { completion } : {}) }];
   });
