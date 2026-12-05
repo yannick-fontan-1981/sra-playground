@@ -4,6 +4,7 @@ import { mergeReductionScene, packReductionState, reductionScan, reductionState,
   type ReductionModel, type ReductionScene } from '../src/logos-engine/v6-reduction-transport.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { acquireCarrierView, carrierView, reconcileCarrierTraffic, unpackCarrierView } from '../src/sic/carrier-camera.ts';
+import { observeFinalReduction } from '../src/sic/reduction-completion.ts';
 
 test('a measured auxiliary peer jump preserves both auxiliaries and the population objective', () => {
   const scene: ReductionScene = { floor: new Set(['1,1', '2,1', '3,1']), pegs: new Set(['0,0', '4,0']),
@@ -14,6 +15,26 @@ test('a measured auxiliary peer jump preserves both auxiliaries and the populati
   assert.ok(step);
   assert.deepEqual(step[1], ['jump', [1, 1], [3, 1]]);
   assert.deepEqual(packReductionState(step[0]), [[[0, 0], [4, 0]], [], [], [[2, 1], [3, 1]]]);
+});
+
+test('a final jump image requires the same scene and the piece at the exact landing', () => {
+  const board = () => Array.from({ length: 16 }, () => Array<number>(18).fill(2));
+  const before = board(), after = board();
+  const source = [2, 7, 3, 8] as const, middle = [6, 7, 7, 8] as const, landing = [10, 7, 11, 8] as const;
+  before[7]![2] = before[7]![3] = before[8]![3] = 9;
+  before[7]![6] = before[7]![7] = before[8]![7] = 9;
+  after[7]![10] = after[7]![11] = after[8]![11] = 9;
+  const onePiece = (frame: readonly (readonly number[])[]) => frame.flat().filter(ink => ink === 9).length === 3;
+  assert.equal(observeFinalReduction(before, [before, after], source, middle, landing, 9, onePiece)?.resolutionCompletion.frameIndex, 1);
+
+  const wrongShape = structuredClone(after);
+  wrongShape[8]![11] = 2;
+  wrongShape[8]![10] = 9;
+  const nextScene = after.map(row => row.map(ink => ink === 2 ? 4 : ink));
+  assert.equal(observeFinalReduction(before, [wrongShape, nextScene], source, middle, landing, 9, onePiece), undefined);
+  const intermediateStays = structuredClone(after);
+  intermediateStays[7]![6] = 9;
+  assert.equal(observeFinalReduction(before, [intermediateStays], source, middle, landing, 9, onePiece), undefined);
 });
 
 test('a partially visible plot is reclassified as cargo and survives later clipping', async () => {
