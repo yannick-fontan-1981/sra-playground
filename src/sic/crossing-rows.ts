@@ -1,10 +1,12 @@
 import { crossedPrefixCell, crossedPrefixGeometry, crossedPrefixMeasureControls, crossedPrefixReferencePresent, crossedPrefixSlot,
   type CrossedPrefixController, type CrossedPrefixLayout } from '../logos-engine/v6-crossed-prefix-observation.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 
 export const crossingRowsId = 'sic_crossing_rows';
 export const verifyCrossingRowsId = 'sic_verify_crossing_rows';
@@ -98,6 +100,100 @@ function returnAssessment(local: State, choice: Choice, first: NativeRows, secon
   return painted(second, layout, choice.cell) === expected ? 'advanced' : 'refuted';
 }
 
+const laneName = ({ axis, lane }: CrossedPrefixController) => `${axis === 0 ? 'row' : 'column'} ${lane + 1}`;
+const squareName = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+
+function gridBox(layout: CrossedPrefixLayout, [x, y]: NativePoint = [0, 0], extent: NativePoint = [1, 1]): NativeBox {
+  const [left, top] = layout.origin, [width, height] = layout.size, [dx, dy] = layout.pitch;
+  return [left + x * dx, top + y * dy, left + (x + extent[0] - 1) * dx + width - 1, top + (y + extent[1] - 1) * dy + height - 1];
+}
+
+function referenceBox(layout: CrossedPrefixLayout, [x, y]: NativePoint = [0, 0], extent: NativePoint = [1, 1]): NativeBox {
+  const [left, top] = layout.reference.origin, [dx, dy] = layout.reference.scale;
+  return [left + x * dx, top + y * dy, left + (x + extent[0]) * dx - 1, top + (y + extent[1]) * dy - 1];
+}
+
+function matchingSquares(layout: CrossedPrefixLayout, rows: NativeRows) {
+  const [left, top] = layout.origin, [dx, dy] = layout.pitch, [width, height] = layout.size;
+  let matches = 0;
+  for (const [y, line] of layout.reference.values.entries()) for (const [x, color] of line.entries()) {
+    if (rows[top + y * dy + Math.floor(height / 2)]?.[left + x * dx + Math.floor(width / 2)] === color) matches++;
+  }
+  return matches;
+}
+
+function explainCrossingChoice(local: State, choice: Choice, measured: boolean, anchor: NativePoint | undefined, evidence: string[]) {
+  const { controller, interaction, cell } = choice, lane = laneName(controller), square = squareName(cell);
+  const rows = controller.axis === 0 ? 'row' : 'column';
+  if (choice.selecting) {
+    const why = anchor ? `This ${rows} can reach the early crossing at ${squareName(anchor)}. The row and column there have different colors, so that crossing can show which color stays.`
+      : local.pattern ? `The measured crossing rules select this swatch for ${lane}. Its color is needed in the projected pattern.`
+        : `The next unfinished line is ${lane}. Select it because its next square at ${square} still needs a contribution.`;
+    return { purpose: `Select ${lane}`, why,
+      expected: local.pattern ? `Check that ${lane} takes the chosen swatch color before extending it.`
+        : `Use the next direction to verify that ${lane} responds.`, evidence };
+  }
+  if (interaction && interaction.peer.color !== controller.color) {
+    const expectedLane = interaction.expected === controller.color ? lane : laneName(interaction.peer);
+    const known = local.pairs?.some(pair => pair.commands[controller.axis] === choice.action.action_ref
+      && pair.commands[interaction.peer.axis] === interaction.input
+      && (pair.owner === controller.axis ? controller.color : interaction.peer.color) === interaction.expected);
+    const why = known ? `This command pair was measured at a crossing before. Using it here is projected to keep the color from ${expectedLane}, which matches the reference at ${square}.`
+      : `The two lines contribute different colors at ${square}. ${measured ? 'This input has advanced the line before. ' : ''}The crossing can show whether it keeps the reference color from ${expectedLane}.`;
+    return { purpose: known ? 'Preserve the reference color at the crossing' : 'Test which color stays at the crossing',
+      why, expected: `Compare the center of the crossing at ${square} with the reference square in the same position.`, evidence };
+  }
+  const expected = `Look for the color of ${lane} in the next square at ${square}.`;
+  const why = measured ? `This command has advanced a ${rows} before. SIC uses it because the next square of ${lane} is ready to receive its color.`
+    : `This input still needs a measured effect on ${lane}. The next square at ${square} provides a visible check of advancement.`;
+  return { purpose: measured ? `Extend ${lane} by one square` : `Measure an advance of ${lane}`, why, expected, evidence };
+}
+
+function describeCrossingReturn(local: State, choice: Choice, first: NativeRows, second: NativeRows,
+  result: ReturnType<typeof returnAssessment>) {
+  const { layout } = local, { controller, cell, interaction } = choice, square = squareName(cell);
+  if (result === 'selection') {
+    if (local.pattern) return `The returned control for ${laneName(controller)} shows the chosen swatch color.`;
+    if (equal(crossedPrefixSlot(first, layout, cell), crossedPrefixSlot(second, layout, cell))) {
+      return `The square at ${square} kept its appearance. The next directional test will show whether this selection took effect.`;
+    }
+    return `The appearance at ${square} changed after the click. The next direction will test whether the selected line advances.`;
+  }
+  if (result === 'unchanged') return `The command did not advance the line at ${square}. SIC records this return before trying another input.`;
+  if (result === 'refuted') return crossedPrefixReferencePresent(second, layout)
+    ? `The return at ${square} differs from the projected advance. SIC stops this sequence and checks the returned board.`
+    : 'The reference changed. SIC stops the sequence and checks the new board.';
+  const [x, y] = cell, original = layout.reference.values[y]![x]!;
+  const visible = painted(second, layout, cell);
+  if (interaction && interaction.peer.color !== controller.color) {
+    const kept = visible === controller.color ? laneName(controller) : laneName(interaction.peer);
+    return `The crossing at ${square} kept the color of ${kept}. That color matches the reference in the same square.`;
+  }
+  return `The advance of ${laneName(controller)} reached ${square}.`
+    + (visible === original ? ' Its visible color matches the reference.'
+      : ' This line’s color is visible there. The crossing line can still contribute the required reference color.');
+}
+
+function observeCompletedPattern(layout: CrossedPrefixLayout, before: NativeRows, frames: readonly NativeRows[]) {
+  const total = layout.shape[0] * layout.shape[1];
+  if (matchingSquares(layout, before) === total) return undefined;
+  const bounds = encloseReturnRegions(gridBox(layout, [0, 0], layout.shape), [referenceBox(layout, [0, 0], layout.shape)]);
+  const boundary = firstSceneChange(before, frames);
+  const proof = observedCompletionFrame(boundary < 0 ? frames : frames.slice(0, boundary), bounds,
+    rows => crossedPrefixReferencePresent(rows, layout) && matchingSquares(layout, rows) === total);
+  return proof ? { resolutionCompletion: proof,
+    reviewEvidence: `The finished grid shows all ${total} square centers matching the corresponding reference colors in the same animation frame.` } : undefined;
+}
+
+function observeCrossingEffect(layout: CrossedPrefixLayout, choice: Choice, after: NativeRows, frames: readonly NativeRows[]) {
+  if (!choice.interaction || choice.controller.color === choice.interaction.peer.color) return undefined;
+  const bounds = encloseReturnRegions(gridBox(layout, choice.cell), [referenceBox(layout, choice.cell)]);
+  const settled = crossedPrefixSlot(after, layout, choice.cell);
+  const proof = observedCompletionFrame(frames, bounds, rows => crossedPrefixReferencePresent(rows, layout)
+    && equal(crossedPrefixSlot(rows, layout, choice.cell), settled));
+  return proof?.frameIndex == null ? undefined : { resolutionAnimation: { frameIndex: proof.frameIndex, bounds } };
+}
+
 export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, transferObservedCrossing = false): NativeFamily<Proposal> {
   let state: State | null = null;
   let acquired: Acquired | null = null;
@@ -171,6 +267,7 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
       const progress = (controller: CrossedPrefixController) => local.progress[controller.key] ?? 0;
       let controller: CrossedPrefixController | undefined;
       let anchorLimit: number | null = null;
+      let anchorCell: NativePoint | undefined;
       if (!local.crossed && !local.transferred) {
         const anchors = layout.reference.values.flatMap((row, y) => row.flatMap((_, x) => {
           const h = byLane(horizontal, y), v = byLane(vertical, x);
@@ -181,7 +278,10 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
           const { x, y, h, v } = anchor;
           const steps = (control: CrossedPrefixController, coordinate: number) => control.side < 0 ? coordinate + 1 : control.length - coordinate;
           controller = progress(h) < steps(h, x) ? h : progress(v) < steps(v, y) ? v : undefined;
-          if (controller) anchorLimit = steps(controller, controller.axis === 0 ? x : y);
+          if (controller) {
+            anchorLimit = steps(controller, controller.axis === 0 ? x : y);
+            anchorCell = [x, y];
+          }
         }
       }
       controller ??= controls.find(control => progress(control) < control.length);
@@ -264,7 +364,8 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
       return { status: 'proposed', kind: family, actions, local, choice, ...(route ? { route, cursor } : {}),
         needId: need.id,
         steps: actions.map((action, index) => ({ action, expected_after: route ? route[index]!.cell : null,
-          ...(binding ? { point_binding: binding } : {}) })),
+          ...(binding ? { point_binding: binding } : {}),
+          resolutionExplanation: explainCrossingChoice(local, prefix[index]!, measured, anchorCell, evidence) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -292,18 +393,20 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
     after(proposal, index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const result = returnAssessment(proposal.local, proposal.route?.[index] ?? proposal.choice, first, second);
+      const choice = proposal.route?.[index] ?? proposal.choice;
+      const result = returnAssessment(proposal.local, choice, first, second);
       return { matched: result === 'selection' ? null : result === 'advanced',
-        seal_prefix: result !== 'advanced' || index + 1 === proposal.actions.length, reason: `prefix_${result}` };
+        seal_prefix: result !== 'advanced' || index + 1 === proposal.actions.length, reason: `prefix_${result}`,
+        observed: describeCrossingReturn(proposal.local, choice, first, second, result) };
     },
-    record(before, after, issued, first, second, proposal, index) {
+    record(before, after, issued, first, second, proposal, index, frames) {
       const local = index > 0 ? state ?? proposal.local : proposal.local;
       const choice = proposal.route?.[index] ?? proposal.choice, { controller } = choice;
       if (after.levels_completed > before.levels_completed) {
         if (local.pairs?.length) acquired = { axes: local.axisCommands, pairs: local.pairs, layout: local.layout,
           boundary: { scope: sourceScope(after), epoch: after.level_epoch, completed: after.levels_completed,
             evidence: [before.observation_ref, after.observation_ref] } };
-        return { events: [] };
+        return { events: [], ...observeCompletedPattern(local.layout, first, frames ?? []) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const result = returnAssessment(local, choice, first, second), progress = { ...local.progress }, commands = { ...local.commands };
@@ -325,7 +428,7 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
         crossed: local.crossed || result === 'advanced' && choice.crossing,
         tried: [...local.tried, key([controller.key, local.progress[controller.key], choice.interaction?.input ?? null, issued])],
         evidence: [...local.evidence.slice(-4), after.observation_ref], pairs };
-      return { events: [] };
+      return { events: [], ...(result === 'advanced' ? observeCrossingEffect(local.layout, choice, second, frames ?? []) : undefined) };
     },
     state: () => ({ state, acquired }),
     restore(value: NativeRecord) {
