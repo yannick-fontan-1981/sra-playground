@@ -8,6 +8,7 @@ import { blockedRouteStep, rememberRouteRefusal, type RouteRefusals } from './ro
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { counterValue, observeLinearCounter, projectedCounterWrite, type LinearCounter } from './linear-counter.ts';
 import { observedPatternArrival } from './completion-evidence.ts';
+import { publicActionLabels } from './public-command-label.ts';
 import { assessRoomStep, contactDirections as directions, nextRoomStep, shiftTile as shift, startRoomRoute,
   tileBox as footprint, type ContactStep as Step, type RoomIntent, type RoomRoute, type RoomStep } from './revealed-compartment-route.ts';
 
@@ -117,6 +118,13 @@ const roomExperiment = {
 } satisfies Record<RoomIntent, { why: string; expected: string }>;
 
 function explainFrameStep(local: State, leg: Step, roomStep: RoomStep | null, remaining: number, trial: boolean) {
+  const towardFrame = same(leg.at, origin(local.scene.frame.bbox));
+  const direction = publicActionLabels[leg.direction[0]];
+  const tile = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
+  if (local.seated && towardFrame) return {
+    why: `The piece already touches the frame, and touching left the game on the same level. ${direction} points into the frame, testing whether the piece must enter it.`,
+    expected: 'Look for the piece’s pattern inside the frame and check whether the level advances.',
+  };
   if (roomStep?.probe) return { why: 'This tile could connect the current position to the next visible target, but darkness hides whether it is passable.',
     expected: 'Check where the piece lands. If it stays in place, rule out this step from the current position.' };
   const room = local.roomRoute;
@@ -124,16 +132,20 @@ function explainFrameStep(local: State, leg: Step, roomStep: RoomStep | null, re
     const intent = roomStep.intent ?? ({ release_home: 'release', survey: 'survey', release_survey: 'release', open_access: 'open', traverse: 'exit' } as const)[room.phase];
     const purpose = roomExperiment[intent];
     const next = roomStep.contact || intent === 'refill' && same(leg.at, roomStep.target) ? purpose.expected
-      : `Check for the piece one tile farther along the route, at board position (${leg.at[0]}, ${leg.at[1]}).`;
+      : `Check whether the piece reaches the tile starting at ${tile(leg.at)}.`;
     const reserve = room.resources?.reserve;
-    return { why: reserve === undefined ? purpose.why : `${purpose.why} The gauge shows ${reserve} ${reserve === 1 ? 'move' : 'moves'} available.`, expected: next };
+    const why = roomStep.contact ? purpose.why
+      : `${purpose.why} ${direction} is the next mapped step toward the target at ${tile(roomStep.target)}.`;
+    return { why: reserve === undefined ? why : `${why} The gauge shows ${reserve} ${reserve === 1 ? 'move' : 'moves'} available.`, expected: next };
   }
-  if (local.seated) return { why: 'The piece and the frame touched without advancing the level. The next direction tests whether the frame can receive the piece.',
-    expected: 'Compare the piece at the frame and check whether the game records an advance.' };
+  if (local.seated) return { why: `The piece touched the frame without advancing. ${direction} tests the still-untried tile on the visible floor, starting at ${tile(leg.at)}.`,
+    expected: 'Check whether the piece moves onto that tile and separates from the frame.' };
   if (trial) return { why: 'The piece and frame share a width and color. SIC first needs a measured move toward the frame.',
     expected: 'Check whether the same piece moves by one tile in the tested direction.' };
-  return { why: `The route crosses visible floor and reaches the side of the matching frame in ${remaining === 1 ? 'one move' : `${remaining} moves`}.`,
-    expected: `Check for the piece at board position (${leg.at[0]}, ${leg.at[1]}) and whether it touches the frame.` };
+  return { why: `${direction} uses the visible floor tile starting at ${tile(leg.at)}. ${remaining === 1 ? 'This is the tile beside the matching frame.'
+    : `It starts the remaining ${remaining} moves to the side of the matching frame.`}`,
+    expected: remaining === 1 ? 'Check whether the piece reaches the matching frame and touches it.'
+      : `Check whether the piece reaches the predicted tile starting at ${tile(leg.at)}.` };
 }
 
 const roomOutcome: Record<string, string> = {
@@ -290,15 +302,18 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
       if (after.levels_completed > before.levels_completed) previousWin = { completed: after.levels_completed,
         side: proposal.local.scene.side, ref: after.observation_ref, usedRoomMap: !!proposal.local.roomRoute };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? routeState(proposal, index);
-      if (after.levels_completed > before.levels_completed && same(proposal.path[index]!.at, origin(local.scene.frame.bbox))) {
+      const step = proposal.path[index]!;
+      if (after.levels_completed > before.levels_completed && same(step.at, origin(local.scene.frame.bbox))) {
         const { piece, frame, side } = local.scene;
         const proof = observedPatternArrival(first, frames ?? [], { source: footprint(local.at, side),
           destination: frame.bbox, mask: piece.mask, ink: piece.color });
         if (proof) return { events: [], resolutionCompletion: proof,
           reviewEvidence: 'The winning animation shows the piece’s pattern inside the receiving frame and a change at its previous tile.' };
+        if (local.seated && outcome(first, local, { ...step, at: local.at }).kind === 'contact') return { events: [],
+          reviewEvidence: 'Before the winning move, the piece touched the receiving frame from the adjacent tile. SIC sent the direction into the frame. The piece’s arrival inside the frame remains unverified.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const step = proposal.path[index]!, { kind: result, at } = outcome(second, local, step);
+      const { kind: result, at } = outcome(second, local, step);
       if (local.roomRoute && proposal.roomStep) {
         const assessment = assessRoomStep(local.roomRoute, proposal.roomStep, first, second, local.at, at, result);
         state = { ...local, at, seated: result === 'contact', count: local.count + 1,

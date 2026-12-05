@@ -54,9 +54,11 @@ function explainPreviewStep(phase: Strategy, local: State, predicted: Pose | nul
     expected: 'Compare the piece’s position and outline before and after the input.',
   };
   const arrives = poseKey(predicted) === poseKey(local.goal);
+  const [left, top] = bounds(local.scene, predicted);
+  const next = `column ${left + 1}, row ${top + 1}`;
   return {
-    why: arrives ? 'The predicted outline fills the assigned space while preserving the positions of the other pieces.'
-      : `This input continues the tested route to the assigned space. ${stepsLeft === 1 ? 'One input remains' : `${stepsLeft} inputs remain`} after this one.`,
+    why: arrives ? `This input should fit the selected ${predicted.mask.length}-cell outline into its assigned space at ${next}, alongside the pieces already placed.`
+      : `The tested input puts the outline at ${next} on the route to its assigned space. ${stepsLeft === 1 ? 'One input remains' : `${stepsLeft} inputs remain`} after this one.`,
     expected: arrives ? 'Check whether the piece fills its assigned space and preserves the pieces already in the frame.'
       : 'Compare the returned outline and position with the next placement predicted for this input.',
   };
@@ -70,14 +72,17 @@ function observeFittedPartition(local: State, first: NativeRows, frames: readonl
   if (occupied.length !== scene.board.length) return;
   const board = new Set(occupied.map(key));
   if (!scene.board.every(cell => board.has(key(cell)))) return;
-  const piecesPreserved = (rows: NativeRows) => placed.every(other => cells(other).every(cell =>
-    previewPackingSample(rows, scene, cell)[0] === other.color));
-  if (!piecesPreserved(first)) return;
-  const onTarget = (rows: NativeRows) => {
+  const beforeOutline = previewPackingPose(first, scene);
+  if (beforeOutline && poseKey(beforeOutline) === poseKey(goal)) return;
+  const coveredByPreview = new Set(beforeOutline ? cells(beforeOutline).map(key) : []);
+  // The selected preview can cover other pieces until it moves into the open space.
+  if (!placed.every(other => cells(other).every(cell => coveredByPreview.has(key(cell))
+    || previewPackingSample(first, scene, cell)[0] === other.color))) return;
+  return observedCompletionFrame(frames, scene.frame, rows => {
     const outline = previewPackingPose(rows, scene);
-    return !!outline && poseKey(outline) === poseKey(goal) && piecesPreserved(rows);
-  };
-  return onTarget(first) ? undefined : observedCompletionFrame(frames, scene.frame, onTarget);
+    return !!outline && poseKey(outline) === poseKey(goal) && placed.every(other => cells(other).every(cell =>
+      previewPackingSample(rows, scene, cell)[0] === other.color));
+  });
 }
 
 function previewRoute(scene: Scene, goal: Pose, controls: State['controls'], current: Pose,
@@ -282,7 +287,7 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
           evidence: [...local.evidence.slice(-4), after.observation_ref] };
         const proof = observeFittedPartition(local, first, animation ?? []);
         return proof ? { events: [], resolutionCompletion: proof,
-          reviewEvidence: 'The winning animation shows the last open part of the frame covered by the selected piece’s pattern. The other pieces kept their positions.' }
+          reviewEvidence: 'The winning animation shows the selected outline filling the last open part of the frame. The other pieces are visible in their planned positions.' }
           : { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
