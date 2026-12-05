@@ -66,6 +66,57 @@ const overlaps = (a: NativeBox, b: readonly number[]) => a[0] <= b[2]! && a[2] >
 const position = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 
+function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean) {
+  const objective = {
+    discover_exit: 'The exit is outside the revealed map. This approach can expose a new area while keeping moves in reserve.',
+    discover_station: 'The displayed motif still needs a change. The partial map gives a route to a place that may reveal the missing station.',
+    shape: 'The outline on the display differs from the exit motif. The route leads to a station that can test or change the outline.',
+    color: 'The display color differs from the exit motif. The route aims for a contact that can change the color.',
+    rotation: 'The display has a different orientation from the exit motif. The turn station gives the planned way to align it.',
+    recharge: 'Reaching the recorded refill keeps enough moves for later contacts and travel.',
+    exit: 'The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it.',
+  }[step.need];
+  if (step.band) return { why: 'The edge of a transfer strip is visible, but its far end lies outside the revealed map. Enter it to locate the landing.',
+    expected: 'Compare the first position on the far side and update the route on the map.' };
+  const effect = step.effect && ({
+    shape: 'Compare the displayed outline before and after contact.', color: 'Compare the displayed color and outline after contact.',
+    rotation: 'Check how the displayed motif turns and whether its color and shape stay the same.',
+    charge: 'Look for the reserve to increase and the refill to disappear.',
+    transport: 'Check where the piece ends up after the transfer.',
+  }[step.effect]);
+  return { why: `${objective} The route takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.`,
+    expected: step.wait ? 'Check which options become available while the piece waits in place.'
+      : `Check the piece at ${position(step.to)}. ${effect ?? (effectKnown
+        ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
+}
+
+function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null, step: WalkStep | undefined, index: number, inset: boolean) {
+  if (!plan) return { why: 'The board offers directional commands, and SIC still needs to identify which piece responds to one.',
+    expected: 'Compare the positions of the shapes and check for one that moves by a regular step.' };
+  const landing = step?.landing ?? plan.landing, arrives = pointKey(landing) === pointKey(plan.target);
+  if (!managed) return {
+    why: inset ? 'The small motif has the right dimensions for the moving piece. Reach it to test whether that fit grants access.'
+      : plan.contact ? 'The moving motif matches the candidate destination. Approach it over the measured floor.'
+        : 'A different surface lies within reach of the measured movement. Entering it can show what changes in the motif.',
+    expected: `Check the piece at ${position(landing)}. ${arrives ? 'Compare its motif and check whether contact changes access.' : 'Check that the route remains open.'}`,
+  };
+  const objective = {
+    recharge: 'The marked refill can restore the moves needed for the remaining route.',
+    rotation: 'The exit requires a different orientation. The observed rotator can align the motif.',
+    exit: 'The orientation matches the exit and the measured reserve can cover the route.',
+    color: 'The current color differs from the target. This marked contact gives a way to test the color change.',
+    transport: 'The route needs a landing in another area. This transfer is a candidate connection.',
+  }[managed.obligation];
+  const change = arrives && ({
+    recharge: 'Check whether the movement reserve increases.', rotation: 'Compare the new orientation with the exit.',
+    exit: 'Check whether the game advances at the exit.', color: 'Check whether the color changes while preserving the outline.',
+    transport: 'Check the actual landing after the transfer.',
+  }[managed.obligation]);
+  const budget = step?.remainingReserve;
+  return { why: `${objective} The planned route still takes ${moves(Math.max(1, managed.steps - index))}.`,
+    expected: `Check the piece at ${position(landing)}. ${change || (budget === undefined ? 'Compare the movement reserve after the step.' : `The projected reserve after this step covers ${moves(budget)}.`)}` };
+}
+
 function explainCycleChoice(step: CycleStep | CompositeCycleStep | GlyphRouteStep | GlyphWorkshopStep,
   landing: NativePoint, index: number, known: { rotation: boolean; shape: boolean; color: boolean }) {
   const target = position(step.target);
@@ -404,7 +455,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
     const target = local.target?.box ?? null;
     return { status: 'proposed', kind: family, action: step.action, plan: null, target, surface: null, inset: null, pair: null,
       fogGlyph: { local, step }, needId: need.id, binding: { observation_ref: ref, level_epoch: local.epoch }, actions: [action],
-      steps: [{ action, expected_after: { landing: step.band ? null : step.to, glyph: effectKnown ? projection.glyph : null } }],
+      steps: [{ action, expected_after: { landing: step.band ? null : step.to, glyph: effectKnown ? projection.glyph : null },
+        resolutionExplanation: explainFogStep(local, step, !!effectKnown) }],
       sicSituationCard: { strategy: selected.id, need: needs[step.need], situation: reason, mode, evidence, agenda: entries,
         triggerCard: card, focus: footprint(local.at, pitch), landing: footprint(step.to, pitch), target,
         addressedRegion: footprint(step.target, pitch), reserve: local.units, steps: step.distance,
@@ -569,7 +621,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         ...(fallback && body ? { adoptedBody: body } : {}),
         ...(body && plan && (inset || managed) ? { beneath: pixelsAt(rows, plan.landing, body.pitch) } : {}),
         steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.landing ?? null,
-          ...(walk[index] ? { landingBefore: walk[index]!.beneath } : {}) })),
+          ...(walk[index] ? { landingBefore: walk[index]!.beneath } : {}),
+          resolutionExplanation: explainFramedWalk(plan, managed, walk[index], index, !!inset) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, mode: managed ? mode : plan?.contact ? 'solving' : 'exploration',
           need: managed ? transit ? 'Match the color and orientation and reach the exit within the reserve'

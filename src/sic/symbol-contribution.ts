@@ -40,27 +40,27 @@ const transferLabels: Record<SymbolStep['kind'], string> = {
   transform: 'Test the displayed recipe that supplies a missing symbol',
 };
 
-function explainSymbolChoice(strategy: VisibleInstruction, transfer: Transfer | null, palette: readonly string[]) {
+function explainSymbolChoice(strategy: VisibleInstruction, transfer: Transfer | null, palette: readonly string[], indicated?: number) {
   const value = transfer && colorName(transfer.step.value, palette);
   switch (strategy) {
     case 'select_indicated_symbol': return {
-      why: transfer ? `The ${value} symbol in stock is needed ${'recipe' in transfer.step.job ? 'as an input for the planned operation' : 'to fill the open request'}.`
-        : 'The visible guide points to a full symbol while the workspace has no marked selection.',
+      why: transfer ? `${'recipe' in transfer.step.job ? 'The planned operation' : 'The open request'} needs the ${value} symbol currently in stock.`
+        : `The guide points to ${indicated === undefined ? 'a solid symbol' : `the solid ${colorName(indicated, palette)} symbol`}. The workspace needs a selection before SIC can try using it.`,
       expected: 'Check whether a selection outline appears around the stocked symbol.',
     };
     case 'load_indicated_operand': return {
       why: transfer ? `The selected ${value} symbol is the next input shown by the recipe. Its operand slot is empty.`
-        : 'The guide points to an operand position while a symbol is selected. This tests whether the symbol can fill that position.',
+        : 'The indicated position needs an input for the operation. A symbol is already selected, so SIC can test placing it there.',
       expected: 'Check whether the symbol appears in the operand slot and the selection outline goes away.',
     };
     case 'apply_indicated_transformation': return {
-      why: transfer?.step.intermediate ? 'The loaded inputs match an operation that can make a symbol needed in a later recipe.'
-        : 'The loaded inputs match the input side of the visible diagram, which gives a specific operation to test.',
+      why: transfer?.step.intermediate ? 'A later recipe needs the symbol this operation can produce. The loaded inputs match the diagram.'
+        : 'The loaded inputs match those shown on one side of the diagram. Applying the operation tests the output shown on the other side.',
       expected: 'Compare the emptied input slots and the symbols returned to stock with the output side of the diagram.',
     };
     case 'deliver_matching_symbol': return {
       why: transfer ? `The selected ${value} symbol matches the open request, so it can be delivered without another operation.`
-        : 'The color of the selected stock symbol matches the hollow request indicated by the guide.',
+        : 'The selected symbol matches the hollow request shown by the guide, giving SIC a direct delivery to test.',
       expected: 'Look for the request to fill, then check whether the game advances.',
     };
   }
@@ -223,7 +223,7 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: symbolContributionId, strategy, guide: focus, appearance,
         ...(transfer ? { transfer } : {}),
         actions, needId: need.id, steps: [{ action: command, expected_after: null, point_binding: binding,
-          resolutionExplanation: explainSymbolChoice(strategy, transfer, observation.palette ?? []) }],
+          resolutionExplanation: explainSymbolChoice(strategy, transfer, observation.palette ?? [], rows[y]?.[x]) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

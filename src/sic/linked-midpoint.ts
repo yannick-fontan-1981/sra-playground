@@ -1,5 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -142,9 +144,22 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
       const situation = intent === 'measure' ? 'Test whether moving the active marker also moves the carrier to the midpoint'
         : intent === 'select' ? 'Test switching the active marker while keeping both positions'
           : 'Position the active marker so the measured midpoint reaches the destination';
+      const resolutionExplanation = intent === 'measure' ? {
+        why: 'The central piece is already halfway between the markers. Moving one marker tests whether their positions control it.',
+        expected: 'Check whether the central piece moves halfway between the new marker positions.',
+      } : intent === 'select' ? {
+        why: 'The passive marker is farther from the destination. Moving that marker could bring the midpoint closer.',
+        expected: 'Check that the selected marker changes and the three positions stay the same.',
+      } : {
+        why: same(prediction, layout.goal)
+          ? 'Earlier moves put the central piece halfway between the two markers. This click places their midpoint at the center of the dotted destination.'
+          : 'The exact opposite position is unavailable. This click tests another clear position using the measured midpoint rule.',
+        expected: 'Check whether the active marker reaches the clicked position and the central piece follows their predicted midpoint.',
+      };
       return {
         status: 'proposed', kind: verifyLinkedMotionId, local, scene, intent, target, prediction, needId: need.id,
-        binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action], steps: [{ action, expected_after: prediction, point_binding: witness }],
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
+        steps: [{ action, expected_after: prediction, point_binding: witness, resolutionExplanation }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -171,16 +186,33 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
         && same(next.passive.point, selected ? proposal.scene.active.point : proposal.scene.passive.point);
       return { matched, seal_prefix: true, reason: matched ? selected ? 'active_marker_switched' : 'linked_midpoint_observed' : 'predicted_linked_motion_missing' };
     },
-    record(before, after, _action, _first, second, proposal) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, _action, _first, second, proposal, _index, frames) {
       const { local, scene, target, prediction, intent } = proposal;
+      if (after.levels_completed > before.levels_completed && intent === 'align' && !same(scene.actor.point, local.layout.goal)
+        && same(prediction, local.layout.goal)) {
+        const [x, y] = target, half = Math.floor(local.layout.side / 2);
+        const bounds = encloseReturnRegions(local.layout.goalBox, [scene.actor.box, scene.active.box, scene.passive.box,
+          [x - half, y - half, x + half, y + half]]);
+        const witness = observedCompletionFrame(frames ?? [], bounds, frame => {
+          const next = readLinkedMarkerScene(geometricComponents(frame), local.layout);
+          return !!next && same(next.actor.point, prediction) && same(next.active.point, target)
+            && same(next.passive.point, scene.passive.point);
+        });
+        if (witness) return { events: [], resolutionCompletion: witness,
+          reviewEvidence: 'The winning animation shows the central piece on the dotted destination, halfway between the two markers.' };
+      }
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = readLinkedMarkerScene(geometricComponents(second), local.layout);
       const moved = !!next && same(next.actor.point, prediction) && same(next.active.point, target);
       memory = { ...local, count: local.count + 1,
         coupling: moved && intent !== 'select' ? after.observation_ref : local.coupling,
         switches: moved && intent === 'select' ? [...local.switches.slice(-2), after.observation_ref] : local.switches,
         tried: moved ? local.tried : [...local.tried, key(scene.active.point) + '/' + key(scene.passive.point) + '/' + key(target)] };
-      return { events: [] };
+      const verified = moved && same(next.passive.point, intent === 'select' ? scene.active.point : scene.passive.point);
+      return { events: [], reviewEvidence: verified ? intent === 'select'
+        ? 'The other marker became active and the central piece stayed in place.'
+        : 'The central piece moved to the predicted midpoint.'
+        : 'The return did not show the predicted marker and midpoint positions.' };
     },
     state: () => ({ memory }),
     restore(value: NativeRecord) { memory = structuredClone(value.memory as Memory | null); },

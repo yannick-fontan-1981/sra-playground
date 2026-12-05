@@ -7,8 +7,9 @@ import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { blockedRouteStep, rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { counterValue, observeLinearCounter, projectedCounterWrite, type LinearCounter } from './linear-counter.ts';
+import { observedPatternArrival } from './completion-evidence.ts';
 import { assessRoomStep, contactDirections as directions, nextRoomStep, shiftTile as shift, startRoomRoute,
-  tileBox as footprint, type ContactStep as Step, type RoomRoute, type RoomStep } from './revealed-compartment-route.ts';
+  tileBox as footprint, type ContactStep as Step, type RoomIntent, type RoomRoute, type RoomStep } from './revealed-compartment-route.ts';
 
 export const seatedContactId = 'sic_seated_contact';
 export const verifyFrameContactId = 'sic_verify_frame_contact';
@@ -102,6 +103,54 @@ function routeState(proposal: Proposal, index: number): State {
   return index === 0 ? proposal.local : { ...proposal.local, at: proposal.path[index - 1]!.at };
 }
 
+const roomExperiment = {
+  refill: { why: 'The remaining moves draw on the reserve. This reachable refill gives the route a way to continue.',
+    expected: 'Look for the refill to disappear and the movement reserve to increase.' },
+  release: { why: 'SIC has already recorded this room’s floor and walls. Releasing its lighting can free capacity for another room.',
+    expected: 'Check whether a lighting slot becomes free while the recorded room remains usable in the plan.' },
+  survey: { why: 'The distant floor and walls are still unknown. This control is a candidate for revealing them.',
+    expected: 'Look for the distant room to become visible and for a lighting slot to be used.' },
+  open: { why: 'This gate lies on the connection the plan needs. Test the wall control while keeping lighting capacity available.',
+    expected: 'Check whether the barrier opens and whether the number of free lighting slots stays the same.' },
+  exit: { why: 'The route uses the floor seen during the surveys and the connections that have opened.',
+    expected: 'Compare the next landing with the recorded floor on the way to the exit.' },
+} satisfies Record<RoomIntent, { why: string; expected: string }>;
+
+function explainFrameStep(local: State, leg: Step, roomStep: RoomStep | null, remaining: number, trial: boolean) {
+  if (roomStep?.probe) return { why: 'This tile could connect the current position to the next visible target, but darkness hides whether it is passable.',
+    expected: 'Check where the piece lands. If it stays in place, rule out this step from the current position.' };
+  const room = local.roomRoute;
+  if (room && roomStep) {
+    const intent = roomStep.intent ?? ({ release_home: 'release', survey: 'survey', release_survey: 'release', open_access: 'open', traverse: 'exit' } as const)[room.phase];
+    const purpose = roomExperiment[intent];
+    const next = roomStep.contact || intent === 'refill' && same(leg.at, roomStep.target) ? purpose.expected
+      : `Check for the piece one tile farther along the route, at board position (${leg.at[0]}, ${leg.at[1]}).`;
+    const reserve = room.resources?.reserve;
+    return { why: reserve === undefined ? purpose.why : `${purpose.why} The gauge shows ${reserve} ${reserve === 1 ? 'move' : 'moves'} available.`, expected: next };
+  }
+  if (local.seated) return { why: 'The piece and the frame touched without advancing the level. The next direction tests whether the frame can receive the piece.',
+    expected: 'Compare the piece at the frame and check whether the game records an advance.' };
+  if (trial) return { why: 'The piece and frame share a width and color. SIC first needs a measured move toward the frame.',
+    expected: 'Check whether the same piece moves by one tile in the tested direction.' };
+  return { why: `The route crosses visible floor and reaches the side of the matching frame in ${remaining === 1 ? 'one move' : `${remaining} moves`}.`,
+    expected: `Check for the piece at board position (${leg.at[0]}, ${leg.at[1]}) and whether it touches the frame.` };
+}
+
+const roomOutcome: Record<string, string> = {
+  refill_consumed_and_action_reserve_increased: 'The refill disappeared and the movement reserve increased.',
+  dark_tile_refused_from_observed_position: 'The piece stayed in place. This step into the dark was refused from the observed position.',
+  dark_tile_confirmed_by_movement: 'The piece entered the dark tile. The route can now use that step.',
+  confirmed_step_on_remembered_floor: 'The piece reached the expected tile on the remembered floor.',
+  piece_joined_frame_in_remembered_room: 'The piece and the receiving frame now touch.',
+  remote_room_map_acquired_from_wall_control: 'The wall control revealed the floor and walls of a distant room.',
+  distant_room_exposed_and_capacity_used: 'The distant room became visible and the lighting used one capacity slot.',
+  capacity_recovered_with_room_map_retained: 'A lighting slot became free. SIC kept the map of the room.',
+  capacity_returned_and_home_map_retained: 'The lighting capacity returned. SIC kept the map of the starting room.',
+  capacity_recovered_with_distant_floor_retained: 'The lighting capacity returned. SIC kept the map of the distant floor.',
+  confirmed_remote_passage_opened_without_consuming_capacity: 'The remote gate opened and the free lighting capacity stayed the same.',
+  remote_barrier_removed_without_spending_capacity: 'The barrier disappeared and the free lighting capacity stayed the same.',
+};
+
 export function createSicVerifyFrameContact(family = verifyFrameContactId, transferObservedContact = false): NativeFamily<Proposal> {
   const learns = family === learnFrameAccessId;
   let state: State | null = null;
@@ -186,7 +235,8 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
       return {
         status: 'proposed', kind: family, local, path, needId: need.id, ...(roomStep ? { roomStep } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: path.map((leg, index) => ({ action: actions[index], expected_after: leg.at })),
+        steps: path.map((leg, index) => ({ action: actions[index], expected_after: leg.at,
+          resolutionExplanation: explainFrameStep(local, leg, roomStep, planned!.length - index, probe) })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -236,18 +286,27 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         reason: { landing: 'piece_at_predicted_tile', contact: 'piece_joined_frame_without_completion', blocked: 'piece_did_not_move',
           redirected: 'piece_redirected_to_another_tile', changed: 'piece_or_surface_changed' }[result] };
     },
-    record(before, after, _action, first, second, proposal, index) {
+    record(before, after, _action, first, second, proposal, index, frames) {
       if (after.levels_completed > before.levels_completed) previousWin = { completed: after.levels_completed,
         side: proposal.local.scene.side, ref: after.observation_ref, usedRoomMap: !!proposal.local.roomRoute };
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? routeState(proposal, index);
+      if (after.levels_completed > before.levels_completed && same(proposal.path[index]!.at, origin(local.scene.frame.bbox))) {
+        const { piece, frame, side } = local.scene;
+        const proof = observedPatternArrival(first, frames ?? [], { source: footprint(local.at, side),
+          destination: frame.bbox, mask: piece.mask, ink: piece.color });
+        if (proof) return { events: [], resolutionCompletion: proof,
+          reviewEvidence: 'The winning animation shows the piece’s pattern inside the receiving frame and a change at its previous tile.' };
+      }
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const step = proposal.path[index]!, { kind: result, at } = outcome(second, local, step);
       if (local.roomRoute && proposal.roomStep) {
         const assessment = assessRoomStep(local.roomRoute, proposal.roomStep, first, second, local.at, at, result);
         state = { ...local, at, seated: result === 'contact', count: local.count + 1,
           roomRoute: assessment?.route ?? { ...local.roomRoute, stopped: true },
           refs: assessment ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
-        return { events: [] };
+        const reviewEvidence = assessment ? roomOutcome[assessment.reason]
+          : 'The return did not establish the expected movement or effect of the room control.';
+        return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
       }
       const moved = result === 'landing' || result === 'contact';
       const side = local.scene.side;
@@ -260,7 +319,11 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         blocked: result === 'blocked' ? rememberRouteRefusal(local.blocked, local.at, step.direction[0], after.observation_ref) : local.blocked,
         counter: counter ?? null };
       if (result === 'changed' && !local.seated) state = { ...state, count: 36 };
-      return { events: [] };
+      return { events: [], reviewEvidence: {
+        landing: 'The piece reached the predicted tile.', contact: 'The piece and frame now touch. The game stayed on this level.',
+        blocked: 'The piece stayed at its previous tile.', redirected: 'The piece moved to a different tile from the one predicted.',
+        changed: 'The board changed without establishing the predicted landing.',
+      }[result] };
     },
     state: () => ({ state, previousWin }),
     restore(value: NativeRecord) {

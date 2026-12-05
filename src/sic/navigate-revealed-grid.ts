@@ -1,5 +1,6 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedPatternArrival } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -668,6 +669,39 @@ function navigationChoice(proposal: Proposal, index: number): Choice {
     ...(leg.entry === undefined ? {} : { entry: leg.entry }) } : { ...proposal.choice, action: proposal.actions[index]! };
 }
 
+function explainNavigationStep({ grid, last }: State, choice: Choice, destination: number, from: number, leg?: Walk) {
+  const next = leg?.target ?? choice.target, entrance = leg?.entry ?? choice.entry ?? next;
+  const goal = destination === grid.goal ? 'the exit' : 'the next marked passage';
+  const location = (index: number) => `row ${Math.floor(index / grid.columns) + 1}, column ${index % grid.columns + 1}`;
+  if (choice.kind === 'pulse' && !leg) return {
+    why: last.closedDoors?.includes(entrance) ? 'A closed passage blocks this approach. A pulse can test whether the passage opens.'
+      : grid.mechanisms?.pads[entrance] ? `The directional marker at ${location(entrance)} is visible. A pulse can reveal more of the area before entering it.`
+        : `The next stretch toward ${goal} contains unverified cells. The reserve shows ${last.charges} ${last.charges === 1 ? 'pulse' : 'pulses'} available to reveal the nearby layout.`,
+    expected: 'Compare the cells around the piece and check how many pulses remain.',
+  };
+  if (choice.kind === 'wait' && !leg) return {
+    why: choice.action.action_ref === 'ACTION5' ? 'A moving obstacle threatens the next crossing. Observe its next position before committing to the move.'
+      : 'The path is temporarily blocked. A direction into the adjacent wall can advance the board while preserving the pulse reserve.',
+    expected: 'Check that the piece holds position, and compare the obstacle’s old and new positions.',
+  };
+  const marker = grid.mechanisms?.pads[entrance];
+  if (marker) return {
+    why: `The route reaches a directional marker at ${location(entrance)}. Its landing determines whether the route toward ${goal} can continue.`,
+    expected: `Observe the landing after contact with the marker and compare it with ${location(next)}.`,
+  };
+  const gap = axisDistance(next, destination, grid);
+  const reason = gap < axisDistance(from, destination, grid)
+    ? `The known opening at ${location(next)} brings the piece closer to ${goal}.`
+    : `The route to ${goal} uses the measured opening at ${location(next)} as a detour around the direct approach.`;
+  return {
+    why: choice.uncertain && !leg ? `It is still unclear whether the piece can enter ${location(next)} on the approach to ${goal}.`
+      : next === grid.goal ? 'The exit is the next tile on the measured route.'
+        : reason,
+    expected: next === grid.goal ? 'Check the piece at the marked exit and whether the game advances.'
+      : `Check that the piece reaches ${location(next)} and the next part of the route stays open.`,
+  };
+}
+
 function nextNavigationHazards(local: State, rows: NativeRows): number[] {
   const timing = local.timing;
   return !timing ? [] : timing.clock
@@ -762,7 +796,9 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         ...(walk.length > 1 ? { walk } : {}), ...(hold ? { hold } : {}),
         ...(conditionalExit ? { exitAfterProbe: conditionalExit.surface } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: actions.map((action, index) => ({ action, expected_after: choice.kind === 'move' ? tile(grid, walk[index]?.target ?? choice.target) : null })),
+        steps: actions.map((action, index) => ({ action, expected_after: choice.kind === 'move' ? tile(grid, walk[index]?.target ?? choice.target) : null,
+          resolutionExplanation: explainNavigationStep(local, choice, destination, walk[index - 1]?.target ?? last.position,
+            index === 0 && conditionalExit ? undefined : walk[index]) })),
         sicSituationCard: { strategy: selected.id, need: 'Find a passable route to the exit', situation, evidence, agenda: entries, mode,
           triggerCard: card, actor: tile(grid, last.position), target, exit: tile(grid, grid.goal),
           obstacle: last.obstacle === null ? null : tile(grid, last.obstacle),
@@ -885,20 +921,41 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
       return { matched, seal_prefix: !matched || !!terrainContradicted || !!routeChanged || !!exitChanged || !!holdChanged || index + 1 >= proposal.actions.length, reason: choice.kind === 'pulse' ? 'check_revealed_cells' : choice.kind === 'move'
         ? probeLanding ? 'check_directional_marker_landing' : matched ? 'observed_grid_step' : 'grid_step_contradicted' : proposal.hold ? 'verify_stationary_control_return' : 'observe_obstacle_phase' };
     },
-    record(before, after, _action, _first, second, proposal, index, frames) {
+    record(before, after, _action, first, second, proposal, index, frames) {
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const choice = navigationChoice(proposal, index);
       if (after.levels_completed === before.levels_completed + 1 && choice.kind === 'move' && choice.target === local.grid.goal) {
         state = { ...local, completed: { epoch: before.level_epoch, score: after.levels_completed,
           before: before.observation_ref, after: after.observation_ref, actor: local.grid.actor, tint: local.grid.tint,
           inputs: [...before.available_action_refs] } };
+        const { grid, last } = local;
+        const source = tile(grid, last.position);
+        if (last.position !== grid.goal && read(first, grid)?.position === last.position) {
+          const [left, top] = source;
+          const pixels = grid.actorPixels ?? Array.from({ length: grid.pitch ** 2 }, (_, index): NativePoint =>
+            [index % grid.pitch, Math.floor(index / grid.pitch)]).filter(([x, y]) => first[top + y]?.[left + x] === grid.actor);
+          const witness = pixels.length > 1 && observedPatternArrival(first, frames ?? [],
+            { source, destination: tile(grid, grid.goal), mask: pixels, ink: grid.actor });
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows the controlled piece reach the marked exit.' };
+        }
         return { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const acquired = acquireNavigationStep(local, choice, after, second, frames, before.observation_ref);
       if (!acquired) return { events: [] };
       state = acquired.state;
-      return { events: [], ...(acquired.reviewEvidence ? { reviewEvidence: acquired.reviewEvidence } : {}) };
+      const returned = acquired.state.last;
+      const revealed = choice.kind === 'pulse' ? Object.keys(returned.memory).filter(key => local.last.memory[Number(key)] === undefined).length : 0;
+      const reviewEvidence = acquired.reviewEvidence ?? (choice.kind === 'pulse'
+        ? `The return revealed ${revealed} previously unknown ${revealed === 1 ? 'tile' : 'tiles'} and left ${returned.charges} pulses.`
+        : choice.kind === 'wait' ? returned.position === local.last.position
+          ? before.frame_hash === after.frame_hash ? 'The return showed the same positions.' : 'The controlled piece stayed in place as the scene changed.'
+          : undefined
+          : returned.position === choice.target ? 'The piece reached the projected tile.'
+            : returned.position === local.last.position ? 'The piece stayed in place. The projected entry remains unverified.'
+              : 'The piece landed on a different tile. The next route uses the observed position.');
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

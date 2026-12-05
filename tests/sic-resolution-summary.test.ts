@@ -1,10 +1,20 @@
-import { measureCompletionBars } from '../src/sic/completion-evidence.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { measureCompletionBars, observedPatternArrival } from '../src/sic/completion-evidence.ts';
 import type { DirectionalReturn } from '../src/sic/directional-return.ts';
 import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
+
+test('a winning arrival needs a new pattern at the destination and a change at its source', () => {
+  const source = [[7, 7, 0, 0, 0, 0], [7, 0, 0, 0, 0, 0]];
+  const both = [[7, 7, 0, 0, 7, 7], [7, 0, 0, 0, 7, 0]];
+  const arrived = [[0, 0, 0, 0, 7, 7], [0, 0, 0, 0, 7, 0]];
+  const track = { source: [0, 0, 1, 1], destination: [4, 0, 5, 1], mask: [[0, 0], [1, 0], [0, 1]], ink: 7 } as const;
+  assert.equal(observedPatternArrival(source, [both], track), undefined);
+  assert.equal(observedPatternArrival(both, [arrived], track), undefined);
+  assert.deepEqual(observedPatternArrival(source, [both, arrived], track), { frameIndex: 1, bounds: [0, 0, 5, 1] });
+});
 
 function receipt(sequence: number, fromLevel: number, reason: string, matched: boolean | null = null): DirectionalReturn {
   return {
