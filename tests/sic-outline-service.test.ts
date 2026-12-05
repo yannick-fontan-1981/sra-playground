@@ -35,6 +35,37 @@ test('an outlined piece can only approach a frame after its predicted translatio
   }
 });
 
+test('outline contact credits a witnessed fill on the scoring scene', async () => {
+  const inputs = [{ action_ref: 'ACTION5', data: {} }];
+  const target = [8, 4, 11, 7] as const;
+  const beforeRows = Array.from({ length: 16 }, (_, y) => Array.from({ length: 16 }, (_, x) => {
+    if (x >= 3 && x <= 6 && y >= 4 && y <= 7 && (x === 3 || x === 6 || y === 4 || y === 7)) return 2;
+    if (x >= 8 && x <= 11 && y >= 4 && y <= 7 && !(x === 9 && y === 5)) return 6;
+    return 0;
+  }));
+  const witnessRows = beforeRows.map(row => [...row]);
+  witnessRows[5]![9] = 6;
+  const differentScene = beforeRows.map(row => row.map(() => 6));
+  const observe = (rows: NativeRows, revision: number, progress: number) => measureNativeObservation({
+    frame_rows: rows, frame_hash: String(revision), level: 1 + progress, levels_completed: progress,
+    available_action_refs: ['ACTION5'], state: 'NOT_FINISHED',
+  }, revision);
+  const before = await observe(beforeRows, 1, 0), after = await observe(differentScene, 2, 1);
+  const family = createSicOutlineService();
+  family.restore!({ state: { epoch: before.level_epoch, actor: { box: [3, 4, 6, 7], color: 2 },
+    target: { box: target, color: 6 }, frame: { box: [1, 2, 6, 7], color: 8 }, locus: [2, 3, 5, 6],
+    count: 3, opened: true, bound: true, turned: true, lastDirection: 'ACTION4', evidence: [] } });
+  const proposal = await family.propose(before, beforeRows, inputs, 1);
+  assert.equal(proposal?.strategy, 'verify_outline_contact');
+  assert.ok(proposal);
+  const credited = await family.record(before, after, inputs[0]!, beforeRows, differentScene, proposal, 0,
+    [beforeRows, witnessRows, differentScene]);
+  assert.deepEqual(credited.resolutionCompletion, { frameIndex: 1, bounds: target });
+  const resetOnly = await family.record(before, after, inputs[0]!, beforeRows, differentScene, proposal, 0,
+    [beforeRows, differentScene]);
+  assert.equal(resetOnly.resolutionCompletion, undefined);
+});
+
 test('a rival cue drawn over the convoy does not erase either role', async () => {
   const size = 7, pitch = 4, span = size * pitch + 2;
   const rows = Array.from({ length: span }, (_, y) => Array.from({ length: span }, (_, x) =>

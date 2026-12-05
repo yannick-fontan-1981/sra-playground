@@ -81,6 +81,8 @@ for (const varied of [false, true]) test('native acquired opening preparation ex
     assert.equal(proposal.actions.length, 6);
     assert.equal(proposal.route.at(-1).toggle, true);
     assert.ok(proposal.route.slice(0, -1).every((leg: any) => !leg.toggle));
+    assert.match(proposal.steps[0].resolutionExplanation.why, /wall|blocked/);
+    assert.match(proposal.steps.at(-1).resolutionExplanation.expected, /selected wall opens/);
     const revision = reply.ticket.decisionRevision, refs: string[] = [];
     const prefix = fixture.opening.slice(1);
     for (const [index, step] of prefix.entries()) {
@@ -104,6 +106,8 @@ for (const varied of [false, true]) test('native acquired opening preparation ex
     const seals = (reply.snapshot.trace as any[]).filter(event => event.kind === 'sealed_prefix' && event.family === route.id && event.revision === revision);
     assert.equal(seals.length, 1);
     assert.equal(seals[0].acquired_actions, 6);
+    assert.match(seals[0].recorded_returns.at(-1).effect, /wall to an open square/);
+    assert.equal(seals[0].recorded_returns.at(-1).animation.frameIndex, 0);
     const final = route.state!().state;
     assert.equal(final.count, 7);
     assert.equal(final.opening, proposal.choice.target);
@@ -134,6 +138,28 @@ test('opening preparation respects the remaining budget and requires a completed
   assert.equal(unitary.proposal.actions.length, 1);
   const unknown = await proposed(16, false);
   assert.equal(unknown.proposal.actions.length, 1);
+});
+
+test('a scoring return selected by another family can use the current escort observation', async () => {
+  const { family, proposal, observation } = await proposed();
+  const { scene } = proposal;
+  const [left, top] = origin(scene.carrier), [right, bottom] = origin(scene.exit);
+  const first = fixture.opening[1].before.frame;
+  const arrived = structuredClone(first);
+  for (let dy = 1; dy < grid.pitch - 1; dy++) for (let dx = 1; dx < grid.pitch - 1; dx++) {
+    arrived[top! + dy][left! + dx] = grid.inset;
+    arrived[bottom! + dy][right! + dx] = roles.carrier;
+  }
+  const scored = { ...observation, levels_completed: observation.levels_completed + 1 };
+  const state = structuredClone(family.state!());
+  const proof = family.reviewCompletion(observation, scored, first, [first, arrived]);
+  assert.ok(proof);
+  assert.equal(proof.resolutionCompletion.frameIndex, 1);
+  assert.match(proof.reviewEvidence, /inside the matching outline/);
+  assert.equal(family.reviewCompletion(observation, scored, first, [first]), undefined);
+  assert.equal(family.reviewCompletion(observation, observation, first, [arrived]), undefined);
+  assert.equal(family.reviewCompletion({ ...observation, observation_ref: 'different-return' }, scored, first, [arrived]), undefined);
+  assert.deepEqual(family.state!(), state);
 });
 
 for (const condition of ['moved-carrier', 'new-cue', 'removed-wall', 'ambiguous-actor', 'wrong-actor', 'rival-cue'] as const)
