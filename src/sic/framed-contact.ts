@@ -1,7 +1,9 @@
 import { morphologyPairs, type MorphologyPair } from '../logos-engine/v6-morphology-measurements.ts';
 import { ObservedMeter } from '../logos-engine/v6-inventory-caller-context.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureInsetContact } from './inset-contact.ts';
@@ -14,8 +16,8 @@ import { chooseCycleStep, cycleSubject, learnCycleGauge, observeCycleStep, readC
 import { chooseCompositeCycleStep, observeCompositeCycleStep, readCompositeCycle,
   type CompositeCycleEvidence, type CompositeCycleState, type CompositeCycleStep } from './inset-composite-route.ts';
 import { chooseOrientedCycleStep, hasOrientation, observeOrientedCycleStep, readOrientedCycle } from './inset-oriented-cycle.ts';
-import { carriedBandInks, chooseGlyphRoute, observeGlyphRoute, readGlyphRoute,
-  type GlyphRouteMemory, type GlyphRouteState, type GlyphRouteStep } from './managed-glyph-access.ts';
+import { carriedBandInks, chooseGlyphRoute, observeGlyphRoute, readGlyph, readGlyphRoute,
+  type Glyph, type GlyphRouteMemory, type GlyphRouteState, type GlyphRouteStep } from './managed-glyph-access.ts';
 import { chooseGlyphWorkshopStep, observeGlyphWorkshop, readGlyphWorkshop,
   type GlyphWorkshopState, type GlyphWorkshopStep } from './managed-glyph-workshop.ts';
 import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphPrediction, observeFogGlyphStep, readFogGlyphRoute,
@@ -60,6 +62,52 @@ const empty = (epoch = 0): State => ({ epoch, body: null, target: null, surface:
   trials: [], blocked: [], tested: [], crossed: [], count: 0 });
 const footprint = ([x, y]: NativePoint, pitch: number): NativeBox => [x, y, x + pitch - 1, y + pitch - 1];
 const overlaps = (a: NativeBox, b: readonly number[]) => a[0] <= b[2]! && a[2] >= b[0]! && a[1] <= b[3]! && a[3] >= b[1]!;
+const position = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+
+function explainCycleChoice(step: CycleStep | CompositeCycleStep | GlyphRouteStep | GlyphWorkshopStep,
+  landing: NativePoint, index: number, known: { rotation: boolean; shape: boolean; color: boolean }) {
+  const target = position(step.target);
+  const route = index ? `The route began with a reserve for ${moves(step.units)} and has ${moves(Math.max(1, step.distance - index))} left.`
+    : `The route takes ${moves(step.distance)} from here. The reserve currently covers ${moves(step.units)}.`;
+  const goal = {
+    track_stations: 'The positions of the moving stations are needed to plan a timed contact.',
+    transport: 'A forced movement can connect this region to a different landing. Measuring that landing can extend the route.',
+    recharge: `The recharge at ${target} is reachable within the current reserve and can fund the remaining route.`,
+    test_rotation: known.rotation ? 'A measured rotation can bring the glyph into the exit’s orientation while preserving its color.'
+      : 'The glyph’s orientation needs to match the exit. This contact tests how the glyph turns and which properties it preserves.',
+    test_color: known.color ? 'The shown color differs from the exit’s. An earlier contact changed color while preserving shape.'
+      : 'The exit requires a different color. This station is a candidate for changing color while preserving shape.',
+    test_shape: known.shape ? 'The shown motif differs from the exit’s. An earlier shape contact changed the displayed motif.'
+      : 'The exit requires a different motif. This station can test a change to the displayed symbol.',
+    exit: `The displayed motif fits the exit at ${target}. The route aims to preserve it until arrival.`,
+  }[step.purpose];
+  const contact = pointKey(landing) === pointKey(step.target);
+  const check = contact ? {
+    track_stations: 'Compare the next visible positions of the moving stations.',
+    transport: 'Check the actual landing after the forced movement.',
+    recharge: 'Check whether the reserve increases and the motif stays the same.',
+    test_rotation: 'Check the glyph’s orientation and whether its color stays the same.',
+    test_color: 'Check whether the color changes while the shape stays the same.',
+    test_shape: 'Check what changes in the displayed motif.',
+    exit: 'Check for progress when the piece reaches the exit with the current motif.',
+  }[step.purpose] : 'Check the next landing and compare the displayed motif and reserve.';
+  return { why: `${goal} ${route}`, expected: `The next position is ${position(landing)}. ${check}` };
+}
+
+function glyphArrival(target: NativePoint, source: NativePoint, pitch: number, actor: readonly number[],
+  display: NativeBox, scale: number, wanted: Glyph, first: NativeRows, frames: readonly NativeRows[]) {
+  if (pointKey(source) === pointKey(target) || actor.length !== pitch ** 2
+    || !pixelsAt(first, source, pitch).every((value, i) => value === actor[i])
+    || pixelsAt(first, target, pitch).every((value, i) => value === actor[i])) return undefined;
+  const bounds = encloseReturnRegions(footprint(source, pitch), [footprint(target, pitch), display]);
+  return observedCompletionFrame(frames, bounds, frame => {
+    const shown = readGlyph(frame, display, scale);
+    return shown?.mask === wanted.mask && shown.ink === wanted.ink
+      && pixelsAt(frame, target, pitch).every((value, i) => value === actor[i])
+      && pixelsAt(frame, source, pitch).some((value, i) => value !== actor[i]);
+  });
+}
 
 function sameLanding(first: NativeRows, second: NativeRows, { at, pitch, floor, colors }: Body, landing: NativePoint,
   beneath: readonly number[] | null): boolean {
@@ -182,6 +230,12 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
   if (!strategy) return null;
   const rotationConfirmed = ('composite' in plan && hasOrientation(plan.composite.local) && !!plan.composite.local.rotation)
     || ('glyphRoute' in plan && !!plan.glyphRoute.local.rotation?.period) || ('glyphWorkshop' in plan && !!plan.glyphWorkshop.local.cycle);
+  const known = { rotation: rotationConfirmed,
+    shape: 'cycle' in plan ? plan.cycle.local.triedSymbols.length > 0
+      : 'composite' in plan ? Object.keys(plan.composite.local.transitions?.shape ?? {}).length > 0
+        : 'glyphRoute' in plan ? plan.glyphRoute.local.shapeEffects.length > 0 : plan.glyphWorkshop.local.shapes.length > 0,
+    color: 'composite' in plan ? Object.keys(plan.composite.local.transitions?.color ?? {}).length > 0
+      : 'glyphRoute' in plan ? plan.glyphRoute.local.colorEffects.length > 0 : 'glyphWorkshop' in plan && plan.glyphWorkshop.local.colors.length > 0 };
   const reason = step.purpose === 'track_stations' ? 'Compare the next locations of the moving stations'
     : step.purpose === 'transport' ? 'Test the projected landing of the forced movement'
     : step.purpose === 'recharge' ? 'Reach the recharge before running out of moves'
@@ -204,8 +258,12 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
     : ['exitBox' in local.layout ? local.layout.exitBox : cycleSubject(local.layout, local.layout.exit)];
   return { status: 'proposed', kind: family, action: step.action, target, inset: null, surface: null, pair: null, plan: null,
     ...plan, needId: need.id, binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-    steps: actions.map((command, index) => ({ action: command, expected_after: walk[index]?.step ?? step.step,
-      ...(actions.length > 1 ? { landingBefore: pixelsAt(rows, walk[index]!.step, local.layout.pitch) } : {}) })),
+    steps: actions.map((command, index) => {
+      const landing = walk[index]?.step ?? step.step;
+      return { action: command, expected_after: landing,
+        ...(actions.length > 1 ? { landingBefore: pixelsAt(rows, landing, local.layout.pitch) } : {}),
+        resolutionExplanation: { ...explainCycleChoice(step, landing, index, known), evidence } };
+    }),
     sicSituationCard: { strategy, need: 'Match the symbol and reach the exit within the reserve',
       situation: `${reason}. Reserve for ${step.units} moves. Current route ${step.distance} moves.`, evidence,
       agenda: choice.entries, mode: mode ?? 'assimilation', triggerCard: choice.card,
@@ -580,7 +638,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           return { events: [], reviewEvidence: 'The matching motif opened the exit retained on the partial map.' };
         }
         if (proposal.glyphWorkshop) {
-          const { local } = proposal.glyphWorkshop;
+          const { local, step } = proposal.glyphWorkshop;
           const { layout } = local;
           if (transfer?.rotation) {
             const { actor, pitch, floor, peerScale, reserve, bandInks, directions, stations, shownBox, display } = layout;
@@ -593,6 +651,12 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
               display: { box: shownBox, scale: display.scale }, stations, shapes: local.shapes, colors: local.colors, rotation: transfer.rotation,
             } };
           }
+          const current = index > 0 && glyphWorkshop?.epoch === before.level_epoch ? glyphWorkshop : local;
+          const goal = layout.goals[step.goal];
+          const witness = goal && pointKey(goal.at) === pointKey(workshopLeg(step, index).step)
+            ? glyphArrival(goal.at, current.at, layout.pitch, layout.actor, layout.shownBox, layout.display.scale, goal.glyph, first, frames) : undefined;
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows the piece at the final frame with the matching displayed motif.' };
           return { events: [], reviewEvidence: 'All observed exit frames accepted their matching motifs.' };
         }
         const transitions = proposal.composite?.local.transitions;
@@ -609,8 +673,13 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           return { events: [], ...(hasOrientation(local) ? { reviewEvidence: 'The matched shape, color and orientation opened the exit.' } : {}) };
         }
         if (proposal.glyphRoute) {
-          const { actor, pitch, floor, peerScale, reserve, bandInks, directions } = proposal.glyphRoute.local.layout;
+          const { local, step } = proposal.glyphRoute;
+          const { actor, pitch, floor, peerScale, reserve, bandInks, directions, exit, shownBox, display, wanted } = local.layout;
           glyphMemory = { epoch: before.level_epoch, evidence: after.observation_ref, actor, pitch, floor, peerScale, reserve, bandInks, directions };
+          const witness = pointKey(exit) === pointKey(step.step)
+            ? glyphArrival(exit, local.at, pitch, actor, shownBox, display.scale, wanted, first, frames) : undefined;
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows the piece reaching the exit with the matching shape and color on the display.' };
           return { events: [], reviewEvidence: 'The matched shape and color opened the exit.' };
         }
         const learned = proposal.cycle?.local;
@@ -677,7 +746,13 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           seen: observed?.symbol ? [...local.seen, observed.symbol] : local.seen,
           spent: observed && step.charge >= 0 ? local.spent | (1 << step.charge) : local.spent,
           refs: [...local.refs.slice(-5), after.observation_ref] };
-        return { events: [] };
+        if (!observed) return { events: [] };
+        const reserve = `The measured reserve now covers ${moves(readCycleReserve(second, local.layout.gauge))}.`;
+        const change = observed.changedShape ? 'The shown shape changed and its color stayed the same.'
+          : observed.changedColor ? 'The shown color changed and its shape stayed the same.'
+            : `The piece reached ${position(step.step)} and the displayed motif stayed the same.`;
+        return { events: [], reviewEvidence: `${change} ${reserve}${observed.matchesGoal && observed.symbol ? ' The new motif matches the exit.'
+          : repeated ? ' This motif had already been tried.' : ''}` };
       }
       if (proposal.cycle) {
         const { local, step } = proposal.cycle, observed = observeCycleStep(second, first, local, step);
@@ -687,7 +762,11 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           triedSymbols: priorSymbol ? [...new Set([...local.triedSymbols, priorSymbol])] : local.triedSymbols,
           spentCharge: local.spentCharge || observed?.recovered === true, refs: [...local.refs.slice(-5), after.observation_ref],
           ...(observed?.recovered ? { restoredReserve: readCycleReserve(second, local.layout.gauge) } : {}) };
-        return { events: [] };
+        if (!observed) return { events: [] };
+        const reserve = `The reserve went from ${moves(step.units)} to ${moves(readCycleReserve(second, local.layout.gauge))}.`;
+        const change = observed.symbol ? 'Contact changed the displayed motif.' : `The piece landed at ${position(step.step)} and the displayed motif stayed the same.`;
+        return { events: [], reviewEvidence: `${change} ${reserve}${observed.symbol === local.layout.symbol.target ? ' The new motif matches the exit.'
+          : repeated ? ' This motif had already been tried.' : ''}` };
       }
       if (proposal.inset && before.frame_hash !== after.frame_hash) {
         const pitch = proposal.inset.body[2] - proposal.inset.body[0] + 1;

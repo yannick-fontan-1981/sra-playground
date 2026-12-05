@@ -277,10 +277,16 @@ export function observeGlyphWorkshop(first: NativeRows, second: NativeRows, stat
   const reason = found >= 0 ? 'matching_exit_consumed' : tookCharge ? 'recharge_observed'
     : witnessed ? `moving_${role}_contact_observed` : transferred ? 'transport_landing_observed'
       : !moved ? 'direction_blocked' : !phaseMatches ? 'station_phase_changed' : 'framed_piece_landing_observed';
+  const spot = `row ${landed[1] + 1}, column ${landed[0] + 1}`;
+  const units = Math.floor(reservePixels(second, layout) / observedCost);
+  const measuredReserve = `The reserve now covers ${units} ${units === 1 ? 'move' : 'moves'}.`;
   const evidence = found >= 0 ? 'The matching frame disappeared after the piece entered its cell.'
-    : tookCharge ? 'The reserve returned to full after contact.'
-      : witnessed ? `Contact with the moving station changed the glyph's ${role}.`
-        : transferred ? 'The same piece landed past the intended cell after forced movement.' : undefined;
+    : tookCharge ? `The reserve returned to full after contact. ${measuredReserve}`
+      : witnessed ? `Contact with the moving station changed the glyph's ${role}. ${measuredReserve}`
+        : transferred ? `The piece landed at ${spot}, beyond the cell it entered. ${measuredReserve}`
+          : !moved ? `The piece stayed at ${spot}.`
+            : !phaseMatches ? `The piece reached ${spot}. The stations’ positions disagreed with the projected phase.`
+              : !changed ? `The piece reached ${spot} with the same displayed motif. ${measuredReserve}` : undefined;
   const { cycle: _cycle, ...previous } = state;
   return { matched, reason, evidence, state: {
     ...previous, layout: observedCost === layout.reserve.cost ? layout : { ...layout, reserve: { ...layout.reserve, cost: observedCost } },

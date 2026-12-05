@@ -320,14 +320,19 @@ export function observeGlyphRoute(first: NativeRows, second: NativeRows, local: 
     : step.effect === 'shape' && changedMask ? 'shape_change_observed' : step.effect === 'color' && changedInk ? 'color_change_observed'
     : collected ? 'recharge_observed' : transported ? 'transport_landing_observed' : vacancy ? 'direction_blocked'
       : debitChanged ? 'reserve_debit_remeasured' : 'framed_piece_landing_observed';
+  const spot = `row ${landed[1] + 1}, column ${landed[0] + 1}`;
+  const units = Math.floor(remainingPixels / updatedLayout.reserve.cost);
+  const measuredReserve = `The reserve now covers ${units} ${units === 1 ? 'move' : 'moves'}.`;
   const evidence = rotatedOnContact ? 'Contact with the moving station rotated the glyph while preserving its color.'
     : reason === 'shape_change_observed' && !changedInk
     ? (after.mask === layout.wanted.mask ? 'The new shape matches the exit and the color stayed the same.' : 'The shape changed and the color stayed the same.')
     : reason === 'color_change_observed' && !changedMask
       ? (after.ink === layout.wanted.ink ? 'The new color matches the exit and the shape stayed the same.' : 'The color advanced to another value and the shape stayed the same.')
-      : collected ? 'The reserve returned to full after contact.'
-        : transported ? 'The animation showed where the same piece landed.'
-          : debitChanged ? 'SIC recalculated the reserve using the cost measured on this level.' : undefined;
+      : collected ? `The reserve returned to full after contact. ${measuredReserve}`
+        : transported ? `The piece landed at ${spot}, beyond the cell it entered. ${measuredReserve}`
+          : debitChanged ? `This move consumed ${spentPixels} pixels of the reserve indicator. ${measuredReserve}`
+            : vacancy ? `The piece stayed at ${spot}.`
+              : !changedMask && !changedInk ? `The piece reached ${spot} with the same displayed motif. ${measuredReserve}` : undefined;
   return { matched: phaseMatches && outcome && same(landed, step.step), reason, evidence,
     state: { ...local, layout: updatedLayout, at: landed, landings, blocked, spent, shapeEffects, colorEffects,
       ...(rotation ? { rotation } : {}), refs: [...local.refs.slice(-5), ref] } };

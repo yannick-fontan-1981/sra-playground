@@ -236,6 +236,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     result === 'reserved_support_formed' || result === 'reserved_access_reached' || result === sicObservedUnplannedMaterialLoss ? 106 : 0,
     access?.phase === 'reserve' ? 100 : 0,
     milestonePriorities[result ?? ''] ?? 0,
+    check?.experimentVerdict === 'supported' ? 99 : 0,
     trial?.alignment?.phase === 'position' && lastStep ? 96 : 0,
     beginsAlignment ? 93 : 0, result === 'crate_followed_retreating_actor' && !trial?.alignment ? 90 : 0,
     verifiedFoothold ? 89 : 0, receipt.restart || result === 'crossing_restored_start' ? 105 : 0, contradicted ? 75 : 0, checkResult && lastStep ? 55 : 0,
@@ -297,6 +298,7 @@ function sameExecution(previous: ResolutionStep, next: ResolutionStep): boolean 
   return !!previous.execution && previous.execution.id === next.execution?.id
     && previous.latest + 1 === next.action && previous.execution.index + previous.count === next.execution.index
     && previous.title === next.title && previous.check?.matched === true && next.check?.matched === true
+    && !previous.check.experimentVerdict && !next.check.experimentVerdict
     && !previous.completed && !next.completed && !previous.recovery && !next.recovery
     && previous.recordedEffect === next.recordedEffect && (!next.recordedEffect || previous.result === next.result)
     && !previous.returnedToStart && !next.returnedToStart;
@@ -398,7 +400,7 @@ export class ResolutionHistory {
         const texts = [...(measured ?? []), effect.text].map(explanationText);
         const unique = [...new Map(texts.map(value => [value.toLowerCase().replace(/[.!?]+$/, ''), value])).values()];
         if (step.completed) unique.push('The game recorded another completed level.');
-        return { priority: Math.max(priority, 82), step: { ...step,
+        return { priority: Math.max(priority, effect.proof ? 101 : 82), step: { ...step,
           ...(recovery ? { recovery } : {}),
           ...(effect.proof ? { proof: effect.proof } : {}),
           recordedEffect: true as const,

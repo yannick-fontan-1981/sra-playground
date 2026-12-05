@@ -83,11 +83,22 @@ export function needsTransferPulse(choice: RecordingChoice): boolean {
   return !!transferForChoice(choice);
 }
 
-function sawPulse(transfer: TransferLink, before: NativeRows, after: NativeRows, frames: readonly NativeRows[]) {
+export function recordingPulseEvidence(choice: RecordingChoice, before: NativeRows, after: NativeRows, frames: readonly NativeRows[]) {
+  const transfer = transferForChoice(choice);
+  if (!transfer) return undefined;
   const [l, t, r, b] = transfer.channel;
   const stable: NativePoint[] = [];
-  for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (before[y]?.[x] === after[y]?.[x]) stable.push([x, y]);
-  return frames.filter(frame => stable.filter(([x, y]) => frame[y]?.[x] !== before[y]?.[x]).length >= 2).length >= 2;
+  for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) {
+    if (before[y]?.[x] !== undefined && before[y]?.[x] === after[y]?.[x]) stable.push([x, y]);
+  }
+  let first: number | undefined;
+  for (const [index, frame] of frames.entries()) {
+    if (frame.length <= b || frame.slice(t, b + 1).some(row => row.length <= r)) continue;
+    if (stable.filter(([x, y]) => frame[y]![x] !== before[y]![x]).length < 2) continue;
+    if (first !== undefined) return { frameIndex: first, bounds: transfer.channel };
+    first = index;
+  }
+  return undefined;
 }
 
 export function recordingActor(observation: NativeObservation, scene: RecordingScene): NativePoint | null {
@@ -491,7 +502,7 @@ export function observeRecording(choice: RecordingChoice, observation: NativeObs
   }
   const transfer = transferForChoice(choice);
   if (transfer) {
-    if (!sawPulse(transfer, before, after, frames)) return null;
+    if (!recordingPulseEvidence(choice, before, after, frames)) return null;
     if (!choice.entry) return { ...recording, path: [...recording.path, actor], route: recording.route.slice(1), evidence,
       pendingPulse: { tick, ref } };
     if (!recording.transferPlan) return { ...recording, path: [...recording.path, actor], route: recording.route.slice(1), evidence };

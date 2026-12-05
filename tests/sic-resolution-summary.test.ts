@@ -132,6 +132,27 @@ test('a measured animation stays attached to the intermediate action that produc
   assert.equal(level?.timeline[1]?.proof, undefined);
 });
 
+test('key decisions retain a supported finding and a measured animation among routine returns', () => {
+  const history = new ResolutionHistory(), sessionId = 'trial';
+  for (let action = 1; action <= 16; action++) {
+    history.observe({ sessionId, level: 1, sequence: action, command: 4, completed: action === 16 });
+    history.capture(action === 13 ? { ...receipt(action, 1, 'effect_repeated', true), nativeCheck: {
+      family: 'fixture', reason: 'effect_repeated', matched: true, experimentVerdict: 'supported', observed: 'The change repeated on contact.',
+    } } : receipt(action, 1, 'walk_confirmed', true), null);
+  }
+  const returns = readRecordedResolutionReturns({ sessionId, sequence: 16, trace: [{ kind: 'sealed_prefix', through_action: 16,
+    acquired_actions: 16, recorded_returns: Array.from({ length: 16 }, (_, offset) => ({
+      action: offset + 1, before: `trial:epoch:1:revision:${offset + 1}:frame:before`,
+      after: `trial:epoch:1:revision:${offset + 2}:frame:after`, effect: 'The piece moved one cell.',
+      ...(offset === 13 ? { animation: { frameIndex: 0, bounds: [0, 0, 0, 0] } } : {}),
+    })) }] });
+  history.recordEffects(sessionId, returns, { action: 14, before: [[1]], frames: [[[2]]] });
+  const [level] = history.within(sessionId);
+  assert.equal(level?.phases.find(phase => phase.action === 13)?.check?.experimentVerdict, 'supported');
+  assert.equal(level?.phases.find(phase => phase.action === 14)?.proof?.label, 'Observed animation');
+  assert.equal(level?.timeline.length, 16);
+});
+
 test('the action number identifies a native return after a recovery has advanced the observation revision', () => {
   const result = readNativeResolution({ sessionId: 'trial', sequence: 5, level: 2, lastDecision: 'fixture',
     proposal: null, phase: 'acquired', trace: [

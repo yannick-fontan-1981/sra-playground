@@ -16,7 +16,7 @@ type Catalogue = { factors: Factor[]; cards: Card[]; current: number[]; visited:
 type FactorEvidence = { values: number[]; input: string; ref: string };
 type Calibration = { epoch: number; factors: FactorEvidence[]; visitedBorder: number };
 type Witness = { epoch: number; factors: FactorEvidence[]; visitedBorder: number; boundary: string };
-type Choice = { factor: number; expected: number[]; target: Card; distance: number };
+type Choice = { factor: number; expected: number[]; target: Card; distance: number; nearestCards: number };
 type Proposal = NativeProposal & { choice: Choice; current: Catalogue; needId: string };
 
 const key = (values: readonly number[]) => values.join(',');
@@ -110,7 +110,10 @@ function chooseConfiguration(scene: Catalogue): Choice | null {
   const reached = new Set([key(scene.current)]);
   for (const { values, first, distance } of queue) {
     const target = unvisited.get(key(values));
-    if (target && first) return { ...first, target, distance };
+    if (target && first) {
+      const nearestCards = queue.filter(item => item.distance === distance && unvisited.has(key(item.values))).length;
+      return { ...first, target, distance, nearestCards };
+    }
     for (const [factor, control] of scene.factors.entries()) {
       const expected = values.map((value, index) => index === factor ? nextValue(control, value) : value);
       const signature = key(expected);
@@ -147,8 +150,9 @@ function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean
   const from = factor.values.indexOf(factor.active) + 1;
   const to = factor.values.indexOf(choice.expected[choice.factor]!) + 1;
   const unseen = scene.cards.length - scene.visited.length;
-  const distance = choice.distance === 1 ? 'This click reaches a nearest unvisited card.'
-    : `The nearest unvisited card needs ${choice.distance} clicks under this model.`;
+  const clicks = choice.distance === 1 ? 'only one click' : `${choice.distance} clicks`;
+  const distance = choice.nearestCards === 1 ? `The nearest unvisited card needs ${clicks}.`
+    : `${choice.nearestCards} unvisited cards need ${clicks}. SIC tries the controls from left to right to choose among equally short routes.`;
   return {
     why: `${scene.visited.length} of ${scene.cards.length} cards are marked as visited, leaving ${unseen}. ${distance}${known ? '' : ' This control’s cycle has yet to be verified here.'}`,
     expected: `Control ${choice.factor + 1} should change from swatch ${from} to ${to}, leaving the other controls at their current values. ${choice.distance === 1
