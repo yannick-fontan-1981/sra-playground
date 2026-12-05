@@ -1390,6 +1390,22 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const comparisonExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange) : undefined;
+      const namedProbe = addressedCommandLabel(frontier.action);
+      const probeExplanation = namedProbe && selected.id === 'compare_public_input' && (recalledDirection ? {
+        why: `${namedProbe} changed the board at the preceding level. ${lastChange?.action.startsWith('ACTION6:')
+          ? 'A recent click changed the arrangement, so SIC rechecks that direction here.'
+          : 'Several clicks left this board unchanged, so SIC rechecks a direction that previously had an effect.'}`,
+        expected: 'Check whether a piece moves, a control changes, or the current arrangement stays in place.',
+      } : frontier === directionalProbe ? {
+        why: `The previous panel click changed the board. Check ${namedProbe} in this changed arrangement before trying more panel controls.`,
+        expected: 'Watch which piece responds and whether the move changes the visible panel controls.',
+      } : frontier === panelProbe ? pendingNonPoint ? {
+        why: `A click was the last panel input. Try ${namedProbe} to see how the current board responds to a different kind of input.`,
+        expected: 'Check whether this input moves a piece, changes a control, or leaves the board in place.',
+      } : {
+        why: `This visible panel control has no measured effect in the current state. ${namedProbe} tests that control before assuming a function for it.`,
+        expected: 'Check what changes around this control and elsewhere on the board.',
+      } : undefined);
       const coverageExplanation = selectedCoverage?.covered && !selectedCoverage.verifyBarrier ? {
         why: 'Each of the ' + selectedCoverage.marks.length + ' pressure marks is occupied by a movable piece. SIC can follow the route toward the visible exit and check whether that arrangement is sufficient.',
         expected: 'Check the next position of the controlled piece and whether the pressure marks remain occupied.',
@@ -1415,7 +1431,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         expected: `Compare the source marker at ${panelPosition(programming.program.source.marker)} with the projected destination pattern.`,
       } : undefined);
       const resolutionExplanation = selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
-        : coverageExplanation ?? (panelExplanation ? { ...panelExplanation, evidence: proof } : comparisonExplanation);
+        : coverageExplanation ?? (panelExplanation ? { ...panelExplanation, evidence: proof }
+          : probeExplanation ? { ...probeExplanation, evidence: proof } : comparisonExplanation);
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;

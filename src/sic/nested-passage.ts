@@ -1,5 +1,6 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { motionIntoFootprint } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -316,6 +317,36 @@ function checked(rows: NativeRows, { local, move }: Proposal): boolean {
   }));
 }
 
+function completedPassage(proposal: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
+  const { local, move } = proposal, { layout } = local;
+  if (!connected(layout, move.position)) return;
+  const mid = Math.floor(layout.pitch / 2);
+  const centerOf = ([x, y]: NativePoint) => add(layout.origin, [x * layout.pitch + mid, y * layout.pitch + mid]);
+  const sourceAt = (position: Position) => centerOf(add(position.rooms[layout.source.room]!, layout.source.point));
+  if (!crossAt(first, sourceAt(local.position))) return;
+  const [sx, sy] = sourceAt(move.position), [gx, gy] = centerOf(layout.exit);
+  const bounds = boxFor(layout, move.position, 0);
+  const walls = new Set(layout.rooms.map(room => room.color).concat(layout.highlight));
+  const witness = observedCompletionFrame(frames, bounds, frame => {
+    const ink = frame[sy]?.[sx];
+    if (ink === undefined || walls.has(ink) || frame[gy]?.[gx] !== ink
+      || (first[sy]?.[sx] === ink && first[gy]?.[gx] === ink) || !checked(frame, proposal)) return false;
+    return geometricComponents(frame).some(part => part.color === ink
+      && part.mask.some(([x, y]) => x + part.bbox[0] === sx && y + part.bbox[1] === sy)
+      && part.mask.some(([x, y]) => x + part.bbox[0] === gx && y + part.bbox[1] === gy));
+  });
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The winning animation draws one continuous line from the source through the aligned room openings to the exit.' };
+}
+
+function roomMovement(before: Position, move: Move) {
+  const selection = move.position.selected;
+  const [dx, dy] = sub(move.position.rooms[selection]!, before.rooms[selection]!);
+  if (dx) return dx < 0 ? 'left' : 'right';
+  if (dy) return dy < 0 ? 'up' : 'down';
+  return null;
+}
+
 export function createSicNestedPassage(family = nestedPassageId): NativeFamily<Proposal> {
   const learns = family === learnNestedPassageId;
   let state: State | null = null;
@@ -364,14 +395,26 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const id = nestedPassageId + ':' + need.id;
       const action: NativeCommand = { action_ref: move.input, data: move.click ? { x: move.click[0], y: move.click[1] } : {} };
       const situation = move.click ? 'Change the selected room to move its openings independently'
-        : 'Move the selected room and its contents toward a continuous passage';
+        : move.input === 'ACTION5' ? 'Test the arrangement because the projected openings already connect the source to the exit'
+          : 'Move the selected room and its contents toward a continuous passage';
       const { layout, position } = local;
       const p = layout.pitch, [sx, sy] = add(layout.origin, add(position.rooms[layout.source.room]!, layout.source.point).map(v => v * p) as [number, number]);
       const [gx, gy] = add(layout.origin, layout.exit.map(v => v * p) as [number, number]);
+      const room = layout.rooms[move.position.selected]!;
+      const direction = roomMovement(position, move);
+      const placement = route?.length ? `The projected connection takes ${route.length} ${route.length === 1 ? 'command' : 'commands'} from here.`
+        : 'The search checked arrangements in order of command count until it found a continuous passage.';
+      const why = move.click ? `The route needs to move the ${room.width} × ${room.height} room separately from its enclosing room. Select it before moving its openings. ${placement}`
+        : move.input === 'ACTION5' ? 'The measured openings already give the source a continuous route to the exit. Test that connection with the rooms in place.'
+          : `This move shifts the ${room.width} × ${room.height} room${direction ? ` ${direction}` : ''} as part of the arrangement that connects the source to the exit. ${placement}`;
       return {
         status: 'proposed', kind: family, local, move, needId: need.id, attempt: positionKey(position) + '/' + positionKey(move.position),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: move.position.rooms, ...(witness ? { point_binding: witness } : {}) }],
+        steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why,
+          expected: move.click ? 'The chosen room should become highlighted and the walls should stay in place.'
+            : move.input === 'ACTION5' ? 'Check whether a path appears from the source to the exit.'
+              : `The selected room and its contents should shift together by one cell${direction ? ` ${direction}` : ''}. Check the new alignment of its openings.` },
+          ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: situationFacts } } : {}),
         sicSituationCard: { strategy, need: 'Connect the source to the exit through the room openings', situation, evidence,
@@ -394,13 +437,17 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const matched = checked(second, proposal);
       return { matched, seal_prefix: true, reason: matched ? proposal.move.click ? 'room_selection_observed' : 'room_walls_at_predicted_positions' : 'room_projection_contradicted' };
     },
-    record(before, after, _action, _first, second, proposal) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, _action, first, second, proposal, _index, frames) {
+      const completion = after.levels_completed > before.levels_completed ? completedPassage(proposal, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const { local, move } = proposal, matched = checked(second, proposal);
       state = { ...local, position: matched ? move.position : local.position, refs: matched ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: matched ? local.rejected : [...local.rejected, proposal.attempt],
         ...(local.route ? { route: matched ? local.route.slice(1) : [], routeFrame: after.frame_hash } : {}) };
-      return { events: [] };
+      const direction = matched ? roomMovement(local.position, move) : null;
+      return completion ?? { events: [], ...(direction ? {
+        reviewEvidence: `The selected room’s walls shifted one cell ${direction} and match their projected layout.`,
+      } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

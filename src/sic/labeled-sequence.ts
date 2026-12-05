@@ -3,6 +3,8 @@ import { measureLabeledSequence } from '../logos-engine/v6-labeled-sequence-obse
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
@@ -28,11 +30,13 @@ const graph = compileStrategyGraph({ id: 'classify_with_consistent_examples', ve
 }, ['consensus', 'reusedExamples']);
 
 type Bounds = { bbox: NativeBox };
+type ExamplePanel = Bounds & { words: readonly unknown[] };
 type Button = Bounds & { label: number; point: NativePoint };
 type TrainingCache = NativeRecord & { epoch: number; context_ref: string; controls: Button[] };
 type Submission = { query: string; beforeRef: string; afterRef: string };
 type State = { cache: TrainingCache; ref: string; attempted: string[]; submission?: Submission };
-type Proposal = NativeProposal & { cache: TrainingCache; attempt: string; needId: string; query?: string };
+type Proposal = NativeProposal & { cache: TrainingCache; attempt: string; needId: string; query?: string;
+  submitted: { color: string; bounds: NativeBox } };
 
 export function createSicLabeledSequence(config: NativeRecord, now: () => number, family = labeledSequenceId): NativeFamily<Proposal> {
   const learns = family === learnLabeledSequenceId;
@@ -59,6 +63,9 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const controls = (scene.buttons as Button[]).filter(button => labels.has(String(button.label)));
       if (controls.length !== 1) return null;
       const control = controls[0]!, [x, y] = control.point;
+      const color = colorName(control.label, observation.palette ?? []);
+      const examples = (scene.panels as ExamplePanel[]).reduce((count, panel) => count + panel.words.length, 0);
+      const submitted = { color, bounds: encloseReturnRegions((scene.query as Bounds).bbox, [control.bbox]) };
       const attempt = `${observation.frame_hash}:${x},${y}`;
       if (prior?.attempted.includes(attempt)) return null;
       const ref = observation.observation_ref;
@@ -86,9 +93,14 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const id = `labeled-sequence:${need.id}`, actions = [command];
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, control.point, { reason: label, evidence });
       if (learns && !pointBinding) return null;
-      return { status: 'proposed', kind: family, actions, attempt, cache: result.training_cache, needId: need.id,
+      return { status: 'proposed', kind: family, actions, attempt, cache: result.training_cache, needId: need.id, submitted,
         ...(query ? { query } : {}),
-        steps: [{ action: command, expected_after: null, point_binding: pointBinding }],
+        steps: [{ action: command, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
+          why: `${result.training_reused ? 'The visible examples match the preceding round. ' : ''}${models === 1
+            ? `One tested rule fits all ${examples} examples and places this sequence in the ${color} group.`
+            : `All ${models} tested rules that fit the ${examples} examples place this sequence in the ${color} group.`}`,
+          expected: `Submit the ${color} label. Check whether the game accepts it and shows the next sequence or completes the level.`,
+        } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -118,13 +130,17 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
         : 'labeled_submission_left_observation_unchanged' };
     },
     record(before, after, _command, _first, _second, proposal) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const completion = after.levels_completed > before.levels_completed ? {
+        resolutionCompletion: { frameIndex: null, bounds: proposal.submitted.bounds },
+        reviewEvidence: `The game accepted the ${proposal.submitted.color} label for the sequence shown at submission.`,
+      } : {};
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const prior = state?.cache.epoch === before.level_epoch ? state : null;
       state = { cache: proposal.cache, ref: prior && prior.cache.context_ref === proposal.cache.context_ref ? prior.ref : before.observation_ref,
         attempted: [...(prior?.attempted.slice(-63) ?? []), proposal.attempt],
         ...(proposal.query && before.frame_hash !== after.frame_hash
           ? { submission: { query: proposal.query, beforeRef: before.observation_ref, afterRef: after.observation_ref } } : {}) };
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
