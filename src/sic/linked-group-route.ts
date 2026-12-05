@@ -502,9 +502,9 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
         ...local.groups.flatMap(other => [other.confirmedAt, other.contactAt, other.pickupRef])]
         .filter((item): item is string => !!item && item !== ref))];
       const situation = selecting ? 'Select one anchor while preserving the other groups'
-        : pickup ? 'Bring the carrier to the piece whose colors complete part of the destination pattern'
+        : pickup ? 'Bring the linked piece to the source of colors needed by its destination'
         : supported ? 'Move an anchor along a route supported by the observed centroid'
-          : scene.patterned ? 'Test the route to the target whose color positions match the carrier'
+          : scene.patterned ? 'Test the route to the target whose color positions match the linked piece'
             : 'Test how the selected anchor changes its group centroid';
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: situation, evidence });
       if (!witness) return null;
@@ -514,15 +514,15 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const [x, y] = point, radius = (local.scene.side - 1) / 2;
       const id = linkedGroupRouteId + ':' + need.id, action = { action_ref: 'ACTION6', data: { x, y } };
-      const purpose = pickup ? 'bring the carrier to the next source of color' : 'bring the carrier toward its marked destination';
+      const purpose = pickup ? 'reach the next source of color' : 'reach the marked destination';
       const resolutionExplanation = selecting ? {
-        why: `The route needs to move this marker to ${purpose}. Select it before changing its position.`,
-        expected: 'Check that the selected marker changes and all carriers stay in place.',
+        why: `The central piece needs this marker to move so it can ${purpose}. Select the marker before changing its position.`,
+        expected: 'Check that the selected marker changes and the central pieces stay in place.',
       } : {
-        why: `${supported ? 'The carrier has followed the center of its linked markers.' : 'The carrier starts at the center of its linked markers.'} Moving this marker is the next step to ${purpose}.`,
-        expected: pickup && same(prediction, pickup.point) ? 'Check whether the carrier takes on the expected colors while keeping its other colors.'
+        why: `${supported ? 'The central piece has followed the average position of its linked markers.' : 'The central piece starts at the average position of its linked markers.'} Moving this marker is the next step to ${purpose}.`,
+        expected: pickup && same(prediction, pickup.point) ? 'Check whether the central piece takes on the expected colors and keeps its other colors.'
           : same(prediction, group.goal) ? 'Check for contact and a change at this destination while earlier contacts stay in place.'
-            : 'Check the carrier at the projected center and verify that earlier contacts stay in place.',
+            : 'Check the piece at the projected center and verify that earlier contacts stay in place.',
       };
       return {
         status: 'proposed', kind: linkedGroupRouteId, local, index, move, selecting, prediction, needId: need.id,
@@ -570,7 +570,7 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
         const witness = observedCompletionFrame(frames ?? [], bounds, frame => verifyMove(proposal, null, first, frame).contactColor !== null);
         if (witness) return { events: [], resolutionCompletion: witness, reviewEvidence: local.groups.some(item => !!item.contactAt)
           ? 'The winning animation shows the last destination change shade while the earlier contacts stay in place.'
-          : 'The winning animation shows the carrier reach its destination and the target marks change shade.' };
+          : 'The winning animation shows the central piece reach its destination and the target marks change shade.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { points, matched, contactColor, acquired } = verifyMove(proposal, after, first, second);
@@ -586,10 +586,10 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
         state = { ...local, denied: [...local.denied, deniedKey(group.anchors, move)], route: [] };
       } else state = { ...local, stopped: true };
       return { events: [], reviewEvidence: !matched ? 'The return did not match the predicted positions, colors or preserved contacts.'
-        : selecting ? 'The selected marker changed and the carriers stayed in place.'
-          : touching ? 'The carrier reached its destination and the target changed shade. The other contacts stayed in place.'
-            : acquired ? 'The carrier gained the expected colors and kept the others.'
-              : 'The carrier moved to the projected center of its linked markers.' };
+        : selecting ? 'The selected marker changed and the central pieces stayed in place.'
+          : touching ? 'The central piece reached its destination and the target changed shade. The other contacts stayed in place.'
+            : acquired ? 'The central piece gained the expected colors and kept the others.'
+              : 'The piece moved to the projected center of its linked markers.' };
     },
     state: () => ({ state, transfer }),
     restore(value: NativeRecord) {
