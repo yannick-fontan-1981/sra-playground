@@ -1,3 +1,4 @@
+import { observedCommandLabel } from './public-command-label.ts';
 import {preparedSpatialSeries,spatialStance,type SpatialStep} from './prepared-spatial-series.ts';
 import {preparedWalk,preparedStance,preparedExperimentAt} from './prepared-walking-series.ts';
 import {walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-walking-series.ts';
@@ -50,6 +51,44 @@ import {newFrontierMemory} from './experimental-frontier.ts';
 import { newProjectionMemory } from './projected-affordances.ts';
 type Offer = NativeProposal & { experiment: Experiment; walkingSeries?:BoundWalkingStep[]; spatialSeries?:SpatialStep[] };
 function preparedExplanation(experiment: Experiment) {
+  const tested = observedCommandLabel(experiment.b), preparation = observedCommandLabel(experiment.a);
+  if (tested && preparation) {
+    switch (experiment.phase) {
+      case 'control': return {
+        purpose: 'Measure what ' + tested + ' does from the starting arrangement',
+        why: 'SIC needs to see the effect of ' + tested + ' on its own before testing whether ' + preparation + ' changes that effect.',
+        expected: 'Watch which pieces or marks change when ' + tested + ' is used on its own.',
+        mode: 'measurement',
+      };
+      case 'prepare': return {
+        purpose: 'Use ' + preparation + ' to set up a comparison for ' + tested,
+        why: 'SIC has a return for ' + tested + ' on its own. It now needs a comparable board with the preparation in place.',
+        expected: 'Check that ' + preparation + ' produces a stable change before trying ' + tested + ' again.',
+        mode: 'measurement',
+      };
+      case 'probe': return {
+        purpose: 'Test ' + tested + ' after preparing the board with ' + preparation,
+        why: 'SIC can compare the same command on the starting board and after ' + preparation + '. A difference would give evidence that the preparation matters.',
+        expected: 'Watch whether the same pieces or marks respond differently from the earlier trial with ' + tested + ' alone.',
+        mode: 'measurement',
+      };
+      case 'confirmControl': return {
+        purpose: 'Repeat ' + tested + ' from the starting arrangement',
+        why: 'The earlier comparison depends on reproducing the result of ' + tested + ' on its own.',
+        expected: 'Check that the same effect appears again before comparing it with a prepared attempt.',
+      };
+      case 'confirmA': case 'reuseA': return {
+        purpose: 'Repeat the preparation with ' + preparation,
+        why: 'The next command depends on the board being in the same prepared arrangement as the earlier trial.',
+        expected: 'Check that the earlier preparation effect appears again.',
+      };
+      case 'confirmB': case 'reuseB': return {
+        purpose: 'Check the witnessed effect of ' + tested + ' after ' + preparation,
+        why: 'The preparation has been applied. The earlier trial gives SIC an effect to check in this arrangement.',
+        expected: 'Look for the change observed on the earlier prepared attempt.',
+      };
+    }
+  }
   const cursor = experiment.cursorTrial;
   if (cursor?.stage === 'select') return {
     why: 'A distinctive mark singles out one of two similar pieces. Clicking the other piece can show whether the mark follows selection.',
@@ -98,6 +137,13 @@ const cursorFindings: Readonly<Record<string, import('../logos-engine/v6-native-
   alternative_moved_selected_subject_preserving_previous_placement: { verdict: 'supported', observed: 'The alternative direction moved the selected piece and kept the earlier placement.' },
   cursor_move_blocked_try_another_direction: { verdict: 'undecided', observed: 'The board stayed the same after this direction. Try a different direction to check which piece is selected.' },
   cursor_control_unconfirmed: { verdict: 'undecided', observed: 'This return did not establish that only the clicked piece responded.' },
+};
+
+const comparisonFindings: Readonly<Record<string, import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding']>> = {
+  differential: { verdict: 'supported', observed: 'The two recorded trials showed different effects for the same command after changing the preparation.' },
+  no_differential: { verdict: 'undecided', observed: 'SIC has yet to establish a reliable difference between the two conditions.' },
+  precondition_failed: { verdict: 'refuted', observed: 'The preparation did not reproduce the arrangement required for the comparison.' },
+  control_replicated: { verdict: 'supported', observed: 'The command on its own reproduced its earlier effect.' },
 };
 
 const labels: Record<Experiment['phase'], string> = {
@@ -661,7 +707,7 @@ export function createPreparedEffects(informationPreference?:InformationPreferen
       const trial=p.walkingSeries||p.spatialSeries?preparedExperimentAt(p.experiment,index,b):p.experiment;
       const outcome = acquire(b, a, c, r, n, trial);
       const proof = m.contactFrontier?.deadlock;
-      const finding = trial.cursorTrial && outcome ? cursorFindings[outcome.result] : undefined;
+      const finding = outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined;
       return {
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [

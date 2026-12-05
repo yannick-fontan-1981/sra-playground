@@ -16,6 +16,7 @@ export interface ResolutionStep {
   readonly expected?: string;
   readonly measurement?: boolean;
   readonly evidence?: ResolutionEvidence['observations'];
+  readonly revision?: ResolutionEvidence['revision'];
   readonly alternatives?: ResolutionEvidence['alternatives'];
   readonly execution?: ResolutionEvidence['execution'];
   readonly check?: {
@@ -24,11 +25,13 @@ export interface ResolutionStep {
     readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
   };
   readonly completed?: true;
+  readonly possibleWinningCondition?: string;
   readonly returnedToStart?: true;
   readonly recovery?: string;
   readonly contactFindings?: readonly ContactFinding[];
   readonly result: string;
-  readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null };
+  readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null;
+    readonly beforeLabel?: string; readonly afterLabel?: string };
 }
 
 export interface ResolutionLevel {
@@ -192,7 +195,10 @@ function explainResult(receipt: DirectionalReturn, won: boolean): string {
   const opening = receipt.contactDiscoveries?.findings[0]?.observation;
   const check = receipt.nativeCheck, reason = check?.reason;
   const measured = check?.observed ?? opening ?? recordedExplorationOutcome(reason) ?? (reason ? checkDescriptions[reason] : undefined);
-  if (won) return [measured, 'The game recorded another completed level.'].filter(Boolean).join(' ');
+  if (won) return [measured, receipt.completionEvidence?.observation,
+    measured || receipt.completionEvidence ? 'The game recorded another completed level.'
+      : 'The game recorded another completed level after this action. The exact winning condition is still open.',
+  ].filter(Boolean).join(' ');
   if (measured) return measured;
   if (receipt.restart) return 'The command returned the board to an earlier arrangement.';
   if (reason === 'official_boundary') return 'The game returned a level or state boundary.';
@@ -233,7 +239,11 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const manipulation = receipt.manipulation?.evidence;
   const animation = opening?.evidence;
   const crop = decision?.sprites.find(sprite => sprite.after) ?? receipt.changes?.samples[0];
-  const proof = pressure?.result && receipt.pressureProof ? { label: 'Door', ...receipt.pressureProof }
+  const completion = receipt.completionEvidence;
+  const proof = completion ? { label: 'Completion animation', beforeLabel: 'Board before the winning action',
+    afterLabel: 'Animation frame ' + completion.animationFrame + ' before the score changed',
+    before: completion.before, after: completion.after }
+    : pressure?.result && receipt.pressureProof ? { label: 'Door', ...receipt.pressureProof }
     : access && receipt.accessProof ? { label: 'Foothold and landing', ...receipt.accessProof }
     : manipulation ? { label: 'Object and actor', ...manipulation }
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
@@ -245,12 +255,13 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
       ...(evidence?.mode === 'measurement' ? { measurement: true } : {}),
-      evidence: evidence?.observations, alternatives: evidence?.alternatives, execution: evidence?.execution,
+      evidence: evidence?.observations, revision: evidence?.revision, alternatives: evidence?.alternatives, execution: evidence?.execution,
       ...(opening ? { contactFindings: receipt.contactDiscoveries!.findings.slice(0, 3) } : {}),
       ...(check && (!won || result !== 'official_boundary') ? { check: {
         matched: check.matched, reason: check.reason, experimentVerdict: check.experimentVerdict,
       } } : {}),
       ...(won ? { completed: true as const } : {}),
+      ...(completion ? { possibleWinningCondition: completion.possibleCondition } : {}),
       ...(receipt.restart || result === 'crossing_restored_start' ? { returnedToStart: true as const } : {}),
       result: explanationText(pressure?.result ?? explainResult(receipt, won)),
       ...(proof ? { proof: { ...proof, action: receipt.sequence } } : {}) } };
@@ -297,7 +308,7 @@ function selectPhases(actions: readonly Landmark[]): readonly ResolutionStep[] {
     } else grouped.push(item);
   }
   const critical = grouped.filter(({ step }, index) => index === 0 || index === grouped.length - 1
-    || step.completed || step.recovery || step.returnedToStart
+    || step.completed || step.recovery || step.returnedToStart || step.revision?.action === step.action - 1
     || step.check?.matched === false || step.check?.experimentVerdict === 'refuted');
   const selected = new Set(critical);
   const ranked = grouped.filter(item => !selected.has(item)).sort((a, b) => b.priority - a.priority || a.step.action - b.step.action);
