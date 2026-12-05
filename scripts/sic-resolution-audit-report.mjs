@@ -106,7 +106,7 @@ function rate(level) {
     }
   }
   const done = rows.findLast(row => row.completed);
-  if (done && vague.test(done.result ?? '') && !(done.expected && done.why)) issue('terminalGap', done);
+  if (done && !done.completionWitness && vague.test(done.result ?? '') && !(done.expected && done.why)) issue('terminalGap', done);
 
   const objectiveClarity = row => {
     const title = row.title ?? '';

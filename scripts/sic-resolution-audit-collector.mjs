@@ -1,3 +1,4 @@
+import { measureCompletionBars } from '../src/sic/completion-evidence.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { readNativeResolution, captureDecisionSprites } from '../src/sic/native-resolution.ts';
 import { observeDirectionalReturn } from '../src/sic/directional-return.ts';
@@ -47,7 +48,8 @@ export function createResolutionAudit() {
     }
     const manipulation = detailed && rememberRoleExperiment(before, next, sequence, action.id, native, outcome);
     const gate = native?.explorationTrial?.pressure?.gate;
-    const full = { ...receipt, ...(discoveries ? { contactDiscoveries: discoveries } : {}),
+    const completionEvidence = measureCompletionBars(before.frame, next.frames, publicAction.completed);
+    const full = { ...receipt, completionEvidence, ...(discoveries ? { contactDiscoveries: discoveries } : {}),
       explorationTrial: native?.explorationTrial, explorationStep: native?.nextIndex ?? undefined,
       ...(outcome ? { nativeCheck: outcome } : {}),
       ...(manipulation ? { manipulation } : {}),
@@ -79,8 +81,9 @@ export function createResolutionAudit() {
       title: capped(phase?.title, 220), why: capped(phase?.rationale), result: capped(phase?.result),
       expected: capped(phase?.expected), evidence: phase?.evidence?.length ?? 0,
       experimentVerdict: outcome?.experimentVerdict ?? null,
+      changedPlanAfter: phase?.revision?.action ?? null, completionWitness: !!completionEvidence,
       displayedAlternatives: phase?.alternatives?.length ?? 0,
-      measured: !!outcome?.observed || !!receipt.translation || !!receipt.stationary,
+      measured: !!outcome?.observed || !!receipt.translation || !!receipt.stationary || !!completionEvidence,
       proof: !!phase?.proof, detailed };
     const rows = actions.get(before.level) ?? [];
     rows.push(row);
