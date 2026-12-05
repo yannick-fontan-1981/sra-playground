@@ -48,8 +48,16 @@ const boardPosition = ([x, y]: readonly number[]) => `(${x}, ${y})`;
 function explainPairStep(local: State, path: readonly Move[], index: number, supported: boolean) {
   const move = path[index]!;
   const selected = move.position.selected, destination = move.position.pieces[selected]!;
-  if (move.click) return { why: `The next part of the route requires moving the piece at ${boardPosition(destination)}. Select it first.`,
-    expected: 'Check whether its center mark changes to show selection while both pieces stay in place.' };
+  if (move.click) {
+    const next = path[index + 1];
+    const recipient = next?.contact === undefined ? undefined : move.position.pieces[next.contact];
+    const landing = next && !next.click ? next.position.pieces[selected] : undefined;
+    const purpose = recipient ? `The next planned contact uses this piece to move the one at ${boardPosition(recipient)}.`
+      : landing && !eq(landing, destination) ? `The selected route needs this piece to take the next step to ${boardPosition(landing)}.`
+        : 'The observed center mark lets SIC test which piece will receive the next movement.';
+    return { why: `Select the piece at ${boardPosition(destination)}. ${purpose}`,
+      expected: 'Check whether its center mark changes to show selection while both pieces stay in place.' };
+  }
   if (move.contact !== undefined) return {
     why: supported ? 'An earlier contact moved the other piece across the separator. Use that contact again to bring it toward its opening.'
       : 'The other piece has a target across the separator. Test whether approaching it from this side sends it across.',
