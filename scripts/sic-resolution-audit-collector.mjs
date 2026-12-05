@@ -126,7 +126,7 @@ export function createResolutionAudit() {
       const timelineByAction = new Map(visible?.timeline.map(item => [item.action, item]));
       for (const row of rows) {
         const step = timelineByAction.get(row.sequence);
-        if (step?.completed && step.proof?.label === 'Completion animation') {
+        if (step?.completed && (step.proof?.label === 'Completion animation' || step.proof?.label === 'Submitted arrangement')) {
           row.completionWitness = true;
           row.completionFrame = step.proof.afterLabel ?? null;
           row.proof = true;
