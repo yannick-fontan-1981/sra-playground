@@ -49,7 +49,7 @@ import { freshCapabilities } from './derive-capabilities.ts';
 import { newSpatialMemory } from './spatial-access.ts';
 import {newFrontierMemory} from './experimental-frontier.ts';
 import { newProjectionMemory } from './projected-affordances.ts';
-import { observeSharedTrialCompletion } from './observed-shared-relations.ts';
+import { observeSharedTrialCompletion, observeSharedTrialReturn } from './observed-shared-relations.ts';
 import type { RouteCompletionReview } from './observed-route-intervention.ts';
 type Offer = NativeProposal & { experiment: Experiment; walkingSeries?:BoundWalkingStep[]; spatialSeries?:SpatialStep[] };
 function contactGoalExplanation(experiment: Experiment, index: number) {
@@ -105,6 +105,21 @@ function preparedExplanation(experiment: Experiment) {
         why: 'The preparation has been applied. The earlier trial gives SIC an effect to check in this arrangement.',
         expected: 'Look for the change observed on the earlier prepared attempt.',
       };
+    }
+  }
+  const local = experiment.localCapacity;
+  if (local) {
+    const first = observedCommandLabel(local.a) ?? 'the preparation command';
+    const second = observedCommandLabel(local.b) ?? 'the comparison command';
+    switch (local.stage) {
+      case 'control': return { why: `SIC first needs a return for ${second} without the local change produced by ${first}. This gives the later test a baseline.`,
+        expected: 'Compare the addressed region before and after this command while the preparation is absent.', mode: 'measurement' };
+      case 'prepare': return { why: `The comparison command has a baseline. Applying ${first} can reproduce the earlier preparation at the current site.`,
+        expected: 'Check that the prepared region takes on the measured state before using the comparison command.' };
+      case 'test': return { why: `The local preparation is in place. Repeating ${second} now tests whether it changes the response at the other site.`,
+        expected: 'Look for the change at the second site and compare it with the return measured without preparation.', mode: 'measurement' };
+      case 'use': return { why: 'The first two local changes occurred in the measured order. A third command can test whether the same preparation supports the next effect here.',
+        expected: 'Check whether the third site shows the response seen in the earlier use of this preparation.' };
     }
   }
   const cursor = experiment.cursorTrial;
@@ -750,9 +765,11 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const route = trial.contactProject?.project;
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
       const completion = reached ?? (a.levels_completed > b.levels_completed ? observeSharedTrialCompletion(b, c, r, frames) : undefined);
+      const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
-          + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') } : {}),
+          + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
+          : relationReturn ? { reviewEvidence: relationReturn } : {}),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
