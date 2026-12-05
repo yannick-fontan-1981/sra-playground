@@ -81,6 +81,8 @@ for (const varied of [false, true]) test('native acquired opening preparation ex
     assert.equal(proposal.actions.length, 6);
     assert.equal(proposal.route.at(-1).toggle, true);
     assert.ok(proposal.route.slice(0, -1).every((leg: any) => !leg.toggle));
+    assert.match(proposal.steps[0].resolutionExplanation.why, /wall|blocked/);
+    assert.match(proposal.steps.at(-1).resolutionExplanation.expected, /selected wall opens/);
     const revision = reply.ticket.decisionRevision, refs: string[] = [];
     const prefix = fixture.opening.slice(1);
     for (const [index, step] of prefix.entries()) {
@@ -104,6 +106,8 @@ for (const varied of [false, true]) test('native acquired opening preparation ex
     const seals = (reply.snapshot.trace as any[]).filter(event => event.kind === 'sealed_prefix' && event.family === route.id && event.revision === revision);
     assert.equal(seals.length, 1);
     assert.equal(seals[0].acquired_actions, 6);
+    assert.match(seals[0].recorded_returns.at(-1).effect, /wall to an open square/);
+    assert.equal(seals[0].recorded_returns.at(-1).animation.frameIndex, 0);
     const final = route.state!().state;
     assert.equal(final.count, 7);
     assert.equal(final.opening, proposal.choice.target);
