@@ -47,6 +47,8 @@ test('recalibrate the ordered values of a complete catalogue after its palette c
   assert.ok(probe);
   assert.equal(probe.sicSituationCard?.strategy, 'test_visible_factor_cycle');
   assert.deepEqual(probe.choice.expected, [3, 11]);
+  assert.equal(probe.choice.nearestCards, 2);
+  assert.match(probe.steps![0]!.resolutionExplanation!.why!, /2 unvisited cards need only one click/);
 
   const second = board(probe.choice.expected, [initial]);
   const after = await observe(second, 2);
@@ -55,4 +57,5 @@ test('recalibrate the ordered values of a complete catalogue after its palette c
   const next = await coverage.propose(after, second, [], 19);
   assert.ok(next);
   assert.deepEqual(next.choice.expected, [3, 12]);
+  assert.equal(next.choice.nearestCards, 1);
 });
