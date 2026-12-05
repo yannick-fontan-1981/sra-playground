@@ -32,7 +32,8 @@ type LinearProposal = NativeProposal & { local: State; current: BranchState; exp
   attempt: string; launch: boolean; needId: string };
 type StackedState = { epoch: number; layout: StackedBranchLayout; positions: NativePoint[]; placements: NativePoint[];
   focused: number; controls: Record<string, NativePoint>; evidence: string[]; stopped: boolean };
-type StackedProposal = NativeProposal & { stackedPlan: StackedState; needId: string; launch: boolean };
+type BranchArrangement = readonly [positions: readonly NativePoint[], focused: number];
+type StackedProposal = NativeProposal & { stackedPlan: StackedState; current: BranchArrangement; needId: string; launch: boolean };
 type DirectedCalibration = Parameters<typeof measureDirectedBranchLayout>[1];
 type DirectedState = { epoch: number; layout: DirectedBranchLayout; positions: number[]; placements: number[];
   focused: number; controls: Record<string, NativePoint>; evidence: string[]; stopped: boolean; calibration?: DirectedCalibration };
@@ -46,6 +47,18 @@ const bounds = { maximumIdentityAssignments: 2048, maximumPlacements: 8192, yiel
 const plain = (action_ref: string): NativeCommand => ({ action_ref, data: {} });
 const gridSquare = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const boardPoint = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
+
+function describeBranchReturn([positions, focused]: BranchArrangement, [next, nextFocus]: BranchArrangement,
+  place: (point: NativePoint) => string) {
+  const moved = positions.flatMap((point, index) => equal(point, next[index]) ? [] : [index]);
+  if (!moved.length && focused === nextFocus) return 'The tracked pieces and the highlight stayed in place.';
+  const selected = focused === nextFocus ? '' : ` The highlight switched to the piece at ${place(next[nextFocus]!)}.`;
+  if (!moved.length) return `The tracked pieces stayed in place.${selected}`;
+  const index = moved[0]!;
+  const movement = `The piece at ${place(positions[index]!)} moved to ${place(next[index]!)}.`;
+  const others = moved.length > 1 ? ` ${moved.length} tracked pieces moved in total.` : ' The other tracked pieces stayed in place.';
+  return `${movement}${others}${selected}`;
+}
 
 function launchExplanation(receivers: number) {
   return { why: `The projected branches now reach all ${receivers} receiving openings. Release the flow to test that arrangement.`,
@@ -261,7 +274,7 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
         : `Check this bar at ${gridSquare(next[plannedFocus]!)} and compare the other bars with their previous positions.`,
     };
     return { status: 'proposed', kind: verifyBranchAlignmentId, actions, needId: need.id,
-      stackedPlan: { ...local, positions: next, focused: plannedFocus }, launch: launching,
+      stackedPlan: { ...local, positions: next, focused: plannedFocus }, current: [positions, focused], launch: launching,
       steps: [{ action, expected_after: null, resolutionExplanation: { ...description, evidence }, ...(binding ? { point_binding: binding } : {}) }],
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -464,16 +477,23 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
           && verifyDirectedBranches(second, local.layout, move.positions, move.focused);
         directed = { ...local, ...(matched ? move : {}), stopped: !matched,
           evidence: [...new Set([...local.evidence.slice(-5), after.observation_ref])] };
-        return { events: [] };
+        if (proposal.launch || before.level_epoch !== after.level_epoch) return { events: [] };
+        if (!matched) return { events: [], reviewEvidence: 'The expected piece positions and highlight could not be confirmed.' };
+        const gridPoint = (position: number): NativePoint => [position % local.layout.width, Math.floor(position / local.layout.width)];
+        return { events: [], reviewEvidence: describeBranchReturn([local.positions.map(gridPoint), local.focused],
+          [move.positions.map(gridPoint), move.focused], gridSquare) };
       }
       if (isStacked(proposal)) {
         const { layout, positions, focused } = proposal.stackedPlan;
         const completion = won && proposal.launch ? reviewBranchFill(before, after, first, second, frames ?? [],
           layout.targets.map(x => ({ box: stackedBranchBox(layout, [x, layout.terminal], 1), direction: [0, 1] }))) : undefined;
-        if (before.level_epoch === after.level_epoch) stacked = { ...proposal.stackedPlan,
-          evidence: [...proposal.stackedPlan.evidence.slice(-5), after.observation_ref],
-          stopped: proposal.launch || !verifyStackedBranchLayout(second, layout, positions, focused) };
-        return { events: [], ...completion };
+        if (before.level_epoch !== after.level_epoch) return { events: [], ...completion };
+        const matched = !proposal.launch && verifyStackedBranchLayout(second, layout, positions, focused);
+        stacked = { ...proposal.stackedPlan,
+          evidence: [...proposal.stackedPlan.evidence.slice(-5), after.observation_ref], stopped: !matched };
+        if (proposal.launch) return { events: [], ...completion };
+        return { events: [], reviewEvidence: matched ? describeBranchReturn(proposal.current, [positions, focused], gridSquare)
+          : 'The expected piece positions and highlight could not be confirmed.', ...completion };
       }
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const current = proposal.approach[index - 1] ?? proposal.current;
@@ -494,10 +514,12 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       } catch (error) {
         if (!(error instanceof BranchRoutingIncomplete)) throw error;
       }
+      const reviewEvidence = next && !proposal.launch ? describeBranchReturn(current, next, boardPoint) +
+        (expected && !equal(next, expected) ? ' The return differs from the projected movement or selection.' : '') : undefined;
       if (local.recalledEvidence && controls[issued.action_ref] && expected && !equal(next, expected)) {
         state = { ...local, controls: {}, positions: next?.[0] ?? current[0], recalledEvidence: null, controlEvidence: {},
           tried: [], evidence: [after.observation_ref], stopped: !next };
-        return { events: [], ...completion };
+        return { events: [], reviewEvidence, ...completion };
       }
       const controlEvidence = { ...local.controlEvidence };
       if (next && issued.action_ref !== 'ACTION6') {
@@ -514,7 +536,7 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       const attempt = index === 0 ? proposal.attempt : JSON.stringify([current, issued]);
       state = { ...local, controls, controlEvidence, positions: next?.[0] ?? current[0], stopped: !next || proposal.launch,
         tried: [...local.tried, attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [], ...completion };
+      return { events: [], reviewEvidence, ...completion };
     },
     state: () => ({ state, confirmed, stacked, ...(directed ? { directed } : {}) }),
     restore(value: NativeRecord) {
