@@ -45,6 +45,14 @@ const where = ([x, y]: NativePoint) => `(${x}, ${y})`;
 function explainPairedStep(scene: Scene, memory: Memory, route: Route, index: number) {
   const step = route.steps[index]!, switching = route.switchTest;
   const count = (n: number) => `${n} ${n === 1 ? 'move' : 'moves'}`;
+  const candidate = switching && `the tile at ${where(switching)}, whose border matches the status bar`;
+  if (switching && same(step.point, switching)) {
+    const approach = step.crossing ? ` This crossing would exit at ${where(step.crossing.to.point)} and land on the marked tile.` : '';
+    return {
+      why: `The current pairing gives no route through the remaining passages. The nearest reachable place to test a change is ${candidate}.${approach}`,
+      expected: 'Check which openings become partners after contact and which visits remain marked.',
+    };
+  }
   if (step.crossing) {
     const { from, to, pair } = step.crossing;
     const visited = memory.rewrite ? pair.frames.every(frame => memory.rewrite!.visited.includes(key(frame.point)))
@@ -55,14 +63,11 @@ function explainPairedStep(scene: Scene, memory: Memory, route: Route, index: nu
       expected: `Look for the moving square at the planned landing ${where(step.point)} and check whether the passage indicators change.`,
     };
   }
-  if (switching && same(step.point, switching)) return {
-    why: 'The search found no route through the remaining passages with the current pairing. This is the closest reachable switch still untested with these connections.',
-    expected: 'Check which openings become partners after the switch and which visits remain marked.',
-  };
   const upcoming = nextPlanMilestone(route.steps, index, item => !!item.crossing || !!switching && same(item.point, switching));
   const crossing = upcoming?.step.crossing;
-  const why = upcoming && crossing ? `The visible floor gives a route to the opening at ${where(crossing.from.point)}, with the crossing in ${count(upcoming.moves)}.`
-    : switching ? `The nearest untested switch can be reached in ${count(route.steps.length - index)}. Testing it can reveal a different way through the passages.`
+  const via = crossing ? ` via the opening at ${where(crossing.from.point)}` : '';
+  const why = switching ? `The nearest untested candidate is ${candidate}. It is ${count(route.steps.length - index)} away${via}. Contact may change which passages connect.`
+    : upcoming && crossing ? `The visible floor gives a route to the opening at ${where(crossing.from.point)}, with the crossing in ${count(upcoming.moves)}.`
       : same(step.point, scene.goal.point) ? 'The confirmed visits allow a final move into the marked exit.'
         : `The confirmed visits leave a route of ${count(route.steps.length - index)} to the exit while keeping the current connections.`;
   return { why, expected: same(step.point, scene.goal.point) ? 'Check whether the square occupies the exit and the game advances.'
@@ -398,9 +403,11 @@ function observedStep(proposal: Proposal, index: number, first: NativeRows, seco
       groups.set(mark, [...(groups.get(mark) ?? []), key(frame.point)]);
     }
     const links = [...groups.values()];
-    const rewired = links.length > 0 && links.every(link => link.length <= 2)
-      && links.filter(link => link.length === 2).map(link => link.sort().join('/')).sort().join(';') !== topology(pairs);
-    return { landed, moved: landed && matched, markers: matched && expected > 0, rewired, altered };
+    const valid = links.length > 0 && links.every(link => link.length <= 2);
+    const pairedKeys = valid ? links.filter(link => link.length === 2).map(link => link.sort().join('/')).sort() : [];
+    const rewired = valid && pairedKeys.join(';') !== topology(pairs);
+    const newPair = rewired ? pairedKeys.find(link => !pairs.some(pair => pair.key === link)) : undefined;
+    return { landed, moved: landed && matched, markers: matched && expected > 0, rewired, altered, newPair };
   }
   if (!proposal.scene.neutral || !crossing) return { landed, moved: landed, markers: changed.length > 0 };
   const repeated = proposal.memory.traversed.includes(crossing.pair.key);
@@ -412,7 +419,11 @@ function observedStep(proposal: Proposal, index: number, first: NativeRows, seco
 function explainPairedReturn(step: Step, start: NativePoint, observed: ReturnType<typeof observedStep>) {
   const destination = where(step.point);
   if (!observed.landed) return `No square matching the moving piece appeared at the expected position ${destination}.`;
-  if (observed.rewired && observed.moved) return `The square reached the switch at ${destination}. The openings now share different pairing marks.`;
+  if (observed.rewired && observed.moved) {
+    const matchedOpenings = observed.newPair?.split('/').map(point => `(${point.replace(',', ', ')})`).join(' and ');
+    return `The square reached the switch at ${destination}. ${matchedOpenings
+      ? `The openings at ${matchedOpenings} now share the same mark.` : 'The marks now give a different pairing of openings.'}`;
+  }
   if (!step.crossing) return `The moving square reached ${destination} from ${where(start)} along the visible floor.`;
   const landing = `A matching square appeared at ${destination}, beyond the opening at ${where(step.crossing.to.point)}.`;
   if (!observed.moved) return `${landing} The expected visit indicators were not confirmed.`;
