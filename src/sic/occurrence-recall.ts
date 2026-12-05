@@ -142,9 +142,13 @@ function occurrenceFinding(proposal: Proposal, learned: State) {
   if (!local.context) return 'Clicking the only visible figure advances the opening board.';
   if (scene.occurrences.length < 2) return undefined;
   const rejected = predictions.find(({ key, candidates }) => !local.rules[key]?.contradicted
-    && learned.rules[key]?.contradicted && (candidates.length === 1 || (local.rules[key]?.supports.length ?? 0) > 0));
-  if (rejected) return `This click counts against matching ${correspondence(rejected.key)}. That rule ${rejected.candidates.length === 1
-    ? 'picked a different figure' : 'excluded this figure'}.`;
+    && learned.rules[key]?.contradicted && (candidates.length === 1 || (local.rules[key]?.supports.length ?? 0) > 0
+      || key.endsWith(':chosen:false')));
+  if (rejected) {
+    const conflict = rejected.candidates.length === 0 ? 'found no matching figure on this board'
+      : rejected.candidates.length === 1 ? 'picked a different figure' : 'excluded this figure';
+    return `This click counts against matching ${correspondence(rejected.key)}. That rule ${conflict}.`;
+  }
   const previous = occurrenceEvidence(local), next = occurrenceEvidence(learned);
   const gained = predictions.find(({ key, minimum, orientedKey, scaledFrom }) => !orientedKey && !scaledFrom
     && !previous.established(key, minimum) && next.established(key, minimum));
