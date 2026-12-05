@@ -11,6 +11,7 @@ import { firstSceneChange, observedCompletionFrame } from './completion-evidence
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { confirmedPressureControl, measurePressureField, planPressureRoute, pressureCellBox, pressureOpen,
   readPressureResponse, verifyPressureFrame, type PressureState, type PressureStep } from './pressure-coupled-route.ts';
 import { measurePressureStop, planPressureWithStop, verifyPressureStop, type MovableStop } from './pressure-movable-stop.ts';
@@ -36,6 +37,8 @@ const isPressure = (proposal: Proposal): proposal is PressureProposal => Object.
 const displayBox = ([t, l, b, r]: CoupledPairBox): NativeBox => [l, t, r, b];
 const keys = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'];
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const pairPosition = ([top, left]: CoupledPairBox) => `column ${left + 1}, row ${top + 1}`;
+const pressurePosition = (width: number, cell: number) => `column ${cell % width + 1}, row ${Math.floor(cell / width) + 1}`;
 
 function inBox([t, l, b, r]: CoupledPairBox, y: number, x: number): boolean {
   return t <= y && y <= b && l <= x && x <= r;
@@ -72,8 +75,8 @@ function describeCoupledProbe(rows: NativeRows, previous: CoupledPair): string {
   const match = pairs.length === 1 ? matchCoupledPair(previous, pairs[0]!) : null;
   if (!match) return 'The return did not give a unique correspondence for both pieces.';
   return match.deltas.map(([dy, dx], index) => dx || dy
-    ? `Piece ${index + 1} moved (Δx ${dx}, Δy ${dy} pixels).`
-    : `Piece ${index + 1} stayed in place.`).join(' ');
+    ? `The piece at ${pairPosition(previous.boxes[index]!)} moved to ${pairPosition(match.boxes[index]!)}.`
+    : `The piece at ${pairPosition(previous.boxes[index]!)} stayed in place.`).join(' ');
 }
 
 function explainPairedMove(route: NonNullable<Candidate['route']>, pair: CoupledPair, index: number) {
@@ -82,11 +85,29 @@ function explainPairedMove(route: NonNullable<Candidate['route']>, pair: Coupled
     expected: 'Compare the position of both pieces after the command.' };
   const gap = (boxes: CoupledPairBox[]) => Math.abs(boxes[0]![0] - boxes[1]![0]) + Math.abs(boxes[0]![1] - boxes[1]![1]);
   const prior = gap(previous), next = gap(planned), moves = route.actions.length - index;
-  const along = next < prior ? 'This command brings the two pieces closer using their measured displacements.'
-    : 'This command repositions the two pieces for a later approach on the measured route.';
-  return { why: `${along} The plan has ${moves} ${moves === 1 ? 'move' : 'moves'} left.`,
+  const finish = route.expected.at(-1)?.[0];
+  const held = planned.findIndex((box, member) => same(box, previous[member]));
+  const along = next === 0 ? `This command projects both pieces onto the same place at ${pairPosition(planned[0]!)}.`
+    : held >= 0 ? `The model leaves the piece at ${pairPosition(previous[held]!)} in place while the other reaches ${pairPosition(planned[1 - held]!)}.`
+      : next < prior ? 'The measured responses predict that both pieces will move closer.'
+        : 'The measured responses predict a repositioning that enables a later approach.';
+  return { why: `${along}${finish ? ` The route leads to ${pairPosition(finish)} in ${moves} ${moves === 1 ? 'move' : 'moves'} from here.` : ''}`,
     expected: next === 0 ? 'Check whether the two pieces reach the same place.'
-      : 'Check the two returned positions against the projected landing squares.' };
+      : `Check for one piece at ${pairPosition(planned[0]!)} and the other at ${pairPosition(planned[1]!)}.` };
+}
+
+function explainPairProbe(local: State, input: string, available: readonly string[]) {
+  const untested = available.filter(command => !local.samples.some(sample => sample.input === command));
+  const remaining = untested.map(observedCommandLabel).filter(Boolean).join(', ');
+  const prior = local.samples.at(-1);
+  const priorInput = prior && observedCommandLabel(prior.input);
+  const response = prior && priorInput ? ` The last tested direction, ${priorInput}, moved ${Number(prior.first.some(Boolean)) + Number(prior.second.some(Boolean))} of the two pieces.` : '';
+  return {
+    why: `The two pieces at ${pairPosition(local.pair.boxes[0]!)} and ${pairPosition(local.pair.boxes[1]!)} have the same appearance.${response} ${untested.length === 1
+      ? `${observedCommandLabel(input)} is the last direction without a recorded comparison.`
+      : `SIC tests the remaining directions in order (${remaining}) to see how each moves the pair.`}`,
+    expected: 'Check whether each piece moves, how far it moves and whether it follows the other in the same direction.',
+  };
 }
 
 function observeCoupledContact(before: NativeRows, frames: readonly NativeRows[], pair: CoupledPair) {
@@ -271,22 +292,30 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = 'coupled-pressure:' + need.id;
     const explainPressure = (index: number) => {
       const step = steps[index], previous = steps[index - 1]?.positions ?? positions;
-      const hasHolder = step && field.relations.some(relation => previous.some((cell, member) =>
-        cell === step.positions[member] && relation.plates.includes(cell)));
-      if (probe || !step) return { why: 'This direction is still untested with the two pieces in these positions.',
-        expected: 'Compare the movement of both pieces and any passage that changes.' };
+      const cell = (position: number) => pressurePosition(field.width, position);
+      if (probe || !step) return { why: `This direction has no return with the pieces at ${cell(previous[0])} and ${cell(previous[1])}.`,
+        expected: 'Check which piece moves and whether reaching or leaving a marked surface changes a passage.' };
       if (stopStep) return { why: stopStep.command === 'ACTION6' ? (stopStep.pose.selected
         ? 'The route needs to reposition the separate stop while leaving the two pieces in place.'
         : 'The stop is in its planned spot. Select the pair again so its next direction can use that stop.')
         : held !== undefined ? 'The relocated stop holds one piece in place so the same direction can move the other.'
           : 'The stop must move before the two pieces can use the planned passage.',
         expected: 'Compare the returned stop and piece positions with the planned configuration.' };
+      const crossing = step.gateCrossings[0];
+      const changed = step.changes[0];
+      const holder = previous.find((site, member) => site === step.positions[member] && field.relations.some(relation => relation.plates.includes(site)));
+      const positionsAfter = `Check for the two pieces at ${cell(step.positions[0])} and ${cell(step.positions[1])}.`;
+      const rule = changed === undefined ? undefined : field.relations[changed];
+      const plate = rule && [...previous, ...step.positions].find(site => rule.plates.includes(site));
+      const intendedOpen = changed !== undefined && pressureOpen(field, step.positions)[changed];
+      const crossingCell = crossing === undefined ? undefined : step.positions.find((site, member) =>
+        field.gateOf[site] === crossing && previous[member] !== site);
       return {
-        why: step.gateCrossings.length ? 'This move uses the predicted opening to get one piece across the passage.'
-          : step.changes.length ? 'One piece reaches or leaves a marked surface. Its position is predicted to change the matching passage.'
-            : hasHolder ? 'Keeping one piece on the marked surface lets the other advance without closing the passage.'
-              : 'The measured response to this direction moves the pair to the next positions on the route to meet.',
-        expected: 'Check both projected positions and whether the connected passages stay open or change as predicted.',
+        why: crossingCell !== undefined ? `One piece can use the predicted opening at ${cell(crossingCell)} on the route toward the other.`
+          : plate !== undefined ? `This move ${intendedOpen ? 'places a piece on' : 'takes a piece off'} the mark at ${cell(plate)}. The matching passage is predicted to ${intendedOpen ? 'open' : 'close'}.`
+            : holder !== undefined ? `Keeping a piece on the mark at ${cell(holder)} holds the passage open while the other advances.`
+              : `The measured response moves the pair through these cells on the route to meet. The plan still has ${steps.length - index} scheduled ${steps.length - index === 1 ? 'move' : 'moves'}.`,
+        expected: `${positionsAfter}${rule ? ` Check whether the passage at ${cell(rule.gates[0]!)} ${intendedOpen ? 'opens' : 'closes'}.` : ''}`,
       };
     };
     return { status: 'proposed', kind: verifyCoupledRouteId, actions, pressure: local, pressureSteps: steps, needId: need.id,
@@ -447,8 +476,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         steps: actions.map((action, index) => ({ action, expected_after: candidate.route?.expected[index] ?? null,
           resolutionExplanation: candidate.route
             ? explainPairedMove(candidate.route, local.pair, index)
-            : { why: 'The two pieces have matching appearances. Testing an unmeasured direction can reveal whether the same command moves them both.',
-              expected: 'Compare the individual displacement of each piece before inferring a shared control.' } })),
+            : explainPairProbe(local, candidate.input, available) })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -526,14 +554,27 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         const local = index > 0 && pressure?.epoch === before.level_epoch ? pressure : proposal.pressure;
         if (visible) {
           const { field } = local, expected = proposal.pressureSteps[index];
-          const prior = proposal.pressureSteps[index - 1]?.positions ?? local.positions;
           const stop = proposal.pressureStop, stopStep = stop?.remaining[0];
+          const prior = stop?.pose.positions ?? proposal.pressureSteps[index - 1]?.positions ?? local.positions;
           if (expected && expected.positions[0] === expected.positions[1] && prior[0] !== prior[1]) {
             const bounds = encloseReturnRegions(pressureCellBox(field, expected.positions[0]), prior.map(cell => pressureCellBox(field, cell)));
             const witness = observedCompletionFrame(frames, bounds, frame => visible.has(frame) && (stop && stopStep
               ? !!verifyPressureStop(frame, field, stop, stopStep.pose) : verifyPressureFrame(frame, field, expected.positions)));
             if (witness) return { events: [], resolutionCompletion: witness,
               reviewEvidence: 'The winning animation shows one shape at the projected meeting square.' };
+          }
+          if (expected && (stop ? verifyPressureStop(first, field, stop, stop.pose) : verifyPressureFrame(first, field, prior))) {
+            const cell = (position: number) => pressurePosition(field.width, position);
+            const holder = prior.find(position => field.relations.some(relation => relation.plates.includes(position)));
+            const gateVisible = field.relations.find(relation => holder !== undefined && relation.plates.includes(holder))?.gates
+              .some(gate => !prior.includes(gate) && gate !== stop?.pose.cell);
+            const plate = holder === undefined ? '' : `Before this command, one piece was on the mark at ${cell(holder)}${gateVisible ? ' and its passage was visibly open' : ''}.`;
+            const held = stopStep?.heldMember;
+            const barrier = stop && held !== undefined ? `The plan used the object at ${cell(stop.pose.cell)} to hold the piece at ${cell(prior[held]!)} in place.` : '';
+            const forecast = expected.positions[0] === expected.positions[1] ? `The two pieces were expected to meet at ${cell(expected.positions[0])}.`
+              : `SIC expected the pieces at ${cell(expected.positions[0])} and ${cell(expected.positions[1])} as the next positions on the route.`;
+            return { events: [], reviewEvidence: [plate, barrier, forecast,
+              'The board transition leaves the final positions unverified.'].filter(Boolean).join(' ') };
           }
           return { events: [] };
         }
@@ -555,10 +596,19 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
           tested: [...new Set([...local.tested, ...(!step ? [JSON.stringify([command.action_ref, local.positions])] : [])])],
           opened: [...new Set([...local.opened, ...opened])], closed: [...new Set([...local.closed, ...closed])],
           stopped: !expected && !seen };
-        return { events: [], ...(opened.length || closed.length ? {
-          reviewEvidence: opened.length ? 'A matching passage opened when a member reached its plate.'
-            : 'The matching passage closed when the last member left its plate.',
-        } : {}) };
+        const describePassages = (relations: readonly number[], effect: 'opened' | 'closed') => relations.map(relation => {
+          const gate = local.field.relations[relation]!.gates[0]!;
+          return `The passage at ${pressurePosition(local.field.width, gate)} ${effect} when ${effect === 'opened' ? 'a piece reached' : 'the last piece left'} its matching mark.`;
+        });
+        const changes = [...describePassages(opened, 'opened'), ...describePassages(closed, 'closed')];
+        if (changes.length) return { events: [], reviewEvidence: changes.join(' ') };
+        if (expected || seen) {
+          const moved = positions.flatMap((cell, member) => cell === local.positions[member] ? []
+            : [`A piece moved from ${pressurePosition(local.field.width, local.positions[member]!)} to ${pressurePosition(local.field.width, cell)}.`]);
+          return { events: [], reviewEvidence: moved.length ? `${moved.join(' ')} The passages stayed as they were.`
+            : 'Both pieces stayed in place and the passages stayed as they were.' };
+        }
+        return { events: [] };
       }
       if (proposal.auxiliary && visible) {
         const { field, focusPaint, initialLeftFirst, steps, epoch, evidence, position } = proposal.auxiliary;

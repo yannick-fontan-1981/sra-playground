@@ -11,7 +11,7 @@ import { createPreparedEffects } from '../src/sic/test-prepared-effects.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createSicPivotCargo } from '../src/sic/pivot-cargo.ts';
 import { acceptPreviewCarry, carryPreviewBindings, checkWitnessedPreview, newPreviewLearning,
-  observePreviewBindings, offerWitnessedPreview, visualLayout } from '../src/sic/witnessed-preview-transfer.ts';
+  observePreviewBindings, observeWinningPreviewArrival, offerWitnessedPreview, visualLayout } from '../src/sic/witnessed-preview-transfer.ts';
 
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-preview-transfer-public.json.gz', import.meta.url))).toString());
 
@@ -161,6 +161,21 @@ test('an absent interface or ambiguous actor leaves the inherited fact open with
       assert.ok(Object.keys(sample.family.state!().previewLearning.bindings).length);
     }
   }
+});
+
+test('a winning preview can show the predicted shape during the old board animation', async () => {
+  const variant = variants[0]!, sample = await acquire(variant, 'winning-preview');
+  const { current, currentRows } = sample;
+  const learning = acceptPreviewCarry(carryPreviewBindings(sample.family.state!().previewLearning,
+    sample.after, current), current);
+  const offer = offerWitnessedPreview(learning, current, visualLayout(current, currentRows), new Set(current.available_action_refs));
+  assert.ok(offer);
+  const arrived = raster(variant, variant.target, null, false);
+  const nextBoard = currentRows.map(row => row.map(() => 8));
+  const after = await sample.observe(nextBoard, 3, 4);
+  const evidence = observeWinningPreviewArrival(offer, current, after, currentRows, nextBoard, [currentRows, arrived, nextBoard]);
+  assert.deepEqual(evidence, { frameIndex: 1, bounds: [5, 8, 20, 12] });
+  assert.equal(observeWinningPreviewArrival(offer, current, after, currentRows, nextBoard, [currentRows, nextBoard, arrived]), undefined);
 });
 
 test('an unchanged command refutes duplicate bindings of the same identified interface without erasing another learned role', async () => {

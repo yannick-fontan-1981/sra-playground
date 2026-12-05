@@ -1,6 +1,9 @@
+import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { same, diff, type XY } from './access-terrain.ts';
 import { poseRole } from './occupancy-programs.ts';
+import { firstSceneChange, observedPatternArrival } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 
 import {
   rememberMotion,
@@ -122,7 +125,7 @@ export function visualLayout(o: NativeObservation, rows: NativeRows): VisualLayo
   views.set(o, result);
   return result;
 }
-const covers = (b: Body, p: XY) =>
+const covers = (b: Pick<Body, 'box'>, p: XY) =>
   p[0] >= 2 * b.box[0]! && p[0] <= 2 * b.box[2]! && p[1] >= 2 * b.box[1]! && p[1] <= 2 * b.box[3]!;
 const member = (g: Body[], p: XY) => g.some((b) => same(b.at, p));
 const scope = (o: NativeObservation) => o.observation_ref.split(':epoch:')[0]!;
@@ -513,6 +516,32 @@ export function measureWitnessedArrival(
         : 'contradicted';
   return { forecast: x, status, actual: subject?.at ?? null, actualBox: subject?.box ?? null };
 }
+
+export function observeWinningPreviewArrival(x: ReadOffer, before: NativeObservation, after: NativeObservation,
+  rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[]) {
+  if (x.before !== before.observation_ref) return undefined;
+  const bodies = before.entities.filter(entity => poseRole(entity) === x.actor);
+  const center = ({ bbox: [l, t, r, b] }: typeof bodies[number]): XY => [l + r, t + b];
+  const origins = bodies.filter(entity => same(center(entity), x.from));
+  const peers = bodies.filter(entity => x.peers.some(site => same(center(entity), site)));
+  if (origins.length !== 1 || peers.length !== x.peers.length || bodies.length !== peers.length + 1) return undefined;
+  const origin = origins[0]!;
+  const visible = new Set(publicCompletionFrames(before, after, returned, frames));
+  const boundary = firstSceneChange(rows, frames);
+  for (let index = 0; index < (boundary < 0 ? frames.length : boundary); index++) {
+    const frame = frames[index]!;
+    if (!visible.has(frame) || peers.some(peer => peer.mask.some(([dx, dy]) =>
+      frame[peer.bbox[1] + dy]?.[peer.bbox[0] + dx] !== peer.palette_value))) continue;
+    const targets = geometricComponents(frame).filter(part => part.color === origin.palette_value
+      && part.area === origin.mask.length && covers({ box: part.bbox }, x.indicated));
+    if (targets.length !== 1) continue;
+    const arrival = observedPatternArrival(rows, [frame], { source: origin.bbox,
+      destination: targets[0]!.bbox, mask: origin.mask, ink: origin.palette_value });
+    if (arrival) return { ...arrival, frameIndex: index };
+  }
+  return undefined;
+}
+
 export function checkWitnessedPreview(
   learned: PreviewLearning,
   x: ReadOffer,

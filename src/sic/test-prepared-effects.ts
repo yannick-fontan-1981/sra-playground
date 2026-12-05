@@ -7,7 +7,7 @@ import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts
 import {rememberRelayControl} from './relay-control.ts';
 import { proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
 import { coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
-import {acceptPreviewCarry,carryPreviewBindings,newPreviewLearning,observePreviewBindings,visualLayout} from './witnessed-preview-transfer.ts';
+import {acceptPreviewCarry,carryPreviewBindings,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,visualLayout} from './witnessed-preview-transfer.ts';
 import {repeatedFrameCommand} from './inverse-frame-experiment.ts';
 import {offerCursorTrial,newCursorMemory,measuredReturnSelection} from './marked-cursor-selection.ts';
 import {observeLandmarks,observeLandmarkAccess,proposeLandmark,refreshedSelection} from './paired-landmark-placement.ts';
@@ -87,6 +87,7 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
   };
 }
 const pointLabel = (point: readonly number[]) => '(' + point.join(', ') + ')';
+const previewPosition = ([x, y]: readonly [number, number]) => `column ${x / 2 + 1}, row ${y / 2 + 1}`;
 
 function preparedExplanation(experiment: Experiment) {
   const tested = observedCommandLabel(experiment.b), preparation = observedCommandLabel(experiment.a);
@@ -251,13 +252,14 @@ function preparedExplanation(experiment: Experiment) {
   }
   if (experiment.witnessedPreview && tested) {
     const preview = experiment.witnessedPreview;
-    const site = `(${preview.indicated.join(', ')})`;
+    const site = previewPosition(preview.indicated);
     const context = preview.basis === 'observed_in_previous_level' ? 'in an earlier level' : 'earlier in this level';
     const action = addressedCommandLabel(preview.command) ?? tested;
     return {
       purpose: `Test whether ${action} reaches the indicated site`,
-      why: `The same kind of marker predicted an arrival ${context}. It now points to ${site}, and ${action} is the command that produced the earlier arrival.`,
-      expected: `Check whether the same piece reaches ${site} while the other matching pieces keep their positions.`,
+      why: `The same kind of marker predicted an arrival ${context}. This marker points to ${site}. ${action} produced the earlier arrival and can test whether the marker still works here.`,
+      expected: `Check whether the piece at ${previewPosition(preview.from)} covers ${site} while the matching pieces stay in place.`,
+      evidence: [preview.witness.after],
     };
   }
   if (experiment.configurationTrial) return {
@@ -300,6 +302,15 @@ function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v
     if (indicator.status === 'realized') return { verdict: 'supported', observed: `The piece arrived at the indicated position ${site}.` };
     if (indicator.actual) return { verdict: 'refuted', observed: `The piece was at ${pointLabel(indicator.actual)} after this command. The indicated arrival was ${site}.` };
     return { verdict: 'undecided', observed: 'SIC could not locate the piece in this return, so the indicated arrival remains unverified.' };
+  }
+  const preview = outcome.witnessedPreview;
+  if (preview && preview.status !== 'inapplicable') {
+    const site = previewPosition(preview.forecast.indicated);
+    if (preview.status === 'realized') return { verdict: 'supported',
+      observed: `The predicted piece moved and covered the indicated position at ${site}. The matching pieces kept their positions.` };
+    if (preview.actual) return { verdict: 'refuted',
+      observed: `The tracked piece was at ${previewPosition(preview.actual)} after the command. The marker at ${site} did not predict a new arrival for it.` };
+    return { verdict: 'undecided', observed: `SIC could not match the tracked piece in this return. Its arrival at ${site} remains open.` };
   }
   const territory = outcome.territorial;
   if (territory && !territory.won) {
@@ -926,15 +937,22 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const finding = localFinding ?? measuredFinding ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
       const route = trial.contactProject?.project;
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
+      const preview = a.levels_completed > b.levels_completed && trial.witnessedPreview?.command === observedCommandKey(c)
+        ? trial.witnessedPreview : undefined;
+      const previewProof = preview && observeWinningPreviewArrival(preview, b, a, r, n, frames);
       const completion = reached ?? (a.levels_completed > b.levels_completed
         ? observeSharedTrialCompletion(b, c, r, frames) ?? (trial.phase === 'verifyMarkedCursor' ? observeMatchedReceivers(r, frames) : undefined)
           ?? reviewPreparedContact(trial, b, a, c, r, n, frames, m.previewLearning?.terminal ?? [])
+          ?? (preview && previewProof ? { resolutionCompletion: previewProof,
+            reviewEvidence: `The animation shows the tracked piece move onto the indicated position at ${previewPosition(preview.indicated)}.` } : undefined)
         : undefined);
       const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
+      const previewReturn = preview && `SIC projected that the piece at ${previewPosition(preview.from)} would reach the marker at ${previewPosition(preview.indicated)}. The board transition leaves that arrival unverified.`;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
-          : relationReturn || localFinding || measuredFinding ? { reviewEvidence: relationReturn ?? localFinding?.observed ?? measuredFinding?.observed } : {}),
+          : relationReturn || localFinding || measuredFinding || previewReturn
+            ? { reviewEvidence: relationReturn ?? localFinding?.observed ?? measuredFinding?.observed ?? previewReturn } : {}),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
