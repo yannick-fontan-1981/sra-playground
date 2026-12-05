@@ -2574,7 +2574,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       showField(row, 'Observed', phase.result);
       if (phase.possibleWinningCondition) showField(row, 'Possible winning condition', phase.possibleWinningCondition);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
-      else if (phase.check?.matched === false || phase.check?.experimentVerdict === 'refuted') row.dataset.sicResolutionStatus = 'contradicted';
+      else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {
+        row.dataset.sicResolutionStatus = 'contradicted';
+      }
       const verdict = phase.completed ? 'Game confirmed level completion.'
         : phase.returnedToStart ? 'The attempted route returned to the start.'
         : phase.check?.experimentVerdict === 'supported' ? 'This test supports the proposed effect here.'
