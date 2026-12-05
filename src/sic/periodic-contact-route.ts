@@ -281,8 +281,12 @@ function carriersAt(route: PeriodicContactRoute, rows: NativeRows, pose: Periodi
 }
 
 export function matchesPeriodicContact(route: PeriodicContactRoute, rows: NativeRows) {
-  return carriersAt(route, rows, route.pose) && payloadsAt(route, rows, route.pose) && route.sources.every((source, i) =>
+  return matchesPeriodicPlacements(route, rows, route.pose) && route.sources.every((source, i) =>
     readSplit(rows, source, periodicContactBox(route, route.pose.sources[i]!, source.size)) === route.splits[i]);
+}
+
+export function matchesPeriodicPlacements(route: PeriodicContactRoute, rows: NativeRows, pose: PeriodicPose) {
+  return carriersAt(route, rows, pose) && payloadsAt(route, rows, pose);
 }
 
 export function projectPeriodicSnapshot(route: PeriodicContactRoute, move: PeriodicContactMove): PeriodicContactRoute {

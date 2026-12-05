@@ -1,14 +1,15 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { blockedRouteStep, rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { emptySurfaceMemory, measureSurface, observedPassageContinuation, observedSurfacePassage, planSurfacePrefix, preferredPassageContext, rememberSurface, rememberSurfaceStep,
+import { emptySurfaceMemory, measureSurface, observedPassageContinuation, observedSurfacePassage, planSurfaceRoute, preferredPassageContext, rememberSurface, rememberSurfaceStep,
   sameSurfaceAddress, surfaceDirections, surfacePoint, surfaceStepCurrent,
-  type SurfaceMemory, type SurfacePassageEvidence, type SurfacePlan, type SurfaceRoles, type SurfaceView } from './observed-surfaces.ts';
+  type SurfaceMemory, type SurfacePassageEvidence, type SurfacePlan, type SurfaceRoles, type SurfaceRoute, type SurfaceView } from './observed-surfaces.ts';
 
 export const switchedSurfaceId = 'sic_switched_surface';
 export const learnSwitchedSurfaceId = 'sic_follow_observed_surface_change';
@@ -149,6 +150,47 @@ function calibrateSurface(model: Model, rows: NativeRows): SurfaceRoles | null {
 }
 
 const sprite = ([x, y]: NativePoint): NativeBox => [x + 1, y + 1, x + 2, y + 2];
+const boardPosition = ([x, y]: NativePoint) => `(${x}, ${y})`;
+const squarePosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+
+function explainSurfaceStep(route: SurfaceRoute, step: SurfacePlan, index: number) {
+  const prospect = route.probe && squarePosition(route.probe.focus.cell);
+  const reason = route.goal ? prospect
+    ? `A passage at ${prospect} has a matching opening on another surface. That possible link gives a route to the destination.`
+    : `The mapped cells and passages give a route to the destination in ${route.length} ${route.length === 1 ? 'move' : 'moves'}.`
+    : route.preferred ? 'Earlier passages with this approach left a way onward. The route leads to an untested opening with the same kind of approach.'
+      : 'The mapped passages leave the destination disconnected. Explore the next reachable passage.';
+  const progress = index === 0 ? reason : `Continue the planned ${route.goal ? 'route to the destination' : 'approach to the untested passage'}.`;
+  if (!step.expected) return {
+    why: `${progress} Test the opening at ${squarePosition(step.focus.cell)}.`,
+    expected: 'Check whether the controlled piece arrives on a different surface and what is reachable from there.',
+  };
+  const target = squarePosition(step.expected.cell);
+  return step.kind === 'linked' ? {
+    why: `${progress} This opening is linked to a previously observed surface.`,
+    expected: `The controlled piece should cross and appear at ${target} on that surface.`,
+  } : { why: progress, expected: `The controlled piece should reach ${target} on the current surface.` };
+}
+
+function explainInitialStep(scene: Scene, step: Step, index: number) {
+  const destination = scene.peer?.point ?? scene.model.peer.point;
+  if (scene.peer && equal(step.at, destination)) return {
+    why: 'The visible destination marker is one square away. Test whether reaching its square completes the level.',
+    expected: `Look for the controlled piece at the marker's board position ${boardPosition(destination)} and check the score.`,
+  };
+  if (scene.model.gates.some(gate => equal(gate, step.at))) return {
+    why: scene.peer ? 'Of the adjacent openings, this one is nearest to the visible destination marker.'
+      : distance(step.at, destination) === scene.model.pitch
+        ? 'The destination marker was last seen near this opening. Test whether crossing here brings it back into view.'
+        : 'The opening is reachable from the current square. Test where it leads.',
+    expected: 'Compare the surface and the position of the controlled piece after entering the opening.',
+  };
+  if (!step.floor) return { why: 'The next stretch of the route is uncertain. Test whether this adjacent square can be entered.',
+    expected: `Check whether the controlled piece reaches board position ${boardPosition(step.at)}.` };
+  return { why: index > 0 ? 'Continue toward the opening near the last observed position of the destination marker.'
+    : 'Follow the visible surface toward an opening near the last observed destination marker.',
+  expected: `The controlled piece should reach board position ${boardPosition(step.at)}.` };
+}
 
 export function createSicSwitchedSurface(family = switchedSurfaceId, transferObservedSurface = false): NativeFamily<Proposal> {
   const learns = family === learnSwitchedSurfaceId;
@@ -227,7 +269,8 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
           const scope = ref.split(':epoch:', 1)[0]!;
           const cases = passageEvidence.filter(item => item.refs.every(value => value.split(':epoch:', 1)[0] === scope));
           const preference = preferredPassageContext(cases);
-          const walk = planSurfacePrefix(memory, view.address, remaining, maximumCommittedActions, preference), plan = walk[0];
+          const route = planSurfaceRoute(memory, view.address, remaining, maximumCommittedActions, preference);
+          const walk = route.steps, plan = walk[0];
           if (plan) {
             const local = { epoch: observation.level_epoch, memory, refs: prior?.refs ?? refs };
             const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs,
@@ -250,7 +293,8 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
             const id = `mapped-surface:${need.id}`;
             return { status: 'proposed', kind: family, actions, transfer: { view, plan, walk, local, roles }, needId: need.id,
               binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-              steps: actions.map((action, index) => ({ action, expected_after: walk[index]!.expected })),
+              steps: actions.map((action, index) => ({ action, expected_after: walk[index]!.expected,
+                resolutionExplanation: explainSurfaceStep(route, walk[index]!, index) })),
               sicSituationCard: { strategy, need: 'Reach the destination across the observed surfaces', situation, agenda: navigation.entries, mode,
                 triggerCard: navigation.card, evidence, actor: sprite(surfacePoint(roles, view.address.cell)),
                 focus: view.surface.goal ? sprite(surfacePoint(roles, view.surface.goal)) : null, landing: sprite(surfacePoint(roles, plan.focus.cell)) },
@@ -304,7 +348,8 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
         status: 'proposed', kind: family, scene, step, needId: need.id,
         ...(walk.length > 1 ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.at ?? step.at })),
+        steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.at ?? step.at,
+          resolutionExplanation: explainInitialStep(scene, walk[index] ?? step, index) })),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Reach the target through the available surface', situation, evidence, agenda: navigation?.entries ?? [],
@@ -336,29 +381,46 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'alternate_surface_step_bound' : 'alternate_surface_context_changed' };
     },
-    after(proposal, index, before, after, _first, second) {
+    after(proposal, index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (proposal.transfer) {
-        const { walk, roles } = proposal.transfer, plan = walk[index]!, previous = measureSurface(_first, roles), next = measureSurface(second, roles);
+        const { walk, roles } = proposal.transfer, plan = walk[index]!, previous = measureSurface(first, roles), next = measureSurface(second, roles);
         const crossed = !!previous && !!next && next.address.floor !== previous.address.floor;
         const matched = !!next && (plan.expected ? sameSurfaceAddress(plan.expected, next.address)
           : crossed && equal(next.address.cell, plan.focus.cell));
-        return { matched, seal_prefix: !matched || plan.expected === null || index + 1 >= proposal.actions.length, reason: crossed
+        const observed = next && previous ? crossed
+          ? `The opening led to a different surface. The controlled piece appeared at ${squarePosition(next.address.cell)}.`
+            + (next.surface.goal ? ' The destination marker is visible there.' : '')
+          : sameSurfaceAddress(previous.address, next.address) ? 'The controlled piece stayed on the same square and surface.'
+            : `The controlled piece reached ${squarePosition(next.address.cell)} on the same surface.` : undefined;
+        return { matched, ...(observed ? { observed } : {}), seal_prefix: !matched || plan.expected === null || index + 1 >= proposal.actions.length, reason: crossed
           ? 'passage_and_arrival_surface_observed' : matched ? 'observed_surface_step' : 'record_surface_prediction_difference' };
       }
       const next = sceneFor(second, proposal.scene.model, before.level_epoch);
       const step = proposal.walk?.[index] ?? proposal.step;
       const matched = !!next && equal(next.actor.point, step.at);
-      return { matched, seal_prefix: !matched || next?.context !== proposal.scene.context || index + 1 >= proposal.actions.length,
+      const observed = next ? `The controlled piece is at board position ${boardPosition(next.actor.point)}.`
+        + (next.context !== proposal.scene.context ? ` The destination marker ${next.peer ? 'came back into view' : 'left view'}.` : '') : undefined;
+      return { matched, ...(observed ? { observed } : {}), seal_prefix: !matched || next?.context !== proposal.scene.context || index + 1 >= proposal.actions.length,
         reason: !matched ? 'surface_refused_predicted_step'
         : next?.context !== proposal.scene.context ? 'piece_moved_and_surface_changed' : 'piece_at_predicted_tile' };
     },
-    record(before, after, _action, first, second, proposal, index) {
+    record(before, after, _action, first, second, proposal, index, frames = []) {
       if (proposal.transfer) {
         if (after.levels_completed > before.levels_completed && witness) {
           witness = { ...witness, epoch: after.level_epoch, score: after.levels_completed,
             refs: [...(mapped?.epoch === before.level_epoch ? mapped.refs : proposal.transfer.local.refs).slice(-4), after.observation_ref] };
+          const { roles, local, walk } = proposal.transfer, expected = walk[index]?.expected;
+          const target = expected && local.memory.floors[expected.floor]?.goal;
+          if (expected && target && equal(expected.cell, target)) {
+            const resolutionCompletion = observedCompletionFrame(frames, [0, 0, first[0]!.length - 1, first.length - 1], frame => {
+              const view = measureSurface(frame, roles);
+              return !!view && sameSurfaceAddress(view.address, expected);
+            });
+            if (resolutionCompletion) return { events: [], resolutionCompletion,
+              reviewEvidence: `The winning animation shows the controlled piece on the destination square at ${squarePosition(target)} on the surface where the marker was observed.` };
+          }
           return { events: [] };
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
@@ -368,7 +430,7 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
         if (view && next) mapped = { epoch: local.epoch,
           memory: rememberSurfaceStep(rememberSurface(prior.memory, view), view, next, walk[index]!),
           refs: [...prior.refs.slice(-6), before.observation_ref, after.observation_ref] };
-        return { events: [], ...(view && next && next.address.floor !== view.address.floor ? { reviewEvidence: 'A passage changed the visible surface' } : {}) };
+        return { events: [] };
       }
       const step = proposal.walk?.[index] ?? proposal.step;
       const scene = index > 0 ? sceneFor(first, model ?? proposal.scene.model, before.level_epoch) ?? proposal.scene : proposal.scene;
@@ -383,12 +445,22 @@ export function createSicSwitchedSurface(family = switchedSurfaceId, transferObs
           rememberCrossing(before, after, first, second, scene);
         }
       }
-      if (!sameLevel) return { events: [] };
-      const local = scene.model;
-      const blocked = !!next && equal(next.actor.point, scene.actor.point) && next.context === scene.context;
-      const entry = scene.peer && next && !next.peer ? { gate: next.actor.point, outside: scene.actor.point } : local.entry;
-      model = { ...local, count: local.count + 1, refs: [...local.refs.slice(-5), after.observation_ref],
-        entry, blocked: blocked ? rememberRouteRefusal(local.blocked, scene.actor.point, step.direction[0], after.observation_ref, scene.context) : local.blocked };
+      if (sameLevel) {
+        const local = scene.model;
+        const blocked = !!next && equal(next.actor.point, scene.actor.point) && next.context === scene.context;
+        const entry = scene.peer && next && !next.peer ? { gate: next.actor.point, outside: scene.actor.point } : local.entry;
+        model = { ...local, count: local.count + 1, refs: [...local.refs.slice(-5), after.observation_ref],
+          entry, blocked: blocked ? rememberRouteRefusal(local.blocked, scene.actor.point, step.direction[0], after.observation_ref, scene.context) : local.blocked };
+      }
+      if (after.levels_completed > before.levels_completed && scene.peer && equal(step.at, scene.peer.point)) {
+        const target = scene.peer.point;
+        const resolutionCompletion = observedCompletionFrame(frames, [0, 0, first[0]!.length - 1, first.length - 1], frame => {
+          const closing = sceneFor(frame, scene.model, before.level_epoch);
+          return !!closing && !closing.peer && equal(closing.actor.point, target);
+        });
+        if (resolutionCompletion) return { events: [], resolutionCompletion,
+          reviewEvidence: `The winning animation shows the controlled piece taking the visible marker's place at ${boardPosition(target)}.` };
+      }
       return { events: [] };
     },
     state: () => ({ model, ascertained, witness, mapped, passageEvidence }),
