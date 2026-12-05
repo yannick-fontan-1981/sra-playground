@@ -39,6 +39,7 @@ const contains = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => l <= x && x <
 const valueAt = (rows: NativeRows, [x, y]: NativePoint) => rows[y]?.[x];
 const location = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const countLabel = (n: number, singular: string, plural = `${singular}s`) => `${n} ${n === 1 ? singular : plural}`;
+const confirmed = (observed: string) => ({ events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported' as const, observed } });
 
 function explainRecording(choice: RecordingChoice, measuringShift: boolean, pulseProbe: boolean) {
   const { recording, destination, expected } = choice, tick = recording.path.length;
@@ -73,21 +74,21 @@ function recordingReturn(choice: RecordingChoice, observed: Recording, before: N
   if (choice.intent === 'commit') {
     const saved = observed.paths.at(-1)!;
     const effects = saved.preparations?.length ?? Number(!!saved.prepared);
-    return { events: [], reviewEvidence: `The carrier returned to the start. The recorded route has ${countLabel(saved.path.length - 1, 'move')}${effects ? ` and ${countLabel(effects, 'timed displacement')}` : ''}. There are now ${countLabel(observed.paths.length, 'recorded route')}.` };
+    return confirmed(`The carrier returned to the start. The recorded route has ${countLabel(saved.path.length - 1, 'move')}${effects ? ` and ${countLabel(effects, 'timed displacement')}` : ''}. There are now ${countLabel(observed.paths.length, 'recorded route')}.`);
   }
   const pulse = recordingPulseEvidence(choice, before, after, frames);
-  if (pulse) return { events: [], resolutionAnimation: pulse,
-    reviewEvidence: choice.entry ? `The recorded signal appeared during entry and the carrier reached ${location(choice.expected)} in the linked frame.`
-      : 'The contact produced a brief change between the two linked frames. The measured pixels returned to their earlier colors when the board settled.' };
+  if (pulse) return { ...confirmed(choice.entry ? `The recorded signal appeared during entry and the carrier reached ${location(choice.expected)} in the linked frame.`
+    : 'The contact produced a brief change between the two linked frames. The measured pixels returned to their earlier colors when the board settled.'),
+    resolutionAnimation: pulse };
   const prepared = (observed.preparation?.event && !previous.preparation?.event ? observed.preparation.event : null)
     ?? (observed.lanePreparation?.event && !previous.lanePreparation?.event ? observed.lanePreparation.event : null)
     ?? observed.preparations?.find((item, index) => item.event && !previous.preparations?.[index]?.event)?.event;
-  if (prepared) return { events: [], reviewEvidence: `The obstruction shifted on step ${prepared.tick}. Its original footprint opened, and the shift changed ${countLabel(prepared.changes.length, 'pixel')}.` };
-  if (observed.pending.length) return { events: [], reviewEvidence: `Contact changed ${countLabel(observed.pending.length, 'pixel')} in the distant passage. This effect can now be recorded with the route.` };
+  if (prepared) return confirmed(`The obstruction shifted on step ${prepared.tick}. Its original footprint opened, and the shift changed ${countLabel(prepared.changes.length, 'pixel')}.`);
+  if (observed.pending.length) return confirmed(`Contact changed ${countLabel(observed.pending.length, 'pixel')} in the distant passage. This effect can now be recorded with the route.`);
   const retained = (observed.preparation?.event?.retained && !previous.preparation?.event?.retained)
     || observed.preparations?.some((item, index) => item.event?.retained && !previous.preparations?.[index]?.event?.retained);
   const landing = `The active carrier reached ${location(choice.expected)}.`;
-  if (retained) return { events: [], reviewEvidence: `${landing} The distant segment stayed displaced after the carrier left its contact.` };
+  if (retained) return confirmed(`${landing} The distant segment stayed displaced after the carrier left its contact.`);
   return { events: [], reviewEvidence: `${landing}${previous.paths.length ? ` The replay carrier positions and passage changes matched the recordings at step ${previous.path.length}.` : ''}` };
 }
 
@@ -462,6 +463,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         evidence: [...local.evidence.slice(-5), after.observation_ref] };
       if (!position) { state = next; return completion ?? { events: [] }; }
       let reviewEvidence = equal(position, from) ? `The carrier stayed at ${location(from)}.` : `The carrier moved to ${location(position)}.`;
+      let contactVerified = false;
       if (intention === 'replay') {
         next.replay = command.action_ref;
         next.stopped = !equal(position, scene.body.start) || equal(position, from);
@@ -492,20 +494,23 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
               return a !== undefined && b !== undefined && a !== b ? [{ pixel, before: a, after: b }] : [];
             });
             next.stopped = !next.entered.length;
-            if (next.entered.length) reviewEvidence += ` Contact changed ${countLabel(next.entered.length, 'pixel')} in the distant obstruction.`;
+            contactVerified = next.entered.length > 0;
+            if (contactVerified) reviewEvidence += ` Contact changed ${countLabel(next.entered.length, 'pixel')} in the distant obstruction.`;
           } else if (local.entered.length && equal(from, node.position) && !local.restored) {
             next.restored = local.entered.every(change => valueAt(second, change.pixel) === change.before);
             next.stopped = !next.restored;
+            contactVerified = next.restored;
             if (next.restored) reviewEvidence += ' After departure, the distant obstruction returned to its earlier appearance.';
           } else if (local.restored && equal(position, node.position)) {
             next.reversible = local.entered.every(change => valueAt(second, change.pixel) === change.after);
             next.stopped = !next.reversible;
+            contactVerified = next.reversible;
             if (next.reversible) reviewEvidence += ' Returning to the contact reproduced the earlier change in the distant obstruction.';
           }
         }
       }
       state = next;
-      return completion ?? { events: [], reviewEvidence };
+      return completion ?? (contactVerified ? confirmed(reviewEvidence) : { events: [], reviewEvidence });
     },
     state: () => ({ state, ...(recording ? { recording } : {}) }),
     restore(value: NativeRecord) {
