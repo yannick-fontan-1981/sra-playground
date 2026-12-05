@@ -13,7 +13,7 @@ import { localTraceEffect } from '../logos-engine/v6-trace-field-access.ts';
 import { constructTraceField } from '../logos-engine/v6-trace-field-mechanics.ts';
 import { measureTraceField, traceFieldCenter } from '../logos-engine/v6-trace-field-observation.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeObservation, NativePoint, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { assessCompartmentInteraction, measureCompartments, selectCompartmentInteraction, type CompartmentAcquisition } from './compartment-growth.ts';
+import { assessCompartmentInteraction, explainCompartmentExperiment, measureCompartments, selectCompartmentInteraction, type CompartmentAcquisition } from './compartment-growth.ts';
 import { observeRecalledCapture, projectRecalledCapture, type CaptureRecollection } from './observed-capture-transfer.ts';
 import { observeRecalledSwitch, projectRecalledSwitch, type DisplayAcquisition } from './display-coupling.ts';
 import { observeMarkerStep, projectMarkerStep } from './marker-coverage.ts';
@@ -303,8 +303,12 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         const label = choice.phase === 'feed' ? 'Open the gate between the feeding group and its resources'
           : choice.phase === 'grow' ? 'Advance growth while keeping the larger reference isolated'
             : 'Open the gate to the reference once both sprites have compatible sizes';
+        const purpose = choice.phase === 'connect'
+          ? 'The size comparison supports testing an encounter. The selected passage can connect the two pieces’ compartments.'
+          : 'The selected passage can let the smaller pieces reach their resources while the larger reference stays isolated.';
         return { command: click(choice.gate.point), box: pointBox(choice.gate.point), goal: choice.threshold.box,
           objective: 'grow_before_connecting_to_larger_sprite', label, evidence: [...new Set([...model.evidence, ...evidence])],
+          explanation: explainCompartmentExperiment(choice, purpose),
           recurring: 'Use the measured effects of feeding, growth and opening gates',
           ...(!prior && compartment.calibration?.layout.rooms.length !== layout.rooms.length
             ? { novelty: 'The current gate network has a different number of compartments' } : {}),
@@ -491,8 +495,11 @@ export async function assessFallbackProjection(projection: FallbackProjection, f
     return { matched: result.matched, memory: state({ kind: 'display', local: result.local }) };
   }
   if (check.kind === 'compartment') {
-    const matched = !!assessCompartmentInteraction(check.plan, first, second);
-    return { matched, memory: state({ kind: 'compartment', layout: check.plan.local.layout }, !matched) };
+    const effect = assessCompartmentInteraction(check.plan, first, second);
+    const observed = effect === 'gate_opened_and_observed_resource_consumed'
+      ? 'The passage opened and the number of visible resources decreased.'
+      : effect === 'growth_observed_after_remote_gate_opening' ? 'The remote passage opened and the growing piece increased in size.' : undefined;
+    return { matched: !!effect, observed, memory: state({ kind: 'compartment', layout: check.plan.local.layout }, !effect) };
   }
   if (check.kind === 'capture') {
     const result = await observeRecalledCapture(check.projection, second, after);
