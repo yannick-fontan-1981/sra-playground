@@ -8,7 +8,7 @@ import { V6AgentService } from '../src/runtime/v6-agent-service.ts';
 import type { V6PublicObservation, V6Ticket } from '../src/runtime/v6-agent-protocol.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createSicVerifyContactOrder } from '../src/sic/ordered-contact.ts';
-import { readCrossedPiercing } from '../src/sic/crossed-piercing.ts';
+import { crossedReferenceProgress, readCrossedPiercing, type CrossedPiercingLayout } from '../src/sic/crossed-piercing.ts';
 import { observeSupportSelection, supportSelectionAt, type ObservedSupportSelection } from '../src/sic/observed-support-selection.ts';
 import type { NativeFamily } from '../src/logos-engine/v6-native-types.ts';
 import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
@@ -21,6 +21,16 @@ type Return = { action: { id: number; data?: { x: number; y: number } }; before:
 const fixture: { training: Return[]; selection: Return[] } = JSON.parse(gunzipSync(await readFile(
   new URL('./fixtures/sic-crossed-selection-public.json.gz', import.meta.url))).toString());
 const source = JSON.parse(await readFile(new URL('../reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6/morphology_policy/strategy.drm', import.meta.url), 'utf8'));
+
+test('matching the horizontal order does not establish the vertical order', () => {
+  const layout: CrossedPiercingLayout = { origin: [0, 0], stride: 6, width: 4, height: 4, floor: 0, materials: [1, 2], obstacles: [],
+    shafts: [{ axis: 0, targets: [1, 2], select: [2, 26], links: [] }, { axis: 1, targets: [2, 1], select: [2, 32], links: [] }] };
+  const heads = [{ line: 1, reach: 3 }, { line: 2, reach: 3 }];
+  const cubes = [{ at: 5, type: 1 }, { at: 7, type: 2 }, { at: 10, type: 1 }, { at: 14, type: 2 }];
+  assert.deepEqual(crossedReferenceProgress(layout, { heads, cubes }), [{ matched: 2, total: 2 }, { matched: 0, total: 2 }]);
+  const ordered = [...cubes.slice(0, 2), { at: 10, type: 2 }, { at: 14, type: 1 }];
+  assert.deepEqual(crossedReferenceProgress(layout, { heads, cubes: ordered }), [{ matched: 2, total: 2 }, { matched: 2, total: 2 }]);
+});
 
 // These are real public returns, not a copy of the planner's predictions.
 // The second interface changes the ring masks, origin, palette and

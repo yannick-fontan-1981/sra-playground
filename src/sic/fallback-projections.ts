@@ -5,7 +5,7 @@ import { observeRecalledInstruction, projectRecalledInstruction, type SymbolAcqu
 import { observeRecalledPrefixes, projectRecalledPrefixes, type SymbolPrefixAcquisition } from './parallel-symbol-prefixes.ts';
 import { chooseObservedProgram, verifyObservedProgram, type ProgramChoice, type ProgramWitness } from './observed-program-continuation.ts';
 import { checkRecalledCatalogue, observeRecalledCatalogueCompletion, projectRecalledCatalogue, type CatalogueAcquisition } from './visible-configuration-coverage.ts';
-import { observeRecalledRelation, projectRecalledRelation, type RelationsAcquisition } from './observed-shared-relations.ts';
+import { observeRecalledRelation, projectRecalledRelation, sharedRelationCompletion, type RelationsAcquisition } from './observed-shared-relations.ts';
 import { observeRecalledNavigation, projectRecalledNavigation, type NavigationAcquisition } from './navigate-revealed-grid.ts';
 import { observeRecalledRelay, projectRecalledRelay, type RelayAcquisition } from './observed-relay-route.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -115,6 +115,10 @@ type ProjectionReceipt = { matched: boolean | null; memory?: FallbackProjectionM
 export function observeFallbackCompletion({ check }: FallbackProjection, before: NativeRows, frames: readonly NativeRows[]) {
   if (check.kind === 'catalogue') return observeRecalledCatalogueCompletion(check.projection, frames);
   if (check.kind === 'channel') return observeChannelCompletion(before, frames, check.memory.plan.layout, check.tile);
+  if (check.kind === 'relations') {
+    const proof = sharedRelationCompletion(check.projection, frames);
+    if (proof) return { events: [], ...proof };
+  }
   return undefined;
 }
 
@@ -214,7 +218,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
     const projection = projectRecalledRelation(relations, prior?.local, observation, rows, remaining);
     if (projection) return { command: click(projection.control.point), box: projection.control.switchBox, goal: projection.target,
       objective: 'settle_pieces_by_changing_shared_relations', label: 'Adjust the shared relation and check which pieces move',
-      evidence: projection.evidence, recurring: 'Reuse measured coupled motion between rooms',
+      evidence: projection.evidence, explanation: projection.explanation, recurring: 'Reuse measured coupled motion between rooms',
       ...(projection.novelty ? { novelty: 'Recompute the shared relations for a different number of rooms' } : {}),
       check: { kind: 'relations', projection } };
   }
@@ -471,7 +475,7 @@ export async function assessFallbackProjection(projection: FallbackProjection, f
   }
   if (check.kind === 'relations') {
     const result = observeRecalledRelation(check.projection, after, second);
-    return { matched: result.matched, memory: state({ kind: 'relations', local: result.local }, !result.matched) };
+    return { matched: result.matched, observed: result.observed, memory: state({ kind: 'relations', local: result.local }, !result.matched) };
   }
   if (check.kind === 'relay') {
     const { projection, witness } = check;
