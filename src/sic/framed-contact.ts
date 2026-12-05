@@ -68,7 +68,7 @@ const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 function explainCycleChoice(step: CycleStep | CompositeCycleStep | GlyphRouteStep | GlyphWorkshopStep,
   landing: NativePoint, index: number, known: { rotation: boolean; shape: boolean; color: boolean }) {
   const target = position(step.target);
-  const route = index ? `The route began with a reserve for ${moves(step.units)} and has ${moves(Math.max(1, step.distance - index))} left.`
+  const route = index ? `The planned route has ${moves(Math.max(1, step.distance - index))} left from here. The starting reserve covered ${moves(step.units)}.`
     : `The route takes ${moves(step.distance)} from here. The reserve currently covers ${moves(step.units)}.`;
   const goal = {
     track_stations: 'The positions of the moving stations are needed to plan a timed contact.',
