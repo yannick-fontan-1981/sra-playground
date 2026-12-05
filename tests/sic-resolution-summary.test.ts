@@ -78,6 +78,22 @@ test('a visible no-change result mentions the command list when it was also chec
   assert.equal(step?.proof, undefined);
 });
 
+test('an action that triggers game over keeps that outcome alongside the recovery', () => {
+  const before = [[0, 1], [0, 1]];
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 4, completed: false });
+  history.capture(observeDirectionalReturn({ sessionId: 'trial', sequence: 1, command: 4, fromLevel: 1, toLevel: 1 },
+    before, before, true, undefined, { before: { availableActionIds: [4], state: 'NOT_FINISHED' },
+      after: { availableActionIds: [], frames: [before], state: 'GAME_OVER' } }), null);
+  history.recordRecovery('trial', 1, 1, 'reset', 'sic_observed_game_over');
+  const step = history.within('trial')[0]?.phases[0];
+  assert.equal(step?.result, 'The game reported game over after this action.');
+  assert.match(step?.recovery ?? '', /reset/i);
+  assert.equal(step?.proof, undefined);
+  history.recordEffects('trial', [{ level: 1, action: 1, effect: 'The moving shape entered the occupied square.' }]);
+  assert.match(history.within('trial')[0]?.timeline[0]?.result ?? '', /game reported game over.*entered the occupied square/);
+});
+
 test('summary records a real score increase and reports incomplete explanation coverage', () => {
   const history = new ResolutionHistory();
   for (let sequence = 1; sequence <= 105; sequence++) {
@@ -181,15 +197,23 @@ test('a completion can compare the settled group to the cleared field in the sam
   const sessionId = 'trial', action = 3;
   const history = new ResolutionHistory();
   history.observe({ sessionId, level: 1, sequence: action, command: 2, completed: true });
+  const reviewEvidence = [
+    'The selected control released the group from the upper shelf after the pieces reached the same row.',
+    'The first animation frame shows the group together and the second shows the three marked cells clear.',
+    'The game recorded completion after the group cleared these cells.',
+    'The remaining pieces stayed in their original positions throughout the two observed frames.',
+  ].join(' ');
+  assert.ok(reviewEvidence.length > 320);
   const sealedReturn = {
     action, before: 'trial:epoch:1:revision:3:frame:prepared', after: 'trial:epoch:2:revision:4:frame:next',
-    effect: 'The group settled and three cells cleared.',
+    effect: reviewEvidence,
     completion: { frameIndex: 1, beforeFrameIndex: 0, effectOnly: true, bounds: [0, 0, 2, 0] },
   };
   const project = (entry: typeof sealedReturn) => readRecordedResolutionReturns({ sessionId, sequence: action, trace: [{
     kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [entry],
   }] });
   const recorded = project(sealedReturn);
+  assert.equal(recorded[0]?.effect, reviewEvidence);
   history.recordEffects(sessionId, recorded, { action, before: [[1, 1, 0]], frames: [[[1, 1, 1]], [[0, 0, 0]]] });
   assert.deepEqual(history.within(sessionId)[0]?.timeline[0]?.proof, {
     action, label: 'Completion animation', beforeLabel: 'Animation frame 1 from the winning action',

@@ -31,6 +31,8 @@ const directions: Readonly<Record<string, NativePoint>> = {
 type Geometry = { scale: number; offset: NativePoint; floor: NativePoint[]; targets: NativePoint[] };
 type Occupancy = ReturnType<typeof jointStatePair>;
 type TransportLeg = { before: Occupancy; predicted: Occupancy; push: boolean };
+type TransportPath = ReturnType<typeof exactJointPath>['path'];
+type PlannedPush = { from: NativePoint; to: NativePoint; stance: NativePoint; body: { end: NativePoint } };
 type Proposal = NativeProposal & { geometry: Geometry; route: TransportLeg[]; needId: string; usesRetainedAppearance?: boolean; contactBasis?: ContactBasis };
 type State = { epoch: number; geometry: Geometry | null; evidence: readonly string[]; refuted: string[];
   appearance?: TransportAppearance; usesRetainedAppearance?: boolean; pushRef?: string; inputRefs?: Record<string, string>;
@@ -65,19 +67,43 @@ const sitesOccupied = (geometry: Geometry, bodies: readonly NativePoint[]) =>
   geometry.targets.filter(target => bodies.some(([x, y]) => x === target[0] && y === target[1])).length;
 const transportSquare = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
-function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush: number) {
+function tracePlannedPushes(route: TransportPath, start: Occupancy) {
+  const bodies = new Map(start[1].map(point => [point.join(','), { end: point }]));
+  const pushes = new Map<number, PlannedPush>();
+  let stance = start[0];
+  for (const [index, [, pushesBody, [player, positions]]] of route.entries()) {
+    if (pushesBody) {
+      const source = player.join(','), body = bodies.get(source);
+      const added = [...positions].find(cell => !bodies.has(cell));
+      if (!body || !added) return new Map<number, PlannedPush>();
+      const to = added.split(',').map(Number) as [number, number];
+      pushes.set(index, { from: player, to, stance, body });
+      body.end = to;
+      bodies.delete(source);
+      bodies.set(added, body);
+    }
+    stance = player;
+  }
+  return pushes;
+}
+
+function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush: number, nextPush?: PlannedPush) {
+  const destination = nextPush && geometry.targets.find(point => equal(point, nextPush.body.end));
+  const later = nextPush && destination && !equal(destination, nextPush.to)
+    ? ` The route later brings this piece to the marked site at ${transportSquare(destination)}.` : '';
   if (!leg.push) return {
     purpose: 'Walk to the next position without pushing',
-    why: movesToPush > 0 ? `The route goes through ${transportSquare(leg.predicted[0])} to get behind the piece before pushing it. The approach takes ${movesToPush} ${movesToPush === 1 ? 'move' : 'moves'}.`
+    why: nextPush ? `The next push starts from ${transportSquare(nextPush.stance)} and should move the piece at ${transportSquare(nextPush.from)} to ${transportSquare(nextPush.to)}. This approach takes ${movesToPush} ${movesToPush === 1 ? 'move' : 'moves'}.${later}`
       : 'This move tests the approach while leaving the other bodies in place.',
     expected: `Check that the controlled piece reaches ${transportSquare(leg.predicted[0])} and the other pieces stay in place.`,
   };
   const occupied = sitesOccupied(geometry, leg.before[1]), projected = sitesOccupied(geometry, leg.predicted[1]);
   const landing = leg.predicted[1].find(target => !leg.before[1].some(from => equal(from, target)));
   const place = landing ? ` at ${transportSquare(landing)}` : '';
+  const displacement = nextPush ? `The push is projected to move the piece at ${transportSquare(nextPush.from)} to ${transportSquare(nextPush.to)}.` : '';
   const reason = projected > occupied ? `The push is projected to fill the marked site${place}, bringing the total to ${projected} of ${geometry.targets.length}.`
-    : projected < occupied ? 'The planned route frees this marked site temporarily to reposition the body for the remaining placements.'
-      : 'The planned route needs this push to reposition the body before a later placement.';
+    : projected < occupied ? `${displacement} The route temporarily frees a marked site. It now projects ${projected} of ${geometry.targets.length} occupied sites.${later}`.trim()
+      : displacement ? `${displacement}${later}` : 'The planned route needs this push to reposition the body before a later placement.';
   return { purpose: projected > occupied ? 'Push a movable piece onto a marked site' : 'Push a movable piece to prepare the route',
     why: reason, expected: landing
       ? `Check the controlled piece at ${transportSquare(leg.predicted[0])} and the pushed piece${place}.`
@@ -126,7 +152,7 @@ export function createSicTransportContact(family = transportContactId): NativeFa
       const motion = observed && motionIntoFootprint(observed, sprite(geometry, current[0]));
       const direction = observed ? directions[observed.command] : null;
       const established = !!direction && !!motion && motion.every((delta, axis) => delta === direction[axis]! * geometry.scale);
-      let route: ReturnType<typeof exactJointPath>['path'];
+      let route: TransportPath;
       try {
         route = induced?.route ?? exactJointPath(scene, directions, deadline, () => clock() / 1000).path;
       } catch {
@@ -166,6 +192,7 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         satisfactionContract: 'observe_official_progress_after_joint_occupation' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `${learns ? family : 'transport'}:${need.id}`, commands = [command];
+      const pushes = tracePlannedPushes(route, current);
       const legs: TransportLeg[] = [{ before: current, predicted, push }];
       if (local.geometry && (!push || local.pushRef)) for (const [input, pushing, [next, boxes]] of route.slice(1, maximumCommittedActions)) {
         const previous = legs.at(-1)!.predicted;
@@ -179,8 +206,11 @@ export function createSicTransportContact(family = transportContactId): NativeFa
       return { status: 'proposed', kind: family, actions: commands, geometry, route: legs, needId: need.id,
         ...(induced?{contactBasis:induced.model}:{}),
         ...(usesRetainedAppearance ? { usesRetainedAppearance: true } : {}),
-        steps: commands.map((action, index) => ({ action, expected_after: legs[index]!.predicted,
-          resolutionExplanation: explainTransportStep(geometry, legs[index]!, route.slice(index).findIndex(([, pushing]) => pushing)) })),
+        steps: commands.map((action, index) => {
+          const nextPush = route.slice(index).findIndex(([, pushing]) => pushing);
+          return { action, expected_after: legs[index]!.predicted,
+            resolutionExplanation: explainTransportStep(geometry, legs[index]!, nextPush, nextPush >= 0 ? pushes.get(index + nextPush) : undefined) };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Test whether the bodies can occupy the matching sites',
           mode: learns ? mode : local.evidence.length ? 'solving' : 'exploration', situation: label, agenda: primitive?.entries ?? normal.entries, evidence, distance: route.length,

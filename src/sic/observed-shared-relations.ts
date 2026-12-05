@@ -232,10 +232,11 @@ const movedRoomCount = (moved: number) => moved === 1 ? 'One piece' : moved ? `$
 function sharedRelationExplanation(scene: Scene, selected: number, expected: NativePoint[], flips: number, evidence: string[]) {
   const pairs = scene.relations.filter(relation => relation.setting === selected).length;
   const { moved, seated, targets } = countRoomPositions(scene, expected);
-  const direction = scene.settings[selected]!.sign > 0 ? 'away from each other' : 'toward each other';
+  const { point: [x, y], sign } = scene.settings[selected]!;
+  const direction = sign > 0 ? 'away from each other' : 'toward each other';
   return {
-    why: `This switch makes ${pairs === 1 ? 'one neighbouring pair' : `${pairs} neighbouring pairs`} with the sample colors tend to move ${direction}. The model can fill all ${targets} frames with ${flips === 1 ? 'one switch change' : `${flips} switch changes`}, the fewest it found.`,
-    expected: `${movedRoomCount(moved)} should move after this switch changes. ${seated} of the ${targets} framed positions should then be occupied.`,
+    why: `The model predicts that changing the control at (${x}, ${y}) makes ${pairs === 1 ? 'one neighbouring pair' : `${pairs} neighbouring pairs`} with the sample colors tend to move ${direction}. The route to fill all ${targets} frames uses ${flips === 1 ? 'one control change' : `${flips} control changes`}, the fewest the model found.`,
+    expected: `${movedRoomCount(moved)} should move after the control changes. ${seated} of the ${targets} framed positions should then be occupied.`,
     evidence,
   };
 }
