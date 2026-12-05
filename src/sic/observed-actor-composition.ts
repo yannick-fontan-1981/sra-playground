@@ -1820,9 +1820,11 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   const supports = relay?.after.supports.filter(cell => !relay.before.supports.includes(cell)) ?? [];
   const held = relay && (h.relayField?.platforms ?? []).find(mark => !relay.before.supports.includes(mark.cell)
     && relayPlatformAvailable(mark, relay.before) && relayControlOccupied(relay.before, mark.control));
-  const relayTransfer = relay && h.relay?.slice(h.relay.indexOf(relay) + 1).find(next => next.projected.length
+  const relaySuffix = relay && h.relay?.slice(h.relay.indexOf(relay) + 1);
+  const platformSuffix = platform && h.platformPlan?.slice(h.platformPlan.indexOf(platform) + 1);
+  const relayTransfer = relay && relaySuffix?.find(next => next.projected.length
     && next.before.actors[relay.actor] !== next.after.actors[relay.actor]);
-  const platformTransfer = platform && h.platformPlan?.slice(h.platformPlan.indexOf(platform) + 1).find(next => next.projected.length
+  const platformTransfer = platformSuffix?.find(next => next.projected.length
     && next.before.actor !== next.after.actor);
   const alignment = relayTransfer && relay ? relayTransfer.before.actors[relay.actor] : platformTransfer?.before.actor;
   const destinations = offer.destinations ?? h.relayField?.goals.map(decodeCell)
@@ -1849,11 +1851,23 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   else if (transfer.length) why = transfer.length === 1
     ? 'The reflection model predicts a landing for the aligned piece from this position.'
     : 'The reflection model predicts that one command will move the aligned pieces to their respective landings.';
-  else if (platform && loaded.length) why = 'The plan needs a different weight arrangement to keep access to the marked destination. This move shifts the weight along that plan.';
+  else if (loaded.length) why = `This move prepares the route by shifting the ${loaded.length === 1 ? 'weight' : 'weights'} to ${cellsNamed(loaded)}.`;
   else if (held && relayControlOccupied(relay!.after, held.control)) why = `The control at ${relaySquare(held.control)} keeps an available crossing in the model. Continue toward a marked destination while it stays held.`;
   else if (step.to && destinations.includes(step.to)) why = `The measured move reaches the marked destination at ${boardSquare(step.to)}.`;
   else if (alignment !== undefined) why = `The later reflection needs the ${actor} aligned at ${relaySquare(alignment)}. This move follows the approach to that square.`;
-  else why = 'The measured move reaches the next square in the projected route, preserving the positions needed for the following interaction.';
+  else {
+    const endpoint = relay ? relaySuffix?.at(-1)?.after.actors[relay.actor] : platformSuffix?.at(-1)?.after.actor;
+    const path = relay && h.relayField?.gates.find(gate => gate.cell === relay.after.actors[relay.actor]
+      && !relayGateClosed(gate, relay.before, h.relayField!.plate));
+    const peer = relay?.after.actors.find((cell, i) => i !== relay.actor && cell === relay.before.actors[i]);
+    if (path) why = `This move goes through the passage at ${relaySquare(path.cell)}, which is open in the current arrangement.`;
+    else if (endpoint !== undefined && destinations.includes(decodeCell(endpoint))) {
+      const moves = relay ? relaySuffix!.filter(next => next.before.actors[relay.actor] !== next.after.actors[relay.actor]).length
+        : platformSuffix!.filter(next => next.before.actor !== next.after.actor).length;
+      why = `This step takes the ${actor} to ${boardSquare(step.to!)}. The route needs ${moves} more ${moves === 1 ? 'move' : 'moves'} of this piece to reach the marked destination at ${relaySquare(endpoint)}.`;
+    } else if (peer !== undefined) why = `Move the ${actor} to ${boardSquare(step.to!)} while the other piece stays at ${relaySquare(peer)} for this step.`;
+    else why = `The projected route advances through ${boardSquare(step.to!)}${endpoint === undefined ? '' : ` toward ${relaySquare(endpoint)}`}.`;
+  }
 
   const expected = [step.to === step.from ? `The ${actor} should stay on its present square.`
     : `Check the ${actor} at ${boardSquare(step.to!)}.`];

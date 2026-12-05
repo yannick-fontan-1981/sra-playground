@@ -1,8 +1,10 @@
 import { declaredSupportOrders, materializeOrderedSupportTransferWitnesses, measureOrderedSupportScene, measureSupportBand,
   orderedSupportSelectionMatches, type OrderedSupportPolicy, type OrderedSupportScene, type MaterialBand } from '../logos-engine/v6-ordered-support.ts';
 import { ObservedInputDomain, v6Canonical } from '../logos-engine/v6-native-observer.ts';
-import type { NativeCommand, NativeFamily, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import type { NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const supportTransferId = 'sic_ordered_support_transfer';
@@ -15,6 +17,25 @@ const graph = compileStrategyGraph({ id: 'complete_ordered_support', version: 1,
 type Transfer = { source: number; destination: number; member: MaterialBand; expected: number[][]; remaining: number };
 type TransferProposal = NativeProposal & { transfer: Transfer; scene: OrderedSupportScene; before: NativeRows; key: string; needId: string };
 const same = (a: unknown, b: unknown) => v6Canonical(a) === v6Canonical(b);
+
+async function observeCompletedStack(proposal: TransferProposal, index: number, before: NativeObservation,
+  after: NativeObservation, rows: NativeRows, frames: readonly NativeRows[]) {
+  const { scene, transfer } = proposal;
+  const stack = transfer.expected[scene.target]!;
+  if (index !== 1 || transfer.remaining !== 1 || transfer.destination !== scene.target
+    || !stack.length || transfer.expected.some((other, support) => support !== scene.target && other.length)) return;
+  const visible = new Set(publicCompletionFrames(before, after, rows, frames));
+  for (const [frameIndex, frame] of frames.entries()) {
+    if (!visible.has(frame)) continue;
+    const observed = await measureOrderedSupportScene(frame);
+    if (observed?.target !== scene.target || !same(observed.configuration, transfer.expected)
+      || !same(observed.structural_supports, scene.structural_supports)) continue;
+    const bounds = encloseReturnRegions(transfer.member.bbox, scene.structural_supports.map(support => support.bbox));
+    return { resolutionCompletion: { frameIndex, bounds },
+      reviewEvidence: `The winning animation shows all ${stack.length} pieces stacked from widest to narrowest on the marked support.` };
+  }
+  return { reviewEvidence: `The last transfer was planned to place the remaining piece on marked support ${scene.target + 1}. The complete stack remains unverified in the animation.` };
+}
 
 export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFamily<TransferProposal> {
   let refused: string[] = [];
@@ -62,12 +83,18 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         satisfactionContract: 'official_progress_after_attested_ordered_transfers' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: proof };
       const id = `support:${need.id}`;
+      const width = member.bbox[2] - member.bbox[0] + 1;
+      const receiving = scene.configuration[destination]!.at(-1);
+      const placement = receiving === undefined ? `support ${destination + 1} is empty`
+        : `the exposed piece on support ${destination + 1} is wider (${receiving} pixels)`;
+      const transfers = result.selected!.plan.steps;
+      const nextTransfer = transfers[1];
+      const freesNext = nextTransfer?.source_support_index === source
+        ? ` This exposes the ${nextTransfer.extent}-pixel piece on support ${source + 1} for the next transfer.` : '';
       const steps = await Promise.all(actions.map(async (action, index) => ({
         action, expected_after: index === 0 ? { selection: 'visible_member_selected' } : { configuration: expected },
         resolutionExplanation: {
-          why: destination === scene.target
-            ? 'The plan found a transfer directly into the support indicated by the reference.'
-            : `The ordered-transfer search puts this exposed member on support ${destination + 1} first. That intermediate move keeps the predicted stack order and leaves a route to support ${scene.target + 1}.`,
+          why: `The exposed piece is ${width} pixels wide and ${placement}.${freesNext}`,
           expected: index === 0 ? `Select the exposed member on support ${source + 1}.`
             : `Find the selected member on support ${destination + 1}, with the resulting order of all stacks matching the forecast.`,
         },
@@ -75,7 +102,7 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
           { reason: label, evidence: proof }),
       })));
       return { status: 'proposed', kind: supportTransferId, actions, steps, key, scene, before: rows, needId: need.id,
-        transfer: { source, destination, member, expected, remaining: result.selected!.plan.steps.length },
+        transfer: { source, destination, member, expected, remaining: transfers.length },
         support_plan: { member, destination: scene.structural_supports[destination], scene: { target: scene.target } },
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],
@@ -99,12 +126,14 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const matched = await check(proposal, index, rows);
       return { matched, seal_prefix: !matched || index === 1, reason: index === 0 ? 'check_transfer_selection' : 'check_ordered_transfer' };
     },
-    async record(before, after, _command, _old, rows, proposal, index) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    async record(before, after, _command, _old, rows, proposal, index, frames) {
+      const completion = after.levels_completed > before.levels_completed
+        ? await observeCompletedStack(proposal, index, before, after, rows, frames ?? []) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const matched = await check(proposal, index, rows);
       if (!matched && !refused.includes(proposal.key)) refused = [...refused.slice(-31), proposal.key];
       if (matched && index === 1) witnessed = { epoch: after.level_epoch, ref: after.observation_ref };
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ refused, witnessed }),
     restore(state: NativeRecord) {

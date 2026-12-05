@@ -13,7 +13,8 @@ import { checkObservedMotion, chooseObservedMotion, observedMotionModule } from 
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import {
-  coversOrthogonalTargets, measureOrthogonalReflection, moveOrthogonalContributor, orthogonalBox, orthogonalFocusKey, orthogonalReflectionBoxes,
+  countProjectedOrthogonalCoverage, coversOrthogonalTargets, measureOrthogonalReflection, moveOrthogonalContributor,
+  orthogonalBox, orthogonalFocusKey, orthogonalReflectionBoxes,
   planOrthogonalReflection, reconcileOrthogonalReflection, selectOrthogonalContributor,
   type OrthogonalFocusKey, type OrthogonalWorld,
 } from './orthogonal-reflection.ts';
@@ -213,6 +214,33 @@ function orthogonalReturn(proposal: OrthogonalProposal, index: number, rows: Nat
   return expected ? reconcileOrthogonalReflection(expected, rows, previous) : selectOrthogonalContributor(previous, rows);
 }
 
+function countProjectedCoverage(world: World) {
+  const body = new Set(world.bodies.flatMap(piece => [...piece]));
+  const reflection = reflectCoverPoints(body, world.axis, world.dim);
+  return [...world.targets].filter(cell => body.has(cell) || reflection.has(cell)).length;
+}
+
+function explainSingleReflection(before: World, expected: World | null, strategy: Strategy) {
+  if (strategy === 'select_reflected_contributor') return {
+    why: 'The cover plan needs a different piece or the mirror to move. This command tests which contributor becomes selected.',
+    expected: 'Compare the selection marker and check that the other positions stay fixed.',
+  };
+  if (!expected) return {
+    why: 'SIC needs to measure this direction in the current layout before using it to predict which marked cells the reflection can cover.',
+    expected: 'Compare the position of the selected contributor and its reflection after the command.',
+  };
+  const covered = countProjectedCoverage(expected), total = expected.targets.size;
+  const setup = expected.axis !== before.axis
+    ? `The cover plan moves the mirror from ${before.dim === 0 ? 'column' : 'row'} ${before.axis + 1} to ${expected.axis + 1} on this step.`
+    : 'The cover plan moves this piece so its reflected copy can reach marked cells.';
+  const previous = countProjectedCoverage(before);
+  return {
+    why: setup + (covered === previous ? ' This step keeps the current coverage while setting up the remaining moves.'
+      : ` The projected coverage changes from ${previous} to ${covered} of ${total} marked cells.`),
+    expected: `Compare the returned piece and reflection positions. This step projects coverage of ${covered} of ${total} marked cells.`,
+  };
+}
+
 function orthogonalProposal(family: string, local: OrthogonalState, ref: string, available: readonly string[],
   remaining: number): OrthogonalProposal | null {
   const world = local.world;
@@ -261,9 +289,27 @@ function orthogonalProposal(family: string, local: OrthogonalState, ref: string,
   const axis = activeAxis === null ? null : orthogonalBox(world, activeAxis === 0
     ? [supportKey([world.axes[0], 0]), supportKey([world.axes[0], world.size[1] - 1])]
     : [supportKey([0, world.axes[1]]), supportKey([world.size[0] - 1, world.axes[1]])]);
+  const target = world.targets.length;
+  const shifts = layout.translation.flatMap((offset, dim) => offset ? [
+    `${Math.abs(offset)} ${Math.abs(offset) === 1 ? 'cell' : 'cells'} ${dim === 0
+      ? offset > 0 ? 'right' : 'left' : offset > 0 ? 'down' : 'up'}`,
+  ] : []);
+  const desiredPosition = desired === 'piece' ? `shift the piece ${shifts.join(' and ')} from its current position`
+    : `move the ${desired === 0 ? 'vertical mirror to column' : 'horizontal mirror to row'} ${layout.axes[desired] + 1}`;
+  const steps = actions.map((item, i) => {
+    const prediction = predictions[i];
+    const covered = prediction ? countProjectedOrthogonalCoverage(prediction) : null;
+    return { action: item, expected_after: prediction ?? null,
+      resolutionExplanation: {
+        why: `The arrangement that covers all ${target} marked cells needs SIC to ${desiredPosition}.`,
+        expected: covered === null ? 'Check which piece or mirror receives the selection marker while the arrangement stays in place.'
+          : `Compare the new positions of the reflected copies. The model projects coverage of ${covered} of ${target} marked cells at this step.`,
+      },
+    };
+  });
   return { status: 'proposed', kind: family, actions, orthogonal: local, predictions, needId: need.id,
     binding: { observation_ref: ref, level_epoch: local.epoch },
-    steps: actions.map((item, i) => ({ action: item, expected_after: predictions[i] ?? null })),
+    steps,
     sicSituationCard: { strategy, need: 'Cover the marked cells with the piece and its three reflected copies',
       situation: label, evidence, mode: strategy === 'place_reflected_contributor' ? 'solving' : 'exploration',
       body: orthogonalBox(world, world.pieces?.masks[world.pieces.active ?? layout.piece ?? -1] ?? world.body),
@@ -398,10 +444,15 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
         : local.recalled && world.focus === 'axis' && world.bodies.length === 1 ? world.bodies[0]! : null;
       const activeAxis = local.recalled && world.focus === 'axis'
         ? box(world, new Set([...scene.cells].filter(([, value]) => value === world.axis_color).map(([cell]) => cell))) : null;
+      const projected = plan.route ?? [plan.after];
+      const worlds = projected.map(value => value ? decodeReflectedWorld(value) as World : null);
+      const steps = projected.map((expected_after, index) => ({
+        action: plan.action, expected_after, ...(!plan.route && binding ? { point_binding: binding } : {}),
+        resolutionExplanation: explainSingleReflection(worlds[index - 1] ?? world, worlds[index] ?? null, strategy),
+      }));
       return { status: 'proposed', kind: family, actions, local, plan, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: plan.route ? plan.route.map(expected_after => ({ action: plan.action, expected_after }))
-          : [{ action: plan.action, expected_after: plan.after, ...(binding ? { point_binding: binding } : {}) }],
+        steps,
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation } } : {}),
         sicSituationCard: { strategy, need: 'Cover the marked cells with pieces and their reflected copies', situation: label, evidence,

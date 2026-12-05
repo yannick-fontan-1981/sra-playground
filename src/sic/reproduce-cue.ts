@@ -9,6 +9,8 @@ import { aimCommands, aimPoseMatches, aimRoute, hasAimedRay, overlaps, readAdapt
   readRemoteRoute, remoteFlightObserved, remoteOpeningObserved,
   type AimCommand, type AimPose, type AimWitness, type RemoteRoute, type ResizeWitness } from './remote-effect-route.ts';
 import { chooseLinkedCue, measureLinkedCue, observeLinkedCue, type LinkedCue, type LinkedCueStep } from './linked-cue-route.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 
 export const reproduceCueId = 'sic_reproduce_cue';
 export const learnAnimatedCueId = 'sic_learn_animated_cue';
@@ -45,6 +47,19 @@ const union = (a: NativeBox, b: NativeBox): NativeBox => [Math.min(a[0], b[0]), 
 const colorAt = (rows: NativeRows, [x, y]: NativePoint) => rows[y]?.[x];
 
 const boardLocation = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+
+function reviewCueArrival(before: NativeObservation, after: NativeObservation, returned: NativeRows,
+  frames: readonly NativeRows[], start: NativeBox, landing: NativeBox | undefined, target: NativeBox,
+  matches: (frame: NativeRows) => boolean) {
+  if (!landing || !overlaps(landing, target) || overlaps(start, target)) return;
+  const visible = new Set(publicCompletionFrames(before, after, returned, frames));
+  const resolutionCompletion = observedCompletionFrame(frames, union(start, union(landing, target)),
+    frame => visible.has(frame) && matches(frame));
+  const location = boardLocation(center(target));
+  return resolutionCompletion ? { resolutionCompletion,
+    reviewEvidence: `The winning animation shows the piece reach the marked region at ${location}.` }
+    : { reviewEvidence: `The measured movement projected a landing at the marked region at ${location}. The final position remains unverified in the animation.` };
+}
 
 function explainCueStep(local: State, step: Step) {
   if (step.kind === 'observe') return {
@@ -601,21 +616,31 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       return { matched: !!reason, seal_prefix: !canContinue, reason: reason ?? 'cue_or_movement_not_confirmed' };
     },
     record(before, after, _action, first, second, proposal, index, frames) {
+      const won = after.levels_completed > before.levels_completed;
       if (isLinked(proposal)) {
-        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+        const { linked: route, linkedStep: step } = proposal;
+        const completion = won && step.kind === 'exit' && step.expected
+          ? reviewCueArrival(before, after, second, frames ?? [], route.pose.box, step.expected.box, route.scene.exit,
+            frame => aimPoseMatches(frame, route.scene[route.size], step.expected!)
+              && !aimPoseMatches(frame, route.scene[route.size], route.pose)) : undefined;
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
         const outcome = observeLinkedCue(proposal.linked, proposal.linkedStep, first, second, frames);
         linked = { ...(outcome?.run ?? proposal.linked), stopped: !outcome, lastRef: after.observation_ref,
           refs: outcome ? [...proposal.linked.refs.slice(-12), after.observation_ref] : proposal.linked.refs };
         return { events: [], ...(outcome?.reason === 'visible_effect_reached_inset_and_removed_its_barrier'
-          ? { reviewEvidence: 'The projectile reached the inset and removed the matching barrier on the receiving platform.' } : {}) };
+          ? { reviewEvidence: 'The projectile reached the inset and removed the matching barrier on the receiving platform.' } : {}), ...completion };
       }
       if (isRemote(proposal)) {
         const { remote, aiming } = proposal;
+        const completion = won && aiming.kind === 'exit'
+          ? reviewCueArrival(before, after, second, frames ?? [], aiming.pose.box, aiming.expected.box, remote.route.exit,
+            frame => aimPoseMatches(frame, remote.route.witness, aiming.expected)
+              && !aimPoseMatches(frame, remote.route.witness, aiming.pose)) : undefined;
         if (after.levels_completed > before.levels_completed && remote.opened && remote.recipe?.length && !remote.adaptation && witness) {
           shot = { epoch: after.level_epoch, cells: remote.recipe, refs: [...remote.refs, after.observation_ref] };
           witness = { ...witness, epoch: after.level_epoch };
         }
-        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
         const reason = remoteReturn(second, proposal, first);
         const flight = aiming.kind === 'launch' && !!reason && remoteFlightObserved(first, frames ?? [], aiming.pose, remote.route);
         const confirmed = reason && (aiming.kind !== 'launch' || flight);
@@ -627,10 +652,15 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         remoteState = { ...remote, ...(adaptation ? { adaptation } : {}), route: resized && adapted ? adapted.fineRoute : remote.route,
           opened: remote.opened || flight, stopped: !confirmed,
           refs: confirmed ? [...remote.refs.slice(-5), after.observation_ref] : remote.refs, lastRef: after.observation_ref };
-        return { events: [], ...(flight ? { reviewEvidence: 'The visible effect travelled to the inset before the distant passage opened.' } : {}) };
+        return { events: [], ...(flight ? { reviewEvidence: 'The visible effect travelled to the inset before the distant passage opened.' } : {}), ...completion };
       }
       const bound = cueStep(proposal, index, index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local);
       const { local, step } = bound;
+      const completion = won && step.kind === 'approach' && local.receiver
+        ? reviewCueArrival(before, after, second, frames ?? [], local.receiver, step.predicted, local.scene.goal, frame => {
+          const next = controlled(frame, local.scene);
+          return !!next && next.every((coordinate, i) => coordinate === step.predicted?.[i]);
+        }) : undefined;
       if (after.levels_completed > before.levels_completed) {
         if (transferObservedCue && local.prepared) {
           scoredCue = { epoch: after.level_epoch, refs: [...local.refs.slice(-4), before.observation_ref, after.observation_ref] };
@@ -639,7 +669,7 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         if (local.resize && local.horizontal && local.prepared) resize = { ...local.resize, unit: Math.abs(local.horizontal),
           refs: [...local.refs.slice(-2), after.observation_ref] };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const animated = step.kind === 'observe' ? measureAnimatedCells(first, second, frames, local.scene.cells.map(cell => cell.point)) : [];
       const cues = step.kind === 'observe' ? (cueSubset(animated, local.scene.cells) ? animated : []) : local.cues;
       const reason = step.kind === 'observe' ? (cues.length ? 'animated_cue_observed' : null) : check(bound, first, second);
@@ -661,7 +691,7 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
           : reason === 'cued_cell_changed' ? 'The selected input cell changed as expected.'
             : reason === 'movement_replanned_from_return' ? 'The piece stopped short of or past the predicted position. SIC replans from the returned position.'
               : reason === 'movement_toward_matching_region' ? 'The piece moved toward the matching region as predicted.' : undefined;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...completion };
     },
     state: () => ({ state, witness, remoteState, resize, shot, transfer, linked, ...(scoredCue ? { scoredCue } : {}) }),
     restore(value: NativeRecord) {
