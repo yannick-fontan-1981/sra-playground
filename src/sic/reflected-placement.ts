@@ -11,8 +11,9 @@ import { sicNeedId } from './need-identity.ts';
 import type { DirectionalMotion } from './observed-translation.ts';
 import { checkObservedMotion, chooseObservedMotion, observedMotionModule } from './reflected-motion-card.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import {
-  measureOrthogonalReflection, moveOrthogonalContributor, orthogonalBox, orthogonalFocusKey, orthogonalReflectionBoxes,
+  coversOrthogonalTargets, measureOrthogonalReflection, moveOrthogonalContributor, orthogonalBox, orthogonalFocusKey, orthogonalReflectionBoxes,
   planOrthogonalReflection, reconcileOrthogonalReflection, selectOrthogonalContributor,
   type OrthogonalFocusKey, type OrthogonalWorld,
 } from './orthogonal-reflection.ts';
@@ -458,14 +459,19 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: selection === undefined ? 'compare_reflected_placement_return' : 'compare_focus_without_displacement' };
     },
-    record(before, after, command, _first, rows, proposal, index) {
+    record(before, after, command, first, rows, proposal, index, frames) {
       if (isOrthogonal(proposal)) {
         const local = index > 0 && orthogonal?.epoch === proposal.orthogonal.epoch ? orthogonal : proposal.orthogonal;
         if (after.levels_completed > before.levels_completed) {
           const { direct, image, pitch, marker } = local.world;
           transfer = { epoch: before.level_epoch, direct, image, pitch, marker, controls: local.controls,
             evidence: [before.observation_ref, after.observation_ref] };
-          return { events: [], reviewEvidence: 'The combined reflections covered the marked cells and advanced the level.' };
+          const expected = proposal.predictions[index];
+          const previous = proposal.predictions[index - 1] ?? local.world;
+          const witness = expected?.targets.length ? observedCompletionFrame(frames, orthogonalBox(expected, expected.targets),
+            frame => coversOrthogonalTargets(expected, frame, previous)) : undefined;
+          return { events: [], ...(witness ? { resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows a piece or one of its reflections covering every marked cell.' } : {}) };
         }
         const world = after.level_epoch === before.level_epoch && after.state === before.state
           ? orthogonalReturn(proposal, index, rows) : null;
@@ -487,7 +493,17 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
         transfer = { epoch: before.level_epoch, direct: world.direct, image: world.image, marker: world.marker_value,
           pitch: world.pitch, controls: local.controls.filter(control => control.role === 'piece'),
           evidence: [before.observation_ref, after.observation_ref] };
-        return { events: [], reviewEvidence: 'The reflected pieces covered the target and advanced the level.' };
+        const prediction = plan.route?.[index] ?? plan.after;
+        const expected = prediction ? decodeReflectedWorld(prediction) as World : null;
+        const bounds = expected && box(expected, expected.targets);
+        const witness = expected && bounds ? observedCompletionFrame(frames, bounds, frame => {
+          if (frame.length !== first.length || frame.some((row, y) => row.length !== first[y]?.length)) return false;
+          const scene = measureReflectedLattice(frame, expected, true) as Scene | null;
+          if (!scene || !matchesReflectedWorld(expected, scene)) return false;
+          return [...expected.targets].every(key => scene.cells.get(key) === expected.direct || scene.cells.get(key) === expected.image);
+        }) : undefined;
+        return { events: [], ...(witness ? { resolutionCompletion: witness,
+          reviewEvidence: 'The winning animation shows the pieces and their reflections covering the marked target.' } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const scene = measureReflectedLattice(rows, world, true) as Scene | null;

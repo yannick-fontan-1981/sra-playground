@@ -45,6 +45,7 @@ export type SupplyChoice = {
   kind: 'open_relay' | 'open_receiver' | 'protect_receiver' | 'deliver' | 'charge_storage' | 'test_release';
   target: Pump;
 } | { kind: 'release_store'; target: Gate; store: Store } | { kind: 'close_loss'; target: Gate };
+type ExplainedSupplyChoice = SupplyChoice & { explanation: { why: string; expected: string } };
 const dimensions = ([l, t, r, b]: NativeBox): Extent => [r - l + 1, b - t + 1];
 const sameExtent = (a: Extent, b: Extent) => a[0] === b[0] && a[1] === b[1];
 const sameBox = (a: NativeBox, b: NativeBox) => a.every((value, i) => value === b[i]);
@@ -267,36 +268,67 @@ const full = (rows: NativeRows, basin: Basin): boolean => {
   return paint[0] !== basin.empty && paint.every(value => value === paint[0]);
 };
 
-export function chooseSupplyCommand(rows: NativeRows, layout: SupplyLayout): SupplyChoice | null {
+export function chooseSupplyCommand(rows: NativeRows, layout: SupplyLayout): ExplainedSupplyChoice | null {
   const outlets = layout.receivers.map(basin => ({ basin, open: open(rows, basin.gate, layout), full: full(rows, basin) }));
   if (outlets.some(outlet => outlet.open === null)) return null;
   const lossOutlets = layout.lossOutlets?.map(({ gate }) => ({ gate, opened: open(rows, gate, layout) })) ?? [];
   if (lossOutlets.some(outlet => outlet.opened === null)) return null;
   const draining = lossOutlets.find(outlet => outlet.opened);
-  if (draining) return { kind: 'close_loss', target: draining.gate };
+  if (draining) return { kind: 'close_loss', target: draining.gate, explanation: {
+    why: 'The branch linked to a grate is open. Closing that branch isolates it before sending more material.',
+    expected: 'The linked control closes and the contents of the other areas stay in place.',
+  } };
   if (!layout.stored && layout.buffered && layout.inlet) {
     const { gate, peers } = layout.inlet, enabled = open(rows, gate, layout);
     if (enabled === null || peers.some(peer => open(rows, peer, layout) !== false)) return null;
-    if (!enabled) return { kind: 'open_relay', target: gate };
+    if (!enabled) return { kind: 'open_relay', target: gate, explanation: {
+      why: 'The inlet linked to storage is closed and the other inlet branches are already isolated.',
+      expected: 'The selected inlet opens while the other branches stay isolated.',
+    } };
   }
   if (!layout.stored && !layout.buffered) {
     const input = open(rows, layout.relay.gate, layout);
     if (input === null) return null;
-    if (!input) return { kind: 'open_relay', target: layout.relay.gate };
+    if (!input) return { kind: 'open_relay', target: layout.relay.gate, explanation: {
+      why: 'The access linked to the previously observed transfer is closed.',
+      expected: 'That access opens so material can be sent in a later step.',
+    } };
   }
   const saturated = outlets.find(outlet => outlet.open && outlet.full);
-  if (saturated) return { kind: 'protect_receiver', target: saturated.basin.gate };
+  if (saturated) return { kind: 'protect_receiver', target: saturated.basin.gate, explanation: {
+    why: 'This receiver is full and its access is still open. Closing it protects the material already delivered.',
+    expected: 'That access closes and the receiver keeps its contents.',
+  } };
   const closed = outlets.find(outlet => !outlet.open && !outlet.full);
-  if (closed) return { kind: 'open_receiver', target: closed.basin.gate };
-  if (!outlets.some(outlet => outlet.open && !outlet.full)) return null;
+  if (closed) return { kind: 'open_receiver', target: closed.basin.gate, explanation: {
+    why: 'This receiver still has room and its access is closed. Opening it prepares another place for the material.',
+    expected: 'The selected access opens while the receiver retains its current contents.',
+  } };
+  const ready = outlets.filter(outlet => outlet.open && !outlet.full).length;
+  if (!ready) return null;
+  const destinations = ready === 1 ? 'One receiver is open and has room.' : `${ready} receivers are open and have room.`;
   if (layout.stored) {
     const store = layout.stores.find(basin => count(rows, basin.box, basin.palette) > 0 && open(rows, basin.gate, layout) === false);
-    return store ? { kind: 'release_store', store, target: store.gate } : null;
+    return store ? { kind: 'release_store', store, target: store.gate, explanation: {
+      why: `${destinations} This store still contains material and its outlet is closed.`,
+      expected: 'Material leaves this store and appears in at least one prepared receiver.',
+    } } : null;
   }
   if (count(rows, layout.stock.box, layout.stock.palette) < 1) return null;
-  const kind = !layout.buffered ? 'deliver' : count(rows, layout.relay.box, layout.relay.empty) <= dimensions(layout.relay.box)[0]
-    ? 'test_release' : 'charge_storage';
-  return { kind, target: layout.pump };
+  if (!layout.buffered) return { kind: 'deliver', target: layout.pump, explanation: {
+    why: `${destinations} The source still contains material and its transfer access is open.`,
+    expected: 'Material moves from the source toward the prepared receivers.',
+  } };
+  const empty = count(rows, layout.relay.box, layout.relay.empty);
+  const limit = dimensions(layout.relay.box)[0];
+  if (empty <= limit) return { kind: 'test_release', target: layout.pump, explanation: {
+    why: `${destinations} Storage has ${empty} empty pixels left, within the limit of one row (${limit} pixels) for trying a release.`,
+    expected: 'If the chamber releases, its contents decrease and material appears in the prepared receivers.',
+  } };
+  return { kind: 'charge_storage', target: layout.pump, explanation: {
+    why: `${destinations} Storage still has ${empty} empty pixels, above the release-test limit of ${limit}, and the source still holds material.`,
+    expected: 'The supply decreases as material enters the inlet or accumulates in storage.',
+  } };
 }
 
 export function supplyOutcome(choice: SupplyChoice, layout: SupplyLayout, before: NativeRows, after: NativeRows): string | null {

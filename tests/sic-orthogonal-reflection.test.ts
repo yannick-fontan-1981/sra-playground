@@ -3,7 +3,7 @@ import test from 'node:test';
 import { reflectCoverPoints, shiftReflectionPoints } from '../src/logos-engine/v6-reflected-cover.ts';
 import { supportPoint } from '../src/logos-engine/v6-support-measurements.ts';
 import {
-  measureOrthogonalReflection, moveOrthogonalContributor, orthogonalFocusKey, planOrthogonalReflection, reconcileOrthogonalReflection,
+  coversOrthogonalTargets, measureOrthogonalReflection, moveOrthogonalContributor, orthogonalFocusKey, planOrthogonalReflection, reconcileOrthogonalReflection,
   selectOrthogonalContributor, type OrthogonalWorld,
 } from '../src/sic/orthogonal-reflection.ts';
 
@@ -57,6 +57,10 @@ test('derive a cover by composing the two independently measured reflections', (
   const moved = shiftReflectionPoints(new Set(measured.body), [...plan.translation]);
   const covered = new Set([...moved, ...copies(moved, plan.axes)]);
   assert.ok(world.targets.every(cell => covered.has(cell)));
+  const aligned = { ...measured, body: [...moved], axes: plan.axes };
+  assert.ok(coversOrthogonalTargets(aligned, render(aligned), measured));
+  assert.equal(coversOrthogonalTargets(measured, render(measured), measured), false);
+  assert.equal(coversOrthogonalTargets(aligned, render(measured), measured), false);
 
   const prediction = moveOrthogonalContributor(measured, [0, 1]);
   assert.deepEqual(prediction.axes, [2, 4]);
