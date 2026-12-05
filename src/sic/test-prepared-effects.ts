@@ -91,6 +91,76 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
 const pointLabel = (point: readonly number[]) => '(' + point.join(', ') + ')';
 const previewPosition = ([x, y]: readonly [number, number]) => `column ${x / 2 + 1}, row ${y / 2 + 1}`;
 
+function pixelShift([x, y]: readonly [number, number], [u, v]: readonly [number, number]) {
+  const dx = (u - x) / 2, dy = (v - y) / 2;
+  if ((dx === 0) === (dy === 0)) return '';
+  const pixels = Math.abs(dx || dy);
+  const direction = dx ? dx > 0 ? 'right' : 'left' : dy > 0 ? 'down' : 'up';
+  return `${pixels} ${pixels === 1 ? 'pixel' : 'pixels'} ${direction}`;
+}
+
+function mechanismExplanation(trial: NonNullable<Experiment['mechanism']>, offset = 0) {
+  const { plan } = trial, index = trial.index + offset, step = plan.steps[index];
+  if (!step) return undefined;
+  const actor = previewPosition(step.to);
+  if (step.stage === 'move') {
+    const later = plan.steps.slice(index).find(next => next.stage !== 'move');
+    if (!later) return undefined;
+    const destination = previewPosition(later.p);
+    return {
+      why: later.stage === 'write' ? `Approach ${destination} to act on the part at ${previewPosition(later.c)} from the planned side.`
+        : `Reach ${destination} to test the next command in this prepared arrangement.`,
+      expected: `Check whether the controlled piece reaches ${actor} and the part stays at ${previewPosition(step.c)}.`,
+    };
+  }
+  if (step.stage === 'write') {
+    const shift = pixelShift(step.c, step.placed), to = previewPosition(step.placed);
+    const access = plan.arrival ? ` The new placement prepares a test of arrival at ${previewPosition(plan.arrival)}.`
+      : ' This tests how the part moves before SIC tries access again.';
+    const reason = index === plan.steps.findIndex(next => next.stage === 'write') ? trial.cause.tag === 'projected_access_limit'
+      ? 'The projected route stops short. ' : 'The earlier route stalled. ' : '';
+    return { why: `${reason}This contact tests moving the part ${shift ? shift + ' ' : ''}to ${to}.${access}`,
+      expected: `Check the part at ${to} and the controlled piece at ${actor}.` };
+  }
+  return { why: step.stage === 'read' ? `The part is placed at ${previewPosition(step.c)}. This command tests whether that arrangement lets the controlled piece reach ${actor}.`
+    : `From ${previewPosition(step.p)}, this command tests whether the reached position can be used to get to ${actor}.`,
+    expected: `Check the controlled piece at ${actor}.` };
+}
+
+function passagePreparation(trial: NonNullable<Experiment['contactProject']>, index = 0) {
+  const step = trial.project.steps[index];
+  if (!step || trial.relay) return undefined;
+  const position = (cell: number) => `row ${Math.floor(cell / trial.width) + 1}, column ${cell % trial.width + 1}`;
+  if (step.boundary && step.placed !== undefined) return {
+    why: `A contact from ${position(step.from)} is planned to move the part toward the boundary at ${position(step.placed)}. A later move tests whether the new surface supports the piece.`,
+    expected: `Check what changes at ${position(step.placed)} and whether the controlled piece reaches ${position(step.to)}.`,
+  };
+  if (trial.acquired && index === 0) return {
+    why: `The earlier contact changed the part. Test entry at ${position(step.to)} to see whether the changed surface supports the controlled piece.`,
+    expected: `Check whether the controlled piece occupies ${position(step.to)} after the command.`,
+  };
+  return undefined;
+}
+
+function contactReturn(trial: Experiment['contactProject'], result?: string) {
+  if (!trial || trial.relay) return undefined;
+  const { step } = trial;
+  const position = (cell: number) => `row ${Math.floor(cell / trial.width) + 1}, column ${cell % trial.width + 1}`;
+  const landing = position(step.to);
+  if (result === 'movement_refuted') return `The return leaves the planned arrival of the controlled piece at ${landing} unconfirmed.`;
+  if (result === 'new_support_entered') return `The controlled piece reached the prepared tile at ${landing} after the earlier displacement.`;
+  if (result === 'approach_verified' || result === 'arrived_to_investigate') return `The controlled piece reached the predicted position at ${landing}.`;
+  if (step.placed === undefined) return undefined;
+  const target = position(step.placed);
+  if (result === 'object_displaced') return `The controlled piece reached ${landing}. The moved part was matched at ${target}.`;
+  if (result === 'observed_conversion_continue_conditional_plan' || result === 'object_changed_at_frontier_test_entry') {
+    return `The controlled piece reached ${landing} and one fewer part was matched after contact at the boundary. The plan still calls for testing support at ${target}.`;
+  }
+  if (result === 'contact_effect_refuted') return `The controlled piece reached ${landing}. The predicted change to the part at ${target} remains unconfirmed.`;
+  if (result === 'passenger_transfer_observed' && step.passenger) return `The tracked part left ${position(step.passenger.source)} and reached ${target} while the controlled piece stayed at ${landing}.`;
+  return undefined;
+}
+
 function preparedExplanation(experiment: Experiment, configurations: ConfigurationMemory | undefined, palette?: readonly string[]) {
   const tested = observedCommandLabel(experiment.b), preparation = observedCommandLabel(experiment.a);
   if (tested && preparation) {
@@ -159,7 +229,7 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
       : 'The previous direction stalled. A different movement can test whether there is another way to keep the earlier placement.',
     expected: 'Look for movement of the selected piece while the other piece keeps its position.',
   };
-  if (experiment.contactProject) return {
+  if (experiment.contactProject) return passagePreparation(experiment.contactProject) ?? {
     why: 'A visible mark or change in the route gives SIC a specific contact to test for access.',
     expected: 'Check what changes at the contact and whether it lets the piece reach a new position.',
   };
@@ -180,10 +250,7 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
       : 'An earlier level advanced after a move aimed at a matching mark. SIC is testing whether reaching this mark advances the current level.';
     return { why, expected: 'Check the new position and whether the level advances.' };
   }
-  if (experiment.mechanism) return {
-    why: 'The previous attempt stalled. Moving the mechanism gives SIC a specific change to test before trying access again.',
-    expected: 'Check that the mechanism moves and whether the next part of the route becomes reachable.',
-  };
+  if (experiment.mechanism) return mechanismExplanation(experiment.mechanism);
   const mobility = experiment.mobilityProbe;
   if (mobility) {
     const sites = mobility.sites.map(site => pointLabel(site.at)).join(', ');
@@ -290,6 +357,26 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
 }
 
 function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding'] {
+  const mechanism = outcome.mechanism;
+  if (mechanism && !mechanism.won) {
+    const { before, actual, premise, matched, stage, trial } = mechanism;
+    const step = trial.plan.steps[trial.index]!;
+    const motion = (name: string, start: typeof before.actor, end: typeof actual.actor) => end
+      ? start && start.every((value, index) => value === end[index]) ? `${name} stayed at ${previewPosition(end)}.`
+        : start ? `${name} moved ${pixelShift(start, end) || `from ${previewPosition(start)}`} to ${previewPosition(end)}.`
+          : `${name} was seen at ${previewPosition(end)}.`
+      : '';
+    const actor = motion('The controlled piece', before.actor, actual.actor);
+    const comparePart = stage === 'write' || stage === 'move';
+    const part = stage === 'write' || comparePart && !matched ? motion('The part', before.site, actual.site) : '';
+    const observed = [part, actor].filter(Boolean).join(' ');
+    if (matched) return { verdict: 'supported', observed };
+    const expected = comparePart ? `The projection placed the part at ${previewPosition(step.placed)} and the controlled piece at ${previewPosition(step.to)}.`
+      : `The predicted position of the controlled piece was ${previewPosition(step.to)}.`;
+    const knownPositions = premise && !!actual.actor && (!comparePart || !!actual.site);
+    return { verdict: knownPositions ? 'refuted' : 'undecided', observed: observed ? `${observed} ${expected}`
+      : `The return leaves the expected positions unconfirmed. ${expected}` };
+  }
   const mobility = outcome.mobilityProbe;
   if (mobility && !mobility.won) {
     const moved = mobility.outcomes.flatMap(part => part.status === 'moved' && part.actual
@@ -851,10 +938,10 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         ...(experiment.frontier ? { reachable_experiment: experiment.frontier } : {}),
         ...(experiment.condition ? { conditional_placement: experiment.condition } : {}),
         ...(capability ? { capability_equation: capability } : {}),
-        steps: series ? series.map((step, index) => ({ action: step.command, expected_after: step.to, resolutionExplanation: contactGoalExplanation(experiment, index) ?? {
-          why: experiment.mechanism
-            ? `The next interaction with the movable part requires a prepared position. This is step ${index + 1} of the current ${series.length}-move approach.`
-            : `The selected experiment uses a specific stance. This measured move is step ${index + 1} toward the stance fixed by that plan.`,
+        steps: series ? series.map((step, index) => ({ action: step.command, expected_after: step.to, resolutionExplanation: contactGoalExplanation(experiment, index)
+          ?? (experiment.contactProject ? passagePreparation(experiment.contactProject, index) : undefined)
+          ?? (experiment.mechanism ? mechanismExplanation(experiment.mechanism, index) : undefined) ?? {
+          why: `The selected experiment uses a specific stance. This measured move is step ${index + 1} toward the stance fixed by that plan.`,
           expected: 'The piece should reach the next square while the experiment’s other conditions stay in place.',
         } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
           resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment, m.configurations, o.palette) ?? null }],
@@ -952,11 +1039,12 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         : undefined);
       const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
       const previewReturn = preview && `SIC projected that the piece at ${previewPosition(preview.from)} would reach the marker at ${previewPosition(preview.indicated)}. The board transition leaves that arrival unverified.`;
+      const frontierReturn = b.state === a.state && b.level_epoch === a.level_epoch ? contactReturn(trial.contactProject, outcome?.result) : undefined;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
-          : configurationReview ?? (relationReturn || localFinding || measuredFinding || previewReturn
-            ? { reviewEvidence: relationReturn ?? localFinding?.observed ?? measuredFinding?.observed ?? previewReturn } : {})),
+          : configurationReview ?? (relationReturn || localFinding || measuredFinding || frontierReturn || previewReturn
+            ? { reviewEvidence: relationReturn ?? localFinding?.observed ?? measuredFinding?.observed ?? frontierReturn ?? previewReturn } : {})),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
