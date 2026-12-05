@@ -1,9 +1,11 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { measurePhasedSupport, observePhaseStep, phaseAffectedSupport, phaseFootprint, planPhasedSupport,
   type PhasedSupport, type PhaseStep } from './phased-support-route.ts';
 import { measureCarriedSupport, nextCarriedStep, observeCarriedStep, type CarriedStep, type CarriedSupport } from './carried-support-route.ts';
@@ -62,8 +64,50 @@ const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
 const pixelAt = (rows: NativeRows, [x, y]: NativePoint) => rows[y]?.[x];
+const position = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+const pixelCount = (count: number) => `${count} ${count === 1 ? 'pixel' : 'pixels'}`;
 const controlTemplate = (part: ReturnType<typeof geometricComponents>[number]) =>
   JSON.stringify([width(part.bbox), height(part.bbox), part.mask]);
+
+function editBounds(edits: readonly Edit[]): NativeBox {
+  const [x, y] = edits[0]!;
+  return edits.reduce<NativeBox>(([l, t, r, b], [u, v]) =>
+    [Math.min(l, u), Math.min(t, v), Math.max(r, u), Math.max(b, v)], [x, y, x, y]);
+}
+
+function explainRouteStep(local: State, move: Move, stepsLeft: number, acquisition?: Acquisition) {
+  const { actor, target, effects } = local;
+  if (!actor) return {
+    why: 'Both visible pieces have support in this direction. One trial can distinguish which piece responds to the movement command.',
+    expected: 'One piece should shift by one cell while the other keeps its position.',
+  };
+  if (move.transfer) return {
+    why: local.transferred
+      ? 'An earlier use of the matching control moved the active piece between the two patterned pads.'
+      : 'The active piece is on one of two matching pads. The matching control is a candidate for crossing the gap between them.',
+    expected: `Check whether the piece appears on the other pad at ${position(move.landing!)} and whether the passage layout stays fixed.`,
+  };
+  if (move.control !== null) {
+    const edits = effects[move.control];
+    return edits?.length ? {
+      why: `The route needs a different support layout. An earlier test linked this control to ${pixelCount(edits.length)} of the passage, and the active piece can stay on its current cell.`,
+      expected: 'The measured part of the passage should switch layout while the two pieces stay in place.',
+    } : {
+      why: 'This control shares a color with a passage region and its effect is still unknown. The active piece is on a different kind of support during the test.',
+      expected: 'Check whether a distant part of the passage changes while the two pieces stay in place.',
+    };
+  }
+  const destination = acquisition ? `the marker at ${position(acquisition.at)}`
+    : `the other piece at ${position(target!.at)}`;
+  const route = `The current measured route to ${destination} has ${stepsLeft} ${stepsLeft === 1 ? 'action' : 'actions'} left.`;
+  return {
+    why: acquisition ? `The missing control shares the marker’s color. ${route}`
+      : `${route} The next position aligns with the support grid used to plan it.`,
+    expected: acquisition && same(move.landing!, acquisition.at)
+      ? `The piece should reach ${position(move.landing!)}. Check whether contact adds a matching control to the panel.`
+      : `The piece should move to ${position(move.landing!)} and expose the support beneath its previous position.`,
+  };
+}
 
 function uniform(rows: NativeRows, [x, y]: NativePoint, pitch: number): number | null {
   const value = pixelAt(rows, [x, y]);
@@ -558,15 +602,17 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
       const actions = committed.map(step => step.command);
       const control = move.transfer ?? (move.control === null ? null : scene.controls[move.control]!);
       const edits = move.control === null ? null : local.effects[move.control];
-      const affectedSupport = edits?.length ? [
-        Math.min(...edits.map(edit => edit[0])), Math.min(...edits.map(edit => edit[1])),
-        Math.max(...edits.map(edit => edit[0])), Math.max(...edits.map(edit => edit[1])),
-      ] : null;
+      const affectedSupport = edits?.length ? editBounds(edits) : null;
       const pointBinding = control ? await ObservedInputDomain.makeLocusWitness(observation, rows, center(control.box), { reason: label, evidence }) : null;
       return { status: 'proposed', kind: family, actions, strategy: normal.selected.id, local, move, needId: need.id,
         ...(committed.length > 1 ? { route: committed } : {}),
-        steps: committed.map(step => ({ action: step.command, expected_after: step.landing,
-          ...(pointBinding ? { point_binding: pointBinding } : step.control !== null && laterControl ? { point_binding: laterControl } : {}) })),
+        steps: committed.map((step, index) => {
+          const measuredAt = step.control === null ? null : local.effectRefs?.[step.control];
+          return { action: step.command, expected_after: step.landing,
+            ...(pointBinding ? { point_binding: pointBinding } : step.control !== null && laterControl ? { point_binding: laterControl } : {}),
+            resolutionExplanation: { ...explainRouteStep(local, step, (path?.length ?? 1) - index, acquisition),
+              evidence: measuredAt && !evidence.includes(measuredAt) ? [...evidence, measuredAt] : evidence } };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Reach the other piece by finding connected support', mode: learns ? mode : route ? 'solving' : 'exploration',
           situation: label, agenda: primitive?.entries ?? normal.entries, evidence, actor: actor ? cell(actor.at, scene.pitch) : null,
@@ -656,12 +702,24 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
         return { events: [] };
       }
       const { local, move } = projectedStep(proposal, index, index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local);
+      const { actor, target, scene } = local;
       if (after.levels_completed > before.levels_completed && local.actor && local.target) {
         transfer = { epoch: before.level_epoch, pitch: local.scene.pitch, actor: local.actor.color, target: local.target.color,
           controlColors: local.scene.controls.filter((_, i) => !!local.effects[i]).map(control => control.color),
           evidence: [before.observation_ref, after.observation_ref], template: local.scene.template,
           ...(local.transferred ? { portalConfirmed: true } : {}) };
-        return { events: [], reviewEvidence: 'The measured controls made the supported route to the target possible.' };
+        if (actor && target && move.landing && same(move.landing, target.at)) {
+          const { pitch } = scene;
+          const departure = cell(actor.at, pitch), arrival = cell(target.at, pitch);
+          const onPad = scene.circuit?.pads.find(pad => same(pad.at, actor.at));
+          const completion = observedCompletionFrame(frames, encloseReturnRegions(departure, [arrival]), frame =>
+            atPiece(frame, { ...actor, at: target.at }, pitch)
+            && (onPad ? padVisible(frame, onPad, pitch) : uniform(frame, actor.at, pitch) === actor.floor)
+            && unchangedOutside(first, frame, [departure, arrival]));
+          if (completion) return { events: [], resolutionCompletion: completion,
+            reviewEvidence: 'The winning animation shows the active piece reaching the other piece’s position and exposing its previous support.' };
+        }
+        return { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const update = observeReturn({ local, move }, first, second);
@@ -673,6 +731,35 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
       if (state.scene.controls.length > local.scene.controls.length) {
         return { events: [], reviewEvidence: 'Contact with the marker made the missing control visible.' };
       }
+      if (update.stopped) return { events: [] };
+      if (actor && target && control !== null) {
+        const edits = update.effects[control];
+        if (edits?.length) {
+          const firstMeasurement = !local.effects[control];
+          const animation = firstMeasurement ? frames.findIndex(frame => {
+            if (frame.length !== first.length || frame.some((row, y) => row.length !== first[y]!.length)) return false;
+            const actual = remoteEdits(first, frame, scene.arena, scene.controls[control]!, !!local.recalled, !!scene.circuit);
+            return actual && sameEdits(actual, edits) && atPiece(frame, actor, scene.pitch) && atPiece(frame, target, scene.pitch);
+          }) : -1;
+          return { events: [], reviewEvidence: `The control changed ${pixelCount(edits.length)} in the passage while both pieces stayed in place.${firstMeasurement ? ' The route can now account for this change.' : ''}`,
+            ...(animation >= 0 ? { resolutionAnimation: { frameIndex: animation,
+              bounds: encloseReturnRegions(scene.controls[control]!.box, [editBounds(edits)]) } } : {}) };
+        }
+      }
+      if (update.actor && !actor) return { events: [], reviewEvidence:
+        `One piece moved by one cell to ${position(update.actor.at)}. The other kept its position. The piece that moved is the one controlled by this input.` };
+      if (move.transfer && update.actor) return { events: [], reviewEvidence:
+        `The active piece appeared on the matching pad at ${position(update.actor.at)}. The rest of the passage stayed in place.` };
+      if (actor && move.landing && move.acquisition && same(move.landing, move.acquisition.at)) {
+        const count = newControls(second, scene).filter(control => control.color === move.acquisition!.color).length;
+        const reached = `The piece reached the marker at ${position(move.landing)}.`;
+        if (count === 1) return { events: [], reviewEvidence: `${reached} A new control with the marker’s color appeared.` };
+        return { events: [], resolutionFinding: { verdict: count ? 'undecided' : 'refuted', observed: count
+          ? `${reached} ${count} new controls matched its color, leaving the link to a particular control unresolved.`
+          : `${reached} The panel still had the same controls with the marker’s color.` } };
+      }
+      if (actor && move.landing) return { events: [], reviewEvidence:
+        `The active piece reached ${position(move.landing)} and exposed the support at ${position(actor.at)}.` };
       return { events: [] };
     },
     state: () => ({ state, transfer, phaseMemory, ...(carryMemory ? { carryMemory } : {}) }),
