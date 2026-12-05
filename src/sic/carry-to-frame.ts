@@ -259,7 +259,7 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         const carrying = strategy === 'carry_toward_frame';
         const targetName = carrying ? 'the frame' : 'the matching object';
         return {
-          why: `The measured move brings ${carrying ? 'the carried object' : 'the controlled shape'} closer to ${targetName}. It reduces the horizontal and vertical gap between their centers from ${beforeDistance} to ${afterDistance} pixels, the smallest projected gap among the measured moves considered.`,
+          why: `Earlier measurements predict that ${carrying ? 'the carried object' : 'the controlled shape'} will move closer to ${targetName}. This move gives the smallest projected gap, from ${beforeDistance} to ${afterDistance} pixels, among the measured moves considered.`,
           expected: carrying ? 'The object moves with the controlled shape toward the frame.'
             : 'The controlled shape moves closer while the matching object stays in place.',
         };
@@ -424,6 +424,23 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
       const pair = candidates.length === 1 ? candidates[0]! : local.pair;
       state = { ...local, pair, actor: motion?.signature ?? local.actor, held, movedTogether, interaction, controls, stopped,
         frame: after.frame_hash, tried: [...local.tried, proposal.attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
+      const landing = proposal.walk?.[index];
+      if (landing) {
+        if (!motion) {
+          const observed = 'The position of the controlled shape was unresolved in this return. The proposed landing remains unverified.';
+          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
+        }
+        if (!equal(motion.bbox, landing.to)) {
+          const expected = distance(center(landing.to), center(proposal.subject));
+          const observed = distance(center(motion.bbox), center(proposal.subject));
+          return { events: [], reviewEvidence: `The controlled shape landed at a different position. The measured gap to the previously observed object was ${observed} pixels. The projection was ${expected} pixels.` };
+        }
+        const objectStillVisible = objectCandidates(after, proposal.local.pair).some(object => equal(object.bbox, proposal.subject));
+        if (objectStillVisible) return { events: [],
+          reviewEvidence: 'The controlled shape reached its projected landing and a matching object stayed in its earlier position.' };
+        const observed = 'The controlled shape reached its projected landing. The earlier position of the matching object was unresolved in the return.';
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
+      }
       return { events: [] };
     },
     state: () => ({ state, measuredCrossing, previousDelivery, multiple, guarded }),

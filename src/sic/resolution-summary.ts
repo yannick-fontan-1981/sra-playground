@@ -218,7 +218,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const opening = receipt.contactDiscoveries?.findings[0];
   const why = statedReason(receipt, plan);
   const checkResult = recordedExplorationOutcome(result);
-  const contradicted = check?.matched === false || check?.experimentVerdict === 'refuted';
+  const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
