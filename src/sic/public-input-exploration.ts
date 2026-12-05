@@ -21,7 +21,8 @@ import { sicNeedId } from './need-identity.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
-  stationaryCommandEvidence, type ObservedCommandGraph } from './observed-command-frontier.ts';
+  stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
+import { addressedCommandLabel } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
 import { repeatedInputTargets } from './repeated-input-targets.ts';
@@ -112,6 +113,28 @@ const graph = compileStrategyGraph({ id: 'understand_public_controls', version: 
 const explorationLimit = 40;
 const clickLimit = 30;
 const completion = 'G_official_completion';
+
+function explainInputChoice(choice: ObservedCommandChoice, depth: number,
+  change?: { readonly action: string; readonly evidence: string } | null) {
+  const probe = addressedCommandLabel(choice.probe);
+  const alternate = choice.alternative && addressedCommandLabel(choice.alternative);
+  if (!probe || (choice.alternative && !alternate)) return undefined;
+  const distance = depth === 1 ? 'one known step' : `${depth} known steps`;
+  const location = depth ? `The closest board with an untried input is ${distance} away.` : 'This board still has an untried input.';
+  const prior = change && addressedCommandLabel(change.action);
+  const comparison = choice.criterion === 'only' ? `${probe} is the only untried command at that distance.`
+    : choice.criterion === 'deferred' && prior ? `${prior} changed the board. ${alternate} would reverse that direction, so SIC tests ${probe} first.`
+    : choice.criterion === 'fewer_returns' ? `${probe} has fewer recorded returns across explored boards than ${alternate} (${choice.witnessedReturns} vs ${choice.alternativeReturns}).`
+    : `${probe} and ${alternate} have the same priority. SIC takes the first it encountered.`;
+  return {
+    purpose: depth ? `Return to a known board to test ${probe}` : `Test ${probe} on this board`,
+    why: `${location} ${comparison}`,
+    expected: depth ? 'Check that this command reaches the previously observed arrangement before continuing to the test.'
+      : 'Compare the pieces, board and available commands against their state before the test.',
+    ...(depth ? {} : { mode: 'measurement' }),
+    ...(choice.criterion === 'deferred' && change ? { evidence: [change.evidence] } : {}),
+  };
+}
 
 type ClickedControl = { box: NativeBox; point: NativePoint; remaining: string[]; evidence: string; destination: string };
 type RevealedControl = { command: NativeCommand; box: NativeBox; contact: NativeBox; before: string; observation: string; ink?: number };
@@ -1139,6 +1162,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         : walk ? commandKey(walk.route[0]!.command) : mechanism ? commandKey(mechanism.motion.footing.command)
           : programming ? commandKey(programming.program.selector.command)
           : terrainStep ? commandKey(terrainStep.command) : unmeasured ?? (terrain ? commandKey(terrain.command) : null);
+      let inputChoice: ObservedCommandChoice | undefined;
       const frontier = projectionOnly
         ? projected ?? (recalledJoint && jointKey ? { action: jointKey, probe: jointKey, depth: 0, first: null } : null)
         : contextualCommand ? { action: contextualCommand, probe: contextualCommand, depth: walk?.route.length ?? 0, first: null }
@@ -1151,7 +1175,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ?? travelFrontier
           ?? panelProbe ?? directionalProbe
           ?? observedCommandFrontier(local.transitions, source, keys, budget,
-          board => board === source ? keys : local.options[board] ?? [], deferred);
+          board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; });
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const collectionTrial = frontier === preferred ? trial : null;
@@ -1328,6 +1352,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         : exchangeSeries ? exchangeSeries.steps.map(step => ({ action: { action_ref: step.command, data: {} }, expected_after: visibleCellBox(step.pose.actor) }))
         : (pushSeries ?? pullSeries?.steps ?? contactSeries?.steps)?.map(step => ({ action: step.command, expected_after: visibleCellBox(step.after.actor) }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
+      const comparisonExplanation = inputChoice &&
+        (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
+        ? explainInputChoice(inputChoice, frontier.depth, lastChange) : undefined;
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;
@@ -1364,7 +1391,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(transport?.bridge ? { bridgeTarget: { tool: transport.motion.tool, target: transport.bridge.target } } : {}),
         ...(opening ? { accessGoal: opening.goal } : {}),
         ...(frontier.first?.destination ? { expected: frontier.first.destination } : {}),
-        steps: steps ?? [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}) }],
+        steps: steps ?? [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
+          ...(comparisonExplanation ? { resolutionExplanation: comparisonExplanation } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

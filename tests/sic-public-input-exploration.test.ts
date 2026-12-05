@@ -6,6 +6,7 @@ import { NativeKnowledgeStore } from '../src/logos-engine/v6-knowledge-store.ts'
 import { componentCenterPoint } from '../src/sic/interior-shape-targets.ts';
 import { createSicPublicInputExploration, currentControlledMotion, currentPanelFrontier } from '../src/sic/public-input-exploration.ts';
 import { observedCommandFrontier, observedCommandKey, rememberCommandReturn, type ObservedCommandGraph } from '../src/sic/observed-command-frontier.ts';
+import { addressedCommandLabel } from '../src/sic/public-command-label.ts';
 import { commandPanelState, visibleCommandPanel } from '../src/sic/visible-command-panel.ts';
 import { confirmsPanelTranslation, learnPanelDirection, learnPanelTerrain, matchesPanelTerrain, panelActor, projectPanelContact, projectPanelMarker,
   projectPanelFooting, projectPanelTerrain, rememberPanelTerrain, type PanelWalker } from '../src/sic/panel-context-probe.ts';
@@ -581,4 +582,21 @@ test('SIC tests a direction after a click changes a piece and binds the observed
   assert.equal(currentControlledMotion(checkpoint, next)?.command, probe.actions[0]!.action_ref);
   assert.equal(currentControlledMotion(checkpoint, { ...next, observation_ref: 'later' }), undefined);
   assert.equal(currentControlledMotion(checkpoint, { ...next, level_epoch: next.level_epoch + 1 }), undefined);
+});
+test('reports the criterion comparing distinct addressed commands at the nearest frontier', () => {
+  const graph: ObservedCommandGraph = {};
+  const first = 'ACTION6:9,2', second = 'ACTION6:31,18', third = 'ACTION2';
+  rememberCommandReturn(graph, 'old-one', 'old-two', first, 'first-return');
+  rememberCommandReturn(graph, 'old-two', 'old-one', first, 'first-repeat');
+  rememberCommandReturn(graph, 'old-two', 'old-one', third, 'down-return');
+  const choices = [first, second, third];
+  const receipts: unknown[] = [];
+  assert.equal(observedCommandFrontier(graph, 'current', choices, 1, () => choices, undefined,
+    record => receipts.push(record))?.probe, second);
+  assert.deepEqual(receipts[0], { probe: second, alternative: third, criterion: 'fewer_returns', witnessedReturns: 0, alternativeReturns: 1 });
+  assert.equal(observedCommandFrontier(graph, 'current', [second, third], 1, () => [second, third], second,
+    record => receipts.push(record))?.probe, third);
+  assert.deepEqual(receipts[1], { probe: third, alternative: second, criterion: 'deferred', witnessedReturns: 1, alternativeReturns: 0 });
+  assert.equal(addressedCommandLabel(first), 'Click at (9, 2)');
+  assert.equal(addressedCommandLabel(second), 'Click at (31, 18)');
 });

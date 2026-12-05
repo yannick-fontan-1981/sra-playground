@@ -2,6 +2,13 @@ import type { NativeCommand, NativeObservation } from '../logos-engine/v6-native
 
 type Transition = { action: string; destination: string | null; evidence: string };
 export type ObservedCommandGraph = Record<string, Transition[]>;
+export interface ObservedCommandChoice {
+  readonly probe: string;
+  readonly alternative?: string;
+  readonly criterion: 'only' | 'deferred' | 'fewer_returns' | 'encounter_order';
+  readonly witnessedReturns: number;
+  readonly alternativeReturns: number;
+}
 
 export const observedCommandState = (observation: NativeObservation) =>
   `${observation.frame_hash}:${[...observation.available_action_refs].sort().join(',')}`;
@@ -32,7 +39,8 @@ export function rememberCommandReturn(graph: ObservedCommandGraph, source: strin
 
 /** Follow only witnessed transitions to a state with an untried command. */
 export function observedCommandFrontier(graph: ObservedCommandGraph, current: string, actions: readonly string[], budget: number,
-  actionsAt: (state: string) => readonly string[] = () => actions, deferProbe?: string) {
+  actionsAt: (state: string) => readonly string[] = () => actions, deferProbe?: string,
+  reportChoice?: (choice: ObservedCommandChoice) => void) {
   type Route = { state: string; first: Transition | null; depth: number };
   const queue: Route[] = [{ state: current, first: null, depth: 0 }];
   const seen = new Set([current]);
@@ -42,6 +50,7 @@ export function observedCommandFrontier(graph: ObservedCommandGraph, current: st
   }
   const compareProbes = (a: string, b: string) => Number(a === deferProbe) - Number(b === deferProbe)
     || (attempts.get(a) ?? 0) - (attempts.get(b) ?? 0);
+  const considered = reportChoice ? new Set<string>() : undefined;
   let best: { action: string; probe: string; depth: number; first: Transition | null } | null = null;
   for (const route of queue) {
     if (route.depth >= budget || (best && route.depth > best.depth)) break;
@@ -49,6 +58,7 @@ export function observedCommandFrontier(graph: ObservedCommandGraph, current: st
     for (const action of actionsAt(route.state)) {
       const edge = edges.find(candidate => candidate.action === action);
       if (!edge) {
+        considered?.add(action);
         if (!best || compareProbes(action, best.probe) < 0) {
           best = { action: route.first?.action ?? action, probe: action, depth: route.depth, first: route.first };
         }
@@ -57,6 +67,17 @@ export function observedCommandFrontier(graph: ObservedCommandGraph, current: st
         queue.push({ state: edge.destination, first: route.first ?? edge, depth: route.depth + 1 });
       }
     }
+  }
+  if (best && considered && reportChoice) {
+    let alternative: string | undefined;
+    for (const probe of considered) {
+      if (probe !== best.probe && (!alternative || compareProbes(probe, alternative) < 0)) alternative = probe;
+    }
+    const witnessedReturns = attempts.get(best.probe) ?? 0;
+    const alternativeReturns = alternative ? attempts.get(alternative) ?? 0 : 0;
+    reportChoice({ probe: best.probe, alternative, witnessedReturns, alternativeReturns,
+      criterion: !alternative ? 'only' : alternative === deferProbe ? 'deferred'
+        : witnessedReturns < alternativeReturns ? 'fewer_returns' : 'encounter_order' });
   }
   return best;
 }

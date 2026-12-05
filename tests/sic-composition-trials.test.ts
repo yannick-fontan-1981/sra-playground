@@ -75,8 +75,16 @@ test('a measured control can be recombined with a different object and refuted b
   const approach = await family.proposeInGroup!(exhaustedGroup, b, frame, inputs, 19);
   assert.ok(approach?.goal);
   assert.equal(approach.actions[0]!.action_ref, 'ACTION4');
-  assert.equal((await family.after(approach, 0, b, c, frame, frame)).matched, true);
-  assert.equal((await family.after(approach, 0, b, b, frame, frame)).matched, false);
+  assert.match(String((approach.steps?.[0]?.resolutionExplanation as { why?: string } | undefined)?.why), /from 6 to 5 board pixels/);
+  const closer = await family.after(approach, 0, b, c, frame, frame);
+  assert.equal(closer.matched, true);
+  assert.match(String(closer.observed), /shrunk from 6 to 5/);
+  const stayed = await family.after(approach, 0, b, b, frame, frame);
+  assert.equal(stayed.matched, false);
+  assert.match(String(stayed.observed), /stayed at 6/);
+  const lost = await family.after(approach, 0, b, { ...c, entities: c.entities.slice(1) }, frame, frame);
+  assert.equal(lost.matched, null);
+  assert.match(String(lost.observed), /could not track both/);
 });
 test('different observed routes back to the same scene can also trigger a composition trial', async () => {
   const family = createCompositionTrials();

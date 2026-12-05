@@ -153,6 +153,18 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
             : edit.cell.col === 0 ? 'Select the material reserved for this worker'
               : job?.kind === 'move' ? 'Prepare the transfer to a room with a free slot'
                 : job?.kind === 'rewrite' ? 'Prepare the local recipe' : 'Select the furnace that can accept the reserved crate';
+        const activeJobs = turn.jobs.filter(Boolean).length;
+        const explanation = !edit ? {
+          why: `The current selections match the ${activeJobs} planned jobs. The plan accounts for the available stock, room capacity and whether each receiver is ready.`,
+          expected: 'Check the material counts in each room and which receivers are ready again after the turn.',
+        } : {
+          why: edit.pause ? 'The plan reserved jobs for the other workers. Pausing this worker keeps it from using stock outside the plan.'
+            : edit.cell.col === 0 ? 'The plan counted an available piece of this material and reserved it for this worker.'
+            : job?.kind === 'move' ? 'The receiving room has a free slot for this material, and the transfer keeps the next job possible.'
+            : job?.kind === 'rewrite' ? 'This room displays a transformation for the reserved material.'
+            : 'This room displays a receiver for the reserved material, and the measured state says it is ready.',
+          expected: 'Check that this setting changes to the planned job while the existing stock stays in place.',
+        };
         const binding = point && await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
         const next = { ...local, lattices, workshop: layout, workshopTurn: turn };
         return { status: 'proposed', kind: verifyPanelConfigurationId, actions: [command], local: next, symbols: local.symbols,
@@ -160,7 +172,7 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
           workshopAction: { expected: edit ? stock : turn.expected, ...(edit ? { edit: { panel: edit.panel,
             row: edit.cell.row, col: edit.cell.col, pause: edit.pause } } : {}) },
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-          steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}) }],
+          steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: explanation }],
           sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
             edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
           sicSituationCard: { strategy, need: 'Use the available crates and schedule the next jobs', mode, situation: label,
@@ -239,6 +251,19 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         : 'Run the prepared activities and check the stock in each room after the turn';
       const label = chain ? chainLabel : transfers ? destinationEdit ? 'Select the room with the matching receiver' : 'Test the planned deliveries'
         : outputs.length ? 'Run the selected transformations and compare each material return' : panelMatchingStrategies[phase];
+      const explanation = point ? {
+        why: destinationEdit || chain?.edit?.parameter ? 'The destination displays a receiver for this material. Selecting it prepares the next delivery.'
+          : editedTask?.parameter ? 'The next activity is in another room. The current activity can transfer the material there.'
+          : editedTask?.next ? 'The displayed local transformation produces the material needed by the next activity.'
+          : 'The displayed activity accepts the currently selected material.',
+        expected: 'Check that the intended setting changes and that the other panels keep their selections.',
+      } : {
+        why: chain ? 'The selections are in place for the planned chain. A joint return can show whether the materials reach the next stage.'
+          : transfers ? 'The materials have matching receivers in different rooms. One turn can check whether each delivery reaches its own receiver.'
+          : outputs.length ? 'The selected transformations display the outputs needed by the next operation.'
+          : 'Each current selection matches a displayed material requirement. SIC can now test their joint effect.',
+        expected: 'Check the returned material and room marker in each panel against the prepared settings.',
+      };
       const parent = 'G_official_completion';
       const objective = { kind: 'apply_matching_material_activities', scope: ref.split(':revision:', 1)[0]!,
         subjects: ['current_materials', 'displayed_receivers'],
@@ -252,7 +277,7 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         ...(destinationEdit || chain?.edit?.parameter ? { destinationEdit: true } : {}),
         ...(chain?.edit ? { chainEdit: { panelId: chain.edit.panel.id, row: chain.edit.control.row,
           ...(chain.edit.parameter ? { col: chain.edit.parameter.col } : {}), previous: projection } } : chain ? { chainReturn: chain.predicted } : {}),
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}) }],
+        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: explanation }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
