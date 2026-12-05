@@ -22,6 +22,30 @@ type Proposal = NativeProposal & { local: State; scene: Scene; choice: Choice; n
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const attempt = (focus: readonly number[], point: NativePoint) => JSON.stringify([focus, point]);
 
+function explainScopeChoice(choice: Choice, possible: readonly number[]) {
+  const [x, y] = choice.point;
+  const location = `column ${x + 1}, row ${y + 1}`;
+  if (choice.mode === 'navigate') return {
+    why: `An earlier click on this control shape changed the visible group. SIC reuses it at ${location} to reach more candidates while preserving what it has ruled out.`,
+    expected: 'Look for a different group to become visible while the remaining candidates stay the same.',
+  };
+  if (!choice.shape) return {
+    why: `The candidate at ${location} is still possible. A direct click tests this one site and can tell SIC whether to keep it among the candidates.`,
+    expected: 'Check whether the reaction stays around this site or reaches the whole grid.',
+  };
+  const inGroup = possible.filter(member => choice.group.includes(member)).length;
+  const scope = `This control’s visible group contains ${inGroup} of the ${possible.length} remaining candidates.`;
+  const split = `If it tests the group, either scope of response would leave at most ${choice.possibleAfter} candidates.`;
+  if (choice.mode === 'test') return {
+    why: `${scope} An earlier return established the group test. This group gives the smallest worst-case candidate count of the known tests, leaving at most ${choice.possibleAfter}.`,
+    expected: 'Compare the first sites that react with the whole grid to decide which candidates remain.',
+  };
+  return {
+    why: `${scope} SIC needs to learn whether this control changes the view or tests the group.${choice.possibleAfter < possible.length ? ` ${split}` : ''}`,
+    expected: 'Look for a different visible group or a reaction that starts in a group and stays there or spreads across the grid.',
+  };
+}
+
 function choose(scene: Scene, local: State): Choice | null {
   const { focus, controls, boxes, scope_members: scopeMembers } = scene;
   const remaining = local.possible.length;
@@ -107,7 +131,7 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       return {
         status: 'proposed', kind: family, local, scene, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, point_binding: witness, expected_after: null }],
+        steps: [{ action, point_binding: witness, expected_after: null, resolutionExplanation: explainScopeChoice(choice, local.possible) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts } } : {}),
@@ -152,7 +176,8 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       const effects = choice.shape && changed ? { ...local.effects, [choice.shape]: { mode: 'navigate' as const, ref: after.observation_ref } } : local.effects;
       memory = { ...local, tried, effects, refs: changed ? refs : local.refs };
       return changed ? { events: [{ kind: 'sic_observed_scope_navigation', candidates: local.possible.length, observation: after.observation_ref }],
-        reviewEvidence: `The visible group changed. ${local.possible.length} candidates remained.` } : { events: [] };
+        reviewEvidence: `The visible group changed. ${local.possible.length} candidates remained.` }
+        : { events: [], reviewEvidence: `The group and the scope of its reaction remain unresolved. All ${local.possible.length} candidates are still possible.` };
     },
     state: () => ({ memory }),
     restore(value: NativeRecord) { memory = structuredClone(value.memory as State | null); },

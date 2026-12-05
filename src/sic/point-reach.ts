@@ -19,6 +19,7 @@ const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const inside = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => x >= l && x <= r && y >= t && y <= b;
 const square = (p: Part, n: number) => width(p.bbox) === n && height(p.bbox) === n && p.area === n ** 2;
+const pointLabel = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
 
 export function measurePointReach(rows: NativeRows, parts: Part[]): Layout | null {
   const frameWidth = rows[0]?.length ?? 0;
@@ -104,9 +105,17 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
       const sprite = ([x, y]: NativePoint): NativeBox => [x - half, y - half, x - half + layout.side - 1, y - half + layout.side - 1];
       const situation = strategy === 'P05' ? 'Test whether the sprite can move to a nearby point and measure the cost'
         : contact ? 'Test contact with the framed receptor using the measured range' : 'Move toward the receptor in steps supported by the measured range';
+      const destination = pointLabel(target);
+      const why = !local.radius
+        ? `The top marker and the square on the field match in size and color. SIC clicks toward the receiving frame to test the square’s travel and read the change in the reserve bar.`
+        : contact ? `Earlier clicks established how far the square can move. The next reachable point is inside the receiving frame at ${destination}, where SIC can test whether contact advances the level.`
+          : `The receiving frame lies beyond the next measured step. SIC chooses ${destination}, the farthest available point it found along the direct approach using the observed range.`;
+      const expected = `Check whether the square is centred at ${destination} and ${local.unitCost === null
+        ? 'measure the change in the reserve bar' : `whether the reserve bar shrinks by the previously observed cost of ${local.unitCost} ${local.unitCost === 1 ? 'pixel' : 'pixels'}`}.${contact ? ' Also check whether the level advances.' : ''}`;
       return {
         status: 'proposed', kind: verifyPointAccessId, local, actor, target, reserve, needId: need.id,
-        binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action], steps: [{ action, expected_after: target, point_binding: witness }],
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
+        steps: [{ action, expected_after: target, point_binding: witness, resolutionExplanation: { why, expected } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -133,15 +142,24 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
         reason: arrived ? 'point_landing_observed' : spent > 0 ? 'point_refused_and_reserve_spent' : 'point_landing_missing' };
     },
     record(before, after, _action, _first, second, proposal) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { local, actor, target, reserve } = proposal;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        return { events: [], ...(after.levels_completed > before.levels_completed && inside(local.layout.goal, target)
+          ? { reviewEvidence: `SIC clicked inside the receiving frame at ${pointLabel(target)}. The square’s landing at that point remains unverified in the return.` } : {}) };
+      }
       const actual = pointReachActor(geometricComponents(second), local.layout), arrived = !!actual && same(actual, target);
       const distance = Math.hypot(actor[0] - target[0], actor[1] - target[1]);
       const cost = reserve - pointReachReserve(second, local.layout);
       memory = { ...local, radius: arrived ? Math.max(local.radius, distance) : local.radius,
         unitCost: cost > 0 ? cost : local.unitCost, evidence: [...local.evidence.slice(-4), after.observation_ref],
         blocked: arrived ? local.blocked : rememberRouteRefusal(local.blocked, actor, target.join(','), after.observation_ref) };
-      return { events: [] };
+      const movement = arrived ? `The square reached ${pointLabel(target)}.`
+        : actual ? same(actual, actor) ? 'The square stayed at its previous position.'
+          : `The square reached ${pointLabel(actual)}, away from the clicked point.`
+          : 'The square’s position could not be identified in the return.';
+      const gauge = cost === 0 ? 'The visible reserve bar kept its length.'
+        : `The visible reserve bar ${cost > 0 ? 'shrank' : 'grew'} by ${Math.abs(cost)} ${Math.abs(cost) === 1 ? 'pixel' : 'pixels'}.`;
+      return { events: [], reviewEvidence: `${movement} ${gauge}` };
     },
     state: () => ({ memory }),
     restore(value: NativeRecord) { memory = structuredClone(value.memory as Memory | null); },

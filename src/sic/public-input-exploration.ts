@@ -76,6 +76,7 @@ import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool,
   panelTransportPose, unchangedPanelTransport } from './panel-mechanism-probe.ts';
 import { comparePanelSupportAccess } from './panel-access-comparison.ts';
 import { planPanelBridge, type PanelBridgeTarget } from './panel-bridge-planning.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const publicInputExplorationId = 'sic_public_input_exploration';
 export const projectedPublicEffectsGroup = 'test_projected_public_effect';
@@ -125,23 +126,38 @@ const explorationLimit = 40;
 const clickLimit = 30;
 const completion = 'G_official_completion';
 
+type VisibleInput = { command: NativeCommand; box: NativeBox | null; marker: boolean; repeated: boolean;
+  shape?: { color: number; area: number } };
+
 function explainInputChoice(choice: ObservedCommandChoice, depth: number,
-  change?: { readonly action: string; readonly evidence: string } | null) {
+  change: { readonly action: string; readonly evidence: string } | null | undefined,
+  candidates: ReadonlyMap<string, VisibleInput>, palette: readonly string[]) {
   const probe = addressedCommandLabel(choice.probe);
   const alternate = choice.alternative && addressedCommandLabel(choice.alternative);
   if (!probe || (choice.alternative && !alternate)) return undefined;
   const distance = depth === 1 ? 'one known step' : `${depth} known steps`;
-  const location = depth ? `The closest board with an untried input is ${distance} away.` : 'This board still has an untried input.';
+  const target = depth === 0 ? candidates.get(choice.probe) : undefined;
+  const peer = depth === 0 && choice.alternative ? candidates.get(choice.alternative) : undefined;
+  const location = depth ? `The closest board with an untried input is ${distance} away.`
+    : target?.shape ? `The ${colorName(target.shape.color, palette)} ${target.marker ? 'mark' : 'shape'} at this point has no click return on the current board.`
+      : `${probe} still has no return on this board.`;
+  const tied = choice.witnessedReturns === 0 ? 'Neither input has a recorded return on any explored board.'
+    : `Both inputs have ${choice.witnessedReturns} recorded ${choice.witnessedReturns === 1 ? 'return' : 'returns'}.`;
+  const visibleOrder = target?.shape && peer?.shape && !target.repeated && !peer.repeated
+    && !target.marker && !peer.marker && target.shape.area > peer.shape.area
+    ? `SIC lists the larger visible shape first (${target.shape.area} versus ${peer.shape.area} pixels).`
+    : `SIC tests ${probe} before ${alternate} because it appears first in the candidate order.`;
   const prior = change && addressedCommandLabel(change.action);
   const comparison = choice.criterion === 'only' ? `${probe} is the only untried command at that distance.`
     : choice.criterion === 'deferred' && prior ? `${prior} changed the board. ${alternate} would reverse that direction, so SIC tests ${probe} first.`
     : choice.criterion === 'fewer_returns' ? `${probe} has fewer recorded returns across explored boards than ${alternate} (${choice.witnessedReturns} vs ${choice.alternativeReturns}).`
-    : `${probe} and ${alternate} have the same priority. SIC takes the first it encountered.`;
+    : `${tied} ${visibleOrder}`;
   return {
     purpose: depth ? `Return to a known board to test ${probe}` : `Test ${probe} on this board`,
     why: `${location} ${comparison}`,
     expected: depth ? 'Check that this command reaches the previously observed arrangement before continuing to the test.'
-      : 'Compare the pieces, board and available commands against their state before the test.',
+      : target?.shape ? 'Check whether the clicked region changes, another part of the board reacts, or a command becomes available.'
+        : 'Compare the pieces and available commands before and after this input.',
     ...(depth ? {} : { mode: 'measurement' }),
     ...(choice.criterion === 'deferred' && change ? { evidence: [change.evidence] } : {}),
   };
@@ -566,8 +582,8 @@ function repeatedInteriorMarkers(parts: ReturnType<typeof geometricComponents>, 
 }
 
 function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[], includeRepeated: boolean) {
-  const candidates = new Map(inputs.filter(command => /^ACTION[1-5]$/.test(command.action_ref))
-    .map(command => [commandKey(command), { command, box: null as NativeBox | null, marker: false, repeated: false }]));
+  const candidates = new Map<string, VisibleInput>(inputs.filter(command => /^ACTION[1-5]$/.test(command.action_ref))
+    .map(command => [commandKey(command), { command, box: null, marker: false, repeated: false }]));
   if (!observation.available_action_refs.includes('ACTION6')) return candidates;
   const width = rows[0]!.length, height = rows.length;
   const components = geometricComponents(rows);
@@ -584,7 +600,8 @@ function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs:
     const { bbox } = part;
     const [x, y] = componentCenterPoint(part);
     const command = { action_ref: 'ACTION6', data: { x, y } };
-    candidates.set(commandKey(command), { command, box: bbox, marker: isMarker(part), repeated: repeated.has(part) });
+    candidates.set(commandKey(command), { command, box: bbox, marker: isMarker(part), repeated: repeated.has(part),
+      shape: { color: part.color, area: part.area } });
   }
   return candidates;
 }
@@ -1394,7 +1411,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
       const comparisonExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
-        ? explainInputChoice(inputChoice, frontier.depth, lastChange) : undefined;
+        ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
       const namedProbe = addressedCommandLabel(frontier.action);
       const probeExplanation = namedProbe && selected.id === 'compare_public_input' && (recalledDirection ? {
         why: `${namedProbe} changed the board at the preceding level. ${lastChange?.action.startsWith('ACTION6:')
