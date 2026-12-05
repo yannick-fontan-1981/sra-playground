@@ -150,12 +150,13 @@ export function measureCompletionBars(
   if (changes.length !== 1) return undefined;
   const { ordered, prior, differences } = changes[0]!;
   const aligned = new Set(ordered.map(bar => bar.box[1])).size === 1;
-  if (!aligned && differences.length !== 1) return undefined;
   const direction = differences[0]! > 0 ? 'shorter' : 'taller';
+  const heights = (bars: readonly Bar[]) => bars.map(({ box }) => box[3] - box[1] + 1).join(', ');
   const observation = aligned
     ? String(ordered.length) + ' vertical bars reached the same height immediately before the level completed.'
-    : 'One of the ' + ordered.length + ' vertical bars became ' + direction + ' by ' + Math.abs(differences[0]!)
-      + ' pixels before the level completed. The other bars ended at their previous heights.';
+    : differences.length === 1 ? 'One of the ' + ordered.length + ' vertical bars became ' + direction + ' by ' + Math.abs(differences[0]!)
+      + ' pixels before the level completed. The other bars ended at their previous heights.'
+      : `From left to right, the bar heights changed from ${heights(prior.map(matches => matches[0]!))} pixels to ${heights(ordered)} pixels before the level completed.`;
   const box: NativeBox = [ordered[0]!.box[0], Math.min(...ordered.map(bar => bar.box[1]), ...prior.map(matches => matches[0]!.box[1])),
     ordered.at(-1)!.box[2], ordered[0]!.box[3]];
   return {

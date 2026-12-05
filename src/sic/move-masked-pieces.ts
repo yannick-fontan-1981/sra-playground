@@ -1,7 +1,7 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { SELECTED_RIGID_DIRECTIONS, selectedRigidMoved, selectedRigidPoint, selectedRigidPoses, selectedRigidScene } from '../logos-engine/v6-selected-rigid-geometry.ts';
+import { SELECTED_RIGID_DIRECTIONS, selectedRigidBodyVisible, selectedRigidMoved, selectedRigidPoint, selectedRigidPoses, selectedRigidScene } from '../logos-engine/v6-selected-rigid-geometry.ts';
 import { selectedRigidRoute, SELECTED_RIGID_SOURCE_LIMITS, SelectedRigidIncomplete } from '../logos-engine/v6-selected-rigid-search.ts';
 import type { SelectedRigidPoses, SelectedRigidRouteStep, SelectedRigidScene } from '../logos-engine/v6-selected-rigid-types.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
@@ -52,7 +52,8 @@ function partiallyInserted(scene: SelectedRigidScene): boolean {
 
 function explainRigidStep(scene: SelectedRigidScene, choice: Choice, stepIndex: number) {
   const [index, , predicted] = choice.route[stepIndex]!;
-  const target = scene.bodies[index]!.key === scene.receptacle.key;
+  const moving = scene.bodies[index]!;
+  const target = moving.key === scene.receptacle.key;
   const purpose = target ? 'move the piece that fits the marked opening' : 'make space for the piece that fits the marked opening';
   if (choice.kind === 'select') return {
     why: `The next part of the route needs to ${purpose}. Select the piece that must move first.`,
@@ -66,10 +67,30 @@ function explainRigidStep(scene: SelectedRigidScene, choice: Choice, stepIndex: 
     };
   }
   const [x, y] = predicted[index]!, remaining = choice.route.length - stepIndex;
+  const destination = `row ${y + 1}, column ${x + 1}`;
+  const count = `${remaining} ${remaining === 1 ? 'piece move' : 'piece moves'}`;
+  const planned = `The route has ${count} left, including this one.`;
+  let clearsApproach = false;
+  if (!target) {
+    const previous = choice.route[stepIndex - 1]?.[2][index] ?? moving.position;
+    const area = new Set(moving.mask.map(([dx, dy]) => `${x + dx},${y + dy}`));
+    const vacated = new Set(moving.mask.map(([dx, dy]) => `${previous[0] + dx},${previous[1] + dy}`).filter(cell => !area.has(cell)));
+    clearsApproach = choice.route.slice(stepIndex + 1).some(([index, , positions]) => {
+      const piece = scene.bodies[index]!;
+      if (piece.key !== scene.receptacle.key) return false;
+      const [left, top] = positions[index]!;
+      return piece.mask.some(([dx, dy]) => vacated.has(`${left + dx},${top + dy}`));
+    });
+  }
+  const why = target && same(predicted[index]!, scene.receptacle.position)
+    ? `This step aims to put the full ${moving.mask.length}-cell outline into its matching opening.`
+    : target ? `The piece that fits the opening moves toward it via ${destination}. ${planned}`
+      : clearsApproach ? `Moving this piece to ${destination} vacates space that the piece bound for the opening needs later. ${planned}`
+        : `The route moves this piece to ${destination} to make room for the approach to the opening. ${planned}`;
   return {
-    why: `This is the next step to ${purpose}. The planned route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.`,
+    why,
     expected: y >= scene.geometry.size[1] ? 'Check whether the piece clears the opening and the game advances.'
-      : `Check the full outline of the moved piece at row ${y + 1}, column ${x + 1} and the other pieces at their earlier positions.`,
+      : `Check the full outline of the moved piece at ${destination} and the other pieces at their earlier positions.`,
   };
 }
 
@@ -267,7 +288,8 @@ export function createSicMoveMaskedPieces(id = moveMaskedPiecesId): NativeFamily
         const { scene } = local, body = scene.bodies[choice.index]!, target = scene.receptacle;
         const predicted = choice.route[0]?.[2], landing = predicted?.[choice.index];
         if (body.key === target.key && predicted && landing && same(landing, target.position) && !same(body.position, landing)) {
-          const bounds = encloseReturnRegions(boxFor(scene, body.position, body.mask), [boxFor(scene, target.position, target.mask)]);
+          const source = boxFor(scene, body.position, body.mask), destination = boxFor(scene, target.position, target.mask);
+          const bounds = encloseReturnRegions(source, [destination]);
           const matches = (rows: NativeRows) => {
             const observed = selectedRigidScene(rows, scene, measurement);
             return !!observed && samePoses(selectedRigidPoses(observed), predicted);
@@ -275,6 +297,19 @@ export function createSicMoveMaskedPieces(id = moveMaskedPiecesId): NativeFamily
           const witness = !matches(first) && observedCompletionFrame(frames ?? [], bounds, matches);
           if (witness) return { events: [], resolutionCompletion: witness,
             reviewEvidence: 'The winning animation shows the whole piece at the matching opening, with the other pieces in their predicted positions.' };
+          if (selectedRigidBodyVisible(first, scene.geometry, body, body.position) && !selectedRigidBodyVisible(first, scene.geometry, body, landing)) {
+            const anchors = scene.bodies.filter((_, piece) => piece !== choice.index);
+            const anchoredRegion = encloseReturnRegions(bounds, anchors.map(piece => boxFor(scene, piece.position, piece.mask)));
+            const placement = anchors.length && observedCompletionFrame(frames, anchoredRegion, frame =>
+              frame.length === first.length && frame.every((row, y) => row.length === first[y]?.length)
+              && selectedRigidBodyVisible(frame, scene.geometry, body, landing)
+              && !selectedRigidBodyVisible(frame, scene.geometry, body, body.position)
+              && anchors.every(piece => selectedRigidBodyVisible(frame, scene.geometry, piece, piece.position)));
+            if (placement) return { events: [], resolutionCompletion: placement,
+              reviewEvidence: 'The moving piece’s full outline appears in the marked opening. The other pieces are visible at their previous positions.' };
+          }
+          if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [],
+            reviewEvidence: 'The selected piece’s full outline matches the opening. SIC used its final step into that outline. The piece’s final position remains unverified in the return.' };
         }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };

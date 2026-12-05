@@ -3,6 +3,7 @@ import { framedPatterns } from '../logos-engine/v6-geometric-scene.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { firstSceneChange } from './completion-evidence.ts';
 
 type Basin = { box: NativeBox; empty: number };
 type Extent = readonly [number, number];
@@ -422,4 +423,24 @@ export function observeSupplyRelease(layout: SupplyLayout, before: NativeRows, f
     room = after;
   }
   return release;
+}
+
+export function observeDirectSupplyDelivery(layout: SupplyLayout, before: NativeRows, frames: readonly NativeRows[], choice: SupplyChoice):
+  (NativeCompletionWitness & { receivers: number }) | undefined {
+  if (layout.stored || layout.buffered || choice.kind !== 'deliver') return;
+  const enabled = layout.receivers.filter(receiver => open(before, receiver.gate, layout) === true);
+  const gates = [layout.relay.gate, ...layout.receivers.map(receiver => receiver.gate)];
+  const transition = firstSceneChange(before, frames);
+  const limit = transition < 0 ? frames.length : transition;
+  let witness: (NativeCompletionWitness & { receivers: number }) | undefined;
+  for (let frameIndex = 0; frameIndex < limit; frameIndex++) {
+    const frame = frames[frameIndex]!;
+    if (!gates.every(gate => open(before, gate, layout) === open(frame, gate, layout))) continue;
+    if (!supplyOutcome(choice, layout, before, frame)) continue;
+    const filled = enabled.filter(receiver => count(frame, receiver.box, receiver.empty) < count(before, receiver.box, receiver.empty));
+    if (filled.length > (witness?.receivers ?? 0)) {
+      witness = { frameIndex, bounds: encloseReturnRegions(layout.stock.box, filled.map(receiver => receiver.box)), receivers: filled.length };
+    }
+  }
+  return witness;
 }
