@@ -1,7 +1,10 @@
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { observedPushBody, observedPushGate, type CoverageLearning, type CoverageTransfer } from './observed-coverage.ts';
 import { readTravelCell, readTravelGrid, rebindTravelControls, type ObservedTravel } from './observed-travel-frontier.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 
 type Cell = string;
 type Move = { command: NativeCommand; delta: NativePoint };
@@ -32,6 +35,7 @@ export type PushAccessPlan = {
   template: string;
   field: Field;
   evidence: string[];
+  selection: { commands: number; firstPush: number; basis: 'regular' | 'support_guided' | 'retained' };
   plannedSupport?: Cell;
   blocked?: GateProof;
   guidedRoute?: Step[];
@@ -445,6 +449,7 @@ export function choosePushAccess(knowledge: PushAccessKnowledge | undefined, tra
   const plannedSupport = route.find(step => step.after.supports.length > pose.supports.length)
     ?.after.supports.find(cell => !pose.supports.includes(cell));
   return { start: pose, steps, goal, template: transfer.exitPattern, field, ...(blocked ? { blocked } : {}),
+    selection: { commands: route.length, firstPush, basis: resumed ? 'retained' : standard?.route ? 'regular' : 'support_guided' },
     ...(plannedSupport ? { plannedSupport } : {}),
     ...(guidedRoute ? { guidedRoute } : {}),
     evidence: [transfer.ref, knowledge.push.ref, knowledge.wall.ref, ...moves.map(move => travel.moves[move.command.action_ref]!.ref),
@@ -467,4 +472,91 @@ export function pushAccessBindingAfter(plan: PushAccessPlan, index: number): Pus
 export function matchesPushAccess(knowledge: PushAccessKnowledge, travel: ObservedTravel, rows: NativeRows, plan: PushAccessPlan, expected: Pose) {
   const scene = readScene(knowledge, travel, rows, plan.template, { field: plan.field, supports: expected.supports });
   return !!scene && samePose(scene.pose, expected);
+}
+
+function pushStep(plan: PushAccessPlan, index: number) {
+  const before = plan.steps[index - 1]?.after ?? plan.start;
+  const step = plan.steps[index]!;
+  return { before, step,
+    newSupport: step.after.supports.find(cell => !before.supports.includes(cell)),
+    newBody: step.after.bodies.find(cell => !before.bodies.includes(cell)),
+    newMark: plan.field.marks.find(cell => step.after.bodies.includes(cell) && !before.bodies.includes(cell)),
+  };
+}
+
+export function explainPushAccessStep(plan: PushAccessPlan, index: number) {
+  const { step, newSupport, newMark } = pushStep(plan, index);
+  const { firstPush, commands, basis } = plan.selection;
+  const pushAhead = firstPush > index;
+  const reachesGoal = step.after.actor === plan.goal;
+  const purpose = reachesGoal ? 'Reach the previously witnessed destination'
+    : newSupport ? 'Create a foothold on the planned route'
+    : newMark ? 'Leave a movable piece on a pressure mark'
+    : step.pushed ? 'Move a piece to keep the route usable'
+    : pushAhead ? 'Reach the side needed for the next push'
+    : 'Follow the clear route to the previously witnessed destination';
+  const why = reachesGoal && step.pushed ? 'A movable piece occupies the destination. The measured push can move it aside and let the controlled piece enter that square.'
+    : newSupport ? 'Earlier trials showed that a pushed piece can change this surface into a square that supports movement. The chosen route uses that effect.'
+    : newMark ? 'The route needs the barrier to stay open while the controlled piece moves away. A movable piece can keep this pressure mark occupied.'
+    : step.pushed ? 'The route includes this displacement before continuing. SIC has already measured what a push does from the current side.'
+    : pushAhead ? 'This walk is part of the approach to a reachable pushing position. Pushing requires standing on the opposite side from the intended displacement.'
+    : 'The model has a clear walking route from this position to the matching destination. This step advances without moving any other piece.';
+  const rejected = plan.blocked && observedCommandLabel(plan.blocked.blockedBy.action_ref);
+  const routeBasis = rejected ? `${rejected} from another stance would leave a piece in a narrow passage. The model finds no route from that arrangement.`
+    : basis === 'retained' ? 'The preceding return matched, so SIC can continue the projected route.'
+    : basis === 'support_guided' ? 'The first search found no route within the command budget. The next search prioritized using spare pieces as footholds.'
+    : firstPush < 0 ? 'SIC can reach it in ' + commands + (commands === 1 ? ' measured move.' : ' measured moves.')
+    : 'The planner found a feasible route of ' + commands + ' commands using the measured walks and pushes.';
+  return { purpose, why: why + (index === 0 ? ' ' + routeBasis : ''),
+    expected: newSupport ? 'Check that the contacted piece creates the predicted foothold and the controlled piece advances.'
+      : newMark ? 'Check that the piece remains on the pressure mark and look for the barrier’s response.'
+      : step.pushed ? 'Check both the controlled piece’s advance and the displacement of the contacted piece or group.'
+      : 'Check the next position of the controlled piece and verify that the movable pieces stay put.',
+  };
+}
+
+export function observedPushAccessStep(plan: PushAccessPlan, index: number, roles: PushAccessKnowledge, travel: ObservedTravel,
+  first: NativeRows, next: NativeRows) {
+  const { step, newSupport, newBody, newMark } = pushStep(plan, index);
+  const pressure = roles.pressure;
+  const opened = pressure ? plan.field.gates.filter(cell => stamp(readTravelCell(first, travel.grid, point(cell))) === pressure.closed
+    && stamp(readTravelCell(next, travel.grid, point(cell))) === pressure.open) : [];
+  const effect = newSupport ? 'The contacted piece created a foothold where the route predicted it.'
+    : newMark ? 'The movable piece came to rest on the pressure mark.'
+    : step.pushed ? 'The movable pieces shifted to the predicted arrangement.'
+    : 'The controlled piece reached the predicted square and the movable pieces stayed put.';
+  const arrival = !step.pushed && step.after.actor === plan.goal ? ' The square matches the destination learned on a previous level.' : '';
+  const affected = newSupport ?? newMark ?? (opened.length ? newBody : undefined);
+  const alternativePassage = index === 0 ? plan.blocked?.passage : undefined;
+  return { observed: effect + (opened.length === 1 ? ' The barrier opened.' : opened.length > 1 ? ' ' + opened.length + ' barriers opened.' : '') + arrival,
+    visualSites: [...opened, ...(affected ? [affected] : []), ...(alternativePassage ? [alternativePassage] : [])] };
+}
+
+export function observePushAccessCompletion(plan: PushAccessPlan, index: number, roles: PushAccessKnowledge,
+  travel: ObservedTravel, before: NativeRows, frames: readonly NativeRows[]) {
+  const { before: origin, step } = pushStep(plan, index);
+  if (origin.actor === plan.goal || step.after.actor !== plan.goal) return undefined;
+  const bounds = encloseReturnRegions(pushAccessBox(origin.actor, travel.grid.pitch), [pushAccessBox(plan.goal, travel.grid.pitch)]);
+  const boundary = firstSceneChange(before, frames);
+  const resolutionCompletion = observedCompletionFrame(boundary < 0 ? frames : frames.slice(0, boundary), bounds,
+    frame => matchesPushAccess(roles, travel, frame, plan, step.after));
+  return resolutionCompletion ? { resolutionCompletion,
+    reviewEvidence: 'The animation shows the controlled piece reach the square matching the destination seen at an earlier completion.' } : undefined;
+}
+
+export function observePushAccessAnimation(plan: PushAccessPlan, index: number, roles: PushAccessKnowledge,
+  travel: ObservedTravel, before: NativeRows, after: NativeRows, frames: readonly NativeRows[]) {
+  const { observed, visualSites } = observedPushAccessStep(plan, index, roles, travel, before, after);
+  if (!visualSites.length) return undefined;
+  const { before: start, step } = pushStep(plan, index);
+  const bounds = encloseReturnRegions(pushAccessBox(start.actor, travel.grid.pitch),
+    [step.after.actor, ...visualSites].map(cell => pushAccessBox(cell, travel.grid.pitch)));
+  const [left, top, right, bottom] = bounds;
+  const witness = observedCompletionFrame(frames, bounds, frame => {
+    for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+      if (frame[y]?.[x] !== after[y]?.[x]) return false;
+    }
+    return true;
+  });
+  return witness?.frameIndex == null ? undefined : { reviewEvidence: observed, resolutionAnimation: { frameIndex: witness.frameIndex, bounds } };
 }
