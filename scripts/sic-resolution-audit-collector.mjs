@@ -106,7 +106,10 @@ export function createResolutionAudit() {
       if (last && !last.acquired && state.sessionId === session && last.sequence === state.sequence
         && state.actions === last.sequence && state.status !== 'error') {
         last.acquired = state;
-        history.recordEffects(session, readRecordedResolutionReturns(state));
+        history.recordEffects(session, readRecordedResolutionReturns(state), {
+          action: last.sequence, before: last.before.frame,
+          frames: last.next.frames.length ? last.next.frames : [last.next.frame],
+        });
       }
     },
     recovered(state, method, level) {
@@ -123,6 +126,11 @@ export function createResolutionAudit() {
       const timelineByAction = new Map(visible?.timeline.map(item => [item.action, item]));
       for (const row of rows) {
         const step = timelineByAction.get(row.sequence);
+        if (step?.completed && step.proof?.label === 'Completion animation') {
+          row.completionWitness = true;
+          row.completionFrame = step.proof.afterLabel ?? null;
+          row.proof = true;
+        }
         if (step?.recordedEffect) {
           row.result = capped(step.result);
           row.recordedEffect = true;

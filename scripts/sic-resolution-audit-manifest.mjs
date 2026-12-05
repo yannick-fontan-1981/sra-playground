@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { GAME_CATALOG } from '../src/games/catalog.ts';
 import { historicalReplayReferences, replayCampaignBudgets } from './sic-replay-budgets.mjs';
 
-const source = 'd27697488ad622ae08e3c31c624a7fe52089b069';
+const source = 'b20dbc6fb5df1889625deba8383ae4b043c98a5d';
 const referenceFile = 'docs/architecture/sic-replay-reference-levels-20261126.json';
 const historicalFile = 'docs/architecture/sic-v8-level6-campaign-7bb9f152.json';
 const durationsFile = 'docs/diagnostics/sic-107-4a546a13-20261126/results.jsonl.gz';
@@ -20,17 +20,20 @@ const original = JSON.parse(readFileSync(referenceFile, 'utf8'));
 const historical = historicalReplayReferences(JSON.parse(readFileSync(historicalFile, 'utf8')));
 const durations = new Map(gunzipSync(readFileSync(durationsFile)).toString().trim().split(/\r?\n/)
   .map(line => JSON.parse(line)).map(row => [row.code, row.levelStats?.reduce((ms, level) => ms + (level.ms ?? 0), 0)]));
-const games = GAME_CATALOG.map(({ code, group, name, levels }) => ({ code, group, name, levels,
+if (GAME_CATALOG.length !== 125 || new Set(GAME_CATALOG.map(game => game.code)).size !== GAME_CATALOG.length
+  || GAME_CATALOG.reduce((n, game) => n + game.levels, 0) !== 836) throw new Error('The pinned catalogue has changed.');
+const excluded = (code) => /^SS(?:1[0-9]|2[0-5])$/.test(code);
+const excludedGames = GAME_CATALOG.filter(game => excluded(game.code)).map(game => game.code);
+const games = GAME_CATALOG.filter(game => !excluded(game.code)).map(({ code, group, name, levels }) => ({ code, group, name, levels,
   estimateMs: durations.get(code) ?? 25_000 * levels, budgets: replayCampaignBudgets(code, levels, historical, original) }));
-if (games.length !== 125 || new Set(games.map(game => game.code)).size !== games.length
-  || games.reduce((n, game) => n + game.levels, 0) !== 836) throw new Error('The pinned catalogue has changed.');
-const groups = Array.from({ length: 30 }, (_, i) => ({ label: String(i + 1).padStart(2, '0'), estimateMs: 0, games: [] }));
+if (games.length !== 109 || games.reduce((n, game) => n + game.levels, 0) !== 708) throw new Error('The scoped catalogue has changed.');
+const groups = Array.from({ length: 26 }, (_, i) => ({ label: String(i + 1).padStart(2, '0'), estimateMs: 0, games: [] }));
 for (const game of [...games].sort((a, b) => b.estimateMs - a.estimateMs || a.code.localeCompare(b.code))) {
   const group = groups.reduce((lightest, candidate) => candidate.estimateMs < lightest.estimateMs ? candidate : lightest);
   group.games.push(game.code);
   group.estimateMs += game.estimateMs;
 }
 const manifest = { source, auditCommit: head, referenceHash: digest(readFileSync(referenceFile)),
-  historicalHash: digest(readFileSync(historicalFile)), solver: 'sic', startLevel: 1, parallelWorkers: 1, games, groups };
+  historicalHash: digest(readFileSync(historicalFile)), solver: 'sic', startLevel: 1, parallelWorkers: 1, games, groups, excludedGames };
 writeFileSync(process.argv[2], JSON.stringify(manifest) + '\n');
 console.log(JSON.stringify(groups.map(group => ({ label: group.label, codes: group.games.join(',') }))));
