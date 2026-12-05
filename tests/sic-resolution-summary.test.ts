@@ -184,14 +184,15 @@ test('summary attributes physical Undo and Reset to the action that consumed the
   assert.match(level!.phases[1]!.recovery!, /reset the level/);
 });
 
-function authorized(sequence: number, strategyId: string, index: number, hasReason = true) {
+function authorized(sequence: number, strategyId: string, index: number, hasReason = true, nativeReason?: string) {
   const family = 'a_family_the_ui_does_not_register';
   const ref = 'trial:epoch:2:revision:3:frame:board';
   const strategy = 'use_measured_contact';
   return readNativeResolution({ sessionId: 'trial', sequence, level: 2, phase: 'authorised_not_executed', lastDecision: family,
     proposal: { binding: { observation_ref: ref }, actions: Array.from({ length: 3 }, () => ({ action_ref: 'ACTION4' })),
       question: { reason: 'Reach the marked cell', hypothesis_refs: ['trial:epoch:1:revision:2:frame:proof', ref, 'elsewhere:epoch:1:revision:2:frame:wrong'] },
-      steps: Array.from({ length: 3 }, () => ({ expected_after: { position: [2, 3] } })),
+      steps: Array.from({ length: 3 }, () => ({ expected_after: { position: [2, 3] },
+        ...(nativeReason ? { resolutionExplanation: { why: nativeReason } } : {}) })),
       sicSituationCard: { strategy, situation: 'Reach the marked cell', agenda: hasReason ? [
         { id: strategy, result: 'selected', applicability: 'applicable', reason: 'This shape hit the same kind of marked cell in an earlier test.' },
         { id: 'try_original_control', result: 'no_plan', applicability: 'applicable', reason: 'The control has no measured path to this site.' },
@@ -209,6 +210,17 @@ test('read the selected conditions, exact step and earlier evidence for an unreg
   assert.deepEqual(basis?.observations, [{ level: 2, action: 2 }, { level: 1, action: 1 }]);
   assert.deepEqual(basis?.alternatives, [{ name: 'try_original_control', status: 'no_plan', reason: 'The control has no measured path to this site.' }]);
   assert.equal(authorized(2, 'first', 0, false)?.resolutionEvidence?.why, undefined);
+});
+
+test('an explanation can retain several measured rules and the reason they select a unique option', () => {
+  const why = [
+    'The outer marks repeat in four positions. The missing card must continue that cycle.',
+    'The central mark changes color after each pair, so it must have the next color in that sequence.',
+    'The small marks increase by one from left to right, giving the missing card a specific number of marks.',
+    'One of the available options satisfies all three rules.',
+  ].join(' ');
+  assert.ok(why.length > 320);
+  assert.equal(authorized(2, 'first', 0, false, why)?.resolutionEvidence?.why, why);
 });
 
 test('summarize only contiguous verified steps and keep contradictions, stopping reasons and the full timeline', () => {

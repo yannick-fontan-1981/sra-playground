@@ -232,21 +232,21 @@ export type Outcome = {
   projection?: Record<string, unknown>;
   frame?:Record<string,unknown>;
   activation?:Record<string,unknown>;
-  territorial?:Record<string,unknown>;
+  territorial?:ReturnType<typeof recordTerritory>['detail'];
   localRepeat?:ZoneRepeat;
   terminalContact?:Record<string,unknown>;
   relativePlacement?:Record<string,unknown>;
   cueSearch?:Pick<CueTest,'binding'|'probe'|'target'|'routing'> & {visible:boolean};
-  mobilityProbe?:Record<string,unknown>;
+  mobilityProbe?:ReturnType<typeof measureMobility>;
   mechanism?:Record<string,unknown>;
-  unreadIndicator?:Record<string,unknown>;
+  unreadIndicator?:ReturnType<typeof measureUnreadIndicator>;
   witnessedPreview?:Record<string,unknown>;
   occupancy?:Record<string,unknown>;
   instrument?:Record<string,unknown>;
   retained?:Record<string,unknown>;
   transport?:Record<string,unknown>;
   exchange?: Record<string, unknown>;
-  transfer?: Record<string, unknown>;
+  transfer?: ReturnType<typeof recordTransfer>['detail'];
 };
 export type Memory = {
   transportRetry?:{epoch:number;edges:string[];repair?:import('./contact-frontier.ts').ContactRepair};

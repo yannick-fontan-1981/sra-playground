@@ -15,6 +15,7 @@ type RoleProposal = NativeProposal & { role: Profile; effect: Effect; candidates
 
 const completion = 'G_official_completion';
 const key = (point: NativePoint) => point.join(',');
+const position = (point: NativePoint) => '(' + point.join(', ') + ')';
 const add = ([x, y]: NativePoint, [dx, dy]: NativePoint): NativePoint => [x + dx, y + dy];
 const relative = ([x, y]: NativePoint, [u, v]: NativePoint): NativePoint => [x - u, y - v];
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -161,16 +162,29 @@ export function createCursorRoleMemory(): NativeFamily<RoleProposal> {
       const evidence: [string, ...string[]] = [observation.observation_ref, ...choice.evidence];
       const reason = unique ? 'Move the cursor using its witnessed role and compatible landing'
         : 'Use one witnessed input to distinguish which matching sprite is the active cursor';
-      let steps: { action: NativeCommand; expected_after: NativePoint | null; point_binding?: unknown }[] = [
-        { action: command, expected_after: unique ? first[0]!.to : null },
-      ];
+      const makeStep = (move: Candidate | null, continuation = false) => ({
+        action: command,
+        expected_after: move?.to ?? null,
+        resolutionExplanation: {
+          why: continuation
+            ? 'The next landing has the same surface and space as the move learned in an earlier level. SIC can repeat that input if the cursor reaches the first landing.'
+            : unique
+              ? 'The identified piece has the same shape and color as the cursor moved by this input in an earlier level. Its projected landing has the same surface and space.'
+              : 'Several pieces have the same shape and color as the cursor moved by this input in an earlier level. A measured move can show which one responds here.',
+          expected: move
+            ? `The matching piece should move from ${position(move.from)} to ${position(move.to)}.`
+            : 'Check whether one matching piece makes the previously measured move.',
+          evidence,
+        },
+      });
+      const steps: (ReturnType<typeof makeStep> & { point_binding?: unknown })[] = [makeStep(unique ? first[0]! : null)];
       if (choice.locus) {
         const point: NativePoint = [command.data.x!, command.data.y!];
         if (point[0] < 0 || point[1] < 0 || rows[point[1]]?.[point[0]] === undefined) return null;
         steps[0]!.point_binding = await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason, evidence });
       } else if (unique && remaining >= 2) {
         const second = projected(candidates[0]!, first[0]!.to, choice, observation, rows);
-        if (second) steps = [...steps, { action: command, expected_after: second.to }];
+        if (second) steps.push(makeStep(second, true));
       }
       const actionList = steps.map(step => step.action);
       const goal = { kind: unique ? 'reuse_observed_cursor' : 'identify_active_cursor',
@@ -202,8 +216,12 @@ export function createCursorRoleMemory(): NativeFamily<RoleProposal> {
       const witnessed = measure(before, after, proposal.actions[index]!, first, second);
       const matched = witnessed?.sprite === proposal.role.sprite
         && expected.some(candidate => same(candidate.from, witnessed.before.position) && same(candidate.to, witnessed.after.position));
+      const observed = boundary ? null : witnessed
+        ? `${witnessed.sprite === proposal.role.sprite ? 'A matching piece' : 'A different piece'} moved from ${position(witnessed.before.position)} to ${position(witnessed.after.position)}.${matched ? ' This agrees with the earlier cursor movement.' : ' This differs from the predicted cursor movement.'}`
+        : 'The return did not establish a single identifiable move for the matching cursor.';
       return { matched: boundary || matched, seal_prefix: boundary || !matched,
-        reason: boundary ? 'official_boundary' : matched ? 'cursor_role_reused' : 'cursor_input_return_contradicted' };
+        reason: boundary ? 'official_boundary' : matched ? 'cursor_role_reused' : 'cursor_input_return_contradicted',
+        ...(observed ? { observed } : {}) };
     },
     record(before, after, command, first, second, proposal, index) {
       const prior = index > 0 ? proposal.steps?.[index - 1]?.expected_after as NativePoint : null;
