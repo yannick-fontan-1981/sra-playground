@@ -5,7 +5,7 @@ import { acquireInstructionReturn, type SymbolAcquisition } from './symbol-contr
 import { observeSymbolPrefix, type SymbolPrefixAcquisition } from './parallel-symbol-prefixes.ts';
 import { learnObservedProgram, type ProgramEdit, type ProgramWitness } from './observed-program-continuation.ts';
 import { acquireCatalogueReturn, type CatalogueAcquisition } from './visible-configuration-coverage.ts';
-import { acquireRelationReturn, type RelationsAcquisition } from './observed-shared-relations.ts';
+import { acquireRelationReturn, observeSharedTrialCompletion, observeSharedTrialReturn, type RelationsAcquisition } from './observed-shared-relations.ts';
 import { acquireRevealedNavigation, type NavigationAcquisition } from './navigate-revealed-grid.ts';
 import { acquireRelayReturn, type RelayAcquisition } from './observed-relay-route.ts';
 import { observeRelayTrialCompletion } from './relay-configuration.ts';
@@ -1835,7 +1835,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const fallbackCompletion = proposal.fallbackProjection && scored ? observeFallbackCompletion(proposal.fallbackProjection, rows, frames ?? []) : undefined;
       const witness = accessCompletion ?? coverageCompletion ?? (scored ? observeRelayTrialCompletion(before, command, rows, frames ?? []) : undefined);
       const survival = !witness && !fallbackCompletion && scored ? observeSurvivalTrialCompletion(before, command.action_ref, rows, frames) : undefined;
-      const completion = witness || survival ? { events: [], ...(witness ?? survival) } : fallbackCompletion;
+      const relation = !witness && !survival && !fallbackCompletion && scored ? observeSharedTrialCompletion(before, command, rows, frames) : undefined;
+      const completion = witness || survival || relation ? { events: [], ...(witness ?? survival ?? relation) } : fallbackCompletion;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       enterEpoch(before.level_epoch);
       let accessAnimation: ReturnType<typeof observePushAccessAnimation>;
@@ -2154,6 +2155,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           translations: translations.map(({ from, to, displacement }) => ({ from: from.bbox, to: to.bbox, displacement })),
           evidence: [before.observation_ref, after.observation_ref] });
       }
+      if (!completion) reviewEvidence ??= observeSharedTrialReturn(before, after, command, rows, afterRows);
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}), ...accessAnimation };
     },
     requestedStopReason(observation) {

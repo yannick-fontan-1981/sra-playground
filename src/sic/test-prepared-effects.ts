@@ -49,6 +49,7 @@ import { freshCapabilities } from './derive-capabilities.ts';
 import { newSpatialMemory } from './spatial-access.ts';
 import {newFrontierMemory} from './experimental-frontier.ts';
 import { newProjectionMemory } from './projected-affordances.ts';
+import { observeSharedTrialCompletion, observeSharedTrialReturn } from './observed-shared-relations.ts';
 import type { RouteCompletionReview } from './observed-route-intervention.ts';
 type Offer = NativeProposal & { experiment: Experiment; walkingSeries?:BoundWalkingStep[]; spatialSeries?:SpatialStep[] };
 function contactGoalExplanation(experiment: Experiment, index: number) {
@@ -104,6 +105,21 @@ function preparedExplanation(experiment: Experiment) {
         why: 'The preparation has been applied. The earlier trial gives SIC an effect to check in this arrangement.',
         expected: 'Look for the change observed on the earlier prepared attempt.',
       };
+    }
+  }
+  const local = experiment.localCapacity;
+  if (local) {
+    const first = observedCommandLabel(local.a) ?? 'the preparation command';
+    const second = observedCommandLabel(local.b) ?? 'the comparison command';
+    switch (local.stage) {
+      case 'control': return { why: `SIC first needs a return for ${second} without the local change produced by ${first}. This gives the later test a baseline.`,
+        expected: 'Compare the addressed region before and after this command while the preparation is absent.', mode: 'measurement' };
+      case 'prepare': return { why: `The comparison command has a baseline. Applying ${first} can reproduce the earlier preparation at the current site.`,
+        expected: 'Check that the prepared region takes on the measured state before using the comparison command.' };
+      case 'test': return { why: `The local preparation is in place. Repeating ${second} now tests whether it changes the response at the other site.`,
+        expected: 'Look for the change at the second site and compare it with the return measured without preparation.', mode: 'measurement' };
+      case 'use': return { why: 'The first two local changes occurred in the measured order. A third command can test whether the same preparation supports the next effect here.',
+        expected: 'Check whether the third site shows the response seen in the earlier use of this preparation.' };
     }
   }
   const cursor = experiment.cursorTrial;
@@ -181,6 +197,17 @@ const comparisonFindings: Readonly<Record<string, import('../logos-engine/v6-nat
   no_differential: { verdict: 'undecided', observed: 'SIC has yet to establish a reliable difference between the two conditions.' },
   precondition_failed: { verdict: 'refuted', observed: 'The preparation did not reproduce the arrangement required for the comparison.' },
   control_replicated: { verdict: 'supported', observed: 'The command on its own reproduced its earlier effect.' },
+};
+
+const localComparisonFindings: Readonly<Record<string, import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding']>> = {
+  local_capacity_control_matched: { verdict: 'supported', observed: 'Without preparation, the comparison site showed a different response from the one predicted for the prepared board.' },
+  local_capacity_control_refuted: { verdict: 'refuted', observed: 'The predicted response also appeared without preparation.' },
+  local_capacity_prepare_matched: { verdict: 'supported', observed: 'The preparation reproduced the measured local change at the first site.' },
+  local_capacity_prepare_refuted: { verdict: 'refuted', observed: 'The preparation failed to reproduce the measured local change at the first site.' },
+  local_capacity_test_matched: { verdict: 'supported', observed: 'After preparation, the second site matched the predicted response. Its earlier unprepared return differed.' },
+  local_capacity_test_refuted: { verdict: 'refuted', observed: 'The second site failed to show the projected prepared response.' },
+  local_capacity_use_matched: { verdict: 'supported', observed: 'The third site reproduced the effect seen after the same sequence of local changes.' },
+  local_capacity_use_refuted: { verdict: 'refuted', observed: 'The third site differed from the response seen after the earlier preparation.' },
 };
 
 const labels: Record<Experiment['phase'], string> = {
@@ -745,12 +772,17 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const trial=p.walkingSeries||p.spatialSeries?preparedExperimentAt(p.experiment,index,b):p.experiment;
       const outcome = acquire(b, a, c, r, n, trial);
       const proof = m.contactFrontier?.deadlock;
-      const finding = outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined;
+      const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
+        && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
+      const finding = localFinding ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
       const route = trial.contactProject?.project;
-      const completion = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
+      const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
+      const completion = reached ?? (a.levels_completed > b.levels_completed ? observeSharedTrialCompletion(b, c, r, frames) : undefined);
+      const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
-          + (route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') } : {}),
+          + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
+          : relationReturn || localFinding ? { reviewEvidence: relationReturn ?? localFinding?.observed } : {}),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
