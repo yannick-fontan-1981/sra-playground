@@ -382,7 +382,7 @@ function passageArrival(proposal: Proposal, index: number, first: NativeRows, fr
 
 function observedStep(proposal: Proposal, index: number, first: NativeRows, second: NativeRows) {
   const step = proposal.route.steps[index]!, crossing = step.crossing;
-  const moved = actorAt(second, proposal.scene.actor, step.point);
+  const landed = actorAt(second, proposal.scene.actor, step.point);
   const changed = crossing ? proposal.scene.flags.filter(({ bbox: [x, y] }) => first[y]?.[x] !== second[y]?.[x]) : [];
   if (proposal.memory.rewrite && proposal.scene.switches) {
     const { rewrite } = proposal.memory, { switches, pairs } = proposal.scene;
@@ -400,13 +400,23 @@ function observedStep(proposal: Proposal, index: number, first: NativeRows, seco
     const links = [...groups.values()];
     const rewired = links.length > 0 && links.every(link => link.length <= 2)
       && links.filter(link => link.length === 2).map(link => link.sort().join('/')).sort().join(';') !== topology(pairs);
-    return { moved: moved && matched, markers: matched && expected > 0, rewired, altered };
+    return { landed, moved: landed && matched, markers: matched && expected > 0, rewired, altered };
   }
-  if (!proposal.scene.neutral || !crossing) return { moved, markers: changed.length > 0 };
+  if (!proposal.scene.neutral || !crossing) return { landed, moved: landed, markers: changed.length > 0 };
   const repeated = proposal.memory.traversed.includes(crossing.pair.key);
   const intended = framePattern(first, crossing.from.box);
   const matched = repeated ? changed.length === 0 : changed.length === 2 && changed.every(flag => framePattern(first, flag.bbox) === intended);
-  return { moved: moved && matched, markers: matched && !repeated };
+  return { landed, moved: landed && matched, markers: matched && !repeated };
+}
+
+function explainPairedReturn(step: Step, start: NativePoint, observed: ReturnType<typeof observedStep>) {
+  const destination = where(step.point);
+  if (!observed.landed) return `No square matching the moving piece appeared at the expected position ${destination}.`;
+  if (observed.rewired && observed.moved) return `The square reached the switch at ${destination}. The openings now share different pairing marks.`;
+  if (!step.crossing) return `The moving square reached ${destination} from ${where(start)} along the visible floor.`;
+  const landing = `A matching square appeared at ${destination}, beyond the opening at ${where(step.crossing.to.point)}.`;
+  if (!observed.moved) return `${landing} The expected visit indicators were not confirmed.`;
+  return observed.markers ? `${landing} The passage indicators changed as expected.` : landing;
 }
 
 function acquireMotion(rows: NativeRows, ref: string, epoch: number, execution: NativeExecution | undefined): Memory | null {
@@ -576,7 +586,8 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
       const completion = after.levels_completed > before.levels_completed ? passageArrival(proposal, index, first, frames) : undefined;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const step = route.steps[index]!;
-      const { moved, rewired, altered } = observedStep(proposal, index, first, second);
+      const observed = observedStep(proposal, index, first, second);
+      const { moved, altered } = observed;
       const crossing = moved ? step.crossing : undefined;
       const at = crossing && key(crossing.to.point), observedOutlet = crossing && proposal.scene.neutral && readOutlet(first, crossing.to);
       const sightings = memory.outlets ?? [];
@@ -593,8 +604,8 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
           index === 0 ? proposal.attempt : key(route.steps[index - 1]!.point) + '/' + action.action_ref],
         ...(outlets.length ? { outlets } : {}),
         ...(updated ? { rewrite: updated } : {}) };
-      return completion ?? { events: [], ...(moved && rewired
-        ? { reviewEvidence: 'The switch changed the partners of the same openings while retaining previously lit indicators.' } : {}) };
+      const start = route.steps[index - 1]?.point ?? origin(scene.actor.bbox);
+      return completion ?? { events: [], reviewEvidence: explainPairedReturn(step, start, observed) };
     },
     state: () => ({ local, previous }),
     restore(value: NativeRecord) {
