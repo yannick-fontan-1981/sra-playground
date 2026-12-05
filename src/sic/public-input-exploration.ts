@@ -41,8 +41,10 @@ import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesP
   type PullCircuitBinding, type PullCircuitPlan, type PullKnowledge } from './observed-pull-circuits.ts';
 import { describeCoveragePullReturn, describePullCircuitReturn, explainCoveragePullStep, explainPullCircuitStep,
   observePullCircuitCompletion, observePullCircuitInteraction } from './pull-circuit-explanation.ts';
-import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, fieldResourceRestored, observeFieldCarry, observeFieldConsumption,
-  planFieldCarry, planFieldRecoveryProbe, type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption, type FieldResourceLoss } from './observed-field-carry.ts';
+import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
+  fieldResourceRestored, observeFieldCarry, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
+  type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
+  type FieldResourceLoss } from './observed-field-carry.ts';
 import { assessExchange, chooseExchange, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeThreat,
   planBoundExchange, rememberExchangeVictory, witnessedExchangeStep, type BoundExchange, type BoundExchangePlan, type ExchangePlan, type ExchangeThreat,
   type ExchangeTransfer, type ObservedExchange } from './observed-exchange.ts';
@@ -716,9 +718,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         : plan.composition ? 'observe_reachable_composition' : 'verify_coupled_directional_displacement' };
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: plan.evidence };
     const id = `field-carry:${need.id}`;
+    const explanations = explainFieldCarrySteps(plan, rows);
     return { status: 'proposed', kind: publicInputExplorationId, actions, fieldCarryPlan: plan,
       source: explorationKey(observation, rows), candidates: inputs.map(commandKey), needId: need.id,
-      steps: plan.steps.map(step => ({ action: step.action, expected_after: pushAccessBox(step.after.actor, 3) })),
+      steps: plan.steps.map((step, index) => ({ action: step.action, expected_after: pushAccessBox(step.after.actor, 3),
+        resolutionExplanation: explanations[index] })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, question: { reason: plan.label, hypothesis_refs: plan.evidence },
       route_refs: plan.evidence, compositions: [{ id, observed: false, open_question: plan.label, relations: [`contributes_to:${completion}`] }],
       sicSituationCard: { strategy: goal.kind, mode: plan.observe || plan.composition || plan.gateProbe ? 'exploration' : 'solving',
@@ -1590,13 +1594,15 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const carry = proposal.fieldCarryPlan;
       if (carry) {
         const matched = !carry.observe && checkFieldCarryReturn(carry, index, rows, afterRows);
+        const observed = scored ? {} : { observed: describeFieldCarryReturn(carry, index, rows, afterRows, matched) };
         if (carry.bridge?.probeAt === index) return { matched: scored || matched, seal_prefix: true,
-          reason: matched || scored ? 'support_crossing_effect_observed' : 'support_crossing_effect_unconfirmed' };
+          reason: matched || scored ? 'support_crossing_effect_observed' : 'support_crossing_effect_unconfirmed', ...observed };
         if (carry.composition?.at === index) return { matched: scored || matched, seal_prefix: true,
-          reason: matched || scored ? 'reachable_composition_observed' : 'reachable_composition_contradicted',
+          reason: matched || scored ? 'reachable_composition_observed' : 'reachable_composition_contradicted', ...observed,
           ...(matched || scored ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
         return { matched: scored || matched ? true : carry.observe ? null : false, seal_prefix: scored || !matched,
-          reason: scored ? 'official_boundary' : carry.observe ? 'local_carry_probe_observed' : matched ? 'local_carry_witnessed' : 'local_carry_refuted' };
+          reason: scored ? 'official_boundary' : carry.observe ? 'local_carry_probe_observed' : matched ? 'local_carry_witnessed' : 'local_carry_refuted',
+          ...observed };
       }
       if (proposal.exchangeSeries) {
         const matched = matchesExchangeSeries(proposal.exchangeSeries, proposal.exchangeSeries.steps[index]!.pose, afterRows);
@@ -1849,8 +1855,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const accessCompletion = access && scored ? observePushAccessCompletion(access, index, access.roles, access.travel, rows, frames ?? []) : undefined;
       const coverageCompletion = proposal.checkCoverageExit && scored
         ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
+      const carryCompletion = carry && scored ? observeFieldCarryCompletion(carry, index, rows, frames ?? []) : undefined;
       const fallbackCompletion = proposal.fallbackProjection && scored ? observeFallbackCompletion(proposal.fallbackProjection, rows, frames ?? []) : undefined;
-      const witness = accessCompletion ?? coverageCompletion ?? (scored ? observeRelayTrialCompletion(before, command, rows, frames ?? []) : undefined);
+      const witness = accessCompletion ?? coverageCompletion ?? carryCompletion
+        ?? (scored ? observeRelayTrialCompletion(before, command, rows, frames ?? []) : undefined);
       const survival = !witness && !fallbackCompletion && scored ? observeSurvivalTrialCompletion(before, command.action_ref, rows, frames) : undefined;
       const relation = !witness && !survival && !fallbackCompletion && scored ? observeSharedTrialCompletion(before, command, rows, frames) : undefined;
       const completion = witness || survival || relation ? { events: [], ...(witness ?? survival ?? relation) } : fallbackCompletion;

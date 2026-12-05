@@ -1,4 +1,6 @@
-import type { NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { findCompositionFrontier } from './composition-frontier.ts';
 import { findBridgeRoute, projectBridge, type BridgeChart, type BridgePose } from './field-bridge-route.ts';
 import { findLinkedRoute } from './field-linked-route.ts';
@@ -34,8 +36,10 @@ export type FieldResourceConsumption = { marks: Marks; body: string; previousCou
 export type FieldCarryPlan = {
   memory: FieldCarryMemory; steps: Step[]; start: Pose | BridgePose; target: Cell; label: string;
   marks: Marks; evidence: string[]; observe: boolean; testControl?: true;
+  localRoute?: { purpose: 'hold_control' | 'leave_range' | 'test_control' | 'reach_reflection' | 'reach_exit'; commands: number };
   composition?: { key: string; signatures: string[]; target: readonly [Cell, Cell]; at?: number; opens?: Cell[] };
   reflectiveRoute?: true;
+  reflectionTrial?: true;
   routeGates?: Gate[];
   gateProbe?: true;
   bridge?: { key: string; probeAt?: number; linked?: true; canSpend?: boolean };
@@ -779,7 +783,8 @@ export function planFieldCarry(memory: FieldCarryMemory | undefined, rows: Nativ
   const visibleLanding = scene.preview.size === 1 ? [...scene.preview][0] : undefined;
   if (!missingWeight && !unset && model.witness && pulse && visibleLanding && usefulReflection(start) === visibleLanding) {
     return { memory: model, steps: [{ action: pulse, after: { ...start, actor: visibleLanding } }], start, target: visibleLanding,
-      label: 'Use the visible reflected landing', marks: scene.marks, evidence, observe: false };
+      label: 'Use the visible reflected landing', marks: scene.marks, evidence, observe: false,
+      ...(!model.mirror ? { reflectionTrial: true } : {}) };
   }
   if ((model.body || model.contactRef) && (missingWeight && start.bodies.length || unset || scene.other.size === 0)) {
     const target = missingWeight ?? unset ?? scene.exit;
@@ -802,12 +807,14 @@ export function planFieldCarry(memory: FieldCarryMemory | undefined, rows: Nativ
         : unset ? node.pose.actor === target : node.pose.actor === target || reflected))) {
         const path: Step[] = [];
         for (let current: Node | undefined = node; current?.action; current = current.prior) path.push({ action: current.action, after: current.pose });
+        const purpose = missingWeight ? 'hold_control' : away ? 'leave_range' : unset ? 'test_control'
+          : reflected ? 'reach_reflection' : 'reach_exit';
         return { memory: model, steps: path.reverse().slice(0, maximumCommittedActions), start,
           target: away || reflected && !missingWeight && !unset ? node.pose.actor : target,
           label: missingWeight ? 'Carry the nearby weight to the visible control'
             : away ? 'Leave the placed weight undisturbed while measuring another direction'
             : unset ? 'Reach the visible control and measure its effect' : 'Use the learned local carry to clear access to the exit',
-          marks: scene.marks, evidence, observe: false,
+          marks: scene.marks, evidence, observe: false, localRoute: { purpose, commands: path.length },
           ...(unset && !missingWeight && !away && path.length <= maximumCommittedActions ? { testControl: true } : {}) };
       }
       if (node.depth >= remaining) continue;
@@ -891,4 +898,155 @@ export function checkFieldCarryReturn(plan: FieldCarryPlan, index: number, befor
   if (plan.composition.at !== index || plan.composition.target[0] === plan.composition.target[1]) return false;
   const pair = plan.composition.target;
   return samePose(visible, { ...expected, bodies: expected.bodies.filter(cell => !pair.includes(cell)) });
+}
+
+export function observeFieldCarryCompletion(plan: FieldCarryPlan, index: number, before: NativeRows, frames: readonly NativeRows[]) {
+  const scene = picture(before, plan.memory, plan.marks);
+  const expected = plan.steps[index]?.after.actor;
+  if (!scene || scene.actor === scene.exit || expected !== scene.exit) return undefined;
+  const box = (cell: Cell): NativeBox => {
+    const [x, y] = point(cell);
+    return [x, y, x + pitch - 1, y + pitch - 1];
+  };
+  const bounds = encloseReturnRegions(box(scene.actor), [box(scene.exit)]);
+  const boundary = firstSceneChange(before, frames);
+  const proof = observedCompletionFrame(boundary < 0 ? frames : frames.slice(0, boundary), bounds,
+    frame => subject(frame, plan.memory.profile)?.actor === scene.exit);
+  return proof ? { resolutionCompletion: proof, reviewEvidence: 'The winning animation shows the controlled piece reach the identified exit square.' }
+    : undefined;
+}
+
+function squareName(cell: Cell, profile: Profile) {
+  const [x, y] = point(cell);
+  return `row ${(y - profile.phase[1]) / pitch + 1}, column ${(x - profile.phase[0]) / pitch + 1}`;
+}
+
+function fieldStep(plan: FieldCarryPlan, index: number) {
+  const before: Pose | BridgePose = plan.steps[index - 1]?.after ?? plan.start;
+  const step = plan.steps[index]!, after = step.after;
+  const placed = after.bodies.filter(cell => !before.bodies.includes(cell));
+  const previousSupports: Cell[] = 'supports' in before && Array.isArray(before.supports) ? before.supports : [];
+  const supports: Cell[] = 'supports' in after && Array.isArray(after.supports) ? after.supports : [];
+  const movedSupport = supports.some(cell => !previousSupports.includes(cell));
+  const addedSupport = supports.length > previousSupports.length;
+  const onSupport = supports.includes(after.actor);
+  return { before, step, after, placed, movedSupport, addedSupport, onSupport };
+}
+
+function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined) {
+  const { before, step, after, placed, movedSupport, addedSupport, onSupport } = fieldStep(plan, index);
+  const evidence = plan.evidence, where = squareName(after.actor, plan.memory.profile);
+  if (plan.observe) return {
+    purpose: 'Measure the effect of an untested input',
+    why: 'This input has no measured direction for the piece with the visible outline. The outline gives SIC a reference for tracking what the command moves.',
+    expected: 'Compare the position of the outlined piece and the nearby movable pieces with the position before the command.', evidence,
+  };
+  if (before.actor !== exit && after.actor === exit) return {
+    purpose: 'Reach the identified exit',
+    why: plan.bridge
+      ? 'The measured crossing makes the exit reachable from the outlined piece’s current position.'
+      : 'The projected arrangement leaves the identified exit reachable by this measured movement.',
+    expected: `Check that the outlined piece reaches the exit at ${where} and that the game records completion.`, evidence,
+  };
+
+  const localReasons = {
+    hold_control: 'The passage depends on a marked control that still needs a movable piece to hold it.',
+    leave_range: 'SIC needs to measure another direction. Moving the outline out of reach of the weight keeps the control held during that test.',
+    test_control: 'The marked control is reachable. SIC can approach it while leaving the other pieces in place and measure what access changes.',
+    reach_reflection: 'This route reaches a position from which the observed paired landing connects to the exit area.',
+    reach_exit: 'The measured local movements give the outlined piece a route to the exit while the held controls stay occupied.',
+  };
+  let why = plan.localRoute ? localReasons[plan.localRoute.purpose] : 'The observed piece positions support continuing the projected route.';
+  let purpose = plan.label;
+  let check = placed.length ? `Check the new positions of the movable pieces and the outlined piece at ${where}.`
+    : `Check that the outlined piece reaches ${where} and the movable pieces keep their positions.`;
+  const pairedLanding = plan.reflectionTrial || step.action.action_ref === plan.memory.mirror?.action;
+  if (plan.gateProbe) {
+    why = 'The previous holder of the control is no longer available. This route tests whether the controlled piece can hold the control itself.';
+    check = 'Check the controlled piece’s position and whether the passage responds to the occupied mark.';
+  } else if (plan.bridge?.probeAt === index || plan.testControl && index === plan.steps.length - 1) {
+    why = 'The control is reachable, and its visible return can establish whether it provides a new crossing or changes access.';
+    check = 'Compare the crossing supports and the barrier state after activating the control.';
+  } else if (pairedLanding && before.actor !== after.actor) {
+    purpose = 'Use the observed paired landing';
+    why = plan.reflectionTrial
+      ? 'The visible mark agrees with the projected reflection. This input tests whether the piece can reach that landing.'
+      : 'The paired landing offers access from this position. Its location is projected from the measured reflection and the visible landing mark.';
+    check = `Check that the outlined piece appears at the paired landing at ${where} and compare the movable pieces.`;
+  } else if (addedSupport) {
+    purpose = 'Prepare another square that can support a crossing';
+    why = 'The crossing route needs another usable square. This interaction is projected to create a support at that position.';
+    check = 'Check the newly projected support and what happens to the pieces that interact with it.';
+  } else if (movedSupport) {
+    purpose = 'Move the support into the crossing route';
+    why = 'The measured movement can shift the support onto the crossing route, creating a square that the outlined piece can use.';
+    check = `Check the support’s new position and the landing at ${where}.`;
+  } else if (onSupport) {
+    purpose = 'Cross using the support beneath the piece';
+    why = 'The projected landing is reachable because the measured support can hold the outlined piece at that square.';
+  } else if (plan.composition?.at === index) {
+    why = 'Earlier moves put these two pieces in contact range. This step tests whether combining them has a joint effect.';
+    check = plan.composition.opens?.length ? 'Check that the matched barrier opens when the two pieces interact.'
+      : 'Compare both pieces and the surrounding board for a change caused by the interaction.';
+  } else if (plan.composition) {
+    const interaction = plan.composition.target[0] !== plan.composition.target[1];
+    why = interaction ? 'This is a reachable preparation for bringing the two identified pieces together.'
+      : 'The comparison found a route to the exit because the observed placements can be preserved along the way.';
+  } else if (placed.some(cell => plan.marks[cell])) {
+    purpose = 'Place a movable piece on the marked control';
+    why = 'This movement carries a piece within the moving outline onto the control so it can continue holding that mark.';
+  } else if (plan.bridge?.linked && plan.bridge.key.startsWith('hold_access:')) {
+    why = 'The crossing depends on an occupied access control. These moves put a piece in position to hold that control.';
+  } else if (plan.bridge) {
+    why = 'A continuous route depends on reaching the side where the next measured movement can position or use the crossing support.';
+  } else if (placed.length) {
+    why += ' A piece within the outline moves with the controlled piece in this step.';
+  }
+  if (index === 0 && plan.localRoute) {
+    const commands = plan.localRoute.commands;
+    why += ` SIC found ${commands} ${commands === 1 ? 'command' : 'commands'} to reach this objective.`;
+  }
+  return { purpose, why, expected: check, evidence };
+}
+
+export function explainFieldCarrySteps(plan: FieldCarryPlan, rows: NativeRows) {
+  const exit = plan.observe ? undefined : picture(rows, plan.memory, plan.marks)?.exit;
+  return plan.steps.map((_, index) => explainFieldCarryStep(plan, index, exit));
+}
+
+export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, first: NativeRows, second: NativeRows,
+  matched: boolean) {
+  const { before, after, placed, movedSupport, addedSupport, onSupport } = fieldStep(plan, index);
+  const profile = plan.memory.profile;
+  if (plan.observe) {
+    const returned = subject(second, profile);
+    if (!returned) return 'The return did not establish a new position for the outlined piece.';
+    if (returned.actor === plan.start.actor) return 'The outlined piece kept its position during this input.';
+    return `This input moved the outline and the controlled piece to ${squareName(returned.actor, profile)}.`;
+  }
+  if (!matched) return 'The visible piece positions or access conditions differ from the projection. SIC stops this route to compare the returned board.';
+  if (plan.bridge?.probeAt === index || plan.testControl && index === plan.steps.length - 1) {
+    const prior = picture(first, plan.memory, plan.marks), next = picture(second, plan.memory, plan.marks);
+    if (prior && next && newSupport(prior, next, plan.memory)) return 'The tested control revealed a support that can be used to cross.';
+    return 'The tested control changed the visible access condition of a barrier.';
+  }
+  if (plan.composition?.at === index) {
+    if (plan.composition.opens?.length) return 'The two pieces reached the tested arrangement and the matched barrier opened.';
+    const scene = picture(second, plan.memory, plan.marks);
+    if (scene) {
+      const actual = withMotifs(scene, second, profile, plan.composition.signatures);
+      if (actual.bodies.length < after.bodies.length) return 'After contact, the two pieces were no longer visible as separate pieces in the tested arrangement.';
+    }
+    return 'The two pieces reached the intended contact arrangement.';
+  }
+  const landing = `The outlined piece reached ${squareName(after.actor, profile)}.`;
+  if (addedSupport) return `${landing} A new crossing support is visible in the projected square.`;
+  if (movedSupport) return `${landing} The crossing support shifted to its projected position.`;
+  if (onSupport) return `${landing} The piece now occupies the crossing support.`;
+  const occupied = Object.keys(plan.marks).filter(mark => after.bodies.includes(mark)).length;
+  const markResult = occupied ? ` Movable pieces hold ${occupied} ${occupied === 1 ? 'marked control' : 'marked controls'}.` : '';
+  const movement = placed.length ? `Movable pieces occupy ${placed.length} new ${placed.length === 1 ? 'square' : 'squares'}.`
+    : after.bodies.length < before.bodies.length ? 'Fewer separate movable pieces are visible after this step.'
+      : 'The movable pieces kept their positions.';
+  return `${landing} ${movement}${markResult}`;
 }
