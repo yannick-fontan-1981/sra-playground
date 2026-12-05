@@ -113,8 +113,30 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       satisfactionContract: 'official_progress_after_activation_and_reception' };
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = 'reception-activation:' + need.id;
     const command = { action_ref: step.input, data: {} }, actions = [command], pitch = local.layout.pitch;
+    const failure = local.failures.at(-1);
+    const comingBack = step.stage === 'approach' || step.stage === 'contact';
+    const explanation = {
+      why: {
+        approach: 'There is no active support to reach on this board. The visible device is a reachable way to test how a support becomes available again.',
+        contact: 'The device can now be reached in one move. Contact can show whether it moves or changes the distant support.',
+        route: 'After contact, the distant support displayed the marking seen on a previous successful support. Reaching it tests whether it can serve the same purpose.',
+        hold: 'The carrier has reached the marked support. Staying there lets SIC observe whether the moving request arrives without interrupting the test.',
+      }[step.stage],
+      expected: {
+        approach: 'The carrier should move one square closer to the device.',
+        contact: 'Look for movement of the device or a change at the distant support.',
+        route: 'The carrier should reach the next square on its way to the marked support. Watch for a return to the starting board.',
+        hold: 'The carrier should remain at the support while the moving request approaches.',
+      }[step.stage],
+      ...(failure?.observationRef && comingBack ? { revision: {
+        observationRef: failure.observationRef,
+        explanation: 'The crossing returned the board to its starting arrangement. The support became inactive, so SIC goes back to the device to test activation again.',
+        openQuestion: 'The return alone leaves open whether the route or the timing caused the failed crossing.',
+      } } : {}),
+    };
     return { status: 'proposed', kind: family, actions, activation: local, step, needId: need.id,
-      steps: [{ action: command, expected_after: step.to }], binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+      steps: [{ action: command, expected_after: step.to, resolutionExplanation: explanation }],
+      binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSituationCard: { strategy: selected.id, need: local.requests ? 'Activate a support for each visible request'
         : 'Make a support available for the visible request', mode,
         triggerCard: card, situation, agenda: entries, evidence, actor: local.visible ? box(local.at, pitch) : null,
@@ -264,8 +286,10 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
         const actors = receptionServiceCarriers(second, local.layout);
         const observed = actors.find(body => equal(body.anchor, step.to)) ?? actors.find(body => body.color === local.carrierInk);
         const matched = reset ? false : observed ? equal(observed.anchor, step.to) : null;
+        const didApproach = step.stage === 'approach' && matched && !equal(local.at, step.to);
         return { matched, seal_prefix: true, reason: reset ? 'crossing_restored_start' : matched ? 'carrier_projection_observed'
-          : 'carrier_position_unconfirmed' };
+          : 'carrier_position_unconfirmed',
+          ...(didApproach ? { observed: 'The carrier moved one square closer to the inactive device.' } : {}) };
       }
       const expected = proposal.route?.[index]?.to ?? proposal.choice.expected;
       const matched = expected ? equal(carrier(second, proposal.local.scene), expected) : null;

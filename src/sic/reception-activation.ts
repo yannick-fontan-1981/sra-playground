@@ -5,7 +5,7 @@ type Support = { anchor: NativePoint; bbox: NativeBox; color: number; mask: Nati
 type Layout = { box: NativeBox; pitch: number; cells: NativePoint[]; background: number; support_candidates: Support[]; requests: NativeBox[] };
 export type ReceptionMemory = { pitch: number; controls: Record<string, NativePoint>; supportInk: number; evidence: string[] };
 type Move = { input: string; delta: NativePoint };
-type Failure = { tick: number; activation: number; site: string };
+type Failure = { tick: number; activation: number; site: string; observationRef?: string };
 export type ReceptionActivation = {
   epoch: number; layout: Layout; initialHash: string; start: NativePoint; carrierInk: number; at: NativePoint;
   visible: boolean; device: NativePoint | null; deviceMark: string; firstDevice: NativePoint; walls: string[];
@@ -138,7 +138,7 @@ export function recordReceptionActivation(state: ReceptionActivation, step: Rece
   frameHash: string, ref: string, memory: ReceptionMemory): { next: ReceptionActivation; evidence?: string } {
   const { layout } = state, tick = state.tick + 1, evidence = [...state.evidence.slice(-5), ref];
   if (crossingRestoredStart(state, step, frameHash)) {
-    const failed = { tick, activation: state.activation, site: key(step.to) };
+    const failed = { tick, activation: state.activation, site: key(step.to), observationRef: ref };
     return { next: { ...state, at: state.start, visible: true, device: state.firstDevice, target: null, tick: 0, activation: 0,
       failures: [...state.failures, failed], evidence }, evidence: 'The attempted crossing restored the starting scene. Change the route or the time of arrival.' };
   }

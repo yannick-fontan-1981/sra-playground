@@ -1,3 +1,4 @@
+import { measureCompletionBars } from '../src/sic/completion-evidence.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { DirectionalReturn } from '../src/sic/directional-return.ts';
@@ -140,4 +141,47 @@ test('a finding must belong to the exact action return before it can explain wha
   assert.equal(level?.checks, 1);
   assert.equal(level?.contradictions, 1);
   assert.equal(level?.timeline[0]?.result, correct.observed);
+});
+
+test('completion looks at the disappearing board and keeps the winning condition provisional', () => {
+  const board = (tops: readonly number[]) => Array.from({ length: 24 }, (_, y) =>
+    Array.from({ length: 28 }, (_, x) => {
+      const index = [4, 11, 18].findIndex(left => x >= left && x < left + 3);
+      return index >= 0 && y >= tops[index]! ? index + 1 : 0;
+    }));
+  const before = board([8, 11, 5]), aligned = board([8, 8, 8]);
+  const next = before.map(row => row.map(() => 6));
+  const evidence = measureCompletionBars(before, [before, aligned, next], true);
+  assert.equal(evidence?.animationFrame, 2);
+  assert.match(evidence?.observation ?? '', /3 vertical bars reached the same height/);
+  assert.match(evidence?.possibleCondition ?? '', /possible winning condition/);
+  assert.equal(measureCompletionBars(before, [before, aligned, next], false), undefined);
+  assert.equal(measureCompletionBars(aligned, [aligned, next], true), undefined);
+  assert.equal(measureCompletionBars(before, [next, aligned], true), undefined);
+  assert.equal(measureCompletionBars(before, [before, aligned], true), undefined);
+  const unequal = measureCompletionBars(before, [before, board([8, 11, 7]), next], true);
+  assert.match(unequal?.observation ?? '', /One of the 3 vertical bars became shorter by 2 pixels/);
+  assert.match(unequal?.possibleCondition ?? '', /remains open/);
+
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 3, completed: true });
+  history.capture({ ...receipt(1, 1, 'official_boundary'), completionEvidence: evidence }, null);
+  const action = history.within('trial')[0]?.timeline[0];
+  assert.match(action?.result ?? '', /same height.*completed level/);
+  assert.match(action?.proof?.afterLabel ?? '', /Animation frame 2/);
+});
+
+test('a plan change links to a real prior return in the same session', () => {
+  const family = 'causal_fixture', ref = 'trial:epoch:1:revision:4:frame:current';
+  const decide = (observationRef: string) => readNativeResolution({
+    sessionId: 'trial', sequence: 3, level: 1, phase: 'authorised_not_executed', lastDecision: family,
+    proposal: { actions: [{ action_ref: 'ACTION4' }], binding: { observation_ref: ref }, steps: [
+      { resolutionExplanation: { revision: { observationRef, explanation: 'The target became inactive.' } } },
+    ] },
+    trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index: 0, admitted: true },
+      { kind: 'sic_native_plan', id: 'causal', observationRef: ref, authority: 'sicOnly', family, strategy: 'retake_contact', planned: 1 }],
+  });
+  assert.deepEqual(decide(ref)?.resolutionEvidence?.revision, { level: 1, action: 3, explanation: 'The target became inactive.' });
+  assert.equal(decide('other:epoch:1:revision:4:frame:other')?.resolutionEvidence?.revision, undefined);
+  assert.equal(decide('trial:epoch:1:revision:5:frame:future')?.resolutionEvidence?.revision, undefined);
 });

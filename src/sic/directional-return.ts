@@ -3,6 +3,7 @@ import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-nati
 import type { DecisionSprites, NativeResolution } from './native-resolution.ts';
 import type { RestartWitness } from './recovery.ts';
 import type { ContactDiscoveries } from './contact-discoveries.ts';
+import type { CompletionEvidence } from './completion-evidence.ts';
 import type { ObservedActorMotion } from './contact-motion.ts';
 
 export interface DirectionalReturn {
@@ -12,6 +13,7 @@ export interface DirectionalReturn {
   readonly fromLevel: number;
   readonly toLevel: number;
   readonly frameCount?: number;
+  readonly completionEvidence?: CompletionEvidence;
   readonly contactDiscoveries?: ContactDiscoveries;
   readonly explorationTrial?: NativeResolution['explorationTrial'];
   readonly explorationStep?: number;

@@ -1,0 +1,109 @@
+import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
+
+export interface CompletionEvidence {
+  readonly observation: string;
+  readonly possibleCondition: string;
+  readonly animationFrame: number;
+  readonly before: NativeRows;
+  readonly after: NativeRows;
+}
+
+type Bar = { readonly box: NativeBox; readonly ink: number };
+
+function verticalBars(rows: NativeRows, background: number): readonly Bar[] {
+  const height = rows.length, width = rows[0]!.length;
+  const seen = new Uint8Array(width * height), bars: Bar[] = [];
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const start = y * width + x;
+    if (seen[start]) continue;
+    const ink = rows[y]![x]!;
+    if (ink === background) continue;
+    const pending = [start];
+    seen[start] = 1;
+    let left = x, top = y, right = x, bottom = y;
+    for (let i = 0; i < pending.length; i++) {
+      const index = pending[i]!, column = index % width, row = Math.floor(index / width);
+      left = Math.min(left, column); right = Math.max(right, column);
+      top = Math.min(top, row); bottom = Math.max(bottom, row);
+      for (const [nx, ny] of [[column - 1, row], [column + 1, row], [column, row - 1], [column, row + 1]] as const) {
+        const next = ny * width + nx;
+        if (nx < 0 || nx >= width || ny < 0 || ny >= height || seen[next] || rows[ny]![nx] !== ink) continue;
+        seen[next] = 1;
+        pending.push(next);
+      }
+    }
+    const span = right - left + 1, length = bottom - top + 1;
+    if (span >= 2 && length >= 2 * span && pending.length >= 0.9 * span * length) bars.push({ box: [left, top, right, bottom], ink });
+  }
+  return bars;
+}
+
+function firstSceneChange(before: NativeRows, frames: readonly NativeRows[]): number {
+  const area = before.length * before[0]!.length;
+  let previous = before;
+  for (let index = 0; index < frames.length; index++) {
+    const frame = frames[index]!;
+    if (frame.length !== before.length || frame.some((row, y) => row.length !== before[y]!.length)) return index;
+    let different = 0;
+    for (let y = 0; y < frame.length; y++) for (let x = 0; x < frame[y]!.length; x++) {
+      if (previous[y]![x] !== frame[y]![x]) different++;
+    }
+    if (different >= area * 0.15) return index;
+    previous = frame;
+  }
+  return -1;
+}
+
+/** Describe a visible event at an already verified score increase. A visual pattern alone cannot certify the winning rule. */
+export function measureCompletionBars(
+  before: NativeRows, animation: readonly NativeRows[], scoreIncreased: boolean,
+): CompletionEvidence | undefined {
+  if (!scoreIncreased || animation.length < 2 || !before.length || !before[0]?.length
+    || before.some(row => row.length !== before[0]!.length)) return undefined;
+  const boundary = firstSceneChange(before, animation);
+  if (boundary < 1) return undefined;
+  const terminal = animation[boundary - 1]!;
+  const frequency = new Map<number, number>();
+  for (const row of before) for (const ink of row) frequency.set(ink, (frequency.get(ink) ?? 0) + 1);
+  const background = [...frequency].sort((a, b) => b[1] - a[1])[0]![0];
+  const original = verticalBars(before, background), candidates = verticalBars(terminal, background);
+  const groups = new Map<string, Bar[]>();
+  for (const candidate of candidates) {
+    const [left, , right, bottom] = candidate.box, key = [bottom, right - left].join(',');
+    const group = groups.get(key) ?? [];
+    group.push(candidate);
+    groups.set(key, group);
+  }
+  const changes = [...groups.values()].flatMap(group => {
+    if (group.length < 3 || new Set(group.map(bar => bar.ink)).size !== group.length) return [];
+    const ordered = [...group].sort((a, b) => a.box[0] - b.box[0]);
+    const gap = ordered[1]!.box[0] - ordered[0]!.box[0];
+    if (!ordered.slice(1).every((bar, index) => bar.box[0] - ordered[index]!.box[0] === gap)) return [];
+    const prior = ordered.map(bar => original.filter(other => other.ink === bar.ink && other.box[0] === bar.box[0]
+      && other.box[2] === bar.box[2] && other.box[3] === bar.box[3]));
+    if (!prior.every(matches => matches.length === 1)) return [];
+    const differences = ordered.map((bar, index) => bar.box[1] - prior[index]![0]!.box[1]).filter(change => change !== 0);
+    return differences.length ? [{ ordered, prior, differences }] : [];
+  });
+  if (changes.length !== 1) return undefined;
+  const { ordered, prior, differences } = changes[0]!;
+  const aligned = new Set(ordered.map(bar => bar.box[1])).size === 1;
+  if (!aligned && differences.length !== 1) return undefined;
+  const direction = differences[0]! > 0 ? 'shorter' : 'taller';
+  const observation = aligned
+    ? String(ordered.length) + ' vertical bars reached the same height immediately before the level completed.'
+    : 'One of the ' + ordered.length + ' vertical bars became ' + direction + ' by ' + Math.abs(differences[0]!)
+      + ' pixels before the level completed. The other bars ended at their previous heights.';
+  const box: NativeBox = [ordered[0]!.box[0], Math.min(...ordered.map(bar => bar.box[1]), ...prior.map(matches => matches[0]!.box[1])),
+    ordered.at(-1)!.box[2], ordered[0]!.box[3]];
+  return {
+    observation,
+    possibleCondition: aligned
+      ? 'Equal bar heights are a possible winning condition. This action showed the alignment and official progress together.'
+      : 'The height change is a clue. The required height or combination of heights remains open.',
+    animationFrame: boundary,
+    before: cropReturn(before, box, 1),
+    after: cropReturn(terminal, box, 1),
+  };
+}
