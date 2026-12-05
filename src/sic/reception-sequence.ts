@@ -85,6 +85,14 @@ function preservesBadge(initial: readonly number[], current: readonly number[]) 
   return new Set(mapping.values()).size === mapping.size && initial.every((value, index) => mapping.get(value) === current[index]);
 }
 
+export function receptionBadgesAtReturn(state: ReceptionSequence, rows: NativeRows) {
+  const readings = state.badges.map(badge => pixels(rows, badge.box));
+  const receipts = state.receipts.filter(receipt => samePixels(receipt.pixels, readings[receipt.badge]!));
+  const changed = state.badges.flatMap((badge, index) => !receipts.some(receipt => receipt.badge === index)
+    && preservesBadge(badge.initial, readings[index]!) ? [index] : []);
+  return { readings, receipts, changed };
+}
+
 export function receptionSequenceReturn(state: ReceptionSequence, step: ReceptionSequenceStep, rows: NativeRows, frameHash: string) {
   const reset = frameHash === state.inactiveEntry?.hash || frameHash === state.initialHash && (state.receipts.length > 0
     || !equal(state.at, state.start) && !equal(step.to, state.start));
@@ -104,11 +112,8 @@ export function recordReceptionSequence(state: ReceptionSequence, step: Receptio
     failures: [...state.failures, `${tick}/${key(step.to)}`], evidence },
     evidence: 'The crossing returned the carrier to the starting scene. Try a different position at that time.' };
 
-  const readings = state.badges.map(badge => pixels(rows, badge.box));
-  const receipts = state.receipts.filter(receipt => samePixels(receipt.pixels, readings[receipt.badge]!))
-    .map(receipt => receipt.confirmed ? receipt : { ...receipt, confirmed: true });
-  const newBadges = state.badges.flatMap((badge, index) => !receipts.some(receipt => receipt.badge === index)
-    && preservesBadge(badge.initial, readings[index]!) ? [index] : []);
+  const { readings, receipts: retained, changed: newBadges } = receptionBadgesAtReturn(state, rows);
+  const receipts = retained.map(receipt => receipt.confirmed ? receipt : { ...receipt, confirmed: true });
   const acquired = !!position && equal(position, step.support) && newBadges.length === 1
     && !receipts.some(receipt => equal(receipt.support, step.support));
   if (acquired) {

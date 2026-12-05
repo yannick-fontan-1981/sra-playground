@@ -1,9 +1,11 @@
 import { project } from '../logos-engine/v6-ranked-workshop-geometry.ts';
 import { profiles, relations, supports } from '../logos-engine/v6-ranked-workshop-methods.ts';
-import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
+import { geometricComponents, measureNativeObservation, v6Digest } from '../logos-engine/v6-native-observer.ts';
 import { measureRankedCuts } from '../logos-engine/v5-stem-reliefs.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { describeRankOrder, observeHeightInversion, observeRankOrder, projectHeightInversion, projectRankOrder, resizeRankOrder } from './profile-rank-order.ts';
 import type { HeightInversion, RankOrder } from './profile-rank-order.ts';
@@ -49,7 +51,7 @@ export type ProfileTransferEvidence = { completed: number; used: string[]; evide
 type Work = { focus: number; held: boolean; profiles: number[][]; acquired: boolean[] };
 type Preparation = { phase: Strategy; command: NativeCommand; target: number; projected: Work; tool?: NativeBox; shift?: Shift;
   ordering?: { support: string; probe: boolean; transferred?: RankOrder; compareHeights?: true };
-  complement?: string; inversion?: string };
+  complement?: string; inversion?: string; nextReceiver?: number };
 type PreparedStep = { scene: Scene; preparation: Preparation };
 type Proposal = NativeProposal & { local: State; scene: Scene; strategy: Strategy; target: number; attempt: string; needId: string;
   preparation?: Preparation; continuation?: PreparedStep[] };
@@ -62,6 +64,67 @@ const heightMultiset = (values: readonly number[]) => [...values].sort((a, b) =>
 const direction = (band: number) => band === 0 ? 'ACTION1' : 'ACTION2';
 const fitFrom = ({ profile, receiver }: Band) => profile.box[2] < receiver.box[0] ? 'ACTION4'
   : profile.box[0] > receiver.box[2] ? 'ACTION3' : '';
+const station = (index: number) => `row ${index + 1} from the top`;
+const heights = (values: readonly number[]) => values.join(', ');
+
+function explainProfileStep(scene: Scene, phase: Strategy, target: number, preparation?: Preparation | null, label?: string) {
+  const { bands, focus } = scene;
+  const destination = preparation?.nextReceiver ?? target;
+  const pattern = bands[focus]!.profile.values;
+  const inRow = preparation?.projected.focus ?? target;
+  const receiver = bands[destination]!.receiver.values;
+  const context = preparation?.nextReceiver !== undefined
+    ? ` The plan leads to the open receiver in ${station(destination)}, whose tooth heights are ${heights(receiver)}.` : '';
+  switch (phase) {
+    case 'locate_compatible_profile': {
+      const row = preparation ? inRow : bands.findIndex(band => equal(band.profile.values, bands[target]!.receiver.values));
+      const matched = row >= 0 && equal(bands[row]!.profile.values, receiver);
+      return { why: matched ? `The profile in ${station(row)} has the same tooth heights as the open receiver, ${heights(receiver)}.`
+        : 'Move the selection toward a profile that can be prepared for the next receiver.' + context,
+      expected: row >= 0 ? `The selection should move to ${station(row)} while the profiles stay in place.`
+        : 'Check whether the selection moves while the profiles stay in place.' };
+    }
+    case 'test_profile_carry': return {
+      why: `Pick up the profile with heights ${heights(pattern)} so it can be moved or fitted.` + context,
+      expected: 'Check for the grip mark on that profile while the heights stay the same.',
+    };
+    case 'carry_profile_to_receiver_band': return {
+      why: equal(pattern, receiver) ? `The held profile already has the required heights, ${heights(receiver)}. Move it toward its receiver.`
+        : 'Move the held profile along the preparation route.' + context,
+      expected: `The same profile should be carried to ${station(inRow)}, with its tooth heights unchanged.`,
+    };
+    case 'fit_carried_profile': return {
+      why: `The held profile and the open receiver in ${station(focus)} have matching heights, ${heights(bands[focus]!.receiver.values)}. Insert the profile from the side.`,
+      expected: 'The cuts in that receiver should disappear as the profile fills them.',
+    };
+    case 'release_profile_after_fit': return {
+      why: receiverFilled(bands[focus]!.receiver) ? 'The receiver is filled. Release the held profile so another can be selected.'
+        : 'Release the current profile so the plan can select another without carrying this one.',
+      expected: 'The grip mark should clear while the profiles stay in place.',
+    };
+    case 'test_framed_profile_tool': {
+      const projected = preparation?.projected.profiles[focus];
+      return {
+        why: `${label ?? profileTransferStrategies[phase]}. The held profile currently has heights ${heights(pattern)}.` + context,
+        expected: preparation?.ordering?.probe || !projected ? 'Compare the returned tooth heights with their previous positions to distinguish a change in height from a change in order.'
+          : `The tool should change the heights to ${heights(projected)} while the other profiles stay the same.`,
+      };
+    }
+  }
+}
+
+function describeProfileReturn(scene: Scene, next: Scene, confirmed: boolean) {
+  if (next.bands.length !== scene.bands.length) return 'The number of visible profiles or receivers changed. SIC must measure the rows again.';
+  const arrivals = next.bands.flatMap(({ receiver }, index) => receiverFilled(receiver) && !receiverFilled(scene.bands[index]!.receiver) ? [index] : []);
+  if (arrivals.length) return `The cuts disappeared from the ${arrivals.map(station).join(' and ')} receiver.`;
+  if (next.focus !== scene.focus) return scene.held && next.held
+    ? `The grip and profile reached ${station(next.focus)}. The carried tooth heights are ${heights(next.bands[next.focus]!.profile.values)}.`
+    : `The selection moved to ${station(next.focus)}.`;
+  if (next.held !== scene.held) return next.held ? 'The grip mark appeared on the selected profile.' : 'The grip mark cleared.';
+  const from = scene.bands[scene.focus]!.profile.values, to = next.bands[next.focus]!.profile.values;
+  if (!equal(from, to)) return `The held profile changed from ${heights(from)} to ${heights(to)}.`;
+  return confirmed ? 'The measured tooth heights remained the same.' : 'The measured heights, selection and grip did not show the projected effect.';
+}
 function signedSupports(rows: NativeRows, tools: Tool[]): Tool[] {
   const parts = geometricComponents(rows);
   return tools.map(tool => {
@@ -217,7 +280,9 @@ export function prepareProfile(scene: Scene, inputs: readonly NativeCommand[], p
     const current = heightMultiset(profile), inverse = complement === null ? null : heightMultiset(complementProfile(profile));
     return multisets.some((wanted, i) => !acquired[i] && (wanted === current || wanted === inverse));
   }
-  const queue: { current: Work; first: Preparation | null; depth: number }[] = [{ current: workshopState(scene), first: null, depth: 0 }];
+  const queue: { current: Work; first: Preparation | null; depth: number; nextReceiver: number | null }[] = [
+    { current: workshopState(scene), first: null, depth: 0, nextReceiver: null },
+  ];
   // Until the next fit, inactive profiles do not constrain the carried profile or its tools.
   const searchKey = (work: Work) => JSON.stringify(compareHeights && work.held
     ? [work.focus, work.profiles[work.focus], work.acquired] : work);
@@ -225,13 +290,14 @@ export function prepareProfile(scene: Scene, inputs: readonly NativeCommand[], p
   let probe: Preparation | null = null, progress: Preparation | null = null;
   const startingReceipts = queue[0]!.current.acquired;
   const alreadyAcquired = startingReceipts.filter(Boolean).length;
-  for (const { current, first, depth } of queue) {
+  for (const { current, first, depth, nextReceiver } of queue) {
+    const explained = first && nextReceiver !== null ? { ...first, nextReceiver } : first;
     if (scene.receiverAnchor && first) {
       const target = current.acquired.findIndex((acquired, index) => acquired && !startingReceipts[index]);
-      if (target >= 0) return { ...first, target };
+      if (target >= 0) return { ...first, target, nextReceiver: target };
     }
-    if (current.acquired.every(Boolean)) return first;
-    if (canReorder && !progress && first && current.acquired.filter(Boolean).length > alreadyAcquired) progress = first;
+    if (current.acquired.every(Boolean)) return explained;
+    if (canReorder && !progress && first && current.acquired.filter(Boolean).length > alreadyAcquired) progress = explained;
     if (depth >= remaining || queue.length >= (domain ? 8192 : 256)) continue;
     const prepare = (phase: Strategy, command: NativeCommand, target: number, projected: Work, tool?: Tool,
       ordering?: Preparation['ordering'], complementSupport?: string, inversion?: string): Preparation => first ?? { phase, command, target, projected,
@@ -242,7 +308,8 @@ export function prepareProfile(scene: Scene, inputs: readonly NativeCommand[], p
       const id = searchKey(projected);
       if (seen.has(id)) return;
       seen.add(id);
-      queue.push({ current: projected, first: prepare(phase, command, target, projected, tool, ordering, complementSupport, inversion), depth: depth + 1 });
+      queue.push({ current: projected, first: prepare(phase, command, target, projected, tool, ordering, complementSupport, inversion), depth: depth + 1,
+        nextReceiver: nextReceiver ?? (phase === 'fit_carried_profile' ? target : null) });
     };
     const { focus, held, profiles, acquired } = current;
     for (const [next, ref] of [[focus - 1, 'ACTION1'], [focus + 1, 'ACTION2']] as const) {
@@ -438,9 +505,15 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `profile-transfer:${need.id}`, actions = continuation.length > 1
         ? continuation.map(step => step.preparation.command) : [command];
+      const explanations = actions.map((_, index) => {
+        const step = continuation.length > 1 ? continuation[index] : undefined;
+        return step ? explainProfileStep(step.scene, step.preparation.phase, step.preparation.target, step.preparation,
+          index === 0 ? label : undefined) : explainProfileStep(scene, phase, target, preparation, label);
+      });
       return { status: 'proposed', kind: verifyProfileTransferId, actions, local, scene, strategy: phase, target, attempt, needId: need.id,
         ...(preparation ? { preparation } : {}), ...(continuation.length > 1 ? { continuation } : {}),
-        steps: actions.map(action => ({ action, expected_after: null })), binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+        steps: actions.map((action, index) => ({ action, expected_after: null, resolutionExplanation: explanations[index]! })),
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -476,7 +549,7 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'profile_transfer_confirmed' : 'profile_transfer_contradicted' };
     },
-    record(before, after, command, _first, second, proposal, index) {
+    async record(before, after, command, first, second, proposal, index, frames = []) {
       const step = proposal.continuation?.[index];
       if (step) {
         const local = index > 0 && state.epoch === before.level_epoch ? state : proposal.local;
@@ -503,6 +576,35 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
           ...(toolControl ? { toolControl } : {}),
           ...(Object.keys(orders).length ? { orders } : {}),
           ...(proposal.local.shifts || retained?.shifts ? { shifts: { ...retained?.shifts, ...proposal.local.shifts } } : {}) };
+        const { scene } = proposal;
+        const receiverBoxes = scene.bands.map(band => band.receiver.box);
+        const bounds = encloseReturnRegions(receiverBoxes[0]!, [...receiverBoxes.slice(1), ...scene.bands.map(band => band.profile.box)]);
+        const actualBefore = measureProfileTransfer(before, first, false, scene.receiverAnchor);
+        const matchingRows = (measured: Scene | null): measured is Scene => measured?.bands.length === scene.bands.length
+          && measured.bands.every(({ receiver, profile }, band) => equal(receiver.box, receiverBoxes[band]!)
+            && (!receiver.supportOnly || receiverFilled(scene.bands[band]!.receiver))
+            && (receiverFilled(receiver) || equal(receiver.values, profile.values)));
+        const priorBands = actualBefore?.bands.length === scene.bands.length ? actualBefore.bands : scene.bands;
+        for (const [i, frame] of frames.entries()) {
+          if (frame.length !== first.length || frame[0]?.length !== first[0]?.length) continue;
+          const measurement = await measureNativeObservation({ frame_rows: frame, frame_hash: await v6Digest(frame),
+            level: before.level_epoch, levels_completed: before.levels_completed, state: before.state,
+            available_action_refs: before.available_action_refs }, before.revision + i + 1);
+          const closing = measureProfileTransfer(measurement, frame, false, scene.receiverAnchor);
+          if (!matchingRows(closing)) continue;
+          if (!closing.bands.some(({ receiver, profile }, band) => {
+            const prior = priorBands[band]!;
+            return !receiverFilled(prior.receiver) && (receiverFilled(receiver)
+              || equal(profile.values, receiver.values) && !equal(prior.profile.values, prior.receiver.values));
+          })) continue;
+          const resolutionCompletion = observedCompletionFrame(frames, bounds, rows => rows === frame);
+          if (resolutionCompletion) return { events: [], resolutionCompletion,
+            reviewEvidence: closing.bands.every(({ receiver }) => receiverFilled(receiver))
+              ? 'The winning animation shows the remaining receiver filled and the other receivers still filled.'
+              : 'The winning animation shows matching tooth heights in every row that still has cuts. The other receivers are filled.' };
+        }
+        if (matchingRows(actualBefore)) return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+          reviewEvidence: 'At submission, every receiver was either filled or paired with a profile of the same tooth heights. The exact effect of the final command remains open.' };
         return { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
@@ -529,7 +631,8 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
         ...(confirmed ? { verified: { ...local.verified, [proposal.strategy]: proof },
           used: [...new Set([...(local.used ?? []), command.action_ref])] } : {}),
         tried: [...local.tried, proposal.attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [] };
+      const reviewEvidence = next ? describeProfileReturn(proposal.scene, next, confirmed) : undefined;
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ ...state, retained }),
     restore(value: NativeRecord) {
