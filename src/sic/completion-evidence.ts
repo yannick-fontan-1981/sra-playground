@@ -83,7 +83,7 @@ function verticalBars(rows: NativeRows, background: number): readonly Bar[] {
   return bars;
 }
 
-function firstSceneChange(before: NativeRows, frames: readonly NativeRows[]): number {
+export function firstSceneChange(before: NativeRows, frames: readonly NativeRows[]): number {
   const area = before.length * before[0]!.length;
   let previous = before;
   for (let index = 0; index < frames.length; index++) {

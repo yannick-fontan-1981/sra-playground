@@ -235,6 +235,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const grade = Math.max(20, won ? 110 : 0, opening ? 100 : 0, pressure?.result ? 104 : 0, roleReuse ? 98 : 0,
     result === 'reserved_support_formed' || result === 'reserved_access_reached' || result === sicObservedUnplannedMaterialLoss ? 106 : 0,
     access?.phase === 'reserve' ? 100 : 0,
+    evidence?.revision ? 100 : 0,
     milestonePriorities[result ?? ''] ?? 0,
     check?.experimentVerdict === 'supported' ? 99 : 0,
     trial?.alignment?.phase === 'position' && lastStep ? 96 : 0,
