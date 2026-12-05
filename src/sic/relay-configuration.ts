@@ -4,13 +4,15 @@ import {
 } from '../logos-engine/v6-linked-packet-observation.ts';
 import type { NativeBox, NativeCommand, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { firstSceneChange } from './completion-evidence.ts';
 
 type Body = { bbox: NativeBox; point: NativePoint; ref: string; connected_extent_bbox?: NativeBox; raster?: number[][] };
 type Control = Body & { radius: number };
 export type RelayScene = { objects: Body[]; controls: Control[]; goal: Body; frame: NativeBox; background: number; recoveredGoal?: true };
 type Angle = { phase: string; angle: number; ref: string };
 type Edge = { from: string; to: string; input: string; ref: string };
-type Front = { direction: NativePoint; start_frame: number };
+type Front = { direction: NativePoint; start_frame: number; end_frame: number };
 type SourceMark = { unmarked: number[][]; ink: number; distance: number };
 type GoalMark = { pixels: (number | null)[][]; center: NativePoint };
 export type RelayCalibration = { epoch: number; angles: Angle[]; edges: Edge[]; launch: { input: string; ref: string } | null };
@@ -207,13 +209,14 @@ function hitDistance(origin: NativePoint, direction: NativePoint, box: NativeBox
   return low > 0 && high >= low ? low : Infinity;
 }
 
-function rayRecipient(scene: RelayScene, origin: Body, angle: number): Body | null {
+function rayRecipient(scene: RelayScene, origin: Body, angle: number, requireCentered = true): Body | null {
   const direction: NativePoint = [Math.cos(angle), Math.sin(angle)];
   const hits = scene.objects.filter(body => body.ref !== origin.ref)
     .map(body => ({ body, gap: hitDistance(origin.point, direction, body.bbox) }))
     .filter(hit => Number.isFinite(hit.gap)).sort((a, b) => a.gap - b.gap);
   const first = hits[0];
   if (!first || first.gap === hits[1]?.gap) return null;
+  if (!requireCentered) return first.body;
   const [x, y] = first.body.point, [u, v] = origin.point;
   return Math.abs((x - u) * direction[1] - (y - v) * direction[0]) <= 1 ? first.body : null;
 }
@@ -276,7 +279,7 @@ export function inferRelayBindings(scene: RelayScene, source: Body, rows: Native
 
 export function retainScoredRelay(witness: RelayWitness, route: RelayRoute, before: NativeObservation,
   after: NativeObservation, rows: NativeRows, frames: readonly NativeRows[],
-  phaseDirections: Record<string, number | null> | undefined, scene: RelayScene): RelayWitness | null {
+  phaseDirections: Record<string, number | null> | undefined, scene: RelayScene) {
   const trace = measureLinkedPacket(rows, frames, before.observation_ref, witness.launch);
   if (trace.status !== 'measured') return null;
   const segment = linkedSegmentFor(route.source, trace.segments) as Front | null;
@@ -288,10 +291,57 @@ export function retainScoredRelay(witness: RelayWitness, route: RelayRoute, befo
     : !witness.sourceMark || !outgoing || legAngle === undefined || Math.abs(wrap(angleOf(outgoing.direction) - legAngle)) > 0.08) return null;
   const mark = witness.sourceMark ?? sourceMark(rows, route.source, angle);
   const goalMark = witness.goalMark ?? measureGoalMark(rows, scene);
-  return { ...witness, epoch: after.level_epoch, ...(mark ? { sourceMark: mark } : {}),
+  const retained = { ...witness, epoch: after.level_epoch, ...(mark ? { sourceMark: mark } : {}),
     ...(goalMark ? { goalMark } : {}),
     ...(phaseDirections ? { phaseDirections } : {}),
     evidence: [...new Set([...witness.evidence.slice(-5), before.observation_ref, after.observation_ref])] };
+  const measured = route.legs.flatMap(leg => {
+    const outgoing = linkedSegmentFor(leg.body, trace.segments);
+    const heading = witness.origin + leg.direction * fullTurn / witness.count;
+    return outgoing && Math.abs(wrap(angleOf(outgoing.direction) - heading)) <= 0.08 ? [outgoing] : [];
+  });
+  const launched = Math.max(segment?.end_frame ?? -1, ...measured.map(part => part.end_frame as number));
+  const lastRelay = route.legs.at(-1)?.body ?? route.source;
+  const path = !measured.length ? '' : measured.length === route.legs.length
+    ? ` The signal can be followed along ${measured.length === 1 ? 'the relay leg' : 'all ' + measured.length + ' relay legs'}.`
+    : ` The signal can be followed along ${measured.length} of the ${route.legs.length} planned relay legs.`;
+  const proof = observedReceiverResponse(scene, lastRelay, rows, frames, launched,
+    'The animation shows the receiver change appearance on the same board after launch.' + path);
+  return { retained, proof };
+}
+
+function observedReceiverResponse(scene: RelayScene, lastRelay: Body, rows: NativeRows, frames: readonly NativeRows[],
+  launched: number, reviewEvidence: string) {
+  const end = firstSceneChange(rows, frames);
+  const active = end < 0 ? frames : frames.slice(0, end);
+  const [x, y] = scene.goal.point, initial = rows[y]?.[x];
+  const bounds = encloseReturnRegions(scene.goal.bbox, [lastRelay.bbox]);
+  // A signal can briefly cross the receiver. Require its changed center to persist on the same board.
+  const frameIndex = launched < 0 || initial === undefined ? -1
+    : active.findIndex((frame, index) => {
+      if (index <= launched) return false;
+      const color = frame[y]?.[x];
+      return color !== undefined && color !== initial && active[index + 1]?.[y]?.[x] === color
+        && patchSignature(frame, scene.goal.bbox) === patchSignature(active[index + 1]!, scene.goal.bbox);
+    });
+  return frameIndex < 0 ? undefined : { resolutionCompletion: { frameIndex, bounds }, reviewEvidence };
+}
+
+export function observeRelayTrialCompletion(before: NativeObservation, command: NativeCommand, rows: NativeRows,
+  frames: readonly NativeRows[]) {
+  const inputs = before.available_action_refs;
+  if (frames.length < 3 || !inputs.includes('ACTION6') || !inputs.includes('ACTION5')
+    || inputs.includes('ACTION1') || inputs.includes('ACTION2')) return undefined;
+  const scene = readRelayScene(rows);
+  if (!scene || scene.controls.length !== 1) return undefined;
+  const measured = packetLaunch(scene, rows, frames, before.observation_ref, command.action_ref);
+  if (!measured) return undefined;
+  const [source, relay] = measured;
+  // The observed source signal can enter at the edge of the relay. Its outgoing signal is independently measured.
+  if (!source || !relay || rayRecipient(scene, source.body, angleOf(source.segment.direction), false)?.ref !== relay.body.ref
+    || rayRecipient(scene, relay.body, angleOf(relay.segment.direction))?.ref !== scene.goal.ref) return undefined;
+  return observedReceiverResponse(scene, relay.body, rows, frames, relay.segment.end_frame,
+    'The animation shows a signal move toward the relay, then toward the receiver. The receiver changes appearance before the board advances.');
 }
 
 export function currentRelayControl(scene: RelayScene, slot: Control): Control | null {
