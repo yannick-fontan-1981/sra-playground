@@ -30,6 +30,12 @@ export function directedBranchBox(layout: Layout, at: number, shape: readonly Na
     t + (Math.max(...shape.map(p => p[1])) + 1) * layout.unit - 1];
 }
 
+export function directedBranchOpenings(layout: Layout) {
+  return layout.targets.map(({ opening, incoming }) => ({
+    box: directedBranchBox(layout, opening), direction: orthogonal[incoming]!,
+  }));
+}
+
 export function measureDirectedBranchLayout(rows: NativeRows, prior: Pick<StackedBranchLayout,
   'unit' | 'capInk' | 'background' | 'focusedInk' | 'restingInk'>): Layout | null {
   const { unit } = prior, parts = geometricComponents(rows);
