@@ -5,6 +5,7 @@ import type { NativeBox, NativeFamily, NativeProgramHandle, NativeProposal, Nati
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observeFinalReduction } from './reduction-completion.ts';
 
 export const invitedCaptureId = 'sic_invited_capture';
 export const verifyCaptureRouteId = 'sic_verify_capture_route';
@@ -35,6 +36,63 @@ const diff = ([x, y]: Cell, [dx, dy]: Cell): Cell => [x - dx, y - dy];
 const order = (a: Cell, b: Cell) => a[0] - b[0] || a[1] - b[1];
 const cells = (keys: Iterable<string>) => [...keys].map(value => JSON.parse(value) as Cell);
 const packed = (bodies: Population) => reductionPacked(bodies) as [number, number, ...Body][];
+const boardPosition = (scene: ReductionScene, cell: Cell) => {
+  const [x, y] = reductionPoint(scene, cell);
+  return `board position (${x}, ${y})`;
+};
+
+function captureBox(scene: ReductionScene, cell: Cell): NativeBox {
+  const [cx, cy] = reductionPoint(scene, cell), half = Math.floor(scene.pitch / 2);
+  return [cx - half, cy - half, cx - half + scene.pitch - 1, cy - half + scene.pitch - 1];
+}
+
+function captureHasGoalColor(before: Leg['before'], move: Move, goal: ColorGoal) {
+  if (!move.victim) return false;
+  const colorAtStart = before.find(([x, y]) => equal([x, y], move.focus))?.[2];
+  const arrival = move.arrival ?? move.target;
+  const colorAtLanding = equal(arrival, goal.cell) ? goal.color : colorAtStart;
+  return colorAtLanding === goal.color && before.every(([x, y, color]) =>
+    equal([x, y], move.focus) || equal([x, y], move.victim) || color === goal.color);
+}
+
+function captureExplanation(scene: ReductionScene, local: State, leg: Leg, planned: boolean) {
+  const { move, selection } = leg;
+  const target = boardPosition(scene, move.target);
+  if (selection) return { why: planned
+    ? `The next capture on the measured route starts with the piece at ${target}. Selecting it can reveal the required landing.`
+    : `The effects of selecting the piece at ${target} are still unknown in this arrangement. It is the first untested selection in the current scan order.`,
+    expected: 'Look for highlighted landings while the pieces stay in their current positions.',
+  };
+  if (move.arrival) {
+    const exit = boardPosition(scene, move.arrival);
+    return { why: `The offered square at ${target} has a mark paired with the one at ${exit}. Test whether this capture can leave the piece at that exit.`,
+      expected: `Check that the piece appears at ${exit} and that a piece crossed during the capture disappears.` };
+  }
+  const paint = local.colorGoal;
+  if (paint && captureHasGoalColor(leg.before, move, paint)) return {
+    why: equal(move.target, paint.cell)
+      ? `The landing at ${target} should give the arriving piece the displayed color and leave every remaining piece matching the goal.`
+      : `This capture should remove the piece at ${boardPosition(scene, move.victim!)} and keep the selected piece’s color. Every remaining piece should then match the goal.`,
+    expected: `Check the arrival at ${target} and compare all remaining pieces with the displayed color.`,
+  };
+  if (paint && equal(move.target, paint.cell)) return {
+    why: `The offered landing at ${target} matches the displayed goal color. The route can use this square to change the piece’s color.`,
+    expected: 'Check that the arriving piece takes the goal color and keeps its shape while the crossed piece disappears.',
+  };
+  if (paint && equal(move.focus, paint.cell)) return {
+    why: 'The recolored piece is occupying the square needed for the next recoloring. This capture can free the square while preserving that color.',
+    expected: `Check that the recolored piece reaches ${target} and the color-changing square becomes free.`,
+  };
+  if (!move.victim) return {
+    why: `The selected piece revealed ${target} as an available landing. Test it to learn which pieces the jump affects.`,
+    expected: 'Compare the selected piece’s start, the highlighted landing and the piece count after the click.',
+  };
+  return {
+    why: `The offered landing at ${target} captures the piece at ${boardPosition(scene, move.victim)} and preserves ${paint
+      ? 'a route to the required color' : 'a route to one remaining piece'}.`,
+    expected: `The selected piece should reach ${target}. The piece it crosses should disappear.`,
+  };
+}
 
 export function captureCellInk(pixels: number[][]) {
   const counts = new Map<number, number>();
@@ -253,6 +311,28 @@ export function measureCaptureEffect(proposal: Pick<Proposal, 'before' | 'move'>
   return equal(packed(expected), packed(after.bodies)) ? { rank: selectedBody[1], jump: { over: diff(victim, selected), by: diff(added[0]!, selected) } } : null;
 }
 
+async function observeCaptureFinish(leg: Leg, local: State, first: NativeRows, frames: readonly NativeRows[]) {
+  const { move } = leg, goal = local.colorGoal;
+  if (leg.selection || !move.victim || move.arrival || !frames.length
+    || (goal ? !captureHasGoalColor(leg.before, move, goal) : leg.before.length !== 2)) return undefined;
+  const scene = await readCaptureScene(first, local), body = scene?.bodies.get(key(move.focus));
+  if (!scene || !body) return undefined;
+  const source = captureBox(scene, move.focus), middle = captureBox(scene, move.victim), landing = captureBox(scene, move.target);
+  const arrivalInk = goal && equal(move.target, goal.cell) ? goal.color : body[0];
+  const core = goal ? scene.mask.map(([row, column]): Cell => [column + 1, row + 1]) : undefined;
+  for (const [index, frame] of frames.entries()) {
+    const candidate = observeFinalReduction(first, [frame], source, middle, landing, body[0], () => true,
+      core ? { landingInk: arrivalInk, core } : {});
+    if (!candidate) continue;
+    const returned = await readCaptureScene(frame, local);
+    if (returned && measureCaptureEffect({ ...leg, local }, returned, move.focus)) {
+      return { ...candidate, resolutionCompletion: { ...candidate.resolutionCompletion, frameIndex: index },
+        ...(goal ? { reviewEvidence: 'The winning animation shows the planned landing and every remaining piece matching the displayed goal color.' } : {}) };
+    }
+  }
+  return undefined;
+}
+
 export function createSicVerifyCaptureRoute(family = verifyCaptureRouteId): NativeFamily<Proposal> {
   const learns = family === learnCaptureRouteId;
   let state: State | null = null, transfer: Transfer | null = null;
@@ -335,8 +415,9 @@ export function createSicVerifyCaptureRoute(family = verifyCaptureRouteId): Nati
         satisfactionContract: local.colorGoal ? 'official_progress_after_survivors_match_requested_color' : 'official_progress_after_reducing_the_visible_population' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = `invited-capture:${need.id}`;
       const actions = [command], binding = await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
-      const steps = [{ action: command, expected_after: null, point_binding: binding }];
       const path: Leg[] = [{ move, selection, before, attempt: attemptKey(move.target) }];
+      const steps = [{ action: command, expected_after: null, point_binding: binding,
+        resolutionExplanation: captureExplanation(scene, local, path[0]!, strategy === 'P07') }];
       const centerColors = new Set(exposed.map(cell => {
         const [x, y] = reductionPoint(scene, cell);
         return rows[y]![x]!;
@@ -355,9 +436,11 @@ export function createSicVerifyCaptureRoute(family = verifyCaptureRouteId): Nati
             const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
             const point_binding = isSelection ? witness : await ObservedInputDomain.projectLocusWitness(witness, offeredColor);
             const action = { action_ref: 'ACTION6', data: { x, y } }, before = packed(population);
-            path.push({ move: step, selection: isSelection, before, attempt: key([before, focus, step.target]) });
+            const leg = { move: step, selection: isSelection, before, attempt: key([before, focus, step.target]) };
+            path.push(leg);
             actions.push(action);
-            steps.push({ action, expected_after: null, point_binding });
+            steps.push({ action, expected_after: null, point_binding,
+              resolutionExplanation: captureExplanation(scene, local, leg, true) });
           }
           if (step.victim) {
             population.delete(key(step.focus));
@@ -367,10 +450,7 @@ export function createSicVerifyCaptureRoute(family = verifyCaptureRouteId): Nati
           focus = step.arrival ?? step.target;
         }
       }
-      const box = (cell: Cell): NativeBox => {
-        const [cx, cy] = reductionPoint(scene, cell), half = Math.floor(scene.pitch / 2);
-        return [cx - half, cy - half, cx - half + scene.pitch - 1, cy - half + scene.pitch - 1];
-      };
+      const box = (cell: Cell) => captureBox(scene, cell);
       const rayPieces = cells(scene.bodies.keys()).filter(cell => local.rayRanks?.includes(scene.bodies.get(key(cell))![1]));
       const rayContext = rayPieces.length ? {
         rayPieces: rayPieces.map(box),
@@ -415,19 +495,27 @@ export function createSicVerifyCaptureRoute(family = verifyCaptureRouteId): Nati
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const scene = await readCaptureScene(second, proposal.local);
       const leg = proposal.path?.[index] ?? proposal;
-      const matched = !!scene && (leg.selection ? equal(packed(scene.bodies), leg.before) && captureInvitations(scene, proposal.local.bases).length > 0
-        : !!measureCaptureEffect({ ...leg, local: proposal.local }, scene, leg.move.focus));
+      const invitations = leg.selection && scene ? captureInvitations(scene, proposal.local.bases) : [];
+      const effect = !leg.selection && scene ? measureCaptureEffect({ ...leg, local: proposal.local }, scene, leg.move.focus) : null;
+      const matched = !!scene && (leg.selection ? equal(packed(scene.bodies), leg.before) && invitations.length > 0 : !!effect);
+      const observed = effect && scene
+        ? `The selected piece reached ${boardPosition(scene, leg.move.arrival ?? leg.move.target)}. The crossed piece at ${boardPosition(scene, add(leg.move.focus, effect.jump.over))} disappeared.`
+        : leg.selection && matched
+          ? `The click exposed ${invitations.length === 1 ? 'one landing' : `${invitations.length} landings`}. The pieces stayed in place.`
+          : 'The returned selection or capture did not match the predicted change.';
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
-        reason: matched ? 'invitation_or_capture_observed' : 'capture_effect_unconfirmed' };
+        reason: matched ? 'invitation_or_capture_observed' : 'capture_effect_unconfirmed', observed };
     },
-    async record(before, after, _command, _first: NativeRows, second, proposal, index) {
+    async record(before, after, _command, first: NativeRows, second, proposal, index, frames) {
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const leg = proposal.path?.[index] ?? proposal, { move, selection } = leg;
-      if (after.levels_completed > before.levels_completed && Object.keys(local.jumps).length) {
+      const scored = after.levels_completed > before.levels_completed;
+      if (scored && Object.keys(local.jumps).length) {
         transfer = { epoch: after.level_epoch, pitch: local.geometry.pitch as number, mask: local.geometry.mask as Cell[],
           jumps: local.jumps, evidence: [...local.evidence.slice(-4), after.observation_ref] };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const completion = scored ? await observeCaptureFinish(leg, local, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const scene = await readCaptureScene(second, local);
       const effect = !selection && scene ? measureCaptureEffect({ ...leg, local }, scene, move.focus) : null;
       const selected = selection && !!scene && equal(packed(scene.bodies), leg.before) && captureInvitations(scene, local.bases).length > 0;
@@ -445,7 +533,7 @@ export function createSicVerifyCaptureRoute(family = verifyCaptureRouteId): Nati
         ...(effect && move.arrival ? { confirmedEntries: [...new Set([...(local.confirmedEntries ?? []), key(move.target)])] } : {}) };
       return { events: [], ...(acquired ? { reviewEvidence: 'The arriving piece acquired the requested color and kept its rank.' }
         : freed ? { reviewEvidence: 'The piece kept the new color and the terrain is free for the next arrival.' }
-          : effect && move.arrival ? { reviewEvidence: 'The capture removed the intermediate piece and the selected piece appeared at the paired exit.' } : {}) };
+          : effect && move.arrival ? { reviewEvidence: 'The capture removed the intermediate piece and the selected piece appeared at the paired exit.' } : {}), ...completion };
     },
     state: () => ({ state, transfer }),
     restore(value: NativeRecord) {

@@ -2,6 +2,7 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observeFinalReduction } from './reduction-completion.ts';
 
 export const visibleReductionId = 'sic_compose_visible_reductions';
 export const learnVisibleReductionId = 'sic_learn_observed_reduction';
@@ -10,10 +11,11 @@ type Tile = { box: NativeBox; point: NativePoint };
 type Layout = { tiles: Tile[]; width: number; pitch: number; empty: number; piece: number; mask: readonly NativePoint[] };
 type Board = { occupied: number[]; selected: number | null };
 type Jump = { from: number; over: number; to: number };
-type Step = { tile: Tile; before: Board; after: Board };
+type Step = { tile: Tile; before: Board; after: Board; jump?: Jump };
 type Proposal = NativeProposal & { layout: Layout; route: Step[]; needId: string; entry: string };
 const key = ([x, y]: NativePoint) => x + ',' + y;
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
+const position = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
 const directions = [[0, -1], [0, 1], [-1, 0], [1, 0]] as const;
 
@@ -128,11 +130,11 @@ export function createSicVisibleReduction(family = visibleReductionId): NativeFa
       for (const jump of jumps) {
         if (before.selected !== jump.from) {
           const selected = { ...before, selected: jump.from };
-          route.push({ tile: layout.tiles[jump.from]!, before, after: selected });
+          route.push({ tile: layout.tiles[jump.from]!, before, after: selected, jump });
           before = selected;
         }
         const returned = { occupied: afterJump(before.occupied, jump), selected: null };
-        route.push({ tile: layout.tiles[jump.to]!, before, after: returned });
+        route.push({ tile: layout.tiles[jump.to]!, before, after: returned, jump });
         before = returned;
       }
       route.splice(Math.min(remaining, maximumCommittedActions));
@@ -151,8 +153,16 @@ export function createSicVisibleReduction(family = visibleReductionId): NativeFa
         const selecting = step.after.occupied.length === step.before.occupied.length;
         const value = selecting ? layout.piece : layout.empty;
         const point_binding = value === measured.palette_value ? measured : await ObservedInputDomain.projectLocusWitness(measured, value);
+        const { from, over, to } = step.jump!;
+        const start = position(layout.tiles[from]!.point), middle = position(layout.tiles[over]!.point);
+        const landing = position(layout.tiles[to]!.point);
+        const why = selecting ? `The piece at ${start} can jump over the piece at ${middle} to the open square at ${landing}. Select it to prepare that jump.`
+          : `The landing at ${landing} is open and this jump is on a shortest measured route to one remaining piece.`;
+        const expected = selecting ? 'Check for the selection outline around this piece while the pieces stay in place.'
+          : `The jumping piece should reach ${landing} and the piece at ${middle} should disappear.`;
         actions.push(action);
-        steps.push({ action, point_binding, expected_after: { pieces: step.after.occupied.length, selected: step.after.selected } });
+        steps.push({ action, point_binding, expected_after: { pieces: step.after.occupied.length, selected: step.after.selected },
+          resolutionExplanation: { why, expected } });
       }
       return { status: 'proposed', kind: family, layout, route, entry, needId: need.id, actions, steps,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -175,17 +185,28 @@ export function createSicVisibleReduction(family = visibleReductionId): NativeFa
     after(proposal, index, before, after, _first, rows) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const matched = same(read(rows, proposal.layout), proposal.route[index]!.after);
+      const step = proposal.route[index]!;
+      const measured = read(rows, proposal.layout);
+      const matched = same(measured, step.after);
+      const observed = !matched ? 'The returned positions or selection differ from the planned arrangement.'
+        : step.after.occupied.length === step.before.occupied.length
+          ? `The selection appeared at ${position(step.tile.point)} and the pieces stayed in place.`
+          : `The jumping piece reached ${position(step.tile.point)}. The piece it crossed is gone, leaving ${step.after.occupied.length} in the group.`;
       return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
-        reason: matched ? 'predicted_selection_or_reduction_observed' : 'reduction_projection_changed' };
+        reason: matched ? 'predicted_selection_or_reduction_observed' : 'reduction_projection_changed', observed };
     },
-    record(before, after, _command, _first, rows, proposal, index) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const matched = same(read(rows, proposal.layout), proposal.route[index]!.after);
+    record(before, after, _command, first, rows, proposal, index, frames) {
+      const step = proposal.route[index]!, { layout } = proposal, { jump } = step;
+      const scored = after.levels_completed > before.levels_completed;
+      const completion = scored && jump && step.before.occupied.length === 2 && step.after.occupied.length === 1
+        ? observeFinalReduction(first, frames, layout.tiles[jump.from]!.box, layout.tiles[jump.over]!.box, layout.tiles[jump.to]!.box, layout.piece,
+          frame => same(read(frame, layout)?.occupied, step.after.occupied)) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
+      const matched = same(read(rows, layout), step.after);
       const prior = context?.epoch === before.level_epoch ? context : null;
       context = { epoch: before.level_epoch, layout: proposal.layout, refs: [...(prior?.refs ?? []).slice(-3), after.observation_ref],
         rejected: [...(prior?.rejected ?? []), ...(matched ? [] : [proposal.entry])] };
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ context }),
     restore(value: NativeRecord) { context = structuredClone((value.context as typeof context | undefined) ?? null); },
