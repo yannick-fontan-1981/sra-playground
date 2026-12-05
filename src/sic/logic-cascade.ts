@@ -6,7 +6,8 @@ type Terminal = { gate: number; lamp: NativeBox };
 export type Cascade = { controls: NativeBox[]; initial: number; gates: Gate[]; lamp: NativeBox; off: number; terminal: number;
   terminals?: Terminal[] };
 export type CascadeReading = { setting: number; active: boolean[]; ports: number[][]; lamp: number; lamps?: number[]; controlInks: number[] };
-export type CascadeChoice = { index: number; setting: number; distance: number; hypotheses: number };
+export type CascadeChoice = { index: number; setting: number; distance: number; hypotheses: number; settingsCompared: number;
+  predictedActivation: number; seen: boolean };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -145,7 +146,7 @@ export function chooseCascade(rows: NativeRows, layout: Cascade, samples: readon
   const models = layout.gates.map((_, index) => gateHypotheses(rows, layout, samples, index));
   const terminals = layout.terminals?.map(terminal => terminal.gate) ?? [layout.terminal];
   const visited = new Set(samples.map(sample => sample.setting));
-  const goals: { setting: number; distance: number; score: number }[] = [];
+  const goals: { setting: number; distance: number; score: number; predictedActivation: number }[] = [];
   for (let setting = 0; setting < 1 << layout.controls.length; setting++) {
     const distance = cost(current.setting ^ setting);
     if (!distance || distance > remaining || visited.has(setting)) continue;
@@ -153,7 +154,7 @@ export function chooseCascade(rows: NativeRows, layout: Cascade, samples: readon
     for (const local of models) probabilities.push(estimate(local, probabilities));
     // Evaluate every terminal on the same switch setting so a shared source is never assigned independently.
     const probability = terminals.reduce((joint, gate) => joint * probabilities[layout.controls.length + gate]!, 1);
-    goals.push({ setting, distance, score: probability - 0.12 * (distance - 1) });
+    goals.push({ setting, distance, predictedActivation: probability, score: probability - 0.12 * (distance - 1) });
   }
   goals.sort((a, b) => b.score - a.score || a.distance - b.distance || a.setting - b.setting);
   for (const goal of goals) {
@@ -164,7 +165,8 @@ export function chooseCascade(rows: NativeRows, layout: Cascade, samples: readon
     });
     candidates.sort((a, b) => Number(a.seen) - Number(b.seen) || a.index - b.index);
     const next = candidates[0];
-    if (next) return { ...next, distance: goal.distance, hypotheses: terminals.reduce((total, gate) => total + models[gate]!.length, 0) };
+    if (next) return { ...next, distance: goal.distance, predictedActivation: goal.predictedActivation, settingsCompared: goals.length,
+      hypotheses: terminals.reduce((total, gate) => total + models[gate]!.length, 0) };
   }
   return null;
 }
