@@ -1,9 +1,11 @@
-import { measureWordScene, wordFocus, wordGlyphs, wordVisitPlan, type WordRecord, type WordState } from '../logos-engine/v6-word-interface.ts';
-import type { NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { measureWordScene, wordFocus, wordGlyphs, wordVisitPlan, type WordRecord, type WordRuleUse, type WordState } from '../logos-engine/v6-word-interface.ts';
+import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { measureRuleSynthesis, readRuleSynthesis, synthesizeRuleAssignments } from './rule-synthesis.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { measureRuleSynthesis, readRuleSymbols, readRuleSynthesis, synthesizeRuleAssignments } from './rule-synthesis.ts';
 import { acquireRuleEdit, chooseRuleEdits, projectRuleEdit, type RuleEditor } from './rule-editing-plan.ts';
 
 export const glyphEditingId = 'sic_glyph_editing';
@@ -15,7 +17,7 @@ export const glyphEditingStrategies = {
   P07: 'Follow the measured edits toward the required symbol sequence',
 } as const;
 type Scene = { editable: WordRecord; source: WordRecord; cursor: WordRecord[]; ink: number; target: string[]; rule_count: number;
-  translation_stages?: number };
+  translation_stages?: number; ruleBoxes?: NativeBox[]; derivation?: WordRuleUse[][] };
 type Edit = [before: string, after: string];
 type State = { epoch: number; scene: Scene; edits: Record<string, Edit[]>; directions: Record<string, number>;
   tried: string[]; blocked: string[]; count: number; evidence: string[] };
@@ -23,12 +25,92 @@ type WordLeg = { action: NativeCommand; before: WordState; after: WordState };
 type WordProposal = NativeProposal & { local: State; current: WordState; expected: WordState | null; needId: string;
   route?: readonly WordLeg[] };
 type RuleProposal = NativeProposal & { ruleEditor: RuleEditor; current: WordState; expected: WordState | null; needId: string;
-  ruleLegs: WordLeg[] };
+  ruleLegs: WordLeg[]; goal?: string[] };
 type Proposal = WordProposal | RuleProposal;
 const isRuleEdit = (proposal: Proposal): proposal is RuleProposal => Object.hasOwn(proposal, 'ruleEditor');
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const modulo = (a: number, n: number) => (a % n + n) % n;
 const trialKey = (action: string, current: WordState) => JSON.stringify([action, current]);
+const symbolSlot = (index: number) => `slot ${index + 1}`;
+const ruleSide = (index: number) => `rule ${Math.floor(index / 2) + 1}’s ${index % 2 === 0 ? 'input' : 'output'}`;
+const nextEdit = (route: readonly WordLeg[], from: number) => route.slice(from).find(leg => leg.before[1] === leg.after[1]);
+const changedSlots = (before: readonly string[], after: readonly string[]) =>
+  before.flatMap((value, index) => value !== after[index] ? [index] : []);
+const range = (start: number, end: number) => end === start + 1 ? symbolSlot(start) : `slots ${start + 1}–${end}`;
+
+function explainWordTarget(scene: Scene, index: number) {
+  const accepted = scene.derivation?.at(-1)?.find(use => index >= use.outputStart && index < use.outputEnd);
+  if (!accepted) return '';
+  const [left, top] = accepted.box;
+  const input = scene.translation_stages ? 'the intermediate sequence' : 'the fixed source sequence';
+  const result = ` The rule beginning at board position (${left}, ${top}) reads ${range(accepted.inputStart, accepted.inputEnd)} of ${input} and supplies ${range(accepted.outputStart, accepted.outputEnd)} of the result.`;
+  if (scene.derivation?.length !== 2) return result;
+  const sources = scene.derivation[0]!.filter(use => use.outputStart < accepted.inputEnd && use.outputEnd > accepted.inputStart);
+  return sources.length ? result + ` That part of the intermediate sequence comes from ${range(sources[0]!.inputStart, sources.at(-1)!.inputEnd)} of the fixed source.` : result;
+}
+
+function explainGlyphStep(before: WordState, expected: WordState | null, goal: readonly string[] | undefined,
+  label: (index: number) => string, following: WordLeg | undefined, targetReason: (index: number) => string) {
+  const [word, focus] = before;
+  if (!expected) return { why: `The effect of this command on ${label(focus)} is still unmeasured in the current arrangement.`,
+    expected: 'Check whether the cursor moves, the focused symbols change, or the display stays as it is.' };
+  if (expected[1] !== focus) {
+    const destination = following?.before[1];
+    const next = destination ?? expected[1];
+    return { why: destination !== undefined
+      ? `Move the cursor toward ${label(destination)} for the next edit.` + targetReason(destination)
+      : `Move the cursor to ${label(next)} to continue checking the editable sequence.`,
+      expected: `The cursor should land on ${label(expected[1])}. The symbols should stay in place.` };
+  }
+  const matches = goal && expected[0][focus] === goal[focus] && word[focus] !== goal[focus];
+  return { why: goal ? (matches ? `This edit makes ${label(focus)} match the required pattern.`
+    : `This command makes a known change at ${label(focus)} on the way to the required pattern.`) + targetReason(focus)
+    : `This measured edit lets SIC reach an arrangement where another change at ${label(focus)} can be tested.`,
+    expected: `Check for the predicted symbol change at ${label(focus)} while the cursor stays in place.` };
+}
+
+function describeGlyphReturn(before: WordState, observed: WordState | null, goal: readonly string[] | undefined, label: (index: number) => string) {
+  if (!observed) return 'The cursor or symbols could not be matched to the same editable area.';
+  const changed = changedSlots(before[0], observed[0]);
+  if (!changed.length) return before[1] === observed[1] ? 'The symbols and cursor stayed in place.'
+    : `The cursor moved from ${label(before[1])} to ${label(observed[1])}. The symbols stayed the same.`;
+  const names = changed.map(label).join(', ');
+  const agreement = changed.filter(index => goal?.[index] === observed[0][index]).length;
+  return `The symbols changed at ${names}.` + (agreement
+    ? ` ${agreement === 1 ? 'One changed entry now matches' : `${agreement} changed entries now match`} the planned value.` : '')
+    + (before[1] !== observed[1] ? ` The cursor moved to ${label(observed[1])}.` : '');
+}
+
+async function verifyFinalGlyphArrangement(proposal: Proposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
+  if (isRuleEdit(proposal)) {
+    const { layout } = proposal.ruleEditor, goal = proposal.goal;
+    const current = proposal.ruleLegs[index]?.before ?? proposal.current;
+    if (!goal || equal(current[0], goal)) return undefined;
+    const bounds = encloseReturnRegions(layout.examples[0].box, [layout.examples[1].box, ...layout.sides.map(side => side.box)]);
+    for (const [i, frame] of frames.entries()) {
+      if (!equal(await readRuleSymbols(frame, layout), goal)) continue;
+      const proof = observedCompletionFrame(frames, bounds, rows => rows === frames[i]);
+      if (proof) return { resolutionCompletion: proof,
+        reviewEvidence: 'The winning animation shows the completed rule table alongside the unchanged source and target examples.' };
+    }
+    return undefined;
+  }
+  const { scene } = proposal.local, current = proposal.route?.[index]?.before ?? proposal.current;
+  if (equal(current[0], scene.target)) return undefined;
+  const fixed = [scene.source.box as NativeBox, ...(scene.ruleBoxes ?? [])];
+  const bounds = encloseReturnRegions(scene.editable.box, fixed);
+  for (const frame of frames) {
+    const preservesExample = fixed.every(([l, t, r, b]) => {
+      for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (frame[y]?.[x] !== first[y]?.[x]) return false;
+      return true;
+    });
+    if (!preservesExample || !equal(await wordGlyphs(frame, scene.editable, scene.ink), scene.target)) continue;
+    const proof = observedCompletionFrame(frames, bounds, rows => rows === frame);
+    if (proof) return { resolutionCompletion: proof,
+      reviewEvidence: 'The winning animation shows the editable sequence matching the sequence derived from the fixed rules and source.' };
+  }
+  return undefined;
+}
 
 function projectedEdit(current: WordState, action: string, edits: ReadonlyMap<string, ReadonlyMap<string, string>>,
   directions: ReadonlyMap<string, number>): WordState | null {
@@ -120,8 +202,17 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
     const id = 'rule-editing:' + need.id;
     const actions = ruleLegs.length ? ruleLegs.map(leg => leg.action) : [{ action_ref: action, data: {} }];
+    const goalSequence = probing || !differences ? undefined : choice.goal;
+    const targetReason = () => goalSequence ? (local.layout.middleType === undefined
+      ? ' This rule table must turn the fixed source into the fixed target.'
+      : ' The first table translates the source into intermediate symbols. The second table turns those into the fixed target.') : '';
     return { status: 'proposed', kind: verifySequenceEditsId, actions, current, expected, ruleLegs, ruleEditor: local, needId: need.id,
-      steps: actions.map((item, i) => ({ action: item, expected_after: ruleLegs[i]?.after ?? expected })),
+      ...(goalSequence ? { goal: goalSequence } : {}),
+      steps: actions.map((item, i) => {
+        const leg = ruleLegs[i], projected = leg?.after ?? expected;
+        return { action: item, expected_after: projected,
+          resolutionExplanation: explainGlyphStep(leg?.before ?? current, projected, goalSequence, ruleSide, nextEdit(ruleLegs, i + 1), targetReason) };
+      }),
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -189,10 +280,15 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
       const derivation = scene.translation_stages ? `The visible rules compose into ${scene.translation_stages} translations and yield one sequence.`
         : `${scene.rule_count} visible rules yield one sequence.`;
       const differences = word.filter((glyph, i) => glyph !== scene.target[i]).length;
+      const targetReason = (index: number) => explainWordTarget(scene, index);
       return { status: 'proposed', kind: verifySequenceEditsId, actions, local, current, expected, needId: need.id,
         ...(actions.length > 1 ? { route: planned } : {}),
-        steps: actions.length > 1 ? planned.map(leg => ({ action: leg.action, expected_after: leg.after }))
-          : [{ action: command, expected_after: null }],
+        steps: actions.map((item, i) => {
+          const leg = planned[i], projected = leg?.after ?? expected;
+          const explanation = explainGlyphStep(leg?.before ?? current, projected, scene.target, symbolSlot, nextEdit(planned, i + 1), targetReason);
+          if (!projected && edits.has(action)) explanation.why = `This command has changed symbols before. Test it at ${symbolSlot(at)} to learn the missing change in its cycle.`;
+          return { action: item, expected_after: actions.length > 1 ? leg!.after : null, resolutionExplanation: explanation };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -230,25 +326,32 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
         const observed = before.level_epoch === after.level_epoch && before.state === after.state
           ? await readRuleSynthesis(second, proposal.ruleEditor.layout) : null;
         const matched = observed ? expected ? equal(observed, expected) : null : false;
-        return { matched, seal_prefix: matched !== true, reason: 'compare_rule_sides_cursor_and_fixed_words' };
+        const previous = proposal.ruleLegs[index]?.before ?? proposal.current;
+        return { matched, seal_prefix: matched !== true, reason: 'compare_rule_sides_cursor_and_fixed_words',
+          observed: describeGlyphReturn(previous, observed, proposal.goal, ruleSide) };
       }
       const expected = proposal.route?.[index]?.after ?? proposal.expected;
-      const matched = expected && equal(await read(second, proposal.local.scene), expected);
-      return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: 'compare_local_edit_and_cursor_return' };
+      const observed = await read(second, proposal.local.scene);
+      const matched = expected && equal(observed, expected);
+      const previous = proposal.route?.[index]?.before ?? proposal.current;
+      return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: 'compare_local_edit_and_cursor_return',
+        observed: describeGlyphReturn(previous, observed, proposal.local.scene.target, symbolSlot) };
     },
-    async record(before, after, issued, _first, second, proposal, index) {
+    async record(before, after, issued, first, second, proposal, index, frames = []) {
+      const scored = after.levels_completed > before.levels_completed;
+      const completion = scored ? await verifyFinalGlyphArrangement(proposal, index, first, frames) : undefined;
       if (isRuleEdit(proposal)) {
         const local = index > 0 && ruleEditor?.epoch === before.level_epoch ? ruleEditor : proposal.ruleEditor;
-        if (after.levels_completed > before.levels_completed) {
+        if (scored) {
           ruleEditor = { ...local, evidence: [...local.evidence.slice(-5), after.observation_ref] };
-          return { events: [], reviewEvidence: 'The constructed dictionary explained the fixed example and advanced the level.' };
+          return { events: [], ...completion };
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const prior = proposal.ruleLegs[index]?.before ?? proposal.current;
         ruleEditor = acquireRuleEdit(local, prior, await readRuleSynthesis(second, local.layout), issued.action_ref, after.observation_ref);
         return { events: [] };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
       const current = proposal.route?.[index]?.before ?? proposal.current, next = await read(second, local.scene), action = issued.action_ref;
       const edits = { ...local.edits }, directions = { ...local.directions }, blocked = [...local.blocked];
@@ -278,7 +381,7 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
       } else blocked.push(trialKey(action, current));
       state = { ...local, edits, directions, blocked, tried: [...new Set([...local.tried, action])], count: local.count + 1,
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ state, ...(ruleEditor ? { ruleEditor } : {}) }),
     restore(value: NativeRecord) {
