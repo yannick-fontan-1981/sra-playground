@@ -44,6 +44,40 @@ test('an unclassified return shows where the board changed and distinguishes a u
     'A patch of 2 connected pixels changed between row 2, column 3 and row 2, column 4. 1 other region changed.');
 });
 
+test('an unchanged settled board can still reveal new commands and a temporary image', () => {
+  const before = Array.from({ length: 6 }, () => Array<number>(8).fill(0));
+  const transient = before.map(row => [...row]);
+  transient[1]![2] = 3;
+  transient[1]![3] = 3;
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 6, completed: false });
+  history.capture(observeDirectionalReturn({ sessionId: 'trial', sequence: 1, command: 6, fromLevel: 1, toLevel: 1 },
+    before, before, false, undefined, { before: { availableActionIds: [3, 6] },
+      after: { availableActionIds: [5, 6], frames: [before, transient, before] } }), null);
+  const step = history.within('trial')[0]?.timeline[0];
+  assert.match(step?.result ?? '', /Space became available.*Left became unavailable.*no visible change/);
+  assert.match(step?.result ?? '', /animation frame 2 was temporary.*2 connected pixels changed/);
+  assert.equal(step?.proof?.afterLabel, 'Animation frame 2 from the tested action');
+  assert.equal(step?.check, undefined);
+  history.recordEffects('trial', [{ level: 1, action: 1, effect: 'The pieces stayed in their original squares.' }]);
+  const updated = history.within('trial')[0]?.timeline[0];
+  assert.match(updated?.result ?? '', /Space became available.*original squares/);
+  assert.equal(updated?.proof?.label, 'Observed animation');
+});
+
+test('a visible no-change result mentions the command list when it was also checked', () => {
+  const before = [[0, 1], [0, 1]];
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 6, completed: false });
+  history.capture(observeDirectionalReturn({ sessionId: 'trial', sequence: 1, command: 6, fromLevel: 1, toLevel: 1 },
+    before, before, false, undefined, { before: { availableActionIds: [3, 6] },
+      after: { availableActionIds: [6, 3], frames: [before] } }), null);
+  const step = history.within('trial')[0]?.timeline[0];
+  assert.match(step?.result ?? '', /settled board and the available commands were the same/);
+  assert.equal(step?.check, undefined);
+  assert.equal(step?.proof, undefined);
+});
+
 test('summary records a real score increase and reports incomplete explanation coverage', () => {
   const history = new ResolutionHistory();
   for (let sequence = 1; sequence <= 105; sequence++) {

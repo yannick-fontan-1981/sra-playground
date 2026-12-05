@@ -2185,7 +2185,7 @@ function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: st
         completionEvidence: measureCompletionBars(before.frame, next.frames, next.levelsCompleted > before.levelsCompleted),
         decision: native ? captureDecisionSprites(native, before.frame, boundary ? null : next.frame) : undefined,
         restart, routeBoard },
-      before.frame, next.frame, boundary, history.at(-1));
+      before.frame, next.frame, boundary, history.at(-1), { before, after: next });
     const witness = !boundary && before.gameCode === 'LS20'
       ? ls20ReviewEvidence.rotations.find(item => item.level === before.level) : undefined;
     const rotation = witness ? matchObservedRotation(entry, before.frame, next.frame, witness) : undefined;
@@ -2346,13 +2346,14 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
     const gate = plan?.explorationTrial?.pressure?.gate;
     const receipt = observeDirectionalReturn({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
+      frameCount: Math.max(1, next.frames.length),
       explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
       completionEvidence: measureCompletionBars(before.frame, next.frames, next.levelsCompleted > before.levelsCompleted),
       ...(outcome ? { nativeCheck: outcome } : {}),
       ...(plan?.resourceAccess && before.level === next.level ? { accessProof: captureAccessReturn(plan.resourceAccess, before.frame, next.frame) } : {}),
       ...(gate && before.level === next.level ? { pressureProof: { before: cropReturn(before.frame, gate, 1),
         after: cropReturn(next.frame, gate, 1) } } : {}) }, before.frame, next.frame,
-    before.level !== next.level || before.state !== next.state);
+    before.level !== next.level || before.state !== next.state, undefined, { before, after: next });
     resolutionHistory.capture(receipt, plan);
   } catch { /* A display projection cannot interrupt the agent's run. */ }
 }

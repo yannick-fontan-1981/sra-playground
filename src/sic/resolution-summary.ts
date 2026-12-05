@@ -3,6 +3,7 @@ import { describeMeasuredPatch } from '../logos-engine/v6-public-return-visuals.
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
+import { publicActionLabels } from './public-command-label.ts';
 import { cropCompletionWitness, cropObservedAnimation } from './completion-evidence.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence } from './native-resolution.ts';
@@ -32,6 +33,7 @@ export interface ResolutionStep {
   readonly recovery?: string;
   readonly contactFindings?: readonly ContactFinding[];
   readonly recordedEffect?: true;
+  readonly publicResponse?: true;
   readonly result: string;
   readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null;
     readonly beforeLabel?: string; readonly afterLabel?: string; readonly caption?: string };
@@ -199,6 +201,7 @@ function boardObservation(receipt: DirectionalReturn): string | undefined {
   }
   if (receipt.stationary) return patch ? `The previously tracked shape stayed in place. ${patch}` : 'The previously tracked shape stayed in place.';
   if (patch) return patch;
+  if (receipt.publicResponse?.commandsUnchanged) return 'The settled board and the available commands were the same as before this input.';
   if (receipt.changes) return 'The settled board showed no visible change.';
   return undefined;
 }
@@ -217,6 +220,16 @@ function explainResult(receipt: DirectionalReturn, won: boolean): string {
   if (receipt.restart) return 'The command returned the board to an earlier arrangement.';
   if (reason === 'official_boundary') return 'The game returned a level or state boundary.';
   return boardObservation(receipt) ?? 'This action has no comparable board return in the summary.';
+}
+
+function describePublicResponse(response: DirectionalReturn['publicResponse']) {
+  if (!response) return;
+  const labels = (commands: readonly number[]) => commands.map(id => publicActionLabels['ACTION' + id] ?? `Action ${id}`).join(', ');
+  const transient = response.transient;
+  const patch = transient && describeMeasuredPatch(transient.changes);
+  return [response.available.length ? `${labels(response.available)} became available.` : '',
+    response.unavailable.length ? `${labels(response.unavailable)} became unavailable.` : '',
+    transient && patch ? `The change in animation frame ${transient.frame} was temporary. ${patch}` : ''].filter(Boolean).join(' ');
 }
 
 function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean) {
@@ -242,10 +255,11 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const beginsAlignment = trial?.alignment?.phase === 'select' && why?.includes('reposition the sprite');
   const verifiedFoothold = result === 'actor_observed_on_trial_cell' && trial?.id.startsWith('test_crossing:') && !trial.alignment;
   const roleReuse = trial?.pressure?.kind === 'select' && trial.label.startsWith('Hold');
+  const response = describePublicResponse(receipt.publicResponse);
   const grade = Math.max(20, won ? 110 : 0, opening ? 100 : 0, pressure?.result ? 104 : 0, roleReuse ? 98 : 0,
     result === 'reserved_support_formed' || result === 'reserved_access_reached' || result === sicObservedUnplannedMaterialLoss ? 106 : 0,
     access?.phase === 'reserve' ? 100 : 0,
-    evidence?.revision ? 100 : 0,
+    evidence?.revision ? 100 : 0, response ? 94 : 0,
     milestonePriorities[result ?? ''] ?? 0,
     check?.experimentVerdict === 'supported' ? 99 : 0,
     trial?.alignment?.phase === 'position' && lastStep ? 96 : 0,
@@ -254,9 +268,11 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     why ? 45 : 0, check?.matched === true ? 35 : 0);
   const manipulation = receipt.manipulation?.evidence;
   const animation = opening?.evidence;
+  const transient = receipt.publicResponse?.transient;
+  const transientPatch = transient?.changes.samples[0];
   const crop = decision?.sprites.find(sprite => sprite.after) ?? receipt.changes?.samples[0];
   const completion = receipt.completionEvidence;
-  const measured = [pressure?.result, check?.observed ?? opening?.observation ?? checkResult, completion?.observation]
+  const measured = [pressure?.result, check?.observed ?? opening?.observation ?? checkResult, completion?.observation, response]
     .filter((value): value is string => !!value);
   const proof = completion ? { label: 'Completion animation', beforeLabel: 'Board before the winning action',
     afterLabel: 'Animation frame ' + completion.animationFrame + ' before the score changed',
@@ -265,7 +281,10 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     : access && receipt.accessProof ? { label: 'Foothold and landing', ...receipt.accessProof }
     : manipulation ? { label: 'Object and actor', ...manipulation }
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
+    : transient && transientPatch ? { label: 'Observed animation', beforeLabel: 'Before the tested action',
+      afterLabel: `Animation frame ${transient.frame} from the tested action`, before: transientPatch.before, after: transientPatch.after }
       : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
+  const description = pressure?.result ?? explainResult(receipt, won);
   return { priority: grade, why, contradicted, measured,
     checked: Boolean(check && (check.matched !== null || checkResult
       || check.experimentVerdict === 'supported' || check.experimentVerdict === 'refuted')),
@@ -281,7 +300,8 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       ...(won ? { completed: true as const } : {}),
       ...(completion ? { possibleWinningCondition: completion.possibleCondition } : {}),
       ...(receipt.restart || result === 'crossing_restored_start' ? { returnedToStart: true as const } : {}),
-      result: explanationText(pressure?.result ?? explainResult(receipt, won)),
+      ...(response ? { publicResponse: true as const } : {}),
+      result: explanationText(response ? `${response} ${description}` : description),
       ...(proof ? { proof: { ...proof, action: receipt.sequence } } : {}) } };
 }
 
@@ -312,6 +332,7 @@ function sameExecution(previous: ResolutionStep, next: ResolutionStep): boolean 
     && !previous.check.experimentVerdict && !next.check.experimentVerdict
     && !previous.completed && !next.completed && !previous.recovery && !next.recovery
     && previous.proof?.label !== 'Observed animation' && next.proof?.label !== 'Observed animation'
+    && !previous.publicResponse && !next.publicResponse
     && previous.recordedEffect === next.recordedEffect && (!next.recordedEffect || previous.result === next.result)
     && !previous.returnedToStart && !next.returnedToStart;
 }
