@@ -15,6 +15,7 @@ import { readControlEffectShadow } from './sic/shadow.ts';
 import { measureContactDiscoveries } from './sic/contact-discoveries.ts';
 import { cropReturn } from './logos-engine/v6-public-return-visuals.ts';
 import { rememberBoardSprites, rememberRoleExperiment } from './sic/sprite-role-ledger.ts';
+import { measureCompletionBars } from './sic/completion-evidence.ts';
 import { ResolutionHistory } from './sic/resolution-summary.ts';
 import { observeSpace, type SpaceReturn } from './sic/space-return.ts';
 import { compareStckRank, type StckRankTrial } from './sic/stck-stack.ts';
@@ -2181,6 +2182,7 @@ function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: st
     const entry = observeDirectionalReturn(
       { sessionId, sequence, command, fromLevel: before.level, toLevel: next.level, frameCount: Math.max(1, next.frames.length),
         animation: samplePublicAnimation(next.frames),
+        completionEvidence: measureCompletionBars(before.frame, next.frames, next.levelsCompleted > before.levelsCompleted),
         decision: native ? captureDecisionSprites(native, before.frame, boundary ? null : next.frame) : undefined,
         restart, routeBoard },
       before.frame, next.frame, boundary, history.at(-1));
@@ -2337,6 +2339,7 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
     const gate = plan?.explorationTrial?.pressure?.gate;
     const receipt = observeDirectionalReturn({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
       explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
+      completionEvidence: measureCompletionBars(before.frame, next.frames, next.levelsCompleted > before.levelsCompleted),
       ...(outcome ? { nativeCheck: outcome } : {}),
       ...(plan?.resourceAccess && before.level === next.level ? { accessProof: captureAccessReturn(plan.resourceAccess, before.frame, next.frame) } : {}),
       ...(gate && before.level === next.level ? { pressureProof: { before: cropReturn(before.frame, gate, 1),

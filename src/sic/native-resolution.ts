@@ -1,3 +1,4 @@
+import { publicActionLabels as actions } from './public-command-label.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { StrategyObjective } from './native-plan-receipt.ts';
 import { missingControlNeed, missingControlStrategy, type MissingControlWitness } from './missing-control-strategy.ts';
@@ -171,6 +172,7 @@ export interface ResolutionEvidence {
   readonly mode?: 'measurement';
   readonly why?: string;
   readonly expected?: string;
+  readonly revision?: { readonly level: number; readonly action: number; readonly explanation: string; readonly openQuestion?: string };
   readonly observations: readonly { level: number; action: number }[];
   readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
   readonly execution?: { id: string; index: number };
@@ -294,9 +296,6 @@ export function readOpenNeed(agent: Parameters<typeof readRecoveryRefusal>[0]) {
   return { label: openNeedLabels[need.kind as keyof typeof openNeedLabels] };
 }
 
-const actions: Record<string, string> = { ACTION1: 'Up', ACTION2: 'Down', ACTION3: 'Left', ACTION4: 'Right',
-  ACTION5: 'Space', ACTION6: 'Click', ACTION7: 'Action 7' };
-
 function actionName(value: unknown): string | null {
   const action = record(value);
   const name = actions[label(action?.action_ref) ?? ''];
@@ -335,7 +334,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
     && (item.id === strategy || item.id === frontier?.strategy));
   const step = index === null || !Array.isArray(proposal.steps) ? null : record(proposal.steps[index]);
   const explanation = record(step?.resolutionExplanation);
-  const purpose = label(question?.reason) ?? label(card?.situation) ?? label(template?.purpose);
+  const purpose = label(explanation?.purpose) ?? label(question?.reason) ?? label(card?.situation) ?? label(template?.purpose);
   const why = label(explanation?.why)
     ?? selected?.reason
     ?? (strategy === 'P07' && source?.routeSupported === true ? 'SIC has measured the control needed for this approach and can check its next projected position.'
@@ -353,10 +352,20 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
       if (match && action > 0 && action <= sequence) observations.set(action, { level: Number(match[1]), action });
     }
   }
+  const statedRevision = record(explanation?.revision);
+  const ref = label(statedRevision?.observationRef);
+  const whyChanged = label(statedRevision?.explanation);
+  const openQuestion = label(statedRevision?.openQuestion);
+  const sourceRef = ref?.startsWith(scope) ? /^(\d+):revision:(\d+):frame:/.exec(ref.slice(scope.length)) : null;
+  const changedAfter = sourceRef ? Number(sourceRef[2]) - 1 : 0;
+  const revision = sourceRef && changedAfter > 0 && changedAfter <= sequence && whyChanged
+    ? { level: Number(sourceRef[1]), action: changedAfter, explanation: whyChanged, ...(openQuestion ? { openQuestion } : {}) }
+    : undefined;
   const id = label(planReceipt?.id);
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
+    ...(revision ? { revision } : {}),
     observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),
     alternatives: agenda.filter(item => item.result !== 'selected').map(item => ({
       name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]

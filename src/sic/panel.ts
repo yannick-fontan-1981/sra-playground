@@ -2572,6 +2572,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       showField(row, 'Why', phase.rationale ?? 'SIC published no reason for choosing this step.');
       if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
       showField(row, 'Observed', phase.result);
+      if (phase.possibleWinningCondition) showField(row, 'Possible winning condition', phase.possibleWinningCondition);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
       else if (phase.check?.matched === false || phase.check?.experimentVerdict === 'refuted') row.dataset.sicResolutionStatus = 'contradicted';
       const verdict = phase.completed ? 'Game confirmed level completion.'
@@ -2586,6 +2587,21 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         : phase.check ? 'The check left an open question.' : null;
       if (verdict && phase.count === 1) showField(row, 'Verdict', verdict);
       if (phase.recovery) showField(row, 'Recovery', phase.recovery);
+      if (phase.revision) {
+        const { action: source, level: sourceLevel, explanation, openQuestion } = phase.revision;
+        showField(row, 'Why the plan changed', explanation);
+        if (openQuestion) showField(row, 'Still to find out', openQuestion);
+        if (levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === source))) {
+          const revised = document.createElement('button');
+          revised.type = 'button';
+          revised.className = 'sic-resolution-evidence-link';
+          revised.textContent = 'See the return that changed this plan · action ' + source;
+          revised.addEventListener('click', () => openAction(source, sourceLevel));
+          const line = document.createElement('p');
+          line.append(revised);
+          row.append(line);
+        }
+      }
       if (phase.returnedToStart || phase.check?.matched === false || phase.check?.experimentVerdict === 'refuted' || phase.recovery) {
         const next = level.timeline.find(item => item.action > phase.latest);
         if (next) {
@@ -2636,15 +2652,15 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.dataset.sicPhase = `${level.level}:${phase.action}`;
         detail.open = open.has(detail.dataset.sicPhase);
         summary.textContent = phase.alternatives?.length ? 'Alternatives and evidence'
-          : phase.proof ? (phase.proof.label === 'Door' ? 'Door evidence' : 'Board evidence') : 'Engine check';
+          : phase.proof ? (phase.proof.label === 'Door' ? 'Door evidence' : phase.proof.label === 'Completion animation' ? 'Completion animation' : 'Board evidence') : 'Engine check';
         detail.append(summary);
         for (const option of phase.alternatives ?? []) {
           const status = { lower_priority: 'Lower priority', no_plan: 'No usable plan', skipped: 'Skipped', shadow: 'Compared in shadow mode', selected: 'Selected' }[option.status];
           showField(detail, nativeLabel(option.name), `${status}. ${option.reason}`);
         }
         if (phase.proof) detail.append(renderFrames([
-          [`${phase.proof.label} before action ${phase.proof.action}`, phase.proof.before],
-          [`${phase.proof.label} after action ${phase.proof.action}`, phase.proof.after],
+          [phase.proof.beforeLabel ?? `${phase.proof.label} before action ${phase.proof.action}`, phase.proof.before],
+          [phase.proof.afterLabel ?? `${phase.proof.label} after action ${phase.proof.action}`, phase.proof.after],
         ], palette));
         if (phase.check?.reason && phase.count === 1) showField(detail, 'Engine check', phase.check.reason);
         row.append(detail);
