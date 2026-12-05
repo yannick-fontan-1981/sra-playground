@@ -24,6 +24,8 @@ import { newDelayedMemory } from './distinguishing-suffix.ts';
 import {observeCueCondition} from './seek-missing-preview.ts';
 import {observeRelativeMotion} from './relative-motion-learning.ts';
 import {chooseRelativePlan,relativeReceipt} from './relative-motion-plan.ts';
+import type { ConfigurationMemory } from './configuration-trials.ts';
+import { explainConfigurationTrial, reviewConfigurationTrial } from './configuration-trial-explanation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type {
   NativeFamily,
@@ -89,7 +91,7 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
 const pointLabel = (point: readonly number[]) => '(' + point.join(', ') + ')';
 const previewPosition = ([x, y]: readonly [number, number]) => `column ${x / 2 + 1}, row ${y / 2 + 1}`;
 
-function preparedExplanation(experiment: Experiment) {
+function preparedExplanation(experiment: Experiment, configurations: ConfigurationMemory | undefined, palette?: readonly string[]) {
   const tested = observedCommandLabel(experiment.b), preparation = observedCommandLabel(experiment.a);
   if (tested && preparation) {
     switch (experiment.phase) {
@@ -262,7 +264,7 @@ function preparedExplanation(experiment: Experiment) {
       evidence: [preview.witness.after],
     };
   }
-  if (experiment.configurationTrial) return {
+  if (experiment.configurationTrial) return explainConfigurationTrial(experiment.configurationTrial, configurations, palette) ?? {
     why: 'SIC found a short route to an arrangement it has yet to test. This command uses a control linked to one of the local changes needed for that route.',
     expected: 'Check that the addressed part takes its projected state while the other parts keep theirs.',
     mode: 'measurement',
@@ -855,7 +857,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
             : `The selected experiment uses a specific stance. This measured move is step ${index + 1} toward the stance fixed by that plan.`,
           expected: 'The piece should reach the next square while the experiment’s other conditions stay in place.',
         } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
-          resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment) ?? null }],
+          resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment, m.configurations, o.palette) ?? null }],
         binding: { observation_ref: ref, level_epoch: o.level_epoch },
         sicSituationCard: {
           strategy: phase,
@@ -928,13 +930,15 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
     },
     record(b, a, c, r, n, p, index, frames) {
       const trial=p.walkingSeries||p.spatialSeries?preparedExperimentAt(p.experiment,index,b):p.experiment;
+      const configurationReview = reviewConfigurationTrial(trial.configurationTrial, m.configurations, b, a, r, n, frames);
       const outcome = acquire(b, a, c, r, n, trial);
       const proof = m.contactFrontier?.deadlock;
       const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
         && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
       const measuredFinding = outcome && a.level_epoch === b.level_epoch && a.state === b.state && a.levels_completed === b.levels_completed
         ? measuredPreparationFinding(outcome) : undefined;
-      const finding = localFinding ?? measuredFinding ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
+      const finding = localFinding ?? measuredFinding ?? configurationReview?.resolutionFinding
+        ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
       const route = trial.contactProject?.project;
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
       const preview = a.levels_completed > b.levels_completed && trial.witnessedPreview?.command === observedCommandKey(c)
@@ -951,8 +955,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
-          : relationReturn || localFinding || measuredFinding || previewReturn
-            ? { reviewEvidence: relationReturn ?? localFinding?.observed ?? measuredFinding?.observed ?? previewReturn } : {}),
+          : configurationReview ?? (relationReturn || localFinding || measuredFinding || previewReturn
+            ? { reviewEvidence: relationReturn ?? localFinding?.observed ?? measuredFinding?.observed ?? previewReturn } : {})),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),

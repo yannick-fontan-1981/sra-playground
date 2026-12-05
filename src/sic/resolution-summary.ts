@@ -33,7 +33,7 @@ export interface ResolutionStep {
   readonly recordedEffect?: true;
   readonly result: string;
   readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null;
-    readonly beforeLabel?: string; readonly afterLabel?: string };
+    readonly beforeLabel?: string; readonly afterLabel?: string; readonly caption?: string };
 }
 
 export interface ResolutionLevel {

@@ -363,7 +363,14 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         const canReplan = recovered && local.workshop && measureWorkshopState(second, recovered, local.workshop);
         state = { ...base, attempts: [...local.attempts, proposal.attempt], evidence: [...local.evidence.slice(-4), after.observation_ref],
           stopped: !matched && !canReplan, ...(matched && isEdit && workshopTurn ? { workshopTurn, verifiedEditRef: after.observation_ref } : {}) };
-        return { events: [], ...(matched && !isEdit ? { reviewEvidence: 'The return confirms the predicted material counts, worker locations and wait times before the stations can be reused.' } : {}) };
+        if (!matched) return { events: [] };
+        const edit = proposal.workshopAction.edit;
+        if (!edit) return { events: [], reviewEvidence: 'The return confirms the predicted material counts, worker locations and wait times before the stations can be reused.' };
+        const { x, y } = command.data;
+        const position = x !== undefined && y !== undefined ? ` at row ${y + 1}, column ${x + 1}` : '';
+        const selected = edit.pause ? 'The worker now has no activity selected'
+          : `The ${edit.col === 0 ? 'reserved material' : 'planned activity setting'} is selected${position}`;
+        return { events: [], reviewEvidence: `${selected}. The stock, worker locations and station readiness stayed the same.` };
       }
       const chainVerified = proposal.chainEdit || proposal.chainReturn ? observedChain(proposal, second) : null;
       const verifiedEdit = proposal.chainEdit ? !!chainVerified : !!proposal.expected && measuredMatch(proposal, second);
@@ -375,8 +382,21 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         stopped: chainVerified !== null ? !chainVerified : proposal.expected ? !verifiedEdit
           : application !== null ? !application : before.frame_hash === after.frame_hash,
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [], ...(chainVerified && proposal.chainReturn
-        ? { reviewEvidence: 'The returned material types and worker locations match the work prepared for this turn.' } : {}) };
+      if (chainVerified && proposal.chainReturn)
+        return { events: [], reviewEvidence: 'The returned material types and worker locations match the work prepared for this turn.' };
+      const { x, y } = command.data;
+      if ((proposal.expected || proposal.chainEdit) && x !== undefined && y !== undefined) {
+        const setting = proposal.destinationEdit ? 'the receiving room' : 'the activity';
+        const location = `row ${y + 1}, column ${x + 1}`;
+        return { events: [], reviewEvidence: verifiedEdit
+          ? `The panel now selects ${setting} at ${location}. The other panels keep their measured settings.`
+          : `The return did not confirm the selection of ${setting} at ${location} with the other panels unchanged.` };
+      }
+      if (application && proposal.deliveries)
+        return { events: [], reviewEvidence: `Each of the ${proposal.deliveries.length} materials appeared in its projected receiving room.` };
+      if (application && proposal.outputs)
+        return { events: [], reviewEvidence: `The expected material appeared in each of the ${proposal.outputs.length} panels due to produce a result.` };
+      return { events: [] };
     },
     state: () => ({ state, retained }),
     restore(value: NativeRecord) {

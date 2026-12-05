@@ -123,7 +123,7 @@ test('a completion can compare the settled group to the cleared field in the sam
   const sealedReturn = {
     action, before: 'trial:epoch:1:revision:3:frame:prepared', after: 'trial:epoch:2:revision:4:frame:next',
     effect: 'The group settled and three cells cleared.',
-    completion: { frameIndex: 1, beforeFrameIndex: 0, bounds: [0, 0, 2, 0] },
+    completion: { frameIndex: 1, beforeFrameIndex: 0, effectOnly: true, bounds: [0, 0, 2, 0] },
   };
   const project = (entry: typeof sealedReturn) => readRecordedResolutionReturns({ sessionId, sequence: action, trace: [{
     kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [entry],
@@ -132,7 +132,8 @@ test('a completion can compare the settled group to the cleared field in the sam
   history.recordEffects(sessionId, recorded, { action, before: [[1, 1, 0]], frames: [[[1, 1, 1]], [[0, 0, 0]]] });
   assert.deepEqual(history.within(sessionId)[0]?.timeline[0]?.proof, {
     action, label: 'Completion animation', beforeLabel: 'Animation frame 1 from the winning action',
-    afterLabel: 'Animation frame 2 from the winning action', before: [[1, 1, 1]], after: [[0, 0, 0]],
+    afterLabel: 'Animation frame 2 from the winning action', caption: 'Visible reaction before the level changed',
+    before: [[1, 1, 1]], after: [[0, 0, 0]],
   });
   const outOfOrder = { ...sealedReturn, completion: { ...sealedReturn.completion, beforeFrameIndex: 2 } };
   assert.equal(project(outOfOrder)[0]?.completion, undefined);
@@ -242,6 +243,22 @@ test('read the selected conditions, exact step and earlier evidence for an unreg
   assert.deepEqual(basis?.observations, [{ level: 2, action: 2 }, { level: 1, action: 1 }]);
   assert.deepEqual(basis?.alternatives, [{ name: 'try_original_control', status: 'no_plan', reason: 'The control has no measured path to this site.' }]);
   assert.equal(authorized(2, 'first', 0, false)?.resolutionEvidence?.why, undefined);
+});
+
+test('retain the alternatives compared for the authorized command in its summary row', () => {
+  const family = 'measured_input_frontier', ref = 'trial:epoch:2:revision:3:frame:board';
+  const options = [{ id: 'Down', applicability: 'applicable', result: 'lower_priority', reason: 'There are two recorded returns for Down.' }];
+  const plan = readNativeResolution({ sessionId: 'trial', sequence: 2, level: 2, phase: 'authorised_not_executed', lastDecision: family,
+    proposal: { binding: { observation_ref: ref }, actions: [{ action_ref: 'ACTION4' }],
+      steps: [{ resolutionExplanation: { why: 'Right has no return in this arrangement.', alternatives: options } }] },
+    trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index: 0, admitted: true },
+      { kind: 'sic_native_plan', id: 'next_test', observationRef: ref, authority: 'sicOnly', family, strategy: 'compare_public_input', planned: 1 }],
+  });
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', sequence: 3, level: 2, command: 4, completed: false });
+  history.capture(receipt(3, 2, 'compare_public_returns'), plan);
+  assert.deepEqual(history.within('trial')[0]?.timeline[0]?.alternatives,
+    [{ name: 'Down', status: 'lower_priority', reason: 'There are two recorded returns for Down.' }]);
 });
 
 test('an explanation can retain several measured rules and the reason they select a unique option', () => {
@@ -366,11 +383,53 @@ test('the final input can show an added shape in motion before the next scene', 
   const before = board(-3, -3), first = board(1, 2), second = board(6, 5);
   const next = before.map(row => row.map(() => 6));
   const observed = observeFinalInputReaction(before, [first, second, next]);
-  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 1, beforeFrameIndex: 0, bounds: [1, 2, 7, 6] });
+  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 1, beforeFrameIndex: 0, effectOnly: true, bounds: [1, 2, 7, 6] });
   assert.match(observed?.reviewEvidence ?? '', /same outline and color.*winning condition remains open/);
   assert.equal(observeFinalInputReaction(before, [first, next, second]), undefined);
   assert.equal(observeFinalInputReaction(before, [first, board(6, 5, true), next]), undefined);
   assert.equal(observeFinalInputReaction(before, [first, second]), undefined);
+});
+
+test('a repeatable recolor near the winning click can support the observed response', () => {
+  const board = (ink: number) => Array.from({ length: 12 }, (_, y) =>
+    Array.from({ length: 14 }, (_, x) => x >= 6 && x <= 8 && y >= 4 && y <= 5 ? ink : 0));
+  const before = board(1), changed = board(2), nextLevel = before.map(row => row.map(() => 3));
+  const clicked = { command: { action_ref: 'ACTION6', data: { x: 5, y: 4 } }, palette: ['#000000', '#ef4141', '#2765d3'] };
+  const observed = observeFinalInputReaction(before, [changed, before, changed, nextLevel], clicked);
+  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 0, bounds: [5, 4, 8, 5], effectOnly: true });
+  assert.match(observed?.reviewEvidence ?? '', /3 by 2 pixel patch near the click changed from red to blue/);
+  assert.match(observed?.reviewEvidence ?? '', /winning condition remains open/);
+  assert.equal(observeFinalInputReaction(before, [changed, nextLevel], clicked), undefined);
+  assert.equal(observeFinalInputReaction(before, [changed, nextLevel, changed], clicked), undefined);
+  assert.equal(observeFinalInputReaction(before, [changed, changed, changed], { ...clicked, settledNext: changed }), undefined);
+  assert.equal(observeFinalInputReaction(before, [changed, before, changed, nextLevel], {
+    ...clicked, command: { action_ref: 'ACTION6', data: { x: 0, y: 0 } },
+  }), undefined);
+});
+
+test('a color exchange is supported by the two old-board groups and their measured counts', () => {
+  const before = Array.from({ length: 14 }, (_, y) => Array.from({ length: 14 }, (_, x) =>
+    x === 3 && y >= 3 && y <= 8 ? 1 : x >= 8 && x <= 10 && y >= 5 && y <= 6 ? 2 : 0));
+  const exchange = before.map(row => row.map(ink => ink === 1 ? 2 : ink === 2 ? 1 : ink));
+  const next = before.map(row => row.map(() => 4));
+  const palette = ['#000000', '#ef4141', '#2765d3'];
+  const observed = observeFinalInputReaction(before, [exchange, exchange, next], { palette, settledNext: next });
+  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 0, bounds: [3, 3, 10, 8], effectOnly: true });
+  assert.match(observed?.reviewEvidence ?? '', /6 red pixels became blue, and 6 blue pixels became red/);
+  assert.equal(observeFinalInputReaction(before, [exchange, exchange, exchange], { palette, settledNext: exchange }), undefined);
+  assert.equal(observeFinalInputReaction(before, [exchange, before, next], { palette, settledNext: next }), undefined);
+});
+
+test('the final animation can identify a stable recolor across a nonrectangular outline', () => {
+  const before = Array.from({ length: 14 }, (_, y) => Array.from({ length: 14 }, (_, x) =>
+    (x === 4 && y >= 3 && y <= 7) || (y === 7 && x >= 5 && x <= 7) ? 1 : 0));
+  const changed = before.map(row => row.map(ink => ink === 1 ? 2 : ink));
+  const next = before.map(row => row.map(() => 4));
+  const observed = observeFinalInputReaction(before, [changed, changed, next], { palette: ['#000000', '#ef4141', '#2765d3'] });
+  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 0, bounds: [4, 3, 7, 7], effectOnly: true });
+  assert.match(observed?.reviewEvidence ?? '', /red shape at column 5, row 4 became blue across its full outline/);
+  const alongEdge = (rows: number[][]) => rows.map(row => [...row.slice(4), ...row.slice(0, 4)]);
+  assert.equal(observeFinalInputReaction(alongEdge(before), [alongEdge(changed), alongEdge(changed), next]), undefined);
 });
 
 test('a plan change links to a real prior return in the same session', () => {

@@ -148,7 +148,7 @@ export function createSicMetricComposition(family = metricCompositionId): Native
         const forecast = revealed === projected[origin] ? 'The move matched the forecast.' : 'The source differed from the forecast.';
         const left = plan.complete_model_cost - (index ?? 0) - 1;
         const remaining = left > 0 ? ` SIC's route still had ${left} ${left === 1 ? 'command' : 'commands'} to go.` : '';
-        return { ...result, resolutionAnimation: { frameIndex: animation.frameIndex, bounds },
+        return { ...result, resolutionCompletion: { frameIndex: animation.frameIndex, bounds, effectOnly: true },
           reviewEvidence: `The animation shows the move from ${former} to ${next}, and ${effect}. ${forecast}${remaining} The exact winning rule remains open.` };
       }
       return result;

@@ -8,6 +8,8 @@ export interface ObservedCommandChoice {
   readonly criterion: 'only' | 'deferred' | 'fewer_returns' | 'encounter_order';
   readonly witnessedReturns: number;
   readonly alternativeReturns: number;
+  readonly otherInputs: number;
+  readonly nearestAlternatives: readonly { readonly action: string; readonly returns: number; readonly deferred: boolean }[];
 }
 
 export const observedCommandState = (observation: NativeObservation) =>
@@ -69,13 +71,12 @@ export function observedCommandFrontier(graph: ObservedCommandGraph, current: st
     }
   }
   if (best && considered && reportChoice) {
-    let alternative: string | undefined;
-    for (const probe of considered) {
-      if (probe !== best.probe && (!alternative || compareProbes(probe, alternative) < 0)) alternative = probe;
-    }
+    const ranked = [...considered].filter(probe => probe !== best.probe).sort(compareProbes);
+    const alternative = ranked[0];
     const witnessedReturns = attempts.get(best.probe) ?? 0;
     const alternativeReturns = alternative ? attempts.get(alternative) ?? 0 : 0;
-    reportChoice({ probe: best.probe, alternative, witnessedReturns, alternativeReturns,
+    const nearestAlternatives = ranked.slice(0, 3).map(action => ({ action, returns: attempts.get(action) ?? 0, deferred: action === deferProbe }));
+    reportChoice({ probe: best.probe, alternative, witnessedReturns, alternativeReturns, otherInputs: ranked.length, nearestAlternatives,
       criterion: !alternative ? 'only' : alternative === deferProbe ? 'deferred'
         : witnessedReturns < alternativeReturns ? 'fewer_returns' : 'encounter_order' });
   }

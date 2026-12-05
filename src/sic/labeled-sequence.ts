@@ -9,6 +9,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { explainLabeledRule } from './labeled-sequence-explanation.ts';
 
 export const labeledSequenceId = 'sic_labeled_sequence';
 export const learnLabeledSequenceId = 'sic_apply_consensus_after_observed_submission';
@@ -30,13 +31,13 @@ const graph = compileStrategyGraph({ id: 'classify_with_consistent_examples', ve
 }, ['consensus', 'reusedExamples']);
 
 type Bounds = { bbox: NativeBox };
-type ExamplePanel = Bounds & { words: readonly unknown[] };
+type ExamplePanel = Bounds & { label: number; words: readonly { values: readonly number[] }[] };
 type Button = Bounds & { label: number; point: NativePoint };
 type TrainingCache = NativeRecord & { epoch: number; context_ref: string; controls: Button[] };
 type Submission = { query: string; beforeRef: string; afterRef: string };
 type State = { cache: TrainingCache; ref: string; attempted: string[]; submission?: Submission };
 type Proposal = NativeProposal & { cache: TrainingCache; attempt: string; needId: string; query?: string;
-  submitted: { color: string; bounds: NativeBox } };
+  submitted: { color: string; bounds: NativeBox; sequence?: string } };
 
 export function createSicLabeledSequence(config: NativeRecord, now: () => number, family = labeledSequenceId): NativeFamily<Proposal> {
   const learns = family === learnLabeledSequenceId;
@@ -64,8 +65,11 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       if (controls.length !== 1) return null;
       const control = controls[0]!, [x, y] = control.point;
       const color = colorName(control.label, observation.palette ?? []);
-      const examples = (scene.panels as ExamplePanel[]).reduce((count, panel) => count + panel.words.length, 0);
-      const submitted = { color, bounds: encloseReturnRegions((scene.query as Bounds).bbox, [control.bbox]) };
+      const panels = scene.panels as ExamplePanel[], sequence = scene.query as ExamplePanel;
+      const examples = panels.reduce((count, panel) => count + panel.words.length, 0);
+      const rule = explainLabeledRule(values.observation_compatible_version_space, result.grammar,
+        result.query_features.values.model_feature_rows[0]?.features ?? [], observation.palette ?? [], panels[0]?.label === control.label);
+      const submitted = { color, bounds: encloseReturnRegions(sequence.bbox, [control.bbox]), sequence: symbolicDigest(sequence.words[0]?.values ?? []) };
       const attempt = `${observation.frame_hash}:${x},${y}`;
       if (prior?.attempted.includes(attempt)) return null;
       const ref = observation.observation_ref;
@@ -96,9 +100,10 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       return { status: 'proposed', kind: family, actions, attempt, cache: result.training_cache, needId: need.id, submitted,
         ...(query ? { query } : {}),
         steps: [{ action: command, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
+          purpose: `Test whether the ${color} group fits this sequence`,
           why: `${result.training_reused ? 'The visible examples match the preceding round. ' : ''}${models === 1
             ? `One tested rule fits all ${examples} examples and places this sequence in the ${color} group.`
-            : `All ${models} tested rules that fit the ${examples} examples place this sequence in the ${color} group.`}`,
+            : `All ${models} tested rules that fit the ${examples} examples place this sequence in the ${color} group.`}${rule ? ' ' + rule : ''}`,
           expected: `Submit the ${color} label. Check whether the game accepts it and shows the next sequence or completes the level.`,
         } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -129,7 +134,7 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       return { matched: changed ? null : false, seal_prefix: true, reason: changed ? 'observe_next_submission_context'
         : 'labeled_submission_left_observation_unchanged' };
     },
-    record(before, after, _command, _first, _second, proposal) {
+    record(before, after, _command, _first, second, proposal) {
       const completion = after.levels_completed > before.levels_completed ? {
         resolutionCompletion: { frameIndex: null, bounds: proposal.submitted.bounds },
         reviewEvidence: `The game accepted the ${proposal.submitted.color} label for the sequence shown at submission.`,
@@ -140,7 +145,15 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
         attempted: [...(prior?.attempted.slice(-63) ?? []), proposal.attempt],
         ...(proposal.query && before.frame_hash !== after.frame_hash
           ? { submission: { query: proposal.query, beforeRef: before.observation_ref, afterRef: after.observation_ref } } : {}) };
-      return { events: [], ...completion };
+      if (completion.reviewEvidence) return { events: [], ...completion };
+      if (before.frame_hash === after.frame_hash) return { events: [],
+        reviewEvidence: `The sequence and visible controls stayed the same after the ${proposal.submitted.color} submission. Acceptance remains unverified.` };
+      const returned = measureLabeledSequence(second, proposal.cache.controls);
+      const newSequence = (returned?.query as ExamplePanel | undefined)?.words[0]?.values;
+      if (!newSequence || !proposal.submitted.sequence || symbolicDigest(newSequence) === proposal.submitted.sequence) return { events: [],
+        reviewEvidence: `The display changed after the ${proposal.submitted.color} submission. The return leaves a new sequence unverified.` };
+      const context = returned?.context_ref === proposal.cache.context_ref ? ' The labeled examples stayed the same.' : ' SIC will read the examples again.';
+      return { events: [], reviewEvidence: `The board displayed a new sequence after the ${proposal.submitted.color} submission.${context}` };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

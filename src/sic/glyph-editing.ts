@@ -50,16 +50,28 @@ function explainWordTarget(scene: Scene, index: number) {
 }
 
 function explainGlyphStep(before: WordState, expected: WordState | null, goal: readonly string[] | undefined,
-  label: (index: number) => string, following: WordLeg | undefined, targetReason: (index: number) => string) {
+  label: (index: number) => string, following: WordLeg | undefined, targetReason: (index: number) => string,
+  observedEditBefore = false) {
   const [word, focus] = before;
-  if (!expected) return { why: `The effect of this command on ${label(focus)} is still unmeasured in the current arrangement.`,
-    expected: 'Check whether the cursor moves, the focused symbols change, or the display stays as it is.' };
+  const differences = goal?.filter((glyph, index) => word[index] !== glyph).length;
+  const remaining = differences === undefined || differences === 0 ? ''
+    : ` ${differences} ${differences === 1 ? 'slot still differs' : 'slots still differ'} from the target sequence.`;
+  if (!expected) {
+    const compared = goal && word[focus] !== goal[focus] ? ` The symbol in ${label(focus)} is one of the mismatches.` + targetReason(focus) : '';
+    const reason = observedEditBefore ? `This command changed a symbol earlier. Testing ${label(focus)} can fill the remaining gap in the edit cycle.`
+      : `The effect of this command on ${label(focus)} is still unmeasured in the current arrangement.`;
+    return {
+      ...(differences ? { purpose: 'Learn a command that helps make the editable sequence match its target' } : {}),
+      why: reason + remaining + compared,
+      expected: 'Check whether the cursor moves, the focused symbols change, or the display stays as it is.',
+    };
+  }
   if (expected[1] !== focus) {
     const destination = following?.before[1];
     const next = destination ?? expected[1];
     return { why: destination !== undefined
       ? `Move the cursor toward ${label(destination)} for the next edit.` + targetReason(destination)
-      : `Move the cursor to ${label(next)} to continue checking the editable sequence.`,
+      : `Move the cursor to ${label(next)} to continue checking the editable sequence.` + remaining,
       expected: `The cursor should land on ${label(expected[1])}. The symbols should stay in place.` };
   }
   const matches = goal && expected[0][focus] === goal[focus] && word[focus] !== goal[focus];
@@ -285,8 +297,8 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
         ...(actions.length > 1 ? { route: planned } : {}),
         steps: actions.map((item, i) => {
           const leg = planned[i], projected = leg?.after ?? expected;
-          const explanation = explainGlyphStep(leg?.before ?? current, projected, scene.target, symbolSlot, nextEdit(planned, i + 1), targetReason);
-          if (!projected && edits.has(action)) explanation.why = `This command has changed symbols before. Test it at ${symbolSlot(at)} to learn the missing change in its cycle.`;
+          const explanation = explainGlyphStep(leg?.before ?? current, projected, scene.target, symbolSlot, nextEdit(planned, i + 1),
+            targetReason, edits.has(action));
           return { action: item, expected_after: actions.length > 1 ? leg!.after : null, resolutionExplanation: explanation };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

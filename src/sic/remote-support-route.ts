@@ -118,6 +118,9 @@ function explainRouteStep(local: State, move: Move, stepsLeft: number, palette: 
 }
 
 function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
+  const route = step.route;
+  const destinationLabel = route && { destination: 'marked destination', control_mark: 'mark that may reveal a control', transfer_pad: 'transfer pad' }[route.purpose];
+  const onward = route ? ` The projected route reaches the ${destinationLabel} at ${position(route.destination)} in ${route.commands} ${route.commands === 1 ? 'command' : 'commands'} from here.` : '';
   switch (step.kind) {
     case 'grip': return {
       why: 'The opening of the tool now lines up with the handle. This position lets SIC test whether the two pieces can attach.',
@@ -128,10 +131,11 @@ function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
       const at = position(step.point);
       return {
         why: model.grip === 'held' && destination
-          ? `The tool and support have already moved together. Clicking at ${at} can take the tool to ${destination} on the planned route while the cursor waits.`
+          ? `Earlier clicks showed that the tool carries the support. The projected position at ${destination} lets SIC reposition it while the cursor waits.${onward}`
           : step.approachesGrip
             ? `The movement measured for the control at ${at} brings the tool’s opening closest to the handle among the available movements.`
-            : `The cursor can stay on its current support. Clicking at ${at} tests where the tool moves and whether the support follows it.`,
+            : destination ? `This control previously moved the tool to ${destination}. Reuse that step to reach a position where SIC can test another command.`
+              : `The cursor can stay on its current support while SIC measures a control with no recorded return at this tool position. Clicking at ${at} tests where the tool moves${model.grip === 'held' ? ' and whether the support follows it' : ''}.`,
         expected: destination ? `Check whether the tool reaches ${destination}, with the cursor still on its current cell.`
           : 'Compare the tool and support positions before and after the command while the cursor stays in place.',
       };
@@ -140,8 +144,8 @@ function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
       const landing = position(step.expectedActor);
       return {
         why: step.discoveryInk !== undefined ? `The supported route reaches the mark at ${landing}. Entering it can test whether it grants another control.`
-          : step.carried ? `The placed support covers the entire landing at ${landing}, giving the cursor a step across the gap.`
-            : `The measured terrain can support the entire cursor at ${landing}. It can advance while the tool stays put.`,
+          : step.carried ? `The cursor can cross the gap because the placed support covers the entire landing at ${landing}.${onward}`
+            : `The cursor can reach ${landing} because the terrain there supports its entire footprint with the tool in its current position.${onward}`,
         expected: step.discoveryInk !== undefined ? `Check for a new matching control after the cursor reaches ${landing}.`
           : `The cursor should move to ${landing} with the tool in the same position.`,
       };
@@ -150,13 +154,17 @@ function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
       why: 'The cursor has reached one of two matching pads. The paired control provides a route to the other side.',
       expected: `Check whether the cursor appears on the other pad at ${position(step.expectedActor)} while the tool stays in place.`,
     };
-    case 'switch': return {
-      why: step.measureCycle ? `The cursor’s position is stable during the switch at ${position(step.point)}. Repeated uses can reveal which support layouts follow each other.`
-        : step.probe ? `The switch at ${position(step.point)} is still untested from this position with the current passage layout. The cursor has stable support for the test.`
-          : `The planned way across uses the measured layout that follows a click at ${position(step.point)}. The cursor has a stable place to wait during that change.`,
-      expected: step.expectedPhase === undefined ? 'Check what changes in the passage and whether the cursor keeps its footing throughout the return.'
-        : `The passage should match measured layout ${step.expectedPhase + 1}, with the cursor remaining on its current cell.`,
-    };
+    case 'switch': {
+      const sampled = model.switchCycles?.find(cycle => cycle.index === step.index)?.phases.length ?? 0;
+      return {
+        why: step.measureCycle ? `The cursor has stable footing for testing the switch at ${position(step.point)}. SIC has logged ${sampled} ${sampled === 1 ? 'layout' : 'layouts'} so far and needs to see which layout follows before relying on a cycle.`
+          : step.probe ? `The switch at ${position(step.point)} is still untested from this position with the current passage layout. The cursor has stable support for the test.`
+            : `The current footing stays available while the switch at ${position(step.point)} changes the passage to a layout used by the plan.${onward}`,
+        expected: step.expectedPhase !== undefined ? `The passage should match measured layout ${step.expectedPhase + 1}, with the cursor remaining on its current cell.`
+          : step.edits?.length ? `Check the ${step.edits.length} passage ${step.edits.length === 1 ? 'cell' : 'cells'} expected to change while the cursor keeps its footing.`
+            : 'Check what changes in the passage and whether the cursor keeps its footing throughout the return.',
+      };
+    }
   }
 }
 

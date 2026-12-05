@@ -2,6 +2,7 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { collectLightTiming, exposureMask, sampledExposureSites, searchLightTiming } from './lit-route-timing.ts';
 import type { LightTiming } from './lit-route-timing.ts';
@@ -38,12 +39,17 @@ function observedLitArrival(proposal: Proposal, index: number, first: NativeRows
   const { scene, plan } = proposal;
   const origin = index === 0 ? scene.actor : plan.target;
   const landing = index === 0 ? plan.target : scene.goal;
-  if (!same(landing, scene.goal) || !matchesStripe(first, origin, scene.stripe, 0)
-    || !matchesStripe(first, landing, scene.stripe, 1)) return;
-  const witness = observedCompletionFrame(frames, encloseReturnRegions(box(origin), [box(landing)]), frame =>
-    matchesStripe(frame, landing, scene.stripe, 0) && !matchesStripe(frame, origin, scene.stripe, 0));
-  if (witness) return { events: [], resolutionCompletion: witness,
+  if (!same(landing, scene.goal)) return;
+  const visibleAtStart = matchesStripe(first, landing, scene.stripe, 1);
+  const exitFrame = visibleAtStart ? -1
+    : frames.findIndex(frame => matchesStripe(frame, landing, scene.stripe, 1));
+  const sawExit = exitFrame >= 0 || visibleAtStart;
+  const witness = sawExit && observedCompletionFrame(frames, encloseReturnRegions(box(origin), [box(landing)]), (frame, index) =>
+    index > exitFrame && matchesStripe(frame, landing, scene.stripe, 0) && !matchesStripe(frame, origin, scene.stripe, 0)
+    && (matchesStripe(first, origin, scene.stripe, 0) || frames.slice(0, index).some(earlier => matchesStripe(earlier, origin, scene.stripe, 0))));
+  if (witness) return { events: [], resolutionCompletion: { ...witness, ...(exitFrame >= 0 ? { beforeFrameIndex: exitFrame } : {}) },
     reviewEvidence: 'The horizontal stripes of the controlled piece take the place of the vertical exit stripes in the winning animation.' };
+  return { events: [], reviewEvidence: `SIC aimed for the striped exit at column ${landing[0] + 1}, row ${landing[1] + 1}. The level advanced before the arrival could be verified.` };
 }
 
 function stripes(rows: NativeRows, colors: [number, number], axis: 0 | 1, phase?: NativePoint): NativePoint[] {
@@ -302,7 +308,8 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         ? proposal.plan.wait ? 'stationary_observation_returned' : 'safe_stopping_point_observed' : 'path_refused_or_interrupted' };
     },
     record(before, after, _action, first, second, proposal, index, frames) {
-      const completion = after.levels_completed > before.levels_completed ? observedLitArrival(proposal, index, first, frames) : undefined;
+      const completion = after.levels_completed > before.levels_completed ? observedLitArrival(proposal, index, first,
+        completionAnimationOnOldBoard(before, after, first, second, frames)) : undefined;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const local = (index > 0 && memory?.epoch === before.level_epoch ? memory : null) ?? proposal.local;
       const scene = index === 0 ? proposal.scene : measure(first, proposal.scene) ?? { ...proposal.scene, actor: proposal.plan.target };

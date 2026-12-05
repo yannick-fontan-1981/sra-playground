@@ -525,7 +525,10 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
           const witness = expected?.targets.length ? observedCompletionFrame(frames, orthogonalBox(expected, expected.targets),
             frame => coversOrthogonalTargets(expected, frame, previous)) : undefined;
           return { events: [], ...(witness ? { resolutionCompletion: witness,
-            reviewEvidence: 'The winning animation shows a piece or one of its reflections covering every marked cell.' } : {}) };
+            reviewEvidence: 'The winning animation shows a piece or one of its reflections covering every marked cell.' }
+            : expected?.targets.length ? {
+              reviewEvidence: `SIC projected that this move would cover ${countProjectedOrthogonalCoverage(expected)} of ${expected.targets.length} marked cells with the piece and its reflections. The final coverage remains unverified in the return.`,
+            } : {}) };
         }
         const world = after.level_epoch === before.level_epoch && after.state === before.state
           ? orthogonalReturn(proposal, index, rows) : null;

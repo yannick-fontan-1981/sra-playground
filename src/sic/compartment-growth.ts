@@ -6,7 +6,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { selectTimedCompartment } from './timed-compartment-growth.ts';
 import type { TimedCompartmentChoice } from './timed-compartment-growth.ts';
-import { continueRoleAfterPublicCompletion, publicCompletionFrames } from './observed-role-completion.ts';
+import { completionAnimationOnOldBoard, continueRoleAfterPublicCompletion, publicCompletionFrames } from './observed-role-completion.ts';
 
 export const compartmentGrowthId = 'sic_verify_compartment_growth';
 
@@ -427,7 +427,8 @@ function measureCompartmentEncounter(model: Pick<Reusable, 'grower' | 'threshold
   return { candidate, reference, matches, joined, shape, target };
 }
 
-function observeResolvedCompartment(proposal: Proposal, before: NativeObservation, after: NativeObservation, first: NativeRows,
+export function observeResolvedCompartment(proposal: Pick<Proposal, 'local' | 'grower' | 'choice'>,
+  before: NativeObservation, after: NativeObservation, first: NativeRows,
   second: NativeRows, frames: readonly NativeRows[]) {
   const { local: { layout }, grower, choice } = proposal;
   const measured = measureCompartmentEncounter({ grower, threshold: choice.threshold.color }, layout, choice.gate, first, choice.focus[0]);
@@ -454,6 +455,19 @@ function observeResolvedCompartment(proposal: Proposal, before: NativeObservatio
     reviewEvidence: encounter(frames[witness.frameIndex]!) === 'meeting'
       ? 'The winning animation shows the two pieces in the same compartment after the passage opens.'
       : 'The winning animation shows a larger piece of the growth color and the earlier reference piece is no longer visible in the connected area.' };
+  const active = completionAnimationOnOldBoard(before, after, first, second, frames);
+  const opening = observedCompletionFrame(active, bounds, frame => {
+    if (!openGates(layout, frame).includes(choice.gate)) return false;
+    const visible = readInhabitants(layout, frame);
+    const grown = visible.filter(sprite => sprite.color === grower && joined.has(sprite.room) && inhabitantShape(frame, sprite) === shape);
+    return visible.some(sprite => sprite.color === reference.color && sprite.box.every((value, axis) => value === reference.box[axis])
+      && inhabitantShape(frame, sprite) === target)
+      && grown.length === 1;
+  });
+  const passage = `The passage at column ${gx + 1}, row ${gy + 1}`;
+  if (opening) return { events: [], resolutionCompletion: { ...opening, effectOnly: true as const },
+    reviewEvidence: `${passage} opens in the animation while both tracked pieces are still visible. Their final contact remains unverified.` };
+  return { events: [], reviewEvidence: `${passage} was closed, with pieces of ${candidate.area} and ${reference.area} pixels in separate compartments. SIC chose to open the passage to test whether they would meet. The board transition leaves that contact unverified.` };
 }
 
 function completedKnownEncounter(model: Reusable, layout: CompartmentLayout, gate: Gate,

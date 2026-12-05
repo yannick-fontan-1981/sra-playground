@@ -753,7 +753,7 @@ function exitContact(proposal: Proposal, before: NativeRows, frames: readonly Na
   });
   if (witness) return { events: [], resolutionCompletion: witness,
     reviewEvidence: 'The winning animation shows the moving piece overlapping the outlined exit. Part of the outline stays visible around the piece.' };
-  if (edgeFrame !== undefined) return { events: [], resolutionAnimation: { frameIndex: edgeFrame, bounds },
+  if (edgeFrame !== undefined) return { events: [], resolutionCompletion: { frameIndex: edgeFrame, bounds, effectOnly: true },
     reviewEvidence: 'The winning animation shows the moving piece beside the exit outline with no empty pixel between them. The exact contact remains open at this resolution.' };
 }
 

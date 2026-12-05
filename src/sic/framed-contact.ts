@@ -4,6 +4,7 @@ import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativePro
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureInsetContact } from './inset-contact.ts';
@@ -167,6 +168,28 @@ function glyphArrival(target: NativePoint, source: NativePoint, pitch: number, a
     const shown = readGlyph(frame, display, scale);
     return shown?.mask === wanted.mask && shown.ink === wanted.ink;
   });
+}
+
+function describeUnverifiedGlyphArrival(first: NativeRows, display: NativeBox, scale: number, target: NativePoint, wanted: Glyph) {
+  const shown = readGlyph(first, display, scale), exit = position(target);
+  return shown?.mask === wanted.mask && shown.ink === wanted.ink
+    ? `The displayed shape and color matched the exit at ${exit} before the command. The board transition leaves arrival at the exit unverified.`
+    : `The level advanced while SIC was preparing the shape and color for the exit at ${exit}. The return leaves the expected arrival unverified.`;
+}
+
+function observeInsetArrival(proposal: Proposal, body: Body, source: NativePoint, before: NativeObservation, after: NativeObservation,
+  first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
+  const plan = proposal.plan!;
+  const target = position(plan.target), landing = position(plan.landing);
+  const arrivedAtTarget = pointKey(plan.landing) === pointKey(plan.target);
+  const active = completionAnimationOnOldBoard(before, after, first, second, frames);
+  const witness = observedGlyphArrival(plan.landing, source, body.pitch, body.colors,
+    footprint(plan.target, body.pitch), first, active, () => true);
+  if (witness) return { events: [], resolutionCompletion: { ...witness, effectOnly: true as const },
+    reviewEvidence: `The animation shows the piece reach ${landing}${arrivedAtTarget ? ', the inlaid motif it was approaching' : ` on its way to the inlaid motif at ${target}`}. The exact winning condition remains open.` };
+  return { events: [], reviewEvidence: arrivedAtTarget
+    ? `SIC expected the piece to reach the inlaid motif at ${target}. The board transition leaves contact unverified.`
+    : `The level advanced during the approach to the inlaid motif at ${target}. The projected next position was ${landing}, which remains unverified.` };
 }
 
 function orientedExitEvidence(local: OrientedCycleState, step: CompositeCycleStep, first: NativeRows, frames: readonly NativeRows[]) {
@@ -771,7 +794,9 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             ? glyphArrival(goal.at, current.at, layout.pitch, layout.actor, layout.shownBox, layout.display.scale, goal.glyph, first, frames) : undefined;
           if (witness) return { events: [], resolutionCompletion: witness,
             reviewEvidence: 'The winning animation shows the piece at the final frame with the matching displayed motif.' };
-          return { events: [], reviewEvidence: 'All observed exit frames accepted their matching motifs.' };
+          return { events: [], reviewEvidence: goal
+            ? describeUnverifiedGlyphArrival(first, layout.shownBox, layout.display.scale, goal.at, goal.glyph)
+            : 'The level advanced while SIC was preparing the displayed motif. The return leaves the expected arrival unverified.' };
         }
         const compositeEvidence = proposal.composite
           ? compositeExitEvidence(proposal.composite.local, proposal.composite.step, first, frames) : undefined;
@@ -802,7 +827,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             ? glyphArrival(exit, local.at, pitch, actor, shownBox, display.scale, wanted, first, frames) : undefined;
           if (witness) return { events: [], resolutionCompletion: witness,
             reviewEvidence: 'The winning animation shows the piece reaching the exit with the matching shape and color on the display.' };
-          return { events: [], reviewEvidence: 'The matched shape and color opened the exit.' };
+          return { events: [], reviewEvidence: describeUnverifiedGlyphArrival(first, shownBox, display.scale, exit, wanted) };
         }
         const learned = proposal.cycle?.local;
         if (learned?.restoredReserve && cycleModel?.epoch === before.level_epoch - 1) {
@@ -826,7 +851,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           }
           transfer = { epoch: before.level_epoch, rotation, confirmedMoves: state.confirmedMoves, victory: after.observation_ref };
           meter.observe(after.level_epoch, after.observation_ref, second);
-          return compositeEvidence ?? { events: [], reviewEvidence: 'The exit was reached after alignment. Retain the selective rotation for the next layout.' };
+          return compositeEvidence ?? { events: [], reviewEvidence: 'SIC reused the measured rotation to prepare the motif alignment. The board transition leaves the expected arrival unverified.' };
         }
         if (compositeEvidence && (after.level_epoch !== before.level_epoch || after.state !== before.state)) return compositeEvidence;
         const step = proposal.cycle?.step;
@@ -838,6 +863,10 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             frame => readCycleSymbol(frame, layout) === symbol.target);
           if (witness) return { events: [], resolutionCompletion: witness,
             reviewEvidence: 'The winning animation shows the piece at the exit while the displayed motif matches the measured exit motif.' };
+        }
+        const body = proposal.adoptedBody ?? state.body;
+        if (proposal.inset && proposal.plan && body && (after.level_epoch !== before.level_epoch || after.state !== before.state)) {
+          return observeInsetArrival(proposal, body, walk?.from ?? body.at, before, after, first, second, frames);
         }
       }
       if (after.level_epoch !== before.level_epoch || after.state !== before.state) return { events: [] };

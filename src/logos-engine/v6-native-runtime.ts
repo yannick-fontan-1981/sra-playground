@@ -1904,7 +1904,10 @@ export class NativeV6Runtime implements NativeV6Backend {
       const selectedEffect = recordedEffects.get(transition.after.observation_ref);
       // This observation is only for the public summary. Policy and acquired facts use the selected owner's record.
       const reaction = !selectedEffect && transition.after.levels_completed > transition.before.levels_completed
-        ? observeFinalInputReaction(transition.first.frame_rows, transition.second.frame_packet) : undefined;
+        ? observeFinalInputReaction(transition.first.frame_rows, transition.second.frame_packet,
+          { command: transition.command, palette: transition.before.palette,
+            settledNext: transition.before.level_epoch === transition.after.level_epoch && transition.before.level === transition.after.level
+              ? undefined : transition.second.frame_rows }) : undefined;
       const effect = selectedEffect ?? reaction?.reviewEvidence;
       const completion = resolutionCompletions.get(transition.after.observation_ref) ?? reaction?.resolutionCompletion;
       const animation = resolutionAnimations.get(transition.after.observation_ref);
