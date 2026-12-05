@@ -4,6 +4,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observeExcavatedArrival } from './gravity-completion.ts';
 
 export const excavateDescentId = 'sic_excavate_descent';
 export const verifyRemovableSupportId = 'sic_verify_removable_support';
@@ -24,6 +25,25 @@ const height = ([, t, , b]: NativeBox) => b - t + 1;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const isActor = (p: Part) => p.area === 6 && width(p.bbox) === 2 && height(p.bbox) === 4;
 const signature = (step: Step) => step.action.action_ref + '/' + key(step.at);
+const place = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
+
+function explainDescent(scene: Scene, plan: Plan, step: Step, evidence: string[]) {
+  const target = place(step.at);
+  const last = plan.steps.at(-1)!;
+  const lastTile = scene.tiles[key(last.at)];
+  if (step.action.action_ref === 'ACTION6') {
+    const support = step.at[1] < scene.at[1];
+    return { why: support ? `The tile at ${target} is the visible obstacle in the column the route needs. Removing it may let the piece travel farther along that column.`
+      : `The tile at ${target} blocks the corridor. Removing it would make the neighboring square available for the next movement.`,
+    expected: support ? 'Check whether the tile clears and the piece travels through the opening.' : `Check whether the tile at ${target} clears.`, evidence };
+  }
+  const why = lastTile === 'target' ? `This corridor reaches the visible marker at ${place(last.at)}. The next move advances along that corridor.`
+    : lastTile === 'block' ? `The measured corridor reaches the block at ${place(last.at)}. Move along it to get in position to test removal.`
+      : `The corridor leads to the opening at ${place(last.at)}. The next move approaches the column that can expose more terrain.`;
+  const expected = plan.drop ? 'Check that the piece enters the projected column, then compare the new view to find where it stops.'
+    : `Check that the piece reaches ${target}.`;
+  return { why, expected, evidence };
+}
 
 function patch(rows: NativeRows, [x, y]: NativePoint, side: number) {
   const half = Math.floor(side / 2);
@@ -135,19 +155,27 @@ function route(scene: Scene, local: State): Plan | null {
 function resultOf(first: NativeRows, second: NativeRows, proposal: Pick<Proposal, 'local' | 'step' | 'scene' | 'drop'>) {
   const { layout } = proposal.local;
   const measured = sceneFor(second, geometricComponents(second), layout);
-  if (!measured) return { matched: false, reason: 'excavation_or_motion_unverified' };
+  if (!measured) return { matched: false, reason: 'excavation_or_motion_unverified',
+    observed: 'The piece or the surrounding tiles could not be recognized in the return. SIC stops this route.' };
   const old = proposal.scene.at, next = measured.at, target = proposal.step.at;
   if (!first.slice(0, -2).some((row, y) => row.some((v, x) => v !== second[y]?.[x]))) {
-    return { matched: false, reason: 'only_reserve_changed' };
+    return { matched: false, reason: 'only_reserve_changed', observed: 'The visible playing area stayed the same. SIC sets this attempt aside.' };
   }
   if (proposal.step.action.action_ref === 'ACTION6') {
     const opened = measured.tiles[key(target)] !== 'block';
     const newView = Object.entries(proposal.scene.tiles).filter(([k, t]) => measured.tiles[k] !== t).length > 4;
     return { matched: opened || proposal.drop && newView, reason: proposal.drop && newView ? 'support_opened_and_view_shifted'
-      : opened ? 'blocking_tile_removed' : 'predicted_tile_still_present' };
+      : opened ? 'blocking_tile_removed' : 'predicted_tile_still_present', observed: proposal.drop && newView
+      ? `The piece is now at ${place(next)} and the terrain around it changed.`
+      : measured.tiles[key(target)] === 'air' ? `The tile cleared at ${place(target)}.`
+        : opened ? `The blocking tile’s pattern is no longer visible at ${place(target)}.`
+          : `The block stayed at ${place(target)}. SIC sets this attempt aside.` };
   }
   const matched = next[0] === target[0] && next[0] !== old[0];
-  return { matched, reason: matched ? 'lateral_displacement_observed' : next[0] === old[0] ? 'lateral_move_refused' : 'lateral_displacement_diverged' };
+  return { matched, reason: matched ? 'lateral_displacement_observed' : next[0] === old[0] ? 'lateral_move_refused' : 'lateral_displacement_diverged',
+    observed: matched ? `The piece reached the projected column at ${place(next)} in the returned view.`
+      : next[0] === old[0] ? 'The piece stayed in the same column. SIC sets this movement aside.'
+        : `The piece reached ${place(next)}, a different column from the projection. SIC stops this route.` };
 }
 
 function liveLeg(proposal: Proposal, index: number, rows: NativeRows) {
@@ -212,7 +240,8 @@ export function createSicVerifyRemovableSupport(family = verifyRemovableSupportI
         : scene.goal ? 'Move through the current corridor toward access to the visible marker'
           : 'Follow the measured lateral control toward a visible opening';
       const burst = [step], actions = [step.action];
-      const steps = [{ action: step.action, expected_after: step.at, ...(witness ? { point_binding: witness } : {}) }];
+      const steps = [{ action: step.action, expected_after: step.at, ...(witness ? { point_binding: witness } : {}),
+        resolutionExplanation: explainDescent(scene, plan, step, evidence) }];
       if (routeSupported && !plan.drop) for (const next of plan.steps.slice(1, Math.min(remaining, maximumCommittedActions))) {
         const click = next.action.action_ref === 'ACTION6';
         if (click && !local.removalRef) break;
@@ -220,7 +249,8 @@ export function createSicVerifyRemovableSupport(family = verifyRemovableSupportI
           { reason: 'Observed blocking tile at the end of the measured corridor', evidence }) : null;
         burst.push(next);
         actions.push(next.action);
-        steps.push({ action: next.action, expected_after: next.at, ...(point ? { point_binding: point } : {}) });
+        steps.push({ action: next.action, expected_after: next.at, ...(point ? { point_binding: point } : {}),
+          resolutionExplanation: explainDescent(scene, plan, next, evidence) });
         if (click) break;
       }
       return {
@@ -259,17 +289,20 @@ export function createSicVerifyRemovableSupport(family = verifyRemovableSupportI
       const result = leg ? resultOf(first, second, leg) : { matched: false, reason: 'descent_observation_changed' };
       return { ...result, seal_prefix: !result.matched || index + 1 >= proposal.actions.length };
     },
-    record(before, after, _action, first, second, proposal, index) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, _action, first, second, proposal, index, frames = []) {
+      const scene = after.levels_completed > before.levels_completed
+        ? sceneFor(first, geometricComponents(first), proposal.local.layout) : null;
+      const proof = scene?.goal ? observeExcavatedArrival(first, frames, scene.actor, scene.goal.bbox, proposal.local.layout.wallColor) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...proof };
       const leg = liveLeg(proposal, index, first);
-      if (!leg) return { events: [] };
+      if (!leg) return { events: [], ...proof };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const { step } = leg, matched = resultOf(first, second, leg).matched;
       state = { ...local, refs: matched ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         removalRef: matched && step.action.action_ref === 'ACTION6' ? after.observation_ref : local.removalRef,
         ...(matched && step.action.action_ref !== 'ACTION6' ? { movementRef: after.observation_ref } : {}),
         rejected: matched ? [] : [...local.rejected, signature(step)] };
-      return { events: [] };
+      return { events: [], ...proof };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
