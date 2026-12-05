@@ -5,7 +5,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
-import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, planSpan, readSpanPose,
+import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, observedSpanPlacement, planSpan, readSpanPose,
   type SpanLayout, type SpanMemory, type SpanPose, type SpanStep } from './supported-span.ts';
 
 export const stagedMarksId = 'sic_staged_marks';
@@ -290,8 +290,12 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
           if (confirmed && after.levels_completed === before.levels_completed) return { events: [], reviewEvidence: observed };
         }
         if (after.levels_completed > before.levels_completed && step.kind === 'place') {
-          const bounds = encloseReturnRegions(beamBox(step.beam, span.layout.pitch), span.layout.slots.map(slot => slot.box));
-          const witness = observedCompletionFrame(frames, bounds, frame => !!assessSpanStep(span.layout, step, pose, first, frame));
+          const { layout } = span;
+          const bases = layout.bases.map(base => beamBox(base, layout.pitch));
+          const bounds = encloseReturnRegions(beamBox(step.beam, layout.pitch), [...bases, ...layout.slots.map(slot => slot.box)]);
+          const witness = observedCompletionFrame(frames, bounds, frame =>
+            bases.every(([l, t, r]) => first[t]!.slice(l, r + 1).every((ink, index) => frame[t]?.[l + index] === ink))
+            && observedSpanPlacement(layout, step.beam, first, frame));
           if (witness) return { events: [], reviewEvidence: observed, resolutionCompletion: witness };
         }
         return { events: [] };
@@ -299,6 +303,23 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
       const { local, choice, scene } = proposal;
       if (after.levels_completed > before.levels_completed) {
         learned = retainSpanMeasurements(local, before.observation_ref, after) ?? learned;
+        if (choice.prepared) {
+          const { donors, reference } = local.model;
+          const combined = scene.layers.find(layer => new Set(layer.marks.map(mark => mark.color)).size === donors.length);
+          if (combined) {
+            const signatures = new Set(combined.marks.map(mark => mark.color));
+            const bounds = encloseReturnRegions(reference.box, [scene.preview, combined.box]);
+            const witness = observedCompletionFrame(frames ?? [], bounds, frame => {
+              const returned = readStagedMarks(geometricComponents(frame), local.model);
+              return !!returned?.layers.some(layer => coversX(layer.box, reference.mark)
+                && containsSignatures(layer, signatures) && !scene.layers.some(previous => same(previous.box, layer.box)));
+            });
+            if (witness) return { events: [], resolutionCompletion: witness,
+              reviewEvidence: 'The winning animation shows a new layer aligned with the reference mark and carrying all the combined marks.' };
+            return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+              reviewEvidence: 'Before the final input, one layer held all the combined marks and the outline spanned the reference.' };
+          }
+        }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const confirmed = checkStagedMarkStep(proposal, second);

@@ -1,6 +1,8 @@
-import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { findLinkedGoal } from './linked-midpoint.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
@@ -280,18 +282,25 @@ function identify(observation: NativeObservation, rows: NativeRows, allowPattern
   return recovered;
 }
 
-function matchesScene(observation: NativeObservation, rows: NativeRows, local: Memory, points: readonly NativePoint[],
+function matchesScene(observation: NativeObservation | null, rows: NativeRows, local: Memory, points: readonly NativePoint[],
   focus: number, target?: NativePoint, touching = false) {
   const { scene } = local, radius = (scene.side - 1) / 2, width = rows[0]!.length;
   const projected = local.groups.map((group, index) => ({ group, anchors: index === focus ? points : group.anchors }));
   const covered = new Set<number>();
+  const animationParts = observation ? null : geometricComponents(rows);
   for (const { group, anchors } of projected) {
-    const center = centroid(anchors);
+    const predictedCenter = centroid(anchors);
     if (!group.bodyMask?.length && !group.bodyPattern?.length) {
-      if (!same(body(observation, scene.side, group.color), center)) return false;
+      if (observation) {
+        if (!same(body(observation, scene.side, group.color), predictedCenter)) return false;
+      } else {
+        const bodies = animationParts!.filter(part => part.color === group.color && span(part.bbox, 0) === scene.side
+          && span(part.bbox, 1) === scene.side && part.area >= scene.side * (scene.side - 1));
+        if (bodies.length !== 1 || !same(center(bodies[0]!.bbox), predictedCenter)) return false;
+      }
       continue;
     }
-    const [x, y] = center;
+    const [x, y] = predictedCenter;
     const pattern = group.bodyPattern ?? group.bodyMask!.map(([dx, dy]) => [dx, dy, group.color] as const);
     for (const [dx, dy, ink] of pattern) {
       const col = x - radius + dx, row = y - radius + dy;
@@ -330,7 +339,7 @@ function pickupMatchesSource(rows: NativeRows, local: Memory, pickup: Pickup, ma
   return matches && visible.size === pickup.quarters.length;
 }
 
-function verifyMove(proposal: Proposal, observation: NativeObservation, first: NativeRows, second: NativeRows) {
+function verifyMove(proposal: Proposal, observation: NativeObservation | null, first: NativeRows, second: NativeRows) {
   const { local, index, move, selecting, prediction } = proposal;
   const group = local.groups[index]!;
   const points = selecting ? group.anchors : moveAnchor(group.anchors, move);
@@ -505,10 +514,20 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const [x, y] = point, radius = (local.scene.side - 1) / 2;
       const id = linkedGroupRouteId + ':' + need.id, action = { action_ref: 'ACTION6', data: { x, y } };
+      const purpose = pickup ? 'bring the carrier to the next source of color' : 'bring the carrier toward its marked destination';
+      const resolutionExplanation = selecting ? {
+        why: `The route needs to move this marker to ${purpose}. Select it before changing its position.`,
+        expected: 'Check that the selected marker changes and all carriers stay in place.',
+      } : {
+        why: `${supported ? 'The carrier has followed the center of its linked markers.' : 'The carrier starts at the center of its linked markers.'} Moving this marker is the next step to ${purpose}.`,
+        expected: pickup && same(prediction, pickup.point) ? 'Check whether the carrier takes on the expected colors while keeping its other colors.'
+          : same(prediction, group.goal) ? 'Check for contact and a change at this destination while earlier contacts stay in place.'
+            : 'Check the carrier at the projected center and verify that earlier contacts stay in place.',
+      };
       return {
         status: 'proposed', kind: linkedGroupRouteId, local, index, move, selecting, prediction, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, point_binding: witness, expected_after: prediction }],
+        steps: [{ action, point_binding: witness, expected_after: prediction, resolutionExplanation }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
           edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
         sicSituationCard: { strategy, need: 'Bring each linked group to its destination and preserve contacts already made',
@@ -537,13 +556,23 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason,
         ...(contact ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
     },
-    record(before, after, _command, first, second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, frames) {
+      const { local, index, move, selecting, prediction } = proposal;
+      const group = local.groups[index]!;
       if (after.levels_completed > before.levels_completed && proposal.local.groups.some(group => !!group.contactAt)) {
         transfer = { epoch: before.level_epoch, ref: after.observation_ref };
       }
+      if (after.levels_completed > before.levels_completed && !selecting && !group.pickups?.length && same(prediction, group.goal)) {
+        const radius = (local.scene.side - 1) / 2;
+        const bounds = encloseReturnRegions(group.target, [
+          areaBox(centroid(group.anchors), radius), ...local.groups.filter(item => !!item.contactAt).map(item => item.target),
+        ]);
+        const witness = observedCompletionFrame(frames ?? [], bounds, frame => verifyMove(proposal, null, first, frame).contactColor !== null);
+        if (witness) return { events: [], resolutionCompletion: witness, reviewEvidence: local.groups.some(item => !!item.contactAt)
+          ? 'The winning animation shows the last destination change shade while the earlier contacts stay in place.'
+          : 'The winning animation shows the carrier reach its destination and the target marks change shade.' };
+      }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const { local, index, move, selecting } = proposal;
-      const group = local.groups[index]!;
       const { points, matched, contactColor, acquired } = verifyMove(proposal, after, first, second);
       const touching = contactColor !== null;
       if (matched && selecting) state = local;
@@ -556,7 +585,11 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       } else if (!selecting && local.denied.length < 8 && matchesScene(after, second, local, [], -1)) {
         state = { ...local, denied: [...local.denied, deniedKey(group.anchors, move)], route: [] };
       } else state = { ...local, stopped: true };
-      return { events: [] };
+      return { events: [], reviewEvidence: !matched ? 'The return did not match the predicted positions, colors or preserved contacts.'
+        : selecting ? 'The selected marker changed and the carriers stayed in place.'
+          : touching ? 'The carrier reached its destination and the target changed shade. The other contacts stayed in place.'
+            : acquired ? 'The carrier gained the expected colors and kept the others.'
+              : 'The carrier moved to the projected center of its linked markers.' };
     },
     state: () => ({ state, transfer }),
     restore(value: NativeRecord) {

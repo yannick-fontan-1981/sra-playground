@@ -270,23 +270,25 @@ export function assessSpanStep(layout: SpanLayout, step: SpanStep, pose: SpanPos
   const current = readSpanPose(geometricComponents(after), layout.pitch, layout.h * layout.pitch, layout.validPaint,
     { rows: after, slots: layout.slots });
   if (!current) return null;
-  const consumed = layout.slots.map(slot => spanStock(before, slot) - spanStock(after, slot));
   if (step.kind === 'place') {
-    if (!consumed.every((delta, i) => delta === Number(layout.slots[i]!.width === step.beam.w))) return null;
-    const [l, t, r, b] = beamBox(step.beam, layout.pitch);
-    const cellChanged = (x: number, y: number) => before[y]?.[x] !== after[y]?.[x];
-    let coveredColumns = 0;
-    for (let x = l + 1; x < r; x++) {
-      let changed = 0;
-      for (let y = t + 1; y < b; y++) if (cellChanged(x, y)) changed++;
-      if (changed >= (b - t - 1) / 2) coveredColumns++;
-    }
-    return coveredColumns >= (r - l - 1) * 0.8 ? 'new_span_verified_at_predicted_height_and_stock_consumed' : null;
+    return observedSpanPlacement(layout, step.beam, before, after) ? 'new_span_verified_at_predicted_height_and_stock_consumed' : null;
   }
-  if (consumed.some(Boolean)) return null;
+  if (layout.slots.some(slot => spanStock(before, slot) !== spanStock(after, slot))) return null;
   if (step.kind === 'resize') {
     return Math.abs(current.w - step.beam.w) < Math.abs(pose.w - step.beam.w) ? 'preview_width_adjusted_without_consuming_stock' : null;
   }
   return current.w === pose.w && Math.abs(current.x - step.beam.x) < Math.abs(pose.x - step.beam.x)
     ? 'preview_position_adjusted_without_consuming_stock' : null;
+}
+
+export function observedSpanPlacement(layout: SpanLayout, beam: Beam, before: NativeRows, after: NativeRows): boolean {
+  if (!layout.slots.every(slot => spanStock(before, slot) - spanStock(after, slot) === Number(slot.width === beam.w))) return false;
+  const [left, top, right, bottom] = beamBox(beam, layout.pitch);
+  let coveredColumns = 0;
+  for (let x = left + 1; x < right; x++) {
+    let changed = 0;
+    for (let y = top + 1; y < bottom; y++) if (before[y]?.[x] !== after[y]?.[x]) changed++;
+    if (changed >= (bottom - top - 1) / 2) coveredColumns++;
+  }
+  return coveredColumns >= (right - left - 1) * 0.8;
 }

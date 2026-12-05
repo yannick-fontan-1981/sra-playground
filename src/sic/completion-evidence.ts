@@ -1,5 +1,5 @@
-import type { NativeAnimationWitness, NativeBox, NativeCompletionWitness, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
+import type { NativeAnimationWitness, NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 
 export interface CompletionEvidence {
   readonly observation: string;
@@ -19,6 +19,19 @@ export function observedCompletionFrame(frames: readonly NativeRows[], bounds: N
   matches: (frame: NativeRows, index: number) => boolean): NativeAnimationWitness | undefined {
   const frameIndex = frames.findIndex((frame, index) => coversRegion(frame, bounds) && matches(frame, index));
   return frameIndex < 0 ? undefined : { frameIndex, bounds };
+}
+
+export function observedPatternArrival(before: NativeRows, frames: readonly NativeRows[],
+  { source, destination, mask, ink }: { source: NativeBox; destination: NativeBox; mask: readonly NativePoint[]; ink: number }) {
+  const [left, top, right, bottom] = source, [x, y, r, b] = destination;
+  if (right - left !== r - x || bottom - top !== b - y || !mask.length
+    || mask.some(([dx, dy]) => dx < 0 || dy < 0 || dx > right - left || dy > bottom - top)
+    || !(right < x || r < left || bottom < y || b < top)) return;
+  const bounds = encloseReturnRegions(source, [destination]);
+  if (!coversRegion(before, bounds)) return;
+  const matches = (rows: NativeRows, atX: number, atY: number) => mask.every(([dx, dy]) => rows[atY + dy]?.[atX + dx] === ink);
+  if (!matches(before, left, top) || matches(before, x, y)) return;
+  return observedCompletionFrame(frames, bounds, frame => matches(frame, x, y) && !matches(frame, left, top));
 }
 
 export function cropCompletionWitness(witness: NativeCompletionWitness,
