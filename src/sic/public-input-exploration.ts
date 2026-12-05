@@ -45,8 +45,9 @@ import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, descri
   fieldResourceRestored, observeFieldCarry, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
   type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
   type FieldResourceLoss } from './observed-field-carry.ts';
-import { assessExchange, chooseExchange, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeThreat,
-  planBoundExchange, rememberExchangeVictory, witnessedExchangeStep, type BoundExchange, type BoundExchangePlan, type ExchangePlan, type ExchangeThreat,
+import { assessExchange, chooseExchange, describeBoundExchangeReturn, describeExchangeSeriesReturn, explainBoundExchangeStep,
+  explainExchangeSeriesStep, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeArrival, observeExchangeThreat,
+  observeLocalExchangeArrival, planBoundExchange, rememberExchangeVictory, witnessedExchangeStep, type BoundExchange, type BoundExchangePlan, type ExchangePlan, type ExchangeThreat,
   type ExchangeTransfer, type ObservedExchange } from './observed-exchange.ts';
 import { bindContactPullSeries, checkContactPrediction, chooseContactExperiment, contactExperimentAt, contactPullPremise,
   contactPullReturn, observeContactExperiment, type ContactExperiment, type ContactMemory } from './contact-transfer.ts';
@@ -758,7 +759,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     const id = `exchange-access:${need.id}`;
     return { status: 'proposed', kind: publicInputExplorationId, actions, boundExchangePlan: plan,
       source: explorationKey(observation, rows), candidates: inputs.map(commandKey), needId: need.id,
-      steps: plan.steps.map(step => ({ action: step.action, expected_after: pushAccessBox(step.after.actor, roles.grid.pitch) })),
+      steps: plan.steps.map((step, index) => ({ action: step.action, expected_after: pushAccessBox(step.after.actor, roles.grid.pitch),
+        resolutionExplanation: explainBoundExchangeStep(plan, index, evidence) })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
       compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${completion}`] }],
       sicSituationCard: { strategy: goal.kind, mode: 'solving', need: label, situation: label, target, evidence },
@@ -1362,7 +1364,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       };
       const steps = series ? series.map(step => ({ action: step.command, expected_after: step.to }))
         : walk ? walk.route.map(step => ({ action: step.command, expected_after: step.to }))
-        : exchangeSeries ? exchangeSeries.steps.map(step => ({ action: { action_ref: step.command, data: {} }, expected_after: visibleCellBox(step.pose.actor) }))
+        : exchangeSeries ? exchangeSeries.steps.map((step, index) => ({ action: { action_ref: step.command, data: {} }, expected_after: visibleCellBox(step.pose.actor),
+          resolutionExplanation: explainExchangeSeriesStep(exchangeSeries, index, proof) }))
         : (pushSeries ?? pullSeries?.steps ?? contactSeries?.steps)?.map((step, index) => ({
           action: step.command, expected_after: visibleCellBox(step.after.actor),
           ...(pullSeries && selectedCoverage && local.travel ? {
@@ -1607,13 +1610,16 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       if (proposal.exchangeSeries) {
         const matched = matchesExchangeSeries(proposal.exchangeSeries, proposal.exchangeSeries.steps[index]!.pose, afterRows);
         return { matched: scored || matched, seal_prefix: scored || !matched,
-          reason: scored ? 'official_boundary' : matched ? 'exchange_step_confirmed' : 'exchange_prediction_refuted' };
+          reason: scored ? 'official_boundary' : matched ? 'exchange_step_confirmed' : 'exchange_prediction_refuted',
+          ...(!scored ? { observed: describeExchangeSeriesReturn(proposal.exchangeSeries, index, matched) } : {}) };
       }
       const boundExchange = proposal.boundExchangePlan;
       if (boundExchange) {
-        const matched = !scored && !!witnessedExchangeStep(boundExchange, index, afterRows, after.observation_ref);
+        const witnessed = scored ? undefined : witnessedExchangeStep(boundExchange, index, afterRows, after.observation_ref);
+        const matched = !!witnessed;
         return { matched: scored || matched, seal_prefix: scored || !matched,
-          reason: scored ? 'official_boundary' : matched ? 'exchange_step_confirmed' : 'exchange_prediction_refuted' };
+          reason: scored ? 'official_boundary' : matched ? 'exchange_step_confirmed' : 'exchange_prediction_refuted',
+          ...(!scored ? { observed: describeBoundExchangeReturn(boundExchange, index, witnessed) } : {}) };
       }
       const circuit = proposal.pullCircuitPlan;
       if (circuit) {
@@ -1792,6 +1798,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
             delete state.exchangeBinding;
             state.exchangeRefuted = true;
           }
+        } else if (after.levels_completed > before.levels_completed) {
+          return { events: [], ...observeExchangeArrival(boundExchange, index, frames ?? []) };
         }
         return { events: [] };
       }
@@ -1861,7 +1869,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ?? (scored ? observeRelayTrialCompletion(before, command, rows, frames ?? []) : undefined);
       const survival = !witness && !fallbackCompletion && scored ? observeSurvivalTrialCompletion(before, command.action_ref, rows, frames) : undefined;
       const relation = !witness && !survival && !fallbackCompletion && scored ? observeSharedTrialCompletion(before, command, rows, frames) : undefined;
-      const completion = witness || survival || relation ? { events: [], ...(witness ?? survival ?? relation) } : fallbackCompletion;
+      const exchangeCompletion = !witness && !survival && !relation && !fallbackCompletion && scored
+        ? observeLocalExchangeArrival(state.exchange, state.travel, rows, command, frames ?? []) : undefined;
+      const completion = witness || survival || relation || exchangeCompletion
+        ? { events: [], ...(witness ?? survival ?? relation ?? exchangeCompletion) } : fallbackCompletion;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       enterEpoch(before.level_epoch);
       let accessAnimation: ReturnType<typeof observePushAccessAnimation>;

@@ -1,4 +1,6 @@
-import type { NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { readTravelGrid, type ObservedTravel } from './observed-travel-frontier.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 
@@ -258,6 +260,24 @@ export function rememberExchangeVictory(local: ObservedExchange | undefined, tra
     ...(local.openings ? { openings: local.openings } : {}) };
 }
 
+export function observeLocalExchangeArrival(local: ObservedExchange | undefined, travel: ObservedTravel | undefined,
+  before: NativeRows, command: NativeCommand, frames: readonly NativeRows[]) {
+  const exit = local?.layout.exit, grid = travel?.grid, delta = travel?.moves[command.action_ref]?.delta;
+  if (!exit || !grid || !delta) return undefined;
+  const start = readTravelGrid(before, grid), actor = start.pieces[0];
+  if (!actor || start.pieces.length !== 1 || !start.cells.has(exit) || step(actor, delta) !== exit) return undefined;
+  const actorInk = start.cells.get(actor)?.filter(ink => ink === grid.ink).length;
+  if (!actorInk) return undefined;
+  const bounds = encloseReturnRegions(cellBox(actor, grid.pitch), [cellBox(exit, grid.pitch)]);
+  const witness = observedCompletionFrame(frames, bounds, rows => {
+    const returned = readTravelGrid(rows, grid);
+    if (returned.pieces.length !== 1 || returned.pieces[0] !== exit || returned.cells.get(exit)?.filter(ink => ink === grid.ink).length !== actorInk) return false;
+    return [...start.cells].every(([cell, pixels]) => cell === actor || cell === exit || tileId(pixels) === tileId(returned.cells.get(cell)));
+  });
+  return witness ? { resolutionCompletion: witness,
+    reviewEvidence: 'The animation shows the controlled piece leave its previous square and arrive on the marked exit.' } : undefined;
+}
+
 function adjacent(a: string, b: string, pitch: number): boolean {
   const [x, y] = point(a), [u, v] = point(b);
   return Math.abs(x - u) + Math.abs(y - v) === pitch;
@@ -439,6 +459,101 @@ function held(pose: Pose, cell: string) {
 
 function doorOpen(door: Door, pose: Pose) {
   return door.controls.every(mark => held(pose, mark)) !== !!door.bridge;
+}
+
+const cellName = (cell: string) => `the square at (${cell})`;
+const cellBox = (cell: string, pitch: number): NativeBox => {
+  const [x, y] = point(cell);
+  return [x, y, x + pitch - 1, y + pitch - 1];
+};
+
+function exchangeMovement(before: Pose, after: Pose) {
+  const footing = after.bridges?.find(cell => !before.bridges?.includes(cell));
+  const swap = before.pieces.includes(after.actor) && after.pieces.includes(before.actor);
+  const threatSwap = before.threats?.includes(after.actor) && after.threats?.includes(before.actor);
+  return { footing, swap, threatSwap };
+}
+
+function projectedExchange(before: Pose, after: Pose) {
+  const { footing, swap, threatSwap } = exchangeMovement(before, after);
+  const arrival = `Check the controlled piece on ${cellName(after.actor)}.`;
+  if (swap) return `${arrival} The movable piece should occupy ${cellName(before.actor)}, which the controlled piece leaves.`;
+  if (threatSwap) return `${arrival} The tracked hazard should occupy the previous square at (${before.actor}).`;
+  if (footing) return `${arrival} Check for a new foothold on ${cellName(footing)}.`;
+  return arrival;
+}
+
+function observedExchangeMovement(before: Pose, after: Pose) {
+  const { footing, swap, threatSwap } = exchangeMovement(before, after);
+  const arrival = before.actor === after.actor ? 'The controlled piece stayed in its position.' : `The controlled piece reached ${cellName(after.actor)}.`;
+  const transfer = swap ? ` The movable piece took its previous square at (${before.actor}).`
+    : threatSwap ? ` The tracked hazard took its previous square at (${before.actor}).` : '';
+  const support = footing ? ` A foothold appeared on ${cellName(footing)}.` : '';
+  return arrival + transfer + support;
+}
+
+export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number, evidence: string[]) {
+  const previous = plan.steps[index - 1]?.after ?? plan.pose, next = plan.steps[index]!.after;
+  const { field, pressureTarget, bridgeTarget } = plan;
+  const { swap, threatSwap, footing } = exchangeMovement(previous, next);
+  const leavesWeight = swap && Object.values(field.doors).some(door => !door.bridge && door.controls.includes(previous.actor));
+  const why = next.actor === field.exit ? 'The route reaches the previously identified exit with this move.'
+    : bridgeTarget && !previous.bridges?.includes(bridgeTarget)
+      ? `The route needs a foothold on ${cellName(bridgeTarget)}. Earlier contact showed how a closing passage can turn a movable piece into a support there.`
+      : leavesWeight ? `The exchange leaves the movable weight on the control at (${previous.actor}). The controlled piece can leave while that control stays pressed.`
+      : pressureTarget && !held(previous, pressureTarget) ? field.unresolvedControls?.includes(pressureTarget)
+        ? `The marked control at (${pressureTarget}) has an unresolved effect. This move advances toward a position where SIC can hold it and inspect the return.`
+        : `The route needs a weight on the control at (${pressureTarget}) to use the linked passage. This move is part of the route that puts a weight there.`
+        : threatSwap ? 'A measured exchange moves the hazard to the square the controlled piece leaves. The route has room for both pieces at their projected destinations.'
+          : swap ? 'The measured exchange clears the next square and places the movable piece in a position allowed by the route to the exit.'
+            : 'The measured directional move keeps the route to the exit open through the current arrangement.';
+  const opening = Object.entries(field.doors).find(([, door]) => !doorOpen(door, previous) && doorOpen(door, next));
+  const closing = Object.entries(field.doors).find(([, door]) => doorOpen(door, previous) && !doorOpen(door, next));
+  const door = opening ? ` Check whether the passage at (${opening[0]}) opens.`
+    : closing ? ` Check whether the passage at (${closing[0]}) closes.` : '';
+  const support = footing && (swap || threatSwap) ? ` Check for a new foothold on ${cellName(footing)}.` : '';
+  return { why, expected: `${projectedExchange(previous, next)}${door}${support}`, evidence };
+}
+
+export function describeBoundExchangeReturn(plan: BoundExchangePlan, index: number, witnessed: BoundExchange | undefined) {
+  if (!witnessed) return 'The visible positions or passage states differ from the projected exchange. SIC stops the route.';
+  const before = plan.steps[index - 1]?.after ?? plan.pose, after = witnessed.pose;
+  const motion = observedExchangeMovement(before, after);
+  const doors = Object.entries(witnessed.field.doors).flatMap(([cell, door]) => {
+    const was = plan.field.doors[cell];
+    if (!was || held(after, cell)) return [];
+    if (doorOpen(was, before) !== doorOpen(door, after)) return [`The passage at (${cell}) ${doorOpen(door, after) ? 'opened' : 'closed'}.`];
+    const pressed = door.controls.filter(control => held(after, control)).length;
+    if (door.bridge || doorOpen(door, after) || pressed === was.controls.filter(control => held(before, control)).length) return [];
+    return [`${pressed} of the ${door.controls.length} linked controls are held. The passage at (${cell}) stayed closed.`];
+  });
+  const discovered = plan.revealControl && index === plan.steps.length - 1
+    ? 'Holding the control revealed enough of the mechanism to bind it to the changed passage.' : '';
+  return [motion, ...doors, discovered].filter(Boolean).join(' ');
+}
+
+export function explainExchangeSeriesStep(series: ExchangeSeries, index: number, evidence: string[]) {
+  const before = series.steps[index - 1]?.pose ?? series.start, next = series.steps[index]!.pose;
+  const { swap } = exchangeMovement(before, next);
+  return { why: swap ? 'The previous tests measured that the two pieces take each other’s positions. This exchange advances the selected route.'
+    : 'This measured direction reaches the next position on the selected route while keeping the other pieces in place.',
+  expected: projectedExchange(before, next), evidence };
+}
+
+export function describeExchangeSeriesReturn(series: ExchangeSeries, index: number, matched: boolean) {
+  if (!matched) return 'The observed arrangement differs from the projected positions or terrain. SIC stops the route.';
+  return observedExchangeMovement(series.steps[index - 1]?.pose ?? series.start, series.steps[index]!.pose);
+}
+
+export function observeExchangeArrival(plan: BoundExchangePlan, index: number, frames: readonly NativeRows[]) {
+  const previous = plan.steps[index - 1]?.after ?? plan.pose, next = plan.steps[index]!.after;
+  if (next.actor !== plan.field.exit || previous.actor === next.actor) return undefined;
+  const pitch = plan.roles.grid.pitch;
+  const relevant = Object.entries(plan.field.doors).flatMap(([cell, door]) => cell === previous.actor ? [cell, ...door.controls] : []);
+  const bounds = encloseReturnRegions(cellBox(next.actor, pitch), [previous.actor, ...relevant].map(cell => cellBox(cell, pitch)));
+  const proof = observedCompletionFrame(frames, bounds, rows => matchesBoundExchange(plan.roles, plan.field, next, rows));
+  return proof ? { resolutionCompletion: proof,
+    reviewEvidence: 'The winning animation shows the controlled piece at the previously identified exit after the last move.' } : undefined;
 }
 
 /** Reuse only the witnessed transport: one weight leaves a closing device
