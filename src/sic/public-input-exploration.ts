@@ -72,7 +72,9 @@ import { canReachPanelMarker, confirmsPanelTranslation, containsBox, learnPanelD
   type PanelTerrain, type PanelTerrainStep, type PanelWalker, type TerrainProjection } from './panel-context-probe.ts';
 import { sameLandingPixels } from './plan-step.ts';
 import { measureReturningAnimation } from './observed-animation.ts';
-import { observeFinalInputReaction } from './completion-evidence.ts';
+import { observeFinalInputReaction, observedCompletionFrame } from './completion-evidence.ts';
+import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool, measurePanelTransport, panelToolTranslation,
   panelTransportPose, unchangedPanelTransport } from './panel-mechanism-probe.ts';
 import { comparePanelSupportAccess } from './panel-access-comparison.ts';
@@ -313,6 +315,30 @@ export function currentControlledMotion(state: NativeRecord, observation: Native
 
 function panelPosition([left, top, right, bottom]: NativeBox) {
   return `board position (${Math.round((left + right) / 2)}, ${Math.round((top + bottom) / 2)})`;
+}
+
+function observeWinningPanelWalk(proposal: Proposal, walker: PanelWalker, index: number, before: NativeObservation,
+  after: NativeObservation, first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
+  const walk = proposal.panelApproach ?? proposal.panelContact;
+  const step = walk?.route[index];
+  if (!proposal.panel || !walk || !step) return undefined;
+  const field = walk.field ?? walker.field ?? proposal.panel.area;
+  const model = { ...walker, field };
+  const origin = panelActor(model, first, field);
+  if (!origin || !sameBox(origin, step.from)) return undefined;
+  const active = completionAnimationOnOldBoard(before, after, first, second, frames);
+  const completion = observedCompletionFrame(active, encloseReturnRegions(step.from, [step.to]), frame => {
+    const landed = panelActor(model, frame, field);
+    return !!landed && sameBox(landed, step.to) && confirmsPanelTranslation(model, first, frame, step.from, step.to);
+  });
+  const target = proposal.panelApproach?.target.marker ?? proposal.panelContact!.target.box;
+  const arriving = sameBox(step.to, target);
+  const destination = panelPosition(step.to);
+  if (completion) return { events: [], resolutionCompletion: { ...completion, effectOnly: true as const },
+    reviewEvidence: `The animation shows the piece reaching ${destination}${arriving ? ', the planned contact square' : ' on the measured approach'}. The exact winning condition remains open.` };
+  return { events: [], reviewEvidence: arriving
+    ? `The last move was expected to reach the contact square at ${destination}. The board transition leaves the contact unverified.`
+    : `The level advanced during an approach to ${panelPosition(target)}. The predicted next position was ${destination}, which remains unverified in the return.` };
 }
 
 function changedWithin(before: NativeRows, after: NativeRows, [l, t, r, b]: NativeBox) {
@@ -1972,7 +1998,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const coverageCompletion = proposal.checkCoverageExit && scored
         ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
       const carryCompletion = carry && scored ? observeFieldCarryCompletion(carry, index, rows, frames ?? []) : undefined;
-      const fallbackCompletion = proposal.fallbackProjection && scored ? observeFallbackCompletion(proposal.fallbackProjection, rows, frames ?? []) : undefined;
+      const fallbackCompletion = proposal.fallbackProjection && scored
+        ? observeFallbackCompletion(proposal.fallbackProjection, before, after, rows, afterRows, frames ?? []) : undefined;
       const witness = accessCompletion ?? coverageCompletion ?? carryCompletion
         ?? (scored ? observeRelayTrialCompletion(before, command, rows, frames ?? []) : undefined);
       const survival = !witness && !fallbackCompletion && scored ? observeSurvivalTrialCompletion(before, command.action_ref, rows, frames) : undefined;
@@ -1983,9 +2010,13 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const receiver = !earlierCompletion && !fallbackCompletion && fallback && scored && command.action_ref === 'ACTION5'
         && before.available_action_refs.includes('ACTION6') && frames.length >= 3 ? configuredScene(rows) : null;
       const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames) : undefined);
-      const reaction = !evidence && !fallbackCompletion && scored
+      const walked = !evidence && !fallbackCompletion && scored && state.panelWalker
+        ? observeWinningPanelWalk(proposal, state.panelWalker, index, before, after, rows, afterRows, frames) : undefined;
+      const reaction = !evidence && !fallbackCompletion && !walked?.resolutionCompletion && scored
         ? observeFinalInputReaction(rows, frames, { clicked: proposal.selectedBox, command, palette: before.palette }) : undefined;
-      const completion = evidence ? { events: [], ...evidence } : fallbackCompletion ?? (reaction ? { events: [], ...reaction } : undefined);
+      const completion = evidence ? { events: [], ...evidence } : fallbackCompletion ?? (reaction ? {
+        events: [], ...reaction, reviewEvidence: [walked?.reviewEvidence, reaction.reviewEvidence].filter(Boolean).join(' '),
+      } : walked);
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       enterEpoch(before.level_epoch);
       let accessAnimation: ReturnType<typeof observePushAccessAnimation>;

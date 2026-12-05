@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { NativeV6Runtime } from '../src/logos-engine/v6-native-runtime.ts';
 import { measureNativeObservation, ObservedInputDomain, rowsDigest } from '../src/logos-engine/v6-native-observer.ts';
-import type { NativeCommand, NativeFamily, NativePoint } from '../src/logos-engine/v6-native-types.ts';
+import type { NativeCommand, NativeFamily, NativePoint, NativeRecordResult } from '../src/logos-engine/v6-native-types.ts';
 import type { GameObservation } from '../src/runtime/browser-games.ts';
 import { toV6PublicObservation, type V6Ticket } from '../src/runtime/v6-agent-protocol.ts';
 import { V6AgentService } from '../src/runtime/v6-agent-service.ts';
@@ -134,11 +134,15 @@ async function acquiredPanel(varied = false, uncertain?: Uncertain, knownMechani
   let sequence = 0, result = await service.handle({ type: 'init', sessionId, sequence,
     observation: toV6PublicObservation(room.packet()), budgets: { targetLevels: 1, levelActionCaps: [40] } });
   const issued: V6Ticket[] = [], outcomes: Record<string, unknown>[] = [], seals: Record<string, unknown>[] = [];
-  async function advance(contradiction = false, resume = true) {
+  async function advance(contradiction = false, resume = true, finishDuringWalk = false) {
     assert.ok(result.ticket, JSON.stringify({ reason: result.snapshot.reason, actions: result.snapshot.actions }));
     const ticket = result.ticket; issued.push(ticket); room.act(ticket, contradiction);
+    const settled = room.packet();
+    const cleared = finishDuringWalk ? settled.frame.map(row => row.map(() => 0)) : undefined;
+    const observation: GameObservation = cleared ? { ...settled, frame: cleared, frames: [settled.frame, cleared],
+      state: 'WIN', levelsCompleted: 1 } : settled;
     result = await service.handle({ type: 'advance', sessionId, sequence: ++sequence, ticketId: ticket.id, executionMs: 1,
-      observation: toV6PublicObservation(room.packet(), sequence) });
+      observation: toV6PublicObservation(observation, sequence) });
     const trace = result.snapshot.trace as Record<string, unknown>[];
     const outcome = trace.findLast(event => event.kind === 'actual_outcome');
     if (outcome) outcomes.push(outcome);
@@ -192,6 +196,26 @@ for (const varied of [false, true]) test('native panel interaction reuses foreig
 });
 
 function sessionScope(ref: string) { return ref.split(':epoch:')[0]! + ':epoch:'; }
+
+test('a boundary during a measured approach can preserve the arrival without declaring the winning condition', async () => {
+  const run = await acquiredPanel();
+  try {
+    assert.ok(run.result.snapshot.proposal?.panelApproach);
+    const record = run.family.record.bind(run.family);
+    const recorded: NativeRecordResult[] = [];
+    run.family.record = async (...args) => {
+      const receipt = await record(...args);
+      if (receipt) recorded.push(receipt);
+      return receipt;
+    };
+    const reply = await run.advance(false, false, true);
+    assert.equal(reply.snapshot.levelsCompleted, 1);
+    const observation = recorded.at(-1);
+    assert.match(observation?.reviewEvidence ?? '', /piece reaching .* on the measured approach.*winning condition remains open/);
+    assert.equal(observation?.resolutionCompletion?.frameIndex, 0);
+    assert.equal(observation?.resolutionCompletion?.effectOnly, true);
+  } finally { run.runtime.close('test_complete'); }
+});
 
 for (const uncertain of ['missing_actor', 'ambiguous_actor', 'missing_control'] as const) test('native acquired panel priority refuses ' + uncertain, async () => {
   const run = await acquiredPanel(false, uncertain);
