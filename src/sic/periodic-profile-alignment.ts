@@ -276,7 +276,8 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
           observed = movement.map((effect, index) => `Pattern ${index + 1} ${effect}.`).join(' ') + ' ' + readings;
         } else observed = readings;
       }
-      return { matched, seal_prefix: true, observed, reason: matched ? 'relative_profile_shift_verified' : 'profile_prediction_contradicted' };
+      return { matched, seal_prefix: true, ...(observed ? { observed } : {}),
+        reason: matched ? 'relative_profile_shift_verified' : 'profile_prediction_contradicted' };
     },
     record(before, after, _action, _first, second, proposal, _index, frames = []) {
       const state = proposal.local;
