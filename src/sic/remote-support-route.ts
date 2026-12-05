@@ -89,11 +89,13 @@ function explainRouteStep(local: State, move: Move, stepsLeft: number, acquisiti
   };
   if (move.control !== null) {
     const edits = effects[move.control];
+    const matchingRegion = local.scene.supports.includes(local.scene.controls[move.control]!.color);
     return edits?.length ? {
       why: `The route needs a different support layout. An earlier test linked this control to ${pixelCount(edits.length)} of the passage, and the active piece can stay on its current cell.`,
       expected: 'The measured part of the passage should switch layout while the two pieces stay in place.',
     } : {
-      why: 'This control shares a color with a passage region and its effect is still unknown. The active piece is on a different kind of support during the test.',
+      why: matchingRegion ? 'This control shares a color with a passage region and its effect is still unknown. The active piece is on a different kind of support during the test.'
+        : 'Contact with a marker revealed this control. Its effect on the passage can be tested while the active piece stays on a different kind of support.',
       expected: 'Check whether a distant part of the passage changes while the two pieces stay in place.',
     };
   }
