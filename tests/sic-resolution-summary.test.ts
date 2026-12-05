@@ -118,3 +118,26 @@ test('retain the winning test and its measurement alongside official progression
   assert.equal(winner?.completed, true);
   assert.match(winner?.result ?? '', /marked region filled.*another completed level/);
 });
+
+test('a finding must belong to the exact action return before it can explain what was learned', () => {
+  const observation_ref = 'trial:epoch:2:revision:4:frame:board';
+  const family = 'prepared_test';
+  const correct = { kind: 'sic_resolution_finding', observation_ref, family, index: 0,
+    verdict: 'refuted', observed: 'The mark stayed on the first piece.' };
+  const native = readNativeResolution({ sessionId: 'trial', sequence: 3, level: 2,
+    lastDecision: family, proposal: null, phase: 'acquired',
+    trace: [
+      { kind: 'actual_outcome', observation_ref, family, index: 0, matched: null, reason: 'measure_effect' },
+      correct, { ...correct, index: 1, verdict: 'supported' }, { ...correct, family: 'other_test', verdict: 'supported' },
+      { ...correct, observation_ref: 'trial:epoch:2:revision:3:frame:older', verdict: 'supported' },
+    ] });
+  assert.equal(native?.outcome?.experimentVerdict, 'refuted');
+  assert.equal(native?.outcome?.observed, correct.observed);
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 2, sequence: 3, command: 6, completed: false });
+  history.capture({ ...receipt(3, 2, 'measure_effect'), nativeCheck: native?.outcome ?? undefined }, null);
+  const [level] = history.within('trial');
+  assert.equal(level?.checks, 1);
+  assert.equal(level?.contradictions, 1);
+  assert.equal(level?.timeline[0]?.result, correct.observed);
+});

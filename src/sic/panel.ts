@@ -2505,6 +2505,21 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   controls.className = 'sic-resolution-controls';
   controls.append(label, viewLabel);
   host.append(controls, content);
+  const pageSize = 40;
+  const openAction = (number: number, levelNumber: number) => {
+    const target = levels.find(entry => entry.level === levelNumber);
+    const index = target?.timeline.findIndex(item => item.action === number) ?? -1;
+    if (index < 0) return;
+    host.dataset.reviewLevel = select.value = String(levelNumber);
+    host.dataset.summaryView = view.value = 'full';
+    host.dataset.summaryPage = String(Math.floor(index / pageSize));
+    render();
+    const row = content.querySelector<HTMLElement>('[data-sic-resolution-action="' + number + '"]');
+    if (row) {
+      row.tabIndex = -1;
+      row.focus();
+    }
+  };
   const showField = (row: HTMLElement, caption: string, value: string) => {
     const line = document.createElement('p'), name = document.createElement('span');
     name.className = 'sic-resolution-field';
@@ -2523,7 +2538,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : level.stop ? 'Stopped' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
     list.className = 'sic-discovery-list sic-resolution-actions';
     content.replaceChildren(title, paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
-    if (review?.hypothesis) showField(content, 'Goal hypothesis', nativeLabel(review.hypothesis.label));
+    if (review?.hypothesis) showField(content, 'Goal supported by the return', nativeLabel(review.hypothesis.label));
     if (level.stop) showField(content, 'Why the run stopped', level.stop);
     if (level.contradictions) content.append(paragraph(`${level.contradictions} prediction${level.contradictions === 1 ? ' was' : 's were'} contradicted. Each is shown below at the point it happened.`));
     const full = view.value === 'full';
@@ -2532,7 +2547,6 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       const shown = steps.reduce((sum, phase) => sum + phase.count, 0);
       content.append(paragraph(`${shown} of ${level.actions} commands shown. The full timeline includes each command.`));
     }
-    const pageSize = 40;
     const pages = full ? Math.ceil(steps.length / pageSize) : 1;
     const page = Math.max(0, Math.min(pages - 1, Number(host.dataset.summaryPage) || 0));
     const displayed = full ? steps.slice(page * pageSize, (page + 1) * pageSize) : steps;
@@ -2559,17 +2573,50 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
       showField(row, 'Observed', phase.result);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
-      else if (phase.check?.matched === false) row.dataset.sicResolutionStatus = 'contradicted';
+      else if (phase.check?.matched === false || phase.check?.experimentVerdict === 'refuted') row.dataset.sicResolutionStatus = 'contradicted';
       const verdict = phase.completed ? 'Game confirmed level completion.'
         : phase.returnedToStart ? 'The attempted route returned to the start.'
+        : phase.check?.experimentVerdict === 'supported' ? 'This test supports the proposed effect here.'
+        : phase.check?.experimentVerdict === 'refuted' ? 'This test went against the proposed effect.'
+        : phase.check?.experimentVerdict === 'undecided' ? 'This test left the proposed effect open.'
+        : phase.measurement && phase.check?.matched !== false && phase.check ? 'This action measured a response.'
         : phase.check?.matched === true ? 'The prediction matched.'
+
         : phase.check?.matched === false ? 'The prediction was contradicted.'
         : phase.check ? 'The check left an open question.' : null;
       if (verdict && phase.count === 1) showField(row, 'Verdict', verdict);
       if (phase.recovery) showField(row, 'Recovery', phase.recovery);
+      if (phase.returnedToStart || phase.check?.matched === false || phase.check?.experimentVerdict === 'refuted' || phase.recovery) {
+        const next = level.timeline.find(item => item.action > phase.latest);
+        if (next) {
+          const nextDecision = document.createElement('button');
+          nextDecision.type = 'button';
+          nextDecision.className = 'sic-resolution-evidence-link';
+          nextDecision.textContent = 'See what SIC tried next';
+          nextDecision.addEventListener('click', () => openAction(next.action, level.level));
+          const line = document.createElement('p');
+          line.append(nextDecision);
+          row.append(line);
+        }
+      }
       if (phase.evidence?.length) {
-        const refs = phase.evidence.map(ref => ref.level === level.level ? `Action ${ref.action}` : `Level ${ref.level}, action ${ref.action}`);
-        showField(row, 'Earlier observations cited', refs.join(' · '));
+        const line = document.createElement('p'), caption = document.createElement('span');
+        caption.className = 'sic-resolution-field';
+        caption.textContent = 'Earlier observations cited';
+        line.append(caption, ' ');
+        phase.evidence.forEach((ref, index) => {
+          if (index) line.append(' · ');
+          const label = ref.level === level.level ? 'Action ' + ref.action : 'Level ' + ref.level + ', action ' + ref.action;
+          if (levels.some(item => item.level === ref.level && item.timeline.some(step => step.action === ref.action))) {
+            const link = document.createElement('button');
+            link.type = 'button';
+            link.className = 'sic-resolution-evidence-link';
+            link.textContent = label;
+            link.addEventListener('click', () => openAction(ref.action, ref.level));
+            line.append(link);
+          } else line.append(label);
+        });
+        row.append(line);
       }
       if (phase.contactFindings?.length) {
         const contact = document.createElement('details'), caption = document.createElement('summary');

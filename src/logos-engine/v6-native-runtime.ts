@@ -1792,6 +1792,8 @@ export class NativeV6Runtime implements NativeV6Backend {
       // immediately: this collection was read only for its cumulative count.
       freeze(structuredClone(record));
       if (selectedFamily.id === preparedEffectsId && record?.events.length) this.note(record.events[0] as R);
+      if (record?.resolutionFinding) this.note({ kind: 'sic_resolution_finding', family: prefix.family.id,
+        observation_ref: transition.after.observation_ref, index: transition.index, ...record.resolutionFinding });
       if (prefix.sicPlan?.authority === 'sicOnly' && typeof record?.reviewEvidence === 'string') {
         recordedEffects.set(transition.after.observation_ref, record.reviewEvidence);
       }

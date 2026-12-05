@@ -38,6 +38,56 @@ type Choice = { stage: 'probe' | 'move' | 'select' | 'jump'; command: NativeComm
   carried?: boolean; dock?: boolean; peerTrial?: boolean; reframes?: true };
 type Proposal = NativeProposal & { local: State; choice: Choice; current: Packed; needId: string; directionalSeries?: Choice[] };
 const same = (first: unknown, second: unknown) => JSON.stringify(first) === JSON.stringify(second);
+function describeCarrierChoice(choice: Choice, purpose: Segment['purpose']) {
+  if (choice.stage === 'probe') return {
+    mode: 'measurement',
+    why: 'The visible rail gives the platform a possible path. SIC still needs to learn which way this command moves it.',
+    expected: 'Compare the platform’s position before and after the command.',
+  };
+  if (choice.reframes) return {
+    why: 'Part of the planned jump is outside the current view. SIC needs to see both ends to check the landing.',
+    expected: 'Check whether both the starting square and the landing square come into view.',
+  };
+  if (choice.stage === 'move') return {
+    why: purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
+      : purpose === 'reveal' ? 'Some of the board is still out of view. The moving platform offers a way to see more.'
+        : 'Moving the platform can put a piece or landing within reach of a jump.',
+    expected: 'The platform should move along its rail. Check which pieces remain on it and whether the view exposes new pieces.',
+  };
+  if (choice.stage === 'select') return {
+    why: 'The next planned jump starts with this piece. SIC needs to check that it is selected before trying the jump.',
+    expected: 'Look for a selection change at the start of the planned jump.',
+  };
+  return {
+    why: choice.peerTrial ? 'Two matching pieces are in position. This jump can test whether they both stay in play.'
+      : choice.dock ? 'The platform and the fixed landing are aligned across the gap. Try the jump while that landing is reachable.'
+        : 'The planned landing is reachable from the selected piece. This jump tests what happens to the piece in between.',
+    expected: choice.intermediate ? 'Compare the landing with the forecast and check whether the piece in between stayed in play.'
+      : 'Look for the jumping piece on the new square and check what remains along the route.',
+  };
+}
+
+function describeCarrierReturn(before: Packed, after: Packed, choice: Choice): string | undefined {
+  if (choice.stage === 'select') return undefined;
+  if (choice.stage === 'move' || choice.stage === 'probe') {
+    if (before[1].length !== 1 || after[1].length !== 1) {
+      if (before[1].length === 0 || after[1].length === 0) return undefined;
+      return same(before[1],after[1]) ? 'The visible platforms stayed in the same positions.'
+        : 'The arrangement of visible platforms changed.';
+    }
+    const [x,y] = before[1][0]!, [u,v] = after[1][0]!;
+    if (x === u && y === v) return 'The platform stayed on the same square.';
+    const direction = x === u ? (v > y ? 'down' : 'up') : y === v ? (u > x ? 'right' : 'left') : null;
+    const steps = Math.abs(u-x) + Math.abs(v-y);
+    return direction ? 'The platform moved ' + steps + (steps === 1 ? ' square ' : ' squares ') + direction + '.'
+      : 'The platform changed position.';
+  }
+  const reduced = before[0].length - after[0].length;
+  if (reduced > 0) return reduced === 1 ? 'One fewer piece was visible after the jump.'
+    : reduced + ' fewer pieces were visible after the jump.';
+  return reduced === 0 ? 'The number of visible pieces stayed the same.' : undefined;
+}
+
 const packed = (scene: ReductionScene) => packReductionState(reductionState(scene));
 const scopeAttempt = (input: string, current: Packed) => JSON.stringify([input, current]);
 
@@ -392,7 +442,8 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         ...(actions.length > 1 ? { directionalSeries } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((item, i) => ({ action: item, ...(locus ? { point_binding: locus } : {}),
-          expected_after: directionalSeries[i]?.effect ?? choice.effect })),
+          expected_after: directionalSeries[i]?.effect ?? choice.effect,
+          resolutionExplanation: describeCarrierChoice(directionalSeries[i] ?? choice, segment.purpose) })),
         sicSituationCard: { strategy, need: 'Bring the separated pieces into one reachable group',
           situation, mode: choice.stage === 'probe' || choice.peerTrial || surveyIngress || segment.purpose === 'reveal' ? 'exploration' : 'solving', evidence, agenda: [],
           carrier: boxFor(model, focusedCarrier, view?.offset), source: choice.source && boxFor(model, choice.source, view?.offset),
@@ -437,7 +488,8 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
       const next = packed(reductionScan(second, model));
       const matched = before.level_epoch === after.level_epoch && (choice.stage === 'probe' ? null
         : same(next, choice.effect) && (choice.stage !== 'select' || visibleSelection(model, choice.addressed!, first, second)));
-      return { matched, seal_prefix: true, reason: matched === null ? 'measure_carrier_direction'
+      const observed = describeCarrierReturn(proposal.current, next, choice);
+      return { matched, seal_prefix: true, ...(observed ? { observed } : {}), reason: matched === null ? 'measure_carrier_direction'
         : matched ? 'carrier_and_population_projection_confirmed' : 'carrier_or_population_projection_refuted' };
     },
     async record(before, after, action, first, second, proposal, index) {
