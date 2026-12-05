@@ -99,7 +99,7 @@ export function planTemporalCavity(rows: NativeRows, actor: NativeBox, floor: nu
     [{ position, first: null, tick: 0 }];
   const visited = new Set<string>();
   for (const node of candidate) {
-    if (node.first && supportSame(node.position, goal)) return node.first;
+    if (node.first && supportSame(node.position, goal)) return { ...node.first, target: target.opening, distance: node.tick };
     if (forecasts.some(branch => node.tick >= branch.length)) continue;
     if (forecasts.some(branch => branch[node.tick]!.has(node.position.join(',')))) continue;
     const rivals = forecasts.map(branch => cells.map(cell => branch[node.tick]!.has([cell.x, cell.y].join(','))
