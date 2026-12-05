@@ -1,7 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -332,6 +332,21 @@ function exitEvidence(proposal: Proposal, index: number, first: NativeRows, fram
   });
   if (witness) return { events: [], resolutionCompletion: witness,
     reviewEvidence: 'The winning animation shows the moving piece at the previously marked exit.' };
+  const source = cropReturn(first, actor.bbox, 1).flat();
+  const marked = cropReturn(first, goal.bbox, 1).flat();
+  const color = actor.color, total = source.filter(ink => ink === color).length;
+  let matching = 0;
+  const partial = source.length === marked.length && observedCompletionFrame(frames, bounds, frame => {
+    const arrived = cropReturn(frame, goal.bbox, 1).flat();
+    if (arrived.some((ink, i) => ink !== source[i] && ink !== marked[i])) return false;
+    const newInk = arrived.some((ink, i) => ink === color && source[i] === color && marked[i] !== color);
+    if (!newInk || cropReturn(frame, actor.bbox, 1).flat().every((ink, i) => ink === source[i])) return false;
+    matching = arrived.filter((ink, i) => ink === color && source[i] === color).length;
+    return matching > total / 2;
+  });
+  if (partial && partial.frameIndex !== null) return { events: [],
+    resolutionAnimation: { frameIndex: partial.frameIndex, bounds },
+    reviewEvidence: `The starting pattern changed. At the exit, ${matching} of the piece’s ${total} colored pixels match the projected landing. The unmatched positions keep the exit’s earlier appearance.` };
   if (goal.color === memory.highlight) return { events: [], resolutionCompletion: { frameIndex: null, bounds },
     reviewEvidence: 'The board at submission shows the marked exit available as a highlighted jump. The arrival itself remains unverified in the animation.' };
   return undefined;
