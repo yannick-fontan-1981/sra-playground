@@ -9,7 +9,11 @@ export type PatternStep = {
   piece: PatternPiece; move: { command: string; step: NativePoint; length: number }; goal: NativePoint;
   intent: 'align' | 'park' | 'uncover' | 'clear'; covered?: PatternPiece;
 };
+export type PatternMove = Pick<PatternStep, 'piece' | 'move' | 'goal'>;
 type FindRoute = (piece: PatternPiece, goal: NativePoint, occupied: Set<string>, cover?: boolean) => PatternStep['move'] | null;
+
+export const comparePatternMoves = (a: PatternMove, b: PatternMove) =>
+  Number(b.piece.selected) - Number(a.piece.selected) || a.move.length - b.move.length;
 
 const patternKey = ([column, row]: NativePoint) => `${column},${row}`;
 const gap = ([l, t, r, b]: NativeBox, [x, y, u, v]: NativeBox) => Math.max(0, l - u, x - r, t - v, y - b);
@@ -87,7 +91,7 @@ function matchPieces(pieces: PatternPiece[], goals: PatternExample[]) {
 }
 
 export function chooseStackStep(grid: PatternGrid, pieces: PatternPiece[], goals: PatternExample[], piles: PatternPiles,
-  route: FindRoute): PatternStep | null {
+  route: FindRoute, reportAlternative?: (alternative: PatternMove | undefined) => void): PatternStep | null {
   const { assigned, missing } = matchPieces(pieces, goals);
   const bySite = new Map(pieces.map(piece => [patternKey(piece.cell), piece])), occupied = new Set(bySite.keys());
   const targetSites = new Set(goals.map(goal => patternKey(goal.cell)));
@@ -99,8 +103,11 @@ export function chooseStackStep(grid: PatternGrid, pieces: PatternPiece[], goals
     const covered = canCover ? bySite.get(patternKey(move.step)) : undefined;
     return [{ piece, move, goal, intent, ...(covered ? { covered } : {}) }];
   };
-  const pick = (steps: PatternStep[]) => steps.sort((a, b) => Number(b.piece.selected) - Number(a.piece.selected)
-    || a.move.length - b.move.length)[0] ?? null;
+  const pick = (steps: PatternStep[]) => {
+    const [chosen, alternative] = steps.sort(comparePatternMoves);
+    if (chosen) reportAlternative?.(alternative);
+    return chosen ?? null;
+  };
   if (missing.length) {
     const buried = pieces.filter(piece => piles[patternKey(piece.cell)]?.colors.slice(1)
       .some(color => missing.some(goal => goal.color === color)));
