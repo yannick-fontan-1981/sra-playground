@@ -1,10 +1,13 @@
 import { matchCoupledPair, measureCoupledPairs, type CoupledPair, type CoupledPairBox, type CoupledPairDelta } from '../logos-engine/v6-coupled-pair-observation.ts';
 import { jointCoupledPairRoute, type CoupledPairRoute } from '../logos-engine/v6-coupled-pair-route.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { supportParts } from '../logos-engine/v6-support-measurements.ts';
 import { auxiliarySubjects, measureAuxiliaryRoute, verifyAuxiliaryStep, type AuxiliaryRoute } from './auxiliary-coupled-route.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { firstSceneChange } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { confirmedPressureControl, measurePressureField, planPressureRoute, pressureCellBox, pressureOpen,
@@ -70,6 +73,36 @@ function describeCoupledProbe(rows: NativeRows, previous: CoupledPair): string {
   return match.deltas.map(([dy, dx], index) => dx || dy
     ? `Piece ${index + 1} moved (Δx ${dx}, Δy ${dy} pixels).`
     : `Piece ${index + 1} stayed in place.`).join(' ');
+}
+
+function observeCoupledContact(before: NativeRows, frames: readonly NativeRows[], pair: CoupledPair) {
+  const { value, size } = pair;
+  if (!pairVisible(before, value, pair.boxes)) return undefined;
+  const boundary = firstSceneChange(before, frames);
+  const active = boundary < 0 ? frames : frames.slice(0, boundary);
+  let previous = before;
+  for (const [frameIndex, frame] of active.entries()) {
+    const separate = measureCoupledPairs(previous).find(p => p.size === size && p.value === value);
+    previous = frame;
+    if (!separate) continue;
+    const contacts = supportParts(frame).flatMap(part => {
+      const { left, top, width, height } = part.bbox;
+      if (part.value !== value || part.area !== 2 * size * size) return [];
+      const horizontal = height === size && width === 2 * size;
+      if (!horizontal && !(width === size && height === 2 * size)) return [];
+      const [otherX, otherY]: readonly [number, number] = horizontal ? [left + size, top] : [left, top + size];
+      const box = (x: number, y: number): CoupledPairBox => [y, x, y + size - 1, x + size - 1];
+      const next = { ...pair, boxes: [box(left, top), box(otherX, otherY)] };
+      const change = matchCoupledPair(separate, next);
+      return change?.deltas.some(([dy, dx]) => dx || dy) ? [part.bbox] : [];
+    });
+    if (contacts.length !== 1) continue;
+    const contact = contacts[0]!;
+    const bounds = encloseReturnRegions([contact.left, contact.top, contact.right, contact.bottom], pair.boxes.map(displayBox));
+    return { resolutionCompletion: { frameIndex, bounds },
+      reviewEvidence: 'The animation shows the two matching pieces meet edge to edge and form one visible shape.' };
+  }
+  return undefined;
 }
 
 function routeFromSamples(state: State, rows: NativeRows, available: readonly string[], remaining: number): CoupledPairRoute | null {
@@ -442,7 +475,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         reason: matched === true ? 'observed_joint_displacement' : 'compare_both_piece_returns',
         ...(!expected ? { observed: describeCoupledProbe(second, { ...proposal.local.pair, boxes }) } : {}) };
     },
-    record(before, after, command, first, second, proposal, index) {
+    record(before, after, command, first, second, proposal, index, frames) {
       if (isPressure(proposal)) {
         const local = index > 0 && pressure?.epoch === before.level_epoch ? pressure : proposal.pressure;
         if (after.levels_completed > before.levels_completed) return { events: [],
@@ -478,7 +511,10 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
             leftFirst: initialLeftFirst, controls: field.controls, evidence: [...evidence.slice(-7), after.observation_ref] };
         }
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const contact = !proposal.auxiliary && after.levels_completed > before.levels_completed
+        ? observeCoupledContact(first, frames, proposal.local.pair) : undefined;
+      const receipt = { events: [], ...contact };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return receipt;
       if (proposal.auxiliary) {
         const local = proposal.auxiliary, verified = verifyAuxiliaryStep(local, first, second);
         const step = local.steps[0]!;
@@ -500,7 +536,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         evidence: [...local.evidence.slice(-7), after.observation_ref], stopped: route ? !projected : !match,
         remainingRoute: projected && route && route.actions.length > index + 1
           ? { actions: route.actions.slice(index + 1), expected: route.expected.slice(index + 1) } : null };
-      return { events: [] };
+      return receipt;
     },
     state: () => ({ state, auxiliary, auxiliaryTransfer, ...(pressure ? { pressure } : {}), ...(pressureStop ? { pressureStop } : {}) }),
     restore(value: NativeRecord) {

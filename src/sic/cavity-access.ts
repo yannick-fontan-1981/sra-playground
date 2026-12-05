@@ -1,6 +1,8 @@
 import { measureOpenCavityStopGeometry, rectangularOpenComplements } from '../logos-engine/v6-cavity-measurements.ts';
 import { supportParts, supportResidualCorrespondences } from '../logos-engine/v6-support-measurements.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { acquireTemporalOpening, intersectsBox, movingOpeningMask, planTemporalCavity } from './temporal-cavity.ts';
@@ -37,9 +39,10 @@ type State = { epoch: number; body: readonly [number, number, number] | null; fl
   directions: Record<string, Displacement>; recent: Displacement | null; tried: string[]; packet: readonly NativeRows[]; stop: Stop | null;
   motion: ReturnType<typeof acquireTemporalOpening>; motionEvidence: readonly string[]; transitions: ObservedCommandGraph;
   interiors?: NativeBox[]; seams?: SlideBoundary[]; slotBody?: true; rejectedSlotContact?: true;
+  rejectedSlotContactRef?: string;
   slots: readonly NativeBox[]; slotEvidence: string | null; slotChecks?: number;
   lastSlotReturn?: string; lastRepeatedSlotReturn?: string };
-type Proposal = NativeProposal & { key: string; needId: string; expectedStop?: NativePoint; expectedFrame?: string;
+type Proposal = NativeProposal & { key: string; needId: string; expectedStop?: NativePoint; expectedFrame?: string; reviewOpenings?: readonly NativeBox[];
   slots?: readonly NativeBox[]; comparesSlot?: true; joint?: { local: JointSlide; step: JointSlideStep } };
 const empty: State = { epoch: 0, body: null, floor: null, directions: {}, recent: null, tried: [], packet: [], stop: null,
   motion: null, motionEvidence: [], transitions: {}, slots: [], slotEvidence: null };
@@ -103,6 +106,140 @@ function measureAccess(state: State, observation: NativeObservation, rows: Nativ
     canonical_screen_wrap_facts: state.seams ?? [], latest_ordered_action_frames: state.packet.map(frame => ({ rows: frame })),
     route_generation_policy: { open_cavity_action_order: options, open_cavity_search_state_bound: 256 },
   });
+}
+
+function projectedSlideChange(local: JointSlide, step: JointSlideStep) {
+  const moved = local.world.pieces.filter(({ at }, index) => {
+    const next = step.next.pieces[index]?.at;
+    return next && (next[0] !== at[0] || next[1] !== at[1]);
+  }).length;
+  const phaseChanges = local.world.patrols.some((patrol, index) => {
+    const next = step.next.patrols[index];
+    return next && (next.at[0] !== patrol.at[0] || next.at[1] !== patrol.at[1]
+      || next.direction[0] !== patrol.direction[0] || next.direction[1] !== patrol.direction[1]);
+  });
+  return { moved, phaseChanges };
+}
+
+function explainJointSlide(local: JointSlide, step: JointSlideStep, observedSeam: boolean, rejectedContact?: string) {
+  const multiple = !!local.board.open, { moved, phaseChanges } = projectedSlideChange(local, step);
+  const distance = step.distance + (step.distance === 1 ? ' command' : ' commands');
+  const basis = local.refs.length > 1 ? 'Using the measured slide' : 'Using a provisional slide model';
+  const aim = multiple ? 'bring both pieces to their openings together' : 'approach the matching opening';
+  const why = step.temporarilyVacatesSeat
+    ? `One piece is already in its opening. The route moves it aside so the other piece can approach, then puts both in place within ${distance}.`
+    : step.crossedSeam ? (observedSeam
+      ? `An earlier animation shows this slide continuing across opposite edges. SIC can use that crossing to ${aim}.`
+      : `The projected route crosses between opposite edges to ${aim}. The next animation can test that crossing.`)
+    : !moved && phaseChanges
+      ? `${multiple ? 'Both pieces' : 'The piece'} can stay in place while the obstacle changes phase. The projected route needs ${distance}, including this one.`
+    : step.goal === 'contact'
+      ? `${basis}, SIC found a way to contact the opening in ${distance}. It can test whether contact along the slide is sufficient.`
+    : multiple ? `The projected route puts both pieces in compatible openings on the same return in ${distance}. This command starts that route.`
+    : `${basis}${local.world.patrols.length ? ' and the projected obstacle positions' : ''}, SIC found a route of ${distance} to come to rest in the matching opening.`;
+  const expected = multiple ? 'Compare both resting positions and the obstacle phase against the projected slide.'
+    : step.goal === 'contact' ? 'Check the resting position and whether the piece passes through the opening on this slide.'
+    : 'Check where the piece comes to rest. The route needs an actual stop in the opening.';
+  const revision = rejectedContact && step.goal === 'settle' ? { observationRef: rejectedContact,
+    explanation: 'The earlier contact trial did not advance the level. SIC is testing a route that brings the piece to rest in the opening.' } : undefined;
+  return { why, expected, ...(revision ? { revision } : {}) };
+}
+
+function observedJointStop(local: JointSlide, step: JointSlideStep) {
+  const { moved, phaseChanges } = projectedSlideChange(local, step);
+  const pieces = local.world.pieces.length;
+  const position = moved === 0 ? pieces === 1 ? 'The piece stayed in place.' : 'Both pieces stayed in place.'
+    : pieces === 1 ? 'The piece reached its predicted resting square.'
+    : moved === 1 ? 'One piece moved to its predicted resting square while the other stayed in place.'
+    : 'Both pieces reached their predicted resting squares.';
+  return position + (phaseChanges ? ' The obstacle’s new position and heading matched the projection.' : '');
+}
+
+function filledBox(rows: NativeRows, [left, top, right, bottom]: NativeBox, ink: number) {
+  for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+    if (rows[y]?.[x] !== ink) return false;
+  }
+  return true;
+}
+
+function inkInBox(rows: NativeRows, [left, top, right, bottom]: NativeBox, ink: number) {
+  let count = 0;
+  for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+    if (rows[y]?.[x] === ink) count++;
+  }
+  return count;
+}
+
+function paintedOpeningContact(before: NativeRows, active: readonly NativeRows[], ink: number, origin: NativeBox,
+  target: NativeBox, edge: NativeBox, preceding: NativeBox) {
+  const startedInLane = origin.every((coordinate, index) => coordinate === preceding[index]);
+  const area = (edge[2] - edge[0] + 1) * (edge[3] - edge[1] + 1);
+  if (inkInBox(before, edge, ink) * 4 > area || !startedInLane && filledBox(before, preceding, ink)) return undefined;
+  // A marking inside the opening may also obscure part of the contacting piece.
+  const frameIndex = active.findIndex((frame, index) => filledBox(frame, target, ink)
+    && inkInBox(frame, edge, ink) * 4 >= area * 3 && filledBox(active[index - 1] ?? before, preceding, ink)
+    && inkInBox(frame, preceding, ink) * 4 <= area);
+  return frameIndex < 0 ? undefined : { frameIndex, bounds: encloseReturnRegions(target, [origin, edge, preceding]) };
+}
+
+export function observeSlideOpenings(local: JointSlide, step: JointSlideStep, before: NativeRows, frames: readonly NativeRows[]) {
+  const { board, world } = local;
+  const colored = slideBox(local, board.colored.at), open = board.open && slideBox(local, board.open);
+  const origins = world.pieces.map(piece => ({ box: slideBox(local, piece.at), ink: piece.ink }));
+  const inks = new Set([...world.pieces, ...step.next.pieces].map(piece => piece.ink));
+  const compatible = (rows: NativeRows) => filledBox(rows, colored, board.colored.ink)
+    && (!open || [...inks].some(ink => filledBox(rows, open, ink)));
+  const vacated = (rows: NativeRows) => origins.some(({ box, ink }) => filledBox(before, box, ink) && !filledBox(rows, box, ink));
+  const bounds = encloseReturnRegions(colored, [...origins.map(origin => origin.box), ...(open ? [open] : [])]);
+  const boundary = firstSceneChange(before, frames);
+  const active = boundary < 0 ? frames : frames.slice(0, boundary);
+  if (!compatible(before)) {
+    const proof = observedCompletionFrame(active, bounds, frame => compatible(frame) && vacated(frame));
+    return proof ? { proof, contactOnly: false } : undefined;
+  }
+  if (open || step.goal !== 'contact' || origins.length !== 1) return undefined;
+  const [x, y] = board.colored.at, [dx, dy] = step.direction;
+  const wrap = (value: number, size: number) => (value + size) % size;
+  const edge = slideBox(local, [wrap(x - dx, board.width), wrap(y - dy, board.height)]);
+  const preceding = slideBox(local, [wrap(x - 2 * dx, board.width), wrap(y - 2 * dy, board.height)]);
+  const proof = paintedOpeningContact(before, active, board.colored.ink, origins[0]!.box, colored, edge, preceding);
+  return proof ? { proof, contactOnly: true } : undefined;
+}
+
+function observeMeasuredOpening(before: NativeRows, frames: readonly NativeRows[], local: State, openings: readonly NativeBox[]) {
+  const boundary = firstSceneChange(before, frames);
+  const active = boundary < 0 ? frames : frames.slice(0, boundary), parts = supportParts(before);
+  const arrivals = openings.flatMap(target => {
+    const width = target[2] - target[0] + 1, height = target[3] - target[1] + 1;
+    const possible = local.body ? bodyOutsideMask(before, local.body, local.motion)
+      : parts.filter(part => part.bbox.width === width && part.bbox.height === height && part.area === width * height);
+    if (local.body && possible.length !== 1) return [];
+    return possible.flatMap(({ bbox, value: ink }) => {
+      const origin: NativeBox = [bbox.left, bbox.top, bbox.right, bbox.bottom];
+      if (bbox.width !== width || bbox.height !== height || intersectsBox(origin, target)) return [];
+      if (filledBox(before, target, ink)) {
+        const shift = ([left, top, right, bottom]: NativeBox, dx: number, dy: number): NativeBox =>
+          [left + dx, top + dy, right + dx, bottom + dy];
+        return ([[width, 0], [-width, 0], [0, height], [0, -height]] as const).flatMap(([dx, dy]) => {
+          const proof = paintedOpeningContact(before, active, ink, origin, target, shift(target, dx, dy), shift(target, 2 * dx, 2 * dy));
+          return proof ? [{ proof, contactOnly: true }] : [];
+        });
+      }
+      const bounds = encloseReturnRegions(origin, [target]), visibleTarget = inkInBox(before, target, ink) === 0;
+      const proof = observedCompletionFrame(active, bounds, frame => {
+        if (filledBox(frame, origin, ink)) return false;
+        const visible = bodyOutsideMask(frame, [ink, width, height], local.motion);
+        if (visible.length === 1) {
+          const { left, top, right, bottom } = visible[0]!.bbox;
+          return intersectsBox([left, top, right, bottom], target);
+        }
+        // The piece can partly disappear behind a marking drawn inside the opening.
+        return visible.length === 0 && visibleTarget && inkInBox(frame, target, ink) * 4 >= width * height * 3;
+      });
+      return proof ? [{ proof, contactOnly: false }] : [];
+    });
+  });
+  return arrivals.length === 1 ? arrivals[0] : undefined;
 }
 
 export function createSicCavityAccess(): NativeFamily<Proposal> {
@@ -210,19 +347,18 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
           parentObjective: objective, satisfactionContract: 'observe_official_progress_after_compatible_slots_are_occupied' };
         const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: proof }, id = `cavity:${need.id}`;
         const strategy = 'follow_timed_slide', actions = [jointAction];
+        const observedSeam = !!jointStep.crossedSeam && !!local.seams?.some(fact => {
+          const direction = local.directions[jointAction.action_ref]?.delta;
+          return direction && fact.directed_edge_pair_ref === `edge_pair:${direction[0]}:${direction[1]}` && shared.refs.includes(fact.claim_ref);
+        });
         return { status: 'proposed', kind: cavityAccessId, actions,
-          steps: [{ action: jointAction, expected_after: jointStep.next, resolutionExplanation: {
-            expected: multiple ? 'Compare both resting positions and the obstacle phase against the projected slide.'
-              : 'Compare the controlled piece’s resting position against the projected slide toward its compatible slot.',
-          } }], joint: { local: shared, step: jointStep },
+          steps: [{ action: jointAction, expected_after: jointStep.next,
+            resolutionExplanation: explainJointSlide(shared, jointStep, observedSeam, local.rejectedSlotContactRef) }], joint: { local: shared, step: jointStep },
           key: observation.frame_hash + ':' + jointAction.action_ref, needId: need.id,
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
           sicSituationCard: { strategy, need: multiple ? 'Bring both pieces to their compatible seats on the same return' : 'Bring the piece to its matching slot',
             situation, mode: shared.refs.length === 1 ? 'exploration' : 'solving', agenda: [], evidence: proof,
-            ...(jointStep.crossedSeam ? { boundaryTraversal: local.seams?.some(fact => {
-              const direction = local.directions[jointAction.action_ref]?.delta;
-              return direction && fact.directed_edge_pair_ref === `edge_pair:${direction[0]}:${direction[1]}` && shared.refs.includes(fact.claim_ref);
-            }) ? 'observed' : 'hypothesis' } : {}),
+            ...(jointStep.crossedSeam ? { boundaryTraversal: observedSeam ? 'observed' : 'hypothesis' } : {}),
             controlledPieces: shared.world.pieces.map(piece => slideBox(shared, piece.at)),
             slots: [slideBox(shared, shared.board.colored.at), ...(shared.board.open ? [slideBox(shared, shared.board.open)] : [])],
             movingObstacles: shared.world.patrols.map(p => slideBox(shared, p.at)), remainingCommands: jointStep.distance },
@@ -290,6 +426,34 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
           : 'Compare an untried direction while the purpose of the slot is still unknown',
       };
       const label = labels[strategy];
+      let reviewOpenings: readonly NativeBox[] | undefined;
+      if (strategy === 'follow_timed_slide' && temporal) reviewOpenings = [temporal.target];
+      if (strategy === 'compare_access_to_slot') reviewOpenings = slots;
+      if (strategy === 'follow_measured_slide' && measured?.open_cavity_core_bbox) {
+        const [top, left, bottom, right] = measured.open_cavity_core_bbox;
+        reviewOpenings = [[left, top, right, bottom]];
+      }
+      const explanation = strategy === 'follow_timed_slide' && temporal ? {
+        why: `Two possible reactions of the obstacle were consistent with earlier observations. Both project the same stop for this command on a route of ${temporal.distance} ${temporal.distance === 1 ? 'command' : 'commands'}.`,
+        expected: 'Check both the obstacle’s next position and whether the piece stops at the predicted square.',
+      } : strategy === 'follow_measured_slide' ? {
+        why: path.length === 1 ? 'The measured slide predicts a stop in the opening that fits this piece.'
+          : `The measured directions and stopping surfaces give a route of ${path.length} commands to the matching opening. This is its first command.`,
+        expected: 'Check where the piece stops and whether that matches the route to the opening.',
+      } : strategy === 'learn_slide_control' ? {
+        why: local.tried.some(attempt => attempt.endsWith(`:${command.action_ref}`))
+          ? 'Earlier tests did not establish a slide for this direction. The pieces are in a different arrangement, so SIC can try it again.'
+          : 'This available direction has not been tried. SIC tests which matching piece, if any, moves and where it comes to rest.',
+        expected: 'Compare the matching pieces before and after the command to identify the one that moved and its stopping point.',
+        mode: 'measurement',
+      } : {
+        why: frontier?.depth ? 'An earlier return gives SIC a route to a board where it can test a direction it has not compared yet.'
+          : slots.length ? 'Two matching sides mark a possible opening. This direction can test interaction with it from the current board.'
+          : 'The obstacle has changed phase. SIC can test a direction before extending a timed route from this arrangement.',
+        expected: slots.length ? 'Look for a piece passing through or stopping in the opening. The role of the opening remains unresolved.'
+          : 'Compare the piece’s stopping point with the obstacle’s position in this return.',
+        mode: 'measurement',
+      };
       const motionMask = local.motion ? movingOpeningMask(rows, local.motion) : null;
       const goal = { kind: slots.length ? 'explore_access_to_slot' : 'access_open_cavity',
         scope: ref.split(':revision:', 1)[0]!, subjects: [slots.length ? 'paired_sides' : 'measured_cavity'],
@@ -297,7 +461,9 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: proof };
       const id = `cavity:${need.id}`;
       const actions = [command];
-      return { status: 'proposed', kind: cavityAccessId, actions, steps: [{ action: command, expected_after: null }],
+      return { status: 'proposed', kind: cavityAccessId, actions,
+        steps: [{ action: command, expected_after: null, resolutionExplanation: explanation }],
+        ...(reviewOpenings?.length ? { reviewOpenings } : {}),
         ...(local.motionEvidence.length || slots.length ? { sicSituationCard: {
           strategy, need: slots.length ? 'Find what the slot does and whether a piece can reach it' : 'Reach the opening with the controlled piece',
           mode: strategy === 'follow_timed_slide' || strategy === 'follow_measured_slide' ? 'solving' : 'exploration',
@@ -328,6 +494,8 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         const matched = scored || before.level_epoch === after.level_epoch && !!observeJointSlide(second, local, step, after);
         return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
           : matched ? 'slide_projection_confirmed' : 'slide_projection_refuted',
+          ...(!scored ? { observed: matched ? observedJointStop(local, step)
+            : 'The return differs from the predicted resting positions or obstacle phase. SIC ended this route to reassess the board.' } : {}),
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       const boxes = proposal.expectedStop && state.body ? bodyOutsideMask(second, state.body, state.motion) : [];
@@ -337,22 +505,43 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
         : matched === false ? proposal.expectedFrame ? 'observed_board_differs_from_replayed_transition'
           : 'observed_return_contradicts_timing_forecast' : 'observe_slide_and_stop',
+        ...(!scored && matched === true ? { observed: proposal.expectedFrame ? 'The board returned to the observed arrangement selected for the next comparison.'
+          : 'The moving piece stopped at the projected square.' } : {}),
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
     record(before, after, command, first, second, proposal, _index, frames) {
       if (proposal.joint) {
-        if (after.level_epoch !== before.level_epoch || after.state !== before.state) return { events: [] };
-        joint = observeJointSlide(second, proposal.joint.local, proposal.joint.step, after);
+        const local = proposal.joint.local, step = proposal.joint.step;
+        const scored = after.levels_completed > before.levels_completed;
+        const arrival = scored || step.reachedSlot ? observeSlideOpenings(local, step, first, frames) : undefined;
+        const proof = arrival?.proof;
+        const completion = scored && proof ? { events: [], resolutionCompletion: proof, reviewEvidence: local.board.open
+          ? 'Both pieces are visible in their compatible openings in the same animation frame.'
+          : arrival?.contactOnly ? 'The animation tracks the piece to the opening. They share a color and appear as one shape at contact.'
+          : 'The animation shows the piece enter the matching opening during the slide.' } : undefined;
+        if (after.level_epoch !== before.level_epoch || after.state !== before.state) return completion ?? { events: [] };
+        joint = observeJointSlide(second, local, step, after);
         if (!joint) rejectedJointEpoch = before.level_epoch;
-        if (!proposal.joint.local.board.open) {
+        if (!local.board.open) {
           learn(before, after, command, first, second, frames, proposal);
-          if (joint && proposal.joint.step.reachedSlot) state.rejectedSlotContact = true;
+          if (joint && step.reachedSlot && !state.rejectedSlotContact) {
+            state.rejectedSlotContact = true;
+            state.rejectedSlotContactRef = after.observation_ref;
+          }
         }
-        return { events: [], ...(joint && proposal.joint.step.temporarilyVacatesSeat
-          ? { reviewEvidence: 'The first piece left its seat while the other advanced. Both placements remain in the plan.' } : {}) };
+        if (completion) return completion;
+        if (joint && proof?.frameIndex != null) return { events: [],
+          resolutionAnimation: { frameIndex: proof.frameIndex, bounds: proof.bounds },
+          reviewEvidence: 'The animation shows contact with the opening. The game did not advance on this command.' };
+        return { events: [], ...(joint && step.temporarilyVacatesSeat
+          ? { reviewEvidence: 'The piece left its opening during the planned move. Both placements remain in the plan.' } : {}) };
       }
+      const arrival = proposal.reviewOpenings && after.levels_completed > before.levels_completed
+        ? observeMeasuredOpening(first, frames, state, proposal.reviewOpenings) : undefined;
       const event = learn(before, after, command, first, second, frames, proposal);
-      return { events: event ? [event] : [] };
+      return { events: event ? [event] : [], ...(arrival ? { resolutionCompletion: arrival.proof,
+        reviewEvidence: arrival.contactOnly ? 'The animation tracks a moving piece to one of the openings. At contact, the same-colored shapes appear joined.'
+          : 'The animation shows the measured moving piece overlap the opening during the slide.' } : {}) };
     },
     observePublicOutcome(before, after, command, first, second, frames) {
       learn(before, after, command, first, second, frames);
