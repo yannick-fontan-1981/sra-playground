@@ -726,6 +726,72 @@ test('tests each visible object instance with no mirror, pressure control or kno
   assert.equal(family.state().roles[9]?.capacity,knownCapacity);
 });
 
+for (const fixture of [
+  { pitch: 3, inks: [9, 10], motors: directions, control: 'ACTION5', offset: [0, 0] as Point, paints: [12, 13], verdict: 'supported' },
+  { pitch: 5, inks: [8, 11], motors: permuted, control: 'ACTION4', offset: [1, 1] as Point, paints: [14, 15], verdict: 'refuted' },
+]) test('measures a distant exchange independently of nearby contact at pitch ' + fixture.pitch, async () => {
+  const { pitch, inks, motors, offset, paints, control, verdict } = fixture;
+  const { state } = await study(habitat(pitch, inks, motors, 'withdrawal'), inks[1]!);
+  const family = createObservedActorComposition();
+  family.restore(state);
+  let exchanged = false;
+  const distant = [add([8, 2], offset), add([8, 5], offset)];
+  const game = habitat(pitch, inks, motors, 'withdrawal', { level: 2, offset, loadPositions: [], hideGoals: true, objects: [
+    { cell: add([3, 3], offset), paint: () => 13 },
+    { cell: add([2, 2], offset), paint: () => 12 },
+    ...distant.map((cell, index) => ({ cell, paint: (x: number, y: number) =>
+      x === (pitch - 1) / 2 && y === (pitch - 1) / 2 ? 7 : paints[exchanged ? 1 - index : index]! })),
+  ] });
+
+  let finding;
+  for (let i = 0; i < 55 && !finding; i++) {
+    const before = await game.observed();
+    const plan = await family.propose(before.observation, before.packet.frame_rows, [], 55 - i);
+    assert.ok(plan);
+    for (const [index, action] of plan.actions.entries()) {
+      const prior = await game.observed();
+      assert.ok((await family.before(plan, index, prior.packet, prior.observation)).admitted);
+      const test = plan.offer.kind === 'test_observed_object_interaction' && plan.steps[index]!.contact && action.action_ref === control;
+      if (test) exchanged = true;
+      game.perform(action);
+      const after = await game.observed();
+      const result = await family.record(prior.observation, after.observation, action, prior.packet.frame_rows, after.packet.frame_rows,
+        plan, index, [prior.packet.frame_rows, after.packet.frame_rows]);
+      if (test) {
+        finding = result.resolutionFinding;
+        assert.equal(result.resolutionAnimation?.frameIndex, 1);
+        break;
+      }
+      if ((await family.after(plan, index, prior.observation, after.observation, prior.packet.frame_rows, after.packet.frame_rows)).seal_prefix) break;
+    }
+  }
+  assert.equal(finding?.verdict, 'undecided');
+  assert.match(finding.observed, /nearby object .* stayed in place/);
+  const before = await game.observed();
+  const repeat = await family.propose(before.observation, before.packet.frame_rows, [], 20);
+  assert.equal(repeat?.offer.kind, 'verify_remote_exchange_reversal');
+  const [action] = repeat.actions;
+  assert.equal(action?.action_ref, control);
+  const obscured = before.packet.frame_rows.map(row => [...row]);
+  const { phase } = family.state().shape!;
+  obscured[phase[1] + distant[0]![1] * pitch]![phase[0] + distant[0]![0] * pitch] = 2;
+  assert.equal((await family.before(repeat, 0, { ...before.packet, frame_rows: obscured }, before.observation)).admitted, false);
+  assert.equal((await family.before(repeat, 0, before.packet, before.observation)).admitted, true);
+  if (verdict === 'supported') exchanged = false;
+  game.perform(action);
+  const after = await game.observed();
+  const receipt = await family.after(repeat, 0, before.observation, after.observation, before.packet.frame_rows, after.packet.frame_rows);
+  assert.equal(receipt.matched, verdict === 'supported');
+  const result = await family.record(before.observation, after.observation, action, before.packet.frame_rows, after.packet.frame_rows,
+    repeat, 0, [before.packet.frame_rows, after.packet.frame_rows]);
+  assert.equal(result.resolutionFinding?.verdict, verdict);
+  assert.equal(result.resolutionAnimation?.frameIndex, verdict === 'supported' ? 1 : undefined);
+  assert.equal(family.state().roles[repeat.offer.ink]?.exchanges?.length ?? 0, verdict === 'supported' ? 1 : 0);
+  const next = await family.propose(after.observation, after.packet.frame_rows, [], 19);
+  assert.ok(next);
+  assert.notEqual(next.offer.kind, 'verify_remote_exchange_reversal');
+});
+
 test('a refused longer row does not overwrite an observed lower bound or consume other poses', async () => {
   const learned=await study(habitat(3,[9,10],directions,'activation'),10);
   const retained=learned.state.transfer!.roles['9']!;
