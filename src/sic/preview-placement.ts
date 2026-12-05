@@ -42,21 +42,21 @@ function bounds(scene: Scene, pose: Pose): NativeBox {
 
 function explainPreviewStep(phase: Strategy, local: State, predicted: Pose | null, stepsLeft: number) {
   if (phase === 'switch_to_complementary_piece') return {
-    why: 'The current piece fits its part of the frame. Select the next piece assigned to the remaining area.',
+    why: 'The current piece fits its part of the frame. The remaining space needs the next assigned outline.',
     expected: 'Check that the fitted piece stays in place as the next piece takes on the selection color.',
   };
   if (phase === 'select_piece_for_partition') return {
-    why: `The measured layout assigns this ${local.piece.mask.length}-cell shape to a part of the empty area.`,
+    why: `The layout needs this ${local.piece.mask.length}-cell outline to fill the space planned for it inside the frame. Selecting the piece lets SIC move or turn it into that space.`,
     expected: 'Look for the piece to change to a selection color while keeping the same outline.',
   };
   if (!predicted) return {
-    why: 'The piece is selected, so this input can show how to move or turn its outline.',
+    why: 'The selected outline has no observed response to this input here. The return can reveal a movement or a turn.',
     expected: 'Compare the piece’s position and outline before and after the input.',
   };
   const arrives = poseKey(predicted) === poseKey(local.goal);
   return {
-    why: arrives ? 'This movement is projected to fit the piece exactly into its part of the frame.'
-      : `This is the next step on a route made of tested inputs. ${stepsLeft === 1 ? 'One input remains' : `${stepsLeft} inputs remain`} after this one.`,
+    why: arrives ? 'The predicted outline fills the assigned space while preserving the positions of the other pieces.'
+      : `This input continues the tested route to the assigned space. ${stepsLeft === 1 ? 'One input remains' : `${stepsLeft} inputs remain`} after this one.`,
     expected: arrives ? 'Check whether the piece fills its assigned space and preserves the pieces already in the frame.'
       : 'Compare the returned outline and position with the next placement predicted for this input.',
   };
