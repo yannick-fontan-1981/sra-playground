@@ -107,9 +107,15 @@ export interface NativeCompletionWitness {
   readonly bounds: NativeBox;
 }
 
+export interface NativeAnimationWitness {
+  readonly frameIndex: number;
+  readonly bounds: NativeBox;
+}
+
 export interface NativeRecordResult extends NativeRecord {
   readonly events: readonly unknown[];
   readonly resolutionCompletion?: NativeCompletionWitness;
+  readonly resolutionAnimation?: NativeAnimationWitness;
   readonly resolutionFinding?: {
     readonly verdict: 'supported' | 'refuted' | 'undecided';
     readonly observed: string;

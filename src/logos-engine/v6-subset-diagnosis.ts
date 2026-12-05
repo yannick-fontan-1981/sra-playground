@@ -33,15 +33,31 @@ export function measureSubsetScene(rows:NativeRows):R|null{
  if(!controls.length||Object.keys(scopes).length<2)return null;
  return{boxes,palette:color,scope_members:scopes,controls,universe_ref:digest(boxes),focus:sorted(new Set<number>((Object.values(scopes) as number[][]).flat())),body_size:size};
 }
-export function subsetFeedback(rows:NativeRows,frames:readonly NativeRows[],scene:R):R|null{
- const boxes:number[][]=scene.boxes,background=most(rows.flat()),trajectory:number[][]=[];
- for(const f of frames){if(most(f.flat())!==background)continue;const changed:number[]=[];let valid=true;
-  for(const [i,[l,t,r,b]]of boxes.entries()){const values=new Set<number>();for(let y=t!;y<=b!;y++)for(let x=l!;x<=r!;x++)values.add(f[y]![x]!);if(values.size!==1){valid=false;break;}if([...values][0]!==scene.palette)changed.push(i);}
-  if(valid&&changed.length)trajectory.push(changed);
- }
- if(!trajectory.length)return null;const tested=trajectory[0]!;let label:string;
- if(trajectory.some(v=>v.length===boxes.length))label='GLOBAL';else if(trajectory.every(v=>v.every(i=>tested.includes(i))))label='LOCAL';else return{status:'partial_propagation_unknown',tested};
- return{status:'sealed_scope_feedback',tested,label,peak_changed:Math.max(...trajectory.map(v=>v.length)),transient_first_subset_bound:true};
+export function subsetFeedback(rows: NativeRows, frames: readonly NativeRows[], scene: R, reportFrame?: (index: number) => void): R | null {
+  const boxes: number[][] = scene.boxes, background = most(rows.flat());
+  const trajectory: { changed: number[]; index: number }[] = [];
+  for (const [index, frame] of frames.entries()) {
+    if (most(frame.flat()) !== background) continue;
+    const changed: number[] = [];
+    let valid = true;
+    for (const [i, [left, top, right, bottom]] of boxes.entries()) {
+      const values = new Set<number>();
+      for (let y = top!; y <= bottom!; y++) {
+        for (let x = left!; x <= right!; x++) values.add(frame[y]![x]!);
+      }
+      if (values.size !== 1) { valid = false; break; }
+      if (values.values().next().value !== scene.palette) changed.push(i);
+    }
+    if (valid && changed.length) trajectory.push({ changed, index });
+  }
+  if (!trajectory.length) return null;
+  const tested = trajectory[0]!.changed;
+  const peak = trajectory.reduce((best, sample) => sample.changed.length > best.changed.length ? sample : best);
+  const label = peak.changed.length === boxes.length ? 'GLOBAL'
+    : trajectory.every(sample => sample.changed.every(i => tested.includes(i))) ? 'LOCAL' : null;
+  if (!label) return { status: 'partial_propagation_unknown', tested };
+  reportFrame?.(peak.index);
+  return { status: 'sealed_scope_feedback', tested, label, peak_changed: peak.changed.length, transient_first_subset_bound: true };
 }
 
 /** Exact FILTER/PARTITION values consumed from subset_observation_d for the
