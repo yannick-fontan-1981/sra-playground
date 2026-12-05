@@ -319,6 +319,34 @@ function expectedText(value: unknown): string | null {
 
 type TraceRecord = NonNullable<ReturnType<typeof record>>;
 
+export interface RecordedResolutionReturn {
+  readonly level: number;
+  readonly action: number;
+  readonly effect: string;
+}
+
+/** Project only the selected owner's sealed observations for this exact acquisition. */
+export function readRecordedResolutionReturns(agent: {
+  readonly sessionId: string; readonly sequence: number; readonly trace: readonly unknown[];
+}): readonly RecordedResolutionReturn[] {
+  const seal = record(agent.trace.slice(-128).reverse().find(event => record(event)?.kind === 'sealed_prefix'));
+  if (!seal || seal.through_action !== agent.sequence || !Array.isArray(seal.recorded_returns)) return [];
+  const count = natural(seal.acquired_actions);
+  if (!count || count > 16) return [];
+  const scope = `${agent.sessionId}:epoch:`;
+  const position = (ref: unknown) => typeof ref === 'string' && ref.startsWith(scope)
+    ? /^(\d+):revision:(\d+):frame:.+$/.exec(ref.slice(scope.length)) : null;
+  return seal.recorded_returns.slice(0, count).flatMap(value => {
+    const item = record(value);
+    const action = natural(item?.action);
+    const before = position(item?.before), after = position(item?.after);
+    const effect = label(item?.effect)?.trim();
+    if (!action || action > agent.sequence || action <= agent.sequence - count || !before || !after
+      || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
+    return [{ level: Number(before[1]), action, effect }];
+  });
+}
+
 function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index }: {
   proposal: TraceRecord; planReceipt: TraceRecord | null | undefined; scope: string; sequence: number; index: number | null;
 }): ResolutionEvidence {
@@ -385,9 +413,12 @@ export function readNativeResolution(agent: {
   if (!agent.sessionId) return null;
   const entries = agent.trace.slice(-128).map(record);
   const reverse = [...entries].reverse();
-  const currentRef = `${agent.sessionId}:epoch:${agent.level}:revision:${agent.sequence + 1}:frame:`;
+  const currentLevelRef = `${agent.sessionId}:epoch:${agent.level}:`;
+  const legacyRef = `${currentLevelRef}revision:${agent.sequence + 1}:frame:`;
   const result = reverse.find(event => event?.kind === 'actual_outcome'
-    && typeof event.observation_ref === 'string' && event.observation_ref.startsWith(currentRef));
+    && typeof event.observation_ref === 'string' && (event.action === undefined
+      ? event.observation_ref.startsWith(legacyRef)
+      : event.action === agent.sequence && event.observation_ref.startsWith(currentLevelRef)));
   const finding = result && reverse.find(event => event?.kind === 'sic_resolution_finding'
     && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
   const verdict = finding?.verdict;
@@ -401,7 +432,7 @@ export function readNativeResolution(agent: {
         || (event.matched !== null && typeof event.matched !== 'boolean')) return [];
     const match = /^(\d+):revision:(\d+):frame:/.exec(ref.slice(scope.length));
     if (!match) return [];
-    const sequence = Number(match[2]) - 1, level = Number(match[1]);
+    const sequence = natural(event.action) ?? Number(match[2]) - 1, level = Number(match[1]);
     return sequence > 0 && sequence <= agent.sequence ? [{ sequence, level, family, matched: event.matched, reason: label(event.reason) }] : [];
   }).slice(-12);
   const family = label(agent.lastDecision);
@@ -1776,11 +1807,11 @@ export function readNativeResolution(agent: {
       maxDepth, maxNodes, packDigest: typeof sic.packDigest === 'string' && /^[a-f0-9]{64}$/.test(sic.packDigest) ? sic.packDigest : null }
     : undefined;
   const returnedNeed = record(result?.sic_need);
-  const viewReturn = reverse.find(event => event?.kind === 'sic_view_return' && typeof event.evidence === 'string' && event.evidence.startsWith(currentRef));
+  const viewReturn = result && reverse.find(event => event?.kind === 'sic_view_return' && event.evidence === result.observation_ref);
   const viewStatus = viewReturn?.status, viewReturnObjective = label(viewReturn?.objective);
   const viewOutcome = viewReturnObjective && (viewStatus === 'expanded' || viewStatus === 'no_new_area' || viewStatus === 'unregistered')
     ? { objective: viewReturnObjective, status: viewStatus, newPixels: natural(viewReturn?.newPixels) } as const : undefined;
-  const informationReturn = reverse.find(event => event?.kind === 'sic_information_return' && typeof event.evidence === 'string' && event.evidence.startsWith(currentRef));
+  const informationReturn = result && reverse.find(event => event?.kind === 'sic_information_return' && event.evidence === result.observation_ref);
   const informationReturnObjective = label(informationReturn?.objective);
   const checks = Object.values(record(informationReturn?.checks) ?? {});
   const informationOutcome = informationReturnObjective && checks.length ? { objective: informationReturnObjective,

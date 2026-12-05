@@ -1720,7 +1720,8 @@ export class NativeV6Runtime implements NativeV6Backend {
       if (preserved && !preserved.admitted) result = { matched: false, seal_prefix: true, reason: preserved.reason };
       if (this.adaptiveReasoning) this.latestReasoningReturn = { level: before.level_epoch, matched: result.matched };
       prefix.witnessed.push({ command: freeze(structuredClone(outcome.command)), before, after, first, second: this.current!, index: prefix.index, outcome: freeze(structuredClone(result)) });
-      this.note({ kind: 'actual_outcome', family: prefix.family.id, index: prefix.index, ...result, observation_ref: after.observation_ref,
+      this.note({ kind: 'actual_outcome', family: prefix.family.id, index: prefix.index, ...result,
+        action: this.actions, observation_ref: after.observation_ref,
         ...(prefix.sicPlan ? { sic_plan: prefix.sicPlan.id } : {}) });
       this.check(execution);
       prefix.index += 1;
@@ -1887,7 +1888,13 @@ export class NativeV6Runtime implements NativeV6Backend {
       }
       if (stopReason) this.caller.close(last.after, stopReason);
     }
-    this.note({ kind: 'sealed_prefix', family: prefix.family.id, revision: prefix.revision, acquired_actions: prefix.witnessed.length });
+    const recordedReturns = recordedEffects.size ? prefix.witnessed.flatMap((transition, offset) => {
+      const effect = recordedEffects.get(transition.after.observation_ref);
+      return effect ? [{ action: this.actions - prefix.witnessed.length + offset + 1, before: transition.before.observation_ref,
+        after: transition.after.observation_ref, effect }] : [];
+    }) : [];
+    this.note({ kind: 'sealed_prefix', family: prefix.family.id, revision: prefix.revision, acquired_actions: prefix.witnessed.length,
+      ...(recordedReturns.length ? { through_action: this.actions, recorded_returns: recordedReturns } : {}) });
     const evidenceId = `prefix_evidence:${prefix.revision}`;
     const needWrites: NativeStoreWrite[] = [];
     const plan = prefix.sicPlan, need = plan?.need, lastReturn = prefix.witnessed.at(-1);
