@@ -29,7 +29,7 @@ export const fieldIsolationStrategies = {
   close_possible_loss: 'Close the branch leading to the grate and check that the contents are preserved',
   deliver_observed_supply: 'Deliver from the measured supply to the open fields',
   charge_storage: 'Add supply and check where it accumulates',
-  test_release: 'Test whether the full chamber releases to the prepared receivers',
+  test_release: 'Test whether storage releases into the prepared receivers',
   release_stored_supply: 'Open the linked outlet and verify that stored supply reaches the receivers',
 } as const;
 const priorities = ['repeat_isolated_field_effect', 'isolate_noncontributing_branch', 'test_inverse_field_effect',
@@ -97,7 +97,8 @@ async function supplyProposal(
     parentObjective: parent, satisfactionContract: 'all_receivers_filled_without_depleting_the_supply_early' };
   const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = family + ':' + need.id;
   return { status: 'proposed', kind: family, distribution, choice, needId: need.id, actions: [action],
-    steps: [{ action, expected_after: null, point_binding: witness }], binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+    steps: [{ action, expected_after: null, point_binding: witness, resolutionExplanation: { ...choice.explanation, evidence } }],
+    binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSituationCard: { strategy, need: 'Supply all receivers and preserve those already filled',
       mode: choice.kind === 'test_release' || choice.kind === 'release_store' ? 'exploration' : 'solving',
       situation: label, agenda: [], evidence, control: bbox, fields: layout.receivers.map(receiver => receiver.box),

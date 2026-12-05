@@ -50,4 +50,17 @@ test('priming a buffered inlet requires its gate open and the other branch isola
   const charge = { kind: 'charge_storage', target: pump } as const;
   assert.equal(supplyOutcome(charge, layout, render(true, false, false), render(true, false, true)), 'upstream_relay_primed_before_storage');
   assert.equal(supplyOutcome(charge, layout, render(true, false, false), render(true, true, true)), null);
+
+  const ready = render(true, false, false);
+  for (let y = 4; y <= 9; y++) ready[y]!.fill(4, 14, 19);
+  ready[4]!.fill(0, 14, 19);
+  const release = chooseSupplyCommand(ready, layout);
+  assert.equal(release?.kind, 'test_release');
+  assert.match(release!.explanation.why, /One receiver is open and has room.*5 empty pixels.*one row \(5 pixels\)/);
+  assert.match(release!.explanation.expected, /contents decrease and material appears/);
+
+  ready[5]![14] = 0;
+  const refill = chooseSupplyCommand(ready, layout);
+  assert.equal(refill?.kind, 'charge_storage');
+  assert.match(refill!.explanation.why, /6 empty pixels, above the release-test limit of 5/);
 });
