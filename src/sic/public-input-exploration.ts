@@ -11,8 +11,7 @@ import { acquireRelayReturn, type RelayAcquisition } from './observed-relay-rout
 import { acquireDisplayReturn, type DisplayAcquisition } from './display-coupling.ts';
 import { acquireCompartmentReturn, type CompartmentAcquisition } from './compartment-growth.ts';
 import { acquireCaptureReturn, type CaptureRecollection } from './observed-capture-transfer.ts';
-import { assessFallbackProjection, chooseFallbackProjection, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
-import { observeChannelCompletion } from './paired-channels.ts';
+import { assessFallbackProjection, chooseFallbackProjection, observeFallbackCompletion, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -1815,10 +1814,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const retained = retainFallbackLevelKnowledge(proposal.fallbackProjection, before, after, state.fallbackTransfer);
         if (retained) state.fallbackTransfer = retained;
       }
-      const channel = proposal.fallbackProjection?.check;
-      const channelCompletion = channel?.kind === 'channel' && after.levels_completed > before.levels_completed
-        ? observeChannelCompletion(rows, frames ?? [], channel.memory.plan.layout, channel.tile) : undefined;
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return channelCompletion ?? { events: [] };
+      const fallbackCompletion = proposal.fallbackProjection && after.levels_completed > before.levels_completed
+        ? observeFallbackCompletion(proposal.fallbackProjection, rows, frames ?? []) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return fallbackCompletion ?? { events: [] };
       enterEpoch(before.level_epoch);
       if (access) {
         const expected = access.steps[index]!.after;
@@ -2134,7 +2132,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           translations: translations.map(({ from, to, displacement }) => ({ from: from.bbox, to: to.bbox, displacement })),
           evidence: [before.observation_ref, after.observation_ref] });
       }
-      return channelCompletion ? { ...channelCompletion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return fallbackCompletion ? { ...fallbackCompletion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     requestedStopReason(observation) {
       if (state.fieldLoss?.ref === observation.observation_ref) {

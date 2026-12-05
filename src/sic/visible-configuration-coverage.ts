@@ -1,5 +1,7 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const visibleConfigurationCoverageId = 'sic_cover_visible_configurations';
@@ -14,7 +16,7 @@ type Catalogue = { factors: Factor[]; cards: Card[]; current: number[]; visited:
 type FactorEvidence = { values: number[]; input: string; ref: string };
 type Calibration = { epoch: number; factors: FactorEvidence[]; visitedBorder: number };
 type Witness = { epoch: number; factors: FactorEvidence[]; visitedBorder: number; boundary: string };
-type Choice = { factor: number; expected: number[]; target: Card };
+type Choice = { factor: number; expected: number[]; target: Card; distance: number };
 type Proposal = NativeProposal & { choice: Choice; current: Catalogue; needId: string };
 
 const key = (values: readonly number[]) => values.join(',');
@@ -104,17 +106,17 @@ function nextValue(factor: Factor, current: number): number {
 function chooseConfiguration(scene: Catalogue): Choice | null {
   const visited = new Set(scene.visited);
   const unvisited = new Map(scene.cards.filter(card => !visited.has(key(card.values))).map(card => [key(card.values), card]));
-  const queue = [{ values: scene.current, first: null as Omit<Choice, 'target'> | null }];
+  const queue = [{ values: scene.current, first: null as Pick<Choice, 'factor' | 'expected'> | null, distance: 0 }];
   const reached = new Set([key(scene.current)]);
-  for (const { values, first } of queue) {
+  for (const { values, first, distance } of queue) {
     const target = unvisited.get(key(values));
-    if (target && first) return { ...first, target };
+    if (target && first) return { ...first, target, distance };
     for (const [factor, control] of scene.factors.entries()) {
       const expected = values.map((value, index) => index === factor ? nextValue(control, value) : value);
       const signature = key(expected);
       if (reached.has(signature)) continue;
       reached.add(signature);
-      queue.push({ values: expected, first: first ?? { factor, expected } });
+      queue.push({ values: expected, first: first ?? { factor, expected }, distance: distance + 1 });
     }
   }
   return null;
@@ -138,6 +140,37 @@ function confirmsClosingVisit(scene: Catalogue, choice: Choice, rows: NativeRows
     return rows[y]?.[x] === choice.expected[index];
   })) return false;
   return scene.cards.every(card => hasBorder(rows, card.box, card === choice.target ? active.border : visitedBorder));
+}
+
+function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean) {
+  const factor = scene.factors[choice.factor]!;
+  const from = factor.values.indexOf(factor.active) + 1;
+  const to = factor.values.indexOf(choice.expected[choice.factor]!) + 1;
+  const unseen = scene.cards.length - scene.visited.length;
+  const distance = choice.distance === 1 ? 'This click reaches a nearest unvisited card.'
+    : `The nearest unvisited card needs ${choice.distance} clicks under this model.`;
+  return {
+    why: `${scene.visited.length} of ${scene.cards.length} cards are marked as visited, leaving ${unseen}. ${distance}${known ? '' : ' This control’s cycle has yet to be verified here.'}`,
+    expected: `Control ${choice.factor + 1} should change from swatch ${from} to ${to}, leaving the other controls at their current values. ${choice.distance === 1
+      ? 'The new combination’s card should join the visited set.' : 'This step reuses a card already marked as visited.'}`,
+  };
+}
+
+function catalogueReturn(scene: Catalogue, next: Catalogue, choice: Choice) {
+  const factor = next.factors[choice.factor]!;
+  const swatch = factor.values.indexOf(factor.active) + 1;
+  const change = `Control ${choice.factor + 1} reached swatch ${swatch}. The other controls kept their values.`;
+  return next.visited.length > scene.visited.length ? `${change} The visited count rose from ${scene.visited.length} to ${next.visited.length} of ${next.cards.length}.`
+    : `${change} This combination was already marked as visited.`;
+}
+
+function catalogueCompletion(scene: Catalogue, choice: Choice, border: number, frames: readonly NativeRows[]) {
+  if (scene.visited.length !== scene.cards.length - 1 || key(choice.expected) !== key(choice.target.values)) return undefined;
+  const regions = [...scene.factors.map(factor => factor.box), ...scene.cards.map(card => card.box)];
+  const witness = observedCompletionFrame(frames, encloseReturnRegions(choice.target.box, regions),
+    frame => confirmsClosingVisit(scene, choice, frame, border));
+  return witness ? { events: [], resolutionCompletion: witness,
+    reviewEvidence: `The winning animation shows the final listed combination active and the other ${scene.cards.length - 1} cards marked as visited.` } : undefined;
 }
 
 export type CatalogueAcquisition = { learned?: Calibration; witness?: Witness };
@@ -186,14 +219,20 @@ export function projectRecalledCatalogue(transfer: CatalogueAcquisition, observa
   if (!choice) return null;
   const factor = scene.factors[choice.factor]!;
   const proof = [...new Set([...witness.factors, ...transfer.learned?.factors ?? []].map(item => item.ref))];
+  const novelty = ![...witness.factors, ...transfer.learned?.factors ?? []].some(known => key(known.values) === key(factor.values));
   return { scene, choice, border: witness.visitedBorder, box: factor.box, point: center(factor.box), evidence: [...proof, witness.boundary],
-    novelty: ![...witness.factors, ...transfer.learned?.factors ?? []].some(known => key(known.values) === key(factor.values)) };
+    novelty, explanation: explainCatalogueChoice(scene, choice, !novelty) };
 }
 
 export function checkRecalledCatalogue({ scene, choice, border }: NonNullable<ReturnType<typeof projectRecalledCatalogue>>,
   after: NativeObservation, rows: NativeRows) {
   const next = readCatalogue(after, rows, border);
-  return !!next && verifyChange(scene, next, choice.expected);
+  return next && verifyChange(scene, next, choice.expected) ? { matched: true, observed: catalogueReturn(scene, next, choice) } : { matched: false };
+}
+
+export function observeRecalledCatalogueCompletion({ scene, choice, border }: NonNullable<ReturnType<typeof projectRecalledCatalogue>>,
+  frames: readonly NativeRows[]) {
+  return catalogueCompletion(scene, choice, border, frames);
 }
 
 export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> {
@@ -234,7 +273,8 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `configuration-coverage:${need.id}`;
       return { status: 'proposed', kind: visibleConfigurationCoverageId, actions, choice, current, needId: need.id,
-        steps: [{ action, point_binding: pointBinding, expected_after: choice.expected }],
+        steps: [{ action, point_binding: pointBinding, expected_after: choice.expected,
+          resolutionExplanation: { ...explainCatalogueChoice(current, choice, known), evidence } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Visit the remaining configurations shown in the catalogue',
           situation: label, mode: known ? 'solving' : 'exploration', agenda: [], evidence, factor: factor.box,
@@ -258,12 +298,16 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       return { matched, seal_prefix: true, reason: matched ? 'configuration_and_visit_confirmed' : 'visible_factor_prediction_contradicted' };
     },
     record(before, after, command, first, second, proposal, _index, frames) {
+      const border = witness?.visitedBorder;
       this.observePublicOutcome!(before, after, command, first, second, frames);
+      const completion = border !== undefined && after.levels_completed > before.levels_completed
+        ? catalogueCompletion(proposal.current, proposal.choice, border, frames) : undefined;
       if (before.level_epoch === after.level_epoch) {
         const next = readCatalogue(after, second, witness?.visitedBorder);
         if (!next || !verifyChange(proposal.current, next, proposal.choice.expected)) stopped = before.level_epoch;
+        else return completion ?? { events: [], reviewEvidence: catalogueReturn(proposal.current, next, proposal.choice) };
       }
-      return { events: [] };
+      return completion ?? { events: [] };
     },
     state: () => ({ learned, witness, stopped }),
     restore(value: NativeRecord) {
