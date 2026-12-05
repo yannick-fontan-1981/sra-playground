@@ -2,6 +2,9 @@ import { fitFixedPortRules, fixedActive, fixedBands, fixedConnectedPorts, fixedF
   fixedProgramSamples, fixedStrokePorts, measureFixedScene } from '../logos-engine/v6-fixed-origin.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { planNodeEffect, readProgramReturn, type NodeEffectPlan, type PortAlternatives, type PortSamples } from './program-node-effects.ts';
@@ -282,9 +285,18 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const id = `program-origin:${need.id}`, actions = [command], solving = origin !== null || local.pending?.solving === true;
       const instruction = local.transferredTarget !== undefined && !solving ? layout.word.findIndex(symbol => !local.rules[symbol]?.length) : -1;
       const binding = command === click ? await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence }) : null;
+      const why = solving
+        ? `The measured effects of the ${layout.word.length} instructions predict a route from this node to the marked destination.`
+        : neighbor ? 'The neighboring marks can redirect the piece. This starting node gives the model a way to test those redirections.'
+          : effect ? 'This starting node lets SIC test whether a marked node repeats the move that reached it.'
+            : instruction >= 0 ? `The effect of instruction ${instruction + 1} remains unknown here. This starting node gives it a visible move to test.`
+              : 'Starting on this node makes several outgoing connections available for observing which move each instruction produces.';
+      const expected = command === click ? 'Check that the piece appears at the chosen starting node while the instructions stay the same.'
+        : solving ? 'Follow the piece as the instructions light up and look for it at the marked destination.'
+          : 'Compare the instruction that lights up with the node the piece reaches at that step.';
       return { status: 'proposed', kind: family, actions, strategy, layout, local, node, target, solving, fills, needId: need.id,
         ...(effect ? { effect } : {}), ...(neighbor ? { neighbor } : {}),
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}) }],
+        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: { why, expected } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Find where the displayed program can start and reach the marked destination',
           mode: solving ? 'solving' : 'exploration', situation: label, agenda: entries, evidence,
@@ -321,6 +333,16 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         scored = { epoch: after.level_epoch, score: after.levels_completed, target: fills[target]!,
           rules: local.rules, evidence: [...local.evidence.slice(-4), before.observation_ref, after.observation_ref],
           ...(local.blockedFills?.length ? { blockedFills: local.blockedFills } : {}) };
+      }
+      if (won && local.pending && target !== node && fixedFill(first, layout.nodes[node]!) === local.pending.color
+        && fixedFill(first, layout.nodes[target]!) !== local.pending.color) {
+        const color = local.pending.color, end = layout.word.length - 1;
+        const bounds = encloseReturnRegions(box(layout.nodes[target]!), [box(layout.nodes[node]!), box(layout.boxes[end]!)]);
+        const visible = new Set(publicCompletionFrames(before, after, second, frames));
+        const witness = observedCompletionFrame(frames, bounds, frame => visible.has(frame) && fixedActive(frame, layout) === end
+          && fixedFill(frame, layout.nodes[target]!) === color && fixedFill(frame, layout.nodes[node]!) !== color);
+        if (witness) return { events: [], resolutionCompletion: witness,
+          reviewEvidence: 'The winning animation shows the piece at the marked destination while the last displayed instruction is highlighted.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         if (won && local.pending && neighbor) {

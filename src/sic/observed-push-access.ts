@@ -488,6 +488,9 @@ export function explainPushAccessStep(plan: PushAccessPlan, index: number) {
   const { step, newSupport, newMark } = pushStep(plan, index);
   const { firstPush, commands, basis } = plan.selection;
   const pushAhead = firstPush > index;
+  const pushCommand = pushAhead ? plan.steps[firstPush]?.command.action_ref : undefined;
+  const nextPush = pushCommand ? observedCommandLabel(pushCommand) : undefined;
+  const movesToPush = firstPush - index;
   const reachesGoal = step.after.actor === plan.goal;
   const purpose = reachesGoal ? 'Reach the previously witnessed destination'
     : newSupport ? 'Create a foothold on the planned route'
@@ -498,8 +501,8 @@ export function explainPushAccessStep(plan: PushAccessPlan, index: number) {
   const why = reachesGoal && step.pushed ? 'A movable piece occupies the destination. The measured push can move it aside and let the controlled piece enter that square.'
     : newSupport ? 'Earlier trials showed that a pushed piece can change this surface into a square that supports movement. The chosen route uses that effect.'
     : newMark ? 'The route needs the barrier to stay open while the controlled piece moves away. A movable piece can keep this pressure mark occupied.'
-    : step.pushed ? 'The route includes this displacement before continuing. SIC has already measured what a push does from the current side.'
-    : pushAhead ? 'This walk is part of the approach to a reachable pushing position. Pushing requires standing on the opposite side from the intended displacement.'
+    : step.pushed ? `SIC uses the displacement measured from this side to reposition the movable piece. The route has ${plan.steps.length - index - 1} projected moves after this push.`
+    : pushAhead ? `The planned push uses ${nextPush ?? 'the measured direction'}. The controlled piece needs ${movesToPush} more ${movesToPush === 1 ? 'move' : 'moves'} to reach the side opposite the displacement.`
     : 'The model has a clear walking route from this position to the matching destination. This step advances without moving any other piece.';
   const rejected = plan.blocked && observedCommandLabel(plan.blocked.blockedBy.action_ref);
   const routeBasis = rejected ? `${rejected} from another stance would leave a piece in a narrow passage. The model finds no route from that arrangement.`

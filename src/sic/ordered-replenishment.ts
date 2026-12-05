@@ -2,6 +2,9 @@ import { measureOrderedRecruitment } from '../logos-engine/v6-ordered-recruitmen
 import { orderedRecruitmentAlternativesCooperative, orderedRecruitmentSummary } from '../logos-engine/v6-ordered-recruitment-projection.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -36,10 +39,12 @@ type Step = { action: { action_ref: string; data?: { x: number; y: number } }; k
   projected_context: Encounter | null };
 type Plan = { steps: Step[]; cost: number; survivors: number };
 type State = { epoch: number; order: NativeBox[] | null; count: number; stopped: boolean; evidence: string[]; interactionRef?: string };
-type Proposal = NativeProposal & { order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean };
+type Proposal = NativeProposal & { order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean;
+  finalEncounter?: { room: number; survivors: number } };
 const empty = (epoch = 0): State => ({ epoch, order: null, count: 0, stopped: false, evidence: [] });
 const matches = (a: Encounter, b: Encounter | null) => b !== null && a.room === b.room && a.phase === b.phase
   && a.quota === b.quota && JSON.stringify(a.queue) === JSON.stringify(b.queue) && JSON.stringify(a.enemy) === JSON.stringify(b.enemy);
+const pieces = (count: number) => `${count} ${count === 1 ? 'piece' : 'pieces'}`;
 
 export function createSicOrderedReplenishment(family = orderedReplenishmentId, transferObservedEncounter = false): NativeFamily<Proposal> {
   const learns = family === learnOrderedReplenishmentId;
@@ -99,10 +104,27 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `ordered-replenishment:${need.id}`, actions = [command];
       const binding = point ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
+      const current = orderedRecruitmentSummary(scene) as Encounter;
+      const finalEncounter = engage && !move.projected_context ? { room: current.room, survivors: best.survivors } : undefined;
+      const buttons = scene.buttons as { point: NativePoint; value: number }[];
+      const selectedColor = point ? buttons.find(button => button.point[0] === point[0] && button.point[1] === point[1])?.value : undefined;
+      const selectedPiece = selectedColor === undefined ? 'this piece' : `the ${colorName(selectedColor, observation.palette ?? [])} piece`;
+      const agreement = offers.length > 1 ? ` All ${offers.length} tied plans start with this command.` : '';
+      const resolutionExplanation = engage ? {
+        why: `The queues have ${pieces(current.queue.length)} on the controlled side and ${pieces(current.enemy.length)} opposite. ${finalEncounter
+          ? `This is the last visible encounter. The measured ordering and legend predict ${pieces(best.survivors)} left on the controlled side.`
+          : `The conditional route keeps ${pieces(move.projected_context!.queue.length)} for the next stage.`}${agreement}`,
+        expected: finalEncounter ? 'Check whether the opposing queue clears and which pieces remain before the game advances.'
+          : 'Compare the surviving order and the reinforcement allowance for the next stage.',
+      } : {
+        why: `The allowance permits another piece. In the shortest viable plans, adding ${selectedPiece} at the end prepares the later encounters.${agreement}`,
+        expected: 'Check that the selected piece joins the end of the queue and the allowance decreases by one.',
+      };
       return { status: 'proposed', kind: family, actions, order: scene.order, prediction: move.projected_context, needId: need.id, local,
+        ...(finalEncounter ? { finalEncounter } : {}),
         ...(decision ? { engage, sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation } } : {}),
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}) }],
+        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Keep an ordered team able to pass the visible encounters', mode: local.count ? 'solving' : 'exploration',
           situation: label, agenda: resolved?.entries ?? [], evidence, encounter: scene.order[scene.current], nextEncounter: scene.order[scene.current + 1] ?? null,
@@ -124,10 +146,22 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const matched = !!scene && matches(orderedRecruitmentSummary(scene) as Encounter, proposal.prediction);
       return { matched, seal_prefix: true, reason: matched ? 'ordered_encounter_confirmed' : 'ordered_encounter_contradicted' };
     },
-    record(before, after, _command, _first, second, proposal) {
+    record(before, after, command, _first, second, proposal, _index, frames) {
       if (transferObservedEncounter && after.levels_completed > before.levels_completed && proposal.local.interactionRef) {
         scored = { epoch: after.level_epoch, interaction: proposal.local.interactionRef,
           refs: [...proposal.local.evidence.slice(-4), before.observation_ref, after.observation_ref] };
+      }
+      if (after.levels_completed > before.levels_completed && proposal.finalEncounter) {
+        const { room, survivors } = proposal.finalEncounter;
+        const visible = new Set(publicCompletionFrames(before, after, second, frames ?? []));
+        const witness = observedCompletionFrame(frames ?? [], proposal.order[room]!, frame => {
+          if (!visible.has(frame)) return false;
+          const measured = measureOrderedRecruitment(frame, proposal.order);
+          const result = measured?.rooms[room];
+          return !!result && measured.current === room && result.right.length === 0 && result.left.length === survivors;
+        });
+        if (witness) return { events: [], resolutionCompletion: witness,
+          reviewEvidence: `The winning animation shows the opposing queue empty and ${pieces(survivors)} left on the controlled side, as projected.` };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const scene = measureOrderedRecruitment(second, proposal.order), local = proposal.local;
@@ -135,7 +169,11 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       state = { ...local, order: proposal.order, count: local.count + 1, stopped: !matched,
         ...(proposal.engage && matched ? { interactionRef: after.observation_ref } : {}),
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
-      return { events: [] };
+      const reviewEvidence = matched ? command.action_ref === 'ACTION6'
+        ? 'The piece joined the queue and the allowance changed as projected.'
+        : `The next stage began with ${pieces(proposal.prediction!.queue.length)} in the projected order.`
+        : 'The returned order or allowance differed from the forecast. The current plan stops.';
+      return { events: [], reviewEvidence };
     },
     state: () => ({ ...state, ...(scored ? { scored } : {}) }),
     restore(value: NativeRecord) {

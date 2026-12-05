@@ -1,4 +1,7 @@
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -372,12 +375,32 @@ export function createSicSettleMatchingEdges(): NativeFamily<Proposal> {
       const goal = { kind: 'seat_pieces_at_matching_edges', scope: ref.split(':revision:', 1)[0]!,
         subjects: ['sliding_pieces', 'matching_edges'], parentObjective: parent, satisfactionContract: 'official_completion_after_matched_contacts' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = settleMatchingEdgesId + ':' + need.id;
+      const explainStep = (index: number) => {
+        const planned = slidePath?.[index] ?? step, prior = slidePath?.[index - 1]?.predicted ?? board.pieces;
+        const attaches = !('expectedMode' in planned) || planned.expectedMode.attached;
+        const beforeContacts = prior.filter(piece => matchingContact(piece, grid)).length;
+        const afterContacts = planned.predicted.filter(piece => matchingContact(piece, grid)).length;
+        const moves = (route?.length ?? ordinary!.moves) - index;
+        if (planned.input === 'ACTION5') return {
+          why: attaches ? 'The planned positions put pieces next to edges of their own colors. Enabling attachment tests whether those pieces stay there.'
+            : 'One or more pieces need to leave an edge to make room for the remaining slides.',
+          expected: 'Compare the attachment indicator and the positions of the pieces after the control changes.',
+        };
+        const direction = planned.direction === null ? '' : ` toward the ${['top', 'bottom', 'left', 'right'][planned.direction]} edge`;
+        const why = attaches && afterContacts > beforeContacts
+          ? `The slide${direction} is predicted to bring more pieces to edges of their own colors.`
+          : `The slide${direction} sets up the next matching contact. The planned route has ${moves} ${moves === 1 ? 'move' : 'moves'} left.`;
+        return { why, expected: attaches
+          ? `Check the returned positions and whether ${afterContacts} of ${planned.predicted.length} pieces touch a matching edge.`
+          : 'Check the new positions while the attachment control remains released.' };
+      };
       return {
         status: 'proposed', kind: settleMatchingEdgesId, actions, grid, predicted, blockers: board.blockers, needId: need.id,
         ...(slidePath ? { slidePath, attachmentMarks: { ...(board.freeMark === undefined ? {} : { freeMark: board.freeMark }),
           ...(board.fixedMark === undefined ? {} : { fixedMark: board.fixedMark }) } } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: actions.map((command, i) => ({ action: command, expected_after: slidePath?.[i]?.expectedMode ?? targetBox })),
+        steps: actions.map((command, i) => ({ action: command, expected_after: slidePath?.[i]?.expectedMode ?? targetBox,
+          resolutionExplanation: explainStep(i) })),
         sicSituationCard: { strategy, need: 'Bring every moving piece into contact with a matching edge', mode, situation, evidence,
           agenda: nav.entries, triggerCard: nav.card, ...(directionBox ? { edge: directionBox } : {}), movesRemaining: route?.length ?? ordinary!.moves,
           slides: moved.map(({ from, piece }) => ({ from: tileBox(grid, from), to: tileBox(grid, piece),
@@ -407,7 +430,9 @@ export function createSicSettleMatchingEdges(): NativeFamily<Proposal> {
     },
     record(before, after, command, first, second, proposal, index, frames) {
       const edge = proposal.slidePath?.[index]?.triedEdge;
-      if (after.levels_completed > before.levels_completed || expectedBoard(second, proposal, index)) {
+      const won = after.levels_completed > before.levels_completed;
+      const matched = won || expectedBoard(second, proposal, index);
+      if (matched) {
         learn(before, after, command, first, second, frames);
       } else if (memory && edge) {
         const edges = memory.refuted?.epoch === before.level_epoch ? memory.refuted.edges : [];
@@ -415,7 +440,20 @@ export function createSicSettleMatchingEdges(): NativeFamily<Proposal> {
       } else if (memory) {
         memory = { ...memory, blockedEpoch: before.level_epoch };
       }
-      return { events: [] };
+      if (won) {
+        const { grid } = proposal, step = proposal.slidePath?.[index], predicted = step?.predicted ?? proposal.predicted;
+        if (predicted.length && step?.expectedMode.attached !== false && predicted.every(piece => matchingContact(piece, grid))
+          && !expectedBoard(first, proposal, index)) {
+          const bounds = encloseReturnRegions(edgeBox(grid, 0), [edgeBox(grid, 1), edgeBox(grid, 2), edgeBox(grid, 3)]);
+          const visible = new Set(publicCompletionFrames(before, after, second, frames));
+          const witness = observedCompletionFrame(frames, bounds, frame => visible.has(frame) && expectedBoard(frame, proposal, index));
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows every piece settled against an edge of its own color.' };
+        }
+        return { events: [] };
+      }
+      return { events: [], reviewEvidence: matched ? 'The pieces settled in the projected positions and the fixed pieces held their contacts.'
+        : 'The returned positions or attachment setting differed from the projection. SIC revises the route.' };
     },
     state: () => ({ memory }),
     restore(value: NativeRecord) { memory = structuredClone((value.memory ?? null) as Memory | null); },
