@@ -28,6 +28,7 @@ type Proposal = NativeProposal & { readonly local: Memory; readonly index: numbe
 
 const same = (a: NativePoint | undefined, b: NativePoint) => !!a && a[0] === b[0] && a[1] === b[1];
 const key = ([x, y]: NativePoint) => `${x},${y}`;
+const location = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
 const span = (box: NativeBox, axis: 0 | 1) => box[axis + 2]! - box[axis]! + 1;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const areaBox = ([x, y]: NativePoint, h: number): NativeBox => [x - h, y - h, x + h, y + h];
@@ -514,15 +515,16 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const [x, y] = point, radius = (local.scene.side - 1) / 2;
       const id = linkedGroupRouteId + ':' + need.id, action = { action_ref: 'ACTION6', data: { x, y } };
-      const purpose = pickup ? 'reach the next source of color' : 'reach the marked destination';
+      const destination = pickup ? `the next source of color at ${location(pickup.point)}` : `the marked destination at ${location(group.goal)}`;
       const resolutionExplanation = selecting ? {
-        why: `The central piece needs this marker to move so it can ${purpose}. Select the marker before changing its position.`,
+        why: `Select the marker at ${location(anchor)} so it can move to ${location(move.point)}. That is the next change on the route to ${destination}.`,
         expected: 'Check that the selected marker changes and the central pieces stay in place.',
       } : {
-        why: `${supported ? 'The central piece has followed the average position of its linked markers.' : 'The central piece starts at the average position of its linked markers.'} Moving this marker is the next step to ${purpose}.`,
+        why: `${supported ? 'The central piece has followed the average position of its linked markers.' : 'The central piece starts at the average position of its linked markers.'} Moving this marker to ${location(move.point)} puts that average at ${location(prediction)} on the route to ${destination}.`,
         expected: pickup && same(prediction, pickup.point) ? 'Check whether the central piece takes on the expected colors and keeps its other colors.'
           : same(prediction, group.goal) ? 'Check for contact and a change at this destination while earlier contacts stay in place.'
             : 'Check the piece at the projected center and verify that earlier contacts stay in place.',
+        ...(group.confirmedAt ? { evidence: [group.confirmedAt] } : {}),
       };
       return {
         status: 'proposed', kind: linkedGroupRouteId, local, index, move, selecting, prediction, needId: need.id,
@@ -572,7 +574,16 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
           ? 'The winning animation shows the last destination change shade while the earlier contacts stay in place.'
           : 'The winning animation shows the central piece reach its destination and the target marks change shade.' };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        if (selecting || after.levels_completed <= before.levels_completed) return { events: [] };
+        const target = group.pickups?.[0]?.point ?? group.goal;
+        const earlier = local.groups.filter(item => !!item.contactAt).length;
+        const expected = same(prediction, target) ? `SIC expected the piece to reach ${location(target)} on this click.`
+          : `SIC expected the piece to reach ${location(prediction)} on its way to ${location(target)}. The level advanced before the planned route ended.`;
+        return { events: [], reviewEvidence: [expected,
+          earlier ? `SIC had already observed contact at ${earlier} other ${earlier === 1 ? 'target' : 'targets'}.` : '',
+          'The board transition leaves the piece’s final position unverified.'].filter(Boolean).join(' ') };
+      }
       const { points, matched, contactColor, acquired } = verifyMove(proposal, after, first, second);
       const touching = contactColor !== null;
       if (matched && selecting) state = local;
