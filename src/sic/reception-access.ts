@@ -1,7 +1,9 @@
 import { measureReceptionService, receptionServiceCarriers, receptionServicePath } from '../logos-engine/v6-reception-service-observation.ts';
-import type { NativeBox, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
+import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -15,7 +17,7 @@ import { chooseReceptionSequence, receptionBadgesAtReturn, receptionSequenceRetu
 export const receptionAccessId = 'sic_reception_access';
 export const learnReceptionAccessId = 'sic_learn_reception_access';
 export const receptionAccessStrategies = navigationPrimitives;
-type Scene = { pitch: number; background: number; cells: NativePoint[]; target: { anchor: NativePoint; color: number };
+type Scene = { box: NativeBox; pitch: number; background: number; cells: NativePoint[]; target: { anchor: NativePoint; color: number };
   support_candidates: { anchor: NativePoint }[]; counterparts: { request_shape: string; request_bbox: NativeBox; body_bbox: NativeBox }[] };
 type State = { epoch: number; count: number; scene: Scene; controls: Record<string, NativePoint>; trials: string[]; waits: number;
   last: { action: string; from: NativePoint | null } | null; evidence: string[]; stopped: boolean };
@@ -41,7 +43,15 @@ function onSupport(rows: NativeRows, layout: { pitch: number; cells: NativePoint
     && receptionServiceCarriers(rows, layout).some(body => equal(body.anchor, support));
 }
 
-function receptionArrival(frames: readonly NativeRows[], layout: { pitch: number; cells: NativePoint[]; background: number },
+function oldReceptionFrames(before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows,
+  frames: readonly NativeRows[], board: NativeBox) {
+  const [l, t, r, b] = board;
+  const visible = new Set(publicCompletionFrames(before, after, second, frames));
+  return frames.map(frame => visible.has(frame) && ([[l, t], [r, t], [l, b], [r, b]] as const)
+    .every(([x, y]) => frame[y]?.[x] !== undefined && frame[y]![x] === first[y]?.[x]) ? frame : []);
+}
+
+function receptionArrival(first: NativeRows, frames: readonly NativeRows[], layout: { pitch: number; cells: NativePoint[]; background: number },
   support: NativePoint, requestBox: NativeBox, requestShape?: string) {
   const targetBox = box(support, layout.pitch), bounds = encloseReturnRegions(targetBox, [requestBox]);
   const occupies = (frame: NativeRows) => onSupport(frame, layout, support);
@@ -53,6 +63,24 @@ function receptionArrival(frames: readonly NativeRows[], layout: { pitch: number
   });
   if (resolutionCompletion) return { resolutionCompletion,
     reviewEvidence: 'The winning animation shows the carrier and the shape matching the request together at the marked support.' };
+  const original = geometricComponents(first).find(part => part.bbox.every((coordinate, i) => coordinate === requestBox[i]));
+  if (original) {
+    const showsRequestAtSupport = (rows: NativeRows) => geometricComponents(rows).some(part => inside(targetBox, part.bbox)
+      && part.normalized.length === original.normalized.length
+      && part.normalized.every((point, i) => equal(point, original.normalized[i]!)));
+    const appears = !showsRequestAtSupport(first), held = occupies(first);
+    const displayedChange = observedCompletionFrame(frames, bounds, frame => {
+      const [left, top] = requestBox;
+      return original.mask.every(([x, y]) => frame[top + y]?.[left + x] !== first[top + y]?.[left + x])
+        && (held || appears && showsRequestAtSupport(frame));
+    });
+    if (displayedChange) {
+      const located = appears && showsRequestAtSupport(frames[displayedChange.frameIndex]!);
+      return { resolutionCompletion: displayedChange,
+        reviewEvidence: located ? 'The shape from the request appears on the marked support as the request display changes.'
+          : 'The controlled piece is on the marked support before the last command. In the winning animation, the visible request changes.' };
+    }
+  }
   const arrival = observedCompletionFrame(frames, bounds, occupies);
   return arrival?.frameIndex != null ? { resolutionAnimation: { frameIndex: arrival.frameIndex, bounds },
     reviewEvidence: 'The carrier is visible on the marked support during the winning animation. The exact reception condition remains open.' } : undefined;
@@ -351,21 +379,26 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'carrier_projection_observed' : 'compare_carrier_and_support_return', observed };
     },
-    record(before, after, issued, _first, second, proposal, index, frames = []) {
+    record(before, after, issued, first, second, proposal, index, frames = []) {
+      const observed = (board: NativeBox) => oldReceptionFrames(before, after, first, second, frames, board);
       if (isSequence(proposal)) {
         if (after.levels_completed > before.levels_completed && remembered) {
           remembered = { ...remembered, epoch: after.level_epoch,
             evidence: [...proposal.sequence.evidence.slice(-4), before.observation_ref, after.observation_ref] };
           const { sequence: local, step } = proposal;
+          const samples = observed(local.layout.box);
           const bounds = encloseReturnRegions(box(step.support, local.layout.pitch), local.badges.map(badge => badge.box));
-          const resolutionCompletion = observedCompletionFrame(frames, bounds, frame => {
+          const heldBefore = onSupport(first, local.layout, step.support) && receptionBadgesAtReturn(local, first).changed.length === 0;
+          const resolutionCompletion = observedCompletionFrame(samples, bounds, frame => {
             const { receipts, changed } = receptionBadgesAtReturn(local, frame);
             return receipts.length === local.receipts.length && changed.length === 1 && receipts.length + 1 === local.badges.length
-              && onSupport(frame, local.layout, step.support);
+              && (heldBefore || onSupport(frame, local.layout, step.support));
           });
           if (resolutionCompletion) return { events: [], resolutionCompletion,
-            reviewEvidence: 'The final request badge changed while the carrier occupied the support. The earlier badge changes remained visible.' };
-          const arrival = observedCompletionFrame(frames, bounds, frame => onSupport(frame, local.layout, step.support));
+            reviewEvidence: heldBefore
+              ? 'The controlled piece is on the active support before the last command. The final request badge changes in the animation and the earlier badges keep their confirmed appearance.'
+              : 'The final request badge changed while the carrier occupied the support. The earlier badge changes remained visible.' };
+          const arrival = observedCompletionFrame(samples, bounds, frame => onSupport(frame, local.layout, step.support));
           if (arrival?.frameIndex != null) return { events: [], resolutionAnimation: { frameIndex: arrival.frameIndex, bounds },
             reviewEvidence: `The carrier is visible at the active support at ${where(step.support)}. The final badge change remains unverified.` };
           return { events: [] };
@@ -385,7 +418,7 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
             evidence: [...proposal.activation.evidence.slice(-4), before.observation_ref, after.observation_ref] };
           const { layout, target } = proposal.activation;
           const request = layout.requests.length === 1 ? layout.requests[0] : undefined;
-          return { events: [], ...(request ? receptionArrival(frames, layout, target, request) : undefined) };
+          return { events: [], ...(request ? receptionArrival(first, observed(layout.box), layout, target, request) : undefined) };
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state || !remembered) return { events: [] };
         const result = recordReceptionActivation(proposal.activation, proposal.step, second, after.frame_hash, after.observation_ref, remembered);
@@ -417,7 +450,8 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
           evidence: [...local.evidence.slice(-4), before.observation_ref, after.observation_ref] };
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
           const request = local.scene.counterparts[0];
-          return { events: [], ...(request ? receptionArrival(frames, local.scene, local.scene.target.anchor, request.request_bbox, request.request_shape) : undefined) };
+          return { events: [], ...(request ? receptionArrival(first, observed(local.scene.box), local.scene, local.scene.target.anchor,
+            request.request_bbox, request.request_shape) : undefined) };
         }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
