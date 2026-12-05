@@ -16,8 +16,8 @@ function coversRegion(rows: NativeRows, [left, top, right, bottom]: NativeBox): 
 
 /** Reuse the measured pre-transition condition on the actual ordered animation. */
 export function observedCompletionFrame(frames: readonly NativeRows[], bounds: NativeBox,
-  matches: (frame: NativeRows) => boolean): NativeAnimationWitness | undefined {
-  const frameIndex = frames.findIndex(frame => coversRegion(frame, bounds) && matches(frame));
+  matches: (frame: NativeRows, index: number) => boolean): NativeAnimationWitness | undefined {
+  const frameIndex = frames.findIndex((frame, index) => coversRegion(frame, bounds) && matches(frame, index));
   return frameIndex < 0 ? undefined : { frameIndex, bounds };
 }
 
