@@ -416,7 +416,7 @@ function explainPairedReturn(step: Step, start: NativePoint, observed: ReturnTyp
   if (!step.crossing) return `The moving square reached ${destination} from ${where(start)} along the visible floor.`;
   const landing = `A matching square appeared at ${destination}, beyond the opening at ${where(step.crossing.to.point)}.`;
   if (!observed.moved) return `${landing} The expected visit indicators were not confirmed.`;
-  return observed.markers ? `${landing} The passage indicators changed as expected.` : landing;
+  return observed.markers ? `${landing} The passage indicators also changed.` : landing;
 }
 
 function acquireMotion(rows: NativeRows, ref: string, epoch: number, execution: NativeExecution | undefined): Memory | null {
