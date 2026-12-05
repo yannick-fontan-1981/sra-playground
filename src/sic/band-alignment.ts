@@ -35,6 +35,22 @@ const senses = ['into_clicked', 'away_from_clicked'] as const;
 const swapsMarkers = (current: Pick<PassageReading, 'carried'>, move: PassageStep) =>
   move.next.carried.filter((band, i) => band !== current.carried[i]).length > 1;
 
+function bandChange(current: readonly number[], next: readonly number[], model: Model) {
+  if (current.length !== next.length) return;
+  const donor = next.findIndex((length, index) => length < current[index]!);
+  const receiver = next.findIndex((length, index) => length > current[index]!);
+  if (donor < 0 || receiver < 0) return;
+  const unit = current[donor]! - next[donor]!;
+  if (next[receiver]! - current[receiver]! !== unit
+    || next.some((length, index) => index !== donor && index !== receiver && length !== current[index])) return;
+  const bands = `band ${donor + 1} to band ${receiver + 1}, counted ${model.axis === 0 ? 'from the top' : 'from the left'}`;
+  return `${unit} ${unit === 1 ? 'pixel' : 'pixels'} of filled length from ${bands}`;
+}
+
+function bandsAtTargets(quantities: readonly number[], model: Model) {
+  return Object.entries<number>(model.targets).every(([index, amount]) => quantities[Number(index)] === amount);
+}
+
 function observedIntakeLimits(refusals: readonly IntakeRefusal[]) {
   const limits = new Map<string, IntakeRefusal & { support: string }>();
   const first = new Map<string, IntakeRefusal>();
@@ -239,7 +255,21 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
         }
       }
       return { status: 'proposed', kind: family, actions, model, current, start, control, expected, needId: need.id,
-        ...(route.length > 1 ? { route } : {}), ...(adopted ? { adopted } : {}), steps,
+        ...(route.length > 1 ? { route } : {}), ...(adopted ? { adopted } : {}), steps: steps.map((step, index) => {
+          const leg = route[index]!;
+          const transfer = leg.expected && bandChange(leg.current, leg.expected, model);
+          const projected = strategy === 'P07' && transfer;
+          const remainingMoves = path.length - index;
+          return { ...step, resolutionExplanation: projected ? {
+            why: `Earlier clicks showed how filled length transfers between bands. ${remainingMoves === 1
+              ? 'This is the last transfer needed to line up the markers.'
+              : `This transfer starts the remaining ${remainingMoves} moves that bring every moving marker into line.`}`,
+            expected: `Look for a transfer of ${transfer}. Compare the moving markers with their fixed references.`,
+          } : {
+            why: 'The control is beside two bands and its effect in this arrangement is still untested. The two bands give SIC a way to tell which direction the material moves.',
+            expected: 'Compare the filled length of both bands and watch whether their markers move with the transfer.',
+          } };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -278,7 +308,7 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
         reason: scored ? 'official_boundary' : matched === false ? 'band_transfer_contradicted' : 'observed_band_return',
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
-    record(before, after, _command, _first, second, proposal, index, frames) {
+    record(before, after, _command, first, second, proposal, index, frames) {
       if (proposal.passage) {
         const { state: source, moves } = proposal.passage, move = moves[index]!;
         const local = index > 0 && passage?.epoch === before.level_epoch ? passage : source;
@@ -329,13 +359,23 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
         retained = { epoch: after.level_epoch, score: after.levels_completed, sense: state.sense,
           refs: [...state.evidence.slice(-3), after.observation_ref] };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      const { model } = proposal, { current, control, expected } = proposal.route?.[index] ?? proposal;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        if (after.levels_completed > before.levels_completed && expected && bandsAtTargets(expected, model) && !bandsAtTargets(current, model)) {
+          const bounds: NativeBox = [0, 0, first[0]!.length - 1, first.length - 1];
+          const witness = observedCompletionFrame(frames, bounds, frame => equal(bandQuantities(frame, model), expected)
+            && markersMatch(frame, model, proposal.start, expected));
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows the predicted filled lengths, with the moving markers lined up at their fixed references.' };
+          return { events: [], reviewEvidence: 'The model projected that this transfer would line up the moving and fixed markers. Their alignment remains unverified in the return.' };
+        }
+        return { events: [] };
+      }
       if (state.epoch !== before.level_epoch) {
         state = proposal.adopted ? structuredClone(proposal.adopted) : empty(before.level_epoch);
         state.start = proposal.start;
         state.model = proposal.model;
       }
-      const { model } = proposal, { current, control } = proposal.route?.[index] ?? proposal;
       const next = bandQuantities(second, model), test: Trial = [current, control];
       state.tried.push(test);
       if (equal(current, next)) {
@@ -347,7 +387,11 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
           state.evidence.push(after.observation_ref);
         } else state.rejected = true;
       }
-      return { events: [] };
+      const transfer = bandChange(current, next, model);
+      return { events: [], reviewEvidence: transfer ? `The return transferred ${transfer}.${expected && !equal(next, expected)
+        ? ' The transfer differs from the projection, so the route needs to be checked again.' : ''}`
+        : equal(current, next) ? 'The measured filled lengths of both bands stayed the same.'
+          : 'The returned bands did not show the same amount leaving one band and entering another.' };
     },
     state: () => ({ ...state, retained, passage }),
     restore(value: NativeRecord) {

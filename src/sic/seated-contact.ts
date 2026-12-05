@@ -303,16 +303,17 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         side: proposal.local.scene.side, ref: after.observation_ref, usedRoomMap: !!proposal.local.roomRoute };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? routeState(proposal, index);
       const step = proposal.path[index]!;
+      const changedLevel = before.level_epoch !== after.level_epoch || before.state !== after.state;
       if (after.levels_completed > before.levels_completed && same(step.at, origin(local.scene.frame.bbox))) {
         const { piece, frame, side } = local.scene;
         const proof = observedPatternArrival(first, frames ?? [], { source: footprint(local.at, side),
           destination: frame.bbox, mask: piece.mask, ink: piece.color });
         if (proof) return { events: [], resolutionCompletion: proof,
           reviewEvidence: 'The winning animation shows the piece’s pattern inside the receiving frame and a change at its previous tile.' };
-        if (local.seated && outcome(first, local, { ...step, at: local.at }).kind === 'contact') return { events: [],
+        if (changedLevel && local.seated && outcome(first, local, { ...step, at: local.at }).kind === 'contact') return { events: [],
           reviewEvidence: 'Before the winning move, the piece touched the receiving frame from the adjacent tile. SIC sent the direction into the frame. The piece’s arrival inside the frame remains unverified.' };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (changedLevel) return { events: [] };
       const { kind: result, at } = outcome(second, local, step);
       if (local.roomRoute && proposal.roomStep) {
         const assessment = assessRoomStep(local.roomRoute, proposal.roomStep, first, second, local.at, at, result);

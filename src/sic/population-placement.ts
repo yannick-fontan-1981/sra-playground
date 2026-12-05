@@ -64,7 +64,7 @@ function explainReferenceStep(scene: Scene, choice: Choice, support: Support | n
     const entrances = neighbors.map(([dy, dx]) => key([slot[0] + dy, slot[1] + dx])).filter(cell => floor.has(cell));
     return entrances.length > 0 && entrances.every(cell => reference.has(cell));
   })();
-  const index = choice.ordered ? order?.indexOf(choice) ?? -1 : -1;
+  const index = order?.indexOf(choice) ?? -1;
   const nextArrival = index >= 0 && slot && (!choice.expected || key(choice.expected) !== key(slot)) ? order!.slice(index + 1)
     .findIndex(step => step.expected && key(step.expected) === key(slot)) : -1;
   const distance = nextArrival >= 0 ? ` The route has ${nextArrival + 1} ${nextArrival === 0 ? 'move' : 'moves'} left to that position.` : '';
@@ -89,10 +89,12 @@ function explainReferenceStep(scene: Scene, choice: Choice, support: Support | n
       : `Check that the moving piece reaches board pixel (${point.x}, ${point.y}) on the way to the test position.`,
   };
   const why = isSupport && slotName ? `Placing a piece at ${slotName} changes the neighbors of the reference pieces so their colors can match.${distance}`
-    : reachesSlot ? 'The measured direction reaches the empty position assigned to this piece by the reference layout.'
+    : reachesSlot ? `The reference needs a piece at ${slotName}. This measured step should fill that open square.`
       : choice.ordered && slotName ? `This move follows the selected placement order toward ${slotName}.${access}${distance}`
-        : choice.retainsSlot ? 'This move keeps the assigned destination reachable along with a distinct position for every other piece.'
-          : 'The measured direction follows the route to the position assigned to this piece.';
+        : slotName ? `This step moves the piece to ${referenceSquare(expected)} on its route to ${slotName}.${distance} ${choice.retainsSlot
+          ? 'The earlier assignment still leaves a distinct reachable destination for every other piece.'
+          : 'That assignment leaves a distinct reachable destination for every other piece.'}`
+          : `The measured direction should move the piece from ${referenceSquare(choice.cell)} to ${referenceSquare(expected)}.`;
   return { why, expected: `Check for the piece at board pixel (${point.x}, ${point.y}) and compare the colors of any neighboring pieces.` };
 }
 
@@ -574,7 +576,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         ...(planned.length > 1 ? { route: planned } : {}),
         steps: planned.map(step => ({ action: step.command, expected_after: (step.ordered || planned.length > 1) && step.expected
           ? cellBox(scene, step.expected) : null, ...(binding && step.command.action_ref === 'ACTION6' ? { point_binding: binding } : {}),
-          resolutionExplanation: explainReferenceStep(scene, step, local.support, local.ordered) })),
+          resolutionExplanation: explainReferenceStep(scene, step, local.support, route.includes(step) ? route : local.ordered) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
