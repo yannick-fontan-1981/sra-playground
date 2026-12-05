@@ -36,6 +36,12 @@ test('a final jump image requires the same scene and the piece at the exact land
   intermediateStays[7]![6] = 9;
   assert.equal(observeFinalReduction(before, [intermediateStays], source, middle, landing, 9, onePiece), undefined);
 
+  const partial = observeFinalReduction(before, [after], source, middle, landing, 9, () => false, { allowPartial: true });
+  assert.equal(partial?.resolutionCompletion.effectOnly, true);
+  assert.match(partial?.reviewEvidence ?? '', /total number of pieces .* stays open/);
+  assert.equal(observeFinalReduction(before, [intermediateStays, nextScene], source, middle, landing, 9,
+    () => false, { allowPartial: true }), undefined);
+
   const recolored = after.map(row => row.map(ink => ink === 9 ? 12 : ink));
   const matchesColor = (frame: readonly (readonly number[])[]) => frame.flat().filter(ink => ink === 12).length === 3;
   assert.equal(observeFinalReduction(before, [after, recolored], source, middle, landing, 9, matchesColor, { landingInk: 12 })?.resolutionCompletion.frameIndex, 1);

@@ -300,13 +300,25 @@ async function proposeContactRoute(id: string, observation: NativeObservation, r
   const composition = id + ':' + need.id;
   const action: NativeCommand = { action_ref: move.input, data: click ? { x: click[0], y: click[1] } : {} };
   const actions = [action];
-  const expected = click ? `The piece at ${boardPosition(points[chosen]!)} should show the selection mark. The pieces should stay in place.`
-    : move.contact !== null ? `The contacted piece should reach ${boardPosition(points[goalIndex]!)} while the controlled piece stays available.`
-      : `The selected piece should reach ${boardPosition(points[chosen]!)} and the other pieces should stay in place.`;
+  const place = ([left, top]: NativeBox) => `row ${top + 1}, column ${left + 1}`;
+  const beforePosition = (piece: number) => place(contactBox(scene, position.pieces[piece]!, piece));
+  const exactGoal = (piece: number) => place(contactBox(scene, route.path.at(-1)!.position.pieces[piece]!, piece));
+  const transferIndex = route.path.findIndex(step => step.contact !== null);
+  const transfer = route.path[transferIndex];
+  const approach = transfer?.contact != null && transferIndex > 0 && transfer.position.selected === chosen
+    ? `The next contact uses it to move the piece at ${place(contactBox(scene,
+      route.path[transferIndex - 1]!.position.pieces[transfer.contact]!, transfer.contact))} toward its opening at ${exactGoal(transfer.contact)}.`
+    : `Its matching opening in this route is at ${exactGoal(chosen)}.`;
+  const reason = click ? `Select the piece at ${beforePosition(chosen)} for this route. ${approach}`
+    : move.contact !== null ? `The controlled piece can make contact to move the piece from ${beforePosition(goalIndex)} to ${place(points[goalIndex]!)}. Its matching opening in this route is at ${exactGoal(goalIndex)}.`
+      : `Move the selected piece to ${place(points[chosen]!)}. ${approach}`;
+  const expected = click ? `The piece at ${place(points[chosen]!)} should show the selection mark. The pieces should stay in place.`
+    : move.contact !== null ? `The contacted piece should reach ${place(points[goalIndex]!)} while the controlled piece stays available.`
+      : `The selected piece should reach ${place(points[chosen]!)} and the other pieces should stay in place.`;
   return {
     status: 'proposed', kind: id, contactRoute: route, contactMove: move, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-    steps: [{ action, expected_after: points, resolutionExplanation: { why: `${situation}. The plan uses ${route.path.length} remaining ${route.path.length === 1 ? 'command' : 'commands'} to fit the pieces into their openings.`, expected },
+    steps: [{ action, expected_after: points, resolutionExplanation: { why: `${reason} The plan uses ${route.path.length} remaining ${route.path.length === 1 ? 'command' : 'commands'} to fit the pieces into their openings.`, expected },
       ...(witness ? { point_binding: witness } : {}) }],
     sicSituationCard: { strategy: choice.selected.id, need: fixed ? 'Fit the controlled piece and pushed cargo into their openings'
       : 'Fill each opening while keeping the remaining launchers available',
