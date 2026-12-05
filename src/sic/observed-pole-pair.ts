@@ -1,5 +1,7 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { coupledPiecesKey, settleCoupledPieces, type CoupledPiece as Piece } from './coupled-piece-settling.ts';
 import { planCoupledApproach } from './coupled-approach.ts';
@@ -38,6 +40,8 @@ const rotate = (direction: number, quarter: number) => (4 + direction + quarter)
 const inBoard = (x: number, y: number, rows: NativeRows) => y >= 0 && y < rows.length && x >= 0 && x < rows[y]!.length;
 const marker = (tile: Tile) => key([tile.edges[0]!, tile.center, tile.inner]);
 const uniform = (values: readonly number[]) => values.every(value => value === values[0]);
+const cell = ([column, row]: NativePoint) => `row ${row + 1}, column ${column + 1}`;
+const turnDirection = (quarter: number) => quarter === 1 ? 'clockwise' : 'counterclockwise';
 
 function measuredGrid(observation: NativeObservation): Grid | null {
   const clusters = new Map<string, Set<string>>();
@@ -115,6 +119,18 @@ function box(grid: Grid, [c, r]: NativePoint): NativeBox {
   return [x - radius, y - radius, x + radius, y + radius];
 }
 
+function coupledCompletion(layout: Layout, before: NativeRows, frames: readonly NativeRows[]) {
+  const bounds = encloseReturnRegions(box(layout.grid, layout.goal), readPieces(before, layout).map(piece => box(layout.grid, piece.point)));
+  const proof = observedCompletionFrame(frames, bounds, rows => observedGoalContact(rows, layout));
+  return proof ? { resolutionCompletion: proof,
+    reviewEvidence: 'The marked cell is visible before the turn. In the winning animation, a piece occupies that same cell.' } : undefined;
+}
+
+export function measuredCoupledCompletion(observation: NativeObservation, before: NativeRows, frames: readonly NativeRows[]) {
+  const layout = readLayout(observation, before);
+  return layout ? coupledCompletion(layout, before, frames) : undefined;
+}
+
 function selectedPair(pieces: Piece[]): [Piece, Piece] | null {
   const selected = pieces.filter(piece => piece.selected);
   return pieces.length === 2 && selected.length === 1 ? [selected[0]!, pieces.find(piece => !piece.selected)!] : null;
@@ -159,6 +175,22 @@ function confirmPairReturn(proposal: PairProposal, rows: NativeRows, turns: Reco
     : samePoint(selected.point, local.expected[0]) && samePoint(partner.point, local.expected[1]);
 }
 
+function pairExplanation(local: Local, evidence: string[]) {
+  const { stage, driver, partner, layout } = local;
+  if (stage === 0) return {
+    why: `Select the piece at ${cell(driver)}. If the two pieces move apart along their shared line, this one is the only one whose path ends on the marked cell at ${cell(layout.goal)}.`,
+    expected: 'The selection mark should appear on this piece while both pieces keep their positions and orientations.', evidence,
+  };
+  if (stage === 1) return {
+    why: 'Use the turn measured earlier. A first quarter-turn takes the selected piece out of line with its partner. A second turn can then bring its opposite face into the shared line.',
+    expected: 'Only the selected piece should turn. Both pieces should stay in place.', evidence,
+  };
+  return {
+    why: 'The first turn changed the orientation without moving either piece. A second turn puts matching faces opposite each other. The model predicts they will move apart until their paths end.',
+    expected: `The selected piece should settle on the marked cell at ${cell(layout.goal)}. Its partner, now at ${cell(partner)}, should move toward ${cell(local.expected[1])}.`, evidence,
+  };
+}
+
 function selectNetworkPiece(pieces: Piece[], grid: Grid, focus: NativePoint): Step {
   return { action: { action_ref: 'ACTION6', data: { x: grid.x + focus[0] * grid.pitch, y: grid.y + focus[1] * grid.pitch } },
     focus, expected: pieces.map(piece => ({ ...piece, selected: samePoint(focus, piece.point) })) };
@@ -190,7 +222,9 @@ function findCoupledStep(pieces: Piece[], network: Network, turns: [string, numb
       if (visited.has(destination)) continue;
       visited.add(destination);
       const first = current.first ?? step;
-      if (step.action.action_ref !== 'ACTION6' && step.expected.some(piece => samePoint(piece.point, layout.goal))) return { step: first, attempt };
+      if (step.action.action_ref !== 'ACTION6' && step.expected.some(piece => samePoint(piece.point, layout.goal))) {
+        return { step: first, attempt, length: current.depth + 1 };
+      }
       queue.push({ pieces: step.expected, depth: current.depth + 1, first, attempt });
     }
   }
@@ -214,9 +248,24 @@ function turnMeasurement(pieces: Piece[], network: Network, action: string, allo
 }
 
 function readNetworkReturn(step: Step, rows: NativeRows, layout: Layout) {
-  const actual = coupledPiecesKey(readPieces(rows, layout));
+  const pieces = readPieces(rows, layout), actual = coupledPiecesKey(pieces);
   const rotation = step.probe?.find(candidate => coupledPiecesKey(candidate.settled) === actual);
-  return { matched: step.probe ? !!rotation : coupledPiecesKey(step.expected) === actual, quarter: rotation?.quarter, actual };
+  return { matched: step.probe ? !!rotation : coupledPiecesKey(step.expected) === actual, quarter: rotation?.quarter, actual, pieces };
+}
+
+function coupledPositionChange(before: Piece[], returned: Piece[], goal: NativePoint) {
+  const newCells = returned.filter(piece => !before.some(prior => samePoint(prior.point, piece.point)));
+  if (newCells.some(piece => samePoint(piece.point, goal))) return 'A piece occupies the marked cell.';
+  if (!newCells.length) return 'The occupied cells stay the same.';
+  if (newCells.length === 1) return `A piece occupies a new cell at ${cell(newCells[0]!.point)}.`;
+  return `Pieces occupy ${newCells.length} new cells. The marked cell stays empty.`;
+}
+
+function describeNetworkReturn(step: Step, first: NativeRows, layout: Layout, result: ReturnType<typeof readNetworkReturn>) {
+  if (step.action.action_ref === 'ACTION6') return 'The selected piece is now marked. The occupied cells and orientations are unchanged.';
+  const turn = result.quarter === undefined ? 'The settled arrangement matches the forecast.'
+    : `The returned face orientations identify a quarter-turn ${turnDirection(result.quarter)}.`;
+  return `${turn} ${coupledPositionChange(readPieces(first, layout), result.pieces, layout.goal)}`;
 }
 
 async function proposeCoupledNetwork(
@@ -235,8 +284,12 @@ async function proposeCoupledNetwork(
     return () => !!execution?.signal?.aborted || now() >= end;
   };
   const pending = network.continuation?.arrangement === scene ? network.continuation.steps : [];
-  let step: Step | null = pending[0] ?? findCoupledStep(pieces, network, turns, remaining, until(160))?.step ?? null;
+  const direct = pending.length ? null : findCoupledStep(pieces, network, turns, remaining, until(160));
+  let step: Step | null = pending[0] ?? direct?.step ?? null;
   let follow = pending.slice(1);
+  let routeReason = pending.length ? 'Continue the projected route because the visible arrangement matches its last check.'
+    : direct ? `The shortest route found with the measured turns uses ${direct.length} ${direct.length === 1 ? 'command' : 'commands'} to settle a piece on the marked cell.`
+      : 'The search has yet to find a route with the measured turns. Try a control whose turn direction is still unknown.';
   if (!step) {
     const trial = available.find(input => /^ACTION[1-4]$/.test(input) && !Object.hasOwn(memory.turns, input));
     if (trial) step = turnMeasurement(pieces, network, trial, allowed);
@@ -252,6 +305,7 @@ async function proposeCoupledNetwork(
       });
       step = path?.[0] ?? null;
       follow = path?.slice(1) ?? [];
+      routeReason = 'The search prioritizes approaches by how far pieces must move and turn to form a pair that can reach the marked cell. This command starts that preparation.';
     }
   }
   if (!step || !available.includes(step.action.action_ref)) return null;
@@ -261,6 +315,16 @@ async function proposeCoupledNetwork(
   const label = observedPolePairStrategies[strategy];
   const ref = observation.observation_ref, parent = 'G_official_completion';
   const evidence: [string, ...string[]] = [ref, ...new Set([...memory.refs, ...network.refs].filter(value => value !== ref))];
+  const explanation = {
+    why: `${routeReason} ${selecting ? `Select the piece at ${cell(focus)} so its marked faces can be turned.`
+      : step.probe ? `Compare the possible quarter-turns of the piece at ${cell(focus)} and the position each predicts.`
+        : `Turn the marked faces of the selected piece at ${cell(focus)}. Its new orientation changes which other pieces it can move with.`}`,
+    expected: selecting ? 'This piece should gain the selection mark. Every piece should stay in its cell.'
+      : step.probe ? step.probe.map(({ quarter, settled }) =>
+        `${quarter === 1 ? 'Clockwise' : 'Counterclockwise'} prediction. ${coupledPositionChange(pieces, settled, layout.goal)}`).join(' ')
+        : `Compare the returned face orientations and occupied cells with the projection. ${coupledPositionChange(pieces, expected, layout.goal)}`,
+    evidence,
+  };
   const point: NativePoint = [layout.grid.x + focus[0] * layout.grid.pitch, layout.grid.y + focus[1] * layout.grid.pitch];
   const binding = selecting ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
   if (selecting && !binding) return null;
@@ -271,7 +335,7 @@ async function proposeCoupledNetwork(
   const id = 'coupled-pieces:' + need.id, actions = [action];
   return { status: 'proposed', kind: observedPolePairId, network, step, attempt, actions, needId: need.id, ...(follow.length ? { follow } : {}),
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-    steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: null }],
+    steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: null, resolutionExplanation: explanation }],
     sicSituationCard: { strategy, mode: 'exploration', need: 'Settle a piece on the marked destination', situation: label, evidence,
       agenda: [], selected: box(layout.grid, focus), partners: pieces.filter(piece => !samePoint(piece.point, focus)).map(piece => box(layout.grid, piece.point)),
       destination: box(layout.grid, layout.goal), projected: expected.filter(piece => !pieces.some(old => samePoint(old.point, piece.point)))
@@ -358,7 +422,8 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
       const id = 'coupled-pair:' + need.id, actions = [action];
       return { status: 'proposed', kind: observedPolePairId, actions, local: state, was, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: stage === 2 ? state.expected : null }],
+        steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: stage === 2 ? state.expected : null,
+          resolutionExplanation: pairExplanation(state, evidence) }],
         sicSituationCard: { strategy, mode: 'solving', need: 'Settle one piece on the marked destination', situation: label, evidence, agenda: [],
           selected: region, partner: box(layout.grid, state.partner), destination: box(layout.grid, layout.goal) },
         question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
@@ -371,39 +436,56 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'current_coupled_pair_bound' : 'coupled_pair_context_changed' };
     },
-    after(proposal, _index, before, after, _first, second) {
+    after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) {
         return { matched: true, seal_prefix: true, reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       }
-      const matched = isNetworkProposal(proposal)
-        ? readNetworkReturn(proposal.step, second, proposal.network.layout).matched
-        : !!witness && confirmPairReturn(proposal, second, witness.turns);
-      return { matched, seal_prefix: true, reason: matched ? isNetworkProposal(proposal) && proposal.step.probe
-        ? 'coupled_rotation_measured' : 'expected_orientation_and_motion_confirmed' : 'orientation_or_motion_prediction_contradicted' };
+      const contradicted = { matched: false, seal_prefix: true, reason: 'orientation_or_motion_prediction_contradicted',
+        observed: 'The selection, orientation or settled positions differ from the forecast. SIC discards this continuation.' };
+      if (isNetworkProposal(proposal)) {
+        const { step, network: { layout } } = proposal, result = readNetworkReturn(step, second, layout);
+        if (!result.matched) return contradicted;
+        return { matched: true, seal_prefix: true, reason: step.probe ? 'coupled_rotation_measured' : 'expected_orientation_and_motion_confirmed',
+          observed: describeNetworkReturn(step, first, layout, result) };
+      }
+      if (!witness || !confirmPairReturn(proposal, second, witness.turns)) return contradicted;
+      const pairReturns = [
+        'The intended piece gained the selection mark. Both pieces kept their positions and orientations.',
+        'The selected piece turned out of line and its partner held its orientation. Both stayed in their original cells.',
+        'The two pieces reached their projected positions. A piece occupies the marked cell. The game has yet to record completion.',
+      ];
+      return { matched: true, seal_prefix: true, reason: 'expected_orientation_and_motion_confirmed', observed: pairReturns[proposal.local.stage] };
     },
-    record(before, after, action, _first, second, proposal, _index, frames) {
+    record(before, after, action, first, second, proposal, _index, frames) {
       if (!witness) return { events: [] };
       const layout = isNetworkProposal(proposal) ? proposal.network.layout : proposal.local.layout;
+      const completion = after.levels_completed > before.levels_completed ? coupledCompletion(layout, first, frames) : undefined;
       if (after.levels_completed > before.levels_completed && frames.some(frame => observedGoalContact(frame, layout))) {
         const demonstratedOutward = witness.rotationOnly && !isNetworkProposal(proposal) && proposal.local.stage === 2
           && frames.some(frame => confirmPairReturn(proposal, frame, witness!.turns));
         witness = { ...witness, epoch: after.level_epoch, refs: [...witness.refs.slice(-4), after.observation_ref] };
         if (demonstratedOutward) delete witness.rotationOnly;
       }
-      if (before.level_epoch !== after.level_epoch) return { events: [] };
+      if (before.level_epoch !== after.level_epoch) return { events: [], ...completion };
       if (isNetworkProposal(proposal)) {
         const { continuation: _pending, ...prior } = proposal.network;
-        const { matched, quarter, actual } = readNetworkReturn(proposal.step, second, layout);
+        const { matched, quarter, actual, pieces } = readNetworkReturn(proposal.step, second, layout);
         network = { ...prior, refs: [...prior.refs.slice(-4), after.observation_ref],
           rejected: matched ? prior.rejected : [...prior.rejected.slice(-30), proposal.attempt],
           ...(matched && proposal.follow?.length ? { continuation: { arrangement: actual, steps: proposal.follow } } : {}) };
         if (quarter !== undefined) witness = { ...witness, turns: { ...witness.turns, [action.action_ref]: quarter },
           refs: [...witness.refs.slice(-4), after.observation_ref] };
-        return { events: [] };
+        if (quarter === undefined) return { events: [], ...completion };
+        const bounds = encloseReturnRegions(box(layout.grid, proposal.step.focus),
+          [...readPieces(first, layout), ...pieces].map(piece => box(layout.grid, piece.point)));
+        const trial = observedCompletionFrame(frames, bounds,
+          rows => coupledPiecesKey(readPieces(rows, layout)) === actual);
+        return { events: [], ...completion,
+          ...(trial?.frameIndex != null ? { resolutionAnimation: { frameIndex: trial.frameIndex, bounds } } : {}) };
       }
       const changed = confirmPairReturn(proposal, second, witness.turns), previous = proposal.local;
       local = { ...previous, stage: previous.stage === 0 ? 1 : 2, stopped: !changed || previous.stage === 2 };
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ training, witness, local, network }),
     restore(value: NativeRecord) {

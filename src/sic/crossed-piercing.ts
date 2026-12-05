@@ -119,6 +119,20 @@ export function readCrossedPiercing(rows: NativeRows, stride: number, prior?: Cr
 const address = (width: number, axis: Axis, line: number, reach: number) =>
   axis === 0 ? line * width + reach : reach * width + line;
 
+function matchingPrefix(loaded: readonly Cube[], targets: readonly number[]) {
+  const fault = targets.findIndex((type, index) => loaded[index]?.type !== type);
+  return fault < 0 ? targets.length : fault;
+}
+
+export function crossedReferenceProgress(layout: CrossedPiercingLayout, pose: CrossedPiercingPose) {
+  return layout.shafts.map(({ axis, targets }, index) => {
+    const { line, reach } = pose.heads[index]!;
+    const shaft = new Set(Array.from({ length: reach + 1 }, (_, offset) => address(layout.width, axis, line, offset)));
+    const loaded = pose.cubes.filter(cube => shaft.has(cube.at)).sort((a, b) => a.at - b.at);
+    return { matched: matchingPrefix(loaded, targets), total: targets.length };
+  });
+}
+
 function stepCrossed(layout: CrossedPiercingLayout, obstacles: ReadonlySet<number>, pose: CrossedPiercingPose, active: number,
   [dx, dy]: NativePoint): CrossedPiercingPose | null {
   const { width, height, shafts } = layout;
@@ -187,8 +201,8 @@ export function planCrossedPiercing(layout: CrossedPiercingLayout, pose: Crossed
       const transverse = axis === 0 ? height : width, forward = axis === 0 ? width : height;
       const loaded = pose.cubes.filter(({ at }) => coordinates[at]![1 - axis] === line && coordinates[at]![axis] <= reach)
         .sort((a, b) => a.at - b.at);
-      const fault = targets.findIndex((type, j) => loaded[j]?.type !== type);
-      if (fault < 0) continue;
+      const fault = matchingPrefix(loaded, targets);
+      if (fault === targets.length) continue;
       outstanding++;
       let minimum = Infinity;
       const counts = new Map<number, number>();
