@@ -270,6 +270,8 @@ test('summarize only contiguous verified steps and keep contradictions, stopping
   assert.equal(level?.timeline.length, 15);
   assert.equal(level?.contradictions, 2);
   assert.equal(level?.reasons, 3);
+  assert.equal(level?.recentObjectives?.commands, 15);
+  assert.equal(level?.recentObjectives?.repeated[0]?.count, 15);
   assert.deepEqual(level?.phases.slice(0, 2).map(phase => [phase.action, phase.latest]), [[3, 4], [5, 5]]);
   assert.equal(level?.phases.find(phase => phase.action === 9)?.check?.matched, false);
   assert.equal(level?.phases.at(-1)?.action, 17);
