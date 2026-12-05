@@ -96,7 +96,7 @@ function componentsRotate(cards: Card[]): boolean {
   return rotating.size >= 2;
 }
 
-function movesAroundLandmarks(cards: Card[]): boolean {
+function movesAroundLandmarks(cards: Card[]) {
   const first = cards[0]!;
   if (first.size !== 3 || cards.length < 5 || cards.some(card => card.size !== first.size)) return false;
   const center = [...first].find(([ink, shape]) => shape.length === 1
@@ -117,14 +117,16 @@ function movesAroundLandmarks(cards: Card[]): boolean {
   if (new Set(indices).size < 4) return false;
   const steps = indices.slice(1).map((value, i) => mod(value - indices[i]!, period));
   const difference = mod(steps[1]! - steps[0]!, period);
-  return difference !== 0 && steps.slice(1).every((step, i) => mod(step - steps[i]!, period) === difference);
+  return difference !== 0 && steps.slice(1).every((step, i) => mod(step - steps[i]!, period) === difference)
+    && { ink: movingInk, difference, period };
 }
 
-export function visualRelation(rasters: (NativeRows | null)[], index: number, candidate: NativeRows, background: number): Relation | null {
+export function visualRelation(rasters: (NativeRows | null)[], index: number, candidate: NativeRows, background: number):
+  { kind: Relation; orbit?: { ink: number; difference: number; period: number } } | null {
   const cards = rasters.map((raster, i) => measure(i === index ? candidate : raster!, background));
   const height = candidate.length, width = candidate[0]!.length;
-  if (interleaves(cards, [(width - 1) / 2, (height - 1) / 2])) return 'interleaved_patterns';
-  if (componentsRotate(cards)) return 'local_component_rotations';
-  if (movesAroundLandmarks(cards)) return 'varying_steps_around_landmarks';
-  return null;
+  if (interleaves(cards, [(width - 1) / 2, (height - 1) / 2])) return { kind: 'interleaved_patterns' };
+  if (componentsRotate(cards)) return { kind: 'local_component_rotations' };
+  const orbit = movesAroundLandmarks(cards);
+  return orbit ? { kind: 'varying_steps_around_landmarks', orbit } : null;
 }

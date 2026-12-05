@@ -1,5 +1,6 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const periodicProfileAlignmentId = 'sic_verify_periodic_profile_alignment';
@@ -15,7 +16,8 @@ type Sample = { profiles: number[][]; selected: number; totals: number[] };
 type Directions = Record<string, number>;
 type Witness = { epoch: number; gauges: number; directions: Directions; refs: string[] };
 type Local = { epoch: number; layout: Layout; gain: number[] | null; refs: string[]; stopped: boolean };
-type Step = { action: NativeCommand; shifts: number[] | null; selected: number; box: NativeBox; strategy: keyof typeof periodicProfileStrategies };
+type Step = { action: NativeCommand; shifts: number[] | null; selected: number; box: NativeBox;
+  strategy: keyof typeof periodicProfileStrategies; routeLength?: number };
 type Proposal = NativeProposal & { local: Local; current: Sample; step: Step; needId: string };
 
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -114,6 +116,33 @@ function measuredShifts(before: Sample, after: Sample): number[] | null {
   return shifts.every(shift => shift !== null) ? shifts as number[] : null;
 }
 
+function totalsAfter(layout: Layout, sample: Sample, shifts: number[]): number[] {
+  return layout.gauges.map(({ x }) => sample.profiles.reduce((sum, profile, i) => sum + profile[mod(x - shifts[i]!, profile.length)]!, 0));
+}
+
+function gaugeReadings(layout: Layout, totals: number[]): string {
+  return layout.gauges.map((gauge, i) => ({ x: gauge.x, reading: `${totals[i]} of ${gauge.height}` }))
+    .sort((first, second) => first.x - second.x).map(({ reading }) => reading).join(', ');
+}
+
+function explainStep(layout: Layout, current: Sample, step: Step) {
+  const readings = `Gauge heights from left to right are ${gaugeReadings(layout, current.totals)} pixels.`;
+  if (!step.shifts) return {
+    why: `${readings} Directional controls already move the selected pattern. Test the shared button to learn how it moves the patterns together.`,
+    expected: 'Measure the shift of each pattern and check that the same pattern stays selected.',
+  };
+  const route = step.routeLength === 1 ? 'This measured move reaches every target.'
+    : `This starts the shortest sequence SIC found with the measured controls, in ${step.routeLength} moves.`;
+  const reason = step.strategy === 'select_profile_for_residual'
+    ? `Select pattern ${step.selected + 1} from the left so the following moves can shift it.`
+    : step.action.action_ref === 'ACTION6' ? 'Use the shared button to shift the patterns together.'
+      : `Shift the selected pattern, number ${step.selected + 1} from the left.`;
+  const forecast = gaugeReadings(layout, totalsAfter(layout, current, step.shifts));
+  return { why: `${readings} ${reason} ${route}`,
+    expected: step.strategy === 'select_profile_for_residual' ? 'The selection should change while all gauge readings stay the same.'
+      : `After this move the gauges should read ${forecast} pixels, from left to right.` };
+}
+
 function chooseStep(layout: Layout, sample: Sample, gain: number[] | null, inputs: Directions, remaining: number): Step | null {
   if (!gain) return { action: click(center(layout.buttons[1])), shifts: null, selected: sample.selected, box: layout.buttons[1], strategy: 'measure_collective_shift' };
   const zero = gain.map(() => 0);
@@ -123,8 +152,9 @@ function chooseStep(layout: Layout, sample: Sample, gain: number[] | null, input
   const seen = new Set<string>();
   for (let head = 0; head < queue.length && head < 4096; head++) {
     const current = queue[head]!;
-    if (current.first && satisfied(layout, layout.gauges.map(({ x }) =>
-      sample.profiles.reduce((sum, profile, i) => sum + profile[mod(x - current.offsets[i]!, profile.length)]!, 0)))) return current.first;
+    if (current.first && satisfied(layout, totalsAfter(layout, sample, current.offsets))) {
+      return { ...current.first, routeLength: current.depth };
+    }
     if (current.depth >= remaining) continue;
     const { selected } = current, box = layout.selectors[selected]!;
     const steps: Step[] = Object.entries(inputs).map(([action_ref, delta]) => ({
@@ -215,7 +245,8 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
       const actions = [step.action];
       return { status: 'proposed', kind: periodicProfileAlignmentId, local: state, step, current, needId: need.id, actions,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action: step.action, expected_after: null, ...(binding ? { point_binding: binding } : {}) }],
+        steps: [{ action: step.action, expected_after: null, resolutionExplanation: explainStep(layout, current, step),
+          ...(binding ? { point_binding: binding } : {}) }],
         sicSituationCard: { strategy: step.strategy, mode: state.gain ? 'solving' : 'exploration',
           need: 'Make all measured sums meet their targets', situation: label, evidence, agenda: [], control: step.box,
           gauges: layout.gauges.map(gauge => gauge.box), profiles: layout.selectors },
@@ -232,19 +263,39 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
     after(proposal, _index, before, after, _first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const matched = !!shiftReturn(proposal, readSample(second, proposal.local.layout));
-      return { matched, seal_prefix: true, reason: matched ? 'relative_profile_shift_verified' : 'profile_prediction_contradicted' };
+      const { layout } = proposal.local;
+      const sample = readSample(second, layout), shifts = shiftReturn(proposal, sample), matched = !!shifts;
+      let observed: string | undefined;
+      if (sample && shifts) {
+        const readings = `Gauge heights are now ${gaugeReadings(layout, sample.totals)} pixels, from left to right.`;
+        if (proposal.step.strategy === 'select_profile_for_residual') {
+          observed = `Pattern ${sample.selected + 1} is selected. The gauge readings stayed the same.`;
+        } else if (!proposal.step.shifts) {
+          const movement = shifts.map(delta => delta === 0 ? 'stayed in place'
+            : `shifted ${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'column' : 'columns'} ${delta > 0 ? 'right' : 'left'}`);
+          observed = movement.map((effect, index) => `Pattern ${index + 1} ${effect}.`).join(' ') + ' ' + readings;
+        } else observed = readings;
+      }
+      return { matched, seal_prefix: true, observed, reason: matched ? 'relative_profile_shift_verified' : 'profile_prediction_contradicted' };
     },
-    record(before, after, _action, _first, second, proposal, _index, frames) {
+    record(before, after, _action, _first, second, proposal, _index, frames = []) {
       const state = proposal.local;
       if (after.levels_completed > before.levels_completed) {
-        const closing = frames.some(frame => {
+        const { layout } = state;
+        const closing = frames.findIndex(frame => {
           const sample = readSample(frame, state.layout);
           return sample !== null && satisfied(state.layout, sample.totals) && shiftReturn(proposal, sample) !== null;
         });
-        if (closing && witness?.epoch === before.level_epoch) {
+        if (closing >= 0 && witness?.epoch === before.level_epoch) {
           witness = { ...witness, epoch: after.level_epoch, gauges: state.layout.gauges.length,
             refs: [...state.refs.slice(-4), before.observation_ref, after.observation_ref] };
+        }
+        if (closing >= 0) {
+          const bounds: NativeBox = [Math.min(...layout.gauges.map(gauge => gauge.box[0])), layout.bottom + 1,
+            Math.max(...layout.gauges.map(gauge => gauge.box[2])), Math.max(...layout.gauges.map(gauge => gauge.base))];
+          const resolutionCompletion = observedCompletionFrame(frames, bounds, frame => frame === frames[closing]);
+          if (resolutionCompletion) return { events: [], resolutionCompletion,
+            reviewEvidence: `The winning animation shows every gauge reaching its marked height. From left to right, the readings are ${gaugeReadings(layout, layout.gauges.map(gauge => gauge.height))} pixels.` };
         }
         return { events: [] };
       }

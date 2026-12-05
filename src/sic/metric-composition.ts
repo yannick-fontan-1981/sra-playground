@@ -1,5 +1,7 @@
-import { measuredMetricScene, MetricComposition } from '../logos-engine/v6-metric-composition.ts';
-import type { NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
+import { measuredMetricScene, METRIC_EMPTY, MetricComposition, metricVisible } from '../logos-engine/v6-metric-composition.ts';
+import type { NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const metricCompositionId = 'sic_compose_measured_supports';
@@ -7,6 +9,51 @@ export const learnMetricCompositionId = 'sic_learn_metric_selection';
 
 const supportedInputs = (observation: NativeObservation) =>
   observation.available_action_refs.includes('ACTION5') && observation.available_action_refs.includes('ACTION6');
+
+type MetricCell = { left: number; top: number; right: number; bottom: number };
+type MetricState = { cells: MetricCell[]; stacks: { occurrence_ref: string; color_ref: string }[][] };
+type MetricTransition = { primitive: { kind: string; occurrence_ref: string; destination_ref?: string }; before: MetricState; after: MetricState };
+type MetricPlan = { grid_ref: string; target_ref: string; complete_model_cost: number; transitions: MetricTransition[];
+  target: { scale: [number, number]; requirements: [string, string][] } };
+
+function readableCell(state: MetricState, index: number) {
+  const cell = state.cells[index]!;
+  const column = new Set(state.cells.filter(item => item.left < cell.left).map(item => item.left)).size + 1;
+  const row = new Set(state.cells.filter(item => item.top < cell.top).map(item => item.top)).size + 1;
+  return `row ${row}, column ${column}`;
+}
+
+function interior(rows: NativeRows, cell: MetricCell) {
+  const x = Number(cell.right - cell.left > 2), y = Number(cell.bottom - cell.top > 2);
+  return rows.slice(cell.top + y, cell.bottom - y).flatMap(row => row.slice(cell.left + x, cell.right - x));
+}
+
+function supportColor(pixels: number[], background: readonly number[]) {
+  const majority = [...new Set(pixels)].find(ink => pixels.filter(value => value === ink).length > pixels.length / 2);
+  return majority === undefined ? undefined : background.includes(majority) ? METRIC_EMPTY : String(majority);
+}
+
+function describeMetricStep(plan: MetricPlan, index: number, measured: boolean) {
+  const { before, after, primitive } = plan.transitions[index]!;
+  const origin = before.stacks.findIndex(stack => stack.at(-1)?.occurrence_ref === primitive.occurrence_ref);
+  const [numerator, denominator] = plan.target.scale;
+  const scale = denominator === 1 ? `${numerator}×` : `${numerator}/${denominator}×`;
+  const reason = index === 0 ? `At ${scale}, the small reference fits this area of the larger grid. The current model gives a route of ${plan.complete_model_cost} commands. ` : '';
+  if (origin < 0) return undefined;
+  const start = readableCell(before, origin);
+  if (primitive.kind === 'SELECT') {
+    const next = plan.transitions[index + 1]?.primitive.destination_ref;
+    return { why: `${reason}Select the top piece at ${start}${next !== undefined ? ` so it can move to ${readableCell(before, Number(next))}` : ' for the next transfer'}.`,
+      expected: `A selection border should appear at ${start} while the pieces stay in place.` };
+  }
+  const destination = Number(primitive.destination_ref), end = readableCell(before, destination);
+  const required = plan.target.requirements.find(([cell]) => Number(cell) === destination)?.[1];
+  const afterColors = metricVisible(after), beforeColors = metricVisible(before);
+  const purpose = required && beforeColors[destination] !== required && afterColors[destination] === required
+    ? 'If the piece arrives, the cell will have the requested color.' : 'This is an intermediate move in the route to the reference arrangement.';
+  return { why: `${reason}${measured ? 'Move' : 'Test whether this direction moves'} the top piece from ${start} to ${end}. ${purpose}`,
+    expected: `The piece should appear at ${end}. Check ${start} to see ${afterColors[origin] === METRIC_EMPTY ? 'whether it is now empty' : 'the piece predicted underneath'}.` };
+}
 
 export function createSicMetricComposition(family = metricCompositionId): NativeFamily {
   const solver = new MetricComposition();
@@ -40,7 +87,9 @@ export function createSicMetricComposition(family = metricCompositionId): Native
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const label = 'Select a piece and follow its measured supports toward the reference arrangement';
       const actions: NativeCommand[] = planned.actions.map(action => ({ ...action, data: action.data ?? {} }));
-      const steps = planned.steps.map((step, index) => ({ ...step, action: actions[index]! }));
+      const plan = planned.support_plan as MetricPlan;
+      const steps = planned.steps.map((step, index) => ({ ...step, action: actions[index]!,
+        resolutionExplanation: describeMetricStep(plan, index, actions[index]!.action_ref in solver.directions) }));
       return { ...planned, kind: family, route_refs: evidence, actions, steps,
         bundle_template: { ...planned.bundle_template, actions },
         sicSituationCard: { strategy: 'P07', need: 'Reproduce the reference arrangement', situation: label,
@@ -49,9 +98,59 @@ export function createSicMetricComposition(family = metricCompositionId): Native
     },
     bind: proposal => solver.bind(proposal),
     before: (proposal, index, packet, observation) => solver.before(proposal, index, packet, observation),
-    after: (proposal, index, before, after, oldRows, rows) => solver.after(proposal, index, before, after, oldRows, rows),
-    record: (before, after, command, oldRows, rows, proposal, index, frames) =>
-      solver.record(before, after, command, oldRows, rows, proposal, index, frames),
+    after(proposal, index, before, after, oldRows, rows) {
+      const result = solver.after(proposal, index, before, after, oldRows, rows);
+      if (after.levels_completed > before.levels_completed) return result;
+      if (!result.matched) return { ...result, observed: 'The selection or visible pieces differed from the forecast. SIC stops this sequence to remeasure the arrangement.' };
+      const plan = proposal.support_plan as MetricPlan, step = plan.transitions[index]!;
+      if (step.primitive.kind === 'SELECT') return { ...result, observed: 'The border confirmed the selection and the pieces stayed in place.' };
+      const visible = metricVisible(step.after);
+      const matches = plan.target.requirements.filter(([id, color]) => visible[Number(id)] === color).length;
+      return { ...result, observed: `The piece reached ${readableCell(step.after, Number(step.primitive.destination_ref))}. ${matches} of the ${plan.target.requirements.length} required grid cells now match the reference.` };
+    },
+    record(before, after, command, oldRows, rows, proposal, index, frames = []) {
+      const result = solver.record(before, after, command, oldRows, rows, proposal, index, frames);
+      if (after.levels_completed <= before.levels_completed || !proposal?.support_plan) return result;
+      const plan = proposal.support_plan as MetricPlan;
+      const bounds = [0, 0, oldRows[0]!.length - 1, oldRows.length - 1] as const;
+      const resolutionCompletion = observedCompletionFrame(frames, bounds, frame => {
+        const scene = measuredMetricScene(frame);
+        return scene?.grid_ref === plan.grid_ref && scene?.target_ref === plan.target_ref
+          && plan.target.requirements.every(([id, color]) => scene.fills[Number(id)] === color);
+      });
+      if (resolutionCompletion) return { ...result, resolutionCompletion,
+        reviewEvidence: 'The winning animation shows every required grid cell matching the enlarged reference arrangement.' };
+      const step = plan.transitions[index ?? 0];
+      if (!step || step.primitive.kind !== 'TRANSFER') return result;
+      const origin = step.before.stacks.findIndex(stack => stack.at(-1)?.occurrence_ref === step.primitive.occurrence_ref);
+      const destination = Number(step.primitive.destination_ref), previous = metricVisible(step.before), projected = metricVisible(step.after);
+      if (origin < 0 || previous[destination] === previous[origin]) return result;
+      const scene = measuredMetricScene(oldRows);
+      if (scene?.grid_ref !== plan.grid_ref) return result;
+      const cells = step.before.cells, pixelsBefore = cells.map(cell => interior(oldRows, cell)), background = scene.background as number[];
+      if (supportColor(pixelsBefore[origin]!, background) !== previous[origin]
+        || supportColor(pixelsBefore[destination]!, background) !== previous[destination]) return result;
+      let revealed: string | undefined;
+      const animation = observedCompletionFrame(frames, bounds, frame => {
+        const source = supportColor(interior(frame, cells[origin]!), background);
+        if (source === undefined || source === previous[origin]
+          || supportColor(interior(frame, cells[destination]!), background) !== previous[origin]
+          || !cells.every((cell, id) => id === origin || id === destination
+            || interior(frame, cell).every((ink, pixel) => pixelsBefore[id]![pixel] === ink))) return false;
+        revealed = source;
+        return true;
+      });
+      if (animation?.frameIndex != null && revealed !== undefined) {
+        const former = readableCell(step.before, origin), next = readableCell(step.before, destination);
+        const effect = revealed === METRIC_EMPTY ? 'the source was empty' : `a ${colorName(Number(revealed), before.palette ?? [])} piece was exposed at the source`;
+        const forecast = revealed === projected[origin] ? 'The move matched the forecast.' : 'The source differed from the forecast.';
+        const left = plan.complete_model_cost - (index ?? 0) - 1;
+        const remaining = left > 0 ? ` SIC's route still had ${left} ${left === 1 ? 'command' : 'commands'} to go.` : '';
+        return { ...result, resolutionAnimation: { frameIndex: animation.frameIndex, bounds },
+          reviewEvidence: `The animation shows the move from ${former} to ${next}, and ${effect}. ${forecast}${remaining} The exact winning rule remains open.` };
+      }
+      return result;
+    },
     state: () => ({ solver: solver.state(), selection }),
     restore(value: NativeRecord) {
       if (value.solver) solver.restore(value.solver as NativeRecord);
