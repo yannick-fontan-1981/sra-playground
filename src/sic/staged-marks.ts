@@ -1,7 +1,9 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, planSpan, readSpanPose,
   type SpanLayout, type SpanMemory, type SpanPose, type SpanStep } from './supported-span.ts';
@@ -16,7 +18,7 @@ type Layer = { box: NativeBox; marks: { box: NativeBox; color: number }[] };
 type Scene = { preview: NativeBox; layers: Layer[] };
 type State = { epoch: number; model: Model; refs: string[]; resizeRef: string | null; rejected: string[]; depositRef?: string;
   alignRef?: string; validPaint?: number; resizePixels?: number };
-type Choice = { input: string; reason: string; target: NativeBox; click?: NativePoint; prepared?: true };
+type Choice = { input: string; reason: string; target: NativeBox; click?: NativePoint; prepared?: true; why?: string; expected?: string };
 type MarksProposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
 type SpanState = { epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
   refs: string[]; refused: boolean; stopped: boolean; distributed?: true };
@@ -75,23 +77,36 @@ export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<Sta
   const { model: { reference, donors }, resizeRef, rejected } = local;
   const contributors = donors.map(d => layers.find(layer => coversX(layer.box, d.mark) && layer.box[1] > d.box[3] && layer.marks.length === 1));
   const missing = donors.filter((_d, i) => !contributors[i]);
-  const confirm = (target: NativeBox, reason: string): Choice => ({ input: 'ACTION5', reason, target });
-  const align = (source: Source): Choice => ({ input: 'ACTION6', reason: 'Align the preview with the required visible mark', target: source.box, click: center(source.mark) });
+  const confirm = (target: NativeBox, reason: string, why: string, expected: string): Choice =>
+    ({ input: 'ACTION5', reason, target, why, expected });
+  const align = (source: Source): Choice => ({ input: 'ACTION6', reason: 'Align the preview with the required visible mark',
+    target: source.box, click: center(source.mark), why: source === reference
+      ? 'The contributions are visible. The next test needs the outline to cover the reference horizontally.'
+      : 'This source mark is still missing from the placed layers, and the preview is outside its horizontal extent.',
+    expected: 'The preview shifts to cover the selected mark or reference.' });
   if (missing.length) {
     const next = missing.find(d => coversX(preview, d.mark)) ?? missing[0]!;
-    return coversX(preview, next.mark) ? confirm(next.box, 'Test a deposit aligned with a missing contribution') : align(next);
+    return coversX(preview, next.mark) ? confirm(next.box, 'Test a deposit aligned with a missing contribution',
+      'This source has a visible mark that is still missing from the placed layers. The current outline already covers the mark horizontally.',
+      'Check whether a new marked layer appears after selecting this source.') : align(next);
   }
   const signatures = new Set(contributors.flatMap(layer => layer?.marks.map(mark => mark.color) ?? []));
   if (signatures.size !== donors.length) return null;
   const combined = layers.filter(layer => containsSignatures(layer, signatures)).sort((a, b) => a.box[1] - b.box[1])[0];
   if (!combined) return coversX(preview, reference.box)
-    ? confirm(reference.box, 'Test whether a centered deposit combines the observed marks') : align(reference);
+    ? confirm(reference.box, 'Test whether a centered deposit combines the observed marks',
+      `The ${signatures.size} contributions have been observed separately. The outline covers the reference, giving a position from which to test their combination.`,
+      'Look for a new layer and check which of the observed marks it carries.') : align(reference);
   if (!coversX(preview, reference.box)) return align(reference);
   if (width(preview) > width(reference.box) + height(donors[0]!.mark) * 2 && !resizeRef) {
-    return { input: 'ACTION2', reason: 'Test whether reducing the width preserves the combined marks and clears the reference', target: reference.box };
+    return { input: 'ACTION2', reason: 'Test whether reducing the width preserves the combined marks and clears the reference', target: reference.box,
+      why: `The combined layer is visible. The outline is ${width(preview)} pixels wide, compared with ${width(reference.box)} at the reference.`,
+      expected: 'The outline narrows and the combined layer retains its marks.' };
   }
   if (rejected.includes(preview.join(','))) return null;
-  return { ...confirm(reference.box, 'Advance the combined marks toward the reference'), prepared: true };
+  return { ...confirm(reference.box, 'Advance the combined marks toward the reference',
+    'A single layer already carries every observed contribution and the outline spans the reference.',
+    'Check for a new layer at this position and for official progress.'), prepared: true };
 }
 
 type MarkEffects = Pick<State, 'depositRef' | 'alignRef' | 'validPaint' | 'resizePixels'>;
@@ -152,9 +167,16 @@ async function spanProposal(
     satisfactionContract: 'reach_reference_after_joining_both_foundations' };
   const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = verifyCombinedMarksId + ':' + need.id;
   const action: NativeCommand = { action_ref: step.action, data: step.point ? { x: step.point[0], y: step.point[1] } : {} };
+  const why = step.kind === 'resize' ? `The outline is ${pose.w} grid units wide, and the planned support needs ${step.beam.w}.`
+    : step.kind === 'align' ? `The width already matches. The outline needs to move ${Math.abs(pose.x - step.beam.x)} grid units horizontally toward the planned contact.`
+      : sharesLoad ? 'The measured layout lets this span carry part of the bridge load through the two side branches.'
+        : `The ${step.beam.w}-unit outline is already aligned with the next planned support position.`;
+  const expected = step.kind === 'resize' ? 'The width moves closer to the planned value while stock stays unchanged.'
+    : step.kind === 'align' ? 'The preview moves closer to the planned position without changing width or using stock.'
+      : 'A span appears at the planned height and one piece of that width leaves stock.';
   return { status: 'proposed', kind: verifyCombinedMarksId, span, pose, step, needId: need.id, actions: [action],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-    steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}) }],
+    steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: { why, expected, evidence } }],
     sicSituationCard: { strategy, need: 'Connect both foundations while supporting the span', situation: reason, evidence, agenda: [], mode,
       triggerCard: choosePreparedConfiguration, focus: pose.box, target, fixture: beamBox(layout.fixture, layout.pitch),
       reference: beamBox(layout.goal, layout.pitch),
@@ -226,7 +248,8 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
       return {
         status: 'proposed', kind: verifyCombinedMarksId, local, scene, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: choice.target, ...(witness ? { point_binding: witness } : {}) }],
+        steps: [{ action, expected_after: choice.target, ...(witness ? { point_binding: witness } : {}),
+          resolutionExplanation: { why: choice.why, expected: choice.expected, evidence } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -249,17 +272,27 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
       const reason = isSpan(proposal) ? assessSpanStep(proposal.span.layout, proposal.step, proposal.pose, first, second) : checkStagedMarkStep(proposal, second);
       return { matched: !!reason, seal_prefix: true, reason: reason ?? 'stage_effect_not_confirmed' };
     },
-    record(before, after, _action, first, second, proposal) {
+    record(before, after, _action, first, second, proposal, _index, frames) {
       if (isSpan(proposal)) {
         if (learned && after.levels_completed > before.levels_completed) {
           learned = { ...learned, completed: after.levels_completed, confirmedSpan: true,
             refs: [...proposal.span.refs.slice(-5), after.observation_ref] };
         }
+        const { span, step, pose } = proposal;
+        const observed = step.kind === 'place' ? 'The new span appeared at the planned height and one piece of that width left stock.'
+          : step.kind === 'resize' ? 'The preview width moved closer to the planned value and stock stayed unchanged.'
+            : 'The preview moved toward the planned contact with the same width and the same stock.';
         if (before.level_epoch === after.level_epoch) {
-          const { span, step, pose } = proposal, confirmed = assessSpanStep(span.layout, step, pose, first, second);
+          const confirmed = assessSpanStep(span.layout, step, pose, first, second);
           planning = { ...span, placed: span.placed + Number(step.kind === 'place' && !!confirmed),
             refused: !!step.point && !confirmed, stopped: !confirmed && !step.point,
             refs: [...span.refs.slice(-5), after.observation_ref] };
+          if (confirmed && after.levels_completed === before.levels_completed) return { events: [], reviewEvidence: observed };
+        }
+        if (after.levels_completed > before.levels_completed && step.kind === 'place') {
+          const bounds = encloseReturnRegions(beamBox(step.beam, span.layout.pitch), span.layout.slots.map(slot => slot.box));
+          const witness = observedCompletionFrame(frames, bounds, frame => !!assessSpanStep(span.layout, step, pose, first, frame));
+          if (witness) return { events: [], reviewEvidence: observed, resolutionCompletion: witness };
         }
         return { events: [] };
       }
@@ -274,7 +307,10 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
         ...measureMarkEffects(proposal, first, second, after.observation_ref, confirmed),
         resizeRef: choice.input === 'ACTION2' && confirmed ? after.observation_ref : local.resizeRef,
         rejected: confirmed ? local.rejected : [...local.rejected, scene.preview.join(',')] };
-      return { events: [] };
+      const observed = confirmed === 'preview_alignment_observed' ? 'The outline moved to cover the selected mark horizontally.'
+        : confirmed === 'new_marked_layer_observed' ? 'A new marked layer appeared.'
+          : confirmed === 'preview_narrowed_and_marks_preserved' ? 'The outline narrowed and the combined marks stayed visible in their layer.' : undefined;
+      return { events: [], ...(observed ? { reviewEvidence: observed } : {}) };
     },
     state: () => ({ state, learned, planning }),
     restore(value: NativeRecord) {
