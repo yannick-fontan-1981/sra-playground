@@ -1,5 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -27,6 +29,46 @@ type Choice = { kind: 'select' | 'place' | 'walk' | 'settle' | 'take' | 'drop'; 
   point?: NativePoint; direction?: number; destination?: number };
 type Proposal = NativeProposal & { local: State; choice: Choice; actor: NativeBox; needId: string; attempt: string };
 
+const openingExpectations: Record<Choice['kind'], string> = {
+  select: 'The chosen control should become active.',
+  place: 'The selected symbol should appear on the targeted opening.',
+  walk: 'The moving piece should advance toward the highlighted target.',
+  settle: 'Check where the moving piece appears or lands when the current motion continues.',
+  take: 'The load should leave its current position and become attached to the moving piece.',
+  drop: 'The load should stay where it is released. Check whether the passage stays open.',
+};
+const openingReturns: Record<string, string> = {
+  control_selection_observed: 'Only the chosen control shows the selection mark after the input.',
+  opening_control_selected: 'The selected control became active.',
+  opening_symbol_observed: 'The symbol appeared on the targeted opening.',
+  required_opening_present: 'The targeted opening shows the selected symbol.',
+  linked_crossing_observed: 'The moving piece appeared on the far side of the linked openings.',
+  linked_opening_moved_load_without_moving_sprite: 'The load appeared near the moving piece while the piece stayed on its support.',
+  landing_support_observed: 'The moving piece landed at the height of the measured support.',
+  load_holds_passage_open_as_sprite_leaves: 'The load stayed on the support after the moving piece left, and the passage remained open.',
+  portal_pair_survives_shutter_closure: 'Both openings remain visible after the firing shutter closes.',
+  cube_holds_exit_plate: 'The cube replaced the moving sprite on the plate and the exit passage stayed open.',
+  loads_hold_exit_passage_open: 'The loads occupy every required plate and the exit passage is visibly open.',
+  load_holds_required_support: 'The deposited load remains on the plate as the sprite leaves to retrieve the next load.',
+};
+
+function openingReason(local: State, choice: Choice, exitStep: boolean) {
+  switch (choice.kind) {
+    case 'select': return 'The next placement needs one of the two symbols. This control selects which symbol the placement can test.';
+    case 'place': return 'A transfer needs the planned entrance and its partner. This click tests whether the selected symbol appears on the required surface.';
+    case 'take': return 'The load is within reach and the route needs it to occupy a support after the moving piece leaves.';
+    case 'drop': return 'The moving piece needs to leave the support. Putting the load here tests whether it can hold the passage open in its place.';
+    case 'settle': return 'The next move depends on where the piece lands. Let the current motion finish before choosing a new approach.';
+    case 'walk':
+      if (exitStep && local.stationed) return 'An earlier return showed the load holding the passage open. Leave it in place so the moving piece can test the route to the exit.';
+      if (exitStep && (local.crossed || (local.leg ?? 0) > 0)) return 'The observed crossing put the piece on this side of the layout. The outlined exit is the next target from here.';
+      if (exitStep) return 'The outlined exit is ahead on the part of the route now available. This move tests the next step toward it.';
+      if (local.held) return 'Move with the load attached so it remains available for the next support in the plan.';
+      return choice.direction ? `The highlighted target lies ${choice.direction < 0 ? 'to the left' : 'to the right'}. Moving toward it puts the next contact or landing within reach.`
+        : 'The next contact depends on where the moving piece can stand. This move tests the approach toward the highlighted target.';
+  }
+}
+
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
@@ -39,10 +81,14 @@ function mirrorInvariantMask(p: Part): string {
   return [key(false), key(true)].sort()[0]!;
 }
 
-function actor(parts: Part[], scene: Scene): NativeBox | null {
+function actorShape(parts: Part[], scene: Scene): Part | null {
   const sites = parts.filter(p => p.color === scene.actorColor && mirrorInvariantMask(p) === scene.actorMask
     && p.area >= 4 && p.area <= 12 && p.bbox[1] > scene.endpoints[0]!.button[3] + 4);
-  return sites.length === 1 ? sites[0]!.bbox : null;
+  return sites.length === 1 ? sites[0]! : null;
+}
+
+function actor(parts: Part[], scene: Scene): NativeBox | null {
+  return actorShape(parts, scene)?.bbox ?? null;
 }
 
 function discover(parts: Part[], rows: NativeRows): Scene | null {
@@ -681,6 +727,36 @@ function measuredRedirection(proposal: Proposal, frames: readonly NativeRows[]) 
   return departed ? { entry: entryPose, release: releasePose } : null;
 }
 
+function exitContact(proposal: Proposal, before: NativeRows, frames: readonly NativeRows[]) {
+  const { scene } = proposal.local;
+  const { goal, goalColor } = scene;
+  if (goalColor === undefined) return;
+  const outline: NativePoint[] = [];
+  for (let y = goal[1]; y <= goal[3]; y++) for (let x = goal[0]; x <= goal[2]; x++) {
+    if (before[y]?.[x] === goalColor) outline.push([x, y]);
+  }
+  if (outline.length < 3) return;
+  const bounds = encloseReturnRegions(proposal.actor, [goal]);
+  let edgeFrame: number | undefined;
+  const witness = observedCompletionFrame(frames, bounds, (frame, index) => {
+    const shape = actorShape(geometricComponents(frame), scene);
+    if (!shape || sameBounds(shape.bbox, proposal.actor)) return false;
+    const pose = shape.bbox;
+    const visibleOutline = outline.filter(point => !contains(pose, point) && frame[point[1]]?.[point[0]] === goalColor);
+    if (visibleOutline.length < 3) return false;
+    const pixels = shape.mask.map(([x, y]): NativePoint => [pose[0] + x, pose[1] + y]);
+    if (pixels.some(point => contains(goal, point))) return true;
+    if (edgeFrame === undefined && pixels.some(([x, y]) => visibleOutline.some(([u, v]) => Math.abs(x - u) + Math.abs(y - v) === 1))) {
+      edgeFrame = index;
+    }
+    return false;
+  });
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The winning animation shows the moving piece overlapping the outlined exit. Part of the outline stays visible around the piece.' };
+  if (edgeFrame !== undefined) return { events: [], resolutionAnimation: { frameIndex: edgeFrame, bounds },
+    reviewEvidence: 'The winning animation shows the moving piece beside the exit outline with no empty pixel between them. The exact contact remains open at this resolution.' };
+}
+
 function checked({ local, choice, actor: first }: Proposal, before: NativeRows, after: NativeRows): string | null {
   const endpoint = local.scene.endpoints[choice.index]!;
   if (choice.kind === 'select') {
@@ -757,10 +833,13 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = linkOpeningsId + ':' + need.id;
       const action: NativeCommand = { action_ref: choice.input, data: choice.point ? { x: choice.point[0], y: choice.point[1] } : {} };
+      const exitStep = sameBounds(choice.target, scene.goal);
       return {
         status: 'proposed', kind: family, local, choice, actor: controlled, needId: need.id, attempt,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: choice.target, ...(witness ? { point_binding: witness } : {}) }],
+        steps: [{ action, expected_after: choice.target, resolutionExplanation: { why: openingReason(local, choice, exitStep),
+          expected: exitStep ? 'The moving piece should reach the outlined exit. Watch whether the level advances.' : openingExpectations[choice.kind] },
+          ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: scene.supports ? 'Keep all required plates occupied while leaving for the exit'
@@ -812,7 +891,7 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
         if (!local.scene.relay && !local.scene.load && !local.scene.flight && !local.scene.plateLink && !local.scene.supports && local.crossed && local.walkRef) retained = {
           completed: after.levels_completed, scene: local.scene, proof: after.observation_ref,
         };
-        return { events: [] };
+        return exitContact(proposal, first, frames) ?? { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const loadEffect = local.scene.plateLink ? plateLinkReturn(proposal, first, second)
@@ -834,17 +913,10 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
         ...(loadEffect?.stationed ? { held: false, stationed: loadEffect.stationed } : {}),
         refs: reason ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: reason ? local.rejected : [...local.rejected, proposal.attempt] };
-      return { events: [], ...(reason === 'portal_pair_survives_shutter_closure' ? {
-        reviewEvidence: 'Both openings remain visible after the firing shutter closes.',
-      } : reason === 'cube_holds_exit_plate' ? {
-        reviewEvidence: 'The cube replaced the moving sprite on the plate and the exit passage stayed open.',
-      } : reason === 'loads_hold_exit_passage_open' ? {
-        reviewEvidence: 'The loads occupy every required plate and the exit passage is visibly open.',
-      } : reason === 'load_holds_required_support' ? {
-        reviewEvidence: 'The deposited load remains on the plate as the sprite leaves to retrieve the next load.',
-      } : redirection ? {
-        reviewEvidence: 'The intermediate frames show vertical descent into one opening and horizontal movement away from the other.',
-      } : {}) };
+      const reviewEvidence = redirection
+        ? 'The intermediate frames show vertical descent into one opening and horizontal movement away from the other.'
+        : reason ? openingReturns[reason] : undefined;
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state, retained }),
     restore(value: NativeRecord) {

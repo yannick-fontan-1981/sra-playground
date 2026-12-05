@@ -1,5 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -9,7 +11,7 @@ export const learnIndicatedJumpId = 'sic_learn_indicated_jump';
 
 type Component = ReturnType<typeof geometricComponents>[number];
 type Arrow = { point: NativePoint; box: NativeBox; face: NativePoint; color: number };
-type Scene = { arrows: Arrow[]; actor: Arrow; terminal: NativePoint; pitch: number; boundary: NativeBox };
+type Scene = { arrows: Arrow[]; actor: Arrow; terminal: NativePoint; terminalBox: NativeBox; terminalColor: number; pitch: number; boundary: NativeBox };
 type State = { epoch: number; ring: number; highlight: number | null; refs: string[]; tried: string[]; count: number };
 type Proposal = NativeProposal & { local: State; scene: Scene; point: NativePoint; needId: string; attempt: string };
 const distance = ([x, y]: NativePoint, [u, v]: NativePoint) => Math.abs(x - u) + Math.abs(y - v);
@@ -21,6 +23,7 @@ const attemptKey = (actor: Arrow, point: NativePoint) => [key(actor.point), key(
 const square = (p: Component) => p.bbox[2] - p.bbox[0] === p.bbox[3] - p.bbox[1];
 const within = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => l <= x && x <= r && t <= y && y <= b;
 const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
+const jumpCount = (count: number) => `${count} ${count === 1 ? 'jump' : 'jumps'}`;
 
 function readArrow(component: Component): Arrow | null {
   const [w, h] = size(component.bbox);
@@ -64,7 +67,9 @@ function measure(rows: NativeRows, preferredRing: number | null): Scene | null {
       && components.some(core => core.color === other.color && core.area > 1
         && same(middle(core.bbox), middle(other.bbox)) && size(core.bbox)[0] < size(other.bbox)[0]));
     if (terminals.length !== 1) continue;
-    candidates.push({ arrows: aligned, actor, terminal: middle(terminals[0]!.bbox), pitch, boundary });
+    const terminal = terminals[0]!;
+    candidates.push({ arrows: aligned, actor, terminal: middle(terminal.bbox), terminalBox: terminal.bbox,
+      terminalColor: terminal.color, pitch, boundary });
   }
   return candidates.length === 1 ? candidates[0]! : null;
 }
@@ -88,6 +93,29 @@ function pathLength(scene: Scene, start: NativePoint): number {
     }
   }
   return Infinity;
+}
+
+function outlineAt(rows: NativeRows, [left, top, right, bottom]: NativeBox, ink: number) {
+  for (let x = left; x <= right; x++) if (rows[top]?.[x] !== ink || rows[bottom]?.[x] !== ink) return false;
+  for (let y = top + 1; y < bottom; y++) if (rows[y]?.[left] !== ink || rows[y]?.[right] !== ink) return false;
+  return true;
+}
+
+function observedTerminalJump(proposal: Proposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
+  const { scene, point, local } = proposal;
+  if (index === 0 && !same(point, scene.terminal)) return;
+  const squareAround = ([x, y]: NativePoint): NativeBox => {
+    const radius = scene.pitch / 2;
+    return [x - radius, y - radius, x + radius, y + radius];
+  };
+  const previous = squareAround(index === 0 ? scene.actor.point : point), landing = squareAround(scene.terminal);
+  if (!outlineAt(first, previous, local.ring) || outlineAt(first, landing, local.ring)
+    || !outlineAt(first, scene.terminalBox, scene.terminalColor)) return;
+  const witness = observedCompletionFrame(frames, encloseReturnRegions(previous, [landing]), frame =>
+    outlineAt(frame, landing, local.ring) && !outlineAt(frame, previous, local.ring)
+    && outlineAt(frame, scene.terminalBox, scene.terminalColor));
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: 'The selection outline leaves the previous arrow and surrounds the distinct exit marker in the winning animation.' };
 }
 
 export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<Proposal> {
@@ -143,7 +171,14 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
       const id = 'indicated-jump:' + need.id, action = { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } }, actions = [action];
       const focus = [...scene.arrows].find(arrow => same(arrow.point, point))?.box ?? [point[0], point[1], point[0], point[1]];
       const [x, y] = scene.terminal;
-      const steps = [{ action, expected_after: local.refs.length ? point : null, point_binding: pointBinding }];
+      const left = pathLength(scene, point);
+      const terminal = same(point, scene.terminal);
+      const why = terminal ? 'The current arrow points straight at the distinct exit marker. Click it to test whether arrival completes the level.'
+        : Number.isFinite(left) ? `This marked landing is in the direction of the current arrow and leaves ${jumpCount(left)} to the exit on the shortest visible route.`
+          : 'This landing is marked in the direction of the current arrow. Reaching it lets SIC test how the next arrow guides a jump.';
+      const steps = [{ action, expected_after: local.refs.length ? point : null, point_binding: pointBinding,
+        resolutionExplanation: { why, expected: terminal ? 'Check whether the selection outline surrounds the exit marker and the game advances.'
+          : 'Check whether the selection outline moves to the clicked arrow.' } }];
       const nextArrow = scene.arrows.find(arrow => same(arrow.point, point));
       const terminalAttempt = nextArrow && attemptKey(nextArrow, scene.terminal);
       if (strategy === 'P07' && remaining > 1 && local.count < 23 && local.highlight !== null && nextArrow
@@ -152,7 +187,10 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
         const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, scene.terminal,
           { reason: 'Terminal aligned with the arrow at the projected landing', evidence });
         actions.push(terminal);
-        steps.push({ action: terminal, expected_after: scene.terminal, point_binding: witness });
+        steps.push({ action: terminal, expected_after: scene.terminal, point_binding: witness, resolutionExplanation: {
+          why: 'The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.',
+          expected: 'Check whether the selection outline surrounds the exit marker and the game advances.',
+        } });
       }
       const situation = strategy === 'P05' ? 'Test one marked destination along the current arrow' : 'Use the measured jump effect and the current arrows to choose the next destination';
       return { status: 'proposed', kind: family, actions, local: { ...local, highlight: unique?.[0] ?? local.highlight }, scene, point, needId: need.id,
@@ -189,8 +227,9 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
       const matched = proposal.local.refs.length ? !!next && same(next.actor.point, target) : null;
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: 'compare_observed_indicator_position' };
     },
-    record(before, after, _action, first, second, proposal, index) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, _action, first, second, proposal, index, frames) {
+      const completion = after.levels_completed > before.levels_completed ? observedTerminalJump(proposal, index, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const next = measure(second, local.ring);
       const from = index === 0 ? proposal.scene.actor : measure(first, local.ring)?.actor;
@@ -199,7 +238,7 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
       const attempt = from ? attemptKey(from, target) : proposal.attempt;
       state = { ...local, count: local.count + 1, tried: [...local.tried, attempt],
         refs: moved ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
-      return { events: [] };
+      return completion ?? { events: [] };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

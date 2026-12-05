@@ -68,6 +68,16 @@ function deliveryPosition([x, y]: NativePoint) {
   return `row ${y + 1}, column ${x + 1}`;
 }
 
+function deliveryMovement(scene: Scene, motion: Move | null) {
+  if (!motion) return 'Compare the carrier’s position and facing after this input.';
+  const landing = deliveryPosition(motion.pose);
+  const [x, y] = motion.face;
+  const facing = x < 0 ? 'left' : x > 0 ? 'right' : y < 0 ? 'up' : 'down';
+  const position = same(scene.pose, motion.pose) ? 'stay at' : 'reach';
+  const pose = `The carrier should ${position} ${landing}${Math.abs(x) + Math.abs(y) === 1 ? ` facing ${facing}` : ''}.`;
+  return motion.cargo ? `${pose} The attached part should follow to ${deliveryPosition(motion.cargo)}.` : pose;
+}
+
 function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: number, known: boolean) {
   const { geometry, held } = local;
   if (step.delivery) {
@@ -79,7 +89,13 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
     return `The selected delivery takes the part from ${deliveryPosition(part)} to the receiver at ${deliveryPosition(receiver)}. `
       + `${required} ${required === 1 ? 'action remains' : 'actions remain'} on the selected route. It has the fewest actions among ${alternatives} ${alternatives === 1 ? 'route' : 'routes'} the model could complete.`;
   }
-  if (step.waitForTransport) return 'Another carrier is due to move the part. Keeping the approach clear lets SIC observe the delivery before deciding whether to intervene.';
+  if (step.waitForTransport) {
+    const moving = step.prediction && !same(step.prediction.pose, scene.pose);
+    if (moving) return 'The controlled carrier can move to a free square while the next delivery depends on another carrier. This turn tests whether that delivery advances.';
+    const knownPart = reservedTransports(local).find(transport => same(transport.box, step.target) && Object.hasOwn(scene.boxes, key(transport.box)));
+    return knownPart ? `An earlier turn showed another carrier moving the part now at ${deliveryPosition(knownPart.box)}. Give it a turn and check whether that part advances.`
+      : 'Waiting holds the carrier’s position and gives the other carriers a turn. This tests whether a delivery advances from the current arrangement.';
+  }
   if (step.intercept) return 'The other carrier is directly in front. A contact here tests whether it can be removed from the delivery route.';
   if (step.intent === 'attach') return `The part at ${deliveryPosition(add(scene.pose, scene.face))} is in front of the controlled piece. Test for attachment while it keeps its current facing.`;
   if (step.intent === 'release' && step.target) {
@@ -88,8 +104,11 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
       ? `The carrier has brought the part to the receiving cell at ${point}. Releasing it tests whether it stays there.`
       : `The part can be set down at ${point} so it can be approached from a different side or transferred to another carrier.`;
   }
-  if (step.route?.length && step.target) return `The route toward ${deliveryPosition(step.target)} has ${step.route.length - index} moves left in this leg. `
-    + (held ? 'The route allows room for both the carrier and its part.' : 'The route leaves the other parts in place.');
+  if (step.route?.length && step.target) {
+    const remaining = step.route.length - index;
+    return `The route toward ${deliveryPosition(step.target)} has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left in this leg. `
+      + (held ? 'The route allows room for both the carrier and its part.' : 'The route leaves the other parts in place.');
+  }
   if (held) return known ? 'This command has already moved the carrier with a part attached. The planned landing has space for both.'
     : 'The part is in the attached position. Testing this input shows whether it can move without changing the offset.';
   return 'The controlled piece is free to move. This command can test the next position and facing needed to contact a part.';
@@ -1320,17 +1339,18 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       const actions = walk?.map(step => ({ action_ref: step.input, data: {} })) ?? [action];
       return { status: 'proposed', kind: family, actions,
         steps: actions.map((action, index) => {
+          const origin = walk?.[index]?.before ?? scene;
           const destination = walk?.[index]?.after;
           const expected_after = deliveryWait && destination
             ? { pose: destination.pose, face: destination.face, cargo: null } : destination ?? prediction;
+          const motion = destination ? { pose: destination.pose, face: destination.face, cargo: walk?.[index]?.cargoAfter ?? null } : prediction;
           const expected = step.intercept
             ? 'Check what changes when the other carrier is contacted.'
-            : step.waitForTransport ? 'Keep the approach clear and observe the other carrier.'
+            : step.waitForTransport ? `${deliveryMovement(origin, motion)} Watch whether an undelivered part moves.`
             : step.intent === 'attach' ? 'The part in front should change at the contact while the controlled piece stays in place.'
             : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(step.target)}` : ' in place'} after detaching.`
-            : (local.held || walk?.[index]?.cargoAfter) ? 'The carrier should move and the attached part should keep its offset.'
-            : 'Compare the controlled piece’s position and facing after moving.';
-          const why = explainDeliveryChoice(local, walk?.[index]?.before ?? scene, step, index, !!known);
+            : deliveryMovement(origin, motion);
+          const why = explainDeliveryChoice(local, origin, step, index, !!known);
           return { action, expected_after, resolutionExplanation: { why, expected, evidence } };
         }),
         ...(walk ? { walk } : {}), ...(peerGuard ? { peerGuard } : {}),

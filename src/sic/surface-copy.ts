@@ -80,8 +80,13 @@ function explainSurfaceStroke(step: SurfaceLeg, goal: readonly number[], footpri
     return { why: `${method}. ${after < before ? 'This brings the work closer to the reference.' : 'The copying plan uses this mark before adjusting other areas.'}`,
       expected: `${change} ${change === 1 ? 'pixel should change' : 'pixels should change'}. The work should differ from the reference in ${after} ${after === 1 ? 'pixel' : 'pixels'} afterward.` };
   }
-  if (step.expected[0] !== step.current[0]) return { why: `Move the tool toward the ${position} for the next ${color} mark.`,
-    expected: `The tool should reach the ${toolPosition(step.expected[0])} without painting.` };
+  if (step.expected[0] !== step.current[0]) {
+    const next = toolPosition(step.expected[0]);
+    return { why: next === position
+      ? `The next ${color} mark needs the tool at the ${position}. This command sets that position.`
+      : `The next ${color} mark needs the tool at the ${position}. The measured controls take it via the ${next} position.`,
+    expected: `The tool should reach the ${next} without painting.` };
+  }
   return { why: `Check this command as part of preparing the ${color} mark.`,
     expected: 'With the currently supported effects, the tool and work should stay as they are.' };
 }

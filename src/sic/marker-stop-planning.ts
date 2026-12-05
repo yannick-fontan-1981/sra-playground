@@ -6,7 +6,7 @@ import { colorName } from './contact-discoveries.ts';
 import { assignStopTargets, coversStopMarkers, measureMaterialStopScene, measureStopScene, planStopPlacement,
   reconcileStopMaterial, stopEdgeKey, stopSceneMatches, stopShapeBox,
   type StopLayout, type StopScene, type StopStep } from './marker-stop-placement.ts';
-import { maximumCommittedActions } from './plan-step.ts';
+import { describeAxisTranslation, maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export type StopControls = { motion: [string, Point][]; selector: string; refs: string[] };
@@ -18,29 +18,42 @@ export const isStopProposal = (proposal: NativeProposal): proposal is StopPropos
 const effectKey = (step: StopStep) => step.effect ? `${step.effect}:${step.action}` : null;
 const location = ([l, t, r, b]: NativeBox) => `board position (${Math.round((l + r) / 2)}, ${Math.round((t + b) / 2)})`;
 const dimensions = ([l, t, r, b]: NativeBox) => `${r - l + 1} × ${b - t + 1} pixels`;
+const glyph = (shape: StopScene['pieces'][number]['shape']) => shape.kind === 'cross' ? 'cross' : 'outline';
+const numberOf = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
 
-function explainStopStep(prior: StopScene, step: StopStep, finalPlacement: StopScene, layout: StopLayout,
+function shiftDescription(before: NativeBox, after: NativeBox) {
+  return describeAxisTranslation([before[0], before[1]], [after[0], after[1]]);
+}
+
+function explainStopStep(prior: StopScene, step: StopStep, route: readonly StopStep[], index: number,
   palette: readonly string[], evidence: string[]) {
   const before = prior.pieces[prior.active]!, next = step.expected.pieces[prior.active]!;
-  const target = location(stopShapeBox(finalPlacement.pieces[prior.active]!.shape));
   if (prior.active !== step.expected.active) return {
     why: 'The current piece covers its assigned markers. Move the selection to the next piece so its placement can be checked.',
-    expected: `Check whether the selection appears at ${location(stopShapeBox(step.expected.pieces[step.expected.active]!.shape))} with the pieces in place.`, evidence,
+    expected: `Check whether the ${colorName(step.expected.pieces[step.expected.active]!.color, palette)} ${glyph(step.expected.pieces[step.expected.active]!.shape)} receives the selection highlight and all pieces stay in place.`, evidence,
   };
+  const final = route.at(-1)!.expected.pieces[prior.active]!;
+  const markers = numberOf(final.markers.length, 'marker');
   const landing = location(stopShapeBox(next.shape));
   if (step.effect?.startsWith('material:')) return {
-    why: `This contact may give the piece the color needed by its assigned markers. The route uses that color for placement at ${target}.`,
+    why: next.color === final.color
+      ? `This contact is the planned way to give the piece the ${colorName(final.color, palette)} needed by its ${markers}.`
+      : `The route passes through this contact before the piece can acquire the ${colorName(final.color, palette)} needed by its ${markers}.`,
     expected: `Check the piece at ${landing} and look for ${colorName(next.color, palette)} after contact.`, evidence,
   };
   if (step.effect) return {
-    why: `The planned placement at ${target} needs a different outline. The fixed obstacle offers a contact that can change the outline.`,
-    expected: `Compare the outline at ${landing} with the predicted shape and check that the other pieces keep their positions.`, evidence,
+    why: `The obstacle offers a contact that could change the shape for the later placement over ${markers}.`,
+    expected: `Look for a ${dimensions(stopShapeBox(next.shape))} ${glyph(next.shape)} at ${landing} with the other pieces in place.`, evidence,
   };
-  const source = before.targetColor !== undefined && before.targetColor !== before.color
-    ? layout.materials?.find(region => region.color === before.targetColor) : undefined;
-  return { why: source ? `The current color differs from the assigned markers. This step advances toward a possible source of their color at ${location(source.box)}.`
-    : `The projected outline at ${target} reaches the assigned markers. This step positions the piece for that placement.`,
-  expected: `Check the piece at ${landing} and the other pieces in their existing positions.`, evidence };
+  const contact = nextPlanMilestone(route, index + 1, future => future.effect !== null);
+  const movement = shiftDescription(stopShapeBox(before.shape), stopShapeBox(next.shape));
+  const why = contact?.step.effect?.startsWith('material:')
+    ? `The planned approach reaches a color test in ${numberOf(contact.moves + 1, 'move')}. The piece needs ${colorName(final.color, palette)} to cover its ${markers}.`
+    : contact
+      ? `The planned approach reaches the shape-changing contact in ${numberOf(contact.moves + 1, 'move')}. That contact prepares the fit over ${markers}.`
+      : `The ${colorName(final.color, palette)} ${glyph(final.shape)} needs ${numberOf(route.length - index, 'move')} on this route to cover its ${markers}. The other pieces can stay where they are.`;
+  return { why, expected: movement ? `The selected ${glyph(next.shape)} should move ${movement}. The other pieces should stay in place.`
+    : `Check the selected ${glyph(next.shape)} at ${landing} and the other pieces in their previous positions.`, evidence };
 }
 
 export function describeStopReturn(proposal: StopProposal, index: number, matched: boolean, palette: readonly string[]) {
@@ -49,13 +62,15 @@ export function describeStopReturn(proposal: StopProposal, index: number, matche
   const result = step.expected.pieces[step.expected.active]!;
   const position = location(stopShapeBox(result.shape));
   if (prior.active !== step.expected.active) return `The selection moved to the piece at ${position}. The piece outlines kept their positions.`;
-  const originalSize = dimensions(stopShapeBox(prior.pieces[prior.active]!.shape));
-  const nextSize = dimensions(stopShapeBox(result.shape));
+  const previous = prior.pieces[prior.active]!, originalBox = stopShapeBox(previous.shape), nextBox = stopShapeBox(result.shape);
+  const originalSize = dimensions(originalBox), nextSize = dimensions(nextBox);
   const effect = step.effect?.startsWith('material:') ? `Contact changed the piece from ${colorName(prior.pieces[prior.active]!.color, palette)} to ${colorName(result.color, palette)}. `
     : step.effect && originalSize !== nextSize ? `The projected outline changed from ${originalSize} to ${nextSize}. `
       : step.effect ? 'The returned outline matches the contact forecast. ' : '';
-  const covered = result.markers.length && coversStopMarkers(result) ? ' The piece now covers its assigned markers.' : '';
-  return `${effect}The piece reached ${position} and the other shapes kept their positions.${covered}`;
+  const covered = result.markers.length && !coversStopMarkers(previous) && coversStopMarkers(result)
+    ? ` The piece now covers its ${numberOf(result.markers.length, 'marker')}.` : '';
+  const shift = step.effect === null ? shiftDescription(originalBox, nextBox) : null;
+  return `${effect}${shift ? `The ${glyph(result.shape)} moved ${shift}` : `The piece reached ${position}`} and the other shapes kept their positions.${covered}`;
 }
 
 export function observeStopCompletion(proposal: StopProposal, index: number, frames: readonly NativeRows[]) {
@@ -126,7 +141,7 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
         : 'Follow the visible route to the required shape and marker position';
   return { status: 'proposed', kind: 'sic_verify_marker_placement', actions, stopMemory: { ...local, route },
     stopSteps: steps, needId: need.id, steps: steps.map((step, i) => ({ action: actions[i]!, expected_after: step.expected,
-      resolutionExplanation: explainStopStep(steps[i - 1]?.expected ?? scene, step, route.at(-1)!.expected, layout, observation.palette ?? [], evidence) })),
+      resolutionExplanation: explainStopStep(steps[i - 1]?.expected ?? scene, step, route, i, observation.palette ?? [], evidence) })),
     binding: { observation_ref: ref, level_epoch: epoch, levels_completed: observation.levels_completed },
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
       edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
