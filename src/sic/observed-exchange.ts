@@ -497,16 +497,24 @@ export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number,
   const { field, pressureTarget, bridgeTarget } = plan;
   const { swap, threatSwap, footing } = exchangeMovement(previous, next);
   const leavesWeight = swap && Object.values(field.doors).some(door => !door.bridge && door.controls.includes(previous.actor));
+  const passage = field.doors[next.actor];
+  const remaining = plan.steps.length - index - 1;
+  const finishesAtExit = plan.steps.at(-1)?.after.actor === field.exit;
+  const walkingReason = passage && doorOpen(passage, previous)
+    ? `The passage at (${next.actor}) is open in the current arrangement. This move takes the controlled piece through it.`
+    : finishesAtExit
+      ? `This step goes through ${cellName(next.actor)} toward the identified exit at (${field.exit}). The route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.`
+      : `This step goes through ${cellName(next.actor)} toward the next interaction in the projected route.`;
   const why = next.actor === field.exit ? 'The route reaches the previously identified exit with this move.'
     : bridgeTarget && !previous.bridges?.includes(bridgeTarget)
       ? `The route needs a foothold on ${cellName(bridgeTarget)}. Earlier contact showed how a closing passage can turn a movable piece into a support there.`
       : leavesWeight ? `The exchange leaves the movable weight on the control at (${previous.actor}). The controlled piece can leave while that control stays pressed.`
       : pressureTarget && !held(previous, pressureTarget) ? field.unresolvedControls?.includes(pressureTarget)
         ? `The marked control at (${pressureTarget}) has an unresolved effect. This move advances toward a position where SIC can hold it and inspect the return.`
-        : `The route needs a weight on the control at (${pressureTarget}) to use the linked passage. This move is part of the route that puts a weight there.`
+        : `The linked passage needs a weight on the control at (${pressureTarget}). The route goes through ${cellName(next.actor)} to prepare that placement.`
         : threatSwap ? 'A measured exchange moves the hazard to the square the controlled piece leaves. The route has room for both pieces at their projected destinations.'
           : swap ? 'The measured exchange clears the next square and places the movable piece in a position allowed by the route to the exit.'
-            : 'The measured directional move keeps the route to the exit open through the current arrangement.';
+            : walkingReason;
   const opening = Object.entries(field.doors).find(([, door]) => !doorOpen(door, previous) && doorOpen(door, next));
   const closing = Object.entries(field.doors).find(([, door]) => doorOpen(door, previous) && !doorOpen(door, next));
   const door = opening ? ` Check whether the passage at (${opening[0]}) opens.`

@@ -1,7 +1,7 @@
 /** Complete native transfer of V6 common_slot_substitution.py at 786dcf51ca57773d8e3a8948ce9ea3655e7baf8e. */
 import { projection, rowsDigest, v6Digest } from './v6-native-observer.ts';
 import type { ObservedInputDomain } from './v6-native-observer.ts';
-import type { NativePublicObservation, NativeRows } from './v6-native-types.ts';
+import type { NativeBox, NativePublicObservation, NativeRows } from './v6-native-types.ts';
 export type SlotRecord = Record<string, any>;
 export interface SlotCommand extends SlotRecord { action_ref: string; data?: Record<string, number> }
 export interface SlotObservation extends SlotRecord { entities: readonly SlotRecord[]; level_epoch: number; levels_completed: number; observation_ref: string; frame_hash: string; state: string }
@@ -24,7 +24,7 @@ export function slotBoundary(rows: NativeRows, box: readonly number[]): number[]
     ...rows.slice(y, bottom! + 1).map(row => row[x! - 1]!), ...rows.slice(y, bottom! + 1).map(row => row[right! + 1]!)];
 }
 
-export function measureSlotLayout(observation: SlotObservation, rows: NativeRows): SlotRecord | null {
+export function measureSlotLayout(observation: SlotObservation, rows: NativeRows, referenceObserved?: (boxes: readonly NativeBox[]) => void): SlotRecord | null {
   type Group = { row: number; width: number; entities: SlotRecord[] };
   const frames = new Map<string, Group>(), tokens = new Map<string, Group>();
   for (const entity of observation.entities) {
@@ -39,19 +39,21 @@ export function measureSlotLayout(observation: SlotObservation, rows: NativeRows
       }
     }
   }
-  const matches: { word: number[]; inventory: SlotRecord[]; upper: number; lower: number; tokenSize: number }[] = [];
+  const matches: { word: number[]; reference: NativeBox[]; inventory: SlotRecord[]; upper: number; lower: number; tokenSize: number }[] = [];
   for (const reference of frames.values()) {
-    const word = [...reference.entities].sort((a, b) => a.bbox[0] - b.bbox[0]).map(entity => entity.palette_value as number);
+    const ordered = [...reference.entities].sort((a, b) => a.bbox[0] - b.bbox[0]);
+    const word = ordered.map(entity => entity.palette_value as number);
     if (new Set(word).size < 2) continue;
     for (const tokensAt of tokens.values()) {
       if (reference.row === tokensAt.row || !word.every(value => tokensAt.entities.some(entity => entity.palette_value === value))) continue;
       const inventory = [...tokensAt.entities].sort((a, b) => a.bbox[0] - b.bbox[0]);
       if (!same(multiset(inventory.map(entity => entity.palette_value)), multiset(word))) continue;
-      matches.push({ word, inventory, upper: reference.row, lower: tokensAt.row, tokenSize: tokensAt.width });
+      matches.push({ word, reference: ordered.map(entity => entity.bbox as NativeBox), inventory,
+        upper: reference.row, lower: tokensAt.row, tokenSize: tokensAt.width });
     }
   }
   if (matches.length !== 1) return null;
-  const { word, inventory, upper, lower, tokenSize } = matches[0]!, groups = new Map<number, { boxes: number[][]; background: number }>();
+  const { word, reference, inventory, upper, lower, tokenSize } = matches[0]!, groups = new Map<number, { boxes: number[][]; background: number }>();
   for (const entity of observation.entities) {
     const [left, top, right, bottom] = entity.bbox, width = right - left + 1, height = bottom - top + 1;
     if (!(Math.min(upper, lower) < top && top < bottom && bottom < Math.max(upper, lower)) || !(width > height && height > tokenSize) || entity.area * 2 < width * height) continue;
@@ -93,6 +95,7 @@ export function measureSlotLayout(observation: SlotObservation, rows: NativeRows
   const sequence = expand(roots[0]!, new Set()); if (!sequence?.length || sequence.length !== word.length) return null;
   const required = new Map<string, { box: number[]; value: number }>();
   for (let i = 0; i < sequence.length; i++) { const box = sequence[i]!, key = keyOf(box), value = word[i]!; if (required.has(key) && required.get(key)!.value !== value) return null; required.set(key, { box, value }); }
+  referenceObserved?.(reference);
   return { targets: [...required.values()].map(item => item.value), slots: [...required.values()].map(item => item.box), word,
     inventory: inventory.map(entity => entity.bbox), hues: inventory.map(entity => entity.palette_value), neutral_borders: inventory.map(entity => slotBoundary(rows, entity.bbox)),
     group_count: groups.size, call_count: [...nodes.values()].flat().filter(([operation]) => operation === 'call').length };

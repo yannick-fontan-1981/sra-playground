@@ -4,6 +4,7 @@ import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeP
 import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { searchCoverageRoute } from './coverage-route.ts';
@@ -547,7 +548,8 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
       const target = proposal.route?.[index] ?? proposal.target;
       let completion;
       if (after.levels_completed > before.levels_completed) {
-        completion = exitEvidence(proposal, index, first, frames);
+        const visible = new Set(publicCompletionFrames(before, after, second, frames));
+        completion = exitEvidence(proposal, index, first, frames.map(frame => visible.has(frame) ? frame : []));
         if (proposal.switching && known) {
           known = { ...known, completed: after.levels_completed, ref: after.observation_ref };
           return completion ?? { events: [] };

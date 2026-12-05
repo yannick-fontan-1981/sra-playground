@@ -13,7 +13,8 @@ export type ObservedTravel = { grid: Grid; actor: string | null; supports: strin
   moves: Record<string, Move>; tested: Record<string, number>; altered: string[]; controls: string[];
   completed: string[]; switches: Record<string, string | null>; pendingSelection?: string; refs: string[]; stalled: number };
 export type TravelTrial = { approach?: WalkingStep[]; command: NativeCommand; target: NativePoint; evidence: string[];
-  purpose: 'approach' | 'contact' | 'switch' | 'select' | 'approach_object' | 'separate_object'; experiment?: string };
+  purpose: 'approach' | 'contact' | 'switch' | 'select' | 'approach_object' | 'separate_object'; experiment?: string;
+  explanation?: { why: string; expected: string } };
 export type MarkContact = { command: NativeCommand; target: string; expected: string; evidence: string[] };
 
 const key = ([x, y]: NativePoint) => `${x},${y}`;
@@ -21,6 +22,10 @@ const point = (value: string): NativePoint => value.split(',').map(Number) as [n
 const add = ([x, y]: NativePoint, [dx, dy]: NativePoint): NativePoint => [x + dx, y + dy];
 const distance = ([x, y]: NativePoint, [u, v]: NativePoint) => Math.abs(x - u) + Math.abs(y - v);
 const directional = (action: string) => /^ACTION[1-4]$/.test(action);
+
+export function travelSquare(grid: Pick<Grid, 'pitch' | 'phase'>, [x, y]: NativePoint) {
+  return `row ${(y - grid.phase[1]) / grid.pitch + 1}, column ${(x - grid.phase[0]) / grid.pitch + 1}`;
+}
 
 function tile(rows: NativeRows, grid: Grid, [x, y]: NativePoint) {
   return rows.slice(y, y + grid.pitch).flatMap(row => row.slice(x, x + grid.pitch));
@@ -232,8 +237,13 @@ export function chooseSeparationTrial(travel: ObservedTravel | undefined, rows: 
       const pattern = cells.get(behind)?.join(',') ?? '';
       const experiment = JSON.stringify([pattern, move.command.action_ref]);
       if ((counts.get(pattern) ?? 0) >= 2 && !tested.includes(experiment)) {
+        const location = travelSquare(grid, point(behind));
         return { command: first ?? move.command, target: point(behind), evidence: [...travel.refs, move.ref],
-          purpose: first ? 'approach_object' : 'separate_object', ...(first ? {} : { experiment }) };
+          purpose: first ? 'approach_object' : 'separate_object', ...(first ? {} : { experiment }),
+          explanation: first ? { why: `A repeated object at ${location} can be reached using measured moves. SIC approaches the position beside it where a departure can test whether it follows.`,
+            expected: 'Check where the controlled piece lands while the object keeps its position.' }
+            : { why: `Moving away creates a vacant square beside the object at ${location}. SIC tests whether the object follows into that square.`,
+              expected: 'Compare the object’s position with the square the controlled piece leaves.' } };
       }
       if (!paths.has(ahead)) paths.set(ahead, first ?? move.command);
     }
@@ -345,10 +355,13 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
   if (!moves.length) return;
   const evidence = [...new Set([...state.refs, ...moves.map(move => move.ref)])];
   const start = point(actor);
+  const position = (at: NativePoint) => travelSquare(grid, at);
   const unmeasured = inputs.filter(input => directional(input.action_ref) && !state.moves[input.action_ref]);
   const untriedAt = (cell: string) => unmeasured.find(input => !(trialKey(cells, input.action_ref, cell, point(cell)) in tested));
   const unmapped = untriedAt(actor);
-  if (unmapped) return { command: unmapped, target: start, purpose: 'contact', evidence };
+  if (unmapped) return { command: unmapped, target: start, purpose: 'contact', evidence,
+    explanation: { why: `Other directions have measured returns. This direction is still untested from ${position(start)}.`,
+      expected: 'Check which piece responds and where it lands, or whether it stays in place.' } };
   const switchCommand = inputs.find(input => state.controls.includes(input.action_ref));
   const altered = new Set(state.altered);
   const floorCost = (cell: string): number => {
@@ -405,7 +418,9 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
   }
   const active = state.completed.includes(actor) ? undefined : route(actor);
   if (switchCommand && !active?.goal && canTestSwitch(actor)) {
-    return { command: switchCommand, target: start, purpose: 'switch', evidence };
+    return { command: switchCommand, target: start, purpose: 'switch', evidence,
+      explanation: { why: `An earlier return changed the visible surface at ${position(start)}. Use the control here to test whether that square leads to another landing.`,
+        expected: 'Check whether the controlled piece moves to another square or the visible surface changes.' } };
   }
   const peer = pieces.filter(cell => cell !== actor && !state.completed.includes(cell)).map(cell => ({ cell, plan: route(cell) }))
     .filter(option => !!option.plan).sort((a, b) => a.plan!.score - b.plan!.score)[0];
@@ -413,7 +428,11 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
     const at = point(peer.cell), offset = Math.floor(grid.pitch / 2);
     const command = { action_ref: 'ACTION6', data: { x: at[0] + offset, y: at[1] + offset } };
     if (!tested[trialKey(cells, observedCommandKey(command), actor, start)]) {
-      return { command, target: at, purpose: 'select', evidence };
+      return { command, target: at, purpose: 'select', evidence,
+        explanation: { why: active
+          ? `The piece at ${position(at)} has a lower projected route cost, accounting for travel and distance to the marks.`
+          : `The projected test is reachable with the piece at ${position(at)}. Selecting it gives SIC access to that route.`,
+          expected: 'Check which piece receives control before trying the projected route.' } };
     }
   }
   if (active) {
@@ -425,8 +444,17 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
       const frontier=approach.findIndex(step=>canTestSwitch(key([step.from[0],step.from[1]])));
       if(frontier>=0)approach.splice(frontier);
     }
-    return { approach, command: active.first, target: point(active.cell),
-    purpose: active.first === switchCommand ? 'switch' : active.goal ? 'approach' : 'contact', evidence };
+    const target = point(active.cell), destination = position(target);
+    const why = active.first === switchCommand
+      ? `The measured effect of this control offers a route toward ${destination}.`
+      : active.goal
+        ? `The measured directions give a route to the visible mark at ${destination}. A reachable mark takes priority over testing an unconfirmed landing.`
+        : `The search chooses ${destination} as the next place to test, weighing travel cost and distance to the visible marks.`;
+    return { approach, command: active.first, target,
+      purpose: active.first === switchCommand ? 'switch' : active.goal ? 'approach' : 'contact', evidence,
+      explanation: { why, expected: active.goal
+        ? 'Check the controlled piece’s next position and whether reaching the mark changes access.'
+        : 'Check where the controlled piece lands and what changes on the board.' } };
   }
 }
 
