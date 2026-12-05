@@ -1,8 +1,32 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { geometricComponents } from '../src/logos-engine/v6-native-observer.ts';
+import { observeExcavatedArrival } from '../src/sic/gravity-completion.ts';
 import { chooseGravityReversal, gravityReturn, gravityStateKey, gravityTerrain, observeGravityPropagation,
   type GravityHistory, type GravityStep, type GravityView } from '../src/sic/reversible-gravity.ts';
 import { planPropagatingGravity, spreadGravitySupport } from '../src/sic/gravity-propagation-route.ts';
+
+test('confirm contact only when the fixed terrain identifies the shifted target', () => {
+  const wall = 4, ink = 9, size = 16;
+  const board = (shift: number, actorX: number, actorY: number) => {
+    const rows = Array.from({ length: size }, () => Array<number>(size).fill(0));
+    for (const [y, x, length] of [[2, 0, 7], [4, 0, 3], [6, 0, 8], [9, 0, 5], [11, 0, 6]] as const) {
+      rows[y + shift]!.fill(wall, x, x + length);
+    }
+    for (const [dx, dy] of [[0, 0], [0, 1], [1, 1], [0, 2], [1, 2], [1, 3]] as const) rows[actorY + dy]![actorX + dx] = ink;
+    return rows;
+  };
+  const before = board(0, 9, 2);
+  for (const [x, y] of [[10, 7], [9, 8], [10, 8], [11, 8], [10, 9]] as const) before[y]![x] = 6;
+  const actor = geometricComponents(before).find(part => part.color === ink)!;
+  const unrelated = board(2, 10, 8);
+  unrelated[4]![1] = 0;
+  const wrongRow = board(2, 10, 5);
+  const contact = board(2, 10, 8);
+  assert.equal(observeExcavatedArrival(before, [unrelated, wrongRow], actor, [9, 7, 11, 9], wall), undefined);
+  const result = observeExcavatedArrival(before, [unrelated, wrongRow, contact], actor, [9, 7, 11, 9], wall);
+  assert.equal(result?.resolutionCompletion.frameIndex, 2);
+});
 
 test('protects the actor before reversing toward an offscreen exit', () => {
   const tiles: GravityView['tiles'] = Array(21).fill('wall');
