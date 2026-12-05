@@ -2,6 +2,7 @@ import { fork } from 'node:child_process';
 
 const startupTimeMs = 120_000;
 const maximumSettlementTimeMs = 5_000;
+const terminationGraceMs = 2_000;
 
 /** The parent's timer runs even when a synchronous native search blocks the child. */
 export function superviseSicReplay(script, args, code) {
@@ -10,13 +11,18 @@ export function superviseSicReplay(script, args, code) {
       env: { ...process.env, SIC_REPLAY_CHILD: '1' } });
     const levelStats = [];
     const recentCommands = [];
-    let current, target, timer, result, actions = 0, authority = 0;
+    let current, target, timer, terminationTimer, result, actions = 0, authority = 0;
     let levelsCompleted = 0;
+    const stopChild = () => {
+      child.kill();
+      clearTimeout(terminationTimer);
+      terminationTimer = setTimeout(() => child.kill('SIGKILL'), terminationGraceMs);
+    };
     const arm = (duration, onTimeout) => {
       clearTimeout(timer);
       timer = setTimeout(() => {
         result = onTimeout();
-        child.kill();
+        stopChild();
       }, duration);
     };
     const idle = () => arm(startupTimeMs, () => ({
@@ -52,7 +58,7 @@ export function superviseSicReplay(script, args, code) {
           if (!current || current.scoredAt !== undefined) {
             const previous = current ? levelTimeout() : { code, target, levels: levelsCompleted, actions, authority, levelStats };
             result = { ...previous, status: 'harness_error', reason: 'command_outside_active_level' };
-            child.kill();
+            stopChild();
             break;
           }
           if (Number.isSafeInteger(message.levelsCompleted))
@@ -90,6 +96,7 @@ export function superviseSicReplay(script, args, code) {
     });
     child.on('close', (exitCode, signal) => {
       clearTimeout(timer);
+      clearTimeout(terminationTimer);
       resolve(result ?? { code, target, status: 'harness_error', message: `Replay process exited: ${signal ?? exitCode}`,
         levels: levelsCompleted, actions, authority, levelStats });
     });
