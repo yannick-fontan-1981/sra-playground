@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { measureCompletionBars, observedPatternArrival, observeFinalInputReaction } from '../src/sic/completion-evidence.ts';
+import { cropCompletionWitness, measureCompletionBars, observedPatternArrival, observeFinalInputReaction,
+  observeSettledWinningResponse } from '../src/sic/completion-evidence.ts';
 import { observeDirectionalReturn, type DirectionalReturn } from '../src/sic/directional-return.ts';
 import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
@@ -59,6 +60,13 @@ test('summary records a real score increase and reports incomplete explanation c
   assert.equal(level?.omitted, 105);
   assert.equal(level?.phases.find(phase => phase.action === 100)?.result, 'The game returned a level or state boundary.');
   assert.equal(level?.phases.at(-1)?.title, 'Complete the level');
+});
+
+test('a transition with only the next board keeps the winning effect open', () => {
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 4, completed: true });
+  history.capture({ ...receipt(1, 1, 'official_boundary'), toLevel: 2, frameCount: 1 }, null);
+  assert.match(history.within('trial')[0]?.phases[0]?.result ?? '', /returned image shows the next level.*winning condition is still open/);
 });
 
 test('summary keeps separate decisions with the same finding and keeps completed levels after progress advances', () => {
@@ -426,6 +434,31 @@ test('matching movement before completion stays visible alongside a small separa
   assert.equal(observeFinalInputReaction(before, [after, next], { ...up, command: { action_ref: 'ACTION2' } }), undefined);
   assert.equal(observeFinalInputReaction(before, [board(3, false, true), next], up), undefined);
   assert.equal(observeFinalInputReaction(before, [next, after], up), undefined);
+});
+
+test('a game-winning return can show observed changes on the settled board of the same level', () => {
+  const before = { level_epoch: 6, levels_completed: 5, state: 'NOT_FINISHED' };
+  const after = { ...before, levels_completed: 6, state: 'WIN' };
+  const board = Array.from({ length: 8 }, () => Array<number>(10).fill(0));
+  const settled = board.map(row => [...row]);
+  settled[2]![3] = 4;
+  settled[2]![4] = 4;
+  const frames = [board, settled];
+  const reaction = observeSettledWinningResponse(before, after, board, settled, frames)!;
+  assert.deepEqual(reaction.resolutionCompletion, { frameIndex: 1, bounds: [3, 2, 4, 2], effectOnly: true, settled: true });
+  assert.match(reaction.reviewEvidence, /2 connected pixels changed from one color to another.*winning condition remains open/);
+  const proof = cropCompletionWitness(reaction.resolutionCompletion, board, frames);
+  assert.equal(proof?.afterLabel, 'Board after the winning action');
+  assert.equal(observeSettledWinningResponse(before, { ...after, level_epoch: 7 }, board, settled, frames), undefined);
+  assert.equal(observeSettledWinningResponse(before, { ...after, levels_completed: 5 }, board, settled, frames), undefined);
+  assert.equal(observeSettledWinningResponse(before, after, board, settled, [board]), undefined);
+  assert.equal(observeSettledWinningResponse(before, after, board, board, frames), undefined);
+  const moved = board.map(row => [...row]);
+  moved[2]![6] = 4;
+  moved[2]![7] = 4;
+  moved[6]![1] = 5;
+  const movement = observeSettledWinningResponse(before, after, settled, moved, [moved], { action_ref: 'ACTION4' });
+  assert.match(movement?.reviewEvidence ?? '', /moved 3 pixels right.*1 pixel changed outside its old and new positions/);
 });
 
 test('a repeatable recolor near the winning click can support the observed response', () => {

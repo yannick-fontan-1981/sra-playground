@@ -1,5 +1,5 @@
 import { measureCompletionBars } from '../src/sic/completion-evidence.ts';
-import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
+import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { readNativeResolution, readRecordedResolutionReturns, captureDecisionSprites } from '../src/sic/native-resolution.ts';
 import { observeDirectionalReturn } from '../src/sic/directional-return.ts';
 import { measureContactDiscoveries } from '../src/sic/contact-discoveries.ts';
@@ -34,7 +34,7 @@ export function createResolutionAudit() {
     const restart = detailed && before.gameCode === 'LS20' && before.level === next.level
       ? observeLs20Restart(before.frame, next.frame, next.frames) : undefined;
     const boundary = before.level !== next.level || before.state !== next.state || !!restart;
-    const seed = { sessionId: session, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
+    const seed = { sessionId: session, sequence, command: action.id, fromLevel: before.level, toLevel: next.level, frameCount: Math.max(1, next.frames.length),
       ...(restart ? { restart } : {}),
       ...(detailed && native ? { decision: captureDecisionSprites(native, before.frame, boundary ? null : next.frame) } : {}) };
     const receipt = observeDirectionalReturn(seed, before.frame, next.frame, boundary, detailed ? previous : undefined);
@@ -127,7 +127,7 @@ export function createResolutionAudit() {
       const timelineByAction = new Map(visible?.timeline.map(item => [item.action, item]));
       for (const row of rows) {
         const step = timelineByAction.get(row.sequence);
-        if (step?.completed && (step.proof?.label === 'Completion animation' || step.proof?.label === 'Submitted arrangement')) {
+        if (step?.completed && isCompletionProof(step.proof?.label)) {
           row.completionWitness = true;
           row.completionFrame = step.proof.afterLabel ?? null;
           row.finishingImage = step.proof.label === 'Submitted arrangement' ? 'submission'
