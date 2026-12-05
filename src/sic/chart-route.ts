@@ -193,11 +193,13 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
     },
     record(before, after, _command, first, second, proposal, _index, frames) {
       const { local, edges } = proposal;
-      if (after.levels_completed > before.levels_completed && proposal.landingOptions > 0) return { events: [],
-        reviewEvidence: proposal.landingOptions === edges.length
-          ? 'SIC took the last connection predicted to reach the marker matching the start. The landing on that marker remains unverified in the return.'
-          : 'The chosen direction could reach the marker matching the start from one of the plausible locations. The final location remains unverified in the return.' };
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        return { events: [], ...(after.levels_completed > before.levels_completed && proposal.landingOptions > 0 ? {
+          reviewEvidence: proposal.landingOptions === edges.length
+            ? 'SIC took the last connection predicted to reach the marker matching the start. The landing on that marker remains unverified in the return.'
+            : 'The chosen direction could reach the marker matching the start from one of the plausible locations. The final location remains unverified in the return.',
+        } : {}) };
+      }
       const from = chartInventory(first, local.chart);
       const changed = chartScene(first, local.chart) !== chartScene(second, local.chart);
       const plausible = [...new Map([...(changed ? [] : local.positions), ...edges.map(edge => edge.to)]

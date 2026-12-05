@@ -1390,14 +1390,15 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         : transport?.bridge ? `The footing at ${panelPosition(walkTarget)} gives access to a control for placing the attached support. Reaching it prepares the next move toward the crossing.`
           : mechanism ? `This route leads to the known footing at ${panelPosition(walkTarget)} where the control can affect the nearby mechanism.`
             : approach ? `The marker at ${panelPosition(walkTarget)} matches the available panel control. Take this route to test the control while the piece covers that marker.`
-              : `The route leads to the visible object at ${panelPosition(walkTarget)}. Reaching it lets SIC test what contact changes.`);
+              : `The object at ${panelPosition(walkTarget)} sits at the edge of the measured floor. Reaching it lets SIC test whether contact changes access.`);
       const travelExplanation = frontier === travelFrontier && travel && 'explanation' in travel ? travel.explanation : undefined;
       const steps = series ? series.map(step => ({ action: step.command, expected_after: step.to, ...(travelExplanation && local.travel ? {
         resolutionExplanation: { why: travelExplanation.why,
           expected: `Check the controlled piece at ${travelSquare(local.travel.grid, [step.to[0], step.to[1]])} before continuing toward the mark.`, evidence: proof },
       } : {}) }))
-        : walk ? walk.route.map(step => ({ action: step.command, expected_after: step.to, ...(walkPurpose ? {
-          resolutionExplanation: { why: walkPurpose, expected: `Check the piece at ${panelPosition(step.to)} and watch for any change to the visible controls.`, evidence: proof },
+        : walk ? walk.route.map((step, index) => ({ action: step.command, expected_after: step.to, ...(walkPurpose ? {
+          resolutionExplanation: { why: `${walkPurpose} This is step ${index + 1} of ${walk.route.length} on the measured approach.`,
+            expected: `Check the piece at ${panelPosition(step.to)} and watch for any change to the visible controls.`, evidence: proof },
         } : {}) }))
         : exchangeSeries ? exchangeSeries.steps.map((step, index) => ({ action: { action_ref: step.command, data: {} }, expected_after: visibleCellBox(step.pose.actor),
           resolutionExplanation: explainExchangeSeriesStep(exchangeSeries, index, proof) }))
