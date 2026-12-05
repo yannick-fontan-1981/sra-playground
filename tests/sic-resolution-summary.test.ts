@@ -106,6 +106,28 @@ test('an observed submission shows the prepared board without borrowing a later 
   });
 });
 
+test('a completion can compare the settled group to the cleared field in the same animation', () => {
+  const sessionId = 'trial', action = 3;
+  const history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: action, command: 2, completed: true });
+  const sealedReturn = {
+    action, before: 'trial:epoch:1:revision:3:frame:prepared', after: 'trial:epoch:2:revision:4:frame:next',
+    effect: 'The group settled and three cells cleared.',
+    completion: { frameIndex: 1, beforeFrameIndex: 0, bounds: [0, 0, 2, 0] },
+  };
+  const project = (entry: typeof sealedReturn) => readRecordedResolutionReturns({ sessionId, sequence: action, trace: [{
+    kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [entry],
+  }] });
+  const recorded = project(sealedReturn);
+  history.recordEffects(sessionId, recorded, { action, before: [[1, 1, 0]], frames: [[[1, 1, 1]], [[0, 0, 0]]] });
+  assert.deepEqual(history.within(sessionId)[0]?.timeline[0]?.proof, {
+    action, label: 'Completion animation', beforeLabel: 'Animation frame 1 from the winning action',
+    afterLabel: 'Animation frame 2 from the winning action', before: [[1, 1, 1]], after: [[0, 0, 0]],
+  });
+  const outOfOrder = { ...sealedReturn, completion: { ...sealedReturn.completion, beforeFrameIndex: 2 } };
+  assert.equal(project(outOfOrder)[0]?.completion, undefined);
+});
+
 test('a measured animation stays attached to the intermediate action that produced it', () => {
   const sessionId = 'trial', action = 2, history = new ResolutionHistory();
   history.observe({ sessionId, level: 1, sequence: action, command: 6, completed: false });
