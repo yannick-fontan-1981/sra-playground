@@ -198,7 +198,11 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
             why: reason, expected: `The group should reorder within column ${change.column + 1} while the settled cells stay in place.`,
           } : control?.kind === 'receive' ? {
             why: reason, expected: `The group should settle in column ${(preparations[index - 1]?.column ?? mark.column) + 1}. Watch which occupied cells clear.`,
-          } : { why: label, expected: 'Compare the column, the order of the group and the settled cells after this input.' };
+          } : { why: control?.kind === 'reorder' && control.permutations.length > 1
+            ? 'Earlier returns still fit several possible reorderings. The current group gives another way to tell them apart.'
+            : control ? 'The earlier return identifies this control, but its effect on the current group still needs checking.'
+              : 'This input has no measured effect on the incoming group yet. Its return can identify a move, a reorder or a placement.',
+          expected: 'Compare the column, the order of the group and the settled cells after this input.' };
           return { action, expected_after: null, resolutionExplanation };
         }), binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Place each incoming group where it contributes to the field', mode: first ? 'solving' : 'exploration',
