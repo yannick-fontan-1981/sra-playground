@@ -32,7 +32,9 @@ export type CarriedSupport = {
   switchCycles?: SwitchCycle[];
   phaseRefusals?: PhaseRefusal[];
 };
-export type CarriedStep = { label: string; expectedActor?: NativePoint; expectedTool?: NativePoint } & (
+export type CarriedStep = { label: string; expectedActor?: NativePoint; expectedTool?: NativePoint;
+  route?: { destination: NativePoint; commands: number; purpose: 'destination' | 'control_mark' | 'transfer_pad' };
+} & (
   { kind: 'button'; index: number; probe: boolean; point: NativePoint; approachesGrip?: true }
   | { kind: 'grip'; point: NativePoint }
   | { kind: 'walk'; direction: string; expectedActor: NativePoint; carried: boolean; discoveryInk?: number }
@@ -292,7 +294,7 @@ function extendSwitchCycle(state: CarriedSupport, index: number, before: NativeR
   return [...(state.switchCycles ?? []).filter(cycle => cycle.index !== index), updated].sort((a, b) => a.index - b.index);
 }
 
-function planMeasuredCycles(state: CarriedSupport, rows: NativeRows, pose: Pose, poses: Map<string, NativePoint>, remaining: number) {
+function planMeasuredCycles(state: CarriedSupport, rows: NativeRows, pose: Pose, poses: Map<string, NativePoint>, remaining: number): CarriedStep | null {
   const { layout } = state, { pitch } = layout, terrain = readTerrain(layout, rows, pose.actor);
   const target = terrain.target;
   if (!target) return null;
@@ -341,7 +343,8 @@ function planMeasuredCycles(state: CarriedSupport, rows: NativeRows, pose: Pose,
     const rank = Math.min(...pending.keys()), items = pending.get(rank)!, node = items.pop()!;
     if (!items.length) pending.delete(rank);
     if (visitedDepth.get(routeKey(node)) !== node.depth) continue;
-    if (same(node.actor, target) && node.first) return node.first;
+    if (same(node.actor, target) && node.first) return { ...node.first,
+      route: { destination: target, commands: node.depth, purpose: 'destination' } };
     if (node.depth >= remaining) continue;
     const fixed = (p: NativePoint) => pass(p, node.phases);
     const onSupport = (p: NativePoint, tool: NativePoint) => plane.get(key(tool))?.has(key(p)) === true;
@@ -374,7 +377,7 @@ function planMeasuredCycles(state: CarriedSupport, rows: NativeRows, pose: Pose,
   return null;
 }
 
-function planPassage(state: CarriedSupport, rows: NativeRows, pose: Pose, poses: Map<string, NativePoint>, remaining: number) {
+function planPassage(state: CarriedSupport, rows: NativeRows, pose: Pose, poses: Map<string, NativePoint>, remaining: number): CarriedStep | null {
   const { layout } = state, { pitch } = layout, { floor, target, portals, markers } = readTerrain(layout, rows, pose.actor);
   const currentTool = origin(pose.tool.bbox), currentSupport = origin(pose.support.bbox);
   if (state.stableActor) floor.add(key(pose.actor));
@@ -406,13 +409,17 @@ function planPassage(state: CarriedSupport, rows: NativeRows, pose: Pose, poses:
   const seen = new Set([routeKey(pose.actor, currentTool, queue[0]!.surfaceId)]);
   let milestone: CarriedStep | null = null;
   for (const node of queue) {
-    if (target && node.first && same(node.actor, target)) return node.first;
+    if (target && node.first && same(node.actor, target)) return { ...node.first,
+      route: { destination: target, commands: node.steps, purpose: 'destination' } };
     const marker = markers.get(key(node.actor));
-    if (node.first && marker !== undefined && !milestone && !state.markerTests.includes(key(node.actor))) milestone = node.first;
+    if (node.first && marker !== undefined && !milestone && !state.markerTests.includes(key(node.actor))) {
+      milestone = { ...node.first, route: { destination: node.actor, commands: node.steps, purpose: 'control_mark' } };
+    }
     const portal = paired.find(item => item.pads.some(pad => same(pad, node.actor)));
     if (portal && !milestone) {
-      milestone = node.first ?? { kind: 'portal', point: center(layout.switches[portal.index]!.box),
-        expectedActor: portal.pads.find(p => !same(p, node.actor))!, label: 'Use the paired transfer from the reached island' };
+      milestone = node.first ? { ...node.first, route: { destination: node.actor, commands: node.steps, purpose: 'transfer_pad' } }
+        : { kind: 'portal', point: center(layout.switches[portal.index]!.box),
+          expectedActor: portal.pads.find(p => !same(p, node.actor))!, label: 'Use the paired transfer from the reached island' };
     }
     if (node.steps >= remaining || queue.length >= 20_000) continue;
     const add = (actor: NativePoint, tool: NativePoint, first: CarriedStep, surface = node.surface) => {
