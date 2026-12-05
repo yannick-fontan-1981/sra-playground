@@ -281,6 +281,10 @@ export function currentControlledMotion(state: NativeRecord, observation: Native
     && motion.destination === interfaceKey(observation) ? motion : undefined;
 }
 
+function panelPosition([left, top, right, bottom]: NativeBox) {
+  return `board position (${Math.round((left + right) / 2)}, ${Math.round((top + bottom) / 2)})`;
+}
+
 function changedWithin(before: NativeRows, after: NativeRows, [l, t, r, b]: NativeBox) {
   for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (before[y]?.[x] !== after[y]?.[x]) return true;
   return false;
@@ -1362,8 +1366,16 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         command: selectedExchange.command, goal: selectedExchange.goal, focus: selectedExchange.focus, subjects: selectedExchange.subjects,
         ...(selectedExchange.partner ? { partner: selectedExchange.partner } : {}), prediction: selectedExchange.prediction, evidence: selectedExchange.evidence,
       };
+      const walkTarget = approach?.target.marker ?? contact?.target.box;
+      const walkPurpose = walkTarget && (uncover ? `The piece covers a source pattern. Move on the measured route to ${panelPosition(walkTarget)} so SIC can read the uncovered pattern.`
+        : transport?.bridge ? `The footing at ${panelPosition(walkTarget)} gives access to a control for placing the attached support. Reaching it prepares the next move toward the crossing.`
+          : mechanism ? `This route leads to the known footing at ${panelPosition(walkTarget)} where the control can affect the nearby mechanism.`
+            : approach ? `The marker at ${panelPosition(walkTarget)} matches the available panel control. Take this route to test the control while the piece covers that marker.`
+              : `The route leads to the visible object at ${panelPosition(walkTarget)}. Reaching it lets SIC test what contact changes.`);
       const steps = series ? series.map(step => ({ action: step.command, expected_after: step.to }))
-        : walk ? walk.route.map(step => ({ action: step.command, expected_after: step.to }))
+        : walk ? walk.route.map(step => ({ action: step.command, expected_after: step.to, ...(walkPurpose ? {
+          resolutionExplanation: { why: walkPurpose, expected: `Check the piece at ${panelPosition(step.to)} and watch for any change to the visible controls.`, evidence: proof },
+        } : {}) }))
         : exchangeSeries ? exchangeSeries.steps.map((step, index) => ({ action: { action_ref: step.command, data: {} }, expected_after: visibleCellBox(step.pose.actor),
           resolutionExplanation: explainExchangeSeriesStep(exchangeSeries, index, proof) }))
         : (pushSeries ?? pullSeries?.steps ?? contactSeries?.steps)?.map((step, index) => ({
@@ -1380,8 +1392,28 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: 'Each of the ' + selectedCoverage.marks.length + ' pressure marks is occupied by a movable piece. SIC can follow the route toward the visible exit and check whether that arrangement is sufficient.',
         expected: 'Check the next position of the controlled piece and whether the pressure marks remain occupied.',
       } : undefined;
+      const panelExplanation = contextualCommand === frontier.action && (comparison ? {
+        why: `The piece is on the matching marker at ${panelPosition(comparison.marker)}. Testing the panel control here checks whether the marker determines where the piece lands.`,
+        expected: comparison.peer ? `Check whether the piece reaches the projected landing at ${panelPosition(comparison.peer)}.`
+          : 'Check whether the piece leaves the marker and compare its new position with the visible matching marks.',
+      } : terrainStep ? {
+        why: composed ? `This panel control has a measured effect on the ground leading to the marker at ${panelPosition(composed.target.marker)}. Reuse that change from the current position.`
+          : `This panel control previously changed the ground near ${panelPosition(terrainStep.region)}. Check that return before advancing the route.`,
+        expected: `Compare the predicted ground change near ${panelPosition(terrainStep.region)} and verify the piece stays at ${panelPosition(terrainStep.actor)}.`,
+      } : transportMove && transport?.mechanism.held ? {
+        why: transport.bridge ? 'The attached support is positioned for another step toward the crossing. The tool and support previously moved together under this control.'
+          : 'The visible control can act on the tool from this footing. Test whether the tool still carries its attached support from the current position.',
+        expected: 'Compare the tool and support positions. Check whether they move together and remain attached.',
+      } : revealedControl ? {
+        why: retestedControl ? 'The animated part changed its visible position or appearance. Retest the same control in the updated arrangement.'
+          : `Contact at ${panelPosition(revealedControl.contact)} revealed a new command on the panel. Test it to identify which part of the board it affects.`,
+        expected: 'Compare the panel, the nearby piece, and the playing surface after the command.',
+      } : programming ? {
+        why: 'This selector previously gave the source marker the pattern of a different destination. Try it again to check whether it can prepare the next landing.',
+        expected: `Compare the source marker at ${panelPosition(programming.program.source.marker)} with the projected destination pattern.`,
+      } : undefined);
       const resolutionExplanation = selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
-        : coverageExplanation ?? comparisonExplanation;
+        : coverageExplanation ?? (panelExplanation ? { ...panelExplanation, evidence: proof } : comparisonExplanation);
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;
@@ -1729,20 +1761,29 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const held = state.animatedPanelControls?.[proposal.transportMove.tool]?.held;
         const moved = held && measurePanelTransport(rows, afterRows, proposal.panel.area, held);
         const matched = !!moved && panelTransportPose(moved) === proposal.transportMove.expected;
-        return { matched, seal_prefix: true, reason: matched ? 'support_transport_confirmed' : 'support_transport_contradicted' };
+        const observed = moved ? `The tool reached ${panelPosition(moved.tool)} and the attached support reached ${panelPosition(moved.support)}.${matched
+          ? '' : ' These positions differ from the expected placement.'}`
+          : 'Joint movement of the tool and support remains unresolved. SIC checks their positions before continuing.';
+        return { matched, seal_prefix: true, reason: matched ? 'support_transport_confirmed' : 'support_transport_contradicted', observed };
       }
       if (!scored && proposal.terrainStep && proposal.panel && state.panelWalker) {
         const step = proposal.terrainStep, actor = panelActor(state.panelWalker, afterRows, proposal.panel.area);
         const matched = !!actor && sameBox(actor, step.actor) && matchesPanelTerrain(afterRows, step.region, step.after, actor);
-        return { matched, seal_prefix: true, reason: matched ? 'measured_terrain_phase_confirmed' : 'measured_terrain_phase_contradicted' };
+        return { matched, seal_prefix: true, reason: matched ? 'measured_terrain_phase_confirmed' : 'measured_terrain_phase_contradicted',
+          observed: matched ? `The ground near ${panelPosition(step.region)} changed to the projected pattern. The piece remained at ${panelPosition(step.actor)}.`
+            : 'The ground or the piece differs from the measured configuration. SIC stops this route and checks the return.' };
       }
       const walk = proposal.panelApproach ?? proposal.panelContact;
       if (!scored && proposal.panel && state.panelWalker && (walk || proposal.panelComparison || proposal.revealedControl)) {
         if (proposal.revealedControl) {
-          const changed = changedWithin(rows, afterRows, proposal.panel.area)
-            || changedWithin(rows, afterRows, proposal.panel.panel);
+          const playingArea = changedWithin(rows, afterRows, proposal.panel.area);
+          const panelChanged = changedWithin(rows, afterRows, proposal.panel.panel);
           return { matched: null, seal_prefix: true,
-            reason: changed ? 'revealed_control_changed_visible_state' : 'revealed_control_left_visible_state_unchanged' };
+            reason: playingArea || panelChanged ? 'revealed_control_changed_visible_state' : 'revealed_control_left_visible_state_unchanged',
+            observed: playingArea && panelChanged ? 'The control changed both the playing surface and the visible panel.'
+              : playingArea ? 'The control changed the playing surface while the panel stayed the same.'
+                : panelChanged ? 'The visible panel changed while the playing surface stayed the same.'
+                  : 'The settled playing surface and panel stayed the same.' };
         }
         const actor = panelActor({ ...state.panelWalker, field: walk?.field ?? state.panelWalker.field }, afterRows, proposal.panel.area);
         if (walk) {
@@ -1750,14 +1791,21 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           const matched = confirmsPanelTranslation(state.panelWalker, rows, afterRows, step.from, step.to);
           const contact = proposal.panelContact && sameBox(route[index]!.to, proposal.panelContact.target.box);
           const changedPanel = matched && changedWithin(rows, afterRows, proposal.panel.panel);
+          const observed = matched ? `The piece reached ${panelPosition(step.to)}.${contact ? ' The piece reached the predicted contact square.' : ''}${changedPanel
+            ? ' The panel changed, so SIC checks the available controls before continuing.' : ''}`
+            : actor ? `The piece is visible at ${panelPosition(actor)}. The route projection is unresolved, so SIC stops this route.`
+              : 'The position of the piece remains unresolved in the return. SIC stops this route.';
           return { matched, seal_prefix: !matched || changedPanel || index + 1 === route.length,
             reason: contact ? (matched ? 'panel_boundary_contact_reached' : 'panel_boundary_contact_blocked')
               : changedPanel ? 'panel_command_context_changed_during_walk'
-                : (matched ? 'panel_walk_step_confirmed' : 'panel_walk_step_contradicted') };
+                : (matched ? 'panel_walk_step_confirmed' : 'panel_walk_step_contradicted'), observed };
         }
         const arrived = actor && proposal.accessGoal && sameBox(actor, proposal.accessGoal.peer);
         return { matched: null, seal_prefix: true, reason: actor && !sameBox(actor, proposal.panelComparison!.marker)
           ? 'panel_control_displaced_piece_from_marker' : 'panel_control_displacement_not_confirmed_at_marker',
+          observed: arrived ? `The piece reached the projected matching marker at ${panelPosition(proposal.accessGoal!.peer)}.`
+            : actor ? (sameBox(actor, proposal.panelComparison!.marker) ? 'The piece stayed on the source marker.'
+              : `The piece left the marker and appears at ${panelPosition(actor)}.`) : 'The piece’s destination remains unresolved.',
           ...(arrived ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       const expected = proposal.collectionTrial?.expected;
