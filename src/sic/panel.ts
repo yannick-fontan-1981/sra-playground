@@ -2476,7 +2476,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   reviews: NonNullable<ShadowView['victoryReviews']>, palette: readonly string[]): void {
   const host = panel.querySelector<HTMLElement>('#sic-summary-pane')!;
   const selected = host.dataset.reviewLevel;
-  const open = new Set([...host.querySelectorAll<HTMLDetailsElement>('details[open]')].map(item => item.dataset.sicPhase));
+  const expanded = new Map([...host.querySelectorAll<HTMLDetailsElement>('details[data-sic-phase]')]
+    .map(item => [item.dataset.sicPhase, item.open]));
   host.replaceChildren();
   if (!levels.length) {
     host.append(paragraph('Play a command in SRA Agent mode to start the resolution summary.'));
@@ -2529,8 +2530,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   };
   const render = () => {
     content.querySelectorAll<HTMLDetailsElement>('details[data-sic-phase]').forEach(detail => {
-      if (detail.open) open.add(detail.dataset.sicPhase);
-      else open.delete(detail.dataset.sicPhase);
+      expanded.set(detail.dataset.sicPhase, detail.open);
     });
     const level = levels.find(item => String(item.level) === select.value)!;
     const review = reviews.find(item => item.level === level.level && item.winningAction === level.completedAt);
@@ -2640,7 +2640,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         const contact = document.createElement('details'), caption = document.createElement('summary');
         caption.textContent = 'Contact and animation evidence';
         contact.dataset.sicPhase = `${level.level}:${phase.action}:contact`;
-        contact.open = open.has(contact.dataset.sicPhase);
+        contact.open = expanded.get(contact.dataset.sicPhase) ?? false;
         contact.append(caption);
         for (const finding of phase.contactFindings) {
           showField(contact, 'Observed', finding.observation);
@@ -2659,7 +2659,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       if (dedicatedProof) {
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:observation`;
-        detail.open = open.has(detail.dataset.sicPhase);
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? (phase.completed === true);
+        if (phase.completed) detail.className = 'sic-resolution-completion';
         caption.textContent = proof.label;
         detail.append(caption, figures);
         row.append(detail);
@@ -2668,7 +2669,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       if (phase.alternatives?.length || otherProof || phase.check?.reason) {
         const detail = document.createElement('details'), summary = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}`;
-        detail.open = open.has(detail.dataset.sicPhase);
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? false;
         summary.textContent = phase.alternatives?.length ? (dedicatedProof ? 'Alternatives' : 'Alternatives and evidence')
           : otherProof ? (otherProof.label === 'Door' ? 'Door evidence' : 'Board evidence') : 'Engine check';
         detail.append(summary);

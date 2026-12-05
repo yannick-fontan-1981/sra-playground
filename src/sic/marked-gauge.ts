@@ -1,9 +1,11 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativeProgramHandle, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 export const markedGaugeId = 'sic_marked_gauge';
 export const verifyGaugeEffectId = 'sic_verify_gauge_effect';
@@ -67,6 +69,27 @@ function lengthOf(rows: NativeRows, gauge: Gauge) {
 }
 
 function cap(gauge: Gauge) { return gauge.goal[gauge.axis] - gauge.origin[gauge.axis]; }
+
+function observeGaugeCompletion(proposal: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
+  const { memory, gauge, button } = proposal;
+  if (lengthOf(first, gauge) >= cap(gauge)) return undefined;
+  const otherGauges = memory.gauges.filter(other => other !== gauge);
+  if (otherGauges.some(other => lengthOf(first, other) !== cap(other))) return undefined;
+  const controls = memory.gauges.flatMap(other => other.buttons.filter(control => control !== button));
+  const bounds = encloseReturnRegions(gauge.origin, memory.gauges.flatMap(other => {
+    const [x, y] = other.goal;
+    return [other.origin, [x - 1, y - 1, x + 1, y + 1] as NativeBox];
+  }));
+  const proof = observedCompletionFrame(frames, bounds, rows => memory.gauges.every(other => lengthOf(rows, other) === cap(other))
+    && controls.every(({ box: [left, top, right, bottom] }) => {
+      for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+        if (rows[y]?.[x] !== first[y]?.[x]) return false;
+      }
+      return true;
+    }));
+  return proof ? { resolutionCompletion: proof,
+    reviewEvidence: 'The winning animation shows the last gauge reaching its marked length. The other gauges already had their marked lengths.' } : undefined;
+}
 
 export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): NativeFamily<Proposal> {
   const learns = family === learnGaugeEffectId;
@@ -141,13 +164,15 @@ export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): Native
         status: 'proposed', kind: family, memory, gauge, index, button, beforeLength, expected, needId: need.id,
         ...(route.length > 1 ? { route } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: route.map(step => ({ action, point_binding: witness, expected_after: step.expected,
-          resolutionExplanation: {
-            why: old ? `A previous press increased this gauge by ${old.delta} pixels. It is short of the marked value of ${cap(gauge)} pixels.`
-              : 'The button shares the unfinished gauge’s visible appearance, so it is a candidate control for that gauge.',
-            expected: step.expected === null ? 'Check whether this gauge grows while the other gauges stay fixed.'
-              : `The gauge should grow from ${step.beforeLength} to ${step.expected} pixels; other gauges should stay fixed.`,
-          } })),
+        steps: route.map(step => {
+          const gap = cap(gauge) - step.beforeLength;
+          const expected = step.expected === null ? 'Check whether this gauge grows while the other gauges stay fixed.'
+            : `The gauge should grow from ${step.beforeLength} to ${step.expected} pixels. The other gauges should stay fixed.`;
+          const why = old
+            ? `A previous press increased this gauge by ${old.delta} ${old.delta === 1 ? 'pixel' : 'pixels'}. It still needs ${gap} ${gap === 1 ? 'pixel' : 'pixels'} to reach the visible mark.`
+            : 'This button has the same color as the unfinished gauge. Test the connection before repeating the press.';
+          return { action, point_binding: witness, expected_after: step.expected, resolutionExplanation: { why, expected } };
+        }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -180,15 +205,16 @@ export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): Native
           ? 'The other gauges kept their lengths.' : 'A different gauge also changed length.'}`,
         ...(matched && value === cap(gauge) ? { sic_need: { id: needId, status: 'satisfied' as const } } : {}) };
     },
-    record(before, after, _action, first, second, proposal, step) {
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+    record(before, after, _action, first, second, proposal, step, frames) {
+      const completion = after.levels_completed > before.levels_completed ? observeGaugeCompletion(proposal, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const memory = (step > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.memory;
       const { gauge, index } = proposal, { beforeLength } = proposal.route?.[step] ?? proposal;
       const alone = memory.gauges.every(other => other.color === gauge.color || lengthOf(second, other) === lengthOf(first, other));
       const delta = alone ? lengthOf(second, gauge) - beforeLength : 0;
       state = { ...memory, count: memory.count + 1,
         trials: [...memory.trials.filter(t => t.index !== index), { index, delta, evidence: after.observation_ref }] };
-      return { events: [] };
+      return { events: [], ...completion };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as Memory | null); },

@@ -64,8 +64,7 @@ function tileBox(g: Geometry, [x, y]: NativePoint): NativeBox {
   return [l, t, l + g.pitch - 1, t + g.pitch - 1];
 }
 
-function deliveryPosition(geometry: Geometry, point: NativePoint) {
-  const [x, y] = tileBox(geometry, point);
+function deliveryPosition([x, y]: NativePoint) {
   return `row ${y + 1}, column ${x + 1}`;
 }
 
@@ -74,53 +73,53 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
   if (step.delivery) {
     const { part, receiver, actions, alternatives } = step.delivery;
     const required = actions - index;
-    return `The selected delivery takes the part from ${deliveryPosition(geometry, part)} to the receiver at ${deliveryPosition(geometry, receiver)}. `
+    return `The selected delivery takes the part from ${deliveryPosition(part)} to the receiver at ${deliveryPosition(receiver)}. `
       + `${required} ${required === 1 ? 'action remains' : 'actions remain'} on the selected route. It has the fewest actions among ${alternatives} ${alternatives === 1 ? 'route' : 'routes'} the model could complete.`;
   }
   if (step.waitForTransport) return 'Another carrier is due to move the part. Keeping the approach clear lets SIC observe the delivery before deciding whether to intervene.';
   if (step.intercept) return 'The other carrier is directly in front. A contact here tests whether it can be removed from the delivery route.';
-  if (step.intent === 'attach') return `The part at ${deliveryPosition(geometry, add(scene.pose, scene.face))} is in front of the carrier, where attachment can be tested without changing its facing.`;
+  if (step.intent === 'attach') return `The part at ${deliveryPosition(add(scene.pose, scene.face))} is in front of the controlled piece. Test for attachment while it keeps its current facing.`;
   if (step.intent === 'release' && step.target) {
-    const point = deliveryPosition(geometry, step.target);
+    const point = deliveryPosition(step.target);
     return geometry.targets.some(target => same(target, step.target))
       ? `The carrier has brought the part to the receiving cell at ${point}. Releasing it tests whether it stays there.`
       : `The part can be set down at ${point} so it can be approached from a different side or transferred to another carrier.`;
   }
-  if (step.route?.length && step.target) return `The route toward ${deliveryPosition(geometry, step.target)} has ${step.route.length - index} moves left in this leg. `
+  if (step.route?.length && step.target) return `The route toward ${deliveryPosition(step.target)} has ${step.route.length - index} moves left in this leg. `
     + (held ? 'The route allows room for both the carrier and its part.' : 'The route leaves the other parts in place.');
   if (held) return known ? 'This command has already moved the carrier with a part attached. The planned landing has space for both.'
     : 'The part is in the attached position. Testing this input shows whether it can move without changing the offset.';
-  return 'The carrier is free to move. This command can test the next position and facing needed to contact a part.';
+  return 'The controlled piece is free to move. This command can test the next position and facing needed to contact a part.';
 }
 
 function deliveryReturn(local: State, step: Step, before: Scene, after: Scene, held: NativePoint | null, shifts: number,
   motionAlreadyReported = false) {
-  const { geometry } = local, landing = deliveryPosition(geometry, after.pose);
+  const { geometry } = local, landing = deliveryPosition(after.pose);
   const shell = (scene: Scene, site: NativePoint) => scene.boxes[key(site)];
   const at = step.target ?? add(before.pose, before.face);
   const identicalPose = same(before.pose, after.pose) && same(before.face, after.face);
   if (step.intent === 'attach' && !step.intercept && identicalPose && same(held, at)
     && shell(before, at) !== undefined && shell(after, at) !== shell(before, at)) {
-    const observed = `The part at ${deliveryPosition(geometry, at)} changed appearance at contact. Its new appearance matches the attached state while the carrier remains in place.`;
+    const observed = `The part at ${deliveryPosition(at)} changed appearance at contact while the controlled piece stayed in place. Its appearance matches the attached state. A movement can check whether the part follows.`;
     return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported' as const, observed } };
   }
   if (step.intent === 'release' && identicalPose && local.held && !held && shell(after, local.held) === geometry.rest_shell) {
-    const observed = `The part stayed at ${deliveryPosition(geometry, local.held)} and returned to its resting appearance. The carrier is free again.`;
+    const observed = `The part stayed at ${deliveryPosition(local.held)} and returned to its resting appearance. The controlled piece is free to move again.`;
     return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported' as const, observed } };
   }
   const initial = geometry.targets.filter(target => shell(before, target) !== undefined).length;
   const final = geometry.targets.filter(target => shell(after, target) !== undefined).length;
   const receiver = initial !== final ? ` Receiving cells occupied changed from ${initial} to ${final} of ${geometry.targets.length}.` : '';
   if (step.waitForTransport) {
-    const own = same(before.pose, after.pose) ? 'The carrier waited.' : `The carrier moved to ${landing}.`;
+    const own = same(before.pose, after.pose) ? 'The controlled piece waited.' : `The controlled piece moved to ${landing}.`;
     const others = shifts ? `${shifts} other ${shifts === 1 ? 'part moved' : 'parts moved'} during this turn.` : 'The tracked parts kept their positions.';
     return { events: [], reviewEvidence: `${own} ${others}${receiver}` };
   }
   if (motionAlreadyReported) return receiver ? { events: [], reviewEvidence: receiver.trim() } : { events: [] };
   const kept = held && local.held && same(sub(held, after.pose), sub(local.held, before.pose));
-  const actor = same(before.pose, after.pose) ? `The carrier stayed at ${landing} and ${same(before.face, after.face) ? 'kept' : 'changed'} its facing.`
-    : `The carrier moved to ${landing}.`;
-  return { events: [], reviewEvidence: `${actor}${kept ? ' The attached part kept the same offset from the carrier.' : ''}${receiver}` };
+  const actor = same(before.pose, after.pose) ? `The controlled piece stayed at ${landing} and ${same(before.face, after.face) ? 'kept' : 'changed'} its facing.`
+    : `The controlled piece moved to ${landing}.`;
+  return { events: [], reviewEvidence: `${actor}${kept ? ' The attached part kept the same offset.' : ''}${receiver}` };
 }
 
 function deliveryCompletion(proposal: Proposal, before: NativeRows, frames: readonly NativeRows[]) {
@@ -1300,10 +1299,10 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           const expected = step.intercept
             ? 'Check what changes when the other carrier is contacted.'
             : step.waitForTransport ? 'Keep the approach clear and observe the other carrier.'
-            : step.intent === 'attach' ? 'The part in front should change at the contact while the carrier stays in place.'
-            : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(geometry, step.target)}` : ' in place'} after detaching.`
+            : step.intent === 'attach' ? 'The part in front should change at the contact while the controlled piece stays in place.'
+            : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(step.target)}` : ' in place'} after detaching.`
             : (local.held || walk?.[index]?.cargoAfter) ? 'The carrier should move and the attached part should keep its offset.'
-            : 'Compare the carrier’s position and facing after moving.';
+            : 'Compare the controlled piece’s position and facing after moving.';
           const why = explainDeliveryChoice(local, walk?.[index]?.before ?? scene, step, index, !!known);
           return { action, expected_after, resolutionExplanation: { why, expected, evidence } };
         }),

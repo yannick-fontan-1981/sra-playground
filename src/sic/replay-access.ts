@@ -462,7 +462,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
       const next: State = { ...local, count: local.count + 1, stopped: !position, tried: [...local.tried, positionKey(from) + ':' + command.action_ref],
         evidence: [...local.evidence.slice(-5), after.observation_ref] };
       if (!position) { state = next; return completion ?? { events: [] }; }
-      let reviewEvidence = equal(position, from) ? `The carrier stayed at ${location(from)}.` : `The carrier moved to ${location(position)}.`;
+      let reviewEvidence = equal(position, from) ? `The controlled piece stayed at ${location(from)}.` : `The controlled piece moved to ${location(position)}.`;
       let contactVerified = false;
       if (intention === 'replay') {
         next.replay = command.action_ref;

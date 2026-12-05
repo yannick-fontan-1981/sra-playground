@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { ConfiguredScene } from '../src/logos-engine/v6-configured-arrivals.ts';
 import { planTimedArrival, timedNetwork, type ArrivalTiming, type TimedNetwork } from '../src/sic/shared-arrival-timing.ts';
+import { observeReceiverApproach } from '../src/sic/shared-receiver-evidence.ts';
 
 test('a closed admission phase delays entry into the next cell', () => {
   const base = new Set(['0,0', '1,0', '2,0', '2,1', '2,2', '2,3']);
@@ -34,4 +35,24 @@ test('measure a wider gate network when there is a periodic admission mark', () 
   const network = timedNetwork(scene);
   assert.equal(network?.gates.length, 13);
   assert.equal(network?.clocks.size, 1);
+});
+
+test('a shared receiver witness binds all moving colors to the original scene', () => {
+  const scene: Pick<ConfiguredScene, 'grid' | 'actors' | 'target'> = {
+    grid: [3, 1, 1], actors: [[8, 1, 7], [11, 13, 7]], target: [7, 7],
+  };
+  const board = () => Array.from({ length: 15 }, () => Array<number>(15).fill(2));
+  const before = board(), near = board(), arrival = board();
+  before[7]![1] = 8;
+  before[7]![13] = 11;
+  near[7]![3] = 8;
+  near[7]![11] = 11;
+  arrival[7]![4] = 8;
+  arrival[7]![10] = 11;
+  assert.equal(observeReceiverApproach(scene, before, [near, arrival, before])?.resolutionCompletion.frameIndex, 1);
+
+  const sceneChange = arrival.map(row => row.map(ink => ink === 2 ? 5 : ink));
+  assert.equal(observeReceiverApproach(scene, before, [near, sceneChange, before]), undefined);
+  assert.equal(observeReceiverApproach(scene, before, [before, arrival, before]), undefined);
+  assert.equal(observeReceiverApproach(scene, before, [near, arrival, arrival]), undefined);
 });
