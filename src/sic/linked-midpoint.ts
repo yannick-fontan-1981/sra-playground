@@ -133,7 +133,7 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
       const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
       const strategy = intent === 'align' ? 'P07' : 'P05';
       if (decision?.result !== strategy) return null;
-      const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, target, { reason: 'Link the movable markers to the carrier position', evidence });
+      const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, target, { reason: 'Link the movable markers to the central piece’s position', evidence });
       if (!witness) return null;
       const parent = 'G_official_completion';
       const objective = { kind: 'align_carrier_by_linked_markers', scope: ref.split(':revision:', 1)[0]!,
@@ -141,7 +141,7 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = verifyLinkedMotionId + ':' + need.id, action = { action_ref: 'ACTION6', data: { x: target[0], y: target[1] } };
       const [x, y] = target, h = Math.floor(layout.side / 2);
-      const situation = intent === 'measure' ? 'Test whether moving the active marker also moves the carrier to the midpoint'
+      const situation = intent === 'measure' ? 'Test whether moving the active marker also moves the central piece to the midpoint'
         : intent === 'select' ? 'Test switching the active marker while keeping both positions'
           : 'Position the active marker so the measured midpoint reaches the destination';
       const resolutionExplanation = intent === 'measure' ? {
@@ -163,7 +163,7 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
-        sicSituationCard: { strategy, need: 'Align the linked carrier with the visible destination', situation, evidence, agenda: [],
+        sicSituationCard: { strategy, need: 'Align the piece linked to the markers with the visible destination', situation, evidence, agenda: [],
           mode, triggerCard: decision.receipt.workflow, actor: scene.actor.box, active: scene.active.box, passive: scene.passive.box, goal: layout.goalBox,
           focus: [x - h, y - h, x + h, y + h] },
         question: { reason: situation, hypothesis_refs: evidence }, route_refs: evidence,

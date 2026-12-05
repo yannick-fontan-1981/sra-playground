@@ -1,5 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { selectTimedCompartment } from './timed-compartment-growth.ts';
@@ -388,23 +390,60 @@ function observeCompartmentGate(calibration: Calibration, gate: Gate, before: Na
 
 export type CompartmentAcquisition = { epoch: number; calibration: Calibration | null; model?: Reusable };
 
-function completedKnownEncounter(model: Reusable, layout: CompartmentLayout, gate: Gate,
-  first: NativeRows, frames: readonly NativeRows[]): boolean {
+function measureCompartmentEncounter(model: Pick<Reusable, 'grower' | 'threshold'>, layout: CompartmentLayout, gate: Gate, first: NativeRows,
+  focus?: Inhabitant) {
   const contents = readInhabitants(layout, first), references = contents.filter(sprite => sprite.color === model.threshold);
   const reference = references[0], open = openGates(layout, first);
-  if (references.length !== 1 || !reference || open.includes(gate)) return false;
+  if (references.length !== 1 || !reference || open.includes(gate)) return;
   const isolated = gateRegion(reference.room, open), joined = gateRegion(reference.room, [...open, gate]);
-  const candidates = contents.filter(sprite => sprite.color === model.grower && sprite.area >= reference.area);
+  const candidates = contents.filter(sprite => sprite.color === model.grower && sprite.area >= reference.area
+    && (!focus || sprite.box.every((value, index) => value === focus.box[index])));
   const candidate = candidates[0];
-  if (candidates.length !== 1 || !candidate || isolated.has(candidate.room) || !joined.has(candidate.room)) return false;
+  if (candidates.length !== 1 || !candidate || isolated.has(candidate.room) || !joined.has(candidate.room)) return;
   const shape = inhabitantShape(first, candidate), target = inhabitantShape(first, reference);
-  return frames.some(rows => {
+  const matches = (rows: NativeRows) => {
     if (!openGates(layout, rows).includes(gate)) return false;
     const returned = readInhabitants(layout, rows), actors = returned.filter(sprite => sprite.color === model.grower
       && inhabitantShape(rows, sprite) === shape), targets = returned.filter(sprite => sprite.color === model.threshold);
     return actors.length === 1 && actors[0]!.room === reference.room && targets.length === 1
       && targets[0]!.box.every((value, index) => value === reference.box[index]) && inhabitantShape(rows, targets[0]!) === target;
-  });
+  };
+  return { candidate, reference, matches, joined, shape, target };
+}
+
+function observeResolvedCompartment(proposal: Proposal, before: NativeObservation, after: NativeObservation, first: NativeRows,
+  second: NativeRows, frames: readonly NativeRows[]) {
+  const { local: { layout }, grower, choice } = proposal;
+  const measured = measureCompartmentEncounter({ grower, threshold: choice.threshold.color }, layout, choice.gate, first, choice.focus[0]);
+  if (!measured) return;
+  const { candidate, reference, joined, shape, target } = measured, [gx, gy] = choice.gate.point;
+  const available = new Set(publicCompletionFrames(before, after, second, frames));
+  const regions = layout.rooms.filter(room => joined.has(room.index)).map(room => room.box);
+  const bounds = encloseReturnRegions(candidate.box, [reference.box, [gx, gy, gx, gy], ...regions]);
+  const priorLargest = Math.max(candidate.area, ...readInhabitants(layout, first)
+    .filter(piece => piece.color === grower && joined.has(piece.room)).map(piece => piece.area));
+  const encounter = (frame: NativeRows) => {
+    if (!available.has(frame) || !openGates(layout, frame).includes(choice.gate)) return null;
+    const participants = readInhabitants(layout, frame).filter(piece => joined.has(piece.room));
+    const grown = participants.filter(piece => piece.color === grower && inhabitantShape(frame, piece) === shape);
+    const isolated = participants.filter(piece => piece.color === reference.color && inhabitantShape(frame, piece) === target);
+    if (grown.length === 1 && isolated.length === 1 && grown[0]!.room === isolated[0]!.room) return 'meeting';
+    if (!participants.some(piece => piece.color === reference.color)
+      && participants.filter(piece => piece.color === grower && piece.area > priorLargest).length === 1) return 'growth';
+    return null;
+  };
+  const witness = observedCompletionFrame(frames, bounds, frame => encounter(frame) === 'meeting')
+    ?? observedCompletionFrame(frames, bounds, frame => encounter(frame) === 'growth');
+  if (witness) return { events: [], resolutionCompletion: witness,
+    reviewEvidence: encounter(frames[witness.frameIndex]!) === 'meeting'
+      ? 'The winning animation shows the two pieces in the same compartment after the passage opens.'
+      : 'The winning animation shows a larger piece of the growth color and the earlier reference piece is no longer visible in the connected area.' };
+}
+
+function completedKnownEncounter(model: Reusable, layout: CompartmentLayout, gate: Gate,
+  first: NativeRows, frames: readonly NativeRows[]): boolean {
+  const observed = measureCompartmentEncounter(model, layout, gate, first);
+  return !!observed && frames.some(observed.matches);
 }
 
 export function acquireCompartmentReturn(prior: CompartmentAcquisition | undefined, before: NativeObservation, after: NativeObservation,
@@ -520,11 +559,22 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
         open_encounter: 'Connect the prepared route when the growing sprite reaches the required size.',
         advance_encounter: 'Pay for another turn through a gate that preserves access between the two sprites.',
       }[choice.phase];
+      const meeting = ['encounter', 'connect', 'open_encounter', 'advance_encounter'].includes(choice.phase);
+      const size = choice.focus[0]?.area;
+      const reserve = turns === null ? '' : ` The reserve shows ${turns} ${turns === 1 ? 'turn' : 'turns'} left.`;
+      const expected = meeting ? 'Compare the opened route and check whether the grown piece reaches the isolated one.'
+        : choice.phase === 'feed' || choice.phase === 'feed_route' ? 'Check whether the small pieces get access to the resources and whether any resource is used.'
+          : 'Compare the size of the growing piece and whether the planned passage stays available.';
       return { status: 'proposed', kind: compartmentGrowthId, local: prior ?? { epoch: observation.level_epoch, layout, evidence: [] },
         choice, needId: need.id, food: reusable?.food ?? acquiring!.feeding!.food,
         grower: reusable?.grower ?? acquiring!.encounter!.color, actions: [action],
         ...((timed || encounter) && meter && turns !== null ? { timing: { meter, turns } } : {}),
-        binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: target, expected_after: null }],
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: target, expected_after: null,
+          resolutionExplanation: {
+            why: meeting && size !== undefined
+              ? `The pieces measure ${size} and ${choice.threshold.area} pixels. ${reason}${reserve}`
+              : `${reason}${reserve}`, expected, evidence,
+          } }],
         sicSituationCard: { strategy, need: encounter ? 'Test an encounter made reachable by an observed opening' : 'Grow a sprite before opening access to the isolated reference', situation: reason,
           evidence, agenda: [], mode, triggerCard: chooseLanding, target: [x, y, x, y], focus: choice.focus.map(sprite => sprite.box),
           threshold: choice.threshold.box, ...(timed ? { turnsLeft: turns, gateOpens: timed.expectedOpen,
@@ -551,11 +601,13 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
       const effect = assessCompartmentInteraction(proposal, first, second);
       return { matched: effect !== null, seal_prefix: true, reason: effect ?? 'compartment_interaction_unconfirmed' };
     },
-    record(before, after, action, first, second, proposal) {
+    record(before, after, action, first, second, proposal, _index, frames) {
+      const won = after.levels_completed > before.levels_completed;
+      const completion = won ? observeResolvedCompartment(proposal, before, after, first, second, frames ?? []) : undefined;
       if (proposal.choice.phase === 'encounter') {
         this.observePublicOutcome!(before, after, action, first, second);
         if (calibration?.encounter) calibration.encounter = { ...calibration.encounter, attempted: true };
-        return { events: [] };
+        return completion ?? { events: [] };
       }
       if (model?.completed === before.levels_completed && after.levels_completed > before.levels_completed) {
         model = continueRoleAfterPublicCompletion(model, before, after, true) ?? model;
@@ -572,8 +624,17 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
           return { events: [], reviewEvidence: grown ? 'The return shows a larger sprite in the observed growth state'
             : 'The passage changed and the turn was spent. Growth remains unconfirmed.' };
         }
+        if (confirmed === 'gate_opened_and_observed_resource_consumed') return {
+          events: [], reviewEvidence: 'The passage opened and the accessible resource count went down.',
+        };
+        if (confirmed === 'growth_observed_after_remote_gate_opening') return {
+          events: [], reviewEvidence: 'The passage opened and the growing piece increased in size.',
+        };
+        if (confirmed === 'door_changed_and_turn_spent') return {
+          events: [], reviewEvidence: 'The passage changed as predicted and the board recorded one turn spent.',
+        };
       }
-      return { events: [] };
+      return completion ?? { events: [] };
     },
     state: () => ({ calibration, measuredEpoch, model, local, meter }),
     restore(state) {

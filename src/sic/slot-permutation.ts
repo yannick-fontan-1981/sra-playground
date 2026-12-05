@@ -7,6 +7,7 @@ import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { diagonalSlotContours, fitDisjointSlotCycles, measureBentSlotCycles, projectionWithinLimit, radialSlotPermutations } from './slot-field-transforms.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const slotPermutationId = 'sic_slot_permutation';
 export const verifySlotPermutationId = 'sic_verify_slot_permutation';
@@ -31,6 +32,25 @@ const layoutKey = (epoch: number, scene: OrbitField) =>
 const predict = (permutation: readonly number[], values: readonly number[]) => permutation.map(i => values[i]!);
 const maxProjectedStates = 32 ** 3;
 const maxMeasuredSlots = 128;
+
+function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, moves: number, alternatives: number,
+  palette: readonly string[]) {
+  const { values, prediction } = leg;
+  if (!prediction) return {
+    why: alternatives > 1 ? `This arrangement lets the return distinguish between ${alternatives} possible effects of the selected control.`
+      : 'This visible control has no observed return on the current layout. Testing it can reveal which slots it rearranges.',
+    expected: 'Compare the position of each color before and after the click.',
+  };
+  const matched = [...targets].filter(([slot, ink]) => prediction[slot] === ink);
+  const previously = [...targets].filter(([slot, ink]) => values[slot] === ink).length;
+  const changed = matched.filter(([slot, ink]) => values[slot] !== ink);
+  const progress = changed.length === 1 ? `This control is predicted to place ${colorName(changed[0]![1], palette)} in a marked slot where it is needed.`
+    : changed.length > 1 ? `This control is predicted to put the right colors in ${changed.length} additional marked slots.`
+      : matched.length < previously ? 'The shortest measured route temporarily shifts a color away from its mark to prepare a later rearrangement.'
+        : 'This rearrangement sets up the next click in the shortest measured route to the marked colors.';
+  return { why: `${progress} The route has ${moves} ${moves === 1 ? 'click' : 'clicks'} left.`,
+    expected: `Check the rearranged colors and whether ${matched.length} of the ${targets.size} marked slots match their target colors.` };
+}
 
 function visibleControlInputs(observation: NativeObservation): NativeCommand[] {
   return observation.entities.flatMap(entity => {
@@ -213,7 +233,9 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const operator = operators.get(key(control.key));
       const prediction = operator ? predict(operator.permutation, values) : null;
       const route: SlotLeg[] = [{ control: control.key, values, prediction }];
-      const steps = [{ action: command, expected_after: prediction, point_binding: pointBinding }];
+      const palette = observation.palette ?? [];
+      const steps = [{ action: command, expected_after: prediction, point_binding: pointBinding,
+        resolutionExplanation: explainSlotMove(route[0]!, targets, path?.length ?? 1, local.models[key(control.key)]?.permutations.length ?? 0, palette) }];
       if (strategy === 'P07') for (const target of path!.slice(1, maximumCommittedActions)) {
         const next = operators.get(key(target)), previous = route.at(-1)!.prediction;
         if (!next || !previous) break;
@@ -224,7 +246,8 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         const prediction = predict(next.permutation, previous);
         route.push({ control: target, values: previous, prediction });
         actions.push(action);
-        steps.push({ action, expected_after: prediction, point_binding: witness });
+        steps.push({ action, expected_after: prediction, point_binding: witness,
+          resolutionExplanation: explainSlotMove(route.at(-1)!, targets, path!.length - route.length + 1, 0, palette) });
       }
       const moving = operator?.permutation.flatMap((from, to) => from === to ? [] : [to]) ?? [];
       const distributed = tracks.find(track => track.indices.length === moving.length && track.indices.every(i => moving.includes(i)));
@@ -312,7 +335,15 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       }
       const model = { key: control, permutations, evidence: after.observation_ref, tried: [...(prior?.tried ?? []), key(values)] };
       state = { ...local, models: { ...local.models, [key(control)]: model }, count: local.count + 1 };
-      return result;
+      if (result.resolutionCompletion || !actual.length) return result;
+      const changed = actual.filter((ink, i) => values[i] !== ink).length;
+      const reviewEvidence = prediction ? key(prediction) === key(actual)
+        ? 'The colors took the projected positions.'
+        : 'The returned arrangement differed from the measured rearrangement. SIC must check which effects remain compatible.'
+        : changed ? `The click changed the colors at ${changed} ${changed === 1 ? 'slot' : 'slots'}. ${permutations.length === 1
+          ? 'One measured rearrangement accounts for the result.'
+          : `${permutations.length} of the tested rearrangements account for the result.`}` : 'The returned colors stayed in the same positions.';
+      return { ...result, reviewEvidence };
     },
     state: () => ({ state, ...(retained ? { retained } : {}) }),
     restore(value: NativeRecord) {

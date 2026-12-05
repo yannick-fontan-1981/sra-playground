@@ -45,13 +45,13 @@ function explainRecording(choice: RecordingChoice, measuringShift: boolean, puls
   const { recording, destination, expected } = choice, tick = recording.path.length;
   const active = countLabel(recording.paths.length, 'recorded route');
   if (choice.intent === 'commit') return {
-    why: recording.pendingPulse ? `The contact produced a brief signal on step ${recording.pendingPulse.tick}. Saving this route lets a later carrier use that signal at the same step.`
-      : `The current contact changed ${countLabel(recording.pending.length, 'distant pixel')}. Saving the route lets a later carrier move while the recorded carrier holds the contact.`,
-    expected: `The active carrier should return to the starting position at ${location(expected)}, and the board should show one more recorded contribution.`,
+    why: recording.pendingPulse ? `The contact produced a brief signal on step ${recording.pendingPulse.tick}. Saving this route lets the next piece use that signal at the same step.`
+      : `The current contact changed ${countLabel(recording.pending.length, 'distant pixel')}. Saving the route lets one piece hold the contact while the controlled piece moves on.`,
+    expected: `Check that the controlled piece returns to ${location(expected)} and the board shows one more recorded route.`,
   };
   if (choice.entry) return {
     why: `The linked frame is expected to activate on step ${tick}. This move reaches the entrance at ${location(choice.entry)} on that step.`,
-    expected: `Look for the brief signal between the frames and check for the carrier at ${location(expected)}.`,
+    expected: `Look for the brief signal between the frames and check for the piece at ${location(expected)}.`,
   };
   if (pulseProbe || measuringShift) return {
     why: pulseProbe ? 'The contact is visibly connected to the two frames, so reaching it can test whether the connection transmits a signal.'
@@ -65,7 +65,7 @@ function explainRecording(choice: RecordingChoice, measuringShift: boolean, puls
     why: `The route to ${goal} has ${remaining} left. ${recording.paths.length
       ? `This landing fits the positions and passage changes predicted from ${active} at step ${tick}.`
       : 'The next landing follows the geometry and direction commands already measured.'}`,
-    expected: `The active carrier should reach ${location(expected)}.${recording.paths.length ? ' Check the visible replay carriers and any passage they are due to open.' : ''}`,
+    expected: `Check the controlled piece at ${location(expected)}.${recording.paths.length ? ' Check the pieces following the recorded routes and any passage they are due to open.' : ''}`,
   };
 }
 
@@ -74,10 +74,10 @@ function recordingReturn(choice: RecordingChoice, observed: Recording, before: N
   if (choice.intent === 'commit') {
     const saved = observed.paths.at(-1)!;
     const effects = saved.preparations?.length ?? Number(!!saved.prepared);
-    return confirmed(`The carrier returned to the start. The recorded route has ${countLabel(saved.path.length - 1, 'move')}${effects ? ` and ${countLabel(effects, 'timed displacement')}` : ''}. There are now ${countLabel(observed.paths.length, 'recorded route')}.`);
+    return confirmed(`The controlled piece returned to the start. The recorded route has ${countLabel(saved.path.length - 1, 'move')}${effects ? ` and ${countLabel(effects, 'timed displacement')}` : ''}. There are now ${countLabel(observed.paths.length, 'recorded route')}.`);
   }
   const pulse = recordingPulseEvidence(choice, before, after, frames);
-  if (pulse) return { ...confirmed(choice.entry ? `The recorded signal appeared during entry and the carrier reached ${location(choice.expected)} in the linked frame.`
+  if (pulse) return { ...confirmed(choice.entry ? `The recorded signal appeared during entry and the piece reached ${location(choice.expected)} in the linked frame.`
     : 'The contact produced a brief change between the two linked frames. The measured pixels returned to their earlier colors when the board settled.'),
     resolutionAnimation: pulse };
   const prepared = (observed.preparation?.event && !previous.preparation?.event ? observed.preparation.event : null)
@@ -87,9 +87,9 @@ function recordingReturn(choice: RecordingChoice, observed: Recording, before: N
   if (observed.pending.length) return confirmed(`Contact changed ${countLabel(observed.pending.length, 'pixel')} in the distant passage. This effect can now be recorded with the route.`);
   const retained = (observed.preparation?.event?.retained && !previous.preparation?.event?.retained)
     || observed.preparations?.some((item, index) => item.event?.retained && !previous.preparations?.[index]?.event?.retained);
-  const landing = `The active carrier reached ${location(choice.expected)}.`;
-  if (retained) return confirmed(`${landing} The distant segment stayed displaced after the carrier left its contact.`);
-  return { events: [], reviewEvidence: `${landing}${previous.paths.length ? ` The replay carrier positions and passage changes matched the recordings at step ${previous.path.length}.` : ''}` };
+  const landing = `The controlled piece reached ${location(choice.expected)}.`;
+  if (retained) return confirmed(`${landing} The distant segment stayed displaced after the piece left its contact.`);
+  return { events: [], reviewEvidence: `${landing}${previous.paths.length ? ` The other pieces and passage changes matched the recordings at step ${previous.path.length}.` : ''}` };
 }
 
 function replayArrival(scene: RecordingScene, from: NativePoint, to: NativePoint, before: NativeRows, frames: readonly NativeRows[]) {
@@ -176,17 +176,17 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
   const auxiliary = recording.lane?.points[recording.lane.index];
   const transfer = transferForChoice(choice) ?? scene.transfer;
   const situation = choice.entry && transfer && recording.transferPlan && equal(transfer.contact, recording.transferPlan.auxiliary.contact)
-    ? 'Enter the linked frame while the independent carrier activates it'
+    ? 'Enter the linked frame while the other piece is expected to activate it'
     : choice.entry ? 'Step into the linked frame on the tick of the recorded activation'
     : pulseProbe ? 'Reach the linked contact and check whether it sends a pulse between the frames'
-      : knownInteraction && recording.pendingPulse ? 'Record the timed pulse for a later carrier'
+      : knownInteraction && recording.pendingPulse ? 'Record the timed pulse for the next crossing'
         : knownInteraction && !recording.paths.length && recording.preparations ? 'Record the shifts and the contact held at the end'
         : knownInteraction && beforeFirstCommit ? 'Record the shift along the route and the contact held at the end'
     : measuringShift ? 'Reach the contact linked to an obstruction and measure the shift'
     : beforeFirstCommit && !preparation.event ? 'Reach the contact linked to the solid obstruction and measure what it changes'
     : beforeFirstCommit ? 'Leave the shifted obstruction behind and reach a contact to hold'
     : knownInteraction ? 'Record the measured route that opened the passage'
-    : auxiliary && recording.paths.length === scene.slots.length - 1 ? 'Cross while the independent carrier keeps the relevant passage open'
+    : auxiliary && recording.paths.length === scene.slots.length - 1 ? 'Cross while the other piece is expected to hold the passage open'
     : recording.node ? 'Reach another contact while checking the replayed paths'
       : 'Reach the receiver while the recorded contacts keep the passages open';
   const evidence: [string, ...string[]] = [ref, ...new Set([...recording.paths.flatMap(item => item.evidence), ...recording.evidence]
@@ -361,23 +361,23 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
       const actions = walk.length > 1 ? commands : [action];
       const explanation = intention === 'replay' ? {
         why: 'Contact opened the distant passage, leaving it restored the obstruction, and returning opened it again. This control remains untested while the passage is open.',
-        expected: 'Check whether the active carrier returns to its start and whether a second carrier begins following the earlier route.',
+        expected: 'Check whether the controlled piece returns to its start and whether a second piece begins following the earlier route.',
       } : intention === 'probe' ? {
-        why: `SIC is measuring which command moves the carrier toward the linked contact at ${location(contact)}. This command has yet to be tested at the current position.`,
-        expected: 'Check whether the active carrier moves one cell and in which direction.',
+        why: `SIC is measuring which command moves the piece toward the linked contact at ${location(contact)}. This command has yet to be tested at the current position.`,
+        expected: 'Check whether the controlled piece moves one cell and in which direction.',
       } : local.replay ? {
         why: completed ? 'The recording is due to have reached its contact. The visible footholds support a route toward the receiver.'
-          : 'The active carrier can move on the measured floor while another move tests where the recorded carrier is in its route.',
-        expected: 'Compare the active carrier’s landing and the recorded carrier’s expected position at this step.',
+          : 'This move uses a tile already measured open and tests where the other piece is on its recorded route.',
+        expected: 'Compare both returned positions with the forecast for this step.',
       } : !local.entered.length ? {
         why: `The nearby contact at ${location(contact)} is visibly linked to a distant obstruction. A measured movement can approach it from the current floor.`,
-        expected: 'Check the active carrier’s landing and whether reaching the contact changes the distant obstruction.',
+        expected: 'Check the controlled piece’s landing and whether reaching the contact changes the distant obstruction.',
       } : !local.restored ? {
         why: `${countLabel(local.entered.length, 'distant pixel')} changed on contact. Stepping onto clear floor separates the effect of standing on the contact from a persistent change.`,
-        expected: 'Check whether the distant obstruction returns to its previous appearance after the carrier leaves.',
+        expected: 'Check whether the distant obstruction returns to its previous appearance after the piece leaves.',
       } : {
-        why: 'The obstruction returned when the carrier left. Returning to the same contact checks whether opening the passage is repeatable.',
-        expected: 'The same part of the distant passage should change again when the carrier returns.',
+        why: 'The obstruction returned when the piece left. Returning to the same contact checks whether opening the passage is repeatable.',
+        expected: 'The same part of the distant passage should change again when the piece returns.',
       };
       return { status: 'proposed', kind: family, actions, local: { ...local, node }, from, to: expected, intention, needId: need.id,
         ...(walk.length > 1 ? { walk } : {}),
@@ -385,7 +385,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         steps: actions.map((action, index) => {
           const landing = walk[index]?.to ?? expected;
           return { action, expected_after: landing, resolutionExplanation: { ...explanation,
-            expected: landing ? `The carrier should reach ${location(landing)}. ${explanation.expected}` : explanation.expected, evidence } };
+            expected: landing ? `The controlled piece should reach ${location(landing)}. ${explanation.expected}` : explanation.expected, evidence } };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -448,7 +448,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
           : { scene: proposal.local.scene, from: proposal.walk?.[index]?.from ?? proposal.from, to: proposal.walk?.[index]?.to ?? proposal.to };
         const witness = finish.from && finish.to ? replayArrival(finish.scene, finish.from, finish.to, first, frames) : undefined;
         if (witness) completion = { events: [], resolutionCompletion: witness,
-          reviewEvidence: 'The winning animation shows the active carrier arriving at the receiver from its previous position.' };
+          reviewEvidence: 'The winning animation shows the controlled piece arrive at the marked destination.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       if (isRecorded(proposal)) {
@@ -469,7 +469,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         next.stopped = !equal(position, scene.body.start) || equal(position, from);
         if (!next.stopped) {
           next.phaseEvidence = after.observation_ref;
-          reviewEvidence = `The active carrier returned to its start at ${location(position)}. The next move can test the recorded carrier’s timing.`;
+          reviewEvidence = `The controlled piece returned to its start at ${location(position)}. The next move can test the timing of the recorded route.`;
         }
       } else {
         const delta = minus(position, from), moved = delta.some(Boolean);
@@ -484,7 +484,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
             && entity.bbox[2] - entity.bbox[0] + 1 === scene.body.size[0] && entity.bbox[3] - entity.bbox[1] + 1 === scene.body.size[1]
             && entity.mask.length === scene.body.mask.length && scene.body.mask.every(([x, y], i) => x === entity.mask[i]?.[0] && y === entity.mask[i]?.[1]));
           next.stopped = secondary.some(entity => !equal([entity.bbox[0], entity.bbox[1]], at));
-          if (secondary.length && !next.stopped) reviewEvidence += ` The other visible carrier matched the recorded position ${location(at)}.`;
+          if (secondary.length && !next.stopped) reviewEvidence += ` The other visible piece matched the recorded position ${location(at)}.`;
         } else if (moved) {
           next.samples = [...local.samples, position];
           const node = local.node!;

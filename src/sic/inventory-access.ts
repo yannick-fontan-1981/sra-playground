@@ -59,8 +59,8 @@ const includeAll = (values: readonly number[], sample: readonly number[]) => sam
 const cellAt = (scene: Scene, box: NativeBox) => scene.grid.find(cell => inside(cell.box, box));
 
 const inventoryPurpose = {
-  walk: 'advance along the open route', pick: 'collect the object needed at a later gate',
-  deposit: 'free an inventory slot for the object needed first', unlock: 'reach the gate that the held object fits',
+  walk: 'advance along the open route', pick: 'collect the object needed at a later passage',
+  deposit: 'free an inventory slot for the object needed first', unlock: 'reach the marked passage that the held object fits',
   charge: 'reach a refill before the reserve runs out', finish: 'reach the marked exit',
 } as const;
 
@@ -70,13 +70,13 @@ function explainInventoryStep(scene: InventoryRouteScene, previous: InventoryPos
   const meter = `The predicted reserve after this move is ${step.position.energy}.`;
   const reusable = reusableKeyAt(scene, step) !== null;
   switch (step.kind) {
-    case 'pick': return { why: 'The object here matches a gate used later in the route, and there is a free slot for it.',
+    case 'pick': return { why: 'The object here matches a marking at a later passage, and there is a free slot for it.',
       expected: 'Check whether its shape appears in the free inventory slot.' };
-    case 'deposit': return { why: 'The route needs a different object first. Leaving this one at a reachable tile frees a slot and keeps it available for a later gate.',
+    case 'deposit': return { why: 'The route needs a different object first. Leaving this one at a reachable tile frees a slot and keeps it available for a later passage.',
       expected: 'Check that the slot empties and the matching shape appears on the floor.' };
-    case 'unlock': return { why: `The held object has the shape needed at this gate. ${reusable
-      ? 'The object may be needed at another gate, so check whether it stays in the slot.' : 'Opening the gate would make the next part of the route reachable.'}`,
-      expected: `${landing} ${reusable ? 'Look for the object to remain in the slot.' : 'Look for the gate to open and the object to leave the slot.'}` };
+    case 'unlock': return { why: `The held object matches the mark at this passage. ${reusable
+      ? 'The object may be needed at another passage, so check whether it stays in the slot.' : 'Opening this passage would make the next part of the route reachable.'}`,
+      expected: `${landing} ${reusable ? 'Look for the object to remain in the slot.' : 'Look for the crossing to open and the object to leave the slot.'}` };
     case 'charge': return { why: 'Reaching the refill now leaves a reserve for the remaining moves and inventory operations.',
       expected: `${landing} The reserve should increase from ${previous.energy} to ${step.position.energy}.` };
     case 'finish': return { why: 'The gates on the chosen route have been dealt with. The measured move reaches the marked exit within the remaining reserve.',
@@ -91,7 +91,7 @@ function explainInventoryStep(scene: InventoryRouteScene, previous: InventoryPos
 function explainInventoryTrial(local: State, choice: Choice, expected: NativePoint | null, steps: number | undefined) {
   const { need, interaction } = choice;
   const why = {
-    source: interaction ? 'The object here has a shape that complements the gate. The current command tests whether it can be carried.'
+    source: interaction ? 'The object here complements the marking at the passage. The current command tests whether the piece can carry it.'
       : 'Another passage needs the shape carried by this object. Approach it to learn how to take it.',
     passage: local.recalled ? 'The last confirmed object fits this passage. The display is obscured, so the crossing tests whether that match still works here.'
       : 'The object shown in the slot matches the blocked passage. Approaching it tests whether the shape grants access.',
@@ -272,12 +272,12 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
     const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
     const strategy = interaction ? knownInteraction ? 'P02' : 'P05' : 'P07';
     if (decision?.result !== strategy) return null;
-    const label = testRetention ? 'Test whether crossing the gate keeps the object in the inventory' : {
+    const label = testRetention ? 'Test whether the object stays in the inventory after crossing' : {
       walk: 'Continue toward the marked exit',
       pick: 'Collect the object needed for the remaining route',
-      deposit: 'Reserve the carried object here so the slot can serve the earlier gate',
-      unlock: reusable !== null ? 'Reuse the object that stayed in the inventory after opening the previous gate'
-        : 'Use the object whose shape completes this gate',
+      deposit: 'Leave the carried object here to free the slot for the first passage',
+      unlock: reusable !== null ? 'Reuse the object that stayed in the inventory after the previous crossing'
+        : 'Use the object whose shape matches the blocked passage',
       charge: 'Replenish the reserve before the remaining transfers',
       finish: 'Reach the exit through the opened route',
     }[task.kind];
@@ -521,11 +521,11 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
           } : {}),
           evidence: [...local.evidence.slice(-5), after.observation_ref] };
         const reviewEvidence = !position ? 'The return did not match the predicted piece position, inventory or reserve.'
-          : retained ? 'The piece crossed the gate and the object stayed in the inventory.'
-            : consumed ? 'The object disappeared from the inventory at this gate. The route must be recalculated without it.'
+          : retained ? 'The piece crossed the passage and the object stayed in the inventory.'
+            : consumed ? 'The object disappeared from the inventory during the crossing. SIC must find a route with the remaining objects.'
               : ({ walk: 'The piece reached the projected tile and the reserve decreased as expected.',
                 pick: 'The matching object appeared in the inventory slot.', deposit: 'The object was placed on the floor and its inventory slot emptied.',
-                unlock: 'The piece crossed the gate and the fitting object left the inventory.',
+                unlock: 'The piece crossed the passage and the fitting object left the inventory.',
                 charge: `The reserve increased from ${local.position.energy} to ${position.energy}.`,
                 finish: 'The piece reached the projected destination.' }[next.kind]);
         return { events: [], reviewEvidence };

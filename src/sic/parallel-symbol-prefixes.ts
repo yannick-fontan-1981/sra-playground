@@ -1,5 +1,7 @@
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord,
   NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 
@@ -226,8 +228,17 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
         satisfactionContract: 'observe_official_progress_after_all_symbol_groups_close' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `parallel-symbol-prefixes:${need.id}`, actions = [command];
+      const previous = view.map(({ rank }) => rank);
+      const resets = previous.filter((rank, i) => rank > 0 && projected[i] === 0).length;
+      const rowsToAdvance = affected.map(index => index + 1).join(', ');
+      const resolutionExplanation = {
+        why: `This command produces the symbol needed next in ${affected.length === 1 ? 'row' : 'rows'} ${rowsToAdvance}. ${resets
+          ? `The plan still completes all rows if ${resets === 1 ? 'the conflicting row loses its progress' : `${resets} conflicting rows lose their progress`}.`
+          : 'The plan can keep the progress already made in the other rows.'}`,
+        expected: `Check that ${affected.length === 1 ? 'this row advances' : 'these rows advance'} by one symbol and compare the positions in the other rows.`,
+      };
       return { status: 'proposed', kind: parallelSymbolPrefixesId, local, needId: need.id, actions, layout, affected, projected,
-        previous: view.map(({ rank }) => rank), steps: [{ action: command, expected_after: projected }],
+        previous, steps: [{ action: command, expected_after: projected, resolutionExplanation }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
           edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -251,14 +262,29 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
         reason: ranks ? same(ranks, proposal.projected) ? 'symbol_prefixes_confirmed' : 'open_prefix_preserved_replan'
           : 'symbol_prefix_advance_contradicted' };
     },
-    record(before, after, _command, _first, second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, frames) {
       if (after.levels_completed > before.levels_completed) {
         retained = { ...proposal.layout, completed: after.levels_completed, boundary: after.observation_ref };
+        const { panels } = proposal.local;
+        const view = readStrips(first, panels, proposal.layout);
+        if (view && !same(proposal.previous, proposal.projected) && view.every(({ cells }, index) => cells.length === proposal.projected[index])) {
+          const bounds = encloseReturnRegions(panels[0]!, panels.slice(1));
+          const witness = observedCompletionFrame(frames ?? [], bounds, frame => {
+            const returned = readStrips(frame, panels, proposal.layout);
+            return !!returned && returned.every(({ rank, cells }, index) => rank === cells.length
+              && same(cells.map(cell => cell.value), view[index]!.cells.map(cell => cell.value)));
+          });
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows all the symbol sequences filled, including the rows finished by the last command.' };
+        }
         return { events: [] };
       }
       const ranks = before.level_epoch === after.level_epoch ? confirmedRanks(proposal, second) : null;
       state = { ...proposal.local, refs: [...proposal.local.refs.slice(-3), after.observation_ref], stopped: !ranks };
-      return { events: [] };
+      if (!ranks) return { events: [], reviewEvidence: 'The returned symbol positions did not match the tested rule. The current plan stops.' };
+      const erased = ranks.filter((rank, i) => rank === 0 && proposal.previous[i]! > 0).length;
+      return { events: [], reviewEvidence: erased ? `The matching rows advanced and ${erased === 1 ? 'one other row restarted' : `${erased} other rows restarted`}.`
+        : 'The matching rows advanced and the other rows kept their progress.' };
     },
     state: () => ({ calibration, retained, state }),
     restore(value: NativeRecord) {

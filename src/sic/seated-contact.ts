@@ -110,7 +110,7 @@ const roomExperiment = {
     expected: 'Check whether a lighting slot becomes free while the recorded room remains usable in the plan.' },
   survey: { why: 'The distant floor and walls are still unknown. This control is a candidate for revealing them.',
     expected: 'Look for the distant room to become visible and for a lighting slot to be used.' },
-  open: { why: 'This gate lies on the connection the plan needs. Test the wall control while keeping lighting capacity available.',
+  open: { why: 'The route needs this connection between rooms. Test whether the wall control opens the passage while keeping lighting capacity available.',
     expected: 'Check whether the barrier opens and whether the number of free lighting slots stays the same.' },
   exit: { why: 'The route uses the floor seen during the surveys and the connections that have opened.',
     expected: 'Compare the next landing with the recorded floor on the way to the exit.' },
@@ -147,7 +147,7 @@ const roomOutcome: Record<string, string> = {
   capacity_recovered_with_room_map_retained: 'A lighting slot became free. SIC kept the map of the room.',
   capacity_returned_and_home_map_retained: 'The lighting capacity returned. SIC kept the map of the starting room.',
   capacity_recovered_with_distant_floor_retained: 'The lighting capacity returned. SIC kept the map of the distant floor.',
-  confirmed_remote_passage_opened_without_consuming_capacity: 'The remote gate opened and the free lighting capacity stayed the same.',
+  confirmed_remote_passage_opened_without_consuming_capacity: 'The distant passage opened and the free lighting capacity stayed the same.',
   remote_barrier_removed_without_spending_capacity: 'The barrier disappeared and the free lighting capacity stayed the same.',
 };
 
@@ -221,8 +221,8 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         refill: 'Reach the visible refill before the movement reserve runs out',
         release: 'Free a visible capacity unit while keeping the observed map',
         survey: 'Reach the control that reveals the next uncharted room',
-        open: roomRoute?.dark ? 'Open the gate for the next passage without reserving lighting capacity'
-          : 'Open the gate between two surveyed rooms without reserving capacity',
+        open: roomRoute?.dark ? 'Open the next passage while keeping lighting capacity available'
+          : 'Open the passage between two surveyed rooms while keeping capacity available',
         exit: 'Reach the exit through the opened gates and remembered terrain',
       } as const;
       const situation = local.seated ? 'Test the direction into the frame after the piece and frame joined visually'
