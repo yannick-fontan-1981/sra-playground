@@ -379,8 +379,8 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       const position = carrier(second, proposal.local.scene);
       const matched = expected ? equal(position, expected) : null;
       const from = proposal.route?.[index]?.from ?? proposal.from;
-      const observed = position ? equal(position, from) ? `The carrier stayed at ${where(position)}.`
-        : `The carrier is visible at ${where(position)}.` : 'The return no longer shows a unique carrier marker.';
+      const observed = position ? equal(position, from) ? `The controlled piece stayed at ${where(position)}.`
+        : `The controlled piece is visible at ${where(position)}.` : 'SIC could not identify a unique controlled piece in this return.';
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'carrier_projection_observed' : 'compare_carrier_and_support_return', observed };
     },

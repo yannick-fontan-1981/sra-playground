@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { hydrateNativeState, splitNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
-import { nextCarriedStep, observeCarriedStep, type CarriedMeasurement, type CarriedSupport } from '../src/sic/carried-support-route.ts';
+import { carriedTerrainChanges, nextCarriedStep, observeCarriedStep, type CarriedMeasurement, type CarriedSupport } from '../src/sic/carried-support-route.ts';
 
 function scene(actorY: number | null) {
   const rows = Array.from({ length: 10 }, () => Array<number>(16).fill(0));
@@ -96,6 +96,10 @@ test('a measured bridge can share the paint of the carried support', () => {
   const toggle = nextCarriedStep(state, before, 10);
   assert.ok(toggle?.kind === 'switch');
   assert.equal(toggle.expectedPhase, 1);
+  assert.deepEqual(carriedTerrainChanges(state, toggle.index, toggle.expectedPhase), [
+    { at: [3, 5], wasSupported: false, isSupported: true },
+    { at: [5, 5], wasSupported: false, isSupported: true },
+  ]);
 
   const after = before.map(row => row.slice());
   after[5]!.fill(7, 3, 7);
