@@ -343,7 +343,7 @@ function shapeEffect(before: Shape, after: Shape, vector: Point) {
 }
 
 export function planStopPlacement(layout: StopLayout, scene: StopScene, vectors: readonly [string, Point][],
-  rejected: readonly string[]): StopStep[] | null {
+  rejected: readonly string[], routeStarts?: string[]): StopStep[] | null {
   const piece = scene.pieces[scene.active]!, denied = new Set(rejected);
   const queue: { shape: Shape; color: number; previous: number; action: string; vector: Point }[] = [
     { shape: piece.shape, color: piece.color, previous: -1, action: '', vector: [0, 0] },
@@ -376,6 +376,7 @@ export function planStopPlacement(layout: StopLayout, scene: StopScene, vectors:
       if (seen.has(key)) continue;
       seen.add(key);
       queue.push({ shape, color, previous: i, action, vector });
+      if (i === 0) routeStarts?.push(action);
     }
   }
   return null;

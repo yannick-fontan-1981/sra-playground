@@ -7,6 +7,7 @@ import { assignStopTargets, coversStopMarkers, measureMaterialStopScene, measure
   reconcileStopMaterial, stopEdgeKey, stopSceneMatches, stopShapeBox,
   type StopLayout, type StopScene, type StopStep } from './marker-stop-placement.ts';
 import { describeAxisTranslation, maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
+import { addressedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export type StopControls = { motion: [string, Point][]; selector: string; refs: string[] };
@@ -20,6 +21,17 @@ const location = ([l, t, r, b]: NativeBox) => `board position (${Math.round((l +
 const dimensions = ([l, t, r, b]: NativeBox) => `${r - l + 1} × ${b - t + 1} pixels`;
 const glyph = (shape: StopScene['pieces'][number]['shape']) => shape.kind === 'cross' ? 'cross' : 'outline';
 const numberOf = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
+
+export function describeMarkerRouteStarts(starts: readonly string[], selected: string, commands: number) {
+  return {
+    why: `The shortest route the model found fits the assigned markers in ${numberOf(commands, 'command')}.`,
+    alternatives: starts.filter(input => input !== selected).map(input => ({
+      id: `Start with ${addressedCommandLabel(input) ?? input}`,
+      applicability: 'applicable', result: 'lower_priority',
+      reason: 'The model could project this first move. Its search reached the marker fit with the selected route first.',
+    })),
+  };
+}
 
 function shiftDescription(before: NativeBox, after: NativeBox) {
   return describeAxisTranslation([before[0], before[1]], [after[0], after[1]]);
@@ -108,9 +120,10 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
   const { scene, layout } = local;
   const selecting = coversStopMarkers(scene.pieces[scene.active]!);
   if (selecting && scene.pieces.every(coversStopMarkers)) return null;
+  const routeStarts: string[] = [];
   const route = selecting ? [{ action: local.selector,
     expected: { ...scene, active: (scene.active + 1) % scene.pieces.length }, effect: null }]
-    : local.route.length ? local.route : planStopPlacement(layout, scene, local.motion, local.rejected);
+    : local.route.length ? local.route : planStopPlacement(layout, scene, local.motion, local.rejected, routeStarts);
   if (!route?.length) return null;
   const unconfirmed = route.findIndex(step => {
     const effect = effectKey(step);
@@ -139,9 +152,14 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
       : layout.materials && scene.pieces[scene.active]!.targetColor !== scene.pieces[scene.active]!.color
         ? 'Reach the color source for this piece and its assigned markers'
         : 'Follow the visible route to the required shape and marker position';
+  const compared = routeStarts.length ? describeMarkerRouteStarts(routeStarts, route[0]!.action, route.length) : null;
   return { status: 'proposed', kind: 'sic_verify_marker_placement', actions, stopMemory: { ...local, route },
-    stopSteps: steps, needId: need.id, steps: steps.map((step, i) => ({ action: actions[i]!, expected_after: step.expected,
-      resolutionExplanation: explainStopStep(steps[i - 1]?.expected ?? scene, step, route, i, observation.palette ?? [], evidence) })),
+    stopSteps: steps, needId: need.id, steps: steps.map((step, i) => {
+      const explanation = explainStopStep(steps[i - 1]?.expected ?? scene, step, route, i, observation.palette ?? [], evidence);
+      return { action: actions[i]!, expected_after: step.expected, resolutionExplanation: i === 0 && compared
+        ? { ...explanation, why: `${explanation.why} ${compared.why}`,
+          ...(compared.alternatives.length ? { alternatives: compared.alternatives } : {}) } : explanation };
+    }),
     binding: { observation_ref: ref, level_epoch: epoch, levels_completed: observation.levels_completed },
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
       edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },

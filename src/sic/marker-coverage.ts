@@ -12,8 +12,9 @@ import { colorName } from './contact-discoveries.ts';
 import { markerAcquisitionRisk, markerContactKey, measureMarkerMaterialRegions, nextMarkerMaterialMove, type MaterialContact } from './marker-material-route.ts';
 import { sicNeedId } from './need-identity.ts';
 import { describeAxisTranslation } from './plan-step.ts';
+import { addressedCommandLabel } from './public-command-label.ts';
 import { measureUnassignedMaterial, rememberExposedMarkers } from './marker-layers.ts';
-import { describeStopReturn, isStopProposal, observeStopCompletion, observeStopPlacement, proposeStopPlacement, stopProjectionMatches,
+import { describeMarkerRouteStarts, describeStopReturn, isStopProposal, observeStopCompletion, observeStopPlacement, proposeStopPlacement, stopProjectionMatches,
   type StopControls, type StopMemory, type StopProposal } from './marker-stop-planning.ts';
 
 export const markerCoverageId = 'sic_marker_coverage';
@@ -293,6 +294,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
 
       let step: Step | null = null;
       const route: Step[] = [];
+      const comparisons: (ReturnType<typeof describeMarkerRouteStarts> | null)[] = [];
       let destination: NativeBox | null = null;
       let finalPlacement: NativeBox | null = null;
       let colorSource: NativeBox | undefined;
@@ -322,6 +324,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
             placement = explainPlacement(next.goal, material?.color ?? measured.bodies[active]!.color, active);
             step = { action: command(next.key), cursor, mode: 'move', poses: measured.poses,
               expected_after: poses, ...(next.contact ? { materialContact: next.contact } : {}) };
+            comparisons.push(describeMarkerRouteStarts(next.routeStarts, next.key, next.commands));
           }
         } else {
           const quantum = [...measured.motion.values()].flat().reduce((result, value) => gcd(result, Math.abs(value)), 0);
@@ -340,14 +343,23 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
             let at = cursor;
             for (let i = 0; i < Math.min(remaining, 64 - issued, 16); i++) {
               const offset = constellationMinus(goal[active]!, at);
-              const move = [...measured.motion].find(([key, vector]) => keys.includes(key)
+              const moves = [...measured.motion].filter(([key, vector]) => keys.includes(key)
                 && distance(constellationMinus(offset, vector)) < distance(offset));
+              const move = moves[0];
               if (!move) break;
               const next = [...poses];
               next[active] = constellationPlus(at, move[1]);
               const hidden = constellationOutside(constellationBodyPixels(measured.bodies[active]!, next[active]!), model).size;
               if (hidden && route.length) break;
               route.push({ action: command(move[0]), cursor: at, mode: 'move', poses, expected_after: next, unobserved_support_pixels: hidden });
+              const direction = addressedCommandLabel(move[0]) ?? move[0];
+              comparisons.push(moves.length > 1 ? {
+                why: `${direction} is the first measured command that moves this piece closer to its assigned placement.`,
+                alternatives: moves.slice(1).map(([input]) => ({
+                  id: `Move with ${addressedCommandLabel(input) ?? input}`, applicability: 'applicable', result: 'lower_priority',
+                  reason: `This command also reduces the distance to the placement. SIC checks the measured directions in their acquired order and ${direction} comes first.`,
+                })),
+              } : null);
               if (hidden) break;
               poses = next;
               at = next[active]!;
@@ -375,8 +387,12 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       const id = 'marker-coverage:' + need.id, steps = route.length ? route : [step];
       const actions = steps.map(leg => leg.action);
       return { status: 'proposed', kind: verifyMarkerPlacementId, actions,
-        steps: steps.map(leg => ({ ...leg, resolutionExplanation: explainMarkerStep(leg, active, placement, colorSource,
-          measured.selector === leg.action.action_ref, evidence) })),
+        steps: steps.map((leg, index) => {
+          const explanation = explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, evidence);
+          const compared = comparisons[index];
+          return { ...leg, resolutionExplanation: compared ? { ...explanation, why: `${explanation.why} ${compared.why}`,
+            ...(compared.alternatives.length ? { alternatives: compared.alternatives } : {}) } : explanation };
+        }),
         measured: measured.state(), count: issued, needId: need.id,
         dismissedContacts: dismissed,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch, levels_completed: observation.levels_completed },
