@@ -884,9 +884,43 @@ test('exhausted group tests explain the next approach once and keep the candidat
     level: 2, action: null, observationRef: ref,
     explanation: '2 approaches used 8 clicks to test the group response. Those approaches had no further test to offer on this board. SIC moved on to the next available approach.',
     openQuestion: '6 candidates remain possible for the group response.',
+    groupTests: { clicks: 8, families: ['first_try', 'second_try'] },
   });
   assert.equal(decide([first, irrelevant]), undefined);
   assert.equal(decide([first, latest], 1), undefined);
+});
+
+test('a change of approach names repeated click positions only when the entire sequence has stable board evidence', () => {
+  const plan = readNativeResolution({
+    sessionId: 'trial', sequence: 4, level: 1, phase: 'authorised_not_executed', lastDecision: 'next',
+    proposal: { actions: [{ action_ref: 'ACTION4' }], binding: { observation_ref: 'trial:epoch:1:revision:5:frame:bbbbbbbbbbbbbbbb' },
+      steps: [{}], resolutionSelection: { visited: ['group'], groupTests: [
+        { family: 'first', group: 'group', refusal: { reason: 'group_tests_exhausted', release_authority: false,
+          observation_ref: 'trial:epoch:1:revision:5:frame:bbbbbbbbbbbbbbbb',
+          lastAttemptRef: 'trial:epoch:1:revision:3:frame:bbbbbbbbbbbbbbbb', attempts: 2, candidates: 2 } },
+        { family: 'second', group: 'group', refusal: { reason: 'group_tests_exhausted', release_authority: false,
+          observation_ref: 'trial:epoch:1:revision:5:frame:bbbbbbbbbbbbbbbb',
+          lastAttemptRef: 'trial:epoch:1:revision:5:frame:bbbbbbbbbbbbbbbb', attempts: 2, candidates: 2 } },
+      ] } },
+    trace: [{ kind: 'proposal', family: 'next' }, { kind: 'before_guard', family: 'next', index: 0, admitted: true },
+      { kind: 'sic_native_plan', id: 'next', observationRef: 'trial:epoch:1:revision:5:frame:bbbbbbbbbbbbbbbb',
+        authority: 'sicOnly', family: 'next', strategy: 'try_different_approach', planned: 1 }],
+  });
+  const summary = (sameBoard: boolean) => {
+    const history = new ResolutionHistory();
+    for (const sequence of [1, 2, 3, 4]) {
+      history.observe({ sessionId: 'trial', level: 1, sequence, command: 6, completed: false });
+      const fingerprint = sameBoard || sequence < 3 ? 'bbbbbbbbbbbbbbbb' : 'cccccccccccccccc';
+      history.capture({ ...receipt(sequence, 1, 'measure_scope'), command: 6, clickPosition: [sequence % 2, 1],
+        nativeCheck: { family: sequence < 3 ? 'first' : 'second', matched: null, reason: 'measure_scope', boardFingerprint: fingerprint },
+        publicResponse: { available: [], unavailable: [], commandsUnchanged: true } }, null);
+    }
+    history.observe({ sessionId: 'trial', level: 1, sequence: 5, command: 4, completed: false });
+    history.capture(receipt(5, 1, 'new_approach'), plan);
+    return history.within('trial')[0]!.timeline[4]!.revision?.explanation ?? '';
+  };
+  assert.match(summary(true), /2 clicks repeated positions already tested on this board/);
+  assert.doesNotMatch(summary(false), /repeated positions/);
 });
 
 test('evidence links use the executed level and action after a transition and a reset', () => {

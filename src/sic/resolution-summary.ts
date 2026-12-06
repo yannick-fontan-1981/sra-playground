@@ -68,12 +68,32 @@ export function isCompletionProof(label: string | undefined): boolean {
 
 type PublicAction = { readonly sessionId: string; readonly level: number; readonly sequence: number;
   readonly command: number; readonly completed: boolean };
+type UnchangedClick = { readonly family: string; readonly fingerprint: string; readonly position: string };
 type Landmark = { readonly priority: number; readonly step: ResolutionStep; readonly captured?: true;
-  readonly measured?: readonly string[]; readonly decided?: boolean; readonly returnIdentity?: string };
+  readonly measured?: readonly string[]; readonly decided?: boolean; readonly returnIdentity?: string;
+  readonly unchangedClick?: UnchangedClick };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   stopEvidenceAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof'] }>; };
+
+function repeatedGroupClicks(history: readonly Landmark[], index: number, revision: NonNullable<ResolutionEvidence['revision']>) {
+  const tests = revision.groupTests;
+  if (!tests || tests.families.length < 2 || tests.clicks > index) return '';
+  const start = index - tests.clicks, nextAction = history[index]!.step.action;
+  const fingerprint = history[start]?.unchangedClick?.fingerprint;
+  const sites = new Set<string>();
+  for (let i = start; i < index; i++) {
+    const { step, unchangedClick } = history[i]!;
+    if (!unchangedClick || !tests.families.includes(unchangedClick.family) || unchangedClick.fingerprint !== fingerprint
+        || step.action !== nextAction - index + i) return '';
+    sites.add(unchangedClick.position);
+  }
+  const repeats = tests.clicks - sites.size;
+  if (!repeats) return '';
+  const repeated = repeats === 1 ? 'One click repeated a position' : `${repeats} clicks repeated positions`;
+  return ` ${repeated} already tested on this board. Every click in those approaches returned the same board and available inputs.`;
+}
 
 export function recordedExplorationOutcome(reason: string | null | undefined): string | null {
   switch (reason) {
@@ -503,8 +523,12 @@ export class ResolutionHistory {
     const fingerprint = receipt.nativeCheck?.boardFingerprint;
     const returnIdentity = fingerprint && decided && !step.returnedToStart && !step.completed && (receipt.command !== 6 || receipt.clickPosition)
       ? JSON.stringify([step.title, receipt.command, receipt.clickPosition, fingerprint]) : undefined;
+    const family = receipt.nativeCheck?.family;
+    const unchangedClick = fingerprint && family && receipt.command === 6 && receipt.clickPosition
+        && receipt.publicResponse?.commandsUnchanged && !step.returnedToStart && !step.completed
+      ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
     level.actionsByNumber.set(receipt.sequence, { priority, step: decisionBoard ? { ...step, decisionBoard } : step,
-      captured: true, measured, decided, returnIdentity });
+      captured: true, measured, decided, returnIdentity, unchangedClick });
   }
 
   recordEffects(sessionId: string, returns: readonly RecordedResolutionReturn[], animation?: {
@@ -531,12 +555,13 @@ export class ResolutionHistory {
     };
     return [...this.levels].map(([level, record]) => {
       const history = [...record.actionsByNumber.values()];
-      const entries = history.map(({ step: captured, priority, measured }) => {
+      const entries = history.map(({ step: captured, priority, measured }, index) => {
         const evidence = captured.evidence?.map(source => resolveSource(source, captured.action));
         const revision = captured.revision;
         const step = evidence?.length || revision ? { ...captured,
           ...(evidence?.length ? { evidence: [...new Map(evidence.map(source => [`${source.level}:${source.action}`, source])).values()] } : {}),
-          ...(revision ? { revision: { explanation: revision.explanation, ...(revision.openQuestion ? { openQuestion: revision.openQuestion } : {}),
+          ...(revision ? { revision: { explanation: revision.explanation + repeatedGroupClicks(history, index, revision),
+            ...(revision.openQuestion ? { openQuestion: revision.openQuestion } : {}),
             ...resolveSource(revision, captured.action) } } : {}),
         } : captured;
         const recovery = record.recoveries.get(step.action);

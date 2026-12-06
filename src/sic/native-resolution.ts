@@ -184,7 +184,8 @@ export interface ResolutionEvidence {
   readonly projectedPaths?: { readonly destination: string; readonly paths: readonly (readonly NativePoint[])[] };
   readonly boardFocus?: readonly NativeBoardFocus[];
   readonly retainDecisionBoard?: true;
-  readonly revision?: ResolutionEvidenceSource & { readonly explanation: string; readonly openQuestion?: string };
+  readonly revision?: ResolutionEvidenceSource & { readonly explanation: string; readonly openQuestion?: string;
+    readonly groupTests?: { readonly clicks: number; readonly families: readonly string[] } };
   readonly observations: readonly ResolutionEvidenceSource[];
   readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
   readonly execution?: { id: string; index: number };
@@ -493,7 +494,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const whyChanged = label(statedRevision?.explanation);
   const openQuestion = label(statedRevision?.openQuestion);
   const revisionSource = earlier(statedRevision?.observationRef);
-  let revision = revisionSource && whyChanged
+  let revision: ResolutionEvidence['revision'] = revisionSource && whyChanged
     ? { level: revisionSource.level, action: null, observationRef: revisionSource.observationRef,
       explanation: whyChanged, ...(openQuestion ? { openQuestion } : {}) }
     : undefined;
@@ -525,6 +526,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
         explanation: `${exhausted} SIC moved on to the next available approach.`,
         openQuestion: latest.candidates === 1 ? 'One candidate remains possible for the group response.'
           : `${latest.candidates} candidates remain possible for the group response.`,
+        groupTests: { clicks, families: [...tried.keys()] },
       };
     }
   }
