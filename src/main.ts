@@ -2168,7 +2168,8 @@ let lastSicReturns: readonly DirectionalReturn[] | null = null;
 let lastSicMode: 'manual' | 'agent' | null = null;
 
 function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: string, sequence: number, command: number,
-  before: GameObservation, next: GameObservation, native?: NativeResolution | null): readonly DirectionalReturn[] {
+  before: GameObservation, next: GameObservation, native?: NativeResolution | null,
+  clickPosition?: DirectionalReturn['clickPosition']): readonly DirectionalReturn[] {
   try {
     rememberBoardSprites(before);
     rememberBoardSprites(next);
@@ -2181,6 +2182,7 @@ function recordPublicReturn(history: readonly DirectionalReturn[], sessionId: st
       ? before.frame : undefined;
     const entry = observeDirectionalReturn(
       { sessionId, sequence, command, fromLevel: before.level, toLevel: next.level, frameCount: Math.max(1, next.frames.length),
+        ...(clickPosition ? { clickPosition } : {}),
         animation: samplePublicAnimation(next.frames),
         completionEvidence: measureCompletionBars(before.frame, next.frames, next.levelsCompleted > before.levelsCompleted),
         decision: native ? captureDecisionSprites(native, before.frame, boundary ? null : next.frame) : undefined,
@@ -2314,7 +2316,8 @@ function projectAgentReturn({ sessionId, sequence, action, before, next, decisio
   if (nativeSnapshot?.level === before.level && nativeSnapshot.phase === 'authorised_not_executed') {
     try { decision = readNativeResolution(nativeSnapshot); } catch { /* An optional explanation was unavailable. */ }
   }
-  agentReturns = recordPublicReturn(agentReturns, sessionId, sequence, action.id, before, next, decision);
+  agentReturns = recordPublicReturn(agentReturns, sessionId, sequence, action.id, before, next, decision,
+    action.id === 6 ? [action.data.x, action.data.y] : undefined);
   const receipt = agentReturns.at(-1);
   if (receipt?.sessionId === sessionId && receipt.sequence === sequence) {
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
@@ -2346,6 +2349,7 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
     const gate = plan?.explorationTrial?.pressure?.gate;
     const receipt = observeDirectionalReturn({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
+      ...(action.id === 6 ? { clickPosition: [action.data.x, action.data.y] } : {}),
       frameCount: Math.max(1, next.frames.length),
       explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
       completionEvidence: measureCompletionBars(before.frame, next.frames, next.levelsCompleted > before.levelsCompleted),
