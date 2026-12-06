@@ -21,7 +21,8 @@ type Step = { readonly input: string; readonly position: NativePoint; readonly e
 export type Recording = { readonly epoch: number; readonly scene: RecordingScene; readonly vectors: Readonly<Record<string, NativePoint>>;
   readonly phase: string; readonly paths: readonly Contribution[]; readonly path: readonly NativePoint[];
   readonly node: Node | null; readonly route: readonly Step[]; readonly pending: readonly Change[]; readonly evidence: readonly string[];
-  readonly contactChoice?: { readonly reachable: number; readonly moves: number; readonly alternative?: number };
+  readonly contactChoice?: { readonly reachable: number; readonly moves: number; readonly alternative?: number;
+    readonly considered?: number; readonly alternatives?: readonly { readonly position: NativePoint; readonly moves: number | null }[] };
   readonly stopped: boolean; readonly preparation?: Preparation; readonly preparations?: readonly Preparation[];
   readonly lane?: Lane; readonly lanePreparation?: Preparation;
   readonly pendingPulse?: Pulse | null; readonly transferPlan?: TransferPlan };
@@ -428,13 +429,17 @@ export function chooseRecording(observation: NativeObservation, rows: NativeRows
           && !recording.lane?.points.some(position => same(position, node.position))
           && (!recording.lanePreparation || !same(recording.lanePreparation.node.position, node.position))
           && !paths.some(item => same(item.contact, node.position))) : [];
-      const contacts = remaining.flatMap(node => {
-        const route = pathTo(rows, recording, from, node.position);
-        return route?.length ? [{ node, route }] : [];
-      }).sort((a, b) => a.route.length - b.route.length);
+      const considered = remaining.map(node => ({ node, route: pathTo(rows, recording, from, node.position) }));
+      const contacts = considered.flatMap(({ node, route }) => route?.length ? [{ node, route }] : [])
+        .sort((a, b) => a.route.length - b.route.length);
       const next = contacts[0];
       if (next) recording = { ...recording, ...next, contactChoice: {
         reachable: contacts.length, moves: next.route.length, ...(contacts[1] ? { alternative: contacts[1].route.length } : {}),
+        considered: considered.length,
+        alternatives: [
+          ...contacts.slice(1, 4).map(({ node, route }) => ({ position: node.position, moves: route.length })),
+          ...considered.filter(({ route }) => !route?.length).slice(0, 3).map(({ node }) => ({ position: node.position, moves: null })),
+        ].slice(0, 3),
       } };
       else if (!remaining.length) {
         const route = pathTo(rows, recording, from, scene.goal);

@@ -2557,6 +2557,7 @@ function nativeLabel(value: string): string {
     compare_frozen_slide_endpoint_and_static_support: 'Check the expected stopping position and whether the rest of the board stayed as predicted',
     complete_forecast_board_comparison: 'Compare the returned board with the full forecast',
     compare_selective_entry_prediction: 'Check what happens when entering the selected area',
+    compare_chart_scene_inventory_and_returned_boundary: 'Compare the returned room, inventory and passage with the chart',
     measure_terminal_contact_or_boundary: 'Check whether contact changes the level or state',
     test_next_dependency_of_a_capacity_feasible_composition: 'Test the next step of a route that fits the available reserve',
   };
@@ -2810,7 +2811,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         [proof.afterLabel ?? `${proof.label} after action ${proof.action}`, proof.after],
       ] as const : null;
       const figures = proofFrames && (proof?.focus?.length ? renderFocusedFrames(proofFrames, proof.focus, palette) : renderFrames(proofFrames, palette));
-      const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || (proof.focus?.length && proof.after) || phase.completed
+      const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || proof.label === 'Level transition' || (proof.focus?.length && proof.after) || phase.completed
         && isCompletionProof(proof.label));
       if (dedicatedProof) {
         const detail = document.createElement('details'), caption = document.createElement('summary');
@@ -2834,7 +2835,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           showField(detail, nativeLabel(option.name), `${status}. ${option.reason}`);
         }
         if (otherProof && figures) detail.append(figures);
-        if (phase.check?.reason && phase.count === 1) showField(detail, 'Engine check', phase.check.reason);
+        if (phase.check?.reason && phase.count === 1) showField(detail, 'Engine check', nativeLabel(phase.check.reason));
         row.append(detail);
       }
       if (panel.querySelector(`[data-sic-method="${phase.action}"]`)) {

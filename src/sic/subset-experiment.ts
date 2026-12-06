@@ -1,11 +1,12 @@
 import { measureSubsetScene, subsetFeedback } from '../logos-engine/v6-subset-diagnosis.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRecordResult } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRecordResult } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
+import { describeUnresolvedScopeReturn } from './observed-group-effects.ts';
 
 export const subsetExperimentId = 'sic_subset_experiment';
 const objective = 'G_official_completion';
@@ -214,7 +215,18 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       }
       if (feedback?.status === 'partial_propagation_unknown') return { events: [], ...finding('undecided',
         'The animation spread beyond the first group and stopped short of the full board. SIC keeps the possible answers open because neither of its two predicted responses was observed.') };
-      return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.levels_completed !== after.levels_completed || before.state !== after.state) return { events: [] };
+      const observed = describeUnresolvedScopeReturn(rows, frames.length ? frames : [returned], scene.boxes);
+      const [firstSite, ...otherSites] = observed.sites ?? [];
+      const focus: NativeBoardFocus[] = firstSite ? [{ label: 'One measured site in this return', box: firstSite }]
+        : observed.outside ? [{ label: 'Changed area outside the tracked sites', box: observed.outside },
+          { label: 'Example of an unchanged tracked site', box: scene.boxes[0] }] : [];
+      const animation = frames.length && focus.length && observed.frameIndex !== undefined
+        ? { frameIndex: observed.frameIndex, bounds: encloseReturnRegions(focus[0]!.box, [...otherSites, ...focus.slice(1).map(item => item.box)]),
+          comparison: 'tracked_sites' as const, focus } : undefined;
+      const count = memory.possible.length;
+      const result = `${observed.observation} SIC keeps ${count} possible ${count === 1 ? 'answer' : 'answers'} open.`;
+      return { events: [], ...finding('undecided', result), ...(animation ? { resolutionAnimation: animation } : {}) };
     },
     state: () => ({ ...memory }),
     restore(state: NativeRecord) { memory = structuredClone(state as State); },
