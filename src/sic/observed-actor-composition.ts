@@ -45,7 +45,7 @@ type History = {
   arrangements?:Record<string,string>;
   accessAnchor?: Cell;
   pendingCrossing?: AccessPlan;
-  selectedObjectTrial?: { readonly observation: string; readonly actor: number; readonly test: string; readonly target?: Cell };
+  selectedObjectTrial?: { readonly observation: string; readonly offer: Offer };
   destinationGroups?:Cell[][];
   mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
   circuitTrials?:Record<number,string>;
@@ -79,6 +79,7 @@ type FailedApproach = { prefix: string[]; interruption: InterruptedApproach };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; access?: AccessPlan;
   alignment?: TransferAlignment;
   selectionTargets?: readonly Cell[];
+  continuesSelection?: true;
   contactContrast?: string; exchangeScope?: string; approach?: Approach; resumedApproach?: InterruptedApproach; alternativeTo?: InterruptedApproach };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
@@ -1323,6 +1324,21 @@ function actorSwitch(scene:Scene,h:History,actor:Actor):Step {
   return {action:address(actor.cell,h.shape!),from:scene.active.cell,actor:scene.active.ink,select:actor.ink};
 }
 
+function actorStepIsBound(scene: Scene, h: History, observation: NativeObservation, step: Step): boolean {
+  const direction = step.tile && observedDirections(h, step.actor).find(candidate => candidate.action === step.action.action_ref);
+  const destination = step.contact ?? step.to ?? (direction ? next(step.from, direction.axis) : undefined);
+  return !h.rejectedLossChoices?.includes(materialChoice(observation, step.action))
+    && scene.active.ink === step.actor && scene.active.cell === step.from
+    && (step.tile === undefined || !!destination && tileKey(scene.tiles.get(destination)) === step.tile)
+    && (!step.probeLanding || tileKey(scene.tiles.get(step.probeLanding.cell)) === step.probeLanding.glyph
+      && !scene.actors.some(actor => actor.cell === step.probeLanding!.cell))
+    && (!step.loads || scene.tiles.get(step.to!)?.gate?.open !== false
+      && JSON.stringify(loadCells(scene)) === JSON.stringify(step.loads.from));
+}
+
+// The same board can return after another click under a new observation reference.
+const selectionSetupKey = (observation: NativeObservation, test: string) => JSON.stringify(['object_selection', observation.frame_hash, test]);
+
 function atOpportunity(scene:Scene,h:History,actor:Actor,steps:Step[],kind:string,score:number,test:string,target:Cell):Offer {
   return {ink:actor.ink,steps:actor.ink===scene.active.ink?steps:[actorSwitch(scene,h,actor),...steps],kind,score,test,target};
 }
@@ -1461,7 +1477,7 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
             ||toward&&isKnownMedium(tile,h,o)||away&&!tile.passable&&!supported(scene,h,landing)))continue;
           const probeLanding=landing?{cell:landing,glyph:tileKey(tile)}:undefined;
           const test=JSON.stringify(['object_interaction',object.cell,object.glyph,actor.ink,stance,ref,probeLanding?.glyph??null]);
-          if(h.guarded.includes(test))continue;
+          if(h.guarded.includes(test)||actor.ink!==scene.active.ink&&h.guarded.includes(selectionSetupKey(o,test)))continue;
           const score = 45 + (object.kind === 'undetermined' ? 20 : 0) - approach.route.length;
           const remote = !motion && matchingRemoteExchange(scene, h, o, actor, stance, ref);
           if (remote) {
@@ -1481,11 +1497,10 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
     }
   }
   opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
-  const continuation = h.selectedObjectTrial;
-  const retained = continuation?.observation === o.observation_ref && continuation.actor === scene.active.ink
-    ? opportunities.filter(offer => offer.ink === continuation.actor && offer.steps[0]?.select === undefined) : [];
+  const continuation = h.selectedObjectTrial?.observation === o.observation_ref ? h.selectedObjectTrial.offer : undefined;
+  const retained = continuation ? opportunities.filter(offer => offer.ink === continuation.ink && offer.steps[0]?.select === undefined) : [];
   const chosen = retained.find(offer => offer.test === continuation?.test)
-    ?? retained.find(offer => offer.target === continuation?.target) ?? opportunities[0];
+    ?? retained.find(offer => offer.target === continuation?.target) ?? retained[0] ?? opportunities[0];
   if (chosen && !chosen.exchangeScope && contrast && contrast.score >= chosen.score) chosen.contactContrast = contrast.evidence;
   return chosen;
 }
@@ -2293,8 +2308,10 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
   const explainedSteps = steps.map((step, index) => {
     const explanation = describeActorStep(o, offer, step, index, h);
     const plannedTest = plannedActorTest(offer, index);
+    const selectionReason = offer.continuesSelection && explanation?.why
+      ? { why: `The click confirmed which piece receives the controls. Continue the intended test with that piece. ${explanation.why}` } : {};
     return { ...step, expected_after: step.to ? point(step.to) : null,
-      resolutionExplanation: plannedTest ? { ...explanation, plannedTest } : explanation ?? null };
+      resolutionExplanation: explanation || plannedTest ? { ...explanation, ...selectionReason, ...(plannedTest ? { plannedTest } : {}) } : null };
   });
   return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
@@ -2364,6 +2381,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         if(observed)h.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
       }
       const objects=observedObjects(scene,h,o);
+      const selectedTest = h.selectedObjectTrial?.observation === o.observation_ref ? h.selectedObjectTrial.offer : undefined;
+      const following = selectedTest?.steps[0];
       if(!h.relayField){
         const field=relayField(scene,h,o,objects);
         if(field){
@@ -2384,7 +2403,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const directed=direct&&(direct.resumedApproach||scene.goals.length&&direct.score>155)?direct:undefined;
       const generic=!planned&&!directed&&h.directions.length>=4?testObservedObjects(scene,h,o,objects):undefined;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
-      const offer=[planned,directed,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
+      const continued = following && o.available_action_refs.includes(following.action.action_ref) && actorStepIsBound(scene,h,o,following)
+        ? selectedTest : undefined;
+      const offer=[continued,planned,directed,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
@@ -2405,15 +2426,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
     },
     before(p,index,packet,o) {
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
-      const destination=step.contact??step.to??(step.tile&&observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)
-        ?next(step.from,observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)!.axis):undefined);
-      const admitted=!!scene && !h.rejectedLossChoices?.includes(materialChoice(o,step.action))
-        && scene.active.ink===step.actor&&scene.active.cell===step.from
-        && (step.tile===undefined||!!destination&&tileKey(scene.tiles.get(destination))===step.tile)
-        && (!step.probeLanding||tileKey(scene.tiles.get(step.probeLanding.cell))===step.probeLanding.glyph
-          &&!scene.actors.some(actor=>actor.cell===step.probeLanding!.cell))
-        && (!step.loads||scene.tiles.get(step.to!)?.gate?.open!==false
-          && JSON.stringify(loadCells(scene))===JSON.stringify(step.loads.from));
+      const admitted=!!scene && actorStepIsBound(scene,h,o,step);
       const modelBound=!step.relay||!!scene&&relayAgreement(scene,h,step.relay.before)
         && step.relay.projected.every(cell=>scene.tiles.get(decodeCell(cell))?.preview
           || step.relay!.before.actors.includes(cell)||step.relay!.before.loads.includes(cell));
@@ -2537,8 +2550,11 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(step.select!==undefined){
         if(observed.ink===step.select && before.actors.every(part=>after.actors.some(end=>part.ink===end.ink&&part.cell===end.cell))){
           h.selections[observed.ink]=a.observation_ref;
-          if (h.shape.supportAccent !== undefined && p.offer.kind === 'test_observed_object_interaction' && p.offer.test) {
-            h.selectedObjectTrial = { observation: a.observation_ref, actor: observed.ink, test: p.offer.test, target: p.offer.target };
+          const following = p.offer.steps[1];
+          if (h.shape.supportAccent !== undefined && p.offer.kind === 'test_observed_object_interaction' && p.offer.test
+            && following?.actor === observed.ink && following.select === undefined) {
+            if (!actorStepIsBound(after,h,a,following)) h.guarded.push(selectionSetupKey(b,p.offer.test));
+            h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: [following], continuesSelection: true } };
           }
         }else h.guarded.push(JSON.stringify([actor.ink,actor.cell,'ACTION6',step.select]));
       }else if(p.offer.kind==='calibrate_actor_action'){
