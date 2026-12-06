@@ -2521,7 +2521,7 @@ function linkedAnimation(h: History, step: Step, before: Scene, after: Scene, fr
   return showObservedCells(h.shape, after, [...new Set([before.active.cell, after.active.cell, ...changed])], frames);
 }
 
-function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[], proposal: Proposal, index: number, h: History) {
+function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[], proposal: Proposal, index: number, h: History, nextLevel?: NativeRows) {
   const shape = h.shape, step = proposal.steps[index];
   if (!shape || !step) return undefined;
   const before = decode(first, shape, h);
@@ -2568,17 +2568,29 @@ function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[]
     const [column, row] = point(cell);
     return readTile(rows, x + column * pitch, y + row * pitch, pitch);
   };
+  const sameSize = (rows: NativeRows) => rows.length === first.length && rows.every((row, index) => row.length === first[index]!.length);
+  const samePixels = (left: readonly number[], right: readonly number[]) => left.every((ink, index) => ink === right[index]);
+  const distinctAnchors = nextLevel && sameSize(nextLevel) ? anchors.flatMap(([cell, tile]) => {
+    const nextPixels = pixelsAt(nextLevel, cell);
+    return samePixels(tile.pixels, nextPixels) ? [] : [{ cell, before: tile.pixels }];
+  }) : [];
   const footprintMatches = (rows: NativeRows) => positions.every((piece, index) => {
     const start = origins[index]!;
     if (motif(pixelsAt(rows, piece.cell), shape.mask, shape.floor)?.ink !== piece.ink) return false;
     return start === piece.cell || motif(pixelsAt(rows, start), shape.mask, shape.floor)?.ink !== piece.ink;
   });
   const proof = observedCompletionFrame(frames, bounds, rows => {
-    if (rows.length !== first.length || rows.some((row, index) => row.length !== first[index]!.length)) return false;
+    if (!sameSize(rows)) return false;
     const scene = decode(rows, shape, h);
     const tracked = scene && positions.every(piece => scene.actors.some(actor => actor.ink === piece.ink && actor.cell === piece.cell));
     if (!tracked && (!step.relay?.projected.length || !footprintMatches(rows))) return false;
-    return anchors.filter(([cell, tile]) => pixelsAt(rows, cell).every((ink, index) => ink === tile.pixels[index])).length >= anchors.length * 0.95;
+    const stable = anchors.filter(([cell, tile]) => samePixels(pixelsAt(rows, cell), tile.pixels)).length;
+    if (stable >= anchors.length * 0.95) return true;
+    // A reflected arrival can flash across the board. Compare only sites that
+    // distinguish the two levels before accepting such an animation image.
+    if (!step.relay?.projected.length || distinctAnchors.length < 6 || !footprintMatches(rows)) return false;
+    const stillOnOldBoard = distinctAnchors.filter(({ cell, before }) => samePixels(pixelsAt(rows, cell), before)).length;
+    return stillOnOldBoard > distinctAnchors.length / 2;
   });
   return proof ? { resolutionCompletion: proof, reviewEvidence: goals.length === 1
     ? 'The winning animation shows the controlled piece on the marked destination.'
@@ -2916,7 +2928,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
     record(b,a,action,first,second,p,index,frames) {
       const proof = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
         ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
-        ?? observeActorCompletion(first, frames ?? [], p, index, h) : undefined;
+        ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined) : undefined;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       let coverageOpening: ReturnType<typeof coverageOpeningFrame>;
