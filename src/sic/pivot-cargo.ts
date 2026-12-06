@@ -33,6 +33,7 @@ const identity = (s: Position) => [key(s.actor), s.held, s.delivered, ...s.cargo
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
 const cellPosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+const cellList = new Intl.ListFormat('en', { type: 'conjunction' });
 
 function cargoFootprint(points: readonly NativePoint[]) {
   const left = Math.min(...points.map(([x]) => x)), top = Math.min(...points.map(([, y]) => y));
@@ -40,8 +41,16 @@ function cargoFootprint(points: readonly NativePoint[]) {
 }
 
 function cargoCells(points: readonly NativePoint[]) {
-  const positions = points.slice(0, 3).map(cellPosition).join(' and ');
-  return points.length > 3 ? `${positions} and ${points.length - 3} more cells` : positions;
+  if (points.length > 1) {
+    const columns = points.map(([x]) => x + 1), rows = points.map(([, y]) => y + 1);
+    const left = Math.min(...columns), right = Math.max(...columns);
+    const top = Math.min(...rows), bottom = Math.max(...rows);
+    if (top === bottom && right - left + 1 === points.length) return `row ${top}, columns ${left}–${right}`;
+    if (left === right && bottom - top + 1 === points.length) return `column ${left}, rows ${top}–${bottom}`;
+  }
+  const positions = points.slice(0, 3).map(cellPosition);
+  if (points.length > 3) positions.push(`${points.length - 3} more ${points.length === 4 ? 'cell' : 'cells'}`);
+  return cellList.format(positions);
 }
 
 function explainCargoStep(local: Memory, move: Move, index: number) {
@@ -52,7 +61,7 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
   const destination = nextInteraction ? cellPosition(local.steps[interactionIndex - 1]!.next.actor) : null;
   const subject = move.subject >= 0 ? move.subject : nextInteraction?.subject ?? -1;
   const placement = subject >= 0 ? local.steps.find((step, i) => i >= index && step.intent === 'drop' && step.subject === subject)?.next.cargo[subject] : undefined;
-  const deliveredAt = placement ? ` The route projects a placement on the receiving cells at ${cargoCells(placement)}.` : '';
+  const deliveredAt = placement ? ` The planned placement is at ${cargoCells(placement)}.` : '';
   const tileCount = move.subject >= 0 ? move.next.cargo[move.subject]!.length : 0;
   const tiles = tileCount === 1 ? 'the tile' : `the ${tileCount} tiles`;
   switch (move.intent) {
@@ -63,7 +72,7 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
       const fits = placement && cargoFootprint(placement) === cargoFootprint(rotated)
         && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!);
       return { why: `A turn from ${cellPosition(at.actor)} projects the held tiles into free cells at ${cargoCells(rotated)}.${fits
-        ? ' This is the orientation needed at the projected receiving cells.' : ''}${deliveredAt}`,
+        ? ' This orientation fits the receiving cells later in the plan.' : ''}${deliveredAt}`,
         expected: `The carrier should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.` };
     }
     case 'drop': return { why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
@@ -458,8 +467,9 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
       const { landings, floorSamples } = known ? cargoLandings(rows, local, remaining) : { landings: [], floorSamples: [] };
       const series = landings.length > 1 ? local.steps.slice(0, landings.length) : [move];
       const actions = series.length > 1 ? series.map(step => ({ action_ref: step.input, data: {} })) : [action];
-      const situation = { move: 'Translate the carrier and verify the position of every attached tile', attach: 'Test attaching the adjacent cargo',
-        turn: 'Test rotating the cargo without crossing occupied cells', drop: 'Release the cargo onto its compatible pads' }[move.intent];
+      const situation = { move: move.subject >= 0 ? 'Move the controlled piece and check where the attached tiles go' : 'Move the controlled piece toward the next interaction',
+        attach: 'Check whether the nearby tiles attach',
+        turn: 'Turn the attached tiles through free cells', drop: 'Release the tiles onto matching cells' }[move.intent];
       const subject = move.subject >= 0 ? move.subject : local.steps.find(m => m.subject >= 0)?.subject ?? -1;
       const { layout } = local;
       const tile = (p: string) => tileBox(layout, p.split(',').map(Number) as [number, number]);
