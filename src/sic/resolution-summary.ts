@@ -206,6 +206,8 @@ function boardObservation(receipt: DirectionalReturn): string | undefined {
   return undefined;
 }
 
+const gameOverObservation = 'The game reported game over after this action.';
+
 function explainResult(receipt: DirectionalReturn, won: boolean): string {
   const opening = receipt.contactDiscoveries?.findings[0]?.observation;
   const check = receipt.nativeCheck, reason = check?.reason;
@@ -216,6 +218,7 @@ function explainResult(receipt: DirectionalReturn, won: boolean): string {
     measured || receipt.completionEvidence ? 'The game recorded another completed level.'
       : `The game recorded another completed level after this action.${immediateNext} The exact winning condition is still open.`,
   ].filter(Boolean).join(' ');
+  if (receipt.gameOver) return [measured, gameOverObservation].filter(Boolean).join(' ');
   if (measured) return measured;
   if (receipt.restart) return 'The command returned the board to an earlier arrangement.';
   if (reason === 'official_boundary') return 'The game returned a level or state boundary.';
@@ -257,7 +260,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const roleReuse = trial?.pressure?.kind === 'select' && trial.label.startsWith('Hold');
   const response = describePublicResponse(receipt.publicResponse);
   const grade = Math.max(20, won ? 110 : 0, opening ? 100 : 0, pressure?.result ? 104 : 0, roleReuse ? 98 : 0,
-    result === 'reserved_support_formed' || result === 'reserved_access_reached' || result === sicObservedUnplannedMaterialLoss ? 106 : 0,
+    receipt.gameOver || result === 'reserved_support_formed' || result === 'reserved_access_reached' || result === sicObservedUnplannedMaterialLoss ? 106 : 0,
     access?.phase === 'reserve' ? 100 : 0,
     evidence?.revision ? 100 : 0, response ? 94 : 0,
     milestonePriorities[result ?? ''] ?? 0,
@@ -272,7 +275,8 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const transientPatch = transient?.changes.samples[0];
   const crop = decision?.sprites.find(sprite => sprite.after) ?? receipt.changes?.samples[0];
   const completion = receipt.completionEvidence;
-  const measured = [pressure?.result, check?.observed ?? opening?.observation ?? checkResult, completion?.observation, response]
+  const measured = [pressure?.result, check?.observed ?? opening?.observation ?? checkResult, completion?.observation, response,
+    receipt.gameOver ? gameOverObservation : undefined]
     .filter((value): value is string => !!value);
   const proof = completion ? { label: 'Completion animation', beforeLabel: 'Board before the winning action',
     afterLabel: 'Animation frame ' + completion.animationFrame + ' before the score changed',

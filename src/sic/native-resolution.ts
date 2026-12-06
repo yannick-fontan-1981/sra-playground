@@ -356,7 +356,7 @@ export function readRecordedResolutionReturns(agent: {
     const item = record(value);
     const action = natural(item?.action);
     const before = position(item?.before), after = position(item?.after);
-    const effect = label(item?.effect)?.trim();
+    const effect = typeof item?.effect === 'string' ? item.effect.trim() : '';
     if (!action || action > agent.sequence || action <= agent.sequence - count || !before || !after
       || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
     const completion = readBoardWitness(item?.completion), rawAnimation = readBoardWitness(item?.animation);

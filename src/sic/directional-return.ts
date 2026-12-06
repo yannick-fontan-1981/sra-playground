@@ -24,6 +24,7 @@ export interface DirectionalReturn {
   readonly nativeCheck?: NonNullable<NativeResolution['outcome']>;
   readonly restart?: RestartWitness;
   readonly routeBoard?: NativeRows;
+  readonly gameOver?: true;
   readonly rotation?: { readonly tile: NativeRows; readonly before: NativeRows; readonly after: NativeRows };
   readonly animation?: readonly { readonly index: number; readonly rows: NativeRows }[];
   readonly publicResponse?: {
@@ -143,8 +144,8 @@ function stationaryIn(command: number, before: NativeRows, after: NativeRows, re
 }
 
 type PublicSignals = {
-  readonly before: { readonly availableActionIds: readonly number[] };
-  readonly after: { readonly availableActionIds: readonly number[]; readonly frames: readonly NativeRows[] };
+  readonly before: { readonly availableActionIds: readonly number[]; readonly state?: string };
+  readonly after: { readonly availableActionIds: readonly number[]; readonly frames: readonly NativeRows[]; readonly state?: string };
 };
 
 function transientOnStillBoard(before: NativeRows, frames: readonly NativeRows[]) {
@@ -158,14 +159,17 @@ function transientOnStillBoard(before: NativeRows, frames: readonly NativeRows[]
 
 /** Exact matching is deliberately conservative. Unmatched changes remain visible. */
 export function observeDirectionalReturn(
-  scope: Omit<DirectionalReturn, 'changes' | 'translation' | 'stationary' | 'publicResponse'>,
+  scope: Omit<DirectionalReturn, 'changes' | 'translation' | 'stationary' | 'publicResponse' | 'gameOver'>,
   before: NativeRows, after: NativeRows, boundary: boolean,
   previous?: DirectionalReturn, signals?: PublicSignals,
 ): DirectionalReturn {
   const width = before[0]?.length;
   const comparable = width && before.length === after.length
     && before.every(row => row.length === width) && after.every(row => row.length === width);
-  if (boundary || !comparable) return { ...scope, changes: null, translation: null, stationary: null };
+  if (boundary || !comparable) {
+    const gameOver = boundary && signals?.after.state === 'GAME_OVER' && signals.before.state !== 'GAME_OVER';
+    return { ...scope, changes: null, translation: null, stationary: null, ...(gameOver ? { gameOver: true as const } : {}) };
+  }
   const measured = measureChangedRegions(before, after);
   const translation = translationIn(scope.command, before, after, measured.regions);
   const stationary = !translation && axes[scope.command] && previous?.sessionId === scope.sessionId && previous.sequence + 1 === scope.sequence
