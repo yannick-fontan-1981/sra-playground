@@ -181,23 +181,25 @@ function explainExposureStep(board: ExposureBoard, route: ReturnType<typeof expo
   const action = operation >= 5 ? `Turn the beam ${heading}` : operation === 4 ? 'Keep the beam pointed in its current direction'
     : `Move the cursor toward ${destination}`;
   const nextMatchIndex = route.findIndex(({ summary }, i) => i > index && summary.newMatches.length > 0);
-  const nextMatch = route[nextMatchIndex]?.summary.newMatches[0];
+  const nextMatches = route[nextMatchIndex]?.summary.newMatches;
   const delay = nextMatchIndex - index;
-  const milestone = nextMatch ? `The model projects the next receiver match at ${exposureSites(board, [nextMatch])} ${delay === 1 ? 'on the next command' : `in ${delay} more commands`}.` : '';
+  const milestone = nextMatches?.length ? `The next projected ${nextMatches.length === 1 ? 'match is' : 'matches are'} at ${exposureSites(board, nextMatches)} ${delay === 1 ? 'on the next command' : `in ${delay} more commands`}.` : '';
   const restoresAll = route.at(-1)!.summary.filled === board.goals.length;
   const purpose = filled === board.goals.length ? 'Complete the remaining receiver matches'
-    : lostMatches.length ? 'Temporarily free a receiver to continue the route'
+    : lostMatches.length ? 'Give up a receiver match to continue the route'
       : newMatches.length ? 'Match a receiver in position and color'
-        : nextMatch ? 'Set up the next receiver match' : action;
-  const movement = moved.length === 0 ? '' : moved.length <= 2
-    ? `The model projects new occupancy at ${exposureSites(board, moved)}.`
+        : milestone ? 'Set up the next receiver match' : action;
+  const movement = moved.length === 0 ? '' : moved.length === 1
+    ? `The model projects a piece reaching ${exposureSites(board, moved)}.`
+    : moved.length === 2 ? `The model projects pieces reaching ${exposureSites(board, moved)}.`
     : `The model projects pieces occupying ${moved.length} new squares.`;
   const colors = recolored.length === 0 ? '' : recolored.length <= 2
     ? `The model changes the piece color at ${exposureSites(board, recolored)}.`
     : `The model projects a color change in ${recolored.length} occupied squares.`;
-  const progress = lostMatches.length ? `This step frees the receiver at ${exposureSites(board, lostMatches.slice(0, 1))}.${restoresAll
+  const progress = lostMatches.length ? `This step gives up the ${lostMatches.length === 1 ? 'match' : 'matches'} at ${exposureSites(board, lostMatches)}.${restoresAll
     ? ' The forecast route restores a piece of the required color to every receiver by its end.' : ''}`
-    : newMatches.length ? `The model projects a piece of the required color in the receiver at ${exposureSites(board, newMatches.slice(0, 1))}.`
+    : newMatches.length ? `The model projects a match in position and color at ${exposureSites(board, newMatches)}.`
+      : milestone ? (restoresAll ? `This route is projected to match all ${board.goals.length} receivers in position and color.` : '')
       : movement || colors || `${action} while preserving the current piece arrangement.`;
   const why = [progress, milestone].filter(Boolean).join(' ');
   const cursor = movingCursor ? `The cursor should reach ${destination}.` : 'The cursor should stay in place.';
@@ -214,8 +216,8 @@ function describeExposureReturn(board: ExposureBoard, before: ExposureState, aft
     : moved.length === 2 ? ` Pieces occupy ${exposureSites(board, moved)}.` : ` Pieces occupy ${moved.length} new squares.`;
   const colors = recolored.length === 0 ? '' : recolored.length <= 2
     ? ` The visible color changed at ${exposureSites(board, recolored)}.` : ` The visible color changed in ${recolored.length} occupied squares.`;
-  const newMatch = newMatches.length ? ` There is a new match at ${exposureSites(board, newMatches.slice(0, 1))}.` : '';
-  const lostMatch = lostMatches.length ? ` The receiver at ${exposureSites(board, lostMatches.slice(0, 1))} lost its match.` : '';
+  const newMatch = newMatches.length ? ` New ${newMatches.length === 1 ? 'match' : 'matches'} at ${exposureSites(board, newMatches)}.` : '';
+  const lostMatch = lostMatches.length ? ` The ${lostMatches.length === 1 ? 'receiver' : 'receivers'} at ${exposureSites(board, lostMatches)} lost ${lostMatches.length === 1 ? 'its match' : 'their matches'}.` : '';
   return `${cursor}${facing}${movement}${colors}${newMatch}${lostMatch} ${filled} of the ${board.goals.length} receivers match in position and color.`;
 }
 
