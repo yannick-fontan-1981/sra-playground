@@ -1437,8 +1437,10 @@ function renderContactDecision(panel: HTMLElement, returns: readonly Directional
   others.append(otherTitle, list);
   const result = document.createElement('p');
   result.textContent = explorationOutcome(latest?.nativeCheck?.reason) ?? 'The trial recorded a response.';
+  const preview = shown?.alignment?.preview;
   section.append(title, objective, completed ? result : question,
-    ...(board && !completed ? [renderFrames([['Trial target', cropReturn(board.frame, choice.target, 1)]], palette)] : []),
+    ...(board && !completed ? [renderFrames([['Trial target', cropReturn(board.frame, choice.target, 1)],
+      ...(preview ? [['Visible landing outline', cropReturn(board.frame, preview, 1)] as const] : [])], palette)] : []),
     path, journey, ...(board ? [renderProjectedRoute(board.frame, palette, shown?.start ?? source.contactDiscoveries.currentActor, choice.steps, progress)] : []),
     why, contactEvidenceLink(panel, source, `View ${commands[source.command]} return and animation`), ...(!shown && alternatives.length ? [others] : []));
 }
