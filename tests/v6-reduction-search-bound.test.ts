@@ -34,6 +34,22 @@ for (const item of reference.mechanics) test(`bounded source mechanics retain th
   assert.deepEqual(cooperative, result, 'cooperation preserves the entire deterministic search result');
 });
 
+test('the route comparison retains starts admitted by the search without changing its result', async () => {
+  const layout: ReductionScene = {
+    floor: new Set(['0,0', '1,0', '2,0']), pegs: new Set(['0,0', '1,0']),
+    carriers: [[0, 1]], rails: new Set(['0,1', '1,1']), edges: new Set(['0,1>1,1']),
+  };
+  const current = reductionState(layout);
+  const baseline = boundedReductionRoute(current, layout, 2, bounds);
+  const { comparison, ...result } = await boundedReductionRouteCooperative(current, layout, 2, bounds, false, undefined, true);
+  assert.deepEqual(result, baseline);
+  assert.deepEqual(result.path, [['jump', [0, 0], [2, 0]]]);
+  assert.deepEqual(comparison, {
+    commandCost: 2, ordering: 'command_cost', firstOperationCount: 2,
+    firstOperations: [['jump', [0, 0], [2, 0]], ['move', [1, 0]]],
+  });
+});
+
 for (const item of reference.geometry) test(`bounded source public geometry retains the independent Python route: ${item.name}`, () => {
   const model = reductionLayout(item.observation, item.rows); assert.deepEqual(model, item.model);
   if (!model) return;
