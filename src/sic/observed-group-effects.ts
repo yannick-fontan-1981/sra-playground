@@ -1,7 +1,8 @@
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { solidRegionValue } from './observed-click-regions.ts';
+import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { regionChanged, solidRegionValue } from './observed-click-regions.ts';
 import { observeRepeatedCells } from './observed-repeated-cells.ts';
 
 export type VisibleScope = {
@@ -107,4 +108,34 @@ export function measureGroupResponse(before: NativeRows, frames: readonly Native
   if (!responses.every(({ changed }) => changed.every(index => observed.has(index)))) return null;
   reportFrame?.(first.index);
   return { tested, reachesEverySite: false };
+}
+
+export function describeUnresolvedScopeReturn(before: NativeRows, frames: readonly NativeRows[], boxes: readonly NativeBox[]) {
+  const width = before[0]?.length, height = before.length;
+  if (!width || !frames.length) return { observation: 'The board images needed for this comparison are unavailable.' };
+  const board: NativeBox = [0, 0, width - 1, height - 1];
+  let changedView = false, outsideIndex: number | undefined;
+  let strongest: { index: number; sites: NativeBox[] } | undefined;
+  for (const [index, frame] of frames.entries()) {
+    if (frame.length !== height || frame.some(row => row.length !== width)) {
+      changedView = true;
+      continue;
+    }
+    const sites = boxes.filter(box => regionChanged(before, frame, box));
+    if (sites.length > (strongest?.sites.length ?? 0)) strongest = { index, sites };
+    if (!sites.length && outsideIndex === undefined && regionChanged(before, frame, board)) outsideIndex = index;
+  }
+  if (strongest) return {
+    observation: `At most ${strongest.sites.length} of the ${boxes.length} tracked sites change in a returned image. The images leave the order and scope of the reaction unresolved.`,
+    frameIndex: strongest.index, sites: strongest.sites,
+  };
+  if (changedView) return { observation: 'The size of the visible board changes, leaving the earlier sites without a reliable match.' };
+  if (outsideIndex !== undefined) {
+    const outside = measureChangedRegions(before, frames[outsideIndex]!).regions[0]?.box;
+    return {
+      observation: 'Pixels changed outside the tracked sites. The tracked sites kept their appearance throughout the return.',
+      frameIndex: outsideIndex, outside,
+    };
+  }
+  return { observation: 'The returned images have the same pixels as the board before the click.' };
 }
