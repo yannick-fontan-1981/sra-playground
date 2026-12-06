@@ -2478,12 +2478,13 @@ function nativeLabel(value: string): string {
 function renderResolutionSummary(panel: HTMLElement, levels: readonly ResolutionLevel[],
   reviews: NonNullable<ShadowView['victoryReviews']>, palette: readonly string[]): void {
   const host = panel.querySelector<HTMLElement>('#sic-summary-pane')!;
+  const summary = host.querySelector<HTMLElement>('[data-sic-summary-content]')!;
   const selected = host.dataset.reviewLevel;
   const expanded = new Map([...host.querySelectorAll<HTMLDetailsElement>('details[data-sic-phase]')]
     .map(item => [item.dataset.sicPhase, item.open]));
-  host.replaceChildren();
+  summary.replaceChildren();
   if (!levels.length) {
-    host.append(paragraph('Play a command in SRA Agent mode to start the resolution summary.'));
+    summary.append(paragraph('Play a command in SRA Agent mode to start the resolution summary.'));
     return;
   }
   const select = document.createElement('select'), label = document.createElement('label'), content = document.createElement('div');
@@ -2508,7 +2509,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   const controls = document.createElement('div');
   controls.className = 'sic-resolution-controls';
   controls.append(label, viewLabel);
-  host.append(controls, content);
+  summary.append(controls, content);
   const pageSize = 40;
   const openAction = (number: number, levelNumber: number) => {
     const target = levels.find(entry => entry.level === levelNumber);
