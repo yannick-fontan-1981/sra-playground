@@ -503,12 +503,13 @@ test('SIC probes repeated interior markers while requiring independent visible a
       const afterRows = rows.map(row => [...row]);
       const [x, y] = command.data.x === 2 && command.data.y === 2 ? [4, 2] : [2, 2];
       afterRows[y]![x] = 9;
+      afterRows[0]![0] = 8;
       const after = await measureNativeObservation({
         frame_rows: afterRows, frame_hash: 'repeated mark return', level: 1, levels_completed: 0,
         available_action_refs: ['ACTION6'], state: 'NOT_FINISHED',
       }, 2);
       const result = await family.record(observation, after, command, rows, afterRows, proposed, 0, [afterRows]);
-      assert.match(result.reviewEvidence ?? '', /kept its appearance.*1 of the 7 other matching marks/);
+      assert.match(result.reviewEvidence ?? '', /kept its appearance.*1 of the 7 other matching marks.*changed outside these positions/);
     }
   }
 });
@@ -546,7 +547,7 @@ test('stationary clicks and a stationary non-point command give a smaller repeat
     available_action_refs: ['ACTION5', 'ACTION6'], state: 'NOT_FINISHED',
   }, 7);
   const result = await family.record(before, returned, trial.actions[0]!, rows, afterRows, trial, 0, [afterRows]);
-  assert.match(result.reviewEvidence ?? '', /kept its appearance.*4 other same-sized shapes looked the same.*Other parts of the settled board changed/);
+  assert.match(result.reviewEvidence ?? '', /kept its appearance.*4 other same-sized shapes looked the same.*changed outside these positions/);
 });
 
 test('motion measurement reports unique component translations and rejects ambiguous destination masks', () => {

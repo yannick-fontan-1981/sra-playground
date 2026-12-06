@@ -666,8 +666,10 @@ function observeRepeatedClick(probe: NonNullable<Proposal['repeatedProbe']>, bef
   const comparison = changed.length
     ? `${changed.length} of the ${sites.length} other ${peers} showed a change at their original positions, including ${examples}.`
     : `The ${sites.length} other ${peers} looked the same at their original positions.`;
-  const boardDiffers = !clickedChanged && changed.length === 0 && before.some((row, j) => row.some((ink, i) => ink !== after[j]![i]));
-  return `${clicked} ${comparison}${boardDiffers ? ' Other parts of the settled board changed.' : ''}`;
+  const compared = [probe.target, ...sites];
+  const outsideChanged = before.some((row, y) => row.some((ink, x) => ink !== after[y]![x]
+    && !compared.some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b)));
+  return `${clicked} ${comparison}${outsideChanged ? ' The settled board changed outside these positions.' : ''}`;
 }
 
 function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[], includeRepeated: boolean) {
