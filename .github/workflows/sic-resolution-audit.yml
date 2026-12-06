@@ -2,7 +2,7 @@ name: SIC Resolution Summary audit
 on:
   workflow_dispatch:
   push:
-    branches: [codex/sic-resolution-verification-cumulative]
+    branches: [codex/sic-audit-coverage-explanation]
 permissions:
   contents: read
 concurrency:
@@ -22,7 +22,7 @@ jobs:
           node-version: 24
       - id: inventory
         run: |
-          git fetch origin 5a0eab92d3c5f3a6ec9703fff885412fa8815d23
+          git fetch origin e441fb0798c7692f2c3ecad174d8961fbc869904
           mkdir audit
           matrix="$(node scripts/sic-resolution-audit-manifest.mjs audit/manifest.json)"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
