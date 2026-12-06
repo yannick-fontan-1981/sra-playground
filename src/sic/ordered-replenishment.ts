@@ -36,15 +36,48 @@ const hypotheses = {
 };
 type Encounter = { room: number; phase: string; quota: number | null; queue: number[]; enemy: number[] };
 type Step = { action: { action_ref: string; data?: { x: number; y: number } }; kind: 'assign' | 'engage';
-  projected_context: Encounter | null };
-type Plan = { steps: Step[]; cost: number; survivors: number };
+  type: number | null; expected_context: Encounter; projected_context: Encounter | null };
+type Duel = { duel_cursor: number; left_head_ref: string; right_head_ref: string; outcome: 'LEFT' | 'RIGHT' | 'BOTH' | 'STOP';
+  consumed_occurrence_refs: string[] };
+type Plan = { steps: Step[]; cost: number; survivors: number; trace: Duel[] };
+type Button = { point: NativePoint; type: number; value: number };
+type Lineup = { controlled: ReadonlyMap<number, string>; opposing: ReadonlyMap<number, string> };
 type State = { epoch: number; order: NativeBox[] | null; count: number; stopped: boolean; evidence: string[]; interactionRef?: string };
 type Proposal = NativeProposal & { order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean;
-  finalEncounter?: { room: number; survivors: number } };
+  finalEncounter?: { room: number; survivors: number; types?: number[]; order?: string } };
 const empty = (epoch = 0): State => ({ epoch, order: null, count: 0, stopped: false, evidence: [] });
 const matches = (a: Encounter, b: Encounter | null) => b !== null && a.room === b.room && a.phase === b.phase
   && a.quota === b.quota && JSON.stringify(a.queue) === JSON.stringify(b.queue) && JSON.stringify(a.enemy) === JSON.stringify(b.enemy);
 const pieces = (count: number) => `${count} ${count === 1 ? 'piece' : 'pieces'}`;
+
+function lineupColors(buttons: readonly Button[], pairs: readonly number[][], palette: readonly string[]): Lineup {
+  const controlled = new Map(buttons.map(button => [button.type, colorName(button.value, palette)]));
+  const opposing = new Map<number, string>();
+  for (const button of buttons) {
+    const ink = pairs[button.type]?.find(value => value !== button.value);
+    if (ink !== undefined) opposing.set(button.type, colorName(ink, palette));
+  }
+  return { controlled, opposing };
+}
+
+function orderedColors(queue: readonly number[], colors: ReadonlyMap<number, string>) {
+  return queue.map(type => colors.get(type) ?? 'unidentified color').join(' → ');
+}
+
+function nextEncounterDuel(plan: Plan, colors: Lineup, recruitIndex?: number) {
+  const encounter = plan.steps.find(step => step.kind === 'engage')?.expected_context;
+  if (!encounter || !plan.trace.length) return '';
+  const next = plan.trace.findIndex((duel, index) => index > 0 && duel.duel_cursor === 0);
+  const duels = next < 0 ? plan.trace : plan.trace.slice(0, next);
+  const duel = recruitIndex === undefined ? duels[0] : duels.find(row => row.left_head_ref === `ally:${recruitIndex}`);
+  if (!duel) return ' The projection keeps the reinforcement in the queue after the next encounter.';
+  const left = colors.controlled.get(encounter.queue[Number(duel.left_head_ref.split(':')[1])]!);
+  const right = colors.opposing.get(encounter.enemy[Number(duel.right_head_ref.split(':')[1])]!);
+  if (!left || !right || duel.outcome === 'STOP') return '';
+  const effect = duel.outcome === 'LEFT' ? `the ${left} piece to survive`
+    : duel.outcome === 'RIGHT' ? `the ${right} opposing piece to survive` : 'both pieces to be removed';
+  return ` When ${left} faces ${right} at the front, the model expects ${effect}.`;
+}
 
 export function createSicOrderedReplenishment(family = orderedReplenishmentId, transferObservedEncounter = false): NativeFamily<Proposal> {
   const learns = family === learnOrderedReplenishmentId;
@@ -105,20 +138,50 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const id = `ordered-replenishment:${need.id}`, actions = [command];
       const binding = point ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
       const current = orderedRecruitmentSummary(scene) as Encounter;
-      const finalEncounter = engage && !move.projected_context ? { room: current.room, survivors: best.survivors } : undefined;
-      const buttons = scene.buttons as { point: NativePoint; value: number }[];
+      const buttons = scene.buttons as Button[];
       const selectedColor = point ? buttons.find(button => button.point[0] === point[0] && button.point[1] === point[1])?.value : undefined;
       const selectedPiece = selectedColor === undefined ? 'this piece' : `the ${colorName(selectedColor, observation.palette ?? [])} piece`;
+      const colors = lineupColors(buttons, scene.legend.pairs, observation.palette ?? []);
+      let finalEncounter: Proposal['finalEncounter'];
+      if (engage && !move.projected_context) {
+        const removed = new Set(best.trace.flatMap(duel => duel.consumed_occurrence_refs));
+        const survivors = current.queue.filter((_, index) => !removed.has(`ally:${index}`));
+        finalEncounter = { room: current.room, survivors: best.survivors, ...(survivors.length === best.survivors
+          ? { types: survivors, order: orderedColors(survivors, colors.controlled) } : {}) };
+      }
       const agreement = offers.length > 1 ? ` All ${offers.length} tied plans start with this command.` : '';
+      const forecast = move.projected_context;
+      const order = forecast ? orderedColors(forecast.queue, colors.controlled) : '';
+      const allowance = forecast?.quota !== null && forecast?.quota !== undefined
+        ? ` The reinforcement allowance should be ${forecast.quota}.` : '';
+      const followingRecruits = [...new Set(offers.flatMap(plan => {
+        const next = plan.steps[1];
+        return next?.kind === 'assign' && next.type !== null ? [next.type] : [];
+      }))];
+      const nextChoice = followingRecruits.length > 1
+        ? ` The equally ranked routes then split between ${followingRecruits.map(type => colors.controlled.get(type)).join(' or ')} as the next reinforcement. Each projects ${pieces(best.survivors)} surviving the last encounter.`
+        : '';
+      const alternative = engage ? undefined : plans.find(plan => plan.steps[0]?.kind === 'assign' && plan.steps[0].type !== move.type);
+      const alternativeType = alternative?.steps[0]?.type;
+      const alternativeColor = alternativeType != null ? colors.controlled.get(alternativeType) : undefined;
+      const recruitmentReason = alternative && alternativeColor
+        ? `The plan starting with ${selectedPiece} takes ${best.cost} commands and projects ${pieces(best.survivors)} left at the end. The best plan starting with ${alternativeColor} takes ${alternative.cost} commands and leaves ${pieces(alternative.survivors)}. SIC ranks shorter routes first, then longer surviving queues.`
+        : buttons.length > 1 && !alternative
+          ? `Under the current model and command budget, ${selectedPiece} is the only recruitment choice with a route through all the visible encounters.`
+          : `The measured allowance permits ${selectedPiece}. The projected route takes ${best.cost} commands and leaves ${pieces(best.survivors)} at the end.`;
       const resolutionExplanation = engage ? {
         why: `The queues have ${pieces(current.queue.length)} on the controlled side and ${pieces(current.enemy.length)} opposite. ${finalEncounter
           ? `This is the last visible encounter. The measured ordering and legend predict ${pieces(best.survivors)} left on the controlled side.`
-          : `The conditional route keeps ${pieces(move.projected_context!.queue.length)} for the next stage.`}${agreement}`,
-        expected: finalEncounter ? 'Check whether the opposing queue clears and which pieces remain before the game advances.'
-          : 'Compare the surviving order and the reinforcement allowance for the next stage.',
+          : `The conditional route keeps ${pieces(forecast!.queue.length)} for the next stage.`}${nextEncounterDuel(best, colors)}${agreement}${nextChoice}`,
+        expected: finalEncounter ? finalEncounter.order
+          ? `Check that the opposing queue clears and the controlled survivors read ${finalEncounter.order} from front to back.`
+          : 'Check whether the opposing queue clears and which pieces remain before the game advances.'
+          : `Check that the surviving queue reads ${order} from front to back.${allowance}`,
       } : {
-        why: `The allowance permits another piece. In the shortest viable plans, adding ${selectedPiece} at the end prepares the later encounters.${agreement}`,
-        expected: 'Check that the selected piece joins the end of the queue and the allowance decreases by one.',
+        why: `${recruitmentReason}${nextEncounterDuel(best, colors, current.queue.length)}${agreement}${nextChoice}`,
+        expected: `Check that ${selectedPiece} joins the back of the queue, giving ${order} from front to back.${allowance}${forecast?.phase === 'COMBAT'
+          ? ` The next encounter should show ${orderedColors(forecast.enemy, colors.opposing)} opposite.` : ''}`,
+        ...(local.evidence.length ? { primaryEvidence: local.evidence.at(-1) } : {}),
       };
       return { status: 'proposed', kind: family, actions, order: scene.order, prediction: move.projected_context, needId: need.id, local,
         ...(finalEncounter ? { finalEncounter } : {}),
@@ -152,27 +215,45 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
           refs: [...proposal.local.evidence.slice(-4), before.observation_ref, after.observation_ref] };
       }
       if (after.levels_completed > before.levels_completed && proposal.finalEncounter) {
-        const { room, survivors } = proposal.finalEncounter;
+        const { room, survivors, types, order } = proposal.finalEncounter;
         const visible = new Set(publicCompletionFrames(before, after, second, frames ?? []));
+        let winningLine: readonly { type: number; value: number }[] = [];
         const witness = observedCompletionFrame(frames ?? [], proposal.order[room]!, frame => {
           if (!visible.has(frame)) return false;
           const measured = measureOrderedRecruitment(frame, proposal.order);
           const result = measured?.rooms[room];
-          return !!result && measured.current === room && result.right.length === 0 && result.left.length === survivors;
+          if (!result || measured.current !== room || result.right.length !== 0 || result.left.length !== survivors) return false;
+          winningLine = result.left;
+          return true;
         });
-        if (witness) return { events: [], resolutionCompletion: witness,
-          reviewEvidence: `The winning animation shows the opposing queue empty and ${pieces(survivors)} left on the controlled side, as projected.` };
+        if (witness) {
+          const palette = before.palette ?? after.palette ?? [];
+          const colors = winningLine.map(piece => colorName(piece.value, palette)).join(' → ');
+          const projected = types && winningLine.every((piece, i) => piece.type === types[i]);
+          return { events: [], resolutionCompletion: witness,
+            reviewEvidence: `The winning animation shows the opposing queue empty. The controlled survivors read ${colors} from front to back.${projected
+              ? ' This matches the projected order.' : order ? ` The projection expected ${order}.` : ' The surviving count matches the projection.'}` };
+        }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const scene = measureOrderedRecruitment(second, proposal.order), local = proposal.local;
-      const matched = !!scene && matches(orderedRecruitmentSummary(scene) as Encounter, proposal.prediction);
+      const actual = scene ? orderedRecruitmentSummary(scene) as Encounter : null;
+      const matched = !!actual && matches(actual, proposal.prediction);
       state = { ...local, order: proposal.order, count: local.count + 1, stopped: !matched,
         ...(proposal.engage && matched ? { interactionRef: after.observation_ref } : {}),
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
-      const reviewEvidence = matched ? command.action_ref === 'ACTION6'
-        ? 'The piece joined the queue and the allowance changed as projected.'
-        : `The next stage began with ${pieces(proposal.prediction!.queue.length)} in the projected order.`
-        : 'The returned order or allowance differed from the forecast. The current plan stops.';
+      const palette = after.palette ?? before.palette ?? [];
+      const observed = (side: 'left' | 'right') => (scene?.rooms[scene.current]?.[side] as { value: number }[] | undefined)
+        ?.map(piece => colorName(piece.value, palette)).join(' → ');
+      const order = observed('left');
+      const opposing = observed('right');
+      const allowance = actual?.quota != null ? ` The board shows ${actual.quota} ${actual.quota === 1 ? 'reinforcement' : 'reinforcements'} available.` : '';
+      const next = opposing ? ` The opposing queue reads ${opposing} from front to back.` : '';
+      const reviewEvidence = matched && order ? command.action_ref === 'ACTION6'
+        ? `The selected piece joined the back. The controlled queue now reads ${order} from front to back.${allowance}${next}`
+        : `The next stage began with ${order} from front to back.${allowance}${next}`
+        : order && actual ? `The returned encounter is ${actual.room + 1}, with ${order} in the controlled queue.${allowance}${next} The forecast differs from this arrangement, so SIC ends this plan.`
+          : 'The returned board leaves the forecast order unverified. SIC ends this plan to measure the new arrangement.';
       return { events: [], reviewEvidence };
     },
     state: () => ({ ...state, ...(scored ? { scored } : {}) }),
