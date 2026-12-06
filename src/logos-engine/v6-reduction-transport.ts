@@ -44,12 +44,19 @@ export interface ReductionSearchCounters {
   readonly expandedStates: number;
   readonly generatedTransitions: number;
 }
+export interface ReductionRouteComparison {
+  readonly firstOperations: readonly ReductionOperation[];
+  readonly firstOperationCount: number;
+  readonly commandCost: number;
+  readonly ordering: 'command_cost' | 'pair_alignment';
+}
 export interface ReductionSearchResult {
   readonly status: 'found' | 'exhausted' | 'resource_bound';
   readonly path: ReductionOperation[] | null;
   readonly bound: 'maximum_states' | 'maximum_frontier' | 'deadline' | null;
   readonly bounds: ReductionSearchBounds;
   readonly counters: ReductionSearchCounters;
+  readonly comparison?: ReductionRouteComparison;
   readonly blockedInsertion: {
     readonly newState: boolean; readonly requiredStates: number; readonly requiredFrontierEntries: number; readonly cost: number;
   } | null;
@@ -346,18 +353,23 @@ function pairReachDistance(scene: ReductionScene) {
 }
 
 function* boundedReductionSearch(current: ReductionState, scene: ReductionScene, limit: number,
-  inputBounds: ReductionSearchBounds, goal: ReductionGoal, control?: () => 'deadline' | null): Generator<void, ReductionSearchResult> {
+  inputBounds: ReductionSearchBounds, goal: ReductionGoal, control?: () => 'deadline' | null,
+  recordComparison = false): Generator<void, ReductionSearchResult> {
   type Entry = { cost: number; rank: number; serial: number; state: ReductionState; key: string };
   const bounds = checkedReductionBounds(inputBounds), heap: Entry[] = [], costs = new Map<string, number>();
   const estimate = goal === 'join_pair' ? pairReachDistance(scene) : null;
   const parents = new Map<string, { previous: string; action: ReductionOperation }>();
+  const firstOperations: ReductionOperation[] = [];
+  let firstOperationCount = 0;
   let serial = 1, insertedEntries = 0, poppedEntries = 0, staleEntries = 0, expandedStates = 0;
   let generatedTransitions = 0, peakFrontierEntries = 0, work = 0;
   const finish = (status: ReductionSearchResult['status'], path: ReductionOperation[] | null,
-    bound: ReductionSearchResult['bound'] = null, blockedInsertion: ReductionSearchResult['blockedInsertion'] = null): ReductionSearchResult => ({
+    bound: ReductionSearchResult['bound'] = null, blockedInsertion: ReductionSearchResult['blockedInsertion'] = null,
+    comparison?: ReductionRouteComparison): ReductionSearchResult => ({
     status, path, bound, bounds, blockedInsertion,
     counters: { retainedStates: costs.size, frontierEntries: heap.length, peakFrontierEntries,
       insertedEntries, poppedEntries, staleEntries, expandedStates, generatedTransitions },
+    ...(comparison ? { comparison } : {}),
   });
   if (control?.() === 'deadline') return finish('resource_bound', null, 'deadline');
   const start = stateKey(current);
@@ -404,7 +416,9 @@ function* boundedReductionSearch(current: ReductionState, scene: ReductionScene,
     if (reached) {
       const path: ReductionOperation[] = []; let cursor = nodeKey;
       while (cursor !== start) { const parent = parents.get(cursor)!; path.push(parent.action); cursor = parent.previous; }
-      return finish('found', path.reverse());
+      return finish('found', path.reverse(), null, null, recordComparison && path.length ? {
+        firstOperations, firstOperationCount, commandCost: cost, ordering: estimate ? 'pair_alignment' : 'command_cost',
+      } : undefined);
     }
     if (cost >= limit) continue;
     expandedStates++;
@@ -419,6 +433,10 @@ function* boundedReductionSearch(current: ReductionState, scene: ReductionScene,
         if (blocked) return finish('resource_bound', null, blocked, { newState, requiredStates, requiredFrontierEntries, cost: value });
         costs.set(nextKey, value); parents.set(nextKey, { previous: nodeKey, action });
         push({ cost: value, rank: value + 8 * (estimate?.(following[0]) ?? 0), serial: serial++, state: following, key: nextKey });
+        if (recordComparison && nodeKey === start) {
+          firstOperationCount++;
+          if (firstOperations.length < 4) firstOperations.push(action);
+        }
       }
     }
   }
@@ -434,12 +452,12 @@ export function boundedReductionRoute(current: ReductionState, scene: ReductionS
 
 /** Cooperative scheduling changes neither insertion order nor physical action count. */
 export async function boundedReductionRouteCooperative(current: ReductionState, scene: ReductionScene, limit: number,
-  bounds: ReductionSearchBounds, goal: ReductionGoal = false, execution?: NativeExecution): Promise<ReductionSearchResult> {
+  bounds: ReductionSearchBounds, goal: ReductionGoal = false, execution?: NativeExecution, recordComparison = false): Promise<ReductionSearchResult> {
   const control = (): 'deadline' | null => {
     if (execution?.signal?.aborted) throw new DOMException('Reduction search aborted', 'AbortError');
     return execution?.deadlineMs !== undefined && (execution.now ?? performance.now.bind(performance))() >= execution.deadlineMs ? 'deadline' : null;
   };
-  const search = boundedReductionSearch(current, scene, limit, bounds, goal, control);
+  const search = boundedReductionSearch(current, scene, limit, bounds, goal, control, recordComparison);
   let result = search.next();
   while (!result.done) { if (execution) await execution.yieldControl(); result = search.next(); }
   return result.value;

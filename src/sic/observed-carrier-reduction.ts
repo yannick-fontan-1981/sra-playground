@@ -1,6 +1,6 @@
 import { boundedReductionRouteCooperative, mergeReductionScene, packReductionState, reductionLayout, reductionMoved, reductionScan,
   reductionState, reductionSuccessors, reductionVisibleCells, REDUCTION_VECTORS,
-  type ReductionModel, type ReductionOperation, type ReductionPoint, type ReductionScene,
+  type ReductionModel, type ReductionOperation, type ReductionPoint, type ReductionScene, type ReductionSearchResult,
 } from '../logos-engine/v6-reduction-transport.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -97,6 +97,32 @@ function describeFollowingJump(local: State, segment: Segment, landing: Reductio
   const middle = [(source[0] + destination[0]) / 2, (source[1] + destination[1]) / 2];
   return same(middle, support) ? ` Leaving the support in place also prepares the next jump from ${start} to ${end}.`
     : ` The next planned jump goes from ${start} to ${end}.`;
+}
+
+function describeRouteComparison(local: State, segment: Segment, comparison: NonNullable<ReductionSearchResult['comparison']>,
+  fullSearchStatus?: ReductionSearchResult['status']) {
+  const destination = segment.purpose === 'solve' ? 'leave one piece in the tracked group'
+    : segment.purpose === 'reduce' ? 'remove a piece the current map makes reachable' : 'reach a position that can reveal more of the board';
+  const prior = segment.purpose === 'solve' ? ''
+    : fullSearchStatus === 'resource_bound' ? 'The search for a complete route reached its limit. '
+      : fullSearchStatus === 'exhausted' ? 'The current map and command budget gave no complete route. ' : '';
+  const cost = comparison.commandCost;
+  const start = segment.path[0];
+  const prepared = start?.[0] === 'jump' && same(local.selected, start[1]);
+  const commandCount = `${cost} modeled ${cost === 1 ? 'command' : 'commands'}`;
+  const selection = prepared ? ' That count includes the selection already made for this jump.' : '';
+  const ranking = comparison.ordering === 'pair_alignment'
+    ? `SIC prioritizes positions where the pieces can line up for a jump. This route costs ${commandCount} to ${destination}.`
+    : `The lowest-cost route the model found uses ${commandCount} to ${destination}.`;
+  const count = comparison.firstOperationCount;
+  const alternatives = comparison.firstOperations.filter(operation => !same(operation, segment.path[0])).slice(0, 3)
+    .map(operation => ({
+      id: operation[0] === 'move' ? `Move the rail platform ${directionName(operation[1])} first`
+        : `Jump first from ${boardPlace(local, operation[1])} to ${boardPlace(local, operation[2])}`,
+      applicability: 'applicable', result: 'lower_priority',
+      reason: 'The model admitted this start. The search reached its target with the selected route first.',
+    }));
+  return { why: prior + ranking + selection + (count > 1 ? ` SIC considered ${count} ways to start the route.` : ''), alternatives };
 }
 
 function describeCarrierChoice(choice: Choice, local: State, before: Packed, segment: Segment,
@@ -481,21 +507,21 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
       const joinPair = view && scene.pegs.size === 2 && (local.reveal || local.traffic);
       const focused = local.reveal && joinPair && !retainedSegment ? carrierScopeForPair(scene, local.reveal.direction) : scene;
       const scoped = focused === scene ? null
-        : await boundedReductionRouteCooperative(reductionState(focused), focused, budget, bounds, 'join_pair', execution);
+        : await boundedReductionRouteCooperative(reductionState(focused), focused, budget, bounds, 'join_pair', execution, true);
       // A scoped search can ignore unrelated carriers. Check its route against the full scene before using it.
       const result = survey || retainedSegment || exploratory && scene.pegs.size === 1 ? null
         : scoped?.path && view && projectReductionPath(scene, scoped.path, reductionVisibleCells(model, view.offset))?.[0].size === 1 ? scoped
-          : await boundedReductionRouteCooperative(initial, scene, budget, bounds, joinPair ? 'join_pair' : false, execution);
+          : await boundedReductionRouteCooperative(initial, scene, budget, bounds, joinPair ? 'join_pair' : false, execution, true);
       const partial = !retainedSegment && exploratory && (result?.status === 'exhausted' || extended && result?.status === 'resource_bound')
-        ? await boundedReductionRouteCooperative(initial, scene, budget, bounds, 'reduce', execution) : null;
+        ? await boundedReductionRouteCooperative(initial, scene, budget, bounds, 'reduce', execution, true) : null;
       const landings = local.reveal && view && !retainedSegment ? boundaryLandings(model, view, scene, local.reveal) : null;
       const ingress = !retainedSegment && !local.traffic && !result?.path && !partial?.path && exploratory
         ? boundaryIngress(scene, local.controls, current) : null;
       let reveal = !survey && !ingress && !retainedSegment && view && (!result || result.status === 'exhausted' || extended && result.status === 'resource_bound') && !partial?.path
         ? await boundedReductionRouteCooperative(initial, scene, budget, bounds, landings ? { landings, auxiliary: true }
-          : !model.trackClippedCarrierRows && scene.auxiliaries?.size && scene.carriers.length > 1 ? 'reveal_with_auxiliary' : true, execution) : null;
+          : !model.trackClippedCarrierRows && scene.auxiliaries?.size && scene.carriers.length > 1 ? 'reveal_with_auxiliary' : true, execution, true) : null;
       if (landings && reveal?.status === 'exhausted') {
-        reveal = await boundedReductionRouteCooperative(initial, scene, budget, bounds, { landings }, execution);
+        reveal = await boundedReductionRouteCooperative(initial, scene, budget, bounds, { landings }, execution, true);
       }
       const segment: Segment | null = retainedSegment ?? (survey || ingress || null) ?? (result?.path ? { purpose: 'solve', path: result.path }
         : partial?.path ? { purpose: 'reduce', path: partial.path } : reveal?.path ? { purpose: 'reveal', path: reveal.path } : null);
@@ -575,6 +601,9 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
       const actions = directionalSeries.length > 1 ? directionalSeries.map(step => step.command) : [action];
       const jump = nextSupportedJump(scene, segment, choice.stage);
       const revealGoal = choice.stage === 'move' ? describeRevealGoal(local, scene, segment) : undefined;
+      const search = segment.purpose === 'solve' ? result : segment.purpose === 'reduce' ? partial : reveal;
+      const comparison = !retainedSegment && !surveyIngress && !choice.reframes && search?.comparison
+        ? describeRouteComparison(local, segment, search.comparison, result?.status) : null;
       const locus = choice.addressed ? await ObservedInputDomain.makeLocusWitness(observation, rows, [Number(action.data.x), Number(action.data.y)], { reason: label, evidence }) : null;
       if (choice.addressed && !locus) return null;
       const objective = { kind: 'join_visible_population_through_supported_jumps', scope: ref.split(':revision:', 1)[0]!,
@@ -589,10 +618,16 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedCarrierReductionId, actions, local: extended ? { ...local, segment } : local, choice, current, needId: need.id,
         ...(actions.length > 1 ? { directionalSeries } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: actions.map((item, i) => ({ action: item, ...(locus ? { point_binding: locus } : {}),
-          expected_after: directionalSeries[i]?.effect ?? choice.effect,
-          resolutionExplanation: describeCarrierChoice(directionalSeries[i] ?? choice, local,
-            directionalSeries[i - 1]?.effect ?? current, segment, jump, i, operation[0] === 'move' ? operation[1] : undefined, revealGoal) })),
+        steps: actions.map((item, i) => {
+          const explanation = describeCarrierChoice(directionalSeries[i] ?? choice, local,
+            directionalSeries[i - 1]?.effect ?? current, segment, jump, i, operation[0] === 'move' ? operation[1] : undefined, revealGoal);
+          return { action: item, ...(locus ? { point_binding: locus } : {}),
+            expected_after: directionalSeries[i]?.effect ?? choice.effect,
+            resolutionExplanation: i === 0 && comparison
+              ? { ...explanation, why: `${explanation.why} ${comparison.why}`,
+                ...(comparison.alternatives.length ? { alternatives: comparison.alternatives } : {}) }
+              : explanation };
+        }),
         sicSituationCard: { strategy, need: 'Bring the separated pieces into one reachable group',
           situation, mode: choice.stage === 'probe' || choice.peerTrial || surveyIngress || segment.purpose === 'reveal' ? 'exploration' : 'solving', evidence, agenda: [],
           carrier: boxFor(model, focusedCarrier, view?.offset), source: choice.source && boxFor(model, choice.source, view?.offset),
