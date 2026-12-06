@@ -3,7 +3,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
 import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, observedSpanPlacement, planSpan, readSpanPose,
@@ -100,12 +100,7 @@ function stagedMarkComparison({ choice, scene, local }: MarksProposal, confirmed
   } else {
     focus.push({ label: 'Outline after alignment', box: after.preview });
   }
-  const regions = focus.map(({ box }) => box);
-  const bounds = encloseReturnRegions(regions[0]!, regions.slice(1));
-  const witness = observedCompletionFrame(frames, bounds, frame => regions.every(([left, top, right, bottom]) =>
-    settled.slice(top, bottom + 1).every((row, y) => row.slice(left, right + 1)
-      .every((value, x) => frame[top + y]?.[left + x] === value))));
-  return witness && { ...witness, comparison: 'tracked_sites' as const, focus };
+  return observedTrackedRegions(frames, settled, focus);
 }
 
 export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<State, 'model' | 'resizeRef' | 'rejected'>): Choice | null {
