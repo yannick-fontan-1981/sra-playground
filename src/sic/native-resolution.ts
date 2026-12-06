@@ -173,6 +173,7 @@ export interface ResolutionEvidence {
   readonly why?: string;
   readonly expected?: string;
   readonly plannedTest?: { readonly question: string; readonly setupCommands: number };
+  readonly projectedPaths?: { readonly destination: string; readonly paths: readonly (readonly NativePoint[])[] };
   readonly revision?: { readonly level: number; readonly action: number; readonly explanation: string; readonly openQuestion?: string };
   readonly observations: readonly { level: number; action: number }[];
   readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
@@ -394,6 +395,13 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
       : strategy === 'P05' && (source?.eligibleProbe === true || source?.probeNeededInteraction === true) ? 'SIC needs the effect of this control in the current configuration before extending the plan.' : null);
   const predicted = expectedText(step?.expected_after);
   const expected = explanationText(explanation?.expected) ?? (predicted?.startsWith('Position (') ? predicted : null);
+  const projection = record(explanation?.projectedPaths);
+  const destination = label(projection?.destination);
+  const paths = projection?.paths;
+  const projectedPaths = destination && Array.isArray(paths) && paths.length > 0 && paths.length <= 4
+    && paths.every(path => Array.isArray(path) && path.length >= 2 && path.length <= 256
+      && path.every(point => Array.isArray(point) && point.length === 2 && point.every(Number.isSafeInteger)))
+    ? { destination, paths: paths as readonly (readonly NativePoint[])[] } : undefined;
   const test = record(explanation?.plannedTest);
   const testQuestion = label(test?.question);
   const setupCommands = natural(test?.setupCommands);
@@ -421,6 +429,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
     ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands } } : {}),
+    ...(projectedPaths ? { projectedPaths } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
     observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),
