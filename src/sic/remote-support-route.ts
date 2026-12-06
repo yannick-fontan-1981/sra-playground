@@ -128,7 +128,7 @@ function explainRouteStep(local: State, move: Move, path: readonly Move[], index
       why: `An earlier click at ${at} changed ${pixelCount(edits.length)} near ${position(origin(editBounds(edits)))}.${link} The active piece can wait on a support the change leaves in place.`,
       expected: 'Compare the measured passage region before and after the click while the two pieces stay in place.',
     } : {
-      why: matchingRegion ? `The ${colorName(selected.color, palette)} control at ${at} matches a passage region. The active piece has a different kind of support, so SIC can test the effect while it waits.`
+      why: matchingRegion ? `The control at ${at} shares its ${colorName(selected.color, palette)} color with part of the passage. That color match suggests which part could change. The piece is resting on a different kind of tile, so SIC can watch for the effect from its current position.`
         : `Contact with a marker revealed the control at ${at}. Test its effect on the passage while the piece waits on its current support.`,
       expected: 'Check whether a distant part of the passage changes while the two pieces stay in place.',
     };

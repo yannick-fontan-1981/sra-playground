@@ -314,9 +314,9 @@ function describeRevealGoal(local: State, scene: ReductionScene, segment: Segmen
         && REDUCTION_VECTORS.some(([dx, dy]) => !known.has([x + 2 * dx, y + 2 * dy].join(',')));
     });
     if (loadedAtEdge.length === 1) {
-      return `The plan brings a platform carrying a piece to ${boardPlace(local, loadedAtEdge[0]!)}. From there SIC can check the nearby unmapped squares.`;
+      return `This rail route carries the piece to ${boardPlace(local, loadedAtEdge[0]!)} because it is beside squares SIC has yet to see. The piece can stay aboard while SIC checks what comes into view and looks for a landing it can use.`;
     }
-    if (loadedAtEdge.length > 1) return `The plan brings ${loadedAtEdge.length} loaded platforms near unmapped squares. SIC will check what comes into view.`;
+    if (loadedAtEdge.length > 1) return `This rail route keeps the pieces aboard ${loadedAtEdge.length} platforms and brings them beside gaps in the map. SIC can check which squares come into view and whether they offer a place to land.`;
   }
   return `The last rail move goes ${directionName(last[1])}. SIC will check what comes into view after it.`;
 }

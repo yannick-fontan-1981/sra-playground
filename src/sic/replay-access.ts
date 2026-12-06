@@ -304,6 +304,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         paths.get(positionKey(a.position))!.length - paths.get(positionKey(b.position))!.length || ordinal(a.position, b.position))[0] ?? null;
       if (!node) return null;
       const contact = node.position;
+      const linkedRegion = node.peer_support[0];
       const evidence: [string, ...string[]] = [observation.observation_ref, ...local.evidence.filter(ref => ref !== observation.observation_ref)];
       const mode = execution?.reasoningMode ?? 'exploration';
       let proposed: Step | null = null, replayAction: string | null = null, destination: NativePoint = contact;
@@ -394,7 +395,9 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
           : 'This move uses a tile already measured open and tests where the other piece is on its recorded route.',
         expected: 'Compare both returned positions with the forecast for this step.',
       } : !local.entered.length ? {
-        why: `The nearby contact at ${location(contact)} is visibly linked to a distant obstruction. A measured movement can approach it from the current floor.`,
+        why: linkedRegion
+          ? `A narrow line joins the contact at ${location(contact)} to a larger patch near ${location(linkedRegion)}. That visible link suggests that standing on the contact could change the distant patch. The mapped floor gives a route to try it in ${countLabel(path.length, 'move')}.`
+          : `The mapped floor gives a route to the contact at ${location(contact)} in ${countLabel(path.length, 'move')}. Reaching it tests whether contact changes the distant obstruction.`,
         expected: 'Check the controlled piece’s landing and whether reaching the contact changes the distant obstruction.',
       } : !local.restored ? {
         why: `${countLabel(local.entered.length, 'distant pixel')} changed on contact. Stepping onto clear floor separates the effect of standing on the contact from a persistent change.`,

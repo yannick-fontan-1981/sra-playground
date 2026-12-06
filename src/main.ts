@@ -2000,7 +2000,10 @@ app.innerHTML = `
                 <details><summary>Plan and checks</summary><div data-sic-plan-body></div></details>
               </div>
               <div id="sic-future-pane" role="tabpanel" aria-labelledby="sic-future-tab" tabindex="0"><div id="sic-future"></div></div>
-              <div id="sic-summary-pane" role="tabpanel" aria-labelledby="sic-summary-tab" tabindex="0" hidden></div>
+              <div id="sic-summary-pane" role="tabpanel" aria-labelledby="sic-summary-tab" tabindex="0" hidden>
+                <p data-sic-summary-pending role="status" hidden>Adding the latest action returns to the summary.</p>
+                <div data-sic-summary-content></div>
+              </div>
             </section>
           </div>
         </section>
@@ -2149,6 +2152,8 @@ bindSicPerspectives(sicPanel);
 const recoveryConfiguration = bindRecoverySettings(sicPanel);
 const sicActionCoverage = sicPanel.querySelector<HTMLElement>('[data-sic-action-coverage]')!;
 const sicModeLabel = sicPanel.querySelector<HTMLElement>('[data-sic-mode]')!;
+const sicSummaryPane = element<HTMLElement>('#sic-summary-pane');
+const sicSummaryPending = sicSummaryPane.querySelector<HTMLElement>('[data-sic-summary-pending]')!;
 let sicRenderPending = false;
 let lastSicBoard: GameObservation | null = null;
 let lastSicState: V6AgentSnapshot | null = null;
@@ -2363,6 +2368,8 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
 }
 
 function updateSicPanel(): void {
+  if (mode !== 'agent') sicSummaryPending.hidden = true;
+  else if (pendingSicReturns.length) sicSummaryPending.hidden = false;
   if (!sicDisplayEnabled || sicPanel.hidden || sicRenderPending || busy || agentState?.busy) return;
   sicRenderPending = true;
   const renderWhenIdle = (availableMs: number) => {
@@ -2380,6 +2387,7 @@ function updateSicPanel(): void {
     updateSicModeLabel();
     const board = loading || failed ? null : observation;
     const history = mode === 'agent' ? agentReturns : manualReturns;
+    sicSummaryPending.hidden = true;
     if (board === lastSicBoard && agentState === lastSicState && history === lastSicReturns && mode === lastSicMode) return;
     lastSicBoard = board;
     lastSicState = agentState;
@@ -2401,7 +2409,9 @@ function updateSicPanel(): void {
         ? objectiveLedger.entries.filter(item => item.last <= state.sequence) : [],
       mode === 'agent' ? resolutionHistory.within(state?.sessionId) : []);
   };
-  if (typeof window.requestIdleCallback === 'function') {
+  if (pendingSicReturns.length && !sicSummaryPane.closest('[hidden]') && document.visibilityState === 'visible') {
+    window.requestAnimationFrame(() => renderWhenIdle(5));
+  } else if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(deadline => renderWhenIdle(deadline.didTimeout ? 2 : deadline.timeRemaining()), { timeout: 250 });
   }
   else window.requestAnimationFrame(() => renderWhenIdle(5));

@@ -1444,7 +1444,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const walkPurpose = walkTarget && (uncover ? `The piece covers a source pattern. Move on the measured route to ${panelPosition(walkTarget)} so SIC can read the uncovered pattern.`
         : transport?.bridge ? `The footing at ${panelPosition(walkTarget)} gives access to a control for placing the attached support. Reaching it prepares the next move toward the crossing.`
           : mechanism ? `This route leads to the known footing at ${panelPosition(walkTarget)} where the control can affect the nearby mechanism.`
-            : approach ? `The marker at ${panelPosition(walkTarget)} matches the available panel control. Take this route to test the control while the piece covers that marker.`
+            : approach ? approach.target.link && approach.target.peer
+              ? `The marker at ${panelPosition(walkTarget)} repeats the pattern from the earlier panel test linked to ${panelPosition(approach.target.peer)}. The measured walk puts the piece over this marker so SIC can test for the same passage.`
+              : `The marker at ${panelPosition(walkTarget)} has an alternating pattern that includes the panel control’s color. That match suggests a connection to test once the measured walk puts the piece over the marker.`
               : `The object at ${panelPosition(walkTarget)} sits at the edge of the measured floor. Reaching it lets SIC test whether contact changes access.`);
       const travelExplanation = frontier === travelFrontier && travel && 'explanation' in travel ? travel.explanation : undefined;
       const steps = series ? series.map(step => {
