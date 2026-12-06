@@ -187,5 +187,5 @@ test('a visible passage opening can show progress while contact remains unverifi
   const newScene = await room.observe(opened, 6, 3);
   const unavailable = observeResolvedCompartment(plan, before, newScene, first, opened, [opened]);
   assert.equal(unavailable?.resolutionCompletion, undefined);
-  assert.match(unavailable?.reviewEvidence ?? '', /board transition leaves that contact unverified/);
+  assert.equal(unavailable?.reviewEvidence, 'The available images leave the predicted contact unverified.');
 });
