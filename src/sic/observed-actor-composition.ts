@@ -45,6 +45,7 @@ type History = {
   arrangements?:Record<string,string>;
   accessAnchor?: Cell;
   pendingCrossing?: AccessPlan;
+  selectedObjectTrial?: { readonly observation: string; readonly actor: number; readonly test: string; readonly target?: Cell };
   destinationGroups?:Cell[][];
   mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
   circuitTrials?:Record<number,string>;
@@ -893,7 +894,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
   const aim = (cell:Cell) => Math.min(40,...openGoals.map(goal=>distance(cell,goal)));
   const offers: Offer[]=[];
   const inputs = o.available_action_refs.filter(x=>x!=='ACTION6');
-  const matchingDestinations = o.available_action_refs.includes('ACTION6') && h.roles[scene.active.ink]?.moved
+  const matchingDestinations = h.shape?.supportAccent !== undefined && o.available_action_refs.includes('ACTION6') && h.roles[scene.active.ink]?.moved
     && scene.actors.length > 1 && scene.goals.length === scene.actors.length ? scene.goals : undefined;
   for(const actor of scene.actors) {
     if (parked.has(actor.ink)) continue;
@@ -1479,7 +1480,12 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
       }
     }
   }
-  const chosen = opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
+  opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
+  const continuation = h.selectedObjectTrial;
+  const retained = continuation?.observation === o.observation_ref && continuation.actor === scene.active.ink
+    ? opportunities.filter(offer => offer.ink === continuation.actor && offer.steps[0]?.select === undefined) : [];
+  const chosen = retained.find(offer => offer.test === continuation?.test)
+    ?? retained.find(offer => offer.target === continuation?.target) ?? opportunities[0];
   if (chosen && !chosen.exchangeScope && contrast && contrast.score >= chosen.score) chosen.contactContrast = contrast.evidence;
   return chosen;
 }
@@ -2531,6 +2537,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(step.select!==undefined){
         if(observed.ink===step.select && before.actors.every(part=>after.actors.some(end=>part.ink===end.ink&&part.cell===end.cell))){
           h.selections[observed.ink]=a.observation_ref;
+          if (h.shape.supportAccent !== undefined && p.offer.kind === 'test_observed_object_interaction' && p.offer.test) {
+            h.selectedObjectTrial = { observation: a.observation_ref, actor: observed.ink, test: p.offer.test, target: p.offer.target };
+          }
         }else h.guarded.push(JSON.stringify([actor.ink,actor.cell,'ACTION6',step.select]));
       }else if(p.offer.kind==='calibrate_actor_action'){
         const axis=markerAxis(observed.marker,h.shape.pitch), prior=markerAxis(actor.marker,h.shape.pitch);

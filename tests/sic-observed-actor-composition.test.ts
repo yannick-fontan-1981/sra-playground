@@ -188,11 +188,11 @@ test('a click that fails to transfer the selection never proves a second role', 
 });
 
 test('matched destinations make untested control of a similar piece a priority', async () => {
-  for (const fixture of [{ pitch: 3, inks: [9, 10], motors: directions, marked: false }, { pitch: 5, inks: [11, 9], motors: permuted, marked: true }]) {
+  for (const fixture of [{ pitch: 3, inks: [9, 10], motors: directions }, { pitch: 5, inks: [11, 9], motors: permuted }]) {
     const center = (fixture.pitch - 1) / 2;
     const game = habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation', {
-      destinationGroups: [[[2, 1], [7, 8]]], loadPositions: [], markedPeerSupport: fixture.marked,
-      ...(fixture.marked ? { objects: [{ cell: [5, 6], paint: (x: number, y: number) => x === center || y === center ? 4 : 2 }] } : {}),
+      destinationGroups: [[[2, 1], [7, 8]]], loadPositions: [], markedPeerSupport: true,
+      objects: [{ cell: [5, 6], paint: (x: number, y: number) => x === center || y === center ? 4 : 2 }],
     });
     const family = createObservedActorComposition();
     const initial = await game.observed();
