@@ -6,6 +6,7 @@ import type { NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal, 
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import { sicNeedId } from './need-identity.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { matchesServiceChain, prepareServiceChain, type ChainReturn, type Panel, type Pattern, type Scene } from './panel-service-chain.ts';
 import { matchesWorkshopState, measureWorkshopLayout, measureWorkshopState, nextWorkshopEdit, planWorkshopTurn,
   type WorkshopLayout, type WorkshopState, type WorkshopTurn } from './stocked-service-turn.ts';
@@ -31,6 +32,13 @@ type Proposal = NativeProposal & { local: State; symbols: Pattern[]; expected: N
   outputs?: { panelId: string; value: number }[]; deliveries?: Delivery[]; destinationEdit?: boolean;
   chainEdit?: ChainEditReturn; chainReturn?: ChainReturn; transport?: Pattern; workshopAction?: WorkshopAction };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+function panelServiceReason(service: NonNullable<ReturnType<typeof bestLocalActivity>>): string {
+  const site = boardPixelLocation(...service.observed_site);
+  return service.kind === 'displayed_receiver'
+    ? `The receiver shown at ${site} is the only receiver in this room that matches the current material. Selecting it prepares the shared turn.`
+    : `The activity shown at ${site} changes the current material into one a receiver in this room can accept. SIC selects it because no receiver here accepts the material as it is.`;
+}
 
 function matchedTransfers(scene: Scene): Transfer[] | null {
   if (new Set(scene.panels.map(panel => panel.room_marker)).size !== scene.panels.length) return null;
@@ -253,11 +261,13 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         : 'Run the prepared activities and check the stock in each room after the turn';
       const label = chain ? chainLabel : transfers ? destinationEdit ? 'Select the room with the matching receiver' : 'Test the planned deliveries'
         : outputs.length ? 'Run the selected transformations and compare each material return' : panelMatchingStrategies[phase];
+      const localService = proposed?.service;
+      const serviceReason = localService && panelServiceReason(localService);
       const explanation = point ? {
         why: destinationEdit || chain?.edit?.parameter ? 'The destination displays a receiver for this material. Selecting it prepares the next delivery.'
           : editedTask?.parameter ? 'The next activity is in another room. The current activity can transfer the material there.'
           : editedTask?.next ? 'The displayed local transformation produces the material needed by the next activity.'
-          : 'The displayed activity accepts the currently selected material.',
+          : serviceReason ?? 'The displayed activity accepts the currently selected material.',
         expected: 'Check that the intended setting changes and that the other panels keep their selections.',
       } : {
         why: chain ? 'The selections are in place for the planned chain. A joint return can show whether the materials reach the next stage.'

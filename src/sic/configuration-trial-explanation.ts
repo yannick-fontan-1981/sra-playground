@@ -58,10 +58,12 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
       resolutionCompletion: { ...witness, effectOnly: true },
       reviewEvidence: `The animation shows ${expected}. The other tracked sites keep their colors. ${reachedTarget ? 'The planned combination appears' : 'This was a step toward the planned combination'}. The winning condition remains open.`,
     };
-    const visible = oldBoard.filter(frame => frame.length);
-    const unchanged = visible.length > 0 && visible.every(frame => sites.every(site => read(frame, site.site) === site.from));
+    const visible = oldBoard.flatMap((frame, index) => frame.length ? [{ frame, index }] : []);
+    const unchanged = visible.length > 0 && visible.every(({ frame }) => sites.every(site => read(frame, site.site) === site.from));
     const receipt = unchanged ? ` In ${visible.length === 1 ? 'the one frame' : `all ${visible.length} frames`} from the preceding board, the targeted site stays ${color(addressed.from)} and the other tracked sites keep their colors.` : '';
-    return { reviewEvidence: `SIC expected ${expected} with the other tracked colors unchanged.${receipt} The level advanced before that combination could be verified.` };
+    const comparison = unchanged ? visible.at(-1) : undefined;
+    return { reviewEvidence: `SIC expected ${expected} with the other tracked colors unchanged.${receipt} The level advanced before that combination could be verified.`,
+      ...(comparison ? { resolutionAnimation: { frameIndex: comparison.index, bounds, comparison: 'tracked_sites' } } : {}) };
   }
   if (before.level_epoch !== after.level_epoch || before.state !== after.state) return undefined;
   const witness = observedCompletionFrame(frames, bounds,

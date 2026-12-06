@@ -124,7 +124,7 @@ import { informationStrategies, isInformationStrategy, type InformationStrategy 
 import { openNeedLabels, readSicNeed } from './need-registry.ts';
 import { openingCuriosityLabel } from './opening-curiosity.ts';
 import { isFrontierInputOrder, type FrontierChoiceEvidence, type FrontierInputOrder, type FrontierLocalRule } from './frontier-configuration.ts';
-import type { NativeAnimationWitness, NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCompletionWitness, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 const situationStrategies = { ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
   ...transportContactStrategies, ...bandAlignmentStrategies, ...sharedArrivalStrategies, ...outlineServiceStrategies,
@@ -172,6 +172,7 @@ export interface ResolutionEvidence {
   readonly mode?: 'measurement';
   readonly why?: string;
   readonly expected?: string;
+  readonly plannedTest?: { readonly question: string; readonly setupCommands: number };
   readonly revision?: { readonly level: number; readonly action: number; readonly explanation: string; readonly openQuestion?: string };
   readonly observations: readonly { level: number; action: number }[];
   readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
@@ -186,7 +187,7 @@ export interface NativeResolution {
     readonly region: string; readonly evidence: string; readonly remaining: number; readonly phase: 'reserve' | 'commit' | 'cross' };
   readonly explorationTrial?: { readonly id: string; readonly label: string; readonly start: NativeBox; readonly target: NativeBox; readonly objectDestination?: NativeBox;
     readonly object?: NativeBox; readonly highlight?: number;
-    readonly question?: string; readonly alignment?: { readonly phase: string; readonly side: string };
+    readonly question?: string; readonly alignment?: { readonly phase: string; readonly side: string; readonly preview?: NativeBox };
     readonly pressure?: { readonly gate: NativeBox; readonly plates: number; readonly roleRefs: readonly string[]; readonly kind: string };
     readonly steps: readonly { action: string; position: NativeBox }[] };
   readonly question: string | null;
@@ -236,6 +237,7 @@ export interface NativeResolution {
   readonly nextIndex: number | null;
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
     readonly observed?: string;
+    readonly boardFingerprint?: string;
     readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
     readonly frontierOutcome?: { readonly objective: string; readonly status: 'observed' | 'access_interrupted' };
     readonly viewOutcome?: { readonly objective: string; readonly status: 'expanded' | 'no_new_area' | 'unregistered'; readonly newPixels: number | null };
@@ -326,7 +328,7 @@ export interface RecordedResolutionReturn {
   readonly action: number;
   readonly effect: string;
   readonly completion?: NativeCompletionWitness;
-  readonly animation?: NativeAnimationWitness;
+  readonly animation?: NativeReturnAnimation;
 }
 
 function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
@@ -360,9 +362,11 @@ export function readRecordedResolutionReturns(agent: {
     const effect = typeof item?.effect === 'string' ? item.effect.trim() : '';
     if (!action || action > agent.sequence || action <= agent.sequence - count || !before || !after
       || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
-    const completion = readBoardWitness(item?.completion), rawAnimation = readBoardWitness(item?.animation);
+    const completion = readBoardWitness(item?.completion), animationRecord = record(item?.animation);
+    const rawAnimation = readBoardWitness(animationRecord);
     const animation = rawAnimation && rawAnimation.frameIndex !== null
-      ? { frameIndex: rawAnimation.frameIndex, bounds: rawAnimation.bounds } : undefined;
+      ? { frameIndex: rawAnimation.frameIndex, bounds: rawAnimation.bounds,
+        ...(animationRecord?.comparison === 'tracked_sites' ? { comparison: 'tracked_sites' as const } : {}) } : undefined;
     return [{ level: Number(before[1]), action, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }];
   });
 }
@@ -390,6 +394,9 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
       : strategy === 'P05' && (source?.eligibleProbe === true || source?.probeNeededInteraction === true) ? 'SIC needs the effect of this control in the current configuration before extending the plan.' : null);
   const predicted = expectedText(step?.expected_after);
   const expected = explanationText(explanation?.expected) ?? (predicted?.startsWith('Position (') ? predicted : null);
+  const test = record(explanation?.plannedTest);
+  const testQuestion = label(test?.question);
+  const setupCommands = natural(test?.setupCommands);
   const observations = new Map<number, { level: number; action: number }>();
   for (const refs of [explanation?.evidence, selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
     if (!Array.isArray(refs)) continue;
@@ -413,6 +420,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
+    ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands } } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
     observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),
@@ -445,6 +453,8 @@ export function readNativeResolution(agent: {
   const verdict = finding?.verdict;
   const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
   const observed = label(finding?.observed) ?? label(result?.observed);
+  const boardFingerprint = typeof result?.observation_ref === 'string'
+    ? /:frame:([a-f0-9]{16})$/.exec(result.observation_ref)?.[1] : undefined;
   const scope = `${agent.sessionId}:epoch:`;
   const history: NativeResolution['history'] = entries.flatMap(event => {
     const ref = event?.observation_ref;
@@ -632,6 +642,7 @@ export function readNativeResolution(agent: {
   const follow = record(proposal?.discoveryFollowUp), choice = record(follow?.choice);
   const followId = label(follow?.id), followLabel = label(choice?.objective);
   const alignment = record(choice?.alignment), alignmentPhase = label(alignment?.phase), alignmentSide = label(alignment?.side);
+  const alignmentPreview = bounds(alignment?.preview);
   const pressure = record(choice?.pressure), pressureGate = bounds(pressure?.gate), pressureKind = label(pressure?.kind);
   const pressureProof = pressureGate && pressureKind && Array.isArray(pressure?.plates) && Array.isArray(pressure.roleRefs)
     && pressure.roleRefs.every(ref => typeof ref === 'string')
@@ -644,8 +655,9 @@ export function readNativeResolution(agent: {
   const explorationTrial = followId && followLabel && followStart && followTarget && Array.isArray(choice?.steps) && followSteps.length === choice.steps.length
     ? { id: followId, label: followLabel, start: followStart, target: followTarget, steps: followSteps,
       object: bounds(choice.object) ?? undefined, objectDestination: bounds(choice.objectDestination) ?? undefined,
-      highlight: natural(follow?.highlight) ?? undefined, question: label(choice.question) ?? undefined, pressure: pressureProof,
-      alignment: alignmentPhase && alignmentSide ? { phase: alignmentPhase, side: alignmentSide } : undefined } : undefined;
+      highlight: natural(follow?.highlight) ?? undefined, question: explanationText(choice.question) ?? undefined, pressure: pressureProof,
+      alignment: alignmentPhase && alignmentSide ? { phase: alignmentPhase, side: alignmentSide,
+        ...(alignmentPreview ? { preview: alignmentPreview } : {}) } : undefined } : undefined;
   if (Array.isArray(pair?.sites)) for (const [index, site] of pair.sites.slice(0, 2).entries()) {
     const box = bounds(site);
     if (box) subjects.push({ label: `Pattern compared by the engine ${index + 1}`, box });
@@ -1921,6 +1933,7 @@ export function readNativeResolution(agent: {
     history, outcome: outcomeFamily && (result?.matched === null || typeof result?.matched === 'boolean')
       ? { family: outcomeFamily, matched: result.matched, reason: label(result.reason),
         ...(observed ? { observed } : {}), ...(experimentVerdict ? { experimentVerdict } : {}),
+        ...(boardFingerprint ? { boardFingerprint } : {}),
         ...(recoveryNeed ? { recoveryNeed } : {}), ...(frontierOutcome ? { frontierOutcome } : {}), ...(viewOutcome ? { viewOutcome } : {}),
         ...(informationOutcome ? { informationOutcome } : {}) } : null };
 }

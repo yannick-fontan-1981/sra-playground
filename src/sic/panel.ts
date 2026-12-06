@@ -1437,8 +1437,10 @@ function renderContactDecision(panel: HTMLElement, returns: readonly Directional
   others.append(otherTitle, list);
   const result = document.createElement('p');
   result.textContent = explorationOutcome(latest?.nativeCheck?.reason) ?? 'The trial recorded a response.';
+  const preview = shown?.alignment?.preview;
   section.append(title, objective, completed ? result : question,
-    ...(board && !completed ? [renderFrames([['Trial target', cropReturn(board.frame, choice.target, 1)]], palette)] : []),
+    ...(board && !completed ? [renderFrames([['Trial target', cropReturn(board.frame, choice.target, 1)],
+      ...(preview ? [['Visible landing outline', cropReturn(board.frame, preview, 1)] as const] : [])], palette)] : []),
     path, journey, ...(board ? [renderProjectedRoute(board.frame, palette, shown?.start ?? source.contactDiscoveries.currentActor, choice.steps, progress)] : []),
     why, contactEvidenceLink(panel, source, `View ${commands[source.command]} return and animation`), ...(!shown && alternatives.length ? [others] : []));
 }
@@ -2541,6 +2543,26 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     content.replaceChildren(title, paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
     if (review?.hypothesis) showField(content, 'Goal supported by the return', nativeLabel(review.hypothesis.label));
     if (level.stop) showField(content, 'Why the run stopped', level.stop);
+    if (level.stoppedAt) {
+      const { action, result, plannedTest } = level.stoppedAt;
+      showField(content, `Last return · Action ${action}`, result);
+      if (plannedTest) {
+        showField(content, 'Test still open', plannedTest.question);
+        const count = plannedTest.setupCommands;
+        if (count > 0) content.append(paragraph(`The last plan projected ${count} more ${count === 1 ? 'command' : 'commands'} before the test.`));
+      }
+      const lastAction = document.createElement('button');
+      lastAction.type = 'button';
+      lastAction.className = 'sic-resolution-evidence-link';
+      lastAction.textContent = `Review action ${action}`;
+      lastAction.addEventListener('click', () => openAction(action, level.level));
+      content.append(lastAction);
+    }
+    if (level.repeatedReturns) {
+      const { firstAction, actions, period } = level.repeatedReturns;
+      const sequence = period === 1 ? 'The same command and visible board' : `The same sequence of ${period} commands and visible boards`;
+      showField(content, 'Repeated returns', `${sequence} repeated across the last ${actions} actions, starting at action ${firstAction}.`);
+    }
     if (level.recentObjectives) {
       const { commands, repeated } = level.recentObjectives;
       const objectives = repeated.map(({ title, count }) => `${count} pursued “${title}”`).join(' and ');
