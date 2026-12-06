@@ -84,7 +84,7 @@ import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool,
   panelTransportPose, unchangedPanelTransport } from './panel-mechanism-probe.ts';
 import { comparePanelSupportAccess } from './panel-access-comparison.ts';
 import { planPanelBridge, type PanelBridgeTarget } from './panel-bridge-planning.ts';
-import { colorName } from './contact-discoveries.ts';
+import { explainInputChoice } from './observed-command-explanation.ts';
 
 export const publicInputExplorationId = 'sic_public_input_exploration';
 export const projectedPublicEffectsGroup = 'test_projected_public_effect';
@@ -136,54 +136,6 @@ const completion = 'G_official_completion';
 
 type VisibleInput = { command: NativeCommand; box: NativeBox | null; marker: boolean; repeated: boolean;
   shape?: { color: number; area: number } };
-
-function explainInputChoice(choice: ObservedCommandChoice, depth: number,
-  change: { readonly action: string; readonly evidence: string } | null | undefined,
-  candidates: ReadonlyMap<string, VisibleInput>, palette: readonly string[]) {
-  const probe = addressedCommandLabel(choice.probe);
-  const alternate = choice.alternative && addressedCommandLabel(choice.alternative);
-  if (!probe || (choice.alternative && !alternate)) return undefined;
-  const distance = depth === 1 ? 'one known step' : `${depth} known steps`;
-  const target = depth === 0 ? candidates.get(choice.probe) : undefined;
-  const peer = depth === 0 && choice.alternative ? candidates.get(choice.alternative) : undefined;
-  const location = depth ? `The closest board with an untried input is ${distance} away.`
-    : target?.shape ? `SIC has yet to record a click on this ${colorName(target.shape.color, palette)} ${target.marker ? 'mark' : 'shape'} on the current board.`
-      : `SIC has yet to record a test of ${probe} on this board.`;
-  const tied = choice.witnessedReturns === 0 ? `SIC has recorded no tests of ${probe} or ${alternate} in the boards it checked.`
-    : `SIC has recorded the same number of tests for ${probe} and ${alternate} (${choice.witnessedReturns} each).`;
-  const visibleOrder = target?.shape && peer?.shape && !target.repeated && !peer.repeated
-    && !target.marker && !peer.marker && target.shape.area > peer.shape.area
-    ? `The test order puts the larger visible shape first (${target.shape.area} versus ${peer.shape.area} pixels).`
-    : `The test order breaks the tie by putting ${probe} first.`;
-  const prior = change && addressedCommandLabel(change.action);
-  const comparison = choice.criterion === 'only' ? `${probe} is the only untried command at that distance.`
-    : choice.criterion === 'deferred' && prior ? `${prior} changed the board. ${alternate} would reverse that direction, so SIC tests ${probe} first.`
-    : choice.criterion === 'fewer_returns' ? `SIC has recorded fewer tests of ${probe} than ${alternate} across explored boards (${choice.witnessedReturns} vs ${choice.alternativeReturns}).`
-    : `${tied} ${visibleOrder}`;
-  const alternatives = choice.nearestAlternatives.flatMap(candidate => {
-    const name = addressedCommandLabel(candidate.action);
-    if (!name) return [];
-    const reason = candidate.deferred ? (prior ? `This direction could undo the change observed after ${prior}.`
-      : 'SIC deferred this command in the current arrangement.')
-      : candidate.returns > choice.witnessedReturns ? `${candidate.returns} recorded ${candidate.returns === 1 ? 'test' : 'tests'} across explored boards. SIC tests ${probe} first because it has ${choice.witnessedReturns}.`
-        : `SIC has recorded the same number of tests for this input and ${probe}. This input comes later in the test order.`;
-    return [{ id: name, applicability: 'applicable', result: 'lower_priority', reason }];
-  });
-  const further = choice.otherInputs > alternatives.length
-    ? depth ? ` There are ${choice.otherInputs} other inputs to test after the same number of known steps.`
-      : ` There are ${choice.otherInputs} other inputs to test on this board.`
-    : '';
-  return {
-    purpose: depth ? `Return to a known board to test ${probe}` : `Test ${probe} on this board`,
-    why: `${location} ${comparison}${further}`,
-    expected: depth ? 'Check that this command reaches the previously observed arrangement before continuing to the test.'
-      : target?.shape ? 'Look for a change at the clicked shape or elsewhere in the returned images, or a change in the available commands.'
-        : 'Look for a change in the returned images or in the available commands.',
-    ...(depth ? {} : { mode: 'measurement' }),
-    ...(choice.criterion === 'deferred' && change ? { evidence: [change.evidence] } : {}),
-    ...(alternatives.length ? { alternatives } : {}),
-  };
-}
 
 type ClickedControl = { box: NativeBox; point: NativePoint; remaining: string[]; evidence: string; destination: string };
 type RevealedControl = { command: NativeCommand; box: NativeBox; contact: NativeBox; before: string; observation: string; ink?: number };
@@ -284,6 +236,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle' };
+  contextProbe?: { terrain?: NativeBox; actor?: NativeBox };
   landingOutline?: LandingOutline;
   landingPeer?: LandingPeer;
   fieldCarryPlan?: FieldCarryPlan;
@@ -330,6 +283,10 @@ export function currentControlledMotion(state: NativeRecord, observation: Native
 
 function panelPosition([left, top, right, bottom]: NativeBox) {
   return `board position (${Math.round((left + right) / 2)}, ${Math.round((top + bottom) / 2)})`;
+}
+
+function shiftedPanelBox([left, top, right, bottom]: NativeBox, [x, y]: NativePoint): NativeBox {
+  return [left + x, top + y, right + x, bottom + y];
 }
 
 function observeWinningPanelWalk(proposal: Proposal, walker: PanelWalker, index: number, before: NativeObservation,
@@ -1329,6 +1286,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
       const selectedPeer = frontier === peerFrontier ? peerProbe : undefined;
+      const contextProbe = panel && contextualCommand === frontier.action && (unmeasured || (!programming && terrain?.affected))
+        ? { terrain: terrain?.affected, actor: local.panelWalker && panelActor(local.panelWalker, rows, panel.area) } : undefined;
       const support = selectedOutline && local.reflectedSupport
         && sameBox(selectedOutline.outline.landing, local.reflectedSupport.site) ? local.reflectedSupport : undefined;
       const collectionTrial = frontier === preferred ? trial : null;
@@ -1592,6 +1551,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: transport.bridge ? 'The attached support is positioned for another step toward the crossing. The tool and support previously moved together under this control.'
           : 'The visible control can act on the tool from this footing. Test whether the tool still carries its attached support from the current position.',
         expected: 'Compare the tool and support positions. Check whether they move together and remain attached.',
+      } : alignment?.mechanism.dock && mechanismMove?.motion.delta ? {
+        why: `Earlier use measured a movement of the tool from this footing. The same movement would bring it closer to the visible support at ${panelPosition(alignment.mechanism.dock)}.`,
+        expected: `Check whether the tool reaches ${panelPosition(shiftedPanelBox(alignment.mechanism.region, mechanismMove.motion.delta))}.`,
       } : revealedControl ? {
         why: retestedControl ? 'The animated part changed its visible position or appearance. Retest the same control in the updated arrangement.'
           : `Contact at ${panelPosition(revealedControl.contact)} revealed a new command on the panel. Test it to identify which part of the board it affects.`,
@@ -1599,6 +1561,15 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       } : programming ? {
         why: 'This selector previously gave the source marker the pattern of a different destination. Try it again to check whether it can prepare the next landing.',
         expected: `Compare the source marker at ${panelPosition(programming.program.source.marker)} with the projected destination pattern.`,
+      } : contextProbe?.terrain ? {
+        why: `This control changed the playing surface near ${panelPosition(contextProbe.terrain)} earlier. The piece has reached a new configuration, so SIC tests the control with the surface now in this state.`,
+        expected: `Check how the area around ${panelPosition(contextProbe.terrain)} changes${contextProbe.actor
+          ? ` and whether the piece stays at ${panelPosition(contextProbe.actor)}` : ''}.`,
+      } : contextProbe ? {
+        why: 'The piece arrived in a new configuration. SIC tests an available direction here before using a control that might change the surface.',
+        expected: contextProbe.actor
+          ? `Check whether the piece leaves ${panelPosition(contextProbe.actor)}, whether the surface changes, or whether the board stays the same.`
+          : 'Check whether a piece moves, the surface changes, or the board stays the same.',
       } : undefined);
       const resolutionExplanation = selectedOutline ? {
         why: `A new outline appeared at ${panelPosition(selectedOutline.outline.landing)} after the marked piece moved. Its shape suggests a landing to test with ${addressedCommandLabel(frontier.action) ?? 'this command'}.${support ? ' The outline covers the foothold formed by the earlier transfer of a solid piece.' : ''}`,
@@ -1647,6 +1618,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(contact ? { panelContact: contact } : {}), ...(revealedControl ? { revealedControl } : {}),
         ...(revealedControl && retestedControl ? { retestedControl } : {}),
         ...(terrainStep ? { terrainStep } : {}),
+        ...(contextProbe ? { contextProbe } : {}),
         ...(mechanismMove ? { mechanismMove } : {}),
         ...(transportMove ? { transportMove } : {}),
         ...(transport?.bridge ? { bridgeTarget: { tool: transport.motion.tool, target: transport.bridge.target } } : {}),
@@ -2029,13 +2001,29 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const matched = !scored && expected ? matchesCollectionEdit(afterRows, expected)
         : !scored && proposal.workspaceTrial ? !!countChangesInside(rows, afterRows, proposal.workspaceTrial)
         : !scored && proposal.expected ? proposal.expected === explorationKey(after, afterRows, proposal.panel) : null;
+      let observed: string | undefined;
+      if (proposal.contextProbe && proposal.panel && before.level_epoch === after.level_epoch && before.state === after.state) {
+        const { terrain, actor } = proposal.contextProbe;
+        const area = proposal.panel.area;
+        const next = actor && state.panelWalker && panelActor(state.panelWalker, afterRows, area);
+        const region = terrain ? `The area around ${panelPosition(terrain)}` : 'The playing surface';
+        const changed = changedWithin(rows, afterRows, terrain ?? area);
+        const movement = next ? (sameBox(actor!, next) ? ` The piece stayed at ${panelPosition(next)}.` : ` The piece reached ${panelPosition(next)}.`)
+          : actor ? ' The piece’s position remains unresolved.' : '';
+        const elsewhere = terrain && !changed && changedWithin(rows, afterRows, area) ? ' The playing surface changed elsewhere.' : '';
+        observed = `${region} ${changed ? 'changed' : 'kept its appearance'}.${movement}${elsewhere}`;
+      } else if (proposal.mechanismMove && proposal.panel && before.level_epoch === after.level_epoch && before.state === after.state) {
+        const tool = state.animatedPanelControls?.[proposal.mechanismMove.motion.tool]?.region;
+        const delta = tool && panelToolTranslation(rows, afterRows, proposal.panel.area, tool);
+        if (tool && delta) observed = `The tool moved from ${panelPosition(tool)} to ${panelPosition(shiftedPanelBox(tool, delta))}.`;
+      }
       return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
         : expected ? (matched ? 'collection_edit_confirmed' : 'collection_edit_contradicted')
           : proposal.workspaceTrial ? (matched ? 'workspace_changed_with_example_preserved' : 'workspace_change_unconfirmed')
           : matched === false ? 'public_transition_contradicted'
             : proposal.panelTest && proposal.panel ? (changedWithin(rows, afterRows, proposal.panel.area)
               ? 'input_changed_playing_surface' : 'input_left_playing_surface_unchanged') : 'observed_public_input_return',
-        ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
+        ...(observed ? { observed } : {}), ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
     async record(before, after, command, rows, afterRows, proposal, index, frames) {
       acquireFieldCarry(before, after, command, rows, afterRows, proposal.fieldCarryPlan?.marks);

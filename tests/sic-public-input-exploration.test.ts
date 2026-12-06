@@ -225,6 +225,43 @@ test('a witnessed transport can be replayed to reach an untried placement despit
   assert.ok(proposal.route_refs?.includes('witnessed_transport'));
 });
 
+test('a terrain control retest describes its prior region and the measured return', async () => {
+  const rows = Array.from({ length: 18 }, (_, y) => Array.from({ length: 32 }, (_, x) => {
+    if (x < 16) return x >= 4 && x <= 5 && y >= 4 && y <= 5 ? 14 : 1;
+    return y >= 6 && y <= 8 && [20, 23, 26, 29].some(start => x === start || x === start + 1) ? 7 : 2;
+  }));
+  const inputs = [1, 2, 3, 4].map(id => ({ action_ref: `ACTION${id}`, data: {} }));
+  const refs = [...inputs.map(input => input.action_ref), 'ACTION6'];
+  const observe = (frame: NativeRows, step: number) => measureNativeObservation({
+    frame_rows: frame, frame_hash: String(step), level: 1, levels_completed: 0,
+    available_action_refs: refs, state: 'NOT_FINISHED',
+  }, step);
+  const before = await observe(rows, 1), panel = visibleCommandPanel(rows);
+  assert.ok(panel);
+  const button = panel.buttons[0]!, [x, y] = componentCenterPoint(button);
+  const command = { action_ref: 'ACTION6', data: { x, y } };
+  const family = createSicPublicInputExploration();
+  await family.attachPrograms!(new NativeKnowledgeStore('terrain-retest', 'current'));
+  family.restore({ ...family.state(), epoch: before.level_epoch, panelArrival: 'earlier_arrival',
+    panelWalker: { ink: 14, floor: 1, controls: {
+      ACTION1: { delta: [0, -2], evidence: 'measured_direction' },
+      ACTION2: { delta: [0, 2], evidence: 'measured_direction' },
+      ACTION3: { delta: [-2, 0], evidence: 'measured_direction' },
+      ACTION4: { delta: [2, 0], evidence: 'measured_direction' },
+    } },
+    panelEffects: [{ command, box: button.bbox, ink: button.color, evidence: 'earlier_terrain_change', affected: [8, 8, 13, 10] }],
+  });
+  const proposal = await family.propose(before, rows, inputs, 1);
+  assert.ok(proposal);
+  assert.deepEqual(proposal.actions, [command]);
+  assert.match(proposal.steps?.[0]?.resolutionExplanation?.expected ?? '', /area around board position.*piece stays/);
+  const returned = rows.map(row => [...row]);
+  returned[9]![10] = 3;
+  const after = await observe(returned, 2);
+  const verdict = await family.after(proposal, 0, before, after, rows, returned);
+  assert.match(verdict.observed ?? '', /area around board position.*changed.*piece stayed/);
+});
+
 test('a panel comparison projects a guarded route using measured commands and an untested matching marker', () => {
   const board = (ax: number, ay: number, mark = true) => Array.from({ length: 14 }, (_, y) =>
     Array.from({ length: 14 }, (_, x) => {
