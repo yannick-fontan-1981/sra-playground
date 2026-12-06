@@ -204,6 +204,10 @@ test('the public alternative-selection return binds the active slot and rejects 
     captured.observation, rows, [], 24);
   const proposal = await offer();
   assert.deepEqual(proposal?.actions, [{ action_ref: 'ACTION1', data: {} }]);
+  const explanation = proposal?.steps?.[0]?.resolutionExplanation;
+  assert.ok(explanation?.primaryEvidence, 'The selected pair cites the earlier measured crossing');
+  assert.ok(explanation?.alternatives?.some((entry: { reason: string }) => entry.reason.includes('prepared pattern')),
+    'Unselected directions are explained against the same prepared crossing');
   assert.equal(captured.actual.family, preparedEffectsId);
   const selected = captured.memory.state.layout.controllers.find((control: any) => control.key === captured.memory.state.selected);
   const [x, y] = selected.point;

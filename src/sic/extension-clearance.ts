@@ -11,6 +11,9 @@ export type ClearanceLayout = { field: NativeBox; bodies: Body[]; targets: Targe
   panels?: NativeBox[]; coupledTargets?: true };
 export type ClearanceMove = { body: number; delta: 1 | -1; receivers?: number[] };
 export type ClearanceProjection = { boxes: NativeBox[]; caps: (NativeBox | null)[]; markers: (NativePoint | null)[] };
+type ClearancePress = { point: NativePoint } & (
+  { kind: 'contradicted' | 'outside_model' } | { kind: 'fits'; projected: ClearanceProjection }
+  | { kind: 'overlap'; bars: readonly [number, number] });
 
 const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
 const center = ([l, t, r, b]: NativeBox): NativePoint => [(l + r) / 2, (t + b) / 2];
@@ -191,6 +194,11 @@ export const clearanceMoved = (lengths: readonly number[], move: ClearanceMove) 
   lengths.map((value, i) => (move.receivers ? move.receivers.includes(i) : i === move.body) ? value + move.delta : value);
 export const clearanceEdge = (lengths: readonly number[], move: ClearanceMove) => [lengths.join(','), move.body, move.delta].join('/');
 
+function clearanceMoveFor(layout: ClearanceLayout, body: number, delta: 1 | -1): ClearanceMove {
+  const receivers = receiversOf(layout.bodies, body);
+  return receivers.length > 1 ? { body, delta, receivers } : { body, delta };
+}
+
 export function clearanceProject(layout: ClearanceLayout, lengths: readonly number[]): ClearanceProjection {
   const boxes: NativeBox[] = [], caps: (NativeBox | null)[] = [], markers: (NativePoint | null)[] = [];
   for (const [index, { box, cap, marker, parent, axis, sign }] of layout.bodies.entries()) {
@@ -210,10 +218,36 @@ export function clearanceProject(layout: ClearanceLayout, lengths: readonly numb
   return { boxes, caps, markers };
 }
 
+function insideClearanceField(layout: ClearanceLayout, positions: ClearanceProjection, footprints: readonly NativeBox[]) {
+  return positions.boxes.every((box, i) => extent(box, layout.bodies[i]!.axis) >= 1 && contains(layout.field, footprints[i]!));
+}
+
 function allowed(layout: ClearanceLayout, positions: ClearanceProjection): boolean {
   const footprints = positions.boxes.map((box, i) => surround(box, positions.caps[i]!));
-  return positions.boxes.every((box, i) => extent(box, layout.bodies[i]!.axis) >= 1 && contains(layout.field, footprints[i]!))
+  return insideClearanceField(layout, positions, footprints)
     && footprints.every((a, i) => footprints.slice(0, i).every(b => !intersects(a, b)));
+}
+
+export function clearancePressAlternatives(layout: ClearanceLayout, lengths: readonly number[], rejected: readonly string[], selected: ClearanceMove): ClearancePress[] {
+  const selectedButton = layout.bodies[selected.body]!.buttons?.[selected.delta === 1 ? 0 : 1];
+  const rejectedEdges = new Set(rejected);
+  return layout.bodies.flatMap((body, index) => {
+    if (!body.buttons || receiversOf(layout.bodies, index)[0] !== index) return [];
+    return ([1, -1] as const).flatMap<ClearancePress>(delta => {
+      const button = body.buttons![delta === 1 ? 0 : 1];
+      if (selectedButton && same(button.point, selectedButton.point)) return [];
+      const move = clearanceMoveFor(layout, index, delta);
+      if (rejectedEdges.has(clearanceEdge(lengths, move))) return [{ point: button.point, kind: 'contradicted' }];
+      const projected = clearanceProject(layout, clearanceMoved(lengths, move));
+      const footprints = projected.boxes.map((box, i) => surround(box, projected.caps[i]!));
+      if (!insideClearanceField(layout, projected, footprints)) return [{ point: button.point, kind: 'outside_model' }];
+      for (const [i, first] of footprints.entries()) {
+        const other = footprints.findIndex((second, j) => j < i && intersects(first, second));
+        if (other >= 0) return [{ point: button.point, kind: 'overlap', bars: [i, other] }];
+      }
+      return [{ point: button.point, kind: 'fits', projected }];
+    });
+  });
 }
 
 export function clearanceObserved(rows: NativeRows, layout: ClearanceLayout, projection: ClearanceProjection): boolean {
@@ -248,15 +282,11 @@ function routeTo(node: RouteNode, queue: readonly RouteNode[]): ClearanceMove[] 
 export async function chooseClearanceRoute(layout: ClearanceLayout, lengths: readonly number[], rejected: readonly string[], remaining: number,
   execution?: NativeExecution): Promise<ClearanceMove[]> {
   const blocked = new Set(rejected);
-  const moveFor = (body: number, delta: 1 | -1): ClearanceMove => {
-    const receivers = receiversOf(layout.bodies, body);
-    return receivers.length > 1 ? { body, delta, receivers } : { body, delta };
-  };
   const goalBodies = new Set<number>();
   const suffix: ClearanceMove[] = [];
   for (const target of layout.coupledTargets ? [] : layout.targets) {
     if (goalBodies.has(target.body)) continue;
-    const move = moveFor(target.body, 1), receivers = move.receivers ?? [target.body];
+    const move = clearanceMoveFor(layout, target.body, 1), receivers = move.receivers ?? [target.body];
     for (const receiver of receivers) goalBodies.add(receiver);
     for (let count = lengths[target.body]!; count < target.amount; count++) suffix.push(move);
   }
@@ -264,7 +294,7 @@ export async function chooseClearanceRoute(layout: ClearanceLayout, lengths: rea
   if (!layout.coupledTargets && !layout.targets.every(({ body, amount }) => verifiedTerminal[body] === amount)) return [];
   if (suffix.length > remaining) return [];
   const moves = layout.bodies.flatMap((body, i) => body.buttons && !goalBodies.has(i)
-    && receiversOf(layout.bodies, i)[0] === i ? ([1, -1] as const).map(delta => moveFor(i, delta)) : []);
+    && receiversOf(layout.bodies, i)[0] === i ? ([1, -1] as const).map(delta => clearanceMoveFor(layout, i, delta)) : []);
   const queue: RouteNode[] = [{ lengths, depth: 0, parent: -1 }];
   const visited = new Set([lengths.join(',')]);
   for (let i = 0; i < queue.length && i < 40_000; i++) {
