@@ -39,6 +39,7 @@ type Intent = 'motion' | 'attach' | 'release';
 type TransferRoute = { part: NativePoint; contact: NativePoint; landing: NativePoint; handoff: boolean };
 type Step = { input: string; intent: Intent; prediction: Move | null; target: NativePoint | null; waitForTransport?: true;
   intercept?: true;
+  interceptApproach?: { stance: NativePoint; forecastTurns?: number };
   route?: Motion[]; delivery?: { part: NativePoint; receiver: NativePoint; actions: number; alternatives: number };
   transfer?: TransferRoute & { alternatives: number } };
 type TransferOption = { step: Step; cost: number; transfer: TransferRoute };
@@ -91,6 +92,19 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
     const required = actions - index;
     return `The selected delivery takes the part from ${deliveryPosition(part)} to the receiver at ${deliveryPosition(receiver)}. `
       + `${required} ${required === 1 ? 'action remains' : 'actions remain'} on the selected route. It has the fewest actions among ${alternatives} ${alternatives === 1 ? 'route' : 'routes'} the model could complete.`;
+  }
+  if (step.interceptApproach && step.target) {
+    const stance = deliveryPosition(step.interceptApproach.stance);
+    const target = deliveryPosition(step.target);
+    const turns = step.interceptApproach.forecastTurns;
+    if (turns !== undefined) {
+      const duration = `${turns} ${turns === 1 ? 'turn' : 'turns'}`;
+      const forecast = index === 0 ? `Earlier turns suggest the other moving piece will reach ${target} in ${duration}.`
+        : `At the start of this plan, the model expected the other moving piece at ${target} after ${duration}.`;
+      return forecast + (step.waitForTransport ? ` Hold at ${stance} to see if it comes within contact range.`
+          : ` The route reaches ${stance} in time to face it and test contact.`);
+    }
+    return `The route ends at ${stance}, facing the other moving piece at ${target}. From there SIC can test contact and see whether it clears the delivery route.`;
   }
   if (step.waitForTransport) {
     const moving = step.prediction && !same(step.prediction.pose, scene.pose);
@@ -580,7 +594,7 @@ function planInterception(local: State, scene: Scene, rows: NativeRows, commands
   const fixed = new Set([...positions(scene), target].map(key));
   const route = shortest({ pose: scene.pose, face: scene.face, cargo: null }, fixed, floor,
     commands, state => same(add(state.pose, state.face), target));
-  return route?.step ? { ...route.step, target } : null;
+  return route?.step ? { ...route.step, target, interceptApproach: { stance: route.end.pose } } : null;
 }
 
 function planDelivery(local: State, scene: Scene, rows: NativeRows, commands: Readonly<Record<string, NativePoint>>,
@@ -646,7 +660,7 @@ function parallelInterception(local: State, scene: Scene, rows: NativeRows, form
   const options = forms.flatMap(form => {
     if (same(form.point, ahead) && form.inset) return [{ form, length: 0, step: contact(form.point) }];
     const route = approach(form.point);
-    if (route?.step) return [{ form, length: route.length, step: { ...route.step, target: form.point } }];
+    if (route?.step) return [{ form, length: route.length, step: { ...route.step, target: form.point, interceptApproach: { stance: route.end.pose } } }];
     const input = same(form.point, ahead) && Object.keys(commands).find(input => same(commands[input]!, scene.face));
     return input ? [{ form, length: 1, step: { input, intent: 'motion', prediction: start, target: form.point } satisfies Step }] : [];
   }).sort((a, b) => a.length - b.length);
@@ -666,7 +680,8 @@ function parallelInterception(local: State, scene: Scene, rows: NativeRows, form
     forecast = point(first[0]);
     const target = approach(forecast);
     if (!target || target.length > time || !target.step && scene.boxes[key(ahead)]) continue;
-    predictions.push({ step: { ...(target.step ?? wait), target: forecast }, time, length: target.length });
+    predictions.push({ step: { ...(target.step ?? wait), target: forecast,
+      interceptApproach: { stance: target.end.pose, forecastTurns: time } }, time, length: target.length });
   }
   predictions.sort((a, b) => a.time - b.time || a.length - b.length);
   const world = JSON.stringify([scene.pose, scene.face, scene.boxes, forms]), tried = parallel.probes[world] ?? [];
@@ -1305,6 +1320,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         : step.intent === 'release' ? 'Release the part in the local receiver' : 'Bring the part to a local receiver'
         : null;
       const situation = sectorSituation ?? (parallel && step.intercept ? 'Compare contact with the carrier in front while other parts keep moving'
+        : step.interceptApproach ? 'Get in position to test contact with the other moving piece'
         : parallel && step.waitForTransport ? 'Leave the approach free while the other carrier completes its movement'
         : parallel && !local.held && local.parallel?.approach.length ? 'Keep the observed approach open for the last part'
         : step.intercept ? geometry.transferPads ? 'Test contact with the carrier at the observed frontal position'
@@ -1370,7 +1386,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           const motion = destination ? { pose: destination.pose, face: destination.face, cargo: walk?.[index]?.cargoAfter ?? null } : prediction;
           const expected = step.intercept
             ? 'Check what changes when the other carrier is contacted.'
-            : step.waitForTransport ? `${deliveryMovement(origin, motion)} Watch whether an undelivered part moves.`
+            : step.waitForTransport ? `${deliveryMovement(origin, motion)} ${step.interceptApproach && step.target
+              ? `Watch how the other moving piece approaches the predicted contact square at ${deliveryPosition(step.target)}.`
+              : 'Watch whether an undelivered part moves.'}`
             : step.intent === 'attach' ? 'The part in front should change at the contact while the controlled piece stays in place.'
             : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(step.target)}` : ' in place'} after detaching.`
             : deliveryMovement(origin, motion);
