@@ -143,13 +143,16 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const isFinalLink = landingOptions === offer.edges.length;
       const ink = colorName(offer.target.inside!, observation.palette ?? []);
       const direction = publicActionLabels[offer.action.action_ref];
+      const goalMarker = `the ${ink} marker matching the start`;
+      const locationsAtGoal = `${landingOptions} of the ${offer.edges.length} possible locations`;
       const why = isPrerequisite
         ? `Visit the ${ink} marker before the destination. Its color matches a link and is absent from the visible slots. ${direction} starts the ${offer.distance === 1 ? 'one-move' : `${offer.distance}-move`} route to the marker.`
-        : isFinalLink ? `${direction} takes every location still consistent with the return through the final connection to the ${ink} marker matching the start.`
-          : positions.length > 1 ? `The room could be at ${positions.length} chart positions. The shortest usable routes from all of them start with ${direction}, so SIC can continue before resolving the location.`
-            : `${direction} starts the shortest usable route of ${offer.distance} moves to the ${ink} marker matching the start. The route avoids links whose matching color is still missing.`;
+        : isFinalLink ? `${direction} connects every plausible room to ${goalMarker} on this move.`
+          : positions.length > 1 ? `The shortest usable routes from all ${positions.length} plausible rooms start with ${direction}.${landingOptions
+            ? ` It can reach ${goalMarker} now from ${locationsAtGoal}.` : ''} The longest of those routes takes ${offer.distance} moves.`
+            : `${direction} starts the shortest usable route of ${offer.distance} moves to ${goalMarker}. The route avoids links whose matching color is still missing.`;
       const expected = isFinalLink ? 'Check whether this last connection advances the game, and look for a position mark that confirms the landing.'
-        : landingOptions > 0 ? 'This direction could already reach the marker on one of the plausible routes. Check for a position mark or an advance to the next level.'
+        : landingOptions > 0 ? `Check for a position mark near ${goalMarker} or an advance to the next level.`
         : provisional ? 'Check whether this direction really leads through the suggested connection.'
         : isPrerequisite && offer.distance === 1 ? `Check whether reaching this marker adds ${ink} to a visible slot.`
           : 'Compare the returned room and any visible position mark with the next link in the chart.';
@@ -191,14 +194,14 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       return { matched: null, seal_prefix: true, reason: 'compare_chart_scene_inventory_and_returned_boundary' };
     },
-    record(before, after, _command, first, second, proposal, _index, frames) {
+    record(before, after, command, first, second, proposal, _index, frames) {
       const { local, edges } = proposal;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
-        return { events: [], ...(after.levels_completed > before.levels_completed && proposal.landingOptions > 0 ? {
-          reviewEvidence: proposal.landingOptions === edges.length
-            ? 'SIC took the last connection predicted to reach the marker matching the start. The landing on that marker remains unverified in the return.'
-            : 'The chosen direction could reach the marker matching the start from one of the plausible locations. The final location remains unverified in the return.',
-        } : {}) };
+        if (after.levels_completed <= before.levels_completed || proposal.landingOptions === 0) return { events: [] };
+        const direction = publicActionLabels[command.action_ref];
+        const paths = proposal.landingOptions === edges.length ? 'every plausible position'
+          : `${proposal.landingOptions} of the ${edges.length} plausible positions`;
+        return { events: [], reviewEvidence: `${direction} was predicted to reach the marker matching the start from ${paths}. The landing remains unverified in the returned frames.` };
       }
       const from = chartInventory(first, local.chart);
       const changed = chartScene(first, local.chart) !== chartScene(second, local.chart);

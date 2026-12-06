@@ -4,6 +4,7 @@ import type { JsonValue } from '../logos-engine/ir.ts';
 import type { BrowserV6Agent, V6AgentSnapshot } from '../runtime/v6-agent.ts';
 import { contrastControlOperations, contrastControlsModule, contrastControlsWorkflow,
   defaultContrastCardSettings, readContrastCardSettings } from './contrast-controls-card.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export function bindSrcStrategyEditor(container: HTMLElement, agent: BrowserV6Agent) {
   const details = document.createElement('details');
@@ -55,8 +56,10 @@ export function bindSrcStrategyEditor(container: HTMLElement, agent: BrowserV6Ag
   };
   const describe = (result: JsonValue) => {
     if (!isJsonObject(result) || !isJsonObject(result.target)) return 'The card abstains';
+    const { x, y } = result.target;
+    if (typeof x !== 'number' || typeof y !== 'number') return 'The card abstains';
     const count = result.minimumChanges;
-    return `Click (${result.target.x}, ${result.target.y}), check at least ${count} changed ${count === 1 ? 'indicator' : 'indicators'}`;
+    return `Click at ${boardPixelLocation(x, y)} and check for at least ${count} changed ${count === 1 ? 'indicator' : 'indicators'}`;
   };
 
   form.addEventListener('input', () => {

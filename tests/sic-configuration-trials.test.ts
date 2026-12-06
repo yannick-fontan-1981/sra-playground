@@ -55,6 +55,7 @@ test('a matching new board cannot confirm the previous combination', () => {
   const after = { ...before, level: 2, level_epoch: 2, levels_completed: 1 };
   const review = reviewConfigurationTrial(trial, memory, before, after, first, second, [first, second]);
   assert.match(review?.reviewEvidence ?? '', /before that combination could be verified/);
+  assert.match(review?.reviewEvidence ?? '', /the one frame from the preceding board, the targeted site stays color 3/);
   assert.equal(review?.resolutionCompletion, undefined);
 });
 

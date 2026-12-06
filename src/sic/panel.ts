@@ -11,6 +11,7 @@ import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
 import { isCompletionProof, recordedExplorationOutcome, type ResolutionLevel } from './resolution-summary.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
 import ls20ShapeExit from './ls20-review-evidence.json';
@@ -130,7 +131,7 @@ const summaries: Record<ControlEffectResolution['outcome'], string> = {
 };
 
 function actionLabel(action: AgentAction): string {
-  return action.id === 6 ? `Click at (${action.data.x}, ${action.data.y})` : commands[action.id]!;
+  return action.id === 6 ? `Click at ${boardPixelLocation(action.data.x, action.data.y)}` : commands[action.id]!;
 }
 
 function selectPerspective(panel: HTMLElement, selected: HTMLButtonElement): void {
@@ -823,7 +824,7 @@ function renderClickReturns(panel: HTMLElement, returns: readonly NativeClickRet
     row.dataset.sicReturnSequence = String(receipt.sequence);
     row.tabIndex = -1;
     const heading = document.createElement('strong');
-    heading.textContent = `Level ${receipt.fromLevel} · Action ${receipt.sequence} · Click (${receipt.point.join(', ')})`;
+    heading.textContent = `Level ${receipt.fromLevel} · Action ${receipt.sequence} · Click at ${boardPixelLocation(...receipt.point)}`;
     row.append(heading);
     const preview = renderClickPreview(receipt, palette);
     if (preview) row.append(preview);

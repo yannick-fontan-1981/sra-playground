@@ -4,7 +4,7 @@ import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativePro
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
-import { completionAnimationOnOldBoard, observeScopedWinningReaction } from './observed-role-completion.ts';
+import { completionAnimationOnOldBoard, observeAnchoredWinningReaction, observeScopedWinningReaction } from './observed-role-completion.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureInsetContact } from './inset-contact.ts';
@@ -193,8 +193,22 @@ function observeInsetArrival(proposal: Proposal, body: Body, source: NativePoint
   const forecast = arrivedAtTarget
     ? `SIC expected the piece to reach the inlaid motif at ${target}. The available images leave contact unverified.`
     : `The level advanced during the approach to the inlaid motif at ${target}. The projected next position was ${landing}, which remains unverified.`;
-  return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
-    reviewEvidence: reaction ? `${reaction.detail} ${forecast}` : forecast };
+  if (reaction) return { events: [], resolutionCompletion: reaction.resolutionCompletion, reviewEvidence: `${reaction.detail} ${forecast}` };
+  const observedAtStart = pixelsAt(first, source, body.pitch).some(value => value !== body.floor);
+  const distance = ([x, y]: NativeBox) => Math.abs(x - end[0]) + Math.abs(y - end[1]);
+  const otherLandmarks = before.entities.filter(entity => entity.palette_value !== body.floor && entity.area >= body.pitch
+    && entity.area <= 3 * body.pitch ** 2 && !overlaps(region, entity.bbox))
+    .sort((a, b) => distance(a.bbox) - distance(b.bbox)).slice(0, 3);
+  const anchors = [
+    ...(observedAtStart ? [{ box: start, description: `The tracked starting square at ${position(source)}` }] : []),
+    ...otherLandmarks.map(({ bbox }) => ({ box: bbox, description: `The nearby shape at ${position([bbox[0], bbox[1]])}` })),
+  ];
+  for (const anchor of anchors) {
+    const observed = observeAnchoredWinningReaction(before, after, first, second, frames, end, [anchor.box]);
+    if (observed) return { events: [], resolutionCompletion: observed.resolutionCompletion,
+      reviewEvidence: `${observed.pixels} ${observed.pixels === 1 ? 'pixel changed' : 'pixels changed'} in the projected landing at ${landing}. ${anchor.description} kept its appearance. ${forecast}` };
+  }
+  return { events: [], reviewEvidence: forecast };
 }
 
 function orientedExitEvidence(local: OrientedCycleState, step: CompositeCycleStep, first: NativeRows, frames: readonly NativeRows[]) {
@@ -863,13 +877,20 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           const end = body && landing && footprint(landing, body.pitch);
           const reserve = state.reserveBand ?? proposal.managed?.reserveBand;
           const gauge: NativeBox | undefined = reserve && [reserve.left, reserve.row, reserve.right - 1, reserve.row + 1];
-          const reaction = start && end && observeScopedWinningReaction(before, after, first, second, frames,
-            [encloseReturnRegions(start, [end]), ...(gauge ? [gauge] : [])], [start, end]);
-          const observedFrame = reaction && frames[reaction.resolutionCompletion.frameIndex];
+          const path = start && end && encloseReturnRegions(start, [end]);
+          const reaction = path && start && end && observeScopedWinningReaction(before, after, first, second, frames,
+            [path, ...(gauge ? [gauge] : [])], [start, end]);
+          const comparedMotif = path && proposal.pair?.sites.find((site): site is [number, number, number, number] =>
+            site.length === 4 && !overlaps(path, site));
+          const anchored = !reaction && path && comparedMotif
+            ? observeAnchoredWinningReaction(before, after, first, second, frames, path, [comparedMotif]) : undefined;
+          const witness = reaction?.resolutionCompletion ?? anchored?.resolutionCompletion;
+          const observedFrame = witness && frames[witness.frameIndex];
           const spent = reserve && observedFrame ? reserveSteps(first, reserve) - reserveSteps(observedFrame, reserve) : 0;
           const cost = spent > 0 ? ` The measured reserve fell by ${moves(spent)}.` : '';
-          return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
-            reviewEvidence: `SIC reused the measured rotation to prepare the motif alignment.${landing ? ` The move was expected to reach ${position(landing)}.` : ''}${reaction ? ` ${reaction.detail}${cost}` : ''} The available images leave the final arrival unverified.` };
+          const detail = reaction?.detail ?? (anchored ? `${anchored.pixels} ${anchored.pixels === 1 ? 'pixel changed' : 'pixels changed'} around the starting square and the projected landing. The separate motif kept its appearance.` : '');
+          return { events: [], ...(witness ? { resolutionCompletion: witness } : {}),
+            reviewEvidence: `SIC reused the measured rotation to prepare the motif alignment.${landing ? ` The move was expected to reach ${position(landing)}.` : ''}${detail ? ` ${detail}${cost}` : ''} The available images leave the final arrival unverified.` };
         }
         if (compositeEvidence && (after.level_epoch !== before.level_epoch || after.state !== before.state)) return compositeEvidence;
         const step = proposal.cycle?.step;

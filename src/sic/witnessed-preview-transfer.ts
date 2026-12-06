@@ -1,5 +1,6 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { same, diff, type XY } from './access-terrain.ts';
 import { poseRole } from './occupancy-programs.ts';
 import { observedPatternArrival } from './completion-evidence.ts';
@@ -517,19 +518,27 @@ export function measureWitnessedArrival(
   return { forecast: x, status, actual: subject?.at ?? null, actualBox: subject?.box ?? null };
 }
 
-export function observeWinningPreviewArrival(x: ReadOffer, before: NativeObservation, after: NativeObservation,
-  rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[]) {
+const visibleAtRecordedPosition = (frame: NativeRows, item: NativeObservation['entities'][number]) => item.mask.every(([dx, dy]) =>
+  frame[item.bbox[1] + dy]?.[item.bbox[0] + dx] === item.palette_value);
+const entityCenter = ({ bbox: [l, t, r, b] }: NativeObservation['entities'][number]): XY => [l + r, t + b];
+
+function previewBodies(x: ReadOffer, before: NativeObservation) {
   if (x.before !== before.observation_ref) return undefined;
   const bodies = before.entities.filter(entity => poseRole(entity) === x.actor);
-  const center = ({ bbox: [l, t, r, b] }: typeof bodies[number]): XY => [l + r, t + b];
-  const origins = bodies.filter(entity => same(center(entity), x.from));
-  const peers = bodies.filter(entity => x.peers.some(site => same(center(entity), site)));
+  const origins = bodies.filter(entity => same(entityCenter(entity), x.from));
+  const peers = bodies.filter(entity => x.peers.some(site => same(entityCenter(entity), site)));
   if (origins.length !== 1 || peers.length !== x.peers.length || bodies.length !== peers.length + 1) return undefined;
-  const origin = origins[0]!;
+  return { origin: origins[0]!, peers };
+}
+
+export function observeWinningPreviewArrival(x: ReadOffer, before: NativeObservation, after: NativeObservation,
+  rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[]) {
+  const tracked = previewBodies(x, before);
+  if (!tracked) return undefined;
+  const { origin, peers } = tracked;
   const active = completionAnimationOnOldBoard(before, after, rows, returned, frames);
   for (const [index, frame] of active.entries()) {
-    if (!frame.length || peers.some(peer => peer.mask.some(([dx, dy]) =>
-      frame[peer.bbox[1] + dy]?.[peer.bbox[0] + dx] !== peer.palette_value))) continue;
+    if (!frame.length || !peers.every(peer => visibleAtRecordedPosition(frame, peer))) continue;
     const targets = geometricComponents(frame).filter(part => part.color === origin.palette_value
       && part.area === origin.mask.length && covers({ box: part.bbox }, x.indicated));
     if (targets.length !== 1) continue;
@@ -538,6 +547,34 @@ export function observeWinningPreviewArrival(x: ReadOffer, before: NativeObserva
     if (arrival) return { ...arrival, frameIndex: index };
   }
   return undefined;
+}
+
+export function observeWinningPreviewReaction(x: ReadOffer, before: NativeObservation, after: NativeObservation,
+  rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[]) {
+  const tracked = previewBodies(x, before);
+  if (!tracked) return undefined;
+  const { origin, peers } = tracked;
+  const markers = before.entities.filter(entity => poseRole(entity) === x.indicator && same(entityCenter(entity), x.indicated));
+  const marker = markers.length === 1 ? markers[0]! : undefined;
+  if (!peers.length && !marker) return undefined;
+  const [left, top] = origin.bbox;
+  const ink = origin.palette_value;
+  if (!origin.mask.every(([dx, dy]) => rows[top + dy]?.[left + dx] === ink)) return undefined;
+  const active = completionAnimationOnOldBoard(before, after, rows, returned, frames);
+  let best: { frameIndex: number; pixels: number; preservedPeers: typeof peers; markerPreserved: boolean } | undefined;
+  for (const [index, frame] of active.entries()) {
+    if (!frame.length) continue;
+    const preservedPeers = peers.filter(peer => visibleAtRecordedPosition(frame, peer));
+    const markerPreserved = !!marker && visibleAtRecordedPosition(frame, marker);
+    if (!preservedPeers.length && !markerPreserved) continue;
+    const changed = origin.mask.filter(([dx, dy]) => frame[top + dy]?.[left + dx] !== ink).length;
+    if (!changed || changed <= (best?.pixels ?? 0)) continue;
+    best = { pixels: changed, frameIndex: index, preservedPeers, markerPreserved };
+  }
+  if (!best) return undefined;
+  const bounds = encloseReturnRegions(origin.bbox, [...best.preservedPeers.map(peer => peer.bbox), ...(best.markerPreserved && marker ? [marker.bbox] : [])]);
+  return { resolutionCompletion: { frameIndex: best.frameIndex, bounds, effectOnly: true as const }, pixels: best.pixels,
+    peers: best.preservedPeers.length, markerPreserved: best.markerPreserved };
 }
 
 export function checkWitnessedPreview(
