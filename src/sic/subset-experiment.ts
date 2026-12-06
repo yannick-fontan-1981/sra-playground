@@ -1,7 +1,7 @@
 import { measureSubsetScene, subsetFeedback } from '../logos-engine/v6-subset-diagnosis.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRecordResult } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
@@ -26,11 +26,17 @@ type Scene = { boxes: NativeBox[]; focus: number[]; universe_ref: string; scope_
 type Choice = { point: NativePoint; shape?: string; group: number[] };
 type State = { epoch: number; universe: string; possible: number[]; tried: string[]; press: Record<string, string>; navigation: Record<string, string>;
   posteriorRef?: string | null };
-type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: string };
+type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: string;
+  sicLocalDecision: { strategy: Strategy } & NativeRecord };
 const empty: State = { epoch: 0, universe: '', possible: [], tried: [], press: {}, navigation: {} };
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const attempt = (focus: readonly number[], point: NativePoint) => JSON.stringify([focus, point]);
 const site = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+const cells = (count: number) => `${count} ${count === 1 ? 'cell' : 'cells'}`;
+
+function finding(verdict: NonNullable<NativeRecordResult['resolutionFinding']>['verdict'], observed: string) {
+  return { reviewEvidence: observed, resolutionFinding: { verdict, observed } };
+}
 
 export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
   let memory = structuredClone(empty);
@@ -89,23 +95,22 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       }
       const reasons = {
         separate_candidates: {
-          why: `The control tests a known group with ${inside} candidates inside and ${outside} outside. Either outcome leaves at most ${Math.max(inside, outside)} candidates, the tightest bound from the available group tests.`,
-          expected: 'Under the one-candidate hypothesis, a broad response keeps the candidates inside this group. A local response keeps those outside it. Only a classified response can narrow the list.',
+          why: `SIC has seen this kind of control test a group. This group contains ${inside} of the ${current.possible.length} possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most ${Math.max(inside, outside)}.`,
+          expected: `If one cell triggers the response across the board, that response would leave ${cells(inside)} inside this group still possible. A response limited to the group would leave ${cells(outside)} outside it still possible.`,
         },
         learn_group_control: {
-          why: `The control covers ${inside} of ${current.possible.length} candidates. Its mark has the most filled pixels per column among the untested controls that divide the candidates.`,
-          expected: 'A broad or local animation would show a group test. A change in which group is visible would show a navigation control. An unchanged return leaves the role open.',
+          why: `SIC is looking for the cell that could trigger a response across the board. The mark at ${site(choice.point)} is linked by color to a group containing ${inside} of ${current.possible.length} possible answers. SIC tries this mark first because it has the most filled pixels per column among the untested marks linked to groups that divide the possibilities.`,
+          expected: 'If the cells respond in an animation, this control can test a group. If it changes which cells are visible, it can change the view. Check which effect appears before ruling out any answers.',
         },
         access_smaller_group: {
-          why: prior ? 'This kind of control previously changed which group was visible. A narrower group could make a more informative test possible.'
+          why: prior ? 'This kind of control previously changed which cells were visible. Showing a smaller group could expose a test that rules out more possibilities.'
             : 'A group test needs a verified control that splits the remaining candidates. SIC tries the first eligible control whose testing effect is still open.',
-          expected: 'Check whether a new group becomes visible and whether the candidate set needs to change.',
+          expected: 'Check whether the control changes which cells are visible. A change of view alone leaves the possible answers as they were.',
         },
         confirm_candidate: {
           why: current.possible.length === 1 ? `One candidate remains under the current hypothesis. Its cell at ${site(choice.point)} can now be tested directly.`
             : `The current view offers no suitable group test. The cell at ${site(choice.point)} is the first untested candidate of the ${current.possible.length} remaining.`,
-          expected: `A broad response would support this candidate. A response that stays at the cell would ${current.possible.length === 1
-            ? 'contradict the remaining hypothesis' : 'support looking elsewhere'}. Check whether the game records progress.`,
+          expected: 'If this is the deciding cell, its response should spread across the board. A response limited to this cell would count against it under the current rule. Check whether the game advances.',
         },
       };
       const goal = { kind: 'identify_influential_member', scope: ref.split(':revision:', 1)[0]!, subjects: [scene.universe_ref],
@@ -139,19 +144,25 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       let frameIndex = -1;
       const feedback = subsetFeedback(rows, frames.length ? frames : [returned], scene, index => { frameIndex = index; });
       const { shape } = proposal.choice;
+      const { strategy } = proposal.sicLocalDecision;
       if (feedback?.status === 'sealed_scope_feedback') {
         if (shape) memory.press[shape] = after.observation_ref;
         const observed = new Set<number>(feedback.tested);
+        const matchesGroup = proposal.choice.group.length === observed.size && proposal.choice.group.every(member => observed.has(member));
         const previousCount = memory.possible.length;
         const remaining = memory.possible.filter(member => observed.has(member) === (feedback.label === 'GLOBAL'));
         if (remaining.length) {
           memory.possible = remaining;
           memory.posteriorRef = after.observation_ref;
         }
-        const response = feedback.label === 'GLOBAL' ? 'The animation spread from the tested group across the board.'
-          : 'The animation stayed within the tested group.';
-        const result = remaining.length ? `Under the one-candidate explanation, ${remaining.length} of ${previousCount} candidates ${remaining.length === 1 ? 'remains' : 'remain'} ${feedback.label === 'GLOBAL' ? 'inside' : 'outside'} the tested group.`
+        const response = feedback.label === 'GLOBAL' ? `The animation spread from ${cells(observed.size)} to all ${scene.boxes.length} cells.`
+          : observed.size === 1 ? 'The animation stayed in a single cell.' : `The animation stayed within the ${observed.size} cells that responded first.`;
+        const side = feedback.label === 'GLOBAL' ? 'inside' : 'outside';
+        const result = remaining.length ? `If one cell triggers a response across the board, ${remaining.length} of ${previousCount} possible answers ${remaining.length === 1 ? 'remains' : 'remain'} ${side} the group that responded first.`
           : 'The response contradicts every remaining candidate under the one-candidate explanation. SIC keeps the previous set for another test.';
+        const finalCandidate = remaining.length === 1 && previousCount > 1
+          ? ` The only cell still possible under that rule is at ${site(center(scene.boxes[remaining[0]!]!))}.` : '';
+        const discrepancy = matchesGroup ? '' : ' The animation started in a different group from the one this click was meant to test.';
         const [first, ...others] = scene.boxes as NativeBox[];
         const animation = first && frames[frameIndex] ? { frameIndex, bounds: encloseReturnRegions(first, others) } : null;
         let onset = -1;
@@ -169,9 +180,12 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         const measured = resolutionCompletion
           ? `The clicked cell changes first in frame ${onset + 1}. By frame ${frameIndex + 1}, all ${scene.boxes.length} cells have responded.`
           : response;
+        let verdict: 'refuted' | 'undecided' | 'supported' = 'supported';
+        if (!remaining.length || (strategy === 'confirm_candidate' && matchesGroup && feedback.label === 'LOCAL')) verdict = 'refuted';
+        else if (!matchesGroup || strategy === 'access_smaller_group') verdict = 'undecided';
         return { events: [{ kind: 'sic_observed_scope_feedback', result: feedback.label, tested: observed.size,
           candidates: memory.possible.length, modelRefuted: !remaining.length, observation: after.observation_ref }],
-          reviewEvidence: `${measured} ${result}`, ...(resolutionCompletion ? { resolutionCompletion }
+          ...finding(verdict, `${measured}${discrepancy} ${result}${finalCandidate}`), ...(resolutionCompletion ? { resolutionCompletion }
             : animation ? { resolutionAnimation: animation } : {}) };
       }
       const next = measureSubsetScene(returned);
@@ -181,8 +195,17 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         const newCells = next.focus.filter((cell: number) => !visible.has(cell)).length;
         const change = newCells ? `The visible group now contains ${next.focus.length} cells, with ${newCells} newly visible.`
           : `The click narrowed the visible group from ${scene.focus.length} to ${next.focus.length} cells.`;
-        return { events: [], reviewEvidence: `${change} The candidate set stayed the same.` };
+        const observation = `${change} This supports using this control to change the view. All ${memory.possible.length} possible answers stay in consideration.`;
+        const verdict = strategy === 'separate_candidates' ? 'undecided' : 'supported';
+        const viewFrame = frames.findIndex(frame => frame.length === returned.length && frame.every((row, y) =>
+          row.length === returned[y]?.length && row.every((value, x) => value === returned[y]?.[x])));
+        const button = scene.controls.find((control: Scene['controls'][number]) => center(control.bbox).every((value, axis) => value === proposal.choice.point[axis]));
+        const animation = viewFrame >= 0 && button ? { frameIndex: viewFrame,
+          bounds: encloseReturnRegions(button.bbox, scene.boxes), comparison: 'tracked_sites' as const } : undefined;
+        return { events: [], ...finding(verdict, observation), ...(animation ? { resolutionAnimation: animation } : {}) };
       }
+      if (feedback?.status === 'partial_propagation_unknown') return { events: [], ...finding('undecided',
+        'The animation spread beyond the first group and stopped short of the full board. SIC keeps the possible answers open because neither of its two predicted responses was observed.') };
       return { events: [] };
     },
     state: () => ({ ...memory }),

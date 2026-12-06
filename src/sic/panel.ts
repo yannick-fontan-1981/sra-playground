@@ -287,8 +287,8 @@ function renderClickPreview(receipt: NativeClickReturn, palette: readonly string
   return section;
 }
 
-function renderDecisionBoard({ rows, focus }: NonNullable<ResolutionStep['decisionBoard']>, palette: readonly string[]): HTMLElement {
-  const group = renderFrames([['Board before the command', rows]], palette);
+function renderFocusedBoard({ rows, focus }: NonNullable<ResolutionStep['decisionBoard']>, palette: readonly string[], title: string): HTMLElement {
+  const group = renderFrames([[title, rows]], palette);
   const image = group.querySelector('.sic-sprite'), caption = group.querySelector('figcaption');
   if (!image || !caption) return group;
   const width = rows[0]!.length, height = rows.length;
@@ -2708,7 +2708,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.dataset.sicPhase = `${level.level}:${phase.action}:decision-board`;
         detail.open = expanded.get(detail.dataset.sicPhase) ?? true;
         caption.textContent = 'Board used to choose this move';
-        detail.append(caption, renderDecisionBoard(phase.decisionBoard, palette));
+        detail.append(caption, renderFocusedBoard(phase.decisionBoard, palette, 'Board before the command'));
         row.append(detail);
       }
       if (phase.revision) {
@@ -2774,7 +2774,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         row.append(contact);
       }
       const proof = phase.proof;
-      const figures = proof ? renderFrames([
+      const figures = proof?.focus?.length && proof.after === null
+        ? renderFocusedBoard({ rows: proof.before, focus: proof.focus }, palette, proof.beforeLabel ?? proof.label)
+        : proof ? renderFrames([
         [proof.beforeLabel ?? `${proof.label} before action ${proof.action}`, proof.before],
         [proof.afterLabel ?? `${proof.label} after action ${proof.action}`, proof.after],
       ], palette) : null;

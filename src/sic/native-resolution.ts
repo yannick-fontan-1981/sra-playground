@@ -341,14 +341,24 @@ export interface RecordedResolutionReturn {
   readonly animation?: NativeReturnAnimation;
 }
 
+function readBoardFocus(value: unknown): NonNullable<NativeCompletionWitness['focus']> {
+  return Array.isArray(value) ? value.slice(0, 4).flatMap(value => {
+    const subject = record(value), title = label(subject?.label), box = subject?.box;
+    return title && Array.isArray(box) && box.length === 4 && box.every(value => natural(value) !== null)
+      && box[0] <= box[2] && box[1] <= box[3] ? [{ label: title, box: box as unknown as NativeBox }] : [];
+  }) : [];
+}
+
 function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
   const raw = record(value);
   if (!raw || !Array.isArray(raw.bounds) || raw.bounds.length !== 4 || !raw.bounds.every(value => natural(value) !== null)) return;
   const frameIndex = raw.frameIndex === null ? null : natural(raw.frameIndex) ?? undefined;
   const bounds = raw.bounds as unknown as NativeBox;
   if (frameIndex === undefined || bounds[0] > bounds[2] || bounds[1] > bounds[3]) return;
+  const focus = frameIndex === null ? readBoardFocus(raw.focus) : [];
   const effectOnly = frameIndex !== null && raw.effectOnly === true ? { effectOnly: true as const } : {};
   if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds, ...effectOnly,
+    ...(focus.length ? { focus } : {}),
     ...(effectOnly.effectOnly && raw.settled === true ? { settled: true as const } : {}) };
   const beforeFrameIndex = natural(raw.beforeFrameIndex);
   if (frameIndex !== null && beforeFrameIndex !== null && beforeFrameIndex < frameIndex) return { frameIndex, beforeFrameIndex, bounds, ...effectOnly };
@@ -412,11 +422,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     && paths.every(path => Array.isArray(path) && path.length >= 2 && path.length <= 256
       && path.every(point => Array.isArray(point) && point.length === 2 && point.every(Number.isSafeInteger)))
     ? { destination, paths: paths as readonly (readonly NativePoint[])[] } : undefined;
-  const boardFocus = Array.isArray(explanation?.boardFocus) ? explanation.boardFocus.slice(0, 4).flatMap(value => {
-    const subject = record(value), title = label(subject?.label), box = subject?.box;
-    return title && Array.isArray(box) && box.length === 4 && box.every(value => natural(value) !== null)
-      && box[0] <= box[2] && box[1] <= box[3] ? [{ label: title, box: box as unknown as NativeBox }] : [];
-  }) : [];
+  const boardFocus = readBoardFocus(explanation?.boardFocus);
   const test = record(explanation?.plannedTest);
   const testQuestion = label(test?.question);
   const setupCommands = natural(test?.setupCommands);
