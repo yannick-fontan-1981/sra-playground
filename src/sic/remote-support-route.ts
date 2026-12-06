@@ -78,6 +78,36 @@ function editBounds(edits: readonly Edit[]): NativeBox {
     [Math.min(l, u), Math.min(t, v), Math.max(r, u), Math.max(b, v)], [x, y, x, y]);
 }
 
+function affectedFootprints(local: State, edits: readonly Edit[]): NativePoint[] {
+  const { actor, target, scene: { arena, pitch, circuit } } = local;
+  if (!actor) return [];
+  const aligned = (pixel: number, start: number) => start + Math.floor((pixel - start) / pitch) * pitch;
+  const sites = new Map<string, NativePoint>();
+  for (const [x, y] of edits) {
+    const at: NativePoint = [aligned(x, actor.at[0]), aligned(y, actor.at[1])];
+    if (inside(arena, cell(at, pitch)) && !same(at, actor.at) && !(target && same(at, target.at))
+      && !circuit?.pads.some(pad => same(pad.at, at))) sites.set(at.join(','), at);
+  }
+  return [...sites.values()];
+}
+
+function changedFooting(local: State, edits: readonly Edit[], before: NativeRows, after: NativeRows, supports: readonly number[]) {
+  const { pitch } = local.scene;
+  return affectedFootprints(local, edits).map(at => {
+    const prior = uniform(before, at, pitch), next = uniform(after, at, pitch);
+    return { at, wasSupported: prior !== null && local.scene.supports.includes(prior),
+      isSupported: next !== null && supports.includes(next) };
+  }).filter(({ wasSupported, isSupported }) => wasSupported !== isSupported);
+}
+
+function projectedSwitch(local: State, edits: readonly Edit[], rows: NativeRows) {
+  const forward = edits.every(([x, y, before]) => rows[y]?.[x] === before);
+  if (!forward && !edits.every(([x, y, , after]) => rows[y]?.[x] === after)) return [];
+  const copy: number[][] = rows.map(row => [...row]);
+  for (const [x, y, before, after] of edits) copy[y]![x] = forward ? after : before;
+  return changedFooting(local, edits, rows, copy, local.scene.supports);
+}
+
 function firstLandingInChangedArea(local: State, path: readonly Move[], step: number) {
   const control = path[step]?.control;
   const edits = control == null ? null : local.effects[control];
@@ -105,7 +135,8 @@ function explainNextRouteChange(local: State, path: readonly Move[], index: numb
   return `${when}, the route uses the measured control at ${at}${finish}.`;
 }
 
-function explainRouteStep(local: State, move: Move, path: readonly Move[], index: number, palette: readonly string[], acquisition?: Acquisition) {
+function explainRouteStep(local: State, move: Move, path: readonly Move[], index: number, rows: NativeRows,
+  palette: readonly string[], acquisition?: Acquisition) {
   const { actor, target, effects } = local;
   if (!actor) return {
     why: `${publicActionLabels[move.command.action_ref]} has a supported landing next to the pieces at ${local.scene.candidates.map(piece => position(piece.at)).join(' and ')}. Testing that direction can distinguish which piece receives the command.`,
@@ -124,13 +155,19 @@ function explainRouteStep(local: State, move: Move, path: readonly Move[], index
     const at = position(center(selected.box));
     const landing = firstLandingInChangedArea(local, path, index);
     const link = landing ? ` The next landing over part of that changed area is at ${position(landing)}.` : '';
+    const changes = edits?.length ? terrainChangeDetails(projectedSwitch(local, edits, rows)) : '';
+    const untested = local.scene.controls.flatMap((control, index) => index !== move.control && effects[index] === null
+      && control.color !== actor.floor ? [{ id: `${colorName(control.color, palette)} control at ${position(center(control.box))}`,
+        applicability: 'applicable', result: 'lower_priority',
+        reason: 'This control has no recorded effect yet. The chosen control comes first in the current test order.' }] : []);
     return edits?.length ? {
       why: `An earlier click at ${at} changed ${pixelCount(edits.length)} near ${position(origin(editBounds(edits)))}.${link} The active piece can wait on a support the change leaves in place.`,
-      expected: 'Compare the measured passage region before and after the click while the two pieces stay in place.',
+      expected: `Check the measured passage region while both pieces stay in place.${changes ? ` ${changes}` : ''}`,
     } : {
-      why: matchingRegion ? `The control at ${at} shares its ${colorName(selected.color, palette)} color with part of the passage. That color match suggests which part could change. The piece is resting on a different kind of tile, so SIC can watch for the effect from its current position.`
-        : `Contact with a marker revealed the control at ${at}. Test its effect on the passage while the piece waits on its current support.`,
-      expected: 'Check whether a distant part of the passage changes while the two pieces stay in place.',
+      why: matchingRegion ? `The control at ${at} is first among controls with no recorded effect. Its ${colorName(selected.color, palette)} color matches part of the passage, which gives SIC a region to check. The active piece is on ${colorName(actor.floor, palette)} support, so SIC can test the control from here.`
+        : `Contact with a marker revealed the control at ${at}. It is first among controls with no recorded effect. Test the passage while the piece waits on its current support.`,
+      expected: `Check whether a distant part of the passage changes while the active piece stays at ${position(actor.at)}${target ? ` and the other stays at ${position(target.at)}` : ''}.`,
+      ...(untested.length ? { alternatives: untested } : {}),
     };
   }
   const destination = acquisition ? `the marker at ${position(acquisition.at)}`
@@ -843,9 +880,13 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
         ...(committed.length > 1 ? { route: committed } : {}),
         steps: committed.map((step, index) => {
           const measuredAt = step.control === null ? null : local.effectRefs?.[step.control];
+          const previous = committed[index - 1];
+          const current = previous?.landing && previous.floor !== null && local.actor
+            ? { ...local, actor: { ...local.actor, at: previous.landing, floor: previous.floor } } : local;
           return { action: step.command, expected_after: step.landing,
             ...(pointBinding ? { point_binding: pointBinding } : step.control !== null && laterControl ? { point_binding: laterControl } : {}),
-            resolutionExplanation: { ...explainRouteStep(local, step, path ?? [], index, observation.palette ?? [], acquisition),
+            resolutionExplanation: { ...explainRouteStep(current, step, path ?? [], index, rows, observation.palette ?? [], acquisition),
+              ...(measuredAt ? { primaryEvidence: measuredAt } : {}),
               evidence: measuredAt && !evidence.includes(measuredAt) ? [...evidence, measuredAt] : evidence } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -972,19 +1013,31 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
       if (state.scene.controls.length > local.scene.controls.length) {
         return { events: [], reviewEvidence: 'Contact with the marker made the missing control visible.' };
       }
-      if (update.stopped) return { events: [] };
+      if (update.stopped) {
+        if (!actor || !target || control === null) return { events: [] };
+        const stayed = atPiece(second, actor, scene.pitch) && atPiece(second, target, scene.pitch);
+        const expected = local.effects[control];
+        const observed = !stayed ? 'The two pieces could not both be verified at their starting positions. This return cannot establish an isolated change to the passage.'
+          : expected?.length ? `Both pieces stayed in place. The passage did not reproduce the measured change near ${position(origin(editBounds(expected)))}.`
+            : 'Both pieces stayed in place. This return did not show a passage change that SIC could attribute to this control.';
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: stayed && expected?.length ? 'refuted' : 'undecided', observed } };
+      }
       if (actor && target && control !== null) {
         const edits = update.effects[control];
         if (edits?.length) {
           const firstMeasurement = !local.effects[control];
-          const animation = firstMeasurement ? frames.findIndex(frame => {
+          const actualEdits = remoteEdits(first, second, scene.arena, scene.controls[control]!, !!local.recalled, !!scene.circuit);
+          const changes = actualEdits ? terrainChangeDetails(changedFooting(local, actualEdits, first, second, update.scene.supports)) : '';
+          const animation = actualEdits ? frames.findIndex(frame => {
             if (frame.length !== first.length || frame.some((row, y) => row.length !== first[y]!.length)) return false;
             const actual = remoteEdits(first, frame, scene.arena, scene.controls[control]!, !!local.recalled, !!scene.circuit);
-            return actual && sameEdits(actual, edits) && atPiece(frame, actor, scene.pitch) && atPiece(frame, target, scene.pitch);
+            return actual && sameEdits(actual, actualEdits) && atPiece(frame, actor, scene.pitch) && atPiece(frame, target, scene.pitch);
           }) : -1;
-          return { events: [], reviewEvidence: `The control changed ${pixelCount(edits.length)} in the passage while both pieces stayed in place.${firstMeasurement ? ' The route can now account for this change.' : ''}`,
+          const observed = `The control changed ${pixelCount(edits.length)} in the passage while both pieces stayed in place.${changes ? ` ${changes}` : ''}${firstMeasurement ? ' SIC can now use this measured change to search for a route.' : ''}`;
+          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
             ...(animation >= 0 ? { resolutionAnimation: { frameIndex: animation,
-              bounds: encloseReturnRegions(scene.controls[control]!.box, [editBounds(edits)]) } } : {}) };
+              bounds: encloseReturnRegions(scene.controls[control]!.box, [editBounds(edits), cell(actor.at, scene.pitch), cell(target.at, scene.pitch)]),
+              comparison: 'tracked_sites' as const } } : {}) };
         }
       }
       if (update.actor && !actor) return { events: [], reviewEvidence:
