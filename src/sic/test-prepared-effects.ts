@@ -60,7 +60,8 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
   if (!trial || trial.project.purpose !== 'reach_goal') return undefined;
   const step = trial.project.steps[index];
   if (!step) return undefined;
-  if (step.passenger || step.boundary || step.op === trial.transform) return undefined;
+  const relay = trial.relay?.plan.steps[index];
+  if (relay?.select || (relay && relay.peerFrom !== relay.peerTo) || step.passenger || step.boundary || step.op === trial.transform) return undefined;
   const position = (cell: number) => `row ${Math.floor(cell / trial.width) + 1}, column ${cell % trial.width + 1}`;
   if (step.role && step.placed !== undefined) return {
     purpose: 'Push the movable piece to keep access to the marked destination',
@@ -71,7 +72,7 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
   const nextPush = trial.project.steps.findIndex((candidate, i) => i > index && candidate.role && !candidate.passenger && !candidate.boundary);
   const firstPush = trial.project.steps[nextPush];
   const mark = position(trial.project.site);
-  const precedent = trial.priorContact ? 'An earlier level advanced after a move aimed at a matching mark. ' : '';
+  const precedent = !trial.relay && trial.priorContact ? 'An earlier level advanced after a move aimed at a matching mark. ' : '';
   if (!firstPush) return {
     purpose: 'Follow the planned route to the visible mark',
     why: precedent + (step.to === trial.project.site ? `This is the projected move onto the mark at ${mark}.`
@@ -129,17 +130,48 @@ function mechanismExplanation(trial: NonNullable<Experiment['mechanism']>, offse
 
 function passagePreparation(trial: NonNullable<Experiment['contactProject']>, index = 0) {
   const step = trial.project.steps[index];
-  if (!step || trial.relay) return undefined;
+  if (!step) return undefined;
   const position = (cell: number) => `row ${Math.floor(cell / trial.width) + 1}, column ${cell % trial.width + 1}`;
+  const arrival = position(step.to);
+  const relay = trial.relay?.plan.steps[index];
+  if (relay?.select) return {
+    why: `The plan switches control to the piece at ${arrival} so it can continue the route toward ${position(trial.project.site)}.`,
+    expected: `Look for the selection to move to ${arrival} while both pieces stay in place.`,
+  };
+  if (relay && relay.peerFrom !== relay.peerTo) return {
+    why: `This interaction is planned to transfer the other piece from ${position(relay.peerFrom)} to ${position(relay.peerTo)} as part of the route to ${position(trial.project.site)}.`,
+    expected: `Check the other piece at ${position(relay.peerTo)} and the controlled piece at ${arrival}.`,
+  };
   if (step.boundary && step.placed !== undefined) return {
     why: `A contact from ${position(step.from)} is planned to move the part toward the boundary at ${position(step.placed)}. A later move tests whether the new surface supports the piece.`,
-    expected: `Check what changes at ${position(step.placed)} and whether the controlled piece reaches ${position(step.to)}.`,
+    expected: `Check what changes at ${position(step.placed)} and whether the controlled piece reaches ${arrival}.`,
   };
   if (trial.acquired && index === 0) return {
-    why: `The earlier contact changed the part. Test entry at ${position(step.to)} to see whether the changed surface supports the controlled piece.`,
-    expected: `Check whether the controlled piece occupies ${position(step.to)} after the command.`,
+    why: `The earlier contact changed the part. Test entry at ${arrival} to see whether the changed surface supports the controlled piece.`,
+    expected: `Check whether the controlled piece occupies ${arrival} after the command.`,
   };
-  return undefined;
+  if (step.passenger && step.placed !== undefined) return {
+    why: `From ${position(step.from)}, the plan tests whether the prepared interaction carries the tracked part from ${position(step.passenger.source)} to ${position(step.placed)}.`,
+    expected: `Check the controlled piece at ${arrival} and verify whether the tracked part arrives at ${position(step.placed)}.`,
+  };
+  if (step.role && step.placed !== undefined) return {
+    why: `Contact from ${position(step.from)} tests whether the part at ${arrival} can move to ${position(step.placed)}.`,
+    expected: `Check for the part at ${position(step.placed)} and the controlled piece at the part’s former position at ${arrival}.`,
+  };
+  if (step.op === trial.transform) return {
+    why: `The plan uses the prepared arrangement at ${position(step.from)} to test a transfer to ${arrival}.`,
+    expected: `Check whether the controlled piece reaches ${arrival} when the transfer is triggered.`,
+  };
+  const contact = trial.project.steps.slice(index + 1).find(next => next.role || next.op === trial.transform);
+  const destination = position(trial.project.site);
+  const follow = contact?.role ? `test contact with the part at ${position(contact.to)}`
+    : contact ? `trigger the projected transfer to ${position(contact.to)}` : null;
+  return {
+    why: contact ? (step.to === contact.from ? `Reach ${arrival} to ${follow}.`
+      : `This move goes through ${arrival} toward ${position(contact.from)}, where SIC can ${follow}.`)
+      : `This is the projected move to ${arrival} on the route toward ${destination}.`,
+    expected: `Check that the controlled piece reaches ${arrival} while the other parts stay in place.`,
+  };
 }
 
 function contactReturn(trial: Experiment['contactProject'], result?: string) {
