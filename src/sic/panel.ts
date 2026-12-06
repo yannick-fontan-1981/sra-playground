@@ -287,28 +287,39 @@ function renderClickPreview(receipt: NativeClickReturn, palette: readonly string
   return section;
 }
 
-function renderFocusedBoard({ rows, focus }: NonNullable<ResolutionStep['decisionBoard']>, palette: readonly string[], title: string): HTMLElement {
-  const group = renderFrames([[title, rows]], palette);
-  const image = group.querySelector('.sic-sprite'), caption = group.querySelector('figcaption');
-  if (!image || !caption) return group;
-  const width = rows[0]!.length, height = rows.length;
+function renderFocusedFrames(frames: Parameters<typeof renderFrames>[0], focus: NonNullable<ResolutionStep['decisionBoard']>['focus'],
+  palette: readonly string[]): HTMLElement {
+  const group = renderFrames(frames, palette);
+  const images = [...group.querySelectorAll('.sic-sprite')];
+  if (!images.length) return group;
   const legend = document.createElement('ul');
   legend.className = 'sic-board-focus-legend';
   for (const [index, { label, box: [l, t, r, b] }] of focus.entries()) {
-    const outline = document.createElement('div'), item = document.createElement('li');
-    outline.className = item.className = 'sic-board-focus';
-    outline.dataset.focus = item.dataset.focus = String(index);
-    outline.setAttribute('aria-hidden', 'true');
-    outline.style.left = `${l / width * 100}%`;
-    outline.style.top = `${t / height * 100}%`;
-    outline.style.width = `${(r - l + 1) / width * 100}%`;
-    outline.style.height = `${(b - t + 1) / height * 100}%`;
-    image.append(outline);
+    const item = document.createElement('li');
+    item.className = 'sic-board-focus';
+    item.dataset.focus = String(index);
     item.textContent = label;
     legend.append(item);
+    for (const image of images) {
+      const { width, height } = image.querySelector('canvas')!;
+      const outline = document.createElement('div');
+      outline.className = 'sic-board-focus';
+      outline.dataset.focus = String(index);
+      outline.setAttribute('aria-hidden', 'true');
+      outline.style.left = `${l / width * 100}%`;
+      outline.style.top = `${t / height * 100}%`;
+      outline.style.width = `${(r - l + 1) / width * 100}%`;
+      outline.style.height = `${(b - t + 1) / height * 100}%`;
+      image.append(outline);
+    }
   }
-  caption.replaceChildren(legend);
-  group.classList.add('sic-resolution-decision-board');
+  if (images.length === 1) {
+    group.querySelector('figcaption')?.replaceChildren(legend);
+    group.classList.add('sic-resolution-decision-board');
+  } else {
+    group.append(legend);
+    group.classList.add('sic-resolution-board-comparison');
+  }
   return group;
 }
 
@@ -2708,7 +2719,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.dataset.sicPhase = `${level.level}:${phase.action}:decision-board`;
         detail.open = expanded.get(detail.dataset.sicPhase) ?? true;
         caption.textContent = 'Board used to choose this move';
-        detail.append(caption, renderFocusedBoard(phase.decisionBoard, palette, 'Board before the command'));
+        detail.append(caption, renderFocusedFrames([['Board before the command', phase.decisionBoard.rows]], phase.decisionBoard.focus, palette));
         row.append(detail);
       }
       if (phase.revision) {
@@ -2774,13 +2785,12 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         row.append(contact);
       }
       const proof = phase.proof;
-      const figures = proof?.focus?.length && proof.after === null
-        ? renderFocusedBoard({ rows: proof.before, focus: proof.focus }, palette, proof.beforeLabel ?? proof.label)
-        : proof ? renderFrames([
+      const proofFrames = proof ? [
         [proof.beforeLabel ?? `${proof.label} before action ${proof.action}`, proof.before],
         [proof.afterLabel ?? `${proof.label} after action ${proof.action}`, proof.after],
-      ], palette) : null;
-      const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || phase.completed
+      ] as const : null;
+      const figures = proofFrames && (proof?.focus?.length ? renderFocusedFrames(proofFrames, proof.focus, palette) : renderFrames(proofFrames, palette));
+      const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || (proof.focus?.length && proof.after) || phase.completed
         && isCompletionProof(proof.label));
       if (dedicatedProof) {
         const detail = document.createElement('details'), caption = document.createElement('summary');

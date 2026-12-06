@@ -1,4 +1,4 @@
-import type { NativeAnimationWitness, NativeBox, NativeCommand, NativeCompletionWitness, NativeObservation, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeAnimationWitness, NativeBoardFocus, NativeBox, NativeCommand, NativeCompletionWitness, NativeObservation, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
@@ -38,21 +38,24 @@ export function observedPatternArrival(before: NativeRows, frames: readonly Nati
   return observedCompletionFrame(frames, bounds, frame => matches(frame, x, y) && !matches(frame, left, top));
 }
 
+function cropFocus([left, top, right, bottom]: NativeBox, focus: readonly NativeBoardFocus[] | undefined): readonly NativeBoardFocus[] {
+  return focus?.flatMap(({ label, box: [l, t, r, b] }) =>
+    l >= left && t >= top && r <= right && b <= bottom && l <= r && t <= b
+      ? [{ label, box: [l - left, t - top, r - left, b - top] as NativeBox }] : []) ?? [];
+}
+
 export function cropCompletionWitness(witness: NativeCompletionWitness,
   before: NativeRows, frames: readonly NativeRows[]) {
   if (witness.frameIndex === null) {
     if (!coversRegion(before, witness.bounds)) return undefined;
-    const [left, top, right, bottom] = witness.bounds;
-    const focus = witness.focus?.flatMap(({ label, box: [l, t, r, b] }) =>
-      l >= left && t >= top && r <= right && b <= bottom && l <= r && t <= b
-        ? [{ label, box: [l - left, t - top, r - left, b - top] as NativeBox }] : []);
+    const focus = cropFocus(witness.bounds, witness.focus);
     return {
       label: 'Submitted arrangement',
       ...(witness.effectOnly ? { caption: 'Visible arrangement at submission' } : {}),
       beforeLabel: 'Board at submission',
       before: cropReturn(before, witness.bounds, 1),
       after: null,
-      ...(focus?.length ? { focus } : {}),
+      ...(focus.length ? { focus } : {}),
     };
   }
   const { frameIndex, beforeFrameIndex } = witness;
@@ -72,6 +75,7 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
 export function cropObservedAnimation(witness: NativeReturnAnimation, before: NativeRows, frames: readonly NativeRows[]) {
   const after = frames[witness.frameIndex];
   if (!after || !coversRegion(before, witness.bounds) || !coversRegion(after, witness.bounds)) return undefined;
+  const focus = cropFocus(witness.bounds, witness.focus);
   return {
     label: witness.comparison === 'tracked_sites' ? 'Observed comparison' : 'Observed animation',
     ...(witness.comparison === 'tracked_sites' ? { caption: 'Compare the tracked sites' } : {}),
@@ -79,6 +83,7 @@ export function cropObservedAnimation(witness: NativeReturnAnimation, before: Na
     afterLabel: 'Animation frame ' + (witness.frameIndex + 1) + ' from the tested action',
     before: cropReturn(before, witness.bounds, 1),
     after: cropReturn(after, witness.bounds, 1),
+    ...(focus.length ? { focus } : {}),
   };
 }
 

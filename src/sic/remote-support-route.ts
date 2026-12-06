@@ -1027,17 +1027,23 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
         if (edits?.length) {
           const firstMeasurement = !local.effects[control];
           const actualEdits = remoteEdits(first, second, scene.arena, scene.controls[control]!, !!local.recalled, !!scene.circuit);
-          const changes = actualEdits ? terrainChangeDetails(changedFooting(local, actualEdits, first, second, update.scene.supports)) : '';
+          const footing = actualEdits ? changedFooting(local, actualEdits, first, second, update.scene.supports) : [];
+          const changes = terrainChangeDetails(footing);
           const animation = actualEdits ? frames.findIndex(frame => {
             if (frame.length !== first.length || frame.some((row, y) => row.length !== first[y]!.length)) return false;
             const actual = remoteEdits(first, frame, scene.arena, scene.controls[control]!, !!local.recalled, !!scene.circuit);
             return actual && sameEdits(actual, actualEdits) && atPiece(frame, actor, scene.pitch) && atPiece(frame, target, scene.pitch);
           }) : -1;
           const observed = `The control changed ${pixelCount(edits.length)} in the passage while both pieces stayed in place.${changes ? ` ${changes}` : ''}${firstMeasurement ? ' SIC can now use this measured change to search for a route.' : ''}`;
+          const testedControl = scene.controls[control]!.box, changedArea = editBounds(edits);
+          const opened = footing.find(site => site.isSupported), closed = footing.find(site => !site.isSupported);
+          const focus = [{ label: 'Control used', box: testedControl }, { label: 'Affected passage', box: changedArea },
+            ...(opened ? [{ label: 'Cell that gained support', box: cell(opened.at, scene.pitch) }] : []),
+            ...(closed ? [{ label: 'Cell that lost support', box: cell(closed.at, scene.pitch) }] : [])];
           return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
             ...(animation >= 0 ? { resolutionAnimation: { frameIndex: animation,
-              bounds: encloseReturnRegions(scene.controls[control]!.box, [editBounds(edits), cell(actor.at, scene.pitch), cell(target.at, scene.pitch)]),
-              comparison: 'tracked_sites' as const } } : {}) };
+              bounds: encloseReturnRegions(testedControl, [...focus.map(item => item.box), cell(actor.at, scene.pitch), cell(target.at, scene.pitch)]),
+              comparison: 'tracked_sites' as const, focus } } : {}) };
         }
       }
       if (update.actor && !actor) return { events: [], reviewEvidence:

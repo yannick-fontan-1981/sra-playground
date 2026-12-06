@@ -101,6 +101,11 @@ export interface NativeAfterResult {
   readonly observed?: string;
 }
 
+export interface NativeBoardFocus {
+  readonly label: string;
+  readonly box: NativeBox;
+}
+
 export interface NativeCompletionWitness {
   /** Null witnesses a visible arrangement at submission, rather than a later animation frame. */
   readonly frameIndex: number | null;
@@ -112,7 +117,7 @@ export interface NativeCompletionWitness {
   readonly settled?: true;
   readonly bounds: NativeBox;
   /** Label the compared regions in an arrangement observed at submission. */
-  readonly focus?: readonly { readonly label: string; readonly box: NativeBox }[];
+  readonly focus?: readonly NativeBoardFocus[];
 }
 
 export interface NativeAnimationWitness {
@@ -122,6 +127,8 @@ export interface NativeAnimationWitness {
 
 export interface NativeReturnAnimation extends NativeAnimationWitness {
   readonly comparison?: 'tracked_sites';
+  /** The same board regions can be compared in the two displayed frames. */
+  readonly focus?: readonly NativeBoardFocus[];
 }
 
 export interface NativeRecordResult extends NativeRecord {

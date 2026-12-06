@@ -119,7 +119,9 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
           const evidence = observedCompletionFrame(frames, bounds, frame => [from, to].every(([l, t, r, b]) =>
             second.slice(t, b + 1).every((row, y) => row.slice(l, r + 1).every((value, x) => frame[t + y]![l + x] === value))));
           return { events: [], reviewEvidence: observed,
-            ...(evidence ? { resolutionAnimation: { ...evidence, comparison: 'tracked_sites' as const } } : {}) };
+            ...(evidence ? { resolutionAnimation: { ...evidence, comparison: 'tracked_sites' as const, focus: [
+              { label: 'Departure area', box: from }, { label: 'Arrival area', box: to },
+            ] } } : {}) };
         }
       }
       return { events: [] };

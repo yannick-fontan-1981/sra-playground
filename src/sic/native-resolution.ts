@@ -125,7 +125,7 @@ import { informationStrategies, isInformationStrategy, type InformationStrategy 
 import { openNeedLabels, readSicNeed } from './need-registry.ts';
 import { openingCuriosityLabel } from './opening-curiosity.ts';
 import { isFrontierInputOrder, type FrontierChoiceEvidence, type FrontierInputOrder, type FrontierLocalRule } from './frontier-configuration.ts';
-import type { NativeBox, NativeCompletionWitness, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCompletionWitness, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 const situationStrategies = { ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
   ...transportContactStrategies, ...bandAlignmentStrategies, ...sharedArrivalStrategies, ...outlineServiceStrategies,
@@ -181,7 +181,7 @@ export interface ResolutionEvidence {
   readonly expected?: string;
   readonly plannedTest?: { readonly question: string; readonly setupCommands: number };
   readonly projectedPaths?: { readonly destination: string; readonly paths: readonly (readonly NativePoint[])[] };
-  readonly boardFocus?: readonly { readonly label: string; readonly box: NativeBox }[];
+  readonly boardFocus?: readonly NativeBoardFocus[];
   readonly revision?: ResolutionEvidenceSource & { readonly explanation: string; readonly openQuestion?: string };
   readonly observations: readonly ResolutionEvidenceSource[];
   readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
@@ -341,7 +341,7 @@ export interface RecordedResolutionReturn {
   readonly animation?: NativeReturnAnimation;
 }
 
-function readBoardFocus(value: unknown): NonNullable<NativeCompletionWitness['focus']> {
+function readBoardFocus(value: unknown): readonly NativeBoardFocus[] {
   return Array.isArray(value) ? value.slice(0, 4).flatMap(value => {
     const subject = record(value), title = label(subject?.label), box = subject?.box;
     return title && Array.isArray(box) && box.length === 4 && box.every(value => natural(value) !== null)
@@ -384,8 +384,10 @@ export function readRecordedResolutionReturns(agent: {
       || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
     const completion = readBoardWitness(item?.completion), animationRecord = record(item?.animation);
     const rawAnimation = readBoardWitness(animationRecord);
+    const animationFocus = readBoardFocus(animationRecord?.focus);
     const animation = rawAnimation && rawAnimation.frameIndex !== null
       ? { frameIndex: rawAnimation.frameIndex, bounds: rawAnimation.bounds,
+        ...(animationFocus.length ? { focus: animationFocus } : {}),
         ...(animationRecord?.comparison === 'tracked_sites' ? { comparison: 'tracked_sites' as const } : {}) } : undefined;
     return [{ level: Number(before[1]), action, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }];
   });
