@@ -85,7 +85,21 @@ function describeJumpPreparation(local: State, before: Packed, jump: PlannedJump
   return `${connection} ${steps === 1 ? 'One rail move remains' : `${steps} rail moves remain`} before the jump.`;
 }
 
-function describeCarrierChoice(choice: Choice, local: State, before: Packed, purpose: Segment['purpose'],
+function describeFollowingJump(local: State, segment: Segment, landing: ReductionPoint, support: ReductionPoint) {
+  const railMoves = segment.path.slice(1).findIndex(step => step[0] === 'jump');
+  if (railMoves < 0) return ' The jump is projected to keep the intermediate support in place.';
+  const next = segment.path[railMoves + 1]!;
+  if (next[0] !== 'jump') return '';
+  const [, source, destination] = next;
+  const start = boardPlace(local, source), end = boardPlace(local, destination);
+  if (railMoves > 0) return ` The plan then has ${railMoves} rail ${railMoves === 1 ? 'move' : 'moves'} before the jump from ${start} to ${end}.`;
+  if (same(source, landing)) return ` This landing is the starting point for the next planned jump to ${end}.`;
+  const middle = [(source[0] + destination[0]) / 2, (source[1] + destination[1]) / 2];
+  return same(middle, support) ? ` Leaving the support in place also prepares the next jump from ${start} to ${end}.`
+    : ` The next planned jump goes from ${start} to ${end}.`;
+}
+
+function describeCarrierChoice(choice: Choice, local: State, before: Packed, segment: Segment,
   jump: PlannedJump | undefined, index: number, vector: ReductionPoint | undefined) {
   if (choice.stage === 'probe') return {
     mode: 'measurement',
@@ -98,9 +112,9 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, pur
     expected: 'Check whether both the starting square and the landing square come into view.',
   };
   if (choice.stage === 'move') return {
-    why: purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
+    why: segment.purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
       : jump ? describeJumpPreparation(local, before, jump, index)
-      : purpose === 'reveal' ? 'Some of the board is still out of view. The moving platform offers a way to see more.'
+      : segment.purpose === 'reveal' ? 'Some of the board is still out of view. The moving platform offers a way to see more.'
         : 'SIC follows a route built from measured rail moves and jump landings.',
     expected: describePlatformMotion(before, choice.effect, local)
       ?? 'Check which outlines move along their rails and whether any piece rides with them.',
@@ -118,7 +132,7 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, pur
     why: choice.peerTrial ? `Two matching pieces are in position at ${start} and ${between}. A jump to ${end} tests whether both pieces stay in play.`
       : choice.dock ? `The platform and the fixed landing at ${end} are aligned across the gap. That makes this transfer reachable now.`
         : reduces ? `The jump from ${start} to ${end} crosses the piece at ${between}. The model predicts its removal, leaving ${choice.effect![0].length} pieces in the tracked group.`
-          : `The support at ${between} gives the piece a way to jump from ${start} to ${end}. This is a placement step for the next part of the route.`,
+          : `The support at ${between} gives the piece a way to jump from ${start} to ${end}.${describeFollowingJump(local, segment, choice.landing!, middle)}`,
     expected: reduces ? `Look for the jumping piece at ${end} and check whether the crossed piece at ${between} disappears.`
       : choice.intermediate ? `Look for the jumping piece at ${end} and check that the piece or support at ${between} remains in place.`
         : `Look for the jumping piece at ${end} and compare the remaining positions with the projected route.`,
@@ -555,7 +569,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         steps: actions.map((item, i) => ({ action: item, ...(locus ? { point_binding: locus } : {}),
           expected_after: directionalSeries[i]?.effect ?? choice.effect,
           resolutionExplanation: describeCarrierChoice(directionalSeries[i] ?? choice, local,
-            directionalSeries[i - 1]?.effect ?? current, segment.purpose, jump, i, operation[0] === 'move' ? operation[1] : undefined) })),
+            directionalSeries[i - 1]?.effect ?? current, segment, jump, i, operation[0] === 'move' ? operation[1] : undefined) })),
         sicSituationCard: { strategy, need: 'Bring the separated pieces into one reachable group',
           situation, mode: choice.stage === 'probe' || choice.peerTrial || surveyIngress || segment.purpose === 'reveal' ? 'exploration' : 'solving', evidence, agenda: [],
           carrier: boxFor(model, focusedCarrier, view?.offset), source: choice.source && boxFor(model, choice.source, view?.offset),
