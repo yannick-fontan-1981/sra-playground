@@ -467,7 +467,7 @@ export function observeResolvedCompartment(proposal: Pick<Proposal, 'local' | 'g
   const passage = `The passage at column ${gx + 1}, row ${gy + 1}`;
   if (opening) return { events: [], resolutionCompletion: { ...opening, effectOnly: true as const },
     reviewEvidence: `${passage} opens in the animation while both tracked pieces are still visible. Their final contact remains unverified.` };
-  return { events: [], reviewEvidence: `${passage} was closed, with pieces of ${candidate.area} and ${reference.area} pixels in separate compartments. SIC chose to open the passage to test whether they would meet. The board transition leaves that contact unverified.` };
+  return { events: [], reviewEvidence: 'The available images leave the predicted contact unverified.' };
 }
 
 function completedKnownEncounter(model: Reusable, layout: CompartmentLayout, gate: Gate,
