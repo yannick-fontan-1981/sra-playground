@@ -1,12 +1,36 @@
 import { colorName } from './contact-discoveries.ts';
 import type { ObservedCommandChoice } from './observed-command-frontier.ts';
-import { addressedCommandLabel } from './public-command-label.ts';
+import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
 
 type CommandChoiceTarget = {
   marker: boolean;
   repeated: boolean;
   shape?: { color: number; area: number };
 };
+
+function questionForInput(key: string, label: string, target?: CommandChoiceTarget, palette: readonly string[] = []) {
+  const click = /^ACTION6:(\d+),(\d+)$/.exec(key);
+  if (click) {
+    const location = boardPixelLocation(Number(click[1]), Number(click[2]));
+    const subject = target?.shape ? `the ${colorName(target.shape.color, palette)} ${target.marker ? 'mark' : 'shape'} at ${location}`
+      : `the position at ${location}`;
+    return {
+      goal: `A click on ${subject} tests whether that spot responds on its own or affects another part of the board.`,
+      question: `What responds when SIC clicks ${subject}?`,
+      expected: 'Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.',
+    };
+  }
+  if (/^ACTION[1-4]$/.test(key)) return {
+    goal: `SIC is checking which visible shape, if any, ${label} can move in this arrangement.`,
+    question: `Does ${label} move a visible shape in this arrangement?`,
+    expected: 'Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.',
+  };
+  return {
+    goal: `The effect of ${label} is still open on this board. SIC checks for a response to this input.`,
+    question: `How does the board respond to ${label} in this arrangement?`,
+    expected: 'Watch for a visible response, including one that appears briefly and disappears. Also check whether the available commands change.',
+  };
+}
 
 export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
   change: { readonly action: string; readonly evidence: string } | null | undefined,
@@ -17,9 +41,9 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
   const distance = depth === 1 ? 'one known step' : `${depth} known steps`;
   const target = depth === 0 ? candidates?.get(choice.probe) : undefined;
   const peer = depth === 0 && choice.alternative ? candidates?.get(choice.alternative) : undefined;
-  const location = depth ? `The closest board with an untried input is ${distance} away.`
-    : target?.shape ? `SIC has yet to record a click on this ${colorName(target.shape.color, palette)} ${target.marker ? 'mark' : 'shape'} on the current board.`
-      : `SIC has yet to record a test of ${probe} on this board.`;
+  const purpose = questionForInput(choice.probe, probe, target, palette);
+  const location = depth ? `The closest previously observed arrangement where ${probe} remains untested is ${distance} away.`
+    : purpose.goal;
   const tied = choice.witnessedReturns === 0 ? `SIC has recorded no tests of ${probe} or ${alternate} in the boards it checked.`
     : `SIC has recorded the same number of tests for ${probe} and ${alternate} (${choice.witnessedReturns} each).`;
   const visibleOrder = target?.shape && peer?.shape && !target.repeated && !peer.repeated
@@ -28,7 +52,7 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
     : `The test order breaks the tie by putting ${probe} first.`;
   const prior = change && addressedCommandLabel(change.action);
   const comparison = choice.criterion === 'only' ? `${probe} is the only untried command at that distance.`
-    : choice.criterion === 'deferred' && prior ? `${prior} changed the board. ${alternate} would reverse that direction, so SIC tests ${probe} first.`
+    : choice.criterion === 'deferred' && prior ? `${prior} changed the board. ${alternate} might undo that change, so SIC tests ${probe} first.`
     : choice.criterion === 'fewer_returns' ? `SIC has recorded fewer tests of ${probe} than ${alternate} across explored boards (${choice.witnessedReturns} vs ${choice.alternativeReturns}).`
     : `${tied} ${visibleOrder}`;
   const alternatives = choice.nearestAlternatives.flatMap(candidate => {
@@ -47,10 +71,8 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
   return {
     purpose: depth ? `Return to a known board to test ${probe}` : `Test ${probe} on this board`,
     why: `${location} ${comparison}${further}`,
-    expected: depth ? 'Check that this command reaches the previously observed arrangement before continuing to the test.'
-      : target?.shape ? 'Look for a change at the clicked shape or elsewhere in the returned images, or a change in the available commands.'
-        : 'Look for a change in the returned images or in the available commands.',
-    ...(depth ? {} : { mode: 'measurement' }),
+    expected: depth ? `Check that this command leads back toward the observed arrangement where SIC can test ${probe}.` : purpose.expected,
+    ...(depth ? { plannedTest: { question: purpose.question, setupCommands: depth - 1 } } : { mode: 'measurement' }),
     ...(choice.criterion === 'deferred' && change ? { evidence: [change.evidence] } : {}),
     ...(alternatives.length ? { alternatives } : {}),
   };
