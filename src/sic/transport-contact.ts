@@ -110,7 +110,11 @@ function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush
   return { purpose: projected > occupied ? 'Push a movable piece onto a marked site' : 'Push a movable piece to prepare the route',
     why: `${reason}${routeReason}`, expected: landing
       ? `Check the controlled piece at ${transportSquare(leg.predicted[0])} and the pushed piece${place}.`
-      : 'Compare the returned positions of the controlled piece and the body with the projection.' };
+      : 'Compare the returned positions of the controlled piece and the body with the projection.',
+    ...(nextPush && landing ? {
+      boardFocus: [{ label: 'Piece to push', box: sprite(geometry, nextPush.from) },
+        { label: projected > occupied ? 'Marked destination' : 'Projected destination', box: sprite(geometry, landing) }],
+    } : {}) };
 }
 
 export function createSicTransportContact(family = transportContactId): NativeFamily<Proposal> {

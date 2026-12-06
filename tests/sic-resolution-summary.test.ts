@@ -225,6 +225,36 @@ test('a sealed prefix supplies earlier observations without moving them to the w
   });
 });
 
+test('the board that motivated the winning command survives a direct level change', () => {
+  const action = 4, sessionId = 'trial', family = 'measured_contact';
+  const plan = readNativeResolution({ sessionId, sequence: action - 1, level: 1, lastDecision: family,
+    phase: 'authorised_not_executed', trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index: 0, admitted: true }],
+    proposal: { binding: { observation_ref: 'trial:epoch:1:revision:4:frame:before' },
+      actions: [{ action_ref: 'ACTION4' }], steps: [{ resolutionExplanation: {
+        why: 'The piece is beside the destination.',
+        boardFocus: [{ label: 'Piece', box: [6, 0, 6, 0] }, { label: 'Destination', box: [7, 0, 7, 0] },
+          { label: 'Outside this board', box: [50, 0, 50, 0] }],
+      } }] },
+  });
+  const history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: action, command: 4, completed: true });
+  const before = [[1, 0, 0, 0, 0, 0, 7, 5, 0, 0, 0, 1]];
+  history.capture({ ...receipt(action, 1, 'official_boundary', true), toLevel: 2, frameCount: 1 }, plan, before);
+  const step = () => history.within(sessionId)[0]?.timeline[0];
+  assert.match(step()?.result ?? '', /only returned image shows the next level/i);
+  assert.equal(isCompletionProof(step()?.proof?.label), false);
+  assert.deepEqual(step()?.decisionBoard, {
+    rows: [[0, 0, 0, 7, 5, 0, 0, 0]],
+    focus: [{ label: 'Piece', box: [3, 0, 3, 0] }, { label: 'Destination', box: [4, 0, 4, 0] }],
+  });
+  history.recordEffects(sessionId, [{ level: 1, action, effect: 'The piece reached the destination.',
+    completion: { frameIndex: 0, bounds: [6, 0, 7, 0] } }], {
+    action, before, frames: [[[1, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1]]],
+  });
+  assert.equal(isCompletionProof(step()?.proof?.label), true);
+  assert.equal(step()?.decisionBoard, undefined);
+});
+
 test('an observed submission shows the prepared board without borrowing a later animation frame', () => {
   const sessionId = 'trial', action = 4;
   const history = new ResolutionHistory();

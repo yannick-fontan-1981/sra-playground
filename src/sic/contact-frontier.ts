@@ -1,4 +1,4 @@
-import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { composeSupportPlan, closedSupportRegion } from './compose-support-plan.ts';
 import { passengerProject } from './passenger-transport.ts';
 import { relayTransportPlan, type RelayPlan, type RelayStep } from './relay-transport-plan.ts';
@@ -161,10 +161,25 @@ function crossesIntoUnseenRegion(b: Board, from: number, to: number, visited: nu
   }
   return true;
 }
+function cellPixelBounds(at: XY, pitch: XY): NativeBox {
+  const [x, y] = at, [halfWidth, halfHeight] = [pitch[0] / 2, pitch[1] / 2];
+  return [Math.ceil((x - halfWidth) / 2), Math.ceil((y - halfHeight) / 2),
+    Math.ceil((x + halfWidth) / 2) - 1, Math.ceil((y + halfHeight) / 2) - 1];
+}
+
+function groundCellPosition({ origin, pitch, width }: Ground, id: number): XY {
+  return [origin[0] + (id % width) * pitch[0], origin[1] + Math.floor(id / width) * pitch[1]];
+}
+
+export function contactCellBox(ground: Ground, id: number): NativeBox {
+  return cellPixelBounds(groundCellPosition(ground, id), ground.pitch);
+}
+
 function cellPixels(rows: NativeRows, at: XY, pitch: XY): number[] {
   const pixels: number[] = [];
-  for (let y = Math.ceil((at[1] - pitch[1] / 2) / 2); 2 * y < at[1] + pitch[1] / 2; y++) {
-    for (let x = Math.ceil((at[0] - pitch[0] / 2) / 2); 2 * x < at[0] + pitch[0] / 2; x++) {
+  const [left, top, right, bottom] = cellPixelBounds(at, pitch);
+  for (let y = top; y <= bottom; y++) {
+    for (let x = left; x <= right; x++) {
       const value = rows[y]?.[x];
       if (value !== undefined) pixels.push(value);
     }
@@ -177,11 +192,7 @@ function dominantColor(rows: NativeRows, at: XY, pitch: XY) {
   return [...histogram].sort((a, b) => b[1] - a[1])[0]?.[0];
 }
 function cellAppearance(rows: NativeRows, id: number, g: Ground) {
-  return cellPixels(
-    rows,
-    [g.origin[0] + (id % g.width) * g.pitch[0], g.origin[1] + Math.floor(id / g.width) * g.pitch[1]],
-    g.pitch
-  ).join(',');
+  return cellPixels(rows, groundCellPosition(g, id), g.pitch).join(',');
 }
 // A small change to an otherwise familiar piece motivates a comparison. Only a
 // before/after displacement can license the new role in a solving plan.

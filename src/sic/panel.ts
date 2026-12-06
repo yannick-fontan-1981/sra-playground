@@ -287,6 +287,31 @@ function renderClickPreview(receipt: NativeClickReturn, palette: readonly string
   return section;
 }
 
+function renderDecisionBoard({ rows, focus }: NonNullable<ResolutionStep['decisionBoard']>, palette: readonly string[]): HTMLElement {
+  const group = renderFrames([['Board before the command', rows]], palette);
+  const image = group.querySelector('.sic-sprite'), caption = group.querySelector('figcaption');
+  if (!image || !caption) return group;
+  const width = rows[0]!.length, height = rows.length;
+  const legend = document.createElement('ul');
+  legend.className = 'sic-board-focus-legend';
+  for (const [index, { label, box: [l, t, r, b] }] of focus.entries()) {
+    const outline = document.createElement('div'), item = document.createElement('li');
+    outline.className = item.className = 'sic-board-focus';
+    outline.dataset.focus = item.dataset.focus = String(index);
+    outline.setAttribute('aria-hidden', 'true');
+    outline.style.left = `${l / width * 100}%`;
+    outline.style.top = `${t / height * 100}%`;
+    outline.style.width = `${(r - l + 1) / width * 100}%`;
+    outline.style.height = `${(b - t + 1) / height * 100}%`;
+    image.append(outline);
+    item.textContent = label;
+    legend.append(item);
+  }
+  caption.replaceChildren(legend);
+  group.classList.add('sic-resolution-decision-board');
+  return group;
+}
+
 function openInformation(panel: HTMLElement, subtab: string): void {
   const parent = panel.querySelector<HTMLButtonElement>('#sic-information-tab')!;
   const selected = panel.querySelector<HTMLButtonElement>(`#${subtab}-tab`)!;
@@ -2676,6 +2701,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.open = expanded.get(detail.dataset.sicPhase) ?? (phase.completed === true);
         caption.textContent = 'Route considered before this move';
         detail.append(caption, renderProjectedPaths(phase.projectedPaths));
+        row.append(detail);
+      }
+      if (phase.decisionBoard) {
+        const detail = document.createElement('details'), caption = document.createElement('summary');
+        detail.dataset.sicPhase = `${level.level}:${phase.action}:decision-board`;
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? true;
+        caption.textContent = 'Board used to choose this move';
+        detail.append(caption, renderDecisionBoard(phase.decisionBoard, palette));
         row.append(detail);
       }
       if (phase.revision) {
