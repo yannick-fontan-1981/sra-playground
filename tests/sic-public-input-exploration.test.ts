@@ -599,6 +599,6 @@ test('reports the criterion comparing distinct addressed commands at the nearest
     record => receipts.push(record))?.probe, third);
   assert.deepEqual(receipts[1], { probe: third, alternative: second, criterion: 'deferred', witnessedReturns: 1, alternativeReturns: 0,
     otherInputs: 1, nearestAlternatives: [{ action: second, returns: 0, deferred: true }] });
-  assert.equal(addressedCommandLabel(first), 'Click at (9, 2)');
-  assert.equal(addressedCommandLabel(second), 'Click at (31, 18)');
+  assert.equal(addressedCommandLabel(first), 'Click at row 3, column 10');
+  assert.equal(addressedCommandLabel(second), 'Click at row 19, column 32');
 });

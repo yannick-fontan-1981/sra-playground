@@ -1,4 +1,4 @@
-import { publicActionLabels as actions } from './public-command-label.ts';
+import { boardPixelLocation, publicActionLabels as actions } from './public-command-label.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { StrategyObjective } from './native-plan-receipt.ts';
 import { missingControlNeed, missingControlStrategy, type MissingControlWitness } from './missing-control-strategy.ts';
@@ -302,8 +302,9 @@ function actionName(value: unknown): string | null {
   const name = actions[label(action?.action_ref) ?? ''];
   if (!name) return null;
   const point = record(action?.data);
-  return name === 'Click' && Number.isSafeInteger(point?.x) && Number.isSafeInteger(point?.y)
-    ? `Click (${point!.x}, ${point!.y})` : name;
+  const x = point?.x, y = point?.y;
+  return name === 'Click' && typeof x === 'number' && typeof y === 'number' && Number.isSafeInteger(x) && Number.isSafeInteger(y)
+    ? `Click at ${boardPixelLocation(x, y)}` : name;
 }
 
 function expectedText(value: unknown): string | null {

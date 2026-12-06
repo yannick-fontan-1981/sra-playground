@@ -3,7 +3,7 @@ import { describeMeasuredPatch } from '../logos-engine/v6-public-return-visuals.
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
-import { publicActionLabels } from './public-command-label.ts';
+import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { cropCompletionWitness, cropObservedAnimation } from './completion-evidence.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence } from './native-resolution.ts';
@@ -204,7 +204,7 @@ function boardObservation(receipt: DirectionalReturn): string | undefined {
   if (receipt.publicResponse?.commandsUnchanged) {
     const point = receipt.clickPosition;
     const label = publicActionLabels[`ACTION${receipt.command}`];
-    const input = point ? `the click at row ${point[1] + 1}, column ${point[0] + 1}` : label ?? 'this input';
+    const input = point ? `the click at ${boardPixelLocation(...point)}` : label ?? 'this input';
     return `After ${input} in this arrangement, the final board and available inputs matched those before the test.`;
   }
   if (receipt.changes) return 'The settled board showed no visible change.';
