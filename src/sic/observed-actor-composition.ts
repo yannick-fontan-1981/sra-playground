@@ -2692,7 +2692,7 @@ function plannedActorTest(offer: Offer, index: number) {
   if (!interaction || !(interaction.contact || offer.approach?.kind === 'contact')) return undefined;
   const input = observedCommandLabel(interaction.action.action_ref) ?? 'the planned command';
   return { question: `How does the object at ${boardSquare(offer.target)} respond to ${input} from ${boardSquare(interaction.from)}?`,
-    setupCommands: remainingSteps - 1 };
+    setupCommands: remainingSteps - 1, testPending: true as const };
 }
 
 function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History) {

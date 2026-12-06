@@ -56,7 +56,8 @@ export interface ResolutionLevel {
   readonly stop?: string;
   readonly stopEvidenceAction?: number;
   readonly stoppedAt?: { readonly action: number; readonly result: string; readonly plannedTest?: ResolutionEvidence['plannedTest'] };
-  readonly repeatedReturns?: { readonly firstAction: number; readonly actions: number; readonly period: number };
+  readonly repeatedReturns?: { readonly firstAction: number; readonly actions: number; readonly period: number;
+    readonly setupInputs?: readonly number[] };
   readonly recentObjectives?: { readonly commands: number; readonly repeated: readonly { readonly title: string; readonly count: number }[] };
   readonly omitted: number;
 }
@@ -425,7 +426,16 @@ function findRepeatedReturns(actions: readonly Landmark[], recoveries: ReadonlyM
       repeated = { firstAction: recent[first]!.step.action, period, actions };
     }
   }
-  return repeated;
+  if (!repeated) return undefined;
+  const cycle = recent.slice(-repeated.actions);
+  if (cycle.some(({ step }) => !waitingForTest(step))) return repeated;
+  return { ...repeated, setupInputs: [...new Set(cycle.map(({ step }) => step.command))] };
+}
+
+function waitingForTest(step: ResolutionStep | undefined) {
+  const test = step?.plannedTest;
+  return step?.check?.matched === true && step.check.experimentVerdict !== 'refuted'
+    && !step.recovery && !step.returnedToStart && test && (test.setupCommands > 0 || test.testPending) ? test : undefined;
 }
 
 /** Keep every executed command in order. Group only consecutive, checked steps of one released plan. */
@@ -544,8 +554,7 @@ export class ResolutionHistory {
       const { actions, decisions, reasons, checks, contradictions, completedAt, stop, stopEvidenceAction } = record;
       const recentObjectives = stop ? countRecentObjectives(history) : undefined;
       const last = stop && history.at(-1)?.captured ? entries.at(-1)?.step : undefined;
-      const plannedTest = last?.check?.matched === true && last.check.experimentVerdict !== 'refuted'
-        && !last.recovery && !last.returnedToStart ? last.plannedTest : undefined;
+      const plannedTest = waitingForTest(last);
       const stoppedAt = last ? { action: last.action, result: last.result, ...(plannedTest ? { plannedTest } : {}) } : undefined;
       const repeatedReturns = stop ? findRepeatedReturns(history, record.recoveries) : undefined;
       return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, stopEvidenceAction, stoppedAt, repeatedReturns, recentObjectives,

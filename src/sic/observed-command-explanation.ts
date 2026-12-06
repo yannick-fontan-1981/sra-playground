@@ -72,7 +72,7 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
     purpose: depth ? `Return to a known board to test ${probe}` : `Test ${probe} on this board`,
     why: `${location} ${comparison}${further}`,
     expected: depth ? `Check that this command leads back toward the observed arrangement where SIC can test ${probe}.` : purpose.expected,
-    ...(depth ? { plannedTest: { question: purpose.question, setupCommands: depth - 1 } } : { mode: 'measurement' }),
+    ...(depth ? { plannedTest: { question: purpose.question, setupCommands: depth - 1, testPending: true as const } } : { mode: 'measurement' }),
     ...(choice.criterion === 'deferred' && change ? { evidence: [change.evidence] } : {}),
     ...(alternatives.length ? { alternatives } : {}),
   };
