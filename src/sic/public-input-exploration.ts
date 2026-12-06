@@ -1517,6 +1517,15 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const comparisonExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
+      const repeatedProbeExplanation = box && (selected.id === 'test_repeated_marker' ? {
+        why: `Several squares have the same arrangement of small marks. The mark at ${panelPosition(box)} is an untested member of that pattern.`,
+        expected: 'Check whether the clicked mark changes on its own, other marks respond with it, or the arrangement stays in place.',
+        evidence: proof,
+      } : selected.id === 'test_repeated_target' ? {
+        why: `A non-click command and several earlier clicks left the board unchanged. The shape at ${panelPosition(box)} belongs to a repeated group and gives SIC a different click to test.`,
+        expected: 'Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.',
+        evidence: proof,
+      } : undefined);
       const namedProbe = addressedCommandLabel(frontier.action);
       const probeExplanation = namedProbe && selected.id === 'compare_public_input' && (recalledDirection ? {
         why: `${namedProbe} changed the board at the preceding level. ${lastChange?.action.startsWith('ACTION6:')
@@ -1572,7 +1581,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       } : selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
         : coverageExplanation ?? (panelExplanation ? { ...panelExplanation, evidence: proof }
           : probeExplanation ? { ...probeExplanation, evidence: proof }
-            : travelExplanation ? { ...travelExplanation, evidence: proof } : placementExplanation ?? comparisonExplanation);
+            : travelExplanation ? { ...travelExplanation, evidence: proof } : placementExplanation ?? comparisonExplanation ?? repeatedProbeExplanation);
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;

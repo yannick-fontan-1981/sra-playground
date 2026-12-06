@@ -496,6 +496,9 @@ test('SIC probes repeated interior markers while requiring independent visible a
     assert.ok(proposed);
     assert.equal(proposed.sicSituationCard.strategy, repeated ? 'test_repeated_marker' : 'compare_public_input');
     assert.equal(rows[proposed.actions[0]!.data.y!]![proposed.actions[0]!.data.x!], repeated ? 7 : 3);
+    if (repeated) {
+      assert.match(proposed.steps?.[0]?.resolutionExplanation?.expected ?? '', /clicked mark changes on its own, other marks respond/);
+    }
   }
 });
 
@@ -524,6 +527,7 @@ test('stationary clicks and a stationary non-point command give a smaller repeat
   assert.ok(trial);
   assert.equal(trial.sicSituationCard.strategy, 'test_repeated_target');
   assert.equal(rows[trial.actions[0]!.data.y!]![trial.actions[0]!.data.x!], 7);
+  assert.match(trial.steps?.[0]?.resolutionExplanation?.expected ?? '', /one shape, the group, or another part of the board/);
 });
 
 test('motion measurement reports unique component translations and rejects ambiguous destination masks', () => {
