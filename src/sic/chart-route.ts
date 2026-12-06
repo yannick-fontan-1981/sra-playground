@@ -1,12 +1,15 @@
 import { chartEdgeKey, chartInventory, chartPointKey, chartScene, measureChart, routeChart,
   type ChartEdge, type ChartPoint, type MeasuredChart } from '../logos-engine/v6-chart-navigation-geometry.ts';
-import type { NativeBoardFocus, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureCompactChart } from './compact-chart.ts';
 import { colorName } from './contact-discoveries.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
+import { regionChanged } from './observed-click-regions.ts';
 
 export const chartRouteId = 'sic_chart_route';
 export const learnChartRouteId = 'sic_follow_observed_links';
@@ -41,23 +44,41 @@ function roomsOnChart(edges: readonly ChartEdge[]) {
 
 function boundaryAdmission(edge: ChartEdge, color: number, chart: MeasuredChart, frames: readonly NativeRows[], final: NativeRows) {
   const [dx, dy] = edge.delta, width = final[0]!.length, height = chart.field_bottom, thickness = 2 * chart.nodes[0]!.size;
-  const onSide = (x: number, y: number) => dx > 0 ? x >= width - thickness : dx < 0 ? x < thickness
-    : dy > 0 ? y >= height - thickness : y < thickness;
-  return frames.some(frame => {
+  const bounds: NativeBox = [dx > 0 ? Math.max(0, width - thickness) : 0, dy > 0 ? Math.max(0, height - thickness) : 0,
+    dx < 0 ? Math.min(width, thickness) - 1 : width - 1, dy < 0 ? Math.min(height, thickness) - 1 : height - 1];
+  const [left, top, right, bottom] = bounds;
+  const index = frames.findIndex(frame => {
     if (frame.length !== final.length || frame.some((row, y) => row.length !== final[y]!.length)) return false;
     let removed = false;
     for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
       if (frame[y]![x] === final[y]![x]) continue;
-      if (!onSide(x, y)) return false;
+      if (x < left || x > right || y < top || y > bottom) return false;
       if (frame[y]![x] === color) removed = true;
     }
     return removed;
   });
+  return index < 0 ? null : { index, bounds };
 }
 
 function admittedLink(point: ChartPoint, color: number, chart: MeasuredChart, frames: readonly NativeRows[], final: NativeRows) {
   const links = chart.links.filter(edge => same(edge.from, point) && edge.annotation === color);
-  return links.length === 1 && boundaryAdmission(links[0]!, color, chart, frames, final) ? links[0] : undefined;
+  const edge = links.length === 1 ? links[0] : undefined;
+  const admission = edge && boundaryAdmission(edge, color, chart, frames, final);
+  return edge && admission ? { edge, admission } : undefined;
+}
+
+function chartTransition(before: NativeObservation, after: NativeObservation, first: NativeRows,
+  second: NativeRows, frames: readonly NativeRows[]): NativeReturnAnimation | undefined {
+  const width = first[0]?.length, height = first.length;
+  if (!width || frames.length < 4) return;
+  const [a, b, c, d] = frames;
+  if (!a || !b || !c || !d) return;
+  const publicFrames = new Set(publicCompletionFrames(before, after, second, frames));
+  if (![a, b, c, d].every(frame => publicFrames.has(frame)
+      && frame.length === height && frame.every(row => row.length === width))) return;
+  const bounds: NativeBox = [0, 0, width - 1, height - 1];
+  if (!regionChanged(a, b, bounds) || regionChanged(a, c, bounds) || regionChanged(b, d, bounds)) return;
+  return { beforeFrameIndex: 0, frameIndex: 1, bounds, comparison: 'level_transition' };
 }
 
 function alignFragment(local: Local, next: MeasuredChart, positions: ChartPoint[]): Local | null {
@@ -233,7 +254,10 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         const inference = favored.length
           ? ` If reaching that marker completes the level, the advance favors ${roomsOnChart(favored)} as the position before the move.`
           : '';
-        return { events: [], reviewEvidence: `${direction} was predicted to reach the marker matching the start from ${paths}.${inference} The returned images leave the landing position open.` };
+        const transition = chartTransition(before, after, first, second, frames);
+        const observed = transition ? ' The transition animation alternates two views.' : '';
+        return { events: [], reviewEvidence: `${direction} was predicted to reach the marker matching the start from ${paths}.${inference}${observed} The returned images leave the landing position open.`,
+          ...(transition ? { resolutionAnimation: transition } : {}) };
       }
       const from = chartInventory(first, local.chart);
       const changed = chartScene(first, local.chart) !== chartScene(second, local.chart);
@@ -256,12 +280,24 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const open = reset ? [] : [...basis.open], visited = reset ? [] : [...basis.visited];
       const gained = to.filter(value => !from.includes(value));
       const located = positions.length === 1 ? chart.nodes.find(candidate => same(candidate.center, positions[0]!)) : null;
+      let opening: { color: number; animation?: NativeReturnAnimation; side: string } | undefined;
       if (positions.length === 1) {
         const point = positions[0]!;
         if (located?.inside != null && gained.includes(located.inside)) visited.push(chartPointKey(point));
         for (const color of lost) {
           const link = admittedLink(point, color, chart, [first, ...frames], second);
-          if (link) open.push(chartEdgeKey(link));
+          if (!link) continue;
+          const key = chartEdgeKey(link.edge);
+          if (!opening && !open.includes(key)) {
+            const { index, bounds } = link.admission, [dx, dy] = link.edge.delta;
+            const side = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'bottom' : 'top';
+            const comparison = observedTrackedRegions(frames.slice(index), second, [{ label: `Cleared ${side} boundary`, box: bounds }]);
+            opening = { color, side, ...(comparison ? { animation: {
+              ...comparison, frameIndex: comparison.frameIndex + index,
+              ...(index ? { beforeFrameIndex: index - 1 } : {}),
+            } } : {}) };
+          }
+          open.push(key);
         }
       }
       const compact = Array.isArray(chart.unconfirmed);
@@ -274,19 +310,17 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ...(fragment ? { chartFrame: after.frame_hash } : {}),
         ...(proposal.chartBoard ? { chartBoardRef: after.observation_ref } : {}),
         attempts: [...local.attempts, proposal.attempt], evidence: [...new Set([chart.evidence[0]!, ...local.evidence.slice(-3), after.observation_ref])] };
-      const opened = !reset && state.open.length > basis.open.length;
-      const reviewEvidence = opened && compact ? 'An inventory color disappeared as the animation opened the matching boundary.'
-        : fragment ? compact ? 'The start and position marks register the touching nodes with the previous chart.'
+      const openEvidence = opening ? `The ${colorName(opening.color, before.palette ?? [])} mark disappeared from the inventory. The animation shows the same color disappear from part of the ${opening.side} boundary.` : '';
+      const reviewEvidence = openEvidence || (fragment ? compact ? 'The start and position marks register the touching nodes with the previous chart.'
           : 'The visible position and the shared starting mark register this chart fragment with the previous map.'
-          : opened ? 'An inventory color disappeared as the animation opened the matching boundary.'
             : located?.inside != null && gained.includes(located.inside)
               ? `A visible slot gained ${colorName(located.inside, before.palette ?? [])}, matching the marker at the inferred map position.`
               : reset ? 'The starting chart returned. SIC resumed from its starting marker.'
                 : changed ? positions.length > 1
                   ? `The room display changed. The route leaves ${positions.length} possible chart positions, so the landing is still uncertain.`
                   : 'The room display changed after that input. The chart predicts one location, which still needs a visible position mark.'
-                  : 'The room display stayed the same. The return leaves the position unresolved.';
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+                  : 'The room display stayed the same. The return leaves the position unresolved.');
+      return { events: [], reviewEvidence, ...(opening?.animation ? { resolutionAnimation: opening.animation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as Local | null); },

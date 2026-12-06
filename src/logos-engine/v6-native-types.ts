@@ -126,7 +126,8 @@ export interface NativeAnimationWitness {
 }
 
 export interface NativeReturnAnimation extends NativeAnimationWitness {
-  readonly comparison?: 'tracked_sites';
+  readonly comparison?: 'tracked_sites' | 'level_transition';
+  readonly beforeFrameIndex?: number;
   /** The same board regions can be compared in the two displayed frames. */
   readonly focus?: readonly NativeBoardFocus[];
 }

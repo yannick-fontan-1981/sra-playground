@@ -428,8 +428,10 @@ export function readRecordedResolutionReturns(agent: {
     const animationFocus = readBoardFocus(animationRecord?.focus);
     const animation = rawAnimation && rawAnimation.frameIndex !== null
       ? { frameIndex: rawAnimation.frameIndex, bounds: rawAnimation.bounds,
+        ...(rawAnimation.beforeFrameIndex !== undefined ? { beforeFrameIndex: rawAnimation.beforeFrameIndex } : {}),
         ...(animationFocus.length ? { focus: animationFocus } : {}),
-        ...(animationRecord?.comparison === 'tracked_sites' ? { comparison: 'tracked_sites' as const } : {}) } : undefined;
+        ...(animationRecord?.comparison === 'tracked_sites' ? { comparison: 'tracked_sites' as const }
+          : animationRecord?.comparison === 'level_transition' ? { comparison: 'level_transition' as const } : {}) } : undefined;
     return [{ level: Number(before[1]), action, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }];
   });
 }

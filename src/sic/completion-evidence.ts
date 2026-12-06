@@ -86,14 +86,20 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
 
 export function cropObservedAnimation(witness: NativeReturnAnimation, before: NativeRows, frames: readonly NativeRows[]) {
   const after = frames[witness.frameIndex];
-  if (!after || !coversRegion(before, witness.bounds) || !coversRegion(after, witness.bounds)) return undefined;
+  const baseline = witness.beforeFrameIndex === undefined ? before : frames[witness.beforeFrameIndex];
+  if (!after || !baseline || (witness.beforeFrameIndex !== undefined && witness.beforeFrameIndex >= witness.frameIndex)
+      || !coversRegion(baseline, witness.bounds) || !coversRegion(after, witness.bounds)) return undefined;
   const focus = cropFocus(witness.bounds, witness.focus);
+  const caption = witness.comparison === 'tracked_sites' ? 'Compare the tracked sites'
+    : witness.comparison === 'level_transition' ? 'Two frames from the level transition. The landing position remains unverified.' : undefined;
   return {
-    label: witness.comparison === 'tracked_sites' ? 'Observed comparison' : 'Observed animation',
-    ...(witness.comparison === 'tracked_sites' ? { caption: 'Compare the tracked sites' } : {}),
-    beforeLabel: 'Before the tested action',
+    label: witness.comparison === 'tracked_sites' ? 'Observed comparison'
+      : witness.comparison === 'level_transition' ? 'Level transition' : 'Observed animation',
+    ...(caption ? { caption } : {}),
+    beforeLabel: witness.beforeFrameIndex === undefined ? 'Before the tested action'
+      : 'Animation frame ' + (witness.beforeFrameIndex + 1) + ' from the tested action',
     afterLabel: 'Animation frame ' + (witness.frameIndex + 1) + ' from the tested action',
-    before: cropReturn(before, witness.bounds, 1),
+    before: cropReturn(baseline, witness.bounds, 1),
     after: cropReturn(after, witness.bounds, 1),
     ...(focus.length ? { focus } : {}),
   };
