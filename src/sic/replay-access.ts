@@ -80,8 +80,18 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
   const goal = recording.node ? `the contact at ${location(destination)}` : `the receiver at ${location(destination)}`;
   const remaining = countLabel(recording.route.length, 'move');
   const replay = replayCheck(recording, expected);
+  const choiceBasis = recording.node ? recording.contactChoice : undefined;
+  const reason = choiceBasis
+    ? choiceBasis.reachable === 1
+      ? `SIC chose ${goal} as the only reachable contact. ${remaining} left.`
+      : choiceBasis.alternative === choiceBasis.moves
+        ? `SIC chose ${goal} first in its test order among equally short routes. ${remaining} left.`
+        : `The route SIC chose to ${goal} takes ${countLabel(choiceBasis.moves, 'move')}. The shortest route to another contact takes ${countLabel(choiceBasis.alternative!, 'move')}. ${remaining} left.`
+    : !recording.node && recording.paths.length && recording.paths.length >= recording.scene.slots.length - 1
+      ? `The recorded routes fill the slots available for replays. The plan heads for ${goal} with ${remaining} left.`
+      : `The route to ${goal} has ${remaining} left.`;
   return {
-    why: `The route to ${goal} has ${remaining} left. ${replay.support
+    why: `${reason} ${replay.support
       ? `This landing uses ground at ${location(replay.support)} that an earlier recording is predicted to restore.`
       : replay.hasRecordings ? `This landing fits the measured geometry and the recorded pieces’ positions on step ${tick}.`
         : 'The next landing follows the geometry and direction commands already measured.'}`,

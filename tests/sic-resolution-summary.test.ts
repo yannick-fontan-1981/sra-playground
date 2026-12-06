@@ -434,7 +434,10 @@ test('read the selected conditions, exact step and earlier evidence for an unreg
   assert.equal(basis?.purpose, 'Reach the marked cell');
   assert.match(basis?.why ?? '', /earlier test/);
   assert.equal(basis?.expected, 'Position (2, 3)');
-  assert.deepEqual(basis?.observations, [{ level: 2, action: 2 }, { level: 1, action: 1 }]);
+  assert.deepEqual(basis?.observations, [
+    { level: 2, action: null, observationRef: 'trial:epoch:2:revision:3:frame:board' },
+    { level: 1, action: null, observationRef: 'trial:epoch:1:revision:2:frame:proof' },
+  ]);
   assert.deepEqual(basis?.alternatives, [{ name: 'try_original_control', status: 'no_plan', reason: 'The control has no measured path to this site.' }]);
   assert.equal(authorized(2, 'first', 0, false)?.resolutionEvidence?.why, undefined);
 });
@@ -726,7 +729,35 @@ test('a plan change links to a real prior return in the same session', () => {
     trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index: 0, admitted: true },
       { kind: 'sic_native_plan', id: 'causal', observationRef: ref, authority: 'sicOnly', family, strategy: 'retake_contact', planned: 1 }],
   });
-  assert.deepEqual(decide(ref)?.resolutionEvidence?.revision, { level: 1, action: 3, explanation: 'The target became inactive.' });
+  assert.deepEqual(decide(ref)?.resolutionEvidence?.revision, { level: 1, action: null, observationRef: ref,
+    explanation: 'The target became inactive.' });
   assert.equal(decide('other:epoch:1:revision:4:frame:other')?.resolutionEvidence?.revision, undefined);
   assert.equal(decide('trial:epoch:1:revision:5:frame:future')?.resolutionEvidence?.revision, undefined);
+});
+
+test('evidence links use the executed level and action after a transition and a reset', () => {
+  const history = new ResolutionHistory(), sessionId = 'trial', family = 'causal_fixture';
+  const won = 'trial:epoch:2:revision:2:frame:new-board';
+  const reset = 'trial:epoch:2:revision:3:frame:restored';
+  const resumed = 'trial:epoch:2:revision:4:frame:resumed';
+  history.observe({ sessionId, level: 1, sequence: 1, command: 4, completed: true });
+  history.observe({ sessionId, level: 2, sequence: 2, command: 4, completed: false });
+  for (const [sequence, level, ref, toLevel] of [[1, 1, won, 2], [2, 2, resumed, 2]] as const) {
+    const native = readNativeResolution({ sessionId, sequence, level: toLevel, phase: null, lastDecision: family,
+      proposal: null, trace: [{ kind: 'actual_outcome', action: sequence, family, matched: true, observation_ref: ref }] });
+    history.capture({ ...receipt(sequence, level, 'effect_observed', true), toLevel, nativeCheck: native?.outcome ?? undefined }, null);
+  }
+  const plan = readNativeResolution({ sessionId, sequence: 2, level: 2, phase: 'authorised_not_executed', lastDecision: family,
+    trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index: 0, admitted: true }],
+    proposal: { actions: [{ action_ref: 'ACTION4' }], binding: { observation_ref: resumed }, steps: [{ resolutionExplanation: {
+      why: 'The earlier test opened access.',
+      evidence: [resumed, reset, won, 'trial:epoch:2:revision:5:frame:future', 'another:epoch:2:revision:2:frame:unrelated'],
+      revision: { observationRef: resumed, explanation: 'The restored route reached the marker.' },
+    } }] },
+  });
+  history.observe({ sessionId, level: 2, sequence: 3, command: 4, completed: false });
+  history.capture(receipt(3, 2, 'effect_observed', true), plan);
+  const next = history.within(sessionId)[1]?.timeline[1];
+  assert.deepEqual(next?.evidence, [{ level: 2, action: 2 }, { level: 2, action: null }, { level: 1, action: 1 }]);
+  assert.deepEqual(next?.revision, { level: 2, action: 2, explanation: 'The restored route reached the marker.' });
 });
