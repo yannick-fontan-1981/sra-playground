@@ -9,6 +9,7 @@ import { acquireRelationReturn, observeSharedTrialCompletion, observeSharedTrial
 import { acquireRevealedNavigation, type NavigationAcquisition } from './navigate-revealed-grid.ts';
 import { acquireRelayReturn, type RelayAcquisition } from './observed-relay-route.ts';
 import { observeRelayTrialCompletion } from './relay-configuration.ts';
+import { observeLandingOutline, reachedLandingOutline, type LandingOutline } from './visible-landing-outline.ts';
 import { observeSurvivalTrialCompletion } from './observed-survival.ts';
 import { acquireDisplayReturn, type DisplayAcquisition } from './display-coupling.ts';
 import { acquireCompartmentReturn, type CompartmentAcquisition } from './compartment-growth.ts';
@@ -192,6 +193,7 @@ type PanelAccessGoal = { peer: NativeBox; source: KnownPanelSource; tool: string
   access: NonNullable<ReturnType<typeof comparePanelSupportAccess>> };
 export type ControlledMotion = { from: NativeBox; to: NativeBox; command: string; evidence: readonly [string, string]; destination: string };
 type State = { epoch: number; experiments: number; transitions: ObservedCommandGraph; options: Record<string, string[]>;
+  landingOutline?: { outline: LandingOutline; frame: string; evidence: string };
   fieldCarry?: FieldCarryMemory;
   fieldCarryMarks?: FieldCarryPlan['marks'];
   fieldCarryRefuted?: true;
@@ -274,6 +276,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   slotTransfer?: { layout: VisibleSlotLayout; ref: string };
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
+  landingOutline?: LandingOutline;
   fieldCarryPlan?: FieldCarryPlan;
   coveragePushSeries?: readonly CoverageMovementStep[];
   checkCoverageExit?: true;
@@ -1254,10 +1257,14 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         : walk ? commandKey(walk.route[0]!.command) : mechanism ? commandKey(mechanism.motion.footing.command)
           : programming ? commandKey(programming.program.selector.command)
           : terrainStep ? commandKey(terrainStep.command) : unmeasured ?? (terrain ? commandKey(terrain.command) : null);
+      const outline = local.landingOutline?.frame === observation.frame_hash ? local.landingOutline : undefined;
+      const testOutline = outline && !contextualCommand && !probe && !projected
+        && named.find(key => !/^ACTION[1-4]$/.test(key) && !attempted.has(key));
+      const outlineProbe = testOutline ? { action: testOutline, probe: testOutline, depth: 0, first: null } : null;
       let inputChoice: ObservedCommandChoice | undefined;
       const frontier = projectionOnly
         ? projected ?? (recalledJoint && jointKey ? { action: jointKey, probe: jointKey, depth: 0, first: null } : null)
-        : contextualCommand ? { action: contextualCommand, probe: contextualCommand, depth: walk?.route.length ?? 0, first: null }
+        : outlineProbe ?? (contextualCommand ? { action: contextualCommand, probe: contextualCommand, depth: walk?.route.length ?? 0, first: null }
         : probe ? { action: probe, probe, depth: 0, first: null }
         : (fallbackProjection ? projected : null) ?? measuredControls ?? preferred ?? projected ?? directionRelook ?? emphasis ?? workspaceProbe ?? (pressureKey ? { action: pressureKey, probe: pressureKey, depth: 0, first: null } : null)
           ?? (jointKey ? { action: jointKey, probe: jointKey, depth: 0, first: null } : null)
@@ -1267,9 +1274,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ?? travelFrontier
           ?? panelProbe ?? directionalProbe
           ?? observedCommandFrontier(local.transitions, source, keys, budget,
-          board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; });
+          board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; }));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
+      const selectedOutline = frontier === outlineProbe ? outline : undefined;
       const collectionTrial = frontier === preferred ? trial : null;
       const workspaceTrial = frontier === workspaceProbe ? workspace : null;
       const panelTest = frontier === panelProbe;
@@ -1297,7 +1305,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const travelTarget: NativeBox | undefined = travel && local.travel && travelEvidence.length
         ? [travel.target[0], travel.target[1], travel.target[0] + local.travel.grid.pitch - 1,
           travel.target[1] + local.travel.grid.pitch - 1] : undefined;
-      const proof: [string, ...string[]] = [ref, ...(frontier.first ? [frontier.first.evidence] : []),
+      const proof: [string, ...string[]] = [ref, ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(recalledDirection?.refs ?? []).filter(item => item !== ref),
         ...(selectedJoint?.evidence ?? []).filter(item => item !== ref),
         ...(selectedProjection?.evidence ?? []).filter(item => item !== ref),
@@ -1368,7 +1376,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         verify_gate_release: 'Leave the control briefly to check whether the gate needs a sustained weight',
       }[selectedPressure.goal];
       const markLabel = selectedMark ? 'Reach an untested marked cell and observe what changes on contact' : undefined;
-      const label = recalledDirection ? 'Recheck a previously effective direction after stationary click returns' : selectedFocus ? 'Test the single outlined control and see where the emphasis moves'
+      const label = selectedOutline ? 'Test the newly visible landing outline' : recalledDirection ? 'Recheck a previously effective direction after stationary click returns' : selectedFocus ? 'Test the single outlined control and see where the emphasis moves'
         : selectedJoint ? 'Bring the pieces together using their measured joint movements'
           : selectedProjection ? 'label' in selectedProjection ? selectedProjection.label : 'intent' in selectedProjection
             ? selectedProjection.intent === 'place' ? 'Place the active piece using the measured midpoint'
@@ -1411,11 +1419,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? (routeSupported ? publicInputStrategies.P07 : 'Recheck an available control after the visible interface changes')
         : panelTest && command.action_ref === 'ACTION6' ? 'Test a distinct control on the visible panel'
           : panelTest ? 'Compare a non-point command with the tested panel controls' : publicInputStrategies[selected.id]);
-      const goal = { kind: selectedFallback ? selectedFallback.objective : selectedPressure ? selectedPressure.goal : selectedExchange ? selectedExchange.goal
+      const goal = { kind: selectedOutline ? 'test_visible_landing_outline' : selectedFallback ? selectedFallback.objective : selectedPressure ? selectedPressure.goal : selectedExchange ? selectedExchange.goal
         : selectedExperiment ? selectedExperiment.purpose : selectedSeparation ? selectedSeparation.purpose
         : selectedMark ? 'test_marked_contact' : selectedCoverage ? selectedCoverage.covered ? 'reach_observed_exit' : 'cover_repeated_marks'
         : opening ? 'reach_projected_region' : 'learn_public_command_effect', scope: ref.split(':revision:', 1)[0]!,
-        subjects: selectedFallback ? [`visible_target:${selectedFallback.goal.join(',')}`] : selectedPressure ? [`visible_cell:${selectedPressure.target}`] : selectedExchange ? selectedExchange.subjects.map(cell => `visible_cell:${cell}`)
+        subjects: selectedOutline ? [`visible_outline:${selectedOutline.outline.landing.join(',')}`] : selectedFallback ? [`visible_target:${selectedFallback.goal.join(',')}`] : selectedPressure ? [`visible_cell:${selectedPressure.target}`] : selectedExchange ? selectedExchange.subjects.map(cell => `visible_cell:${cell}`)
           : selectedExperiment ? [`experiment:${selectedExperiment.experiment}`]
           : selectedSeparation ? [`visible_cell:${selectedSeparation.target.join(',')}`]
           : selectedMark ? [`visible_marker:${selectedMark.target}`]
@@ -1520,7 +1528,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: 'This selector previously gave the source marker the pattern of a different destination. Try it again to check whether it can prepare the next landing.',
         expected: `Compare the source marker at ${panelPosition(programming.program.source.marker)} with the projected destination pattern.`,
       } : undefined);
-      const resolutionExplanation = selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
+      const resolutionExplanation = selectedOutline ? {
+        why: `A new outline appeared at ${panelPosition(selectedOutline.outline.landing)} after the marked piece moved. Its shape suggests a landing to test with ${addressedCommandLabel(frontier.action) ?? 'this command'}.`,
+        expected: `Check whether the piece at ${panelPosition(selectedOutline.outline.actor)} moves to the outline at ${panelPosition(selectedOutline.outline.landing)}.`,
+        evidence: proof,
+      } : selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
         : coverageExplanation ?? (panelExplanation ? { ...panelExplanation, evidence: proof }
           : probeExplanation ? { ...probeExplanation, evidence: proof }
             : travelExplanation ? { ...travelExplanation, evidence: proof } : placementExplanation ?? comparisonExplanation);
@@ -1535,6 +1547,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(pullSeries ? { coveragePullSeries: pullSeries } : {}),
         ...(contactSeries ? { contactPullSeries: contactSeries } : {}),
         ...(selectedFallback ? { fallbackProjection: selectedFallback } : {}),
+        ...(selectedOutline ? { landingOutline: selectedOutline.outline } : {}),
         ...(slotLayout && slotMove && selectedProjection === slot ? { slotPlan: { layout: slotLayout, move: slotMove } } : {}),
         ...(selectedEntry ? { entryPlan: selectedEntry } : {}),
         ...(selectedJoint ? { jointPlan: selectedJoint } : {}),
@@ -1737,6 +1750,13 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     },
     async after(proposal, index, before, after, rows, afterRows) {
       const scored = after.levels_completed > before.levels_completed;
+      if (proposal.landingOutline && before.level_epoch === after.level_epoch) {
+        const matched = reachedLandingOutline(afterRows, proposal.landingOutline);
+        return { matched, seal_prefix: true, reason: matched ? 'outlined_landing_observed' : 'outlined_landing_not_reached',
+          observed: matched ? `The marked piece reached the outlined landing at ${panelPosition(proposal.landingOutline.landing)}.`
+            : `The marked piece did not move to the outlined landing at ${panelPosition(proposal.landingOutline.landing)}.`,
+        };
+      }
       const carry = proposal.fieldCarryPlan;
       if (carry) {
         const matched = !carry.observe && checkFieldCarryReturn(carry, index, rows, afterRows);
@@ -2080,6 +2100,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const source = index === 0 ? proposal.source : explorationKey(before, rows, proposal.panel);
       state.options[source] = proposal.candidates;
       const destination = explorationKey(after, afterRows, proposal.panel), action = commandKey(command);
+      if (/^ACTION[1-4]$/.test(action) && after.available_action_refs.includes('ACTION5')) {
+        const outline = observeLandingOutline(rows, afterRows);
+        if (outline) state.landingOutline = { outline, frame: after.frame_hash, evidence: before.observation_ref };
+      }
       let fallbackObservation: string | undefined;
       if (proposal.fallbackProjection) {
         const { memory, observed } = await (projectionReturns.get(proposal.fallbackProjection)
