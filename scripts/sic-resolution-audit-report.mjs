@@ -142,7 +142,8 @@ function rate(level) {
       : finishingEvidence === 'official' ? 'official' : unverifiedEnding.test(done.result ?? '') ? 'projected' : 'claimed');
   const completion = finishingSupport === null ? null : endingScores[finishingSupport];
   const finalCheck = done ? { action: done.sequence, expected: done.expected, observed: done.result,
-    image: done.completionFrame ?? done.animationFrame ?? null } : null;
+    image: done.completionFrame ?? done.animationFrame ?? null,
+    returnedFrameCount: done.returnedFrameCount ?? null, onlyNextLevelImage: done.onlyNextLevelImage ?? null } : null;
 
   const objectiveClarity = row => {
     const title = row.title ?? '';
@@ -232,6 +233,17 @@ summary.finishingEvidence = {
 summary.finishingSupport = Object.fromEntries(Object.keys(endingLabels).map(kind => [
   kind, reviewedLevels.filter(level => level.finishingSupport === kind).length,
 ]));
+const winsWithoutImage = reviewedLevels.filter(level => level.finalCheck
+  && !['animation', 'reaction', 'submission'].includes(level.finishingSupport));
+summary.finishesWithoutImage = {
+  total: winsWithoutImage.length,
+  nextLevelImageOnly: winsWithoutImage.filter(level => level.finalCheck.onlyNextLevelImage === true).length,
+  otherReturns: winsWithoutImage.filter(level => level.finalCheck.onlyNextLevelImage === false).length,
+  visibilityUnknown: winsWithoutImage.filter(level => level.finalCheck.onlyNextLevelImage === null).length,
+};
+summary.animationFromNextLevelOnly = rounds.flatMap(game => game.levelResults.flatMap(level =>
+  level.finalCheck?.onlyNextLevelImage && ['animation','reaction'].includes(level.finishingSupport)
+    ? [{ game: game.code, level: level.level, action: level.finalCheck.action }] : []));
 mkdirSync(output, { recursive: true });
 const save = (file, contents) => writeFileSync(join(output, file), contents);
 const csv = fields => fields.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',');
@@ -246,10 +258,11 @@ save('notes-jeux.csv', [csv(['Jeu', 'Groupe', 'Niveaux du catalogue', 'Niveaux r
 save('notes-niveaux.csv', [csv(['Jeu', 'Niveau', 'Gagné', 'Actions', 'Motif si non noté', ...Object.values(criteria)]),
 ...rounds.flatMap(game => game.levelResults.map(level => csv([game.code, level.level, level.won, level.actions, level.reason,
   ...scoreNames.map(key => level.scores?.[key])])) )].join('\n') + '\n');
-save('preuves-de-fin.csv', [csv(['Jeu', 'Niveau', 'Action finale', 'Type de preuve', 'Image associée', 'Retour affiché', 'Effet attendu']),
+save('preuves-de-fin.csv', [csv(['Jeu', 'Niveau', 'Action finale', 'Type de preuve', 'Image associée', 'Retour affiché', 'Effet attendu', 'Images renvoyées', 'Seule image du niveau suivant']),
 ...rounds.flatMap(game => game.levelResults.filter(level => level.finalCheck).map(level => {
   const check = level.finalCheck;
-  return csv([game.code, level.level, check.action, endingLabels[level.finishingSupport], check.image, check.observed, check.expected]);
+  return csv([game.code, level.level, check.action, endingLabels[level.finishingSupport], check.image, check.observed, check.expected, check.returnedFrameCount,
+    check.onlyNextLevelImage === null ? null : check.onlyNextLevelImage ? 'oui' : 'non']);
 }))].join('\n') + '\n');
 const line = (text = '') => String(text).replace(/\s+/g, ' ').replaceAll('|', '\\|').trim();
 const md = [

@@ -3,7 +3,7 @@ import { describeMeasuredPatch } from '../logos-engine/v6-public-return-visuals.
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
-import { publicActionLabels } from './public-command-label.ts';
+import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { cropCompletionWitness, cropObservedAnimation } from './completion-evidence.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence } from './native-resolution.ts';
@@ -204,7 +204,7 @@ function boardObservation(receipt: DirectionalReturn): string | undefined {
   if (receipt.publicResponse?.commandsUnchanged) {
     const point = receipt.clickPosition;
     const label = publicActionLabels[`ACTION${receipt.command}`];
-    const input = point ? `the click at row ${point[1] + 1}, column ${point[0] + 1}` : label ?? 'this input';
+    const input = point ? `the click at ${boardPixelLocation(...point)}` : label ?? 'this input';
     return `After ${input} in this arrangement, the final board and available inputs matched those before the test.`;
   }
   if (receipt.changes) return 'The settled board showed no visible change.';
@@ -217,11 +217,9 @@ function explainResult(receipt: DirectionalReturn, won: boolean): string {
   const opening = receipt.contactDiscoveries?.findings[0]?.observation;
   const check = receipt.nativeCheck, reason = check?.reason;
   const measured = check?.observed ?? opening ?? recordedExplorationOutcome(reason) ?? (reason ? checkDescriptions[reason] : undefined);
-  const immediateNext = receipt.fromLevel !== receipt.toLevel && receipt.frameCount === 1
-    ? ' The returned image shows the next level.' : '';
   if (won) return [measured, receipt.completionEvidence?.observation,
     measured || receipt.completionEvidence ? 'The game recorded another completed level.'
-      : `The game recorded another completed level after this action.${immediateNext} The exact winning condition is still open.`,
+      : 'The game recorded another completed level after this action. The exact winning condition is still open.',
   ].filter(Boolean).join(' ');
   if (receipt.gameOver) return [measured, gameOverObservation].filter(Boolean).join(' ');
   if (measured) return measured;
@@ -280,7 +278,9 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const transientPatch = transient?.changes.samples[0];
   const crop = decision?.sprites.find(sprite => sprite.after) ?? receipt.changes?.samples[0];
   const completion = receipt.completionEvidence;
-  const measured = [pressure?.result, check?.observed ?? opening?.observation ?? checkResult, completion?.observation, response,
+  const transitionNotice = won && receipt.fromLevel !== receipt.toLevel && receipt.frameCount === 1
+    ? 'The only returned image shows the next level.' : undefined;
+  const measured = [transitionNotice, pressure?.result, check?.observed ?? opening?.observation ?? checkResult, completion?.observation, response,
     receipt.gameOver ? gameOverObservation : undefined]
     .filter((value): value is string => !!value);
   const proof = completion ? { label: 'Completion animation', beforeLabel: 'Board before the winning action',
@@ -310,7 +310,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       ...(completion ? { possibleWinningCondition: completion.possibleCondition } : {}),
       ...(receipt.restart || result === 'crossing_restored_start' ? { returnedToStart: true as const } : {}),
       ...(response ? { publicResponse: true as const } : {}),
-      result: explanationText(response ? `${response} ${description}` : description),
+      result: explanationText([response, transitionNotice, description].filter(Boolean).join(' ')),
       ...(proof ? { proof: { ...proof, action: receipt.sequence } } : {}) } };
 }
 

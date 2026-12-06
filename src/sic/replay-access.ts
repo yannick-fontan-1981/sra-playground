@@ -51,22 +51,30 @@ function replayCheck(recording: Recording, landing: NativePoint) {
   return { check, support: projection.preparedLanding?.pixel, hasRecordings: projection.peers.length > 0 };
 }
 
-function explainRecording(choice: RecordingChoice, measuringShift: boolean, pulseProbe: boolean) {
+function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | undefined, pulseProbe: boolean,
+  transfer?: RecordingScene['transfer']) {
   const { recording, destination, expected } = choice, tick = recording.path.length;
+  const contact = location(destination);
+  const frames = transfer && transfer.frames.map(location).join(' and ');
+  const pending = recording.pending[0];
+  const measuredArea = pending ? `, including ${location(pending.pixel)}` : '';
   if (choice.intent === 'commit') return {
-    why: recording.pendingPulse ? `The contact produced a brief signal on step ${recording.pendingPulse.tick}. Saving this route lets the next piece use that signal at the same step.`
-      : `The current contact changed ${countLabel(recording.pending.length, 'distant pixel')}. Saving the route lets one piece hold the contact while the controlled piece moves on.`,
+    why: recording.pendingPulse ? `The contact at ${contact} produced a brief signal on step ${recording.pendingPulse.tick}. Saving this route lets the next piece use that signal at the same step.`
+      : `The contact at ${contact} changed ${countLabel(recording.pending.length, 'distant pixel')}${measuredArea}. Saving the route lets one piece hold that contact while the controlled piece moves on.`,
     expected: `Check that the controlled piece returns to ${location(expected)} and the board shows one more recorded route.`,
   };
   if (choice.entry) return {
     why: `The linked frame is expected to activate on step ${tick}. This move reaches the entrance at ${location(choice.entry)} on that step.`,
     expected: `Look for the brief signal between the frames and check for the piece at ${location(expected)}.`,
   };
-  if (pulseProbe || measuringShift) return {
-    why: pulseProbe ? 'The contact is visibly connected to the two frames, so reaching it can test whether the connection transmits a signal.'
-      : 'The contact is visibly linked to the solid segment. Reaching it can test whether that segment can be displaced.',
-    expected: pulseProbe ? 'Check the animation for a brief change in the channel between the frames.'
-      : 'Check whether the solid segment shifts and leaves its previous footprint open.',
+  const approach = !equal(expected, destination) ? `Check the controlled piece at ${location(expected)} on the approach to the contact.` : undefined;
+  if (pulseProbe) return {
+    why: `The contact at ${contact} is visibly connected to ${frames ? `the frames at ${frames}` : 'two frames'}. Reaching it tests whether the connection transmits a signal.`,
+    expected: approach ?? 'Check the animation for a brief change in the channel between the frames.',
+  };
+  if (shiftBlock) return {
+    why: `The contact at ${contact} and the solid segment near ${location(shiftBlock)} are parts of the same visible shape. Reaching the contact tests whether the distant segment can move.`,
+    expected: approach ?? `Check the segment near ${location(shiftBlock)} for a displacement that exposes its former footprint.`,
   };
   const goal = recording.node ? `the contact at ${location(destination)}` : `the receiver at ${location(destination)}`;
   const remaining = countLabel(recording.route.length, 'move');
@@ -176,7 +184,7 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
   const knownInteraction = choice.intent === 'commit';
   const pulseProbe = needsTransferPulse(choice) && !choice.entry;
   const shifts = recording.preparations ?? (recording.transferPlan && recording.preparation ? [recording.preparation] : []);
-  const measuringShift = !recording.paths.length && shifts.some(item => !item.event && equal(item.node.position, destination));
+  const measuringShift = !recording.paths.length ? shifts.find(item => !item.event && equal(item.node.position, destination)) : undefined;
   const probing = pulseProbe || !!measuringShift && equal(choice.expected, destination);
   const facts = { routeSupported: !knownInteraction && !probing, eligibleProbe: probing, knownInteraction, mode };
   const decision = await decide.run({ situation: facts }, { signal: execution?.signal });
@@ -211,7 +219,7 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
   return {
     status: 'proposed', kind: family, actions, needId: need.id, recordingChoice: choice,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action: choice.command, expected_after: choice.expected,
-      resolutionExplanation: { ...explainRecording(choice, measuringShift, pulseProbe), evidence } }],
+      resolutionExplanation: { ...explainRecording(choice, measuringShift?.block, pulseProbe, transfer), evidence } }],
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
       edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
     sicSituationCard: { strategy, need: 'Keep the recorded contacts active while reaching the receiver', situation, evidence, agenda: [],

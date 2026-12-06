@@ -7,7 +7,7 @@ import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts
 import {rememberRelayControl} from './relay-control.ts';
 import { proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
 import { coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
-import {acceptPreviewCarry,carryPreviewBindings,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,visualLayout} from './witnessed-preview-transfer.ts';
+import {acceptPreviewCarry,carryPreviewBindings,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,visualLayout} from './witnessed-preview-transfer.ts';
 import {repeatedFrameCommand} from './inverse-frame-experiment.ts';
 import {offerCursorTrial,newCursorMemory,measuredReturnSelection} from './marked-cursor-selection.ts';
 import {observeLandmarks,observeLandmarkAccess,proposeLandmark,refreshedSelection} from './paired-landmark-placement.ts';
@@ -1070,13 +1070,22 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
             reviewEvidence: `The animation shows the tracked piece move onto the indicated position at ${previewPosition(preview.indicated)}.` } : undefined)
         : undefined);
       const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
-      const previewReturn = preview && `SIC projected that the piece at ${previewPosition(preview.from)} would reach the marker at ${previewPosition(preview.indicated)}. The board transition leaves that arrival unverified.`;
       const frontierReturn = b.state === a.state && b.level_epoch === a.level_epoch ? contactReturn(trial.contactProject, outcome?.result) : undefined;
+      const fallbackReturn = relationReturn ?? localFinding?.observed ?? measuredFinding?.observed ?? frontierReturn;
+      const previewReaction = !completion && !configurationReview && !fallbackReturn && preview && observeWinningPreviewReaction(preview, b, a, r, n, frames);
+      const previewChange = previewReaction && [
+        `${previewReaction.pixels} ${previewReaction.pixels === 1 ? 'pixel' : 'pixels'} of the piece’s starting silhouette changed in the animation.`,
+        previewReaction.peers === 1 ? 'One other tracked shape is still visible at its earlier position.'
+          : previewReaction.peers > 1 ? `${previewReaction.peers} other tracked shapes remain visible at their earlier positions.` : '',
+        previewReaction.markerPreserved ? 'The indicated marker keeps its appearance.' : '',
+      ].filter(Boolean).join(' ');
+      const previewReturn = preview && `SIC projected that the piece at ${previewPosition(preview.from)} would reach the marker at ${previewPosition(preview.indicated)}.${previewChange ? ` ${previewChange}` : ''} The board transition leaves that arrival unverified.`;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
-          : configurationReview ?? (relationReturn || localFinding || measuredFinding || frontierReturn || previewReturn
-            ? { reviewEvidence: relationReturn ?? localFinding?.observed ?? measuredFinding?.observed ?? frontierReturn ?? previewReturn } : {})),
+          : configurationReview ?? (fallbackReturn || previewReturn
+            ? { ...(previewReaction ? { resolutionCompletion: previewReaction.resolutionCompletion } : {}),
+              reviewEvidence: fallbackReturn ?? previewReturn } : {})),
         ...(finding ? { resolutionFinding: finding } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),

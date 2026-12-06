@@ -3,6 +3,7 @@ import type { NativeBox, NativeEntity, NativeFamily, NativeObservation, NativePo
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { findLinkedGoal } from './linked-midpoint.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
@@ -48,9 +49,27 @@ function describeProjectedContact(scene: Scene, group: Group, prediction: Native
   const pattern = group.bodyPattern ?? group.bodyMask;
   const touches = pattern && group.marks.filter(([x, y]) => pattern.some(([dx, dy]) => left + dx === x && top + dy === y)).length;
   if (touches) {
-    return `At the projected position, the piece covers ${touches} destination ${touches === 1 ? 'mark' : 'marks'} before its center lines up. Earlier contact could explain the advance.`;
+    return `The projected footprint covers ${touches} destination ${touches === 1 ? 'mark' : 'marks'} before the centers line up, so early contact is possible.`;
   }
   return 'The square around the piece at its projected position overlaps the destination area before their centers line up. Whether contact triggered the advance remains open.';
+}
+
+function observeEarlyDestinationReaction(before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows,
+  frames: readonly NativeRows[], local: Memory, group: Group) {
+  const earlier = local.groups.filter(item => item.contactColor !== null && item.contactAt);
+  if (!earlier.length || !earlier.every(item => item.marks.every(([x, y]) => first[y]?.[x] === item.contactColor))) return undefined;
+  const oldBoard = completionAnimationOnOldBoard(before, after, first, second, frames);
+  const bounds = encloseReturnRegions(group.target, earlier.map(item => item.target));
+  const changes = oldBoard.map(frame => earlier.every(item => item.marks.every(([x, y]) => frame[y]?.[x] === item.contactColor))
+    ? group.marks.filter(([x, y]) => frame[y]?.[x] !== first[y]?.[x]).length : 0);
+  const changed = Math.max(0, ...changes);
+  if (!changed) return undefined;
+  const witness = observedCompletionFrame(oldBoard, bounds, (_frame, index) => changes[index] === changed);
+  if (!witness) return undefined;
+  return {
+    resolutionCompletion: { ...witness, effectOnly: true as const },
+    observation: `In the animation, ${changed} destination ${changed === 1 ? 'mark changes' : 'marks change'}. ${earlier.length === 1 ? 'The earlier contact keeps its shade.' : `The ${earlier.length} earlier contacts keep their shades.`}`,
+  };
 }
 
 function hasAnchor(rows: NativeRows, scene: Scene, [x, y]: NativePoint, colors: readonly number[]): boolean {
@@ -601,12 +620,14 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
         const target = group.pickups?.[0]?.point ?? group.goal;
         const earlier = local.groups.filter(item => !!item.contactAt).length;
         const expected = same(prediction, target) ? `SIC expected the piece to reach ${location(target)} on this click.`
-          : `SIC expected the piece to reach ${location(prediction)} on its way to ${location(target)}. The level advanced before the planned route ended.`;
-        const possibleContact = !group.pickups?.length && !same(prediction, target) ? describeProjectedContact(local.scene, group, prediction) : undefined;
-        return { events: [], reviewEvidence: [expected,
-          earlier ? `SIC had already observed contact at ${earlier} other ${earlier === 1 ? 'target' : 'targets'}.` : '',
+          : `The plan projected ${location(prediction)} on the way to ${location(target)}. The level advanced early.`;
+        const early = !group.pickups?.length && !same(prediction, target);
+        const possibleContact = early ? describeProjectedContact(local.scene, group, prediction) : undefined;
+        const reaction = early ? observeEarlyDestinationReaction(before, after, first, second, frames ?? [], local, group) : undefined;
+        return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}), reviewEvidence: [expected,
+          reaction?.observation ?? (earlier ? `SIC had already observed contact at ${earlier} other ${earlier === 1 ? 'target' : 'targets'}.` : ''),
           possibleContact,
-          'The board transition leaves the piece’s final position unverified.'].filter(Boolean).join(' ') };
+          'The final position remains unverified.'].filter(Boolean).join(' ') };
       }
       const { points, matched, contactColor, acquired } = verifyMove(proposal, after, first, second);
       const touching = contactColor !== null;

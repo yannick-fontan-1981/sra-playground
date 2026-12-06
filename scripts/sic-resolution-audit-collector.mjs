@@ -79,6 +79,8 @@ export function createResolutionAudit() {
       candidates: agenda.filter(item => item.result !== 'selected').length,
       routeSteps: Math.max(native?.steps.length ?? 0, native?.route.length ?? 0),
       outcome: outcome?.reason ?? null, matched: outcome?.matched ?? null, completed: publicAction.completed,
+      ...(publicAction.completed ? { returnedFrameCount: receipt.frameCount, onlyNextLevelImage:
+        receipt.fromLevel !== receipt.toLevel && receipt.frameCount === 1 } : {}),
       title: capped(phase?.title, 220), why: capped(phase?.rationale), result: capped(phase?.result),
       expected: capped(phase?.expected), evidence: phase?.evidence?.length ?? 0,
       experimentVerdict: outcome?.experimentVerdict ?? null,
