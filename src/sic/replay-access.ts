@@ -24,7 +24,7 @@ type State = { epoch: number; scene: Scene; controls: Record<string, NativePoint
   node: Node | null; entered: Changed[]; restored: boolean; reversible: boolean; replay: string | null; ticks: number;
   evidence: string[]; count: number; stopped: boolean; phaseEvidence?: string; controlEvidence?: Record<string, string> };
 type Walk = { from: NativePoint; to: NativePoint };
-type Proposal = NativeProposal & { local: State; from: NativePoint; to: NativePoint | null; walk?: Walk[];
+type Proposal = NativeProposal & { local: State; from: NativePoint; to: NativePoint | null; walk?: Walk[]; approach?: readonly NativePoint[];
   intention: 'move' | 'probe' | 'replay'; needId: string };
 type RecordedProposal = NativeProposal & { recordingChoice: RecordingChoice; needId: string };
 type ReplayProposal = Proposal | RecordedProposal;
@@ -41,6 +41,22 @@ const valueAt = (rows: NativeRows, [x, y]: NativePoint) => rows[y]?.[x];
 const location = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const countLabel = (n: number, singular: string, plural = `${singular}s`) => `${n} ${n === 1 ? singular : plural}`;
 const confirmed = (observed: string) => ({ events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported' as const, observed } });
+
+function contactReturn(scene: Scene, node: Node, at: NativePoint, tracked: readonly Changed[],
+  side: 'before' | 'after', returned: NativeRows, frames: readonly NativeRows[]) {
+  const region = peerBounds(tracked.map(change => change.pixel));
+  if (!region) return;
+  const bounds = encloseReturnRegions(box(node.position, scene.body.size), [box(at, scene.body.size), region]);
+  const witness = observedCompletionFrame(frames, bounds, frame => tracked.every(change => valueAt(frame, change.pixel) === change[side])
+    && scene.body.mask.every(offset => valueAt(frame, add(at, offset)) === valueAt(returned, add(at, offset))));
+  return witness ? { ...witness, comparison: 'tracked_sites' as const } : undefined;
+}
+
+function openAtLanding(local: State, rows: NativeRows, landing: NativePoint) {
+  const footprint = box(landing, local.scene.body.size);
+  return local.entered.find(change => contains(footprint, change.pixel)
+    && change.after === local.scene.body.floor && valueAt(rows, change.pixel) === change.after);
+}
 
 function replayCheck(recording: Recording, landing: NativePoint) {
   const projection = projectRecordedEffects(recording, landing);
@@ -390,6 +406,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         origin = step.to;
       }
       const actions = walk.length > 1 ? commands : [action];
+      const approach = !local.replay && !local.entered.length && intention === 'move' ? path.map(step => step.to) : [];
       const inputLabel = observedCommandLabel(input) ?? 'This input';
       const missingMovement = proposed
         ? `SIC still needs a command that moves the piece from ${location(from)} to ${location(proposed.to)}, the next position in this test.`
@@ -399,7 +416,9 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         expected: 'Check whether the controlled piece returns to its start and whether a second piece begins following the earlier route.',
       } : intention === 'probe' ? {
         why: `${missingMovement} ${inputLabel} comes first among controls with unknown movement that remain untried at this position.`,
-        expected: 'Check whether the controlled piece moves one cell and in which direction.',
+        expected: local.entered.length && !local.restored && equal(from, contact)
+          ? 'Check which way the piece moves. If it leaves the contact, compare the distant patch with how it looked before contact.'
+          : 'Check whether the controlled piece moves one cell and in which direction.',
       } : local.replay ? {
         why: completed ? 'The recording is due to have reached its contact. The visible footholds support a route toward the receiver.'
           : 'This move uses a tile already measured open and tests where the other piece is on its recorded route.',
@@ -418,11 +437,33 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
       };
       return { status: 'proposed', kind: family, actions, local: { ...local, node }, from, to: expected, intention, needId: need.id,
         ...(walk.length > 1 ? { walk } : {}),
+        ...(approach.length ? { approach } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((action, index) => {
           const landing = walk[index]?.to ?? expected;
+          const remaining = approach.slice(index);
+          if (landing && remaining.length) {
+            const origin = walk[index]?.from ?? from;
+            const question = `Does standing on the contact at ${location(contact)} change the distant obstruction${linkedRegion ? ` near ${location(linkedRegion)}` : ''}?`;
+            const setup = remaining.length - 1;
+            return { action, expected_after: landing, resolutionExplanation: {
+              why: index === 0 ? explanation.why : `The route continues toward the contact at ${location(contact)}. The planned test is ${countLabel(remaining.length, 'move')} away, including this move.`,
+              expected: setup > 0
+                ? `Expect the piece at ${location(landing)}. This is an approach move. The planned contact comes ${countLabel(setup, 'move')} later.`
+                : `Expect the piece to stand on the contact at ${location(contact)}. Compare the distant obstruction${linkedRegion ? ` near ${location(linkedRegion)}` : ''} before and after contact.`,
+              evidence, plannedTest: { question, setupCommands: setup },
+              projectedPaths: { destination: `Contact at ${location(contact)}`, paths: [[origin, ...remaining]] },
+            } };
+          }
+          const tick = local.ticks + index + 1;
+          const peer = local.replay && landing ? local.samples[Math.min(tick, local.samples.length - 1)] : undefined;
+          const opening = local.replay && landing ? openAtLanding(local, rows, landing) : undefined;
+          const expectedReturn = peer
+            ? `The controlled piece should reach ${location(landing!)}. Check for the other piece at ${location(peer)}, its recorded position for step ${tick}.`
+            : landing ? `The controlled piece should reach ${location(landing)}. ${explanation.expected}` : explanation.expected;
           return { action, expected_after: landing, resolutionExplanation: { ...explanation,
-            expected: landing ? `The controlled piece should reach ${location(landing)}. ${explanation.expected}` : explanation.expected, evidence } };
+            ...(opening ? { why: `The landing uses the part of the obstruction that opened on contact, including ${location(opening.pixel)}. The visible floor supports continuing toward the receiver.` } : {}),
+            expected: expectedReturn, evidence } };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -500,13 +541,15 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         evidence: [...local.evidence.slice(-5), after.observation_ref] };
       if (!position) { state = next; return completion ?? { events: [] }; }
       let reviewEvidence = equal(position, from) ? `The controlled piece stayed at ${location(from)}.` : `The controlled piece moved to ${location(position)}.`;
-      let contactVerified = false;
+      let verdict: 'supported' | 'refuted' | 'undecided' | undefined;
+      let returnAnimation: ReturnType<typeof contactReturn>;
       if (intention === 'replay') {
         next.replay = command.action_ref;
         next.stopped = !equal(position, scene.body.start) || equal(position, from);
         if (!next.stopped) {
           next.phaseEvidence = after.observation_ref;
-          reviewEvidence = `The controlled piece returned to its start at ${location(position)}. The next move can test the timing of the recorded route.`;
+          reviewEvidence = `The controlled piece returned to its start at ${location(position)}. This shows the reset of its position. SIC still has to identify a second piece and check whether it follows the earlier route.`;
+          verdict = 'undecided';
         }
       } else {
         const delta = minus(position, from), moved = delta.some(Boolean);
@@ -521,7 +564,14 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
             && entity.bbox[2] - entity.bbox[0] + 1 === scene.body.size[0] && entity.bbox[3] - entity.bbox[1] + 1 === scene.body.size[1]
             && entity.mask.length === scene.body.mask.length && scene.body.mask.every(([x, y], i) => x === entity.mask[i]?.[0] && y === entity.mask[i]?.[1]));
           next.stopped = secondary.some(entity => !equal([entity.bbox[0], entity.bbox[1]], at));
-          if (secondary.length && !next.stopped) reviewEvidence += ` The other visible piece matched the recorded position ${location(at)}.`;
+          if (secondary.length && !next.stopped) {
+            reviewEvidence += ` The other visible piece matched the recorded position ${location(at)} for this step.`;
+            const opening = moved ? openAtLanding(local, first, position) : undefined;
+            if (opening && local.node && equal(at, local.node.position)) {
+              reviewEvidence += ` The controlled piece entered the previously obstructed patch while the other piece stood on the contact.`;
+            }
+          }
+          else if (next.stopped) reviewEvidence += ` A visible second piece was elsewhere than the recorded position at ${location(at)}.`;
         } else if (moved) {
           next.samples = [...local.samples, position];
           const node = local.node!;
@@ -531,23 +581,36 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
               return a !== undefined && b !== undefined && a !== b ? [{ pixel, before: a, after: b }] : [];
             });
             next.stopped = !next.entered.length;
-            contactVerified = next.entered.length > 0;
-            if (contactVerified) reviewEvidence += ` Contact changed ${countLabel(next.entered.length, 'pixel')} in the distant obstruction.`;
+            verdict = next.entered.length ? 'supported' : 'refuted';
+            if (next.entered.length) {
+              reviewEvidence += ` On contact, ${countLabel(next.entered.length, 'pixel')} changed in the distant obstruction, including ${location(next.entered[0]!.pixel)}.`;
+              returnAnimation = contactReturn(scene, node, position, next.entered, 'after', second, frames);
+            } else reviewEvidence += ' The tracked pixels in the distant obstruction did not change on contact.';
           } else if (local.entered.length && equal(from, node.position) && !local.restored) {
             next.restored = local.entered.every(change => valueAt(second, change.pixel) === change.before);
             next.stopped = !next.restored;
-            contactVerified = next.restored;
-            if (next.restored) reviewEvidence += ' After departure, the distant obstruction returned to its earlier appearance.';
+            verdict = next.restored ? 'supported' : 'refuted';
+            if (next.restored) {
+              reviewEvidence += ` After departure, all ${countLabel(local.entered.length, 'tracked pixel')} returned to their appearance before contact.`;
+              returnAnimation = contactReturn(scene, node, position, local.entered, 'before', second, frames);
+            } else reviewEvidence += ' The distant patch did not fully return to its appearance before contact.';
           } else if (local.restored && equal(position, node.position)) {
             next.reversible = local.entered.every(change => valueAt(second, change.pixel) === change.after);
             next.stopped = !next.reversible;
-            contactVerified = next.reversible;
-            if (next.reversible) reviewEvidence += ' Returning to the contact reproduced the earlier change in the distant obstruction.';
+            verdict = next.reversible ? 'supported' : 'refuted';
+            if (next.reversible) {
+              reviewEvidence += ` Returning to the contact reproduced the change at the same ${countLabel(local.entered.length, 'tracked pixel')}.`;
+              returnAnimation = contactReturn(scene, node, position, local.entered, 'after', second, frames);
+            } else reviewEvidence += ' Returning to the contact did not reproduce the full change in the tracked patch.';
+          } else if (proposal.approach?.[index] && equal(position, proposal.approach[index]!)) {
+            const remaining = proposal.approach.length - index - 1;
+            if (remaining > 0) reviewEvidence += ` The planned test is still ${countLabel(remaining, 'move')} away. This move reached the next step toward the contact.`;
           }
         }
       }
       state = next;
-      return completion ?? (contactVerified ? confirmed(reviewEvidence) : { events: [], reviewEvidence });
+      return completion ?? { events: [], reviewEvidence, ...(verdict ? { resolutionFinding: { verdict, observed: reviewEvidence } } : {}),
+        ...(returnAnimation ? { resolutionAnimation: returnAnimation } : {}) };
     },
     state: () => ({ state, ...(recording ? { recording } : {}) }),
     restore(value: NativeRecord) {
