@@ -49,6 +49,11 @@ test('a room that already revealed a chart can be crossed on the return from a k
     [revealed.center, current.center, exit.center], [current.center, exit.center],
   ]);
   assert.match(resolution?.resolutionEvidence?.why ?? '', /1 of the 2 possible locations/);
+  assert.match(resolution?.resolutionEvidence?.expected ?? '', /chart room at row 9, column 15/);
+  const officialReturn = { ...observation, level_epoch: 2, levels_completed: 1 };
+  const result = await family.record!(observation, officialReturn, uncertain.actions[0]!, rows, rows, uncertain, 0, [rows]);
+  assert.match(result.reviewEvidence ?? '', /If reaching that marker completes the level, the advance favors the chart room at row 9, column 15/);
+  assert.match(result.reviewEvidence ?? '', /returned images leave the landing position open/);
 });
 
 test('register touching rooms and read a gated edge from the room boundary', async () => {

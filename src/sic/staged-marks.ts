@@ -5,6 +5,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
+import type { AgendaEntry } from './strategy-agenda.ts';
 import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, observedSpanPlacement, planSpan, readSpanPose,
   type SpanLayout, type SpanMemory, type SpanPose, type SpanStep } from './supported-span.ts';
 
@@ -18,7 +19,8 @@ type Layer = { box: NativeBox; marks: { box: NativeBox; color: number }[] };
 type Scene = { preview: NativeBox; layers: Layer[] };
 type State = { epoch: number; model: Model; refs: string[]; resizeRef: string | null; rejected: string[]; depositRef?: string;
   alignRef?: string; validPaint?: number; resizePixels?: number };
-type Choice = { input: string; reason: string; target: NativeBox; click?: NativePoint; prepared?: true; why?: string; expected?: string };
+type Choice = { input: string; reason: string; target: NativeBox; click?: NativePoint; prepared?: true; why?: string; expected?: string;
+  selectedMark?: NativeBox; otherMarks?: readonly NativeBox[]; alternatives?: readonly AgendaEntry[] };
 type MarksProposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
 type SpanState = { epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
   refs: string[]; refused: boolean; stopped: boolean; distributed?: true };
@@ -37,6 +39,11 @@ function outline(part: Part) {
   const w = width(part.bbox), h = height(part.bbox);
   return w >= 2 * h && h >= 5 && part.area === 2 * (w + h - 2)
     && part.mask.every(([x, y]) => x === 0 || y === 0 || x === w - 1 || y === h - 1);
+}
+
+function markPosition(box: NativeBox) {
+  const [x, y] = center(box);
+  return `row ${y + 1}, column ${x + 1}`;
 }
 
 export function measureStagedMarks(parts: Part[], rows: NativeRows): Model | null {
@@ -80,15 +87,26 @@ export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<Sta
   const confirm = (target: NativeBox, reason: string, why: string, expected: string): Choice =>
     ({ input: 'ACTION5', reason, target, why, expected });
   const align = (source: Source): Choice => ({ input: 'ACTION6', reason: 'Align the preview with the required visible mark',
-    target: source.box, click: center(source.mark), why: source === reference
+    target: source.box, selectedMark: source.mark, click: center(source.mark), why: source === reference
       ? 'The contributions are visible. The next test needs the outline to cover the reference horizontally.'
-      : 'This source mark is still missing from the placed layers, and the preview is outside its horizontal extent.',
-    expected: 'The preview shifts to cover the selected mark or reference.' });
+      : `The mark at ${markPosition(source.mark)} is still missing from the placed layers and lies outside the outline. Click its source to line up a deposit test.`,
+    expected: 'The outline moves and spans the selected source horizontally.' });
   if (missing.length) {
     const next = missing.find(d => coversX(preview, d.mark)) ?? missing[0]!;
-    return coversX(preview, next.mark) ? confirm(next.box, 'Test a deposit aligned with a missing contribution',
-      'This source has a visible mark that is still missing from the placed layers. The current outline already covers the mark horizontally.',
-      'Check whether a new marked layer appears after selecting this source.') : align(next);
+    const covered = coversX(preview, next.mark);
+    const others = missing.filter(source => source !== next);
+    const choice = covered ? confirm(next.box, 'Test a deposit aligned with a missing contribution',
+      `The mark at ${markPosition(next.mark)} is still missing from the placed layers. The outline already spans the mark horizontally, so this source is ready for a deposit test.`,
+      'Check whether a new layer with a visible mark appears.') : align(next);
+    if (!others.length) return { ...choice, selectedMark: next.mark };
+    const alternatives = others.map((source): AgendaEntry => {
+      const otherCovered = coversX(preview, source.mark);
+      const reason = covered && !otherCovered
+        ? 'This missing mark lies outside the outline. Testing its deposit needs an alignment click first.'
+        : `${covered ? 'Both missing marks are within the outline' : 'Both missing marks need alignment'}. SIC uses the first source in the order it detected them.`;
+      return { id: `Use the mark at ${markPosition(source.mark)}`, applicability: 'applicable', result: 'lower_priority', reason };
+    });
+    return { ...choice, selectedMark: next.mark, otherMarks: others.map(source => source.mark), alternatives };
   }
   const signatures = new Set(contributors.flatMap(layer => layer?.marks.map(mark => mark.color) ?? []));
   if (signatures.size !== donors.length) return null;
@@ -167,16 +185,33 @@ async function spanProposal(
     satisfactionContract: 'reach_reference_after_joining_both_foundations' };
   const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = verifyCombinedMarksId + ':' + need.id;
   const action: NativeCommand = { action_ref: step.action, data: step.point ? { x: step.point[0], y: step.point[1] } : {} };
-  const why = step.kind === 'resize' ? `The outline is ${pose.w} grid units wide, and the planned support needs ${step.beam.w}.`
-    : step.kind === 'align' ? `The width already matches. The outline needs to move ${Math.abs(pose.x - step.beam.x)} grid units horizontally toward the planned contact.`
+  const shift = Math.abs(pose.x - step.beam.x);
+  const failedAlignment = step.kind === 'align' && span.refused ? span.refs.at(-1) : undefined;
+  const why = step.kind === 'resize' ? `The outline is ${pose.w} grid units wide, and the planned support needs ${step.beam.w}. SIC sets the width before aligning or placing the span.`
+    : step.kind === 'align' ? `The width already matches. The outline needs to move ${shift} grid ${shift === 1 ? 'unit' : 'units'} horizontally toward the planned contact.${span.refused ? ' The previous click failed to confirm the expected alignment, so SIC tries a direction command.' : ''}`
       : sharesLoad ? 'The measured layout lets this span carry part of the bridge load through the two side branches.'
         : `The ${step.beam.w}-unit outline is already aligned with the next planned support position.`;
   const expected = step.kind === 'resize' ? 'The width moves closer to the planned value while stock stays unchanged.'
     : step.kind === 'align' ? 'The preview moves closer to the planned position without changing width or using stock.'
       : 'A span appears at the planned height and one piece of that width leaves stock.';
+  const alternatives: AgendaEntry[] = step.kind === 'place' || !observation.available_action_refs.includes('ACTION5') ? [] : [{ id: 'Place the span now', applicability: 'inapplicable', result: 'skipped',
+    reason: step.kind === 'resize' ? 'The outline has the wrong width for the planned support.'
+      : 'The outline is still to one side of the planned placement.' }];
+  if (step.kind === 'align') {
+    if (step.point && observation.available_action_refs.includes(pose.x < step.beam.x ? 'ACTION4' : 'ACTION3')) {
+      alternatives.push({ id: 'Move one grid unit first', applicability: 'applicable', result: 'lower_priority',
+        reason: `The outline is ${shift} grid units away. SIC tries a click at the planned column before moving one unit at a time.` });
+    } else if (!step.point && observation.available_action_refs.includes('ACTION6')) {
+      alternatives.push({ id: 'Click at the planned column', applicability: 'applicable', result: 'lower_priority',
+        reason: span.refused ? 'The previous click failed to confirm the expected alignment.' : 'The outline only needs to move one grid unit.' });
+    }
+  }
   return { status: 'proposed', kind: verifyCombinedMarksId, span, pose, step, needId: need.id, actions: [action],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-    steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: { why, expected, evidence } }],
+    steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: { why, expected, evidence,
+      ...(alternatives.length ? { alternatives } : {}),
+      ...(failedAlignment ? { primaryEvidence: failedAlignment } : {}),
+    } }],
     sicSituationCard: { strategy, need: 'Connect both foundations while supporting the span', situation: reason, evidence, agenda: [], mode,
       triggerCard: choosePreparedConfiguration, focus: pose.box, target, fixture: beamBox(layout.fixture, layout.pitch),
       reference: beamBox(layout.goal, layout.pitch),
@@ -249,12 +284,15 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
         status: 'proposed', kind: verifyCombinedMarksId, local, scene, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: choice.target, ...(witness ? { point_binding: witness } : {}),
-          resolutionExplanation: { why: choice.why, expected: choice.expected, evidence } }],
+          resolutionExplanation: { why: choice.why, expected: choice.expected, evidence,
+            ...(choice.alternatives ? { alternatives: choice.alternatives } : {}),
+          } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
         sicSituationCard: { strategy, need: 'Combine the visible marks at the reference', situation: choice.reason, evidence, agenda: [], mode,
-          triggerCard: decision.receipt.workflow, focus: scene.preview, target: choice.target, carriers: scene.layers.map(layer => layer.box) },
+          triggerCard: decision.receipt.workflow, focus: scene.preview, target: choice.target, carriers: scene.layers.map(layer => layer.box),
+          ...(choice.selectedMark ? { selectedMark: choice.selectedMark, otherMarks: choice.otherMarks ?? [] } : {}) },
         question: { reason: choice.reason, hypothesis_refs: evidence }, route_refs: evidence,
         compositions: [{ id, observed: false, open_question: choice.reason, relations: ['contributes_to:' + parent] }],
         sicLocalDecision: { strategy, objective: { id, label: navigationPrimitives[strategy], parent }, need },

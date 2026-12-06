@@ -2632,6 +2632,15 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     content.replaceChildren(title, paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
     if (review?.hypothesis) showField(content, 'Goal supported by the return', nativeLabel(review.hypothesis.label));
     if (level.stop) showField(content, 'Why the run stopped', level.stop);
+    const stopEvidenceAction = level.stopEvidenceAction;
+    if (stopEvidenceAction !== undefined) {
+      const priorLoss = document.createElement('button');
+      priorLoss.type = 'button';
+      priorLoss.className = 'sic-resolution-evidence-link';
+      priorLoss.textContent = `Review the earlier game over · action ${stopEvidenceAction}`;
+      priorLoss.addEventListener('click', () => openAction(stopEvidenceAction, level.level));
+      content.append(priorLoss);
+    }
     if (level.stoppedAt) {
       const { action, result, plannedTest } = level.stoppedAt;
       showField(content, `Last return · Action ${action}`, result);

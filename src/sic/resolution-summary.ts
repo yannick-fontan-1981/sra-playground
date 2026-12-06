@@ -6,7 +6,7 @@ import type { ContactFinding } from './contact-discoveries.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { cropCompletionWitness, cropObservedAnimation } from './completion-evidence.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, ResolutionEvidenceSource } from './native-resolution.ts';
+import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, ResolutionEvidenceSource, ResolutionStopEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
@@ -54,6 +54,7 @@ export interface ResolutionLevel {
   readonly phases: readonly ResolutionStep[];
   readonly timeline: readonly ResolutionStep[];
   readonly stop?: string;
+  readonly stopEvidenceAction?: number;
   readonly stoppedAt?: { readonly action: number; readonly result: string; readonly plannedTest?: ResolutionEvidence['plannedTest'] };
   readonly repeatedReturns?: { readonly firstAction: number; readonly actions: number; readonly period: number };
   readonly recentObjectives?: { readonly commands: number; readonly repeated: readonly { readonly title: string; readonly count: number }[] };
@@ -69,6 +70,7 @@ type PublicAction = { readonly sessionId: string; readonly level: number; readon
 type Landmark = { readonly priority: number; readonly step: ResolutionStep; readonly captured?: true;
   readonly measured?: readonly string[]; readonly decided?: boolean; readonly returnIdentity?: string };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
+  stopEvidenceAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof'] }>; };
 
@@ -446,6 +448,7 @@ export class ResolutionHistory {
       actionsByNumber: new Map(), recoveries: new Map(), recordedEffects: new Map() };
     level.actions++;
     level.stop = undefined;
+    level.stopEvidenceAction = undefined;
     if (action.completed) level.completedAt = action.sequence;
     this.levels.set(action.level, level);
     const step: ResolutionStep = { action: action.sequence, latest: action.sequence, command: action.command, count: 1,
@@ -461,9 +464,12 @@ export class ResolutionHistory {
     this.levels.get(level)?.recoveries.set(sequence, `SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`);
   }
 
-  recordStop(sessionId: string, level: number, reason: string): void {
+  recordStop(sessionId: string, level: number, reason: string, evidence?: ResolutionStopEvidence): void {
     const current = this.levels.get(level);
-    if (sessionId === this.session && current && !current.completedAt) current.stop = stopCause[reason];
+    if (sessionId !== this.session || !current || current.completedAt) return;
+    current.stop = evidence?.description ?? stopCause[reason];
+    const lossAction = evidence?.lossAction;
+    current.stopEvidenceAction = lossAction !== undefined && current.actionsByNumber.has(lossAction) ? lossAction : undefined;
   }
 
   capture(receipt: DirectionalReturn, plan: NativeResolution | null, before?: NativeRows): void {
@@ -535,14 +541,14 @@ export class ResolutionHistory {
           result: unique.map(value => /[.!?]$/.test(value) ? value : value + '.').join(' '),
         } };
       });
-      const { actions, decisions, reasons, checks, contradictions, completedAt, stop } = record;
+      const { actions, decisions, reasons, checks, contradictions, completedAt, stop, stopEvidenceAction } = record;
       const recentObjectives = stop ? countRecentObjectives(history) : undefined;
       const last = stop && history.at(-1)?.captured ? entries.at(-1)?.step : undefined;
       const plannedTest = last?.check?.matched === true && last.check.experimentVerdict !== 'refuted'
         && !last.recovery && !last.returnedToStart ? last.plannedTest : undefined;
       const stoppedAt = last ? { action: last.action, result: last.result, ...(plannedTest ? { plannedTest } : {}) } : undefined;
       const repeatedReturns = stop ? findRepeatedReturns(history, record.recoveries) : undefined;
-      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, stoppedAt, repeatedReturns, recentObjectives,
+      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, stopEvidenceAction, stoppedAt, repeatedReturns, recentObjectives,
         phases: selectPhases(entries), timeline: entries.map(item => item.step), omitted: actions - decisions };
     });
   }
