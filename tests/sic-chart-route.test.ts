@@ -5,6 +5,7 @@ import { measureNativeObservation } from '../src/logos-engine/v6-native-observer
 import { createSicChartRoute } from '../src/sic/chart-route.ts';
 import { measureCompactChart } from '../src/sic/compact-chart.ts';
 import { readNativeResolution } from '../src/sic/native-resolution.ts';
+import { cropObservedAnimation } from '../src/sic/completion-evidence.ts';
 
 const node = (x: number, y: number, inside: number): ChartRectangle => ({
   center: [x, y], bbox: [x - 2, y - 2, x + 2, y + 2], size: 5, edge: 3, corner: 3, inside, center_value: inside,
@@ -34,6 +35,19 @@ test('a room that already revealed a chart can be crossed on the return from a k
   const proposal = await family.propose(observation, rows, [], 4);
   assert.equal(proposal?.actions[0]?.action_ref, 'ACTION2');
   assert.deepEqual(proposal?.edges[0]?.to, current.center);
+  assert.ok(proposal);
+  const beforeClick = rows.map(row => [...row]);
+  beforeClick[1]![1] = 2;
+  const open = rows.map(row => [...row]);
+  open[16]![4] = 0;
+  const closed = open.map(row => [...row]);
+  closed[2]![23] = 5;
+  const observationAfterOpening = { ...observation, frame_hash: 'boundary-open' };
+  const boundary = await family.record!(observation, observationAfterOpening, proposal.actions[0]!, beforeClick, open, proposal, 0, [closed, open]);
+  assert.match(boundary.reviewEvidence ?? '', /disappear from part of the right boundary/);
+  assert.equal(boundary.resolutionAnimation?.beforeFrameIndex, 0);
+  assert.equal(boundary.resolutionAnimation?.frameIndex, 1);
+  assert.match(cropObservedAnimation(boundary.resolutionAnimation!, beforeClick, [closed, open])?.beforeLabel ?? '', /Animation frame 1/);
 
   family.restore({ state: { ...state, positions: [revealed.center, current.center] } });
   const uncertain = await family.propose(observation, rows, [], 4);
@@ -54,6 +68,18 @@ test('a room that already revealed a chart can be crossed on the return from a k
   const result = await family.record!(observation, officialReturn, uncertain.actions[0]!, rows, rows, uncertain, 0, [rows]);
   assert.match(result.reviewEvidence ?? '', /If reaching that marker completes the level, the advance favors the chart room at row 9, column 15/);
   assert.match(result.reviewEvidence ?? '', /returned images leave the landing position open/);
+  const flash = rows.map(row => row.map(() => 1));
+  const alternate = rows.map(row => row.map(() => 2));
+  const nextRoom = rows.map(row => row.map(() => 3));
+  const frames = [flash, alternate, flash, alternate, nextRoom];
+  const animated = await family.record!(observation, officialReturn, uncertain.actions[0]!, rows, nextRoom, uncertain, 0, frames);
+  assert.equal(animated.resolutionCompletion, undefined);
+  assert.match(animated.reviewEvidence ?? '', /animation alternates two views.*landing position open/);
+  assert.deepEqual(animated.resolutionAnimation, { beforeFrameIndex: 0, frameIndex: 1, bounds: [0, 0, 23, 19], comparison: 'level_transition' });
+  const proof = cropObservedAnimation(animated.resolutionAnimation!, rows, frames);
+  assert.equal(proof?.label, 'Level transition');
+  assert.deepEqual(proof?.before, flash);
+  assert.deepEqual(proof?.after, alternate);
 });
 
 test('register touching rooms and read a gated edge from the room boundary', async () => {

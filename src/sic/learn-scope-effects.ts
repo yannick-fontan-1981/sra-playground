@@ -6,9 +6,8 @@ import { assessHypothesisPartition } from './discriminating-experiment.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { measureGroupResponse, observeVisibleScope, type VisibleScope } from './observed-group-effects.ts';
+import { describeUnresolvedScopeReturn, measureGroupResponse, observeVisibleScope, type VisibleScope } from './observed-group-effects.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
-import { regionChanged } from './observed-click-regions.ts';
 
 export const learnScopeEffectsId = 'sic_learn_scope_effects';
 export const learnVisibleGroupEffectsId = 'sic_learn_visible_group_effects';
@@ -50,27 +49,6 @@ function explainScopeChoice(choice: Choice, possible: readonly number[]) {
     why: `SIC tries the control at ${location}. ${scope} ${selection}${choice.possibleAfter < possible.length ? ` ${split}` : ''}`,
     expected: 'Look for a different visible group or a reaction that starts in a group and stays there or spreads across the grid.',
   };
-}
-
-function unresolvedScope(rows: NativeRows, visibleFrames: readonly NativeRows[], scene: Scene, partial: boolean) {
-  if (partial) return 'The reaction spread beyond the first group without reaching the whole grid.';
-  const width = rows[0]!.length, height = rows.length;
-  const board: NativeBox = [0, 0, width - 1, height - 1];
-  let changedView = false, changedPixels = false, mostSites = 0;
-  for (const frame of visibleFrames) {
-    if (frame.length !== height || frame[0]?.length !== width) {
-      changedView = true;
-      continue;
-    }
-    const sites = scene.boxes.filter(box => regionChanged(rows, frame, box)).length;
-    mostSites = Math.max(mostSites, sites);
-    changedPixels ||= sites > 0 || regionChanged(rows, frame, board);
-  }
-  if (mostSites) return `At most ${mostSites} of the ${scene.boxes.length} tracked sites change in a returned image. The images leave the order and scope of the reaction unresolved.`;
-  if (changedView) return 'The size of the visible board changes, leaving the earlier sites without a reliable match.';
-  return changedPixels
-    ? 'Pixels changed outside the tracked sites. The tracked sites kept their appearance throughout the return.'
-    : 'The returned images have the same pixels as the board before the click.';
 }
 
 function choose(scene: Scene, local: State): Choice | null {
@@ -223,7 +201,9 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       memory = { ...local, tried, effects, refs: changed ? refs : local.refs, lastAttemptRef: after.observation_ref };
       if (changed) return { events: [{ kind: 'sic_observed_scope_navigation', candidates: local.possible.length, observation: after.observation_ref }],
         reviewEvidence: `A different group of ${next!.focus.length} sites became visible. SIC keeps the same ${local.possible.length} candidates while it inspects the new group.` };
-      const observation = unresolvedScope(rows, visibleFrames, scene, legacy?.status === 'partial_propagation_unknown');
+      const observation = legacy?.status === 'partial_propagation_unknown'
+        ? 'The reaction spread beyond the first group without reaching the whole grid.'
+        : describeUnresolvedScopeReturn(rows, visibleFrames, scene.boxes).observation;
       const reviewEvidence = `${observation} SIC keeps all ${local.possible.length} candidates open.`;
       return { events: [], reviewEvidence, resolutionFinding: { verdict: 'undecided', observed: reviewEvidence } };
     },
