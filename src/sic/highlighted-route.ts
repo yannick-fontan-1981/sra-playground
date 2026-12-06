@@ -5,6 +5,7 @@ import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-retu
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
+import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { searchCoverageRoute } from './coverage-route.ts';
@@ -35,9 +36,46 @@ const center = ([left, top, right, bottom]: NativeBox): NativePoint => [Math.cei
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const key = (point: NativePoint) => point.join(',');
 const positionLabel = ([x, y]: NativePoint) => `(${x}, ${y})`;
+const jumpLocation = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const aligned = (tile: Tile, origin: Tile, pitch: number) =>
   (tile.point[0] - origin.point[0]) % pitch === 0 && (tile.point[1] - origin.point[1]) % pitch === 0;
 const asTile = (part: Part): Tile => ({ box: part.bbox, point: center(part.bbox), color: part.color });
+
+function describeLandingGroup(scene: SwitchingScene, phase: number, palette: readonly string[]): string {
+  const group = scene.layout.gates.find(gate => gate.group === phase);
+  const color = colorName(phase, palette);
+  return `the ${color}-marked group${group ? ` (${jumpLocation(group.tile.point)})` : ''}`;
+}
+
+function explainSwitchingRoute(scene: SwitchingScene, step: SwitchingStep, palette: readonly string[]) {
+  const at = jumpLocation(step.target.point);
+  const next = step.nextMilestone;
+  const through = next ? ` The route then ${next.kind === 'change_layout' ? 'uses the patterned tile' : next.kind === 'reach_mark' ? 'reaches the remaining mark' : 'uses the available landing'} at ${jumpLocation(next.at)} on jump ${next.jumps}.` : '';
+  const distance = `${step.distance} ${step.distance === 1 ? 'jump' : 'jumps'}`;
+  const via = scene.collection === 'remaining' ? ' via the remaining mark' : '';
+  const route = `This is a shortest route SIC found to the exit${via}, in ${distance}.${through}`;
+  if (same(step.target.point, scene.layout.goal.point)) return {
+    why: 'The exit is highlighted and the projected route has already reached the required mark. Test entry now that a direct jump is visible.',
+    expected: `Check whether the piece reaches the exit at ${at} and the level advances.`,
+  };
+  if (step.switches) return {
+    why: `Landing on the patterned tile at ${at} is expected to make ${describeLandingGroup(scene, step.phase, palette)} available. ${route}`,
+    expected: `Check for the piece at ${at} and the change from ${describeLandingGroup(scene, scene.phase, palette)} to ${describeLandingGroup(scene, step.phase, palette)}.`,
+  };
+  const mark = same(step.target.point, scene.layout.marker.point) && scene.collection === 'remaining';
+  return { why: mark ? `This jump reaches the remaining mark at ${at}. ${route}` : route,
+    expected: `Check for the piece at ${at}. ${mark ? 'The next departure can test whether the mark stays gone.'
+      : scene.collection === 'under_piece' ? 'Check whether the mark is still gone once the piece has left it.'
+        : 'Check the highlighted landings available from the new position.'}` };
+}
+
+function describeSwitchingReturn(previous: SwitchingScene, next: SwitchingScene, palette: readonly string[]) {
+  const landing = `The piece reached ${jumpLocation(next.actor.point)}.`;
+  if (previous.phase !== next.phase) return `${landing} The return made ${describeLandingGroup(next, next.phase, palette)} available and showed ${next.moves.length} highlighted ${next.moves.length === 1 ? 'jump' : 'jumps'} from the new position.`;
+  if (previous.collection === 'remaining' && next.collection === 'under_piece') return `${landing} The piece covers the mark. Its disappearance can be checked after departure.`;
+  if (previous.collection === 'under_piece' && next.collection === 'confirmed') return `${landing} The mark stayed gone after the piece left it, confirming collection.`;
+  return `${landing} The same group of marked landings stayed available, with ${next.moves.length} highlighted ${next.moves.length === 1 ? 'jump' : 'jumps'} from the new position.`;
+}
 
 function displacement(a: { point: NativePoint }, b: { point: NativePoint }): NativePoint {
   const dx = Math.abs(a.point[0] - b.point[0]), dy = Math.abs(a.point[1] - b.point[1]);
@@ -449,11 +487,11 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         }
       }
       const situation = transfer ? 'Use the highlighted entrance and verify where the same piece comes to rest' : step ? step.switches
-        ? 'Land on the marked switch and check which highlighted jumps become available'
-        : `Choose a highlighted jump on the ${step.distance}-jump route through the current and projected door states`
+        ? 'Land on the patterned tile and check which group becomes available'
+        : 'Take a highlighted jump toward the next part of the route'
         : scene.gateLayout ? projectedPhase(scene.gateLayout, landing, scene.phase) !== scene.phase
-          ? 'Land on the marked switch and check which doors open for the remaining route'
-          : 'Choose a jump that keeps the seals and the exit reachable through the door states'
+          ? 'Land on the patterned tile and check which group becomes available'
+          : 'Keep a route to the remaining marks and the exit as available landings change'
         : memory.supports ? 'Keep a route through the remaining seals even if marked supports disappear after departure'
         : memory.collection ? scene.seals?.length
         ? 'Choose a highlighted jump on a route through the remaining seals'
@@ -467,6 +505,7 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         ...(route.length > 1 ? { route } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: steps.map((ticket, index) => {
+          if (phased && step) return { ...ticket, resolutionExplanation: explainSwitchingRoute(phased, step, observation.palette ?? []) };
           const next = route[index] ?? target;
           const left = distance?.get(next);
           const atExit = same(ticket.expected_after, scene.goal.point);
@@ -476,7 +515,7 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
           const why = transfer ? `The marked entrance may transfer the piece to ${positionLabel(landing.point)}. That landing is the position the route needs to check.`
             : atExit ? 'The exit is a highlighted landing within the measured jump. Reaching it tests whether the frame accepts the piece in the current arrangement.'
               : left !== undefined ? `The measured jump connects to this square. It keeps a shortest projected route to the exit with ${left} ${left === 1 ? 'jump' : 'jumps'} left after landing.`
-                : switched ? 'The model predicts that this switch changes which passages are available. Check the new highlights before relying on them to reach the other marks.'
+                : switched ? 'Landing on this patterned tile is predicted to change which squares admit a jump. Compare the returned highlights before using the new route.'
                   : mark ? 'This highlighted landing reaches a still visible mark while keeping a projected route to the exit.'
                     : projectedJumps ? `The route through the remaining marks and the exit takes ${projectedJumps} ${projectedJumps === 1 ? 'jump' : 'jumps'}. This highlight keeps that route available under the measured jump rule.`
                       : 'The destination highlight gives a position to test. Compare the returned position and the next highlights to measure the jump rule.';
@@ -518,8 +557,9 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (proposal.switching) {
         const { previous, step } = proposal.switching;
-        const reason = observeSwitchingJump(second, previous, step);
-        return { matched: !!reason, seal_prefix: true, reason: reason ?? 'landing_door_group_or_seal_contradicted' };
+        const observed = observeSwitchingJump(second, previous, step);
+        return { matched: !!observed, seal_prefix: true, reason: observed?.reason ?? 'landing_door_group_or_seal_contradicted',
+          ...(!observed ? { observed: 'The return could not verify the predicted landing, available group and mark together. SIC ended this route and excluded this jump from the same position and layout.' } : {}) };
       }
       const next = proposal.memory.collection && known ? measureCollection(second, known, proposal.memory.collection, proposal.memory.portal,
         proposal.memory.supports, proposal.memory.gateLayout)
@@ -567,10 +607,10 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       if (proposal.switching) {
         const { memory, switching: { previous, step } } = proposal;
-        const reason = observeSwitchingJump(second, previous, step);
+        const observed = observeSwitchingJump(second, previous, step);
         state = { ...memory, evidence: [...memory.evidence.slice(-5), after.observation_ref],
-          blocked: reason ? memory.blocked : [...memory.blocked, proposal.attempt] };
-        return completion ?? { events: [] };
+          blocked: observed ? memory.blocked : [...memory.blocked, proposal.attempt] };
+        return completion ?? { events: [], ...(observed ? { reviewEvidence: describeSwitchingReturn(previous, observed.scene, before.palette ?? []) } : {}) };
       }
       const next = proposal.memory.collection && known ? measureCollection(second, known, proposal.memory.collection, proposal.memory.portal,
         proposal.memory.supports, proposal.memory.gateLayout)
