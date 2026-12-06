@@ -111,14 +111,18 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, seg
     why: 'Part of the planned jump is outside the current view. SIC needs to see both ends to check the landing.',
     expected: 'Check whether both the starting square and the landing square come into view.',
   };
-  if (choice.stage === 'move') return {
-    why: segment.purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
-      : jump ? describeJumpPreparation(local, before, jump, index)
-      : segment.purpose === 'reveal' ? 'Some of the board is still out of view. The moving platform offers a way to see more.'
-        : 'SIC follows a route built from measured rail moves and jump landings.',
-    expected: describePlatformMotion(before, choice.effect, local)
-      ?? 'Check which outlines move along their rails and whether any piece rides with them.',
-  };
+  if (choice.stage === 'move') {
+    const end = segment.purpose === 'reveal' ? segment.path.at(-1) : undefined;
+    const revealGoal = end?.[0] === 'jump' ? `The route ends with a jump to ${boardPlace(local, end[2])} to test what comes into view there.`
+      : segment.purpose === 'reveal' ? 'The route moves the platform to test whether more of the board comes into view.' : undefined;
+    const preparation = jump ? describeJumpPreparation(local, before, jump, index) : undefined;
+    return {
+      why: segment.purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
+        : [preparation, revealGoal].filter(Boolean).join(' ') || 'SIC follows a route built from measured rail moves and jump landings.',
+      expected: describePlatformMotion(before, choice.effect, local)
+        ?? 'Check which outlines move along their rails and whether any piece rides with them.',
+    };
+  }
   const start = boardPlace(local, choice.source!);
   const end = boardPlace(local, choice.landing!);
   if (choice.stage === 'select') return {

@@ -122,14 +122,21 @@ function explainSequentialDelivery(step: DeliveryStep, object: string, nextPicku
   }
 }
 
-const verifiedSequentialReturn: Record<DeliveryStep['phase'], string> = {
-  approach: 'The carrier reached the expected position and the object remained at its pickup point.',
-  take: 'The object left its pickup point and appeared beside the carrier.',
-  align: 'The carrier moved into position, and the held object moved with it.',
-  cross: 'The carrier crossed, and the held object appeared by the receiver on the other side.',
-  release: 'The object stayed inside its matching receiver after release.',
-  return: 'The carrier returned empty, and the delivered object remained in its receiver.',
-};
+function verifiedSequentialReturn({ deliveries, transfer }: MultiProposal, observation: NativeObservation) {
+  const { cargo, delivered } = deliveries;
+  const name = objectName(observation, cargo.map(item => item.object.palette_value), delivered, 'object');
+  const where = ([left, top]: NativeBox) => `row ${top + 1}, column ${left + 1}`;
+  const landing = where(transfer.expect);
+  const pickup = where(cargo[delivered]!.object.bbox);
+  switch (transfer.phase) {
+    case 'approach': return `The carrier reached ${landing}. The ${name} was still at its pickup point at ${pickup}.`;
+    case 'take': return `The ${name} left its pickup point at ${pickup} and appeared beside the carrier.`;
+    case 'align': return `The carrier reached ${landing} and the ${name} moved with it.`;
+    case 'cross': return `The carrier reached ${landing} across the gap. The ${name} appeared beside it.`;
+    case 'release': return `After release, the ${name} was inside the matching receiver at ${where(transfer.target)}.`;
+    case 'return': return `The carrier came back to ${landing}. The previously delivered objects remained in their receivers.`;
+  }
+}
 
 function describeDisplacement([dx, dy]: NativePoint) {
   const offset = (pixels: number, negative: string, positive: string) =>
@@ -470,7 +477,7 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
       if (isMulti(proposal)) {
         const proof = assessDelivery(proposal.deliveries, proposal.transfer, after, first, second, proposal.actor);
         return { matched: proof !== null, seal_prefix: true, reason: proof?.reason ?? 'delivery_return_contradicted',
-          observed: proof ? verifiedSequentialReturn[proposal.transfer.phase]
+          observed: proof ? verifiedSequentialReturn(proposal, after)
             : 'The expected carrier position or delivery arrangement could not be verified on the returned board.' };
       }
       const leg = proposal.walk?.[index];
