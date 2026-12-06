@@ -7,6 +7,12 @@ export type DirectionalMotion = { readonly command: string; readonly family: str
   readonly levelEpoch: number; readonly translations: readonly ComponentTranslation[] };
 export type ComponentTranslation = { readonly from: NativeBox; readonly to: NativeBox; readonly displacement: NativePoint; readonly area: number; readonly color: number };
 
+export function describeDisplacement([x, y]: NativePoint) {
+  const distance = (step: number) => `${Math.abs(step)} ${Math.abs(step) === 1 ? 'pixel' : 'pixels'}`;
+  return [x ? `${distance(x)} ${x < 0 ? 'left' : 'right'}` : '', y ? `${distance(y)} ${y < 0 ? 'up' : 'down'}` : '']
+    .filter(Boolean).join(' and ');
+}
+
 /** Parts nested in the footprint can express the same motion. Conflicting
  * translations inside the footprint leave the command effect unresolved. */
 export function motionIntoFootprint(receipt: DirectionalMotion, [left, top, right, bottom]: NativeBox): NativePoint | null {

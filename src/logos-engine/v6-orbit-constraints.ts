@@ -170,14 +170,33 @@ export function fitOrbit(before: readonly number[], after: readonly number[], co
   return [...candidates.values()].sort(compareNumbers);
 }
 
+export type OrbitOpening = { key: NativePoint; matching: number; clicks: number | null };
+
 /** Backward search tracks marked positions instead of enumerating every arrangement. */
 export function orbitRoute(values: readonly number[], targets: ReadonlyMap<number, number>,
-  operators: ReadonlyMap<string, { key: NativePoint; permutation: readonly number[] }>, budget: number): NativePoint[] | null {
+  operators: ReadonlyMap<string, { key: NativePoint; permutation: readonly number[] }>, budget: number,
+  openings?: OrbitOpening[]): NativePoint[] | null {
   const start = [...targets.keys()], queue: { positions: number[]; path: NativePoint[] }[] = [{ positions: start, path: [] }], seen = new Set([keyOf(start)]);
   const markedValues = [...targets.values()], sorted = sortedPoints(operators.values());
   for (let head = 0; head < queue.length; head++) {
     const { positions, path } = queue[head]!;
-    if (positions.every((index, i) => values[index] === markedValues[i])) return path;
+    if (positions.every((index, i) => values[index] === markedValues[i])) {
+      if (openings && path.length) for (const { key, permutation } of sorted) {
+        if (pointKey(key) === pointKey(path[0]!)) continue;
+        const matching = start.filter((index, i) => values[permutation[index]!] === markedValues[i]).length;
+        let clicks: number | null = null;
+        // All shorter backward distances have already been visited when the first route matches.
+        for (const candidate of queue) {
+          if (candidate.path.length >= path.length) break;
+          if (!candidate.positions.every((index, i) => values[permutation[index]!] === markedValues[i])) continue;
+          clicks = candidate.path.length + 1;
+          break;
+        }
+        openings.push({ key, matching, clicks });
+        if (openings.length === 3) break;
+      }
+      return path;
+    }
     if (path.length >= budget) continue;
     for (const { key, permutation } of sorted) {
       const predecessor = positions.map(index => permutation[index]!);

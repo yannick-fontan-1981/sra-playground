@@ -1,9 +1,9 @@
 import { digest } from '../logos-engine/canonical.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { situationChoiceWorkflow } from './situation-choice-workflow.ts';
 import { colorName } from './contact-discoveries.ts';
-import { measureDirectionalMotion, type DirectionalMotion } from './observed-translation.ts';
+import { describeDisplacement, measureDirectionalMotion, type DirectionalMotion } from './observed-translation.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { publicActionLabels } from './public-command-label.ts';
@@ -16,12 +16,6 @@ export const compareAvailableControlsStrategies = {
 const moduleId = 'sic.compare_available_controls';
 export const chooseAvailableControl = moduleId + '.choose';
 type Proposal = NativeProposal & { needId: string; initial: boolean };
-
-function displacementLabel([x, y]: NativePoint) {
-  const distance = (step: number) => `${Math.abs(step)} ${Math.abs(step) === 1 ? 'pixel' : 'pixels'}`;
-  return [x ? `${distance(x)} ${x < 0 ? 'left' : 'right'}` : '', y ? `${distance(y)} ${y < 0 ? 'up' : 'down'}` : '']
-    .filter(Boolean).join(' and ');
-}
 
 const diagonalTranslations = (receipt: DirectionalMotion) => receipt.translations.filter(({ displacement }) => displacement.every(value => value !== 0));
 
@@ -76,7 +70,7 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       return { status: 'proposed', kind: compareAvailableControlsId, initial, needId: need.id, actions: [command],
         steps: [{ action: command, expected_after: null, resolutionExplanation: {
-          why: prior && comparison ? `${publicActionLabels[comparison.command]} moved a ${colorName(prior.color, observation.palette ?? [])} shape ${displacementLabel(prior.displacement)}. Test ${candidate} to see which shape responds and compare its movement with that first return.`
+          why: prior && comparison ? `${publicActionLabels[comparison.command]} moved a ${colorName(prior.color, observation.palette ?? [])} shape ${describeDisplacement(prior.displacement)}. Test ${candidate} to see which shape responds and compare its movement with that first return.`
             : `SIC is checking which visible shape each direction can move. ${candidate} comes first in the available control order.${other ? ` Its return gives SIC an observation to compare with ${publicActionLabels[other]}.` : ''}`,
           expected: initial ? 'Compare shape positions in the returned images. Check which shape moves and by how much, or whether the shapes stay in place.'
             : 'Compare the returned position of each shape and check whether the command moved the same shape, moved another, or had no visible effect.',
@@ -114,7 +108,7 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
         const comparable = receipt.translations.length === 1 ? receipt.translations : diagonalTranslations(receipt);
         if (comparable.length === 1) {
           const { color, displacement, from, to } = comparable[0]!;
-          const observed = `The ${colorName(color, before.palette ?? [])} shape moved ${displacementLabel(displacement)} after this input.`;
+          const observed = `The ${colorName(color, before.palette ?? [])} shape moved ${describeDisplacement(displacement)} after this input.`;
           const bounds = encloseReturnRegions(from, [to]);
           const evidence = observedCompletionFrame(frames, bounds, frame => [from, to].every(([l, t, r, b]) =>
             second.slice(t, b + 1).every((row, y) => row.slice(l, r + 1).every((value, x) => frame[t + y]![l + x] === value))));
