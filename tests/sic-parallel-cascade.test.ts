@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { NativePoint } from '../src/logos-engine/v6-native-types.ts';
-import { planParallelCascadeSetup, type CascadeTile } from '../src/sic/cascade-setup.ts';
+import { placeCascadePeers, planParallelCascadeSetup, type CascadeTile } from '../src/sic/cascade-setup.ts';
+
+test('a placement reports the first move and the destination it prepares', () => {
+  const tiles: CascadeTile[] = [0, 4, 8, 12].map(x => ({ at: [x, 0] }));
+  const result = placeCascadePeers([{ at: [0, 0], mark: 2 }], 0, 1,
+    { reveal: null, setup: { gap: [12, 0], guards: [], route: [[12, 0]] } }, 4, tiles, () => false);
+  assert.deepEqual(result?.step?.at, [4, 0]);
+  assert.deepEqual(result?.milestone, { at: [12, 0], kind: 'relay', moves: 3 });
+});
 
 test('a bridge serves both targets only when two arrivals open their shared junction', () => {
   const sources: NativePoint[] = [[1, 2], [2, 3]];

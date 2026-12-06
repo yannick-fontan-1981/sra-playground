@@ -18,6 +18,7 @@ type Move = { train: number; rail: Cell; col: number; travel: number };
 type Projection = { trains: Train[]; stock: Board['stock']; exposed: number; filled: number; disturbed: number; transfers: number; arms: Cell[] };
 type Route = { moves: Move[]; purpose: 'expose' | 'fill' };
 type Choice = { move: Move; prediction: Projection; continuation?: Route };
+type RailSelection = 'retained' | 'immediate' | 'preparation';
 type Proposal = NativeProposal & { move: Move; projection: Projection; needId: string; grid: Grid; continuation?: Route };
 
 const key = ({ col, row }: Cell) => `${col},${row}`;
@@ -272,16 +273,47 @@ function matches(board: Board, projection: Projection) {
 }
 
 const countOf = (count: number, single: string) => count === 1 ? `one ${single}` : `${count} ${single}s`;
+const railLocation = ({ row, col }: Cell) => `row ${row + 1}, column ${col + 1}`;
+const compareRailEffects = (a: Choice, b: Choice) => b.prediction.filled - a.prediction.filled || b.prediction.exposed - a.prediction.exposed
+  || a.prediction.disturbed - b.prediction.disturbed || b.prediction.transfers - a.prediction.transfers
+  || a.move.travel - b.move.travel || a.move.rail.row - b.move.rail.row;
 
-function explainRailMove({ move, prediction, continuation }: Choice, board: Board) {
+function railPreference(selected: Choice, alternative?: Choice) {
+  if (!alternative) return 'This is the only projected alignment available.';
+  const first = selected.prediction, other = alternative.prediction;
+  if (first.filled !== other.filled) return 'It fills more slots than the next-ranked alignment.';
+  if (first.exposed !== other.exposed) return 'It uncovers more slots than the next-ranked alignment.';
+  if (first.disturbed !== other.disturbed) return 'It leaves more already placed loads in position than the next-ranked alignment.';
+  if (first.transfers !== other.transfers) return `Both alignments make the same progress toward the slots. The selected one projects ${first.transfers} transfers and the next-ranked one projects ${other.transfers}.`;
+  if (selected.move.travel !== alternative.move.travel) return 'Both alignments project the same effects. This one needs a shorter shift.';
+  return 'The projected effects and travel are tied. The search uses the earlier rail in its order.';
+}
+
+function explainRailMove(choice: Choice, board: Board, selection: RailSelection, options: readonly Choice[]) {
+  const { move, prediction, continuation } = choice;
   const direction = move.col < board.trains[move.train]!.col ? 'left' : 'right';
-  const why = prediction.filled ? `This alignment should let a transfer arm move a matching shape into ${countOf(prediction.filled, 'receiving slot')}.`
+  const effects = prediction.filled ? `This alignment should let a transfer arm move a matching shape into ${countOf(prediction.filled, 'receiving slot')}.`
     : prediction.exposed ? `This alignment should give a transfer arm somewhere to put the obstructing load and uncover ${countOf(prediction.exposed, 'slot')}.`
-      : `From this position the remaining ${countOf(continuation?.moves.length ?? 0, 'move')} can ${continuation?.purpose === 'expose' ? 'uncover a slot' : 'bring a matching shape to a slot'}.`;
-  const shift = `Check whether the train moves ${countOf(move.travel, 'rail cell')} to the ${direction}.`;
-  const expected = prediction.transfers ? `${shift} Then look for ${countOf(prediction.transfers, 'load transfer')} at the marked arms.`
+      : `After this shift, the prepared route needs ${countOf(continuation?.moves.length ?? 0, 'move')} to ${continuation?.purpose === 'expose' ? 'uncover a slot' : 'bring a matching shape to a slot'}.`;
+  const shift = `Check whether the train moves ${countOf(move.travel, 'rail cell')} to the ${direction}, with its rear at ${railLocation({ col: move.col, row: move.rail.row })}.`;
+  const arm = prediction.arms[0];
+  const expected = arm ? `${shift} Look for ${countOf(prediction.transfers, 'load transfer')}, including at the arm at ${railLocation(arm)}.`
     : `${shift} The loads should stay in their current places on the moving trains.`;
-  return { why, expected };
+  const ranked = options.filter(option => key(option.move.rail) !== key(move.rail)).sort(compareRailEffects).slice(0, 4);
+  const priority = selection === 'retained' ? 'This continues the prepared route.'
+    : selection === 'preparation' ? 'No available shift is projected to fill or uncover a slot in one move.'
+      : railPreference(choice, ranked[0]);
+  const alternatives = ranked.map(alternative => {
+    const { move: other, prediction: result } = alternative;
+    const forecast = result.filled || result.exposed
+      ? `This alignment projects ${result.filled} slots filled and ${result.exposed} uncovered.`
+      : 'This alignment projects no slot filled or uncovered on this move.';
+    const preserving = result.disturbed ? ` It would also move ${countOf(result.disturbed, 'already placed load')} out of place.` : '';
+    const distance = ` It projects ${result.transfers} transfers over a shift of ${countOf(other.travel, 'rail cell')}.`;
+    return { id: `Use the rail at ${railLocation(other.rail)}`, applicability: 'applicable', result: 'lower_priority',
+      reason: forecast + preserving + distance };
+  });
+  return { why: `${effects} ${priority}`, expected, ...(alternatives.length ? { alternatives } : {}) };
 }
 
 function observeCompletedTransfer({ grid, projection }: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
@@ -324,14 +356,15 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       const board = findBoard(rows, witness.grid);
       if (!board) return null;
       const available = moves(board);
-      const choice: Choice | null = nextOnRoute(board, available, continuation) ?? available.flatMap(move => {
+      const retained = nextOnRoute(board, available, continuation);
+      const options = available.flatMap(move => {
         const prediction = project(board, move);
-        return prediction && (prediction.exposed || prediction.filled) ? [{ move, prediction }] : [];
-      }).sort((a, b) => b.prediction.filled - a.prediction.filled || b.prediction.exposed - a.prediction.exposed
-        || a.prediction.disturbed - b.prediction.disturbed || b.prediction.transfers - a.prediction.transfers
-        || a.move.travel - b.move.travel || a.move.rail.row - b.move.rail.row)[0]
-        ?? nextOnRoute(board, available, await planTransfers(board, execution));
+        return prediction ? [{ move, prediction }] : [];
+      });
+      const immediate = !retained && options.filter(({ prediction }) => prediction.exposed || prediction.filled).sort(compareRailEffects)[0];
+      const choice: Choice | null = retained || immediate || nextOnRoute(board, available, await planTransfers(board, execution));
       if (!choice) return null;
+      const selection: RailSelection = retained ? 'retained' : immediate ? 'immediate' : 'preparation';
       const { move, prediction, continuation: next } = choice, { grid } = board, point = at(grid, move.rail), [x, y] = point;
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const ref = observation.observation_ref, parent = 'G_official_completion';
@@ -355,7 +388,7 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, projection: prediction, needId: need.id,
         ...(next ? { continuation: next } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: explainRailMove(choice, board) }],
+        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: explainRailMove(choice, board, selection, options) }],
         sicSituationCard: { strategy, need: 'Move loads into compatible receiving slots', mode, situation, evidence, agenda: nav.entries,
           triggerCard: nav.card, target: box(grid, move.rail), train: box(grid, board.trains[move.train]!, board.trains[move.train]!.length),
           transfers: prediction.transfers, arms: prediction.arms.map(arm => box(grid, arm)) },

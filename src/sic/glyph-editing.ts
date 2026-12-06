@@ -1,10 +1,10 @@
 import { measureWordScene, wordFocus, wordGlyphs, wordVisitPlan, type WordRecord, type WordRuleUse, type WordState } from '../logos-engine/v6-word-interface.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { measureRuleSynthesis, readRuleSymbols, readRuleSynthesis, synthesizeRuleAssignments } from './rule-synthesis.ts';
 import { acquireRuleEdit, chooseRuleEdits, projectRuleEdit, type RuleEditor } from './rule-editing-plan.ts';
 
@@ -87,10 +87,33 @@ function describeGlyphReturn(before: WordState, observed: WordState | null, goal
   if (!changed.length) return before[1] === observed[1] ? 'The symbols and cursor stayed in place.'
     : `The cursor moved from ${label(before[1])} to ${label(observed[1])}. The symbols stayed the same.`;
   const names = changed.map(label).join(', ');
-  const agreement = changed.filter(index => goal?.[index] === observed[0][index]).length;
-  return `The symbols changed at ${names}.` + (agreement
-    ? ` ${agreement === 1 ? 'One changed entry now matches' : `${agreement} changed entries now match`} the planned value.` : '')
+  const agreement = changed.filter(index => goal?.[index] === observed[0][index]);
+  const resolved = agreement.length ? ` The new ${agreement.length === 1 ? 'symbol' : 'symbols'} at ${agreement.map(label).join(', ')} ${agreement.length === 1 ? 'matches' : 'match'} the planned pattern.` : '';
+  const comparable = goal && goal.length === observed[0].length && goal.length === before[0].length;
+  const remaining = comparable ? changedSlots(goal, observed[0]).length : 0;
+  const comparison = comparable && changedSlots(goal, before[0]).length !== remaining
+    ? (remaining === 0 ? ' The measured pattern now matches in every entry.'
+      : ` ${remaining} ${remaining === 1 ? 'entry still differs' : 'entries still differ'} from the planned pattern.`) : '';
+  return `The symbols changed at ${names}.` + resolved + comparison
     + (before[1] !== observed[1] ? ` The cursor moved to ${label(observed[1])}.` : '');
+}
+
+function glyphReturnAnimation(before: WordState, observed: WordState | null, frames: readonly NativeRows[],
+  settled: NativeRows, region: (index: number) => NativeBoardFocus | undefined) {
+  if (!observed) return undefined;
+  const tracked = new Set([...changedSlots(before[0], observed[0]), before[1], observed[1]]);
+  const focus = [...tracked].map(region);
+  return focus.every(item => item !== undefined) ? observedTrackedRegions(frames, settled, focus) : undefined;
+}
+
+function wordSlotRegion(editable: WordRecord, cursor: readonly WordRecord[], index: number): NativeBoardFocus {
+  const [left, top, , bottom] = editable.box;
+  const x = left + index * editable.size;
+  const box: NativeBox = [x, top, x + editable.size - 1, bottom];
+  const cursorRegions: NativeBox[] = cursor.map(mark => [
+    x + mark.dx, top + mark.dy, x + mark.dx + mark.width - 1, top + mark.dy + mark.height - 1,
+  ]);
+  return { label: symbolSlot(index), box: encloseReturnRegions(box, cursorRegions) };
 }
 
 async function verifyFinalGlyphArrangement(proposal: Proposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
@@ -360,8 +383,16 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const prior = proposal.ruleLegs[index]?.before ?? proposal.current;
-        ruleEditor = acquireRuleEdit(local, prior, await readRuleSynthesis(second, local.layout), issued.action_ref, after.observation_ref);
-        return { events: [] };
+        const next = await readRuleSynthesis(second, local.layout);
+        ruleEditor = acquireRuleEdit(local, prior, next, issued.action_ref, after.observation_ref);
+        const resolutionAnimation = glyphReturnAnimation(prior, next, frames, second, side => {
+          const entry = local.layout.sides[side], { bracket } = local.layout;
+          if (!entry) return undefined;
+          const [left, top, right, bottom] = entry.box;
+          return { label: ruleSide(side), box: [left, top - bracket.above, right, bottom + bracket.above] };
+        });
+        return { events: [], ...(resolutionAnimation ? { resolutionAnimation,
+          reviewEvidence: describeGlyphReturn(prior, next, proposal.goal, ruleSide) } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
@@ -393,7 +424,10 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
       } else blocked.push(trialKey(action, current));
       state = { ...local, edits, directions, blocked, tried: [...new Set([...local.tried, action])], count: local.count + 1,
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [], ...completion };
+      const resolutionAnimation = scored ? undefined : glyphReturnAnimation(current, next, frames, second,
+        slot => wordSlotRegion(local.scene.editable, local.scene.cursor, slot));
+      return { events: [], ...completion, ...(resolutionAnimation ? { resolutionAnimation,
+        reviewEvidence: describeGlyphReturn(current, next, local.scene.target, symbolSlot) } : {}) };
     },
     state: () => ({ state, ...(ruleEditor ? { ruleEditor } : {}) }),
     restore(value: NativeRecord) {

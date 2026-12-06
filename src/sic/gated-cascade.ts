@@ -7,7 +7,7 @@ import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { placeCascadePeers, planCascadeSetup, planParallelCascadeSetup } from './cascade-setup.ts';
-import type { CascadePeer, CascadePreparation, CascadeTile } from './cascade-setup.ts';
+import type { CascadeMilestone, CascadePeer, CascadePreparation, CascadeTile } from './cascade-setup.ts';
 
 export const gatedCascadeId = 'sic_gated_cascade';
 export const learnCascadeId = 'sic_reuse_propagation';
@@ -19,7 +19,7 @@ type Channel = { path: NativePoint[]; covered: NativePoint | null };
 type Setup = { preparation: CascadePreparation; tiles: CascadeTile[] };
 type Layout = { pitch: number; cells: NativePoint[]; cursorColor: number; gate: NativePoint; junction: NativePoint;
   target: NativePoint; branch: NativePoint[]; roles?: CascadeRoles; channel?: { covered: NativePoint | null; floorColor: number };
-  setup?: Setup; targets?: NativePoint[] };
+  setup?: Setup; targets?: NativePoint[]; competingLength?: number };
 type Scene = { layout: Layout; cursor: NativePoint };
 type Memory = { epoch: number; layout: Layout; routeRef: string | null; burstRef: string | null; failed: boolean;
   focusRef?: string; focusTrials?: string[]; burstStates?: string[] };
@@ -36,37 +36,74 @@ const isJunction = (c: number[]) => [1, 3, 5, 7].every(i => c[i] === c[4])
   && c[0] !== c[4] && [2, 6, 8].every(i => c[i] === c[0]);
 const tilePosition = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
 
-function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, selectFocus: boolean) {
+function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, selectFocus: boolean, start: NativePoint,
+  milestone?: CascadeMilestone, path?: CursorStep[] | null, targetFocus?: NativePoint) {
   if (selectFocus) return {
-    why: 'The planned placement needs control of another outlined piece. Changing selection lets SIC find out which piece it can move next.',
+    why: targetFocus ? `The planned placement needs control of the outlined piece at ${tilePosition(targetFocus)}. SIC tests the next change of focus to reach that piece.`
+      : 'The planned placement needs control of another outlined piece. Changing selection lets SIC find out which piece it can move next.',
     expected: 'Look for the selection color to transfer between pieces while their positions stay fixed.',
+    ...(targetFocus ? { boardFocus: [{ label: 'Piece currently selected', box: square(start) },
+      { label: 'Piece needed for the planned placement', box: square(targetFocus) }] } : {}),
   };
   const target = tilePosition(layout.target);
   const landing = tilePosition(at);
+  const plannedApproach = path?.length ? {
+    projectedPaths: { destination: `Reach the piece or branch at ${tilePosition(layout.gate)}`,
+      paths: [[start, ...path.map(step => step.at)].map(([x, y]) => [x + 1, y + 1] as NativePoint)] },
+  } : {};
   if (!layout.channel && !layout.setup) {
     const blocker = tilePosition(layout.gate);
+    const timing = layout.competingLength === undefined ? '' : ` The competing branch has ${layout.competingLength} links to the junction and the branch toward the target has ${layout.branch.length}.`;
+    const alternatives = [{ id: 'Advance with the competing branch open', applicability: launch ? 'inapplicable' : 'applicable',
+      result: launch ? 'skipped' : 'lower_priority',
+      reason: (launch ? 'The cursor is already in the competing branch. ' : '')
+        + 'If every link takes the same time, that branch can reach the junction first. SIC wants to test the effect of holding it back.' }];
+    const boardFocus = [{ label: 'Cell chosen to block the competing branch', box: square(layout.gate) },
+      { label: 'Junction reached by both branches', box: square(layout.junction) },
+      { label: 'Target along the longer branch', box: square(layout.target) }];
     return launch ? {
-      why: `The cursor now occupies ${blocker} on the shorter branch. SIC tests whether holding that arrival back lets the longer branch continue from the junction toward the target at ${target}.`,
-      expected: 'Check which branch reaches the junction and whether the target changes to the activated appearance.',
+      why: `The cursor now occupies ${blocker} on the shorter branch. SIC tests whether holding that arrival back lets the longer branch continue from the junction toward the target at ${target}.${timing}`,
+      expected: 'Check which branch reaches the junction and whether the target changes to the activated appearance.', boardFocus, alternatives,
     } : {
-      why: `Two directed chains enter the same junction. The route moves the cursor to ${blocker} to test whether blocking the earlier arrival leaves the branch aligned with the target at ${target}.`,
-      expected: `Check whether the cursor moves to the square starting at ${landing}.`,
+      why: `Two directed chains enter the same junction. The route moves the cursor to ${blocker} to test whether blocking the earlier arrival leaves the branch aligned with the target at ${target}.`
+        + timing
+        + (path?.length ? ` The approach takes ${path.length} ${path.length === 1 ? 'move' : 'moves'} from this position.` : ''),
+      expected: `Check whether the cursor moves to the square starting at ${landing}.`, ...plannedApproach, boardFocus, alternatives,
     };
   }
   const preparation = layout.setup?.preparation;
   const covered = preparation?.reveal ?? layout.channel?.covered;
+  if (!launch && milestone && milestone.kind !== 'focus') {
+    const destination = tilePosition(milestone.at);
+    const purpose = {
+      relay: layout.setup?.preparation.setup?.forceJunction
+        ? `Place the relay on the shared junction at ${destination} so the reaction can reach both branches.`
+        : `Place the relay at ${destination} to carry the reaction across the gap.`,
+      guard: `Place the selected piece at ${destination} to hold back a competing arrival at the junction.`,
+      clear_route: `Move the selected piece to ${destination} so it leaves the projected route clear.`,
+      expose_link: `Move the selected piece to ${destination} to expose the link under it.`,
+      contact: `Approach the outlined piece at ${destination}. Taking control of it is the next step of the preparation.`,
+    }[milestone.kind];
+    const distance = milestone.moves ? ` This part of the plan takes ${milestone.moves} ${milestone.moves === 1 ? 'move' : 'moves'} from here.` : '';
+    return { why: purpose + distance, expected: milestone.kind === 'contact' && milestone.moves === 1
+      ? `Check that focus transfers to the outlined piece at ${destination}.`
+      : `Check whether the selected piece reaches ${landing}.`,
+      boardFocus: [{ label: 'Selected piece before this move', box: square(start) },
+        { label: 'Next destination in the preparation', box: square(milestone.at) }] };
+  }
   if (covered) return {
     why: `A piece covers the possible link at ${tilePosition(covered)}. Moving it aside can reveal whether the chain continues toward ${target}.`,
-    expected: `Check whether control moves to ${landing} and whether the covered link becomes visible.`,
+    expected: `Check whether control moves to ${landing}.`
+      + (same(start, covered) ? ' Check whether the covered link becomes visible.' : ''), ...plannedApproach,
   };
   const setup = preparation?.setup;
   const guards = setup?.guards.length ?? 0;
-  const path = setup && guards > 0 ? `The proposed route uses ${guards} ${guards === 1 ? 'piece to hold back a competing arrival' : 'pieces to hold back competing arrivals'} and a relay at ${tilePosition(setup.gap)}.`
+  const route = setup && guards > 0 ? `The proposed route uses ${guards} ${guards === 1 ? 'piece to hold back a competing arrival' : 'pieces to hold back competing arrivals'} at ${setup.guards.map(tilePosition).join(' and ')} and a relay at ${tilePosition(setup.gap)}.`
     : setup ? `The proposed route uses the piece at ${tilePosition(setup.gap)} to carry the reaction across a missing link.`
       : `The marked links lead toward the target at ${target}.`;
-  return launch ? { why: `${path} Advancing the reaction tests the route to the marked target${layout.targets && layout.targets.length > 1 ? 's' : ''}.`,
+  return launch ? { why: `${route} Advancing the reaction tests the route to the marked target${layout.targets && layout.targets.length > 1 ? 's' : ''}.`,
     expected: 'Compare each marked target with its standing appearance and look for the next activated link.' }
-    : { why: `${path} Moving to ${landing} prepares that route.`,
+    : { why: `${route} Moving to ${landing} prepares that route.`,
       expected: `Check whether the selected piece reaches ${landing}.` };
 }
 
@@ -142,7 +179,7 @@ function measure(rows: NativeRows): Scene | null {
     || pieces.some(p => same(p.point, e.point))).map(e => e.point);
   const roles = { focus: active.colors[0]!, source: roots[1]!.piece.color, target: targets[0]!.color, tip: junction.colors[4]! };
   return { cursor: active.point, layout: { pitch, cells, cursorColor: roles.focus, gate: roots[0]!.path.at(-1)!,
-    junction: junction.point, target: targets[0]!.point, branch: incoming, roles } };
+    junction: junction.point, target: targets[0]!.point, branch: incoming, competingLength: roots[0]!.path.length, roles } };
 }
 
 function targetChannel(pieces: Domino[], peers: NativePoint[], pitch: number, roles: CascadeRoles, target: NativePoint): Channel | null {
@@ -241,7 +278,7 @@ function measureCascadeSetup(rows: NativeRows, known: CascadeMemory, previous: S
     ...(targets.length > 1 ? { targets: destinations } : {}) };
   const step = movement.step ? { ref: movement.step.index === null ? 'ACTION6' : moves[movement.step.index]![0],
     at: movement.step.at } : null;
-  return { scene: { cursor, layout }, step, relayFocused: peers[active]!.mark !== blockerMark };
+  return { scene: { cursor, layout }, step, milestone: movement.milestone, relayFocused: peers[active]!.mark !== blockerMark, relay: bridges[0]!.at };
 }
 
 function cursorPath(scene: Scene): CursorStep[] | null {
@@ -362,7 +399,8 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         steps: actions.map((action, index) => {
           const at = walk?.[index]?.at ?? step.at;
           return { action, expected_after: interaction ? null : at, ...(focusWitness ? { point_binding: focusWitness } : {}),
-            resolutionExplanation: explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus) };
+            resolutionExplanation: explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
+              prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined) };
         }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
