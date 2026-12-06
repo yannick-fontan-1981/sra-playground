@@ -3,6 +3,7 @@ import test from 'node:test';
 import { cropCompletionWitness, measureCompletionBars, observedPatternArrival, observeFinalInputReaction,
   observeSettledWinningResponse, observedTrackedRegions } from '../src/sic/completion-evidence.ts';
 import { observeDirectionalReturn, type DirectionalReturn } from '../src/sic/directional-return.ts';
+import { observeInputMovement } from '../src/sic/observed-command-explanation.ts';
 import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
 import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { observeScopedWinningReaction } from '../src/sic/observed-role-completion.ts';
@@ -53,6 +54,25 @@ test('a comparison needs one returned frame showing all of its measured sites', 
     frameIndex: 1, bounds: [0, 0, 2, 2], comparison: 'tracked_sites', focus,
   });
   assert.equal(observedTrackedRegions([first], settled, focus), undefined);
+});
+
+test('a returned shape can change position separately from the shift shared by the other shapes', () => {
+  const board = (marks: readonly (readonly [number, number, number])[]) => {
+    const rows = Array.from({ length: 12 }, () => Array<number>(12).fill(0));
+    for (const [color, left, top] of marks) {
+      rows[top]!.fill(color, left, left + 2);
+      rows[top + 1]!.fill(color, left, left + 2);
+    }
+    return rows;
+  };
+  const before = board([[1, 1, 1], [2, 5, 1], [3, 9, 8]]);
+  const returned = board([[1, 1, 3], [2, 5, 3], [3, 7, 5]]);
+  const sameShift = board([[1, 1, 3], [2, 5, 3], [3, 9, 10]]);
+  const result = observeInputMovement(before, returned, [before, returned], ['#000000', '#00ff00', '#0000ff', '#ff0000']);
+  assert.match(result?.reviewEvidence ?? '', /red shape appears 2 pixels left and 3 pixels up/);
+  assert.match(result?.reviewEvidence ?? '', /2 other matched shapes share a shift of 2 pixels down/);
+  assert.equal(result?.resolutionAnimation?.frameIndex, 1);
+  assert.equal(observeInputMovement(before, sameShift, [sameShift], []), undefined);
 });
 
 test('a scoped winning reaction shows the old board and leaves the predicted landing unverified', () => {
