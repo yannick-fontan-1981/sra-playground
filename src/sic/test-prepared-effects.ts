@@ -283,7 +283,7 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
       ? witness.basis === 'positioned_preparation'
         ? 'SIC has measured an effect after using this input from a matching position. The current test checks whether it recurs.'
         : `The measured movements give a ${distance}-move route to a distinctive mark. Its effect is still unknown.`
-      : 'An earlier level advanced after a move aimed at a matching mark. SIC is testing whether reaching this mark advances the current level.';
+      : 'This mark matches the color and shape of the one SIC aimed for when an earlier level advanced. SIC is testing whether reaching it advances this level.';
     return { why, expected: 'Check the new position and whether the level advances.',
       ...(contactBoxes ? { boardFocus: [{ label: 'Controlled piece', box: contactBoxes.piece },
         { label: 'Destination marker', box: contactBoxes.marker }] } : {}) };
