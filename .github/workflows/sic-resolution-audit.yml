@@ -1,0 +1,95 @@
+name: SIC Resolution Summary audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/sic-audit-rail-comparisons]
+permissions:
+  contents: read
+concurrency:
+  group: sic-resolution-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.inventory.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: inventory
+        run: |
+          git fetch origin e90ca40b738986c418eaf291f8ccdec71849ddfb
+          mkdir audit
+          matrix="$(node scripts/sic-resolution-audit-manifest.mjs audit/manifest.json)"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolution-audit-inventory-receipt-attempt-${{ github.run_attempt }}
+          path: audit/
+          if-no-files-found: error
+  replay:
+    needs: inventory
+    name: Replay audit lot ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    env:
+      SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+      SIC_RESOLUTION_AUDIT: '1'
+      AUDIT_LOT: ${{ matrix.label }}
+      AUDIT_GAMES: ${{ matrix.codes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/prepare-python.mjs
+      - name: Run games chronologically on one native worker
+        run: |
+          mkdir audit
+          date -u +%s > "audit/$AUDIT_LOT.start"
+          node scripts/check-sic-chronological.mjs "$AUDIT_GAMES" auto "audit/$AUDIT_LOT.jsonl" 1 sic
+          date -u +%s > "audit/$AUDIT_LOT.end"
+          git rev-parse HEAD > "audit/$AUDIT_LOT.sha"
+          sha256sum "audit/$AUDIT_LOT.jsonl" > "audit/$AUDIT_LOT.digest"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resolution-audit-lot-${{ matrix.label }}-receipt-attempt-${{ github.run_attempt }}
+          path: |
+            audit/*.jsonl
+            audit/*.start
+            audit/*.end
+            audit/*.sha
+            audit/*.digest
+          if-no-files-found: error
+  report:
+    needs: [inventory, replay]
+    if: ${{ always() && needs.inventory.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: resolution-audit-*-receipt-attempt-*
+          path: audit
+      - run: node scripts/sic-resolution-audit-report.mjs audit report "${{ github.run_attempt }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resolution-audit-report-attempt-${{ github.run_attempt }}
+          path: report/
+          if-no-files-found: error
