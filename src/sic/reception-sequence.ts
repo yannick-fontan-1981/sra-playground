@@ -12,7 +12,8 @@ export type ReceptionSequence = {
   badges: Badge[]; supports: NativePoint[]; walls: string[]; blocked: string[]; failures: string[]; exhausted: string[];
   receipts: Receipt[]; tick: number; waits: number; target: NativePoint | null; evidence: string[];
 };
-export type ReceptionSequenceStep = { input: string; to: NativePoint; support: NativePoint; hold: boolean };
+export type ReceptionSequenceStep = { input: string; to: NativePoint; support: NativePoint }
+  & ({ hold: true; distance?: never } | { hold: false; distance: number });
 
 const key = (point: NativePoint) => point.join(',');
 const equal = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -63,7 +64,7 @@ export function chooseReceptionSequence(state: ReceptionSequence, memory: Recept
   const queue: Node[] = [{ site: state.at, depth: 0 }], seen = new Set([at + '/0']);
   const depthLimit = Math.min(remaining, layout.cells.length - state.tick);
   for (const node of queue) {
-    if (node.first && targets.has(key(node.site))) return { ...node.first, support: node.site, hold: false };
+    if (node.first && targets.has(key(node.site))) return { ...node.first, support: node.site, hold: false, distance: node.depth };
     if (node.depth >= depthLimit) continue;
     const depth = node.depth + 1;
     for (const { input, delta } of moves) {
