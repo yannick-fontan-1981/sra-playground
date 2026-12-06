@@ -28,6 +28,7 @@ const origin = ([x, y]: NativeBox): NativePoint => [x, y];
 const key = (p: NativePoint) => p.join(',');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const dist = (a: NativePoint, b: NativePoint) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+const tilePosition = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
 
 function measure(rows: NativeRows): Scene | null {
   const parts = geometricComponents(rows);
@@ -117,10 +118,10 @@ const roomExperiment = {
     expected: 'Compare the next landing with the recorded floor on the way to the exit.' },
 } satisfies Record<RoomIntent, { why: string; expected: string }>;
 
-function explainFrameStep(local: State, leg: Step, from: NativePoint, roomStep: RoomStep | null, remaining: number, trial: boolean) {
+function explainFrameStep(local: State, leg: Step, from: NativePoint, roomStep: RoomStep | null,
+  route: { contact: NativePoint; remaining: number }, trial: boolean, evidence: readonly string[]) {
   const towardFrame = same(leg.at, origin(local.scene.frame.bbox));
   const direction = publicActionLabels[leg.direction[0]];
-  const tile = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
   if (local.seated && towardFrame) return {
     why: `The piece already touches the frame, and touching left the game on the same level. ${direction} points into the frame, testing whether the piece must enter it.`,
     expected: 'Look for the piece’s pattern inside the frame and check whether the level advances.',
@@ -134,20 +135,23 @@ function explainFrameStep(local: State, leg: Step, from: NativePoint, roomStep: 
     const intent = roomStep.intent ?? ({ release_home: 'release', survey: 'survey', release_survey: 'release', open_access: 'open', traverse: 'exit' } as const)[room.phase];
     const purpose = roomExperiment[intent];
     const next = roomStep.contact || intent === 'refill' && same(leg.at, roomStep.target) ? purpose.expected
-      : `Check whether the piece reaches the tile starting at ${tile(leg.at)}.`;
+      : `Check whether the piece reaches the tile starting at ${tilePosition(leg.at)}.`;
     const reserve = room.resources?.reserve;
     const why = roomStep.contact ? purpose.why
-      : `${purpose.why} ${direction} is the next mapped step toward the target at ${tile(roomStep.target)}.`;
+      : `${purpose.why} ${direction} is the next mapped step toward the target at ${tilePosition(roomStep.target)}.`;
     return { why: reserve === undefined ? why : `${why} The gauge shows ${reserve} ${reserve === 1 ? 'move' : 'moves'} available.`, expected: next };
   }
-  if (local.seated) return { why: `The piece touched the frame without advancing. ${direction} tests the still-untried tile on the visible floor, starting at ${tile(leg.at)}.`,
+  if (local.seated) return { why: `The piece touched the frame without advancing. ${direction} tests the still-untried tile on the visible floor, starting at ${tilePosition(leg.at)}.`,
     expected: 'Check whether the piece moves onto that tile and separates from the frame.' };
-  if (trial) return { why: 'The piece and frame share a width and color. SIC first needs a measured move toward the frame.',
-    expected: 'Check whether the same piece moves by one tile in the tested direction.' };
-  return { why: `${direction} uses the visible floor tile starting at ${tile(leg.at)}. ${remaining === 1 ? 'This is the tile beside the matching frame.'
-    : `It starts the remaining ${remaining} moves to the side of the matching frame.`}`,
-    expected: remaining === 1 ? 'Check whether the piece reaches the matching frame and touches it.'
-      : `Check whether the piece reaches the predicted tile starting at ${tile(leg.at)}.` };
+  const refused = local.blocked.filter(entry => entry.context === '' && same(entry.at, from));
+  const exclusion = refused.length === 0 ? '' : `Earlier returns left the piece in place when SIC tried ${refused.map(entry => publicActionLabels[entry.input]).join(' and ')} from this tile. The route excludes ${refused.length === 1 ? 'that connection' : 'those connections'}.`;
+  const refs = refused.length ? { evidence: [...new Set([...evidence, ...refused.map(entry => entry.evidence)])] } : {};
+  if (trial) return { why: ['The piece and frame share a width and color. SIC needs a measured move toward the frame.', exclusion].filter(Boolean).join(' '),
+    expected: `Check whether the same piece moves by one tile to ${tilePosition(leg.at)}.`, ...refs };
+  const access = `The shortest projected route through visible floor reaches the contact tile at ${tilePosition(route.contact)}, beside the matching frame, in ${route.remaining} ${route.remaining === 1 ? 'move' : 'moves'}. ${direction} is the next step on that route.`;
+  return { why: [exclusion, access].filter(Boolean).join(' '),
+    expected: route.remaining === 1 ? `Check whether the piece reaches the tile at ${tilePosition(leg.at)} and touches the frame.`
+      : `Check whether the piece reaches the predicted tile starting at ${tilePosition(leg.at)}.`, ...refs };
 }
 
 const roomOutcome: Record<string, string> = {
@@ -250,7 +254,8 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         status: 'proposed', kind: family, local, path, needId: need.id, ...(roomStep ? { roomStep } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: path.map((leg, index) => ({ action: actions[index], expected_after: leg.at,
-          resolutionExplanation: explainFrameStep(local, leg, path[index - 1]?.at ?? local.at, roomStep, planned!.length - index, probe) })),
+          resolutionExplanation: explainFrameStep(local, leg, path[index - 1]?.at ?? local.at, roomStep,
+            { contact: planned!.at(-1)!.at, remaining: planned!.length - index }, probe, evidence) })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -338,8 +343,9 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         counter: counter ?? null };
       if (result === 'changed' && !local.seated) state = { ...state, count: 36 };
       return { events: [], reviewEvidence: {
-        landing: 'The piece reached the predicted tile.', contact: 'The piece and frame now touch. The game stayed on this level.',
-        blocked: 'The piece stayed at its previous tile.', redirected: 'The piece moved to a different tile from the one predicted.',
+        landing: `The piece reached the predicted tile at ${tilePosition(at)}.`, contact: 'The piece and frame now touch. The game stayed on this level.',
+        blocked: `The piece stayed at ${tilePosition(local.at)}. SIC records this direction as refused from that tile.`,
+        redirected: `The piece reached ${tilePosition(at)}. The projected landing was ${tilePosition(step.at)}.`,
         changed: 'The board changed without establishing the predicted landing.',
       }[result] };
     },
