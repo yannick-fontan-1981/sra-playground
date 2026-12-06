@@ -34,27 +34,46 @@ const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
 const cellPosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
+function cargoFootprint(points: readonly NativePoint[]) {
+  const left = Math.min(...points.map(([x]) => x)), top = Math.min(...points.map(([, y]) => y));
+  return points.map(([x, y]) => key([x - left, y - top])).sort().join(';');
+}
+
+function cargoCells(points: readonly NativePoint[]) {
+  const positions = points.slice(0, 3).map(cellPosition).join(' and ');
+  return points.length > 3 ? `${positions} and ${points.length - 3} more cells` : positions;
+}
+
 function explainCargoStep(local: Memory, move: Move, index: number) {
   const at = local.steps[index - 1]?.next ?? local.at;
   const interactionIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
   const nextInteraction = local.steps[interactionIndex];
   const approach = interactionIndex > index ? interactionIndex - index : null;
   const destination = nextInteraction ? cellPosition(local.steps[interactionIndex - 1]!.next.actor) : null;
+  const subject = move.subject >= 0 ? move.subject : nextInteraction?.subject ?? -1;
+  const placement = subject >= 0 ? local.steps.find((step, i) => i >= index && step.intent === 'drop' && step.subject === subject)?.next.cargo[subject] : undefined;
+  const deliveredAt = placement ? ` The route projects a placement on the receiving cells at ${cargoCells(placement)}.` : '';
   const tileCount = move.subject >= 0 ? move.next.cargo[move.subject]!.length : 0;
   const tiles = tileCount === 1 ? 'the tile' : `the ${tileCount} tiles`;
   switch (move.intent) {
-    case 'attach': return { why: 'The adjacent group is the only load within reach. Attach it so it can be brought to its matching pads.',
+    case 'attach': return { why: `The only undelivered group within reach has tiles at ${cargoCells(at.cargo[move.subject]!)}.${deliveredAt || ' Attach it so it can be moved to a compatible receiving area.'}`,
       expected: `Look for a color change on ${tiles} that indicates attachment. Their positions should stay the same.` };
-    case 'turn': return { why: 'The current square is a pivot. A quarter turn brings the load toward the orientation needed for its pads. Its projected footprint has room.',
-      expected: `The carrier should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.` };
-    case 'drop': return { why: `Every tile of this load is already over a compatible pad. Release ${tiles} to place the load.`,
+    case 'turn': {
+      const rotated = move.next.cargo[move.subject]!;
+      const fits = placement && cargoFootprint(placement) === cargoFootprint(rotated)
+        && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!);
+      return { why: `A turn from ${cellPosition(at.actor)} projects the held tiles into free cells at ${cargoCells(rotated)}.${fits
+        ? ' This is the orientation needed at the projected receiving cells.' : ''}${deliveredAt}`,
+        expected: `The carrier should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.` };
+    }
+    case 'drop': return { why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
       expected: 'Look for the held color to clear while the load stays on the pads.' };
     case 'move': return { why: nextInteraction?.intent === 'attach'
-      ? `The carrier can attach the next load from ${destination}. This step takes the ${approach}-move route to that square.`
+      ? `From ${destination}, the carrier can attach the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}. The approach has ${approach} ${approach === 1 ? 'move' : 'moves'} left.${deliveredAt}`
       : nextInteraction?.intent === 'turn'
-        ? `The load needs to turn before its tiles can fit the pads. The planned pivot at ${destination} has room for the turn and is ${approach} ${approach === 1 ? 'move' : 'moves'} away.`
+        ? `The planned pivot at ${destination} can turn the held tiles into free cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}. This route reaches the pivot in ${approach} ${approach === 1 ? 'move' : 'moves'}.${deliveredAt}`
         : nextInteraction?.intent === 'drop'
-          ? `The route brings each held tile over its matching pad in ${approach} ${approach === 1 ? 'move' : 'moves'}. The carrier can then release the load from ${destination}.`
+          ? `The route fits the held tiles onto the receiving cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} in ${approach} ${approach === 1 ? 'move' : 'moves'}. The carrier can then release the load from ${destination}.`
           : 'The route advances the carrier with room for the current footprint of the load.',
     expected: `The carrier should reach ${cellPosition(move.next.actor)}.`
       + (at.held < 0 ? ' The loads should stay where they are.' : ` The held load should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`) };
