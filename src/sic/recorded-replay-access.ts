@@ -21,6 +21,7 @@ type Step = { readonly input: string; readonly position: NativePoint; readonly e
 export type Recording = { readonly epoch: number; readonly scene: RecordingScene; readonly vectors: Readonly<Record<string, NativePoint>>;
   readonly phase: string; readonly paths: readonly Contribution[]; readonly path: readonly NativePoint[];
   readonly node: Node | null; readonly route: readonly Step[]; readonly pending: readonly Change[]; readonly evidence: readonly string[];
+  readonly contactChoice?: { readonly reachable: number; readonly moves: number; readonly alternative?: number };
   readonly stopped: boolean; readonly preparation?: Preparation; readonly preparations?: readonly Preparation[];
   readonly lane?: Lane; readonly lanePreparation?: Preparation;
   readonly pendingPulse?: Pulse | null; readonly transferPlan?: TransferPlan };
@@ -396,6 +397,8 @@ export function chooseRecording(observation: NativeObservation, rows: NativeRows
   }
   let recording = initial;
   if (!recording.route.length) {
+    const { contactChoice: _previousChoice, ...unplanned } = recording;
+    recording = unplanned;
     const { scene, paths, preparation, preparations } = recording;
     if (recording.transferPlan) {
       const { transferPlan } = recording;
@@ -430,7 +433,9 @@ export function chooseRecording(observation: NativeObservation, rows: NativeRows
         return route?.length ? [{ node, route }] : [];
       }).sort((a, b) => a.route.length - b.route.length);
       const next = contacts[0];
-      if (next) recording = { ...recording, ...next };
+      if (next) recording = { ...recording, ...next, contactChoice: {
+        reachable: contacts.length, moves: next.route.length, ...(contacts[1] ? { alternative: contacts[1].route.length } : {}),
+      } };
       else if (!remaining.length) {
         const route = pathTo(rows, recording, from, scene.goal);
         if (!route?.length) return null;
