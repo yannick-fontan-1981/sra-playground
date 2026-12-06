@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { contactStanceCost } from '../src/sic/coverage-contact-stance.ts';
 import {
   coverageGateChanged,
+  coverageOpeningObserved,
   registerCoverage,
   readCoverage,
   observeCoverage,
@@ -80,6 +81,10 @@ test('a visibly changed passage and an obscured passage give different evidence'
   assert.equal(coverageGateChanged(field, selected, state), true);
   assert.equal(coverageGateChanged(field, selected, { ...state, pieces: [state.pieces[0]!, field.gate] }), undefined);
   assert.equal(coverageGateChanged(field, selected, { ...state, subjects: [field.gate, state.subjects[1]] }), undefined);
+  const maintained = { ...state, pieces: field.controls };
+  assert.equal(coverageOpeningObserved(field, state, maintained, before, selected), true);
+  assert.equal(coverageOpeningObserved(field, state, maintained, selected, selected), false);
+  assert.equal(coverageOpeningObserved(field, state, maintained, before, before), false);
 });
 test('contact and traction remain distinct alternatives to a range model', () => {
   const sample = (x: number, y: number, moved: boolean): PieceRelation => ({
