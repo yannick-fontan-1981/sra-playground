@@ -85,18 +85,23 @@ function objectName(observation: NativeObservation, inks: readonly number[], ind
     ? `${noun} ${index + 1}` : `${name} ${noun}`;
 }
 
-function explainSequentialDelivery(step: DeliveryStep, object: string, nextPickup: string | null) {
+const deliveryPosition = ([left, top]: NativeBox) => `row ${top + 1}, column ${left + 1}`;
+
+function explainSequentialDelivery(step: DeliveryStep, object: string, nextPickup: string | null,
+  actor: NativeBox, frame: NativeBox) {
   const together = `Check that the carrier and the ${object} move together.`;
   switch (step.phase) {
     case 'approach': return {
       purpose: `Move into reach of the ${object}`,
-      why: `The ${object} fits an unfilled receiver. The carrier needs this move to approach its pickup position.`,
-      expected: `Check that the carrier reaches the next position and the ${object} stays in place until pickup.`,
+      why: `The ${object} shares the color of the empty frame at ${deliveryPosition(frame)} and fits inside it. ${actor[1] !== step.expect[1]
+        ? 'The measured vertical move brings the controlled piece closer to the row where it can test pickup.'
+        : 'The piece is already on the pickup row. This command should move it from the crossing to the object.'}`,
+      expected: `The controlled piece should reach ${deliveryPosition(step.expect)}. The ${object} should stay at ${deliveryPosition(step.target)} until pickup.`,
     };
     case 'take': return {
-      purpose: `Pick up the ${object}`,
-      why: `The carrier is aligned with the ${object}. From here the learned interaction can test whether the object comes along.`,
-      expected: `Check that the ${object} leaves its starting position and appears next to the carrier.`,
+      purpose: `Test pickup of the ${object}`,
+      why: `The controlled piece now overlaps the pickup position of the ${object}. The interaction learned earlier can test whether this object attaches there.`,
+      expected: `Check whether the ${object} leaves ${deliveryPosition(step.target)} and appears beside the controlled piece.`,
     };
     case 'align': return {
       purpose: nextPickup ? 'Line up the crossing with the next pickup' : `Get to the crossing while holding the ${object}`,
@@ -125,15 +130,14 @@ function explainSequentialDelivery(step: DeliveryStep, object: string, nextPicku
 function verifiedSequentialReturn({ deliveries, transfer }: MultiProposal, observation: NativeObservation) {
   const { cargo, delivered } = deliveries;
   const name = objectName(observation, cargo.map(item => item.object.palette_value), delivered, 'object');
-  const where = ([left, top]: NativeBox) => `row ${top + 1}, column ${left + 1}`;
-  const landing = where(transfer.expect);
-  const pickup = where(cargo[delivered]!.object.bbox);
+  const landing = deliveryPosition(transfer.expect);
+  const pickup = deliveryPosition(cargo[delivered]!.object.bbox);
   switch (transfer.phase) {
-    case 'approach': return `The carrier reached ${landing}. The ${name} was still at its pickup point at ${pickup}.`;
-    case 'take': return `The ${name} left its pickup point at ${pickup} and appeared beside the carrier.`;
+    case 'approach': return `The controlled piece reached ${landing}. The ${name} stayed at ${pickup}.`;
+    case 'take': return `The ${name} left its pickup point at ${pickup} and appeared beside the controlled piece.`;
     case 'align': return `The carrier reached ${landing} and the ${name} moved with it.`;
     case 'cross': return `The carrier reached ${landing} across the gap. The ${name} appeared beside it.`;
-    case 'release': return `After release, the ${name} was inside the matching receiver at ${where(transfer.target)}.`;
+    case 'release': return `After release, the ${name} was inside the matching receiver at ${deliveryPosition(transfer.target)}.`;
     case 'return': return `The carrier came back to ${landing}. The previously delivered objects remained in their receivers.`;
   }
 }
@@ -194,7 +198,7 @@ function multipleProposal(family: string, observation: NativeObservation, delive
   const object = objectName(observation, inks, deliveries.delivered, 'object');
   const nextPickup = transfer.phase === 'align' && next && transfer.target === next.object.bbox
     ? objectName(observation, inks, deliveries.delivered + 1, 'object') : null;
-  const explanation = explainSequentialDelivery(transfer, object, nextPickup);
+  const explanation = explainSequentialDelivery(transfer, object, nextPickup, actor, active.frame.bbox);
   const reason = transfer.phase === 'align' && next && transfer.target === next.object.bbox
     ? 'Choose a crossing height that leaves the next object within reach after returning' : label;
   const goal = { kind: 'deliver_matching_objects_across_a_shared_passage', scope: ref.split(':revision:', 1)[0]!,

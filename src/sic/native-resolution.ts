@@ -487,7 +487,7 @@ export function readNativeResolution(agent: {
     && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
   const verdict = finding?.verdict;
   const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
-  const observed = label(finding?.observed) ?? label(result?.observed);
+  const observed = explanationText(finding?.observed) ?? explanationText(result?.observed);
   const boardFingerprint = typeof result?.observation_ref === 'string'
     ? /:frame:([a-f0-9]{16})$/.exec(result.observation_ref)?.[1] : undefined;
   const scope = `${agent.sessionId}:epoch:`;
