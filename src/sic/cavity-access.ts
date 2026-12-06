@@ -457,6 +457,9 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         : `There are ${slots.length} possible openings, including one near board position ${candidateAt}.`;
       const testedDirection = contrastChoice && addressedCommandLabel(contrastChoice.probe);
       const alternate = contrastChoice?.alternative && addressedCommandLabel(contrastChoice.alternative);
+      const revisited = strategy === 'compare_access_to_slot' && local.lastRepeatedSlotReturn === ref;
+      const earlierArrival = revisited ? Object.values(local.transitions).flat().find(transition =>
+        transition.destination === observation.frame_hash && transition.evidence !== ref)?.evidence : undefined;
       const comparison = testedDirection && contrastChoice?.criterion === 'only'
         ? `${testedDirection} is the only untried direction on the closest eligible board.`
         : testedDirection && alternate && contrastChoice?.criterion === 'fewer_returns'
@@ -483,6 +486,10 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         expected: frontier?.depth ? 'Check that this command reproduces the known board before continuing to the test.'
           : slots.length ? 'Check whether a piece passes through an opening, stops in it, or stays outside.'
             : 'Compare the piece’s stopping point with the obstacle’s position in this return.',
+        ...(revisited ? { revision: { observationRef: ref,
+          explanation: 'The last comparison ended on a known board. SIC uses prior returns from that board to find the next untried test.',
+          openQuestion: 'Which visible opening can receive a moving piece?' },
+        ...(earlierArrival ? { primaryEvidence: earlierArrival } : {}) } : {}),
         mode: 'measurement',
       };
       const motionMask = local.motion ? movingOpeningMask(rows, local.motion) : null;
@@ -570,9 +577,14 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const arrival = proposal.reviewOpenings && after.levels_completed > before.levels_completed
         ? observeMeasuredOpening(first, frames, state, proposal.reviewOpenings) : undefined;
       const event = learn(before, after, command, first, second, frames, proposal);
+      const repeated = proposal.comparesSlot && state.lastRepeatedSlotReturn === after.observation_ref;
       return { events: event ? [event] : [], ...(arrival ? { resolutionCompletion: arrival.proof,
         reviewEvidence: arrival.contactOnly ? 'The animation tracks a moving piece to one of the openings. At contact, the same-colored shapes appear joined.'
-          : 'The animation shows the measured moving piece overlap the opening during the slide.' } : {}) };
+          : 'The animation shows the measured moving piece overlap the opening during the slide.' } : repeated ? {
+        reviewEvidence: before.frame_hash === after.frame_hash
+          ? 'The settled board matches the arrangement immediately before the test.'
+          : 'The settled board matches an arrangement SIC had already observed.',
+      } : {}) };
     },
     observePublicOutcome(before, after, command, first, second, frames) {
       learn(before, after, command, first, second, frames);
