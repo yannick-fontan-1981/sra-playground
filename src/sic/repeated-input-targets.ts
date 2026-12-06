@@ -6,10 +6,11 @@ export function repeatedRectangleSize(part: GeometricComponent): string | null {
   return part.rectangular && right > left && bottom > top ? `${right - left},${bottom - top}` : null;
 }
 
+const boardSitePosition = ([l, t, r, b]: NativeBox) => `board position (${Math.round((l + r) / 2)}, ${Math.round((t + b) / 2)})`;
+
 export function observedRepeatedInputChange(before: NativeRows, after: NativeRows, target: NativeBox,
-  sites: readonly NativeBox[], peers: string): string | undefined {
+  sites: readonly NativeBox[], peers: string, position = boardSitePosition): string | undefined {
   if (!sites.length || before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
-  const position = ([l, t, r, b]: NativeBox) => `board position (${Math.round((l + r) / 2)}, ${Math.round((t + b) / 2)})`;
   const changedWithin = ([l, t, r, b]: NativeBox) => {
     for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (before[y]?.[x] !== after[y]?.[x]) return true;
     return false;

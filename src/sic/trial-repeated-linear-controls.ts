@@ -4,6 +4,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { explainInputChoice } from './observed-command-explanation.ts';
 import { observedCommandFrontier, observedCommandState, rememberCommandReturn, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { observedRepeatedInputChange } from './repeated-input-targets.ts';
 
 export const trialRepeatedLinearControlsId = 'sic_trial_repeated_linear_controls';
@@ -16,6 +17,8 @@ type Target = { key: string; point: NativePoint; box: NativeBox; length: number 
 type State = { epoch: number; tested: number; transitions: ObservedCommandGraph; options: Record<string, string[]> };
 type Proposal = NativeProposal & { source: string; target: Target; comparableSites: NativeBox[]; keys: string[]; needId: string; expected?: string };
 const initialize = (epoch: number): State => ({ epoch, tested: 0, transitions: {}, options: {} });
+const lineCenter = ([left, top, right, bottom]: NativeBox): NativePoint =>
+  [Math.floor((left + right) / 2), Math.floor((top + bottom) / 2)];
 
 function repeatedTargets(rows: NativeRows): Target[] {
   const byLength = new Map<number, Target[]>();
@@ -25,7 +28,7 @@ function repeatedTargets(rows: NativeRows): Target[] {
     const length = Math.max(width, height);
     const axisLength = width > height ? rows[0]!.length : rows.length;
     if (Math.min(width, height) !== 1 || length < 2 || length * 2 >= axisLength) continue;
-    const point: NativePoint = [Math.floor((left + right) / 2), Math.floor((top + bottom) / 2)];
+    const point = lineCenter(box);
     const key = point.join(',');
     const group = byLength.get(length);
     if (group) group.push({ key, point, box, length });
@@ -114,7 +117,8 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
       const reason = matched === false ? 'previous_click_return_contradicted'
         : destination === proposal.source ? 'click_left_interface_unchanged' : 'click_changed_interface';
       const observed = !proposal.expected && before.level_epoch === after.level_epoch && before.state === after.state
-        ? observedRepeatedInputChange(first, second, proposal.target.box, proposal.comparableSites ?? [], 'lines of the same length') : undefined;
+        ? observedRepeatedInputChange(first, second, proposal.target.box, proposal.comparableSites ?? [], 'lines of the same length',
+          box => boardPixelLocation(...lineCenter(box))) : undefined;
       return { matched, seal_prefix: true, reason, ...(observed ? { observed } : {}) };
     },
     record(before, after, _command, _first, _second, proposal) {
