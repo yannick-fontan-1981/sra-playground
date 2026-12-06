@@ -456,7 +456,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         expected: local.entered.length && !local.restored && equal(from, contact)
           ? 'Check which way the piece moves. If it leaves the contact, compare the distant patch with how it looked before contact.'
           : 'Check whether the controlled piece moves one cell and in which direction.',
-        alternatives: untested.slice(1, 4).map(action => ({
+        alternatives: untested.slice(1).map(action => ({
           id: observedCommandLabel(action)!,
           applicability: 'applicable', result: 'lower_priority',
           reason: `Its effect is still open here. SIC tests ${inputLabel} first in the order of unmeasured controls.`,
