@@ -39,4 +39,6 @@ test('a receiver can require moving a relay train before a matching load is avai
   assert.equal(proposal.continuation.moves.length, 2);
   assert.equal(proposal.projection.filled, 0);
   assert.equal(proposal.actions.length, 1);
+  assert.match(proposal.steps?.[0]?.resolutionExplanation?.why, /No available shift is projected to fill or uncover a slot in one move/);
+  assert.ok(proposal.steps?.[0]?.resolutionExplanation?.alternatives?.length);
 });

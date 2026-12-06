@@ -184,7 +184,8 @@ export function planCascadeSetup(board: Board, guards: readonly CascadePeer[], b
 }
 
 type Step = { at: NativePoint; index: number | null };
-type Position = { peers: NativePoint[]; active: number; depth: number; first: Step | null };
+export type CascadeMilestone = { at: NativePoint; kind: 'focus' | 'contact' | 'relay' | 'guard' | 'clear_route' | 'expose_link'; moves?: number };
+type Position = { peers: NativePoint[]; active: number; depth: number; first: Step | null; milestone?: CascadeMilestone };
 
 export function placeCascadePeers(peers: readonly CascadePeer[], active: number, guardMark: number, prep: CascadePreparation, pitch: number,
   tiles: readonly CascadeTile[], shouldStop: () => boolean, canCycleFocus = false) {
@@ -237,8 +238,10 @@ export function placeCascadePeers(peers: readonly CascadePeer[], active: number,
       if (selected < 0 && !goalCells.some(goal => same(goal, next))) continue;
       const places = position.peers.slice();
       places[position.active] = selected < 0 ? next : at;
+      const kind = selected >= 0 ? 'contact' : !prep.setup ? 'expose_link' : position.active === bridgeIndex ? 'relay'
+        : prep.setup.guards.some(goal => same(goal, next)) ? 'guard' : 'clear_route';
       enqueue({ peers: places, active: selected < 0 ? position.active : selected, depth: position.depth + depth + 1,
-        first: position.first ?? step });
+        first: position.first ?? step, milestone: position.milestone ?? { at: next, kind, moves: depth + 1 } });
       // Going around a peer can leave the focused piece in a better position for the next move.
     }
   }
@@ -247,11 +250,11 @@ export function placeCascadePeers(peers: readonly CascadePeer[], active: number,
     const rank = Math.min(...queue.keys()), bucket = queue.get(rank)!, current = bucket.pop()!;
     if (!bucket.length) queue.delete(rank);
     if (seen.get(keyPosition(current)) !== current.depth) continue;
-    if (!score(current)) return { step: current.first };
+    if (!score(current)) return { step: current.first, milestone: current.milestone };
     if (canCycleFocus) for (const [index, at] of current.peers.entries()) {
       if (index === current.active) continue;
       enqueue({ ...current, active: index, depth: current.depth + current.peers.length - 1,
-        first: current.first ?? { at, index: null } });
+        first: current.first ?? { at, index: null }, milestone: current.milestone ?? { at, kind: 'focus' } });
     }
     travelToContact(current);
   }
