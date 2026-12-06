@@ -276,6 +276,13 @@ function choose(at: Pair, local: Memory): { first: Plan; tail: Leg } | null {
   return probe;
 }
 
+function leadingReactionSquares(local: Memory, actor: NativePoint, peer: NativePoint): readonly NativePoint[] {
+  const best = local.hypotheses[0]!.matches;
+  const squares = local.hypotheses.filter(hypothesis => hypothesis.matches === best)
+    .map(hypothesis => prediction(local.layout, actor, peer, hypothesis.order));
+  return [...new Map(squares.map(square => [key(square), square])).values()];
+}
+
 function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readonly Leg[], index: number) {
   const { actor, peer } = plan.target;
   if (plan.condition === 'contact') return {
@@ -286,8 +293,8 @@ function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readon
   const remaining = route.length - index;
   const distance = `${remaining} ${remaining === 1 ? 'move' : 'moves'}`;
   const visits = destination ? local.visits[pairKey(destination.plan.target)] ?? 0 : 0;
-  const nextTest = destination?.plan.condition === 'contact' ? `The modeled route can attempt contact in ${distance}.`
-    : destination ? `The chosen test takes ${distance}. Its predicted arrangement is ${visits ? `one SIC has seen ${visits} ${visits === 1 ? 'time' : 'times'}` : 'new'}.`
+  const nextTest = destination?.plan.condition === 'contact' ? `This step follows the shortest modeled route to a possible contact, ${distance} away.`
+    : destination ? `The search weighs how many moves the test takes and how often its predicted arrangement has appeared. This test takes ${distance} and leads to ${visits ? `an arrangement seen ${visits} ${visits === 1 ? 'time' : 'times'}` : 'a new arrangement'}.`
       : 'SIC takes the first supported direction with an untested response from this arrangement.';
   const receipt = local.edges[edgeKey(from, plan.input)];
   if (plan.condition === 'route' && receipt) return {
@@ -295,12 +302,10 @@ function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readon
     expected: 'Check whether both pieces reach those same positions. A different response would require a new route.',
     evidence: [receipt.evidence],
   };
-  const top = local.hypotheses[0]!.matches;
-  const reactions = new Set(local.hypotheses.filter(hypothesis => hypothesis.matches === top)
-    .map(hypothesis => key(prediction(local.layout, actor, from.peer, hypothesis.order))));
+  const alternatives = leadingReactionSquares(local, actor, from.peer).filter(square => !same(square, peer));
   return {
-    why: `This direction lets the controlled piece reach ${location(actor)} and tests the target’s response there. ${nextTest}`,
-    expected: reactions.size > 1 ? `Check which of the ${reactions.size} predicted target positions appears after this move.`
+    why: `This direction puts the controlled piece at ${location(actor)}, where the target’s response can be checked. ${nextTest}`,
+    expected: alternatives.length ? `The route assumes the target reaches ${location(peer)}. Other equally supported forecasts place it at ${alternatives.map(location).join(' or ')}. Check where it appears.`
       : `Check whether the controlled piece reaches ${location(actor)} and the target reaches ${location(peer)} as predicted.`,
   };
 }
@@ -728,7 +733,18 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
       memory = { ...local, count: local.count + 1, visits: { ...local.visits, [stateKey]: (local.visits[stateKey] ?? 0) + 1 },
         refs: [...local.refs.slice(-4), after.observation_ref], hypotheses,
         edges: actual ? { ...local.edges, [k]: { ...actual, evidence: after.observation_ref } } : local.edges };
-      return { events: [] };
+      if (!actual) return { events: [] };
+      const describe = (label: string, from: NativePoint, to: NativePoint) => same(from, to)
+        ? `${label} stayed at ${location(to)}.` : `${label} moved from ${location(from)} to ${location(to)}.`;
+      const reactions = plan.condition === 'probe' && same(actual.actor, plan.target.actor)
+        ? leadingReactionSquares(local, actual.actor, at.peer) : [];
+      const check = reactions.length > 1 ? (same(plan.target.peer, actual.peer)
+        ? 'This return supports the position assumed by the route.'
+        : reactions.some(square => same(square, actual.peer))
+          ? `The route assumed ${location(plan.target.peer)}. The return supports another forecast for this move.`
+          : 'The target reached a different square from those forecast for this test.') : '';
+      return { events: [], reviewEvidence: [describe('The controlled piece', at.actor, actual.actor),
+        describe('The target', at.peer, actual.peer), check].filter(Boolean).join(' ') };
     },
     observePublicOutcome:observeResponse,
     state: () => ({ memory, calibration, witness, pursuit, grip,...(sampledResponse.epoch>=0?{sampledResponse}:{}) }),
