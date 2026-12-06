@@ -1,12 +1,14 @@
 import { measureSubsetScene, subsetFeedback } from '../logos-engine/v6-subset-diagnosis.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { assessHypothesisPartition } from './discriminating-experiment.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { measureGroupResponse, observeVisibleScope, type VisibleScope } from './observed-group-effects.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
+import { regionChanged } from './observed-click-regions.ts';
 
 export const learnScopeEffectsId = 'sic_learn_scope_effects';
 export const learnVisibleGroupEffectsId = 'sic_learn_visible_group_effects';
@@ -17,7 +19,7 @@ type Effect = { mode: Mode; ref: string };
 type State = { epoch: number; universe: string; possible: number[]; tried: string[];
   effects: Record<string, Effect>; refs: string[]; hypothesisRefuted: boolean; lastAttemptRef?: string };
 type Choice = { box: NativeBox; point: NativePoint; key: string; shape?: string; mode?: Mode; support?: string;
-  group: number[]; possibleAfter: number; density: number };
+  group: number[]; possibleAfter: number; density: number; selection?: 'dense_probe' | 'available_access' };
 type Proposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
 
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
@@ -41,10 +43,34 @@ function explainScopeChoice(choice: Choice, possible: readonly number[]) {
     why: `${scope} An earlier return established the group test. This group gives the smallest worst-case candidate count of the known tests, leaving at most ${choice.possibleAfter}.`,
     expected: 'Compare the first sites that react with the whole grid to decide which candidates remain.',
   };
+  const selection = choice.selection === 'dense_probe'
+    ? 'Among untested controls tied to groups that could divide the candidates, this one has the most filled pixels per column.'
+    : 'This is the first eligible control SIC can try before testing individual sites.';
   return {
-    why: `${scope} SIC needs to learn whether this control changes the view or tests the group.${choice.possibleAfter < possible.length ? ` ${split}` : ''}`,
+    why: `SIC tries the control at ${location}. ${scope} ${selection}${choice.possibleAfter < possible.length ? ` ${split}` : ''}`,
     expected: 'Look for a different visible group or a reaction that starts in a group and stays there or spreads across the grid.',
   };
+}
+
+function unresolvedScope(rows: NativeRows, visibleFrames: readonly NativeRows[], scene: Scene, partial: boolean) {
+  if (partial) return 'The reaction spread beyond the first group without reaching the whole grid.';
+  const width = rows[0]!.length, height = rows.length;
+  const board: NativeBox = [0, 0, width - 1, height - 1];
+  let changedView = false, changedPixels = false, mostSites = 0;
+  for (const frame of visibleFrames) {
+    if (frame.length !== height || frame[0]?.length !== width) {
+      changedView = true;
+      continue;
+    }
+    const sites = scene.boxes.filter(box => regionChanged(rows, frame, box)).length;
+    mostSites = Math.max(mostSites, sites);
+    changedPixels ||= sites > 0 || regionChanged(rows, frame, board);
+  }
+  if (mostSites) return `At most ${mostSites} of the ${scene.boxes.length} tracked sites change in a returned image. The images leave the order and scope of the reaction unresolved.`;
+  if (changedView) return 'The size of the visible board changes, leaving the earlier sites without a reliable match.';
+  return changedPixels
+    ? 'Pixels changed outside the tracked sites. The tracked sites kept their appearance throughout the return.'
+    : 'The returned images have the same pixels as the board before the click.';
 }
 
 function choose(scene: Scene, local: State): Choice | null {
@@ -70,11 +96,11 @@ function choose(scene: Scene, local: State): Choice | null {
   const learnedTest = Object.values(local.effects).some(effect => effect.mode === 'test');
   if (!learnedTest) {
     const probe = available.filter(offer => !offer.mode && offer.possibleAfter < remaining).sort((a, b) => b.density - a.density)[0];
-    if (probe) return probe;
+    if (probe) return { ...probe, selection: 'dense_probe' };
   }
   if (remaining > 2) {
     const access = available.find(offer => offer.mode !== 'test');
-    if (access) return access;
+    if (access) return { ...access, selection: 'available_access' };
   }
   for (const member of local.possible) {
     const individual = make(boxes[member]!, [member], 0);
@@ -138,7 +164,10 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       return {
         status: 'proposed', kind: family, local, scene, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, point_binding: witness, expected_after: null, resolutionExplanation: explainScopeChoice(choice, local.possible) }],
+        steps: [{ action, point_binding: witness, expected_after: null, resolutionExplanation: {
+          ...explainScopeChoice(choice, local.possible),
+          boardFocus: [{ label: choice.shape ? 'Control tested' : 'Candidate tested', box: choice.box }],
+        } }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts } } : {}),
@@ -165,8 +194,10 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
     record(before, after, _command, rows, returned, { local, scene, choice }, _index, frames) {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const visibleFrames = frames.length ? frames : [returned];
-      const legacy = fromVisibleGroups ? null : subsetFeedback(rows, visibleFrames, scene);
-      const feedback = fromVisibleGroups ? measureGroupResponse(rows, visibleFrames, scene.boxes)
+      let frameIndex: number | undefined;
+      const reportFrame = (index: number) => { frameIndex = index; };
+      const legacy = fromVisibleGroups ? null : subsetFeedback(rows, visibleFrames, scene, reportFrame);
+      const feedback = fromVisibleGroups ? measureGroupResponse(rows, visibleFrames, scene.boxes, reportFrame)
         : legacy?.status === 'sealed_scope_feedback' ? { tested: legacy.tested as number[], reachesEverySite: legacy.label === 'GLOBAL' } : null;
       const tried = [...local.tried, choice.key], refs = [...local.refs.slice(-3), after.observation_ref];
       if (feedback) {
@@ -174,17 +205,27 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
         const possible = local.possible.filter(member => tested.has(member) === feedback.reachesEverySite);
         const effects = choice.shape ? { ...local.effects, [choice.shape]: { mode: 'test' as const, ref: after.observation_ref } } : local.effects;
         memory = { ...local, possible, tried, refs, effects, hypothesisRefuted: !possible.length, lastAttemptRef: after.observation_ref };
+        const eliminated = local.possible.length - possible.length;
+        const reviewEvidence = `${tested.size} ${tested.size === 1 ? 'site' : 'sites'} reacted first. The effect ${feedback.reachesEverySite ? 'spread to the whole grid' : 'stayed inside the tested group'}. SIC ruled out ${eliminated} of ${local.possible.length} candidates.`;
+        const animation: Pick<NativeRecordResult, 'resolutionAnimation'> = frameIndex === undefined || !frames.length ? {} : {
+          resolutionAnimation: {
+            frameIndex, bounds: encloseReturnRegions(choice.box, scene.boxes), comparison: 'tracked_sites',
+            focus: [{ label: 'Control tested', box: choice.box }],
+          },
+        };
         return { events: [{ kind: 'sic_observed_scope_feedback', result, tested: tested.size,
           candidates: possible.length, modelRefuted: !possible.length, observation: after.observation_ref }],
-          reviewEvidence: `${tested.size} sites reacted first. The effect ${feedback.reachesEverySite ? 'spread to the whole grid' : 'stayed inside the tested group'}. ${possible.length} candidates remained.` };
+          reviewEvidence, resolutionFinding: { verdict: possible.length ? 'supported' : 'refuted', observed: reviewEvidence }, ...animation };
       }
       const next = readScene(returned);
       const changed = next?.universe_ref === scene.universe_ref && JSON.stringify(next?.focus) !== JSON.stringify(scene.focus);
       const effects = choice.shape && changed ? { ...local.effects, [choice.shape]: { mode: 'navigate' as const, ref: after.observation_ref } } : local.effects;
       memory = { ...local, tried, effects, refs: changed ? refs : local.refs, lastAttemptRef: after.observation_ref };
-      return changed ? { events: [{ kind: 'sic_observed_scope_navigation', candidates: local.possible.length, observation: after.observation_ref }],
-        reviewEvidence: `The visible group changed. ${local.possible.length} candidates remained.` }
-        : { events: [], reviewEvidence: `The group and the scope of its reaction remain unresolved. All ${local.possible.length} candidates are still possible.` };
+      if (changed) return { events: [{ kind: 'sic_observed_scope_navigation', candidates: local.possible.length, observation: after.observation_ref }],
+        reviewEvidence: `A different group of ${next!.focus.length} sites became visible. SIC keeps the same ${local.possible.length} candidates while it inspects the new group.` };
+      const observation = unresolvedScope(rows, visibleFrames, scene, legacy?.status === 'partial_propagation_unknown');
+      const reviewEvidence = `${observation} SIC keeps all ${local.possible.length} candidates open.`;
+      return { events: [], reviewEvidence, resolutionFinding: { verdict: 'undecided', observed: reviewEvidence } };
     },
     state: () => ({ memory }),
     restore(value: NativeRecord) { memory = structuredClone(value.memory as State | null); },

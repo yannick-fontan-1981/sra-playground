@@ -82,21 +82,29 @@ const dominant = (rows: NativeRows) => {
 };
 
 /** A stable set of sites can contain or propagate a local visual change. */
-export function measureGroupResponse(before: NativeRows, frames: readonly NativeRows[], boxes: readonly NativeBox[]) {
+export function measureGroupResponse(before: NativeRows, frames: readonly NativeRows[], boxes: readonly NativeBox[],
+  reportFrame?: (index: number) => void) {
   const baseline = boxes.map(box => solidRegionValue(before, box));
   if (baseline.some(value => value === null)) return null;
   const background = dominant(before);
-  const responses: number[][] = [];
-  for (const frame of frames) {
+  const responses: { changed: number[]; index: number }[] = [];
+  for (const [index, frame] of frames.entries()) {
     if (dominant(frame) !== background) continue;
     const values = boxes.map(box => solidRegionValue(frame, box));
     if (values.some(value => value === null)) continue;
     const changed = values.flatMap((value, index) => value === baseline[index] ? [] : [index]);
-    if (changed.length) responses.push(changed);
+    if (changed.length) responses.push({ changed, index });
   }
-  const tested = responses[0];
-  if (!tested || tested.length === boxes.length) return null;
-  if (responses.some(changed => changed.length === boxes.length)) return { tested, reachesEverySite: true };
+  const first = responses[0];
+  if (!first || first.changed.length === boxes.length) return null;
+  const tested = first.changed;
+  const whole = responses.find(response => response.changed.length === boxes.length);
+  if (whole) {
+    reportFrame?.(whole.index);
+    return { tested, reachesEverySite: true };
+  }
   const observed = new Set(tested);
-  return responses.every(changed => changed.every(index => observed.has(index))) ? { tested, reachesEverySite: false } : null;
+  if (!responses.every(({ changed }) => changed.every(index => observed.has(index)))) return null;
+  reportFrame?.(first.index);
+  return { tested, reachesEverySite: false };
 }
