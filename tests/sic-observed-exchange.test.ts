@@ -26,6 +26,22 @@ test('a partial walking route explains why a weight remains on a linked control'
   assert.doesNotMatch(explainBoundExchangeStep(unheld, 0, []).why, /keeps the linked control/);
 });
 
+test('a walking step explains how its landing avoids the witnessed hazard', () => {
+  const plan: BoundExchangePlan = {
+    roles: { grid: { pitch: 3, phase: [0, 0], ink: 1, floor: 0 }, moves: {}, body: '', wall: '',
+      actorInkCount: 0, exitStamp: '', exchangeRef: 'exchange', scoreRef: 'score' },
+    field: { floor: ['5,2', '5,5', '2,5', '11,5'], marks: {}, fixed: {}, exit: '11,5',
+      doors: {}, threat: { stamp: 'hazard', evidence: ['before', 'game-over'] } },
+    pose: { actor: '5,2', pieces: [], threats: ['11,5', '5,11'] },
+    steps: [{ action: { action_ref: 'ACTION2', data: {} }, after: { actor: '5,5', pieces: [], threats: ['11,5', '5,11'] } }],
+  };
+  const step = explainBoundExchangeStep(plan, 0, ['game-over']);
+  assert.match(step.why, /earlier landing beside a hazard ended the run/);
+  assert.match(step.why, /square at \(5,5\), 2 squares from the nearest tracked hazard/);
+  assert.equal(step.expected, 'Check the controlled piece on the square at (5,5).');
+  assert.deepEqual(step.evidence, ['game-over']);
+});
+
 test('position exchange learns both participants and composes with transport and a reflected route', async () => {
   const game = createGameDispatcher(async () => { throw new Error('Expected a native game'); });
   let board = await game.dispatch({ type: 'load', code: 'SS04', level: 1 });
