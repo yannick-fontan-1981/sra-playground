@@ -17,7 +17,7 @@ export const learnCarryToFrameId = 'sic_learn_transport_from_motion';
 export const carryToFrameStrategies = {
   measure_transport_control: 'Measure a command for the moving body',
   approach_matching_object: 'Move toward the object that fits the frame',
-  test_transport_interaction: 'Test the interaction at the object',
+  test_transport_interaction: 'Test whether the matching object can be picked up',
   carry_toward_frame: 'Move the carried object toward its matching frame',
   test_delivery_at_frame: 'Test the same interaction when the object reaches the frame',
   move_to_next_pickup: 'Approach the next matched object on the departure side',
@@ -374,7 +374,13 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         const beforeDistance = distance(center(start), center(destination));
         const afterDistance = distance(center(end), center(destination));
         const carrying = strategy === 'carry_toward_frame';
+        const firstMoveAfterPickup = carrying && !local.movedTogether;
         const targetName = carrying ? 'the frame' : 'the matching object';
+        if (firstMoveAfterPickup) return {
+          purpose: 'Test whether the matching object moves with the controlled shape',
+          why: `After the interaction, an object matching the target appeared beside the controlled shape. This measured move tests whether it comes along and projects the smallest gap to the frame, from ${beforeDistance} to ${afterDistance} pixels.`,
+          expected: `Check that the controlled shape moves ${describeDisplacement(displacement)}. An object that is attached should move by the same amount in the same direction.`,
+        };
         return {
           why: `Earlier measurements predict that ${carrying ? 'the carried object' : 'the controlled shape'} will move closer to ${targetName}. This move gives the smallest projected gap, from ${beforeDistance} to ${afterDistance} pixels, among the measured moves considered.`,
           expected: carrying ? 'The object moves with the controlled shape toward the frame.'
@@ -584,7 +590,7 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
       }
       if (strategy === 'test_transport_interaction' && held && !local.held) {
-        return { events: [], reviewEvidence: 'A matching object appeared next to the carrier. The next movement can check whether it stays attached.' };
+        return { events: [], reviewEvidence: 'An object matching the target appeared beside the controlled shape while that shape stayed still. The next movement can test whether they move together.' };
       }
       if (delta?.some(Boolean)) {
         const moved = `The controlled shape moved ${describeDisplacement(delta)}.`;
@@ -600,6 +606,9 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
           const closer = distance(center(held), receiver) < distance(center(local.held), receiver);
           return { events: [], reviewEvidence: moved + (closer ? ' The matching object moved with it toward the receiver.'
             : ' The matching object moved with it.') };
+        }
+        if (strategy === 'carry_toward_frame' && stopped) {
+          return { events: [], reviewEvidence: `${moved} SIC could not match an object that moved with it. The hold hypothesis remains open and this placement attempt ended.` };
         }
       }
       return { events: [] };

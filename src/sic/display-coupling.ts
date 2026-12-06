@@ -14,8 +14,8 @@ export const displayCouplingId = 'sic_display_coupling';
 export const displayCouplingStrategies = {
   P05: navigationPrimitives.P05,
   test_aligned_switch: 'Test a marked control near a distinct indicator',
-  vary_coupled_switches: 'Compare another switch after the indicator row changes',
-  recheck_scored_switch_spacing: 'Recheck the switch spacing that previously aligned the indicators',
+  vary_coupled_switches: 'Compare another control after the indicator row changes',
+  recheck_scored_switch_spacing: 'Recheck the control spacing that previously aligned the indicators',
 } as const;
 const graph = compileStrategyGraph({ id: 'relate_switches_to_indicators', version: 1, order: 'FALLBACK',
   priorities: ['recheck_scored_switch_spacing', 'vary_coupled_switches', 'test_aligned_switch'],

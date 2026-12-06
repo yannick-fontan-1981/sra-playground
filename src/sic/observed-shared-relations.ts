@@ -266,7 +266,7 @@ export function sharedRelationCompletion(projection: { scene: Scene; selected: n
   const bounds = encloseReturnRegions(scene.settings[selected]!.switchBox, relevant.map(room => room.box));
   const proof = observedCompletionFrame(frames, bounds, rows => relationFrameMatches(scene, selected, expected, rows));
   return proof ? { resolutionCompletion: proof, reviewEvidence: seated === targets
-    ? `All ${targets} framed positions are occupied in the same animation frame after the switch changes.`
+    ? `All ${targets} framed positions are occupied in the same animation frame after the selected control changes.`
     : `${movedRoomCount(moved)} moved as projected. The winning animation shows ${seated} of the ${targets} framed positions occupied.` } : undefined;
 }
 
