@@ -44,6 +44,21 @@ export function observeScopedWinningReaction(before: CompletionBoundary, after: 
   return undefined;
 }
 
+/** Preserve visible landmarks while measuring a reaction in a particular area of the old board. */
+export function observeAnchoredWinningReaction(before: CompletionBoundary, after: CompletionBoundary, first: NativeRows,
+  second: NativeRows, frames: readonly NativeRows[], focus: NativeBox, preserved: readonly [NativeBox, ...NativeBox[]]) {
+  const bounds = encloseReturnRegions(focus, preserved);
+  if (bounds[0] < 0 || bounds[1] < 0 || bounds[2] >= (first[0]?.length ?? 0) || bounds[3] >= first.length) return undefined;
+  const oldBoard = completionAnimationOnOldBoard(before, after, first, second, frames);
+  for (let frameIndex = oldBoard.length - 1; frameIndex >= 0; frameIndex--) {
+    const frame = oldBoard[frameIndex]!;
+    if (!frame.length || preserved.some(box => measureChangedRegions(first, frame, [], box).totalPixels)) continue;
+    const pixels = measureChangedRegions(first, frame, [], focus).totalPixels;
+    if (pixels) return { resolutionCompletion: { frameIndex, bounds, effectOnly: true as const }, pixels };
+  }
+  return undefined;
+}
+
 /** Advance a proved role only after its own public effect confirms the boundary. */
 export function continueRoleAfterPublicCompletion<T extends { completed: number; evidence?: readonly string[] }>(
   role: T, before: NativeObservation, after: NativeObservation, effectConfirmed: boolean, evidence: readonly string[] = [],
