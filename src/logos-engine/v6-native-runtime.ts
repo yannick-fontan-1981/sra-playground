@@ -394,7 +394,7 @@ export class NativeV6Runtime implements NativeV6Backend {
   private actions = 0;
   private recoveryCount = 0;
   private undoCheckpoint: {frameHash:string; families:Map<string,NativeRecord>} | null = null;
-  private readonly fatalCommands = new Set<string>();
+  private readonly fatalCommands = new Map<string, number>();
   private levelStart: { level: number; families: readonly KnowledgeNode[] } | null = null;
   private sicFamilyActions = 0;
   private readonly sicActionCoverage: Record<Exclude<keyof SicActionCoverage, 'sicOnly'>, number> & { sicOnly?: number } = {
@@ -586,7 +586,29 @@ export class NativeV6Runtime implements NativeV6Backend {
     if (!this.current || !this.budgets) return 0;
     return Math.max(0, (this.budgets.levelActionCaps[this.current.level - 1] ?? 0) - (this.levelActions.get(this.current.level) ?? 0));
   }
-  private stop(reason: string): void { this.kind = 'stopped'; this.reason = reason; this.note({ kind: 'stop', reason }); }
+  private stop(reason: string): void {
+    this.kind = 'stopped';
+    this.reason = reason;
+    const prefix = this.prefix, observation = this.observation;
+    if (reason === 'no_admissible_prefix' && prefix && observation) {
+      const proposed = prefix.proposal.actions[prefix.index];
+      const command = proposed?.action_ref;
+      const gate = !command ? 'missing_command'
+        : !observation.available_action_refs.includes(command) ? 'unavailable_control'
+          : prefix.interruption;
+      if (gate) {
+        const x = proposed?.data?.x, y = proposed?.data?.y;
+        const click = command === 'ACTION6' && Number.isSafeInteger(x) && Number.isSafeInteger(y) ? [x, y] : undefined;
+        const lossAction = gate === 'observed_fatal_choice' && proposed
+          ? this.fatalCommands.get(this.fatalCommandKey(observation, proposed)) : undefined;
+        this.note({ kind: 'stop', reason, refused_command: { observation_ref: observation.observation_ref,
+          sequence: this.actions, command: command ?? null, gate, ...(click ? { click } : {}),
+          ...(lossAction !== undefined ? { loss_action: lossAction } : {}) } });
+        return;
+      }
+    }
+    this.note({ kind: 'stop', reason });
+  }
 
   private fatalCommandKey(observation: NativeObservation, command: NativeCommand): string {
     return JSON.stringify([observation.level_epoch, observation.frame_hash, command.action_ref, Object.entries(command.data ?? {}).sort()]);
@@ -2009,7 +2031,7 @@ export class NativeV6Runtime implements NativeV6Backend {
         ...(this.selectionReceipt ? [{ relation: 'selected_by', target: `program:${SELECTION_PROGRAM}` }] : []),
         ...needWrites.map(write => ({ relation: 'addresses', target: write.id }))],
     }, ...victoryWrites, ...contactScope, ...(this.authority?.checkpointWrites() ?? [])], evidenceId);
-    if (fatalKey) this.fatalCommands.add(fatalKey);
+    if (fatalKey && !this.fatalCommands.has(fatalKey)) this.fatalCommands.set(fatalKey, this.actions);
     this.restoreFamilies();
     this.kind = 'boundary'; this.reason = null;
     const reason = stopReason ?? this.budgetReason(); if (reason) this.stop(reason);

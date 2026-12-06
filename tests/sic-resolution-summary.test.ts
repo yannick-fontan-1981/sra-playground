@@ -593,6 +593,18 @@ test('the summary gives a command with an animation its own row inside a larger 
   assert.equal(witness?.proof?.label, 'Observed animation');
 });
 
+test('a stop links to a retained loss in the current level and clears when play continues', () => {
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 1, completed: true });
+  history.observe({ sessionId: 'trial', level: 2, sequence: 2, command: 1, completed: false });
+  history.recordStop('trial', 2, 'no_admissible_prefix', { description: 'Up is blocked by an observed loss.', lossAction: 1 });
+  assert.equal(history.within('trial')[1]?.stopEvidenceAction, undefined);
+  history.recordStop('trial', 2, 'no_admissible_prefix', { description: 'Up is blocked by an observed loss.', lossAction: 2 });
+  assert.equal(history.within('trial')[1]?.stopEvidenceAction, 2);
+  history.observe({ sessionId: 'trial', level: 2, sequence: 3, command: 2, completed: false });
+  assert.equal(history.within('trial')[1]?.stopEvidenceAction, undefined);
+});
+
 test('retain the winning test and its measurement alongside official progression', () => {
   const history = new ResolutionHistory();
   history.observe({ sessionId: 'trial', sequence: 3, level: 2, command: 4, completed: true });

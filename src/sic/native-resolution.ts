@@ -291,6 +291,44 @@ export function readRecoveryRefusal(agent: { sessionId: string | null; sequence:
   return agenda.length ? { reason: refusal.reason, agenda } : null;
 }
 
+export interface ResolutionStopEvidence {
+  readonly description: string;
+  readonly lossAction?: number;
+}
+
+export function readResolutionStop(agent: {
+  sessionId: string | null; level: number; sequence: number; reason: string | null; trace: readonly unknown[];
+}): ResolutionStopEvidence | undefined {
+  if (agent.reason !== 'no_admissible_prefix' || !agent.sessionId) return;
+  const stop = record(agent.trace.at(-1));
+  if (stop?.kind !== 'stop' || stop.reason !== agent.reason) return;
+  const refusal = record(stop.refused_command);
+  const observed = label(refusal?.observation_ref);
+  if (refusal?.sequence !== agent.sequence || !observed?.startsWith(`${agent.sessionId}:epoch:${agent.level}:revision:`)) return;
+  const gate = label(refusal?.gate);
+  if (gate === 'missing_command') return { description: 'The proposed plan contained no next command.' };
+  const command = label(refusal?.command);
+  const input = command && actions[command];
+  if (typeof input !== 'string' || !input) return;
+  const [x, y] = Array.isArray(refusal?.click) && refusal.click.length === 2 ? refusal.click.map(natural) : [];
+  const attempted = command === 'ACTION6'
+    ? x != null && y != null ? `a click at ${boardPixelLocation(x, y)}` : 'a click'
+    : input;
+  const considered = `SIC considered ${attempted}.`;
+  if (gate === 'unavailable_control') return { description: `${considered} The game did not offer that command in the current position.` };
+  if (gate === 'observed_fatal_choice') {
+    const lossAction = natural(refusal.loss_action);
+    return { description: `${considered} This same command had already led to game over in the current position.`,
+      ...(lossAction && lossAction <= agent.sequence ? { lossAction } : {}) };
+  }
+  if (gate === 'addressed_occurrence_changed') return { description: `${considered} Its intended target no longer matched the board.` };
+  if (gate === 'path_premise_changed:actor_or_contact_changed') {
+    return { description: `${considered} The latest board no longer matched the actor or contact required for the move.` };
+  }
+  if (gate?.startsWith('path_premise_changed:')) return { description: `${considered} The latest board failed the checks for that step.` };
+  if (gate === 'src_action_set_not_released') return { description: `${considered} The current decision did not authorize that command.` };
+}
+
 export function readFrontierRefusal(agent: Parameters<typeof readRecoveryRefusal>[0]) {
   if (!agent.sessionId) return [];
   const scope = `${agent.sessionId}:epoch:${agent.level}:revision:${agent.sequence + 1}:frame:`;
