@@ -42,6 +42,7 @@ export type TerminalTrial = {
   key: string;
   blockedStroke?: string;
   currentMotionWitness?: boolean;
+  contactBoxes?: { readonly piece: readonly number[]; readonly marker: readonly number[] };
 };
 const selectBody = (v: VisualLayout, p: string, last?: XY) =>
   v[p]?.length === 1 ? v[p]![0] : v[p]?.find((x) => last && same(x.at, last));
@@ -303,6 +304,7 @@ export function offerTerminalContact(
             before: o.observation_ref,
             key,
             ...(route.n ? { blockedStroke: strokeContext(rows, w.actor, route.first, p, route.to, pitch) } : {}),
+            ...(route.n === 1 && !preparation ? { contactBoxes: { piece: body.box, marker: part.box } } : {}),
             currentMotionWitness: motion.sites[p.join()] !== undefined,
           },
         };

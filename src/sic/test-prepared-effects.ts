@@ -5,7 +5,7 @@ import {walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-wal
 import {canCompareAnotherPreparation,nextLocalLevel,revisitedChoice,stalledLocal} from './prospective-local-use.ts';
 import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts';
 import {rememberRelayControl} from './relay-control.ts';
-import { proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
+import { contactCellBox, proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
 import { coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
 import {acceptPreviewCarry,carryPreviewBindings,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,visualLayout} from './witnessed-preview-transfer.ts';
 import {repeatedFrameCommand} from './inverse-frame-experiment.ts';
@@ -79,6 +79,10 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
       : `The route goes through ${position(step.to)} to reach the mark at ${mark}.`),
     expected: step.to === trial.project.site ? `Check the controlled piece at ${mark} and whether the level advances.`
       : `Check the controlled piece at ${position(step.to)} before continuing.`,
+    ...(step.to === trial.project.site ? {
+      boardFocus: [{ label: 'Controlled piece', box: contactCellBox(trial, step.from) },
+        { label: 'Marked destination', box: contactCellBox(trial, step.to) }],
+    } : {}),
   };
   const returning = trial.project.site === step.from;
   return {
@@ -274,13 +278,15 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
     expected: 'Check whether the second piece arrives while the earlier placement stays in place.',
   };
   if (experiment.terminalContact) {
-    const { witness, distance } = experiment.terminalContact;
+    const { witness, distance, contactBoxes } = experiment.terminalContact;
     const why = 'basis' in witness
       ? witness.basis === 'positioned_preparation'
         ? 'SIC has measured an effect after using this input from a matching position. The current test checks whether it recurs.'
         : `The measured movements give a ${distance}-move route to a distinctive mark. Its effect is still unknown.`
       : 'An earlier level advanced after a move aimed at a matching mark. SIC is testing whether reaching this mark advances the current level.';
-    return { why, expected: 'Check the new position and whether the level advances.' };
+    return { why, expected: 'Check the new position and whether the level advances.',
+      ...(contactBoxes ? { boardFocus: [{ label: 'Controlled piece', box: contactBoxes.piece },
+        { label: 'Destination marker', box: contactBoxes.marker }] } : {}) };
   }
   if (experiment.mechanism) return mechanismExplanation(experiment.mechanism);
   const mobility = experiment.mobilityProbe;
