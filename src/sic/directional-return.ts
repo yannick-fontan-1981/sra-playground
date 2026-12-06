@@ -26,6 +26,12 @@ export interface DirectionalReturn {
   readonly routeBoard?: NativeRows;
   readonly rotation?: { readonly tile: NativeRows; readonly before: NativeRows; readonly after: NativeRows };
   readonly animation?: readonly { readonly index: number; readonly rows: NativeRows }[];
+  readonly publicResponse?: {
+    readonly available: readonly number[];
+    readonly unavailable: readonly number[];
+    readonly commandsUnchanged: boolean;
+    readonly transient?: { readonly frame: number; readonly changes: ReturnType<typeof previewChangedRegions> };
+  };
   readonly changes: ReturnType<typeof previewChangedRegions> | null;
   readonly translation: { readonly from: NativeBox; readonly to: NativeBox; readonly sprite: NativeRows;
     readonly targetBefore: NativeRows } | null;
@@ -136,11 +142,25 @@ function stationaryIn(command: number, before: NativeRows, after: NativeRows, re
   return { box, sprite: known.sprite, step, ahead };
 }
 
+type PublicSignals = {
+  readonly before: { readonly availableActionIds: readonly number[] };
+  readonly after: { readonly availableActionIds: readonly number[]; readonly frames: readonly NativeRows[] };
+};
+
+function transientOnStillBoard(before: NativeRows, frames: readonly NativeRows[]) {
+  const width = before[0]!.length;
+  for (const [index, frame] of frames.entries()) {
+    if (frame.length !== before.length || frame.some(row => row.length !== width)) continue;
+    const change = measureChangedRegions(before, frame);
+    if (change.totalPixels) return { frame: index + 1, changes: previewChangedRegions(before, frame, change) };
+  }
+}
+
 /** Exact matching is deliberately conservative. Unmatched changes remain visible. */
 export function observeDirectionalReturn(
-  scope: Omit<DirectionalReturn, 'changes' | 'translation' | 'stationary'>,
+  scope: Omit<DirectionalReturn, 'changes' | 'translation' | 'stationary' | 'publicResponse'>,
   before: NativeRows, after: NativeRows, boundary: boolean,
-  previous?: DirectionalReturn,
+  previous?: DirectionalReturn, signals?: PublicSignals,
 ): DirectionalReturn {
   const width = before[0]?.length;
   const comparable = width && before.length === after.length
@@ -151,7 +171,14 @@ export function observeDirectionalReturn(
   const stationary = !translation && axes[scope.command] && previous?.sessionId === scope.sessionId && previous.sequence + 1 === scope.sequence
     && previous.toLevel === scope.fromLevel ? stationaryIn(scope.command, before, after, previous, measured.totalPixels) : null;
   const remaining = translation ? measureChangedRegions(before, after, [translation.from, translation.to]) : measured;
-  return { ...scope, changes: previewChangedRegions(before, after, remaining), translation, stationary };
+  const available = signals?.after.availableActionIds.filter(command => !signals.before.availableActionIds.includes(command)) ?? [];
+  const unavailable = signals?.before.availableActionIds.filter(command => !signals.after.availableActionIds.includes(command)) ?? [];
+  const commandsUnchanged = !!signals && !measured.totalPixels && !available.length && !unavailable.length;
+  const transient = signals && !measured.totalPixels ? transientOnStillBoard(before, signals.after.frames) : undefined;
+  const publicResponse = commandsUnchanged || available.length || unavailable.length || transient
+    ? { available, unavailable, commandsUnchanged, transient } : undefined;
+  return { ...scope, changes: previewChangedRegions(before, after, remaining), translation, stationary,
+    ...(publicResponse ? { publicResponse } : {}) };
 }
 
 export function summarizeDirections(returns: readonly DirectionalReturn[]) {
