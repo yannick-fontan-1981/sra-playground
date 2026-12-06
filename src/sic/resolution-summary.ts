@@ -126,7 +126,6 @@ const checkDescriptions: Readonly<Record<string, string>> = {
   slide_projection_confirmed: 'The resting positions and obstacle state matched the projected slide.',
   piece_positions_and_matching_contacts_confirmed: 'The pieces reached their projected positions and made the expected contacts.',
   observed_joint_displacement: 'Both pieces arrived at their predicted positions.',
-  observe_response_to_available_input: 'SIC sampled this input to learn its effect.',
   gauge_increase_confirmed: 'The measured gauge increased as predicted.',
   predicted_gauge_increase_not_observed: 'The predicted change to the gauge was not observed.',
   input_left_playing_surface_unchanged: 'The playing surface stayed the same after the input.',
@@ -201,14 +200,19 @@ function statedReason(receipt: DirectionalReturn, plan: NativeResolution | null)
   return undefined;
 }
 
-function boardObservation(receipt: DirectionalReturn): string | undefined {
+function boardObservation(receipt: DirectionalReturn, measurement = false): string | undefined {
   const patch = receipt.changes?.totalPixels ? describeMeasuredPatch(receipt.changes) : undefined;
   if (receipt.translation) {
     const { from, to } = receipt.translation;
-    const motion = `A visible shape moved from (${from[0]}, ${from[1]}) to (${to[0]}, ${to[1]}) in board pixels.`;
+    const motion = measurement ? `A visible shape moved from ${boardPixelLocation(from[0], from[1])} to ${boardPixelLocation(to[0], to[1])}.`
+      : `A visible shape moved from (${from[0]}, ${from[1]}) to (${to[0]}, ${to[1]}) in board pixels.`;
     return patch ? `${motion} ${patch}` : motion;
   }
-  if (receipt.stationary) return patch ? `The previously tracked shape stayed in place. ${patch}` : 'The previously tracked shape stayed in place.';
+  if (receipt.stationary) {
+    const [x, y] = receipt.stationary.box;
+    const motion = measurement ? `The tracked shape at ${boardPixelLocation(x, y)} stayed in place.` : 'The previously tracked shape stayed in place.';
+    return patch ? `${motion} ${patch}` : motion;
+  }
   if (patch) return patch;
   if (receipt.publicResponse?.commandsUnchanged) {
     const point = receipt.clickPosition;
@@ -222,7 +226,7 @@ function boardObservation(receipt: DirectionalReturn): string | undefined {
 
 const gameOverObservation = 'The game reported game over after this action.';
 
-function explainResult(receipt: DirectionalReturn, won: boolean): string {
+function explainResult(receipt: DirectionalReturn, won: boolean, measurement: boolean): string {
   const opening = receipt.contactDiscoveries?.findings[0]?.observation;
   const check = receipt.nativeCheck, reason = check?.reason;
   const measured = check?.observed ?? opening ?? recordedExplorationOutcome(reason) ?? (reason ? checkDescriptions[reason] : undefined);
@@ -234,7 +238,8 @@ function explainResult(receipt: DirectionalReturn, won: boolean): string {
   if (measured) return measured;
   if (receipt.restart) return 'The command returned the board to an earlier arrangement.';
   if (reason === 'official_boundary') return 'The game returned a level or state boundary.';
-  return boardObservation(receipt) ?? 'This action has no comparable board return in the summary.';
+  return boardObservation(receipt, measurement || reason === 'observe_response_to_available_input')
+    ?? 'This action has no comparable board return in the summary.';
 }
 
 function describePublicResponse(response: DirectionalReturn['publicResponse']) {
@@ -302,7 +307,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     : transient && transientPatch ? { label: 'Observed animation', beforeLabel: 'Before the tested action',
       afterLabel: `Animation frame ${transient.frame} from the tested action`, before: transientPatch.before, after: transientPatch.after }
       : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
-  const description = pressure?.result ?? explainResult(receipt, won);
+  const description = pressure?.result ?? explainResult(receipt, won, evidence?.mode === 'measurement');
   return { priority: grade, why, contradicted, measured,
     checked: Boolean(check && (check.matched !== null || checkResult
       || check.experimentVerdict === 'supported' || check.experimentVerdict === 'refuted')),
