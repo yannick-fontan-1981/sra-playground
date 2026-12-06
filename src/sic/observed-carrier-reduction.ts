@@ -100,7 +100,7 @@ function describeFollowingJump(local: State, segment: Segment, landing: Reductio
 }
 
 function describeCarrierChoice(choice: Choice, local: State, before: Packed, segment: Segment,
-  jump: PlannedJump | undefined, index: number, vector: ReductionPoint | undefined) {
+  jump: PlannedJump | undefined, index: number, vector: ReductionPoint | undefined, revealGoal: string | undefined) {
   if (choice.stage === 'probe') return {
     mode: 'measurement',
     why: vector ? `The proposed route first needs a move to the ${directionName(vector)}. This input is untested and SIC still needs to match a command to that direction.`
@@ -112,9 +112,6 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, seg
     expected: 'Check whether both the starting square and the landing square come into view.',
   };
   if (choice.stage === 'move') {
-    const end = segment.purpose === 'reveal' ? segment.path.at(-1) : undefined;
-    const revealGoal = end?.[0] === 'jump' ? `The route ends with a jump to ${boardPlace(local, end[2])} to test what comes into view there.`
-      : segment.purpose === 'reveal' ? 'The route moves the platform to test whether more of the board comes into view.' : undefined;
     const preparation = jump ? describeJumpPreparation(local, before, jump, index) : undefined;
     return {
       why: segment.purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
@@ -288,19 +285,40 @@ function carrierScopeForPair(scene: ReductionScene, direction: ReductionPoint) {
   return { ...scene, carriers, ...(carriedPlots ? { carriedPlots } : {}) };
 }
 
-function verifiesReductionPath(scene: ReductionScene, visible: ReadonlySet<string>, path: readonly ReductionOperation[]) {
+function projectReductionPath(scene: ReductionScene, path: readonly ReductionOperation[], visible?: ReadonlySet<string>) {
   let state = reductionState(scene);
   for (const step of path) {
     if (step[0] === 'move') {
       state = reductionMoved(state, step[1], scene.edges, scene.plots, scene.followVacated);
     } else {
-      if (!visible.has(step[1].join(',')) || !visible.has(step[2].join(','))) return false;
+      if (visible && (!visible.has(step[1].join(',')) || !visible.has(step[2].join(',')))) return undefined;
       const jump = [...reductionSuccessors(state, scene)].find(([, option]) => same(option, step));
-      if (!jump) return false;
+      if (!jump) return undefined;
       state = jump[0];
     }
   }
-  return state[0].size === 1;
+  return state;
+}
+
+function describeRevealGoal(local: State, scene: ReductionScene, segment: Segment) {
+  if (segment.purpose !== 'reveal') return undefined;
+  const last = segment.path.at(-1);
+  if (last?.[0] === 'jump') return `The route ends with a jump to ${boardPlace(local, last[2])} to test what comes into view there.`;
+  if (last?.[0] !== 'move') return undefined;
+  const known = scene.known_cells;
+  const end = projectReductionPath(scene, segment.path);
+  if (known && end) {
+    const loadedAtEdge = end[1].filter(([x, y]) => {
+      const cell = [x, y].join(',');
+      return (end[0].has(cell) || end[3]?.has(cell))
+        && REDUCTION_VECTORS.some(([dx, dy]) => !known.has([x + 2 * dx, y + 2 * dy].join(',')));
+    });
+    if (loadedAtEdge.length === 1) {
+      return `The plan brings a platform carrying a piece to ${boardPlace(local, loadedAtEdge[0]!)}. From there SIC can check the nearby unmapped squares.`;
+    }
+    if (loadedAtEdge.length > 1) return `The plan brings ${loadedAtEdge.length} loaded platforms near unmapped squares. SIC will check what comes into view.`;
+  }
+  return `The last rail move goes ${directionName(last[1])}. SIC will check what comes into view after it.`;
 }
 
 function boundaryIngress(scene: ReductionScene, controls: State['controls'], current: Packed): Segment | null {
@@ -466,7 +484,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         : await boundedReductionRouteCooperative(reductionState(focused), focused, budget, bounds, 'join_pair', execution);
       // A scoped search can ignore unrelated carriers. Check its route against the full scene before using it.
       const result = survey || retainedSegment || exploratory && scene.pegs.size === 1 ? null
-        : scoped?.path && view && verifiesReductionPath(scene, reductionVisibleCells(model, view.offset), scoped.path) ? scoped
+        : scoped?.path && view && projectReductionPath(scene, scoped.path, reductionVisibleCells(model, view.offset))?.[0].size === 1 ? scoped
           : await boundedReductionRouteCooperative(initial, scene, budget, bounds, joinPair ? 'join_pair' : false, execution);
       const partial = !retainedSegment && exploratory && (result?.status === 'exhausted' || extended && result?.status === 'resource_bound')
         ? await boundedReductionRouteCooperative(initial, scene, budget, bounds, 'reduce', execution) : null;
@@ -556,6 +574,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
       }
       const actions = directionalSeries.length > 1 ? directionalSeries.map(step => step.command) : [action];
       const jump = nextSupportedJump(scene, segment, choice.stage);
+      const revealGoal = choice.stage === 'move' ? describeRevealGoal(local, scene, segment) : undefined;
       const locus = choice.addressed ? await ObservedInputDomain.makeLocusWitness(observation, rows, [Number(action.data.x), Number(action.data.y)], { reason: label, evidence }) : null;
       if (choice.addressed && !locus) return null;
       const objective = { kind: 'join_visible_population_through_supported_jumps', scope: ref.split(':revision:', 1)[0]!,
@@ -573,7 +592,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         steps: actions.map((item, i) => ({ action: item, ...(locus ? { point_binding: locus } : {}),
           expected_after: directionalSeries[i]?.effect ?? choice.effect,
           resolutionExplanation: describeCarrierChoice(directionalSeries[i] ?? choice, local,
-            directionalSeries[i - 1]?.effect ?? current, segment, jump, i, operation[0] === 'move' ? operation[1] : undefined) })),
+            directionalSeries[i - 1]?.effect ?? current, segment, jump, i, operation[0] === 'move' ? operation[1] : undefined, revealGoal) })),
         sicSituationCard: { strategy, need: 'Bring the separated pieces into one reachable group',
           situation, mode: choice.stage === 'probe' || choice.peerTrial || surveyIngress || segment.purpose === 'reveal' ? 'exploration' : 'solving', evidence, agenda: [],
           carrier: boxFor(model, focusedCarrier, view?.offset), source: choice.source && boxFor(model, choice.source, view?.offset),

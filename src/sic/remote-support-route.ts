@@ -78,7 +78,34 @@ function editBounds(edits: readonly Edit[]): NativeBox {
     [Math.min(l, u), Math.min(t, v), Math.max(r, u), Math.max(b, v)], [x, y, x, y]);
 }
 
-function explainRouteStep(local: State, move: Move, stepsLeft: number, palette: readonly string[], acquisition?: Acquisition) {
+function firstLandingInChangedArea(local: State, path: readonly Move[], step: number) {
+  const control = path[step]?.control;
+  const edits = control == null ? null : local.effects[control];
+  if (!edits?.length) return undefined;
+  for (const next of path.slice(step + 1)) {
+    if (next.control === control) break;
+    if (!next.landing) continue;
+    const box = cell(next.landing, local.scene.pitch);
+    if (edits.some(([x, y]) => inside(box, [x, y, x, y]))) return next.landing;
+  }
+  return undefined;
+}
+
+function explainNextRouteChange(local: State, path: readonly Move[], index: number) {
+  const offset = path.slice(index + 1).findIndex(next => next.control !== null || next.transfer);
+  if (offset < 0) return undefined;
+  const nextIndex = index + offset + 1;
+  const next = path[nextIndex]!;
+  const when = `In ${offset + 1} more ${offset === 0 ? 'command' : 'commands'}`;
+  if (next.transfer && next.landing) return `${when}, the route uses the patterned pad to reach ${position(next.landing)}.`;
+  if (next.control === null) return undefined;
+  const at = position(center(local.scene.controls[next.control]!.box));
+  const landing = firstLandingInChangedArea(local, path, nextIndex);
+  const finish = landing ? ` to change the support near the later landing at ${position(landing)}` : '';
+  return `${when}, the route uses the measured control at ${at}${finish}.`;
+}
+
+function explainRouteStep(local: State, move: Move, path: readonly Move[], index: number, palette: readonly string[], acquisition?: Acquisition) {
   const { actor, target, effects } = local;
   if (!actor) return {
     why: `${publicActionLabels[move.command.action_ref]} has a supported landing next to the pieces at ${local.scene.candidates.map(piece => position(piece.at)).join(' and ')}. Testing that direction can distinguish which piece receives the command.`,
@@ -95,8 +122,10 @@ function explainRouteStep(local: State, move: Move, stepsLeft: number, palette: 
     const selected = local.scene.controls[move.control]!;
     const matchingRegion = local.scene.supports.includes(selected.color);
     const at = position(center(selected.box));
+    const landing = firstLandingInChangedArea(local, path, index);
+    const link = landing ? ` The next landing over part of that changed area is at ${position(landing)}.` : '';
     return edits?.length ? {
-      why: `An earlier click at ${at} changed ${pixelCount(edits.length)} near ${position(origin(editBounds(edits)))}. This route needs that change to continue, and the active piece can wait on its current support.`,
+      why: `An earlier click at ${at} changed ${pixelCount(edits.length)} near ${position(origin(editBounds(edits)))}.${link} The active piece can wait on a support the change leaves in place.`,
       expected: 'Compare the measured passage region before and after the click while the two pieces stay in place.',
     } : {
       why: matchingRegion ? `The ${colorName(selected.color, palette)} control at ${at} matches a passage region. The active piece has a different kind of support, so SIC can test the effect while it waits.`
@@ -106,12 +135,15 @@ function explainRouteStep(local: State, move: Move, stepsLeft: number, palette: 
   }
   const destination = acquisition ? `the marker at ${position(acquisition.at)}`
     : `the other piece at ${position(target!.at)}`;
+  const stepsLeft = Math.max(path.length - index, 1);
   const route = `The current measured route to ${destination} has ${stepsLeft} ${stepsLeft === 1 ? 'action' : 'actions'} left.`;
+  const milestone = explainNextRouteChange(local, path, index);
   const next = position(move.landing!);
   const support = move.floor === null ? 'visible' : colorName(move.floor, palette);
+  const why = acquisition ? `The modeled route to the other piece is still missing, so SIC tries a marker whose color has no matching control yet. The ${support} tile at ${next} is the next step toward it.`
+    : `The ${support} tile at ${next} supports the whole piece on the way to ${destination}.`;
   return {
-    why: acquisition ? `The route goes to a marker whose color has no matching control yet. The ${support} tile at ${next} is the next step toward it. ${route}`
-      : `The ${support} tile at ${next} supports the whole piece on the way to ${destination}. ${route}`,
+    why: [why, milestone ?? route].join(' '),
     expected: acquisition && same(move.landing!, acquisition.at)
       ? `The piece should reach ${position(move.landing!)}. Check whether contact adds a matching control to the panel.`
       : `The piece should move to ${position(move.landing!)} and expose the support beneath its previous position.`,
@@ -813,7 +845,7 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
           const measuredAt = step.control === null ? null : local.effectRefs?.[step.control];
           return { action: step.command, expected_after: step.landing,
             ...(pointBinding ? { point_binding: pointBinding } : step.control !== null && laterControl ? { point_binding: laterControl } : {}),
-            resolutionExplanation: { ...explainRouteStep(local, step, (path?.length ?? 1) - index, observation.palette ?? [], acquisition),
+            resolutionExplanation: { ...explainRouteStep(local, step, path ?? [], index, observation.palette ?? [], acquisition),
               evidence: measuredAt && !evidence.includes(measuredAt) ? [...evidence, measuredAt] : evidence } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

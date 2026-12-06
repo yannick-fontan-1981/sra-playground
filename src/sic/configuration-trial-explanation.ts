@@ -52,13 +52,16 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
   const xs = sites.map(({ site }) => site[0]), ys = sites.map(({ site }) => site[1]);
   const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   if (after.levels_completed > before.levels_completed) {
-    const witness = observedCompletionFrame(completionAnimationOnOldBoard(before, after, first, second, frames), bounds, matches);
-    return witness ? {
+    const oldBoard = completionAnimationOnOldBoard(before, after, first, second, frames);
+    const witness = observedCompletionFrame(oldBoard, bounds, matches);
+    if (witness) return {
       resolutionCompletion: { ...witness, effectOnly: true },
       reviewEvidence: `The animation shows ${expected}. The other tracked sites keep their colors. ${reachedTarget ? 'The planned combination appears' : 'This was a step toward the planned combination'}. The winning condition remains open.`,
-    } : {
-      reviewEvidence: `SIC expected ${expected} with the other tracked colors unchanged. The level advanced before that combination could be verified.`,
     };
+    const visible = oldBoard.filter(frame => frame.length);
+    const unchanged = visible.length > 0 && visible.every(frame => sites.every(site => read(frame, site.site) === site.from));
+    const receipt = unchanged ? ` In ${visible.length === 1 ? 'the one frame' : `all ${visible.length} frames`} from the preceding board, the targeted site stays ${color(addressed.from)} and the other tracked sites keep their colors.` : '';
+    return { reviewEvidence: `SIC expected ${expected} with the other tracked colors unchanged.${receipt} The level advanced before that combination could be verified.` };
   }
   if (before.level_epoch !== after.level_epoch || before.state !== after.state) return undefined;
   const witness = observedCompletionFrame(frames, bounds,

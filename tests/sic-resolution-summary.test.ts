@@ -164,6 +164,8 @@ test('a transition with only the next board keeps the winning effect open', () =
   history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 4, completed: true });
   history.capture({ ...receipt(1, 1, 'official_boundary'), toLevel: 2, frameCount: 1 }, null);
   assert.match(history.within('trial')[0]?.phases[0]?.result ?? '', /returned image shows the next level.*winning condition is still open/);
+  history.recordEffects('trial', [{ level: 1, action: 1, effect: 'The plan predicted a landing on the marked tile.' }]);
+  assert.match(history.within('trial')[0]?.phases[0]?.result ?? '', /only returned image shows the next level.*predicted a landing/);
 });
 
 test('summary keeps separate decisions with the same finding and keeps completed levels after progress advances', () => {

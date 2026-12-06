@@ -11,7 +11,7 @@ import { createPreparedEffects } from '../src/sic/test-prepared-effects.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createSicPivotCargo } from '../src/sic/pivot-cargo.ts';
 import { acceptPreviewCarry, carryPreviewBindings, checkWitnessedPreview, newPreviewLearning,
-  observePreviewBindings, observeWinningPreviewArrival, offerWitnessedPreview, visualLayout } from '../src/sic/witnessed-preview-transfer.ts';
+  observePreviewBindings, observeWinningPreviewArrival, observeWinningPreviewReaction, offerWitnessedPreview, visualLayout } from '../src/sic/witnessed-preview-transfer.ts';
 
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-preview-transfer-public.json.gz', import.meta.url))).toString());
 
@@ -176,6 +176,30 @@ test('a winning preview can show the predicted shape during the old board animat
   const evidence = observeWinningPreviewArrival(offer, current, after, currentRows, nextBoard, [currentRows, arrived, nextBoard]);
   assert.deepEqual(evidence, { frameIndex: 1, bounds: [5, 8, 20, 12] });
   assert.equal(observeWinningPreviewArrival(offer, current, after, currentRows, nextBoard, [currentRows, nextBoard, arrived]), undefined);
+});
+
+test('a winning preview can show a partial reaction while the matching peer stays in place', async () => {
+  const variant = variants[0]!, sample = await acquire(variant, 'partial-winning-preview');
+  const { current, currentRows } = sample;
+  const learning = acceptPreviewCarry(carryPreviewBindings(sample.family.state!().previewLearning, sample.after, current), current);
+  const offer = offerWitnessedPreview(learning, current, visualLayout(current, currentRows), new Set(current.available_action_refs))!;
+  const peer: NativePoint = [27, 22];
+  const initial = raster(variant, variant.current, variant.target, true, peer);
+  const before = await sample.observe(initial, 2, 4);
+  const withPeer = { ...offer, before: before.observation_ref, peers: [[2 * peer[0] + 1, 2 * peer[1] + 1] as NativePoint] };
+  const partial = initial.map(row => [...row]);
+  partial[variant.current[1]]![variant.current[0]] = 0;
+  partial[45]![40] = 2;
+  const nextBoard = initial.map(row => row.map(() => 8));
+  const after = await sample.observe(nextBoard, 3, 5);
+  assert.equal(observeWinningPreviewArrival(withPeer, before, after, initial, nextBoard, [initial, partial, nextBoard]), undefined);
+  assert.deepEqual(observeWinningPreviewReaction(withPeer, before, after, initial, nextBoard, [initial, partial, nextBoard]),
+    { resolutionCompletion: { frameIndex: 1, bounds: [5, 8, 28, 23], effectOnly: true }, pixels: 1, peers: 1, markerPreserved: true });
+  assert.equal(observeWinningPreviewReaction(withPeer, before, after, initial, nextBoard, [initial, nextBoard, partial]), undefined);
+  partial[peer[1]]![peer[0]] = 0;
+  assert.equal(observeWinningPreviewReaction(withPeer, before, after, initial, nextBoard, [initial, partial, nextBoard])?.peers, 0);
+  partial[variant.target[1]]![variant.target[0]] = 0;
+  assert.equal(observeWinningPreviewReaction(withPeer, before, after, initial, nextBoard, [initial, partial, nextBoard]), undefined);
 });
 
 test('an unchanged command refutes duplicate bindings of the same identified interface without erasing another learned role', async () => {

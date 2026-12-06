@@ -67,22 +67,85 @@ function explainChase(current: PursuitState, projected: PursuitState, contactIn:
     : 'Compare the target’s reply and the positions of the stones with the forecast.'}` };
 }
 
-function explainGripStep(previous: GripState, leg: GripLeg, remaining: number) {
-  if (leg.input === 'ACTION5') return previous.held ? {
-    why: 'The planned route leaves this stone on the board to restrict where a target can retreat.',
-    expected: 'Check that the stone stays at the released position when it is no longer carried.',
-  } : {
-    why: 'A stone is within reach. Taking it lets the route reposition an obstacle before approaching the target.',
-    expected: 'Check whether the stone changes appearance to show it is carried.',
+function countVisibleTargets(points: readonly NativePoint[]) {
+  if (!points.length) return 'no moving targets';
+  return `${points.length === 1 ? 'one moving target' : `${points.length} moving targets`} at ${points.map(location).join(' and ')}`;
+}
+
+function nextGripMilestone(legs: readonly GripLeg[], index: number) {
+  for (let i = index + 1; i < legs.length; i++) {
+    const before = legs[i - 1]!.expected, { input, expected } = legs[i]!;
+    const when = `${i - index} more ${i - index === 1 ? 'command' : 'commands'}`;
+    if (input === 'ACTION5') {
+      if (before.held) return `In ${when}, the plan leaves the carried obstacle at ${location(before.held)}.`;
+      if (expected.held) return `In ${when}, the plan picks up the movable obstacle at ${location(expected.held)}.`;
+    }
+    if (expected.peers.length < before.peers.length) {
+      return `In ${when}, the model projects a contact at ${location(expected.actor)} that leaves ${countVisibleTargets(expected.peers)}.`;
+    }
+  }
+  return undefined;
+}
+
+function describeBlockedRetreat(previous: GripState, expected: GripState, terrain: GripTerrain) {
+  const exits = inputs.map(direction => shift(expected.actor, direction, terrain.pitch)).filter(cell => terrain.cells[key(cell)]);
+  const blocked = exits.filter(cell => expected.obstacles.some(obstacle => same(obstacle, cell)) || expected.held && same(expected.held, cell));
+  const occupied = exits.filter(cell => previous.peers.some(peer => same(peer, cell)));
+  return [blocked.length ? `${blocked.length === 1 ? 'A movable obstacle blocks' : 'Movable obstacles block'} ${blocked.map(location).join(' and ')}.` : '',
+    occupied.length ? `${occupied.length === 1 ? 'Another target occupies' : 'Other targets occupy'} ${occupied.map(location).join(' and ')}.` : '',
+    !exits.length ? 'There is no adjacent square in the mapped passage.' : ''].filter(Boolean).join(' ');
+}
+
+function explainGripStep(previous: GripState, legs: readonly GripLeg[], index: number, terrain: GripTerrain, startsRoute: boolean) {
+  const { input, expected } = legs[index]!;
+  const next = nextGripMilestone(legs, index);
+  const route = startsRoute && legs.length > 1
+    ? `This is the shortest route SIC found under the retreat model, with ${legs.length} commands to reach all the targets.` : '';
+  const whyWithNext = (why: string) => [route, why, next].filter(Boolean).join(' ');
+  if (input === 'ACTION5' && previous.held) {
+    const released = previous.held;
+    const later = legs.slice(index + 1);
+    const contact = later.findIndex((leg, offset) => leg.expected.peers.length < legs[index + offset]!.expected.peers.length);
+    const target = later[contact]?.expected.actor;
+    const blocksRetreat = target && dist(released, target) === terrain.pitch
+      && later.slice(0, contact + 1).every(leg => leg.expected.obstacles.some(point => same(point, released)));
+    const purpose = blocksRetreat ? ` The model keeps it there to block a retreat square when the piece reaches ${location(target)}.`
+      : ' The controlled piece can then continue on its own.';
+    return {
+      why: whyWithNext(`The selected route puts the carried obstacle down at ${location(released)}.${purpose}`),
+      expected: `Check that the obstacle remains on ${location(released)} and has its free appearance.`,
+    };
+  }
+  if (input === 'ACTION5' && expected.held) return {
+    why: whyWithNext(`The obstacle at ${location(expected.held)} is within reach. The selected route uses it while moving toward the targets.`),
+    expected: `Check for the change of appearance of the obstacle at ${location(expected.held)} when it becomes carried.`,
   };
-  const reduced = leg.expected.peers.length < previous.peers.length;
+  const landing = location(expected.actor);
+  const contact = expected.peers.length < previous.peers.length;
+  const why = contact ? `The controlled piece can reach ${landing}, where the model predicts the target will have no free square to retreat to.`
+    : expected.held ? `The model finds room for the controlled piece at ${landing} and the carried obstacle at ${location(expected.held)}.`
+      : `The selected route goes through ${landing} while accounting for the targets’ projected positions.`;
   return {
-    why: reduced ? 'At the projected landing, the target runs out of positions it can retreat to.'
-      : previous.held ? 'The next passage has room for both the controlled piece and the stone it is carrying.'
-        : `The planned approach accounts for the target’s retreat and the positions of the stones. The route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.`,
-    expected: `Check for the piece at ${location(leg.expected.actor)}. ${reduced ? 'Count the targets still visible after contact.'
-      : previous.held ? 'Compare the position of the carried stone and the reply of the target.' : 'Compare the positions of the remaining targets.'}`,
+    why: whyWithNext([why, contact && describeBlockedRetreat(previous, expected, terrain)].filter(Boolean).join(' ')),
+    expected: `Check the controlled piece at ${landing}.${expected.held ? ` Check the carried obstacle at ${location(expected.held)}.` : ''} The model predicts ${countVisibleTargets(expected.peers)}.`,
   };
+}
+
+function describeGripReturn(actual: GripState, step: GripLeg, previous: GripState) {
+  const targetCount = countVisibleTargets(actual.peers);
+  if (step.input === 'ACTION5') {
+    if (actual.held) return `The obstacle at ${location(actual.held)} ${previous.held ? 'still had' : 'took on'} the carried appearance.`;
+    const released = previous.held;
+    if (released && actual.obstacles.some(point => same(point, released))) {
+      return `The obstacle stayed at ${location(released)} and took on its free appearance.`;
+    }
+  }
+  const actor = `The controlled piece ${same(actual.actor, previous.actor) ? 'stayed at' : 'reached'} ${location(actual.actor)}.`;
+  const holding = actual.held ? ` The carried obstacle is at ${location(actual.held)}.`
+    : previous.held ? ' No obstacle has the carried appearance in this return.' : '';
+  const other = actual.obstacles.filter(point => !step.expected.obstacles.some(wanted => same(point, wanted)));
+  const differing = other.length ? ` The free obstacles also include an unexpected position at ${location(other[0]!)}.` : '';
+  return `${actor}${holding} The board shows ${targetCount}.${differing}`;
 }
 
 function observeLastContact(current: PursuitState, expected: PursuitState, size: number, frames: readonly NativeRows[],
@@ -369,7 +432,7 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
             return { status: 'proposed', kind: family, actions, grip: { local, observed: observed.state, legs }, needId: need.id,
               binding: { observation_ref: ref, level_epoch: observation.level_epoch },
               steps: actions.map((action, index) => ({ action, expected_after: legs[index]!.expected,
-                resolutionExplanation: explainGripStep(legs[index - 1]?.expected ?? observed.state, legs[index]!, legs.length - index) })),
+                resolutionExplanation: explainGripStep(legs[index - 1]?.expected ?? observed.state, legs, index, terrain, index === 0 && !cached.length) })),
               sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
                 edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
               sicSituationCard: { strategy, need: 'Reach the fleeing sprite using the available space', situation, evidence, agenda: [], mode,
@@ -609,10 +672,12 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
           plan: matched ? legs.slice(index + 1) : [], blocked: !actual,
           refs: [...local.refs.slice(-4), after.observation_ref],
           rejected: matched ? local.rejected : [...local.rejected.slice(-31), gripTrialKey(legs[index - 1]?.expected ?? observed, step.input)] };
-        return { events: [], reviewEvidence: !matched ? 'The return differed from the predicted positions of the pieces or the carried stone.'
-          : step.input === 'ACTION5' ? step.expected.held
-            ? 'The adjacent stone entered the carried state at the measured offset.' : 'The stone returned to its free state at the intended cell.'
-            : 'The moving pieces and any carried stone reached the projected positions.' };
+        if (!actual) {
+          const observed = 'SIC could not identify the positions of the pieces and the carried obstacle in this return. The forecast remains open.';
+          return { events: [], resolutionFinding: { verdict: 'undecided', observed } };
+        }
+        const returned = describeGripReturn(actual.state, step, legs[index - 1]?.expected ?? observed);
+        return { events: [], reviewEvidence: matched ? returned : `${returned} The arrangement differs from the forecast, so SIC checks for a new route.` };
       }
       if (proposal.crowd) {
         const { local, current, move, obstacle } = proposal.crowd;
