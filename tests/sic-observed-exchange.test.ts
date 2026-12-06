@@ -2,10 +2,29 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { NativeCommand } from '../src/logos-engine/v6-native-types.ts';
 import { createGameDispatcher } from '../src/runtime/native-game-dispatcher.ts';
-import { assessExchange, chooseExchange, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeThreat,
+import { assessExchange, chooseExchange, explainBoundExchangeStep, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeThreat,
   planBoundExchange, rememberExchangeVictory, witnessedExchangeStep,
-  type BoundExchange, type ExchangePlan, type ExchangeTransfer, type ObservedExchange } from '../src/sic/observed-exchange.ts';
+  type BoundExchange, type BoundExchangePlan, type ExchangePlan, type ExchangeTransfer, type ObservedExchange } from '../src/sic/observed-exchange.ts';
 import { observeTravel, type ObservedTravel } from '../src/sic/observed-travel-frontier.ts';
+
+test('a partial walking route explains why a weight remains on a linked control', () => {
+  const control = '5,2', exit = '8,5';
+  const plan: BoundExchangePlan = {
+    roles: { grid: { pitch: 3, phase: [0, 0], ink: 1, floor: 0 }, moves: {}, body: '', wall: '',
+      actorInkCount: 0, exitStamp: '', exchangeRef: 'exchange', scoreRef: 'score' },
+    field: { floor: ['5,2', '5,5', '2,5', exit], marks: {}, fixed: {}, exit,
+      doors: { [exit]: { open: 'open', shut: 'shut', controls: [control] } } },
+    pose: { actor: '5,5', pieces: [control] },
+    pressureTarget: control,
+    steps: [{ action: { action_ref: 'ACTION3', data: {} }, after: { actor: '2,5', pieces: [control] } }],
+  };
+  const step = explainBoundExchangeStep(plan, 0, ['exchange']);
+  assert.match(step.why, /weight keeps the linked control at \(5,2\) pressed/);
+  assert.match(step.why, /route to the exit at \(8,5\)/);
+  assert.equal(step.expected, 'Check the controlled piece on the square at (2,5).');
+  const unheld = { ...plan, steps: [{ ...plan.steps[0]!, after: { actor: '2,5', pieces: [] } }] };
+  assert.doesNotMatch(explainBoundExchangeStep(unheld, 0, []).why, /keeps the linked control/);
+});
 
 test('position exchange learns both participants and composes with transport and a reflected route', async () => {
   const game = createGameDispatcher(async () => { throw new Error('Expected a native game'); });
