@@ -23,7 +23,7 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import { configuredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import { observeReceiverApproach } from './shared-receiver-evidence.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -264,7 +264,7 @@ type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMar
   panel?: Pick<VisibleCommandPanel, 'area' | 'panel'>; panelTest?: string; panelContinuation?: true;
   panelApproach?: PanelApproach; panelComparison?: PanelMarkerTrial; panelContact?: PanelContactApproach;
   revealedControl?: RevealedControl; retestedControl?: AnimatedPanelControl; terrainStep?: PanelTerrainStep;
-  mechanismMove?: { motion: PanelMechanismMotion; trial: string };
+  mechanismMove?: { motion: PanelMechanismMotion; trial: string; toolFrom: NativeBox; toolTo: NativeBox };
   transportMove?: { tool: string; expected?: string }; accessGoal?: PanelAccessGoal;
   bridgeTarget?: { tool: string; target: PanelBridgeTarget } };
 export type PanelFrontier = Pick<State, 'transitions' | 'options'>;
@@ -287,6 +287,19 @@ function panelPosition([left, top, right, bottom]: NativeBox) {
 
 function shiftedPanelBox([left, top, right, bottom]: NativeBox, [x, y]: NativePoint): NativeBox {
   return [left + x, top + y, right + x, bottom + y];
+}
+
+function checkPanelToolMove(proposal: Proposal, before: NativeRows, after: NativeRows): NativeRecordResult['resolutionFinding'] {
+  const { mechanismMove, panel } = proposal;
+  if (!mechanismMove || !panel) return undefined;
+  const { toolFrom, toolTo } = mechanismMove;
+  const delta = panelToolTranslation(before, after, panel.area, toolFrom);
+  if (!delta) return undefined;
+  const arrived = shiftedPanelBox(toolFrom, delta);
+  return {
+    verdict: sameBox(toolTo, arrived) ? 'supported' : 'refuted',
+    observed: `The tool moved from ${panelPosition(toolFrom)} to ${panelPosition(arrived)}.`,
+  };
 }
 
 function observeWinningPanelWalk(proposal: Proposal, walker: PanelWalker, index: number, before: NativeObservation,
@@ -1194,7 +1207,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const revealedControl = revealKey && panelKeys.includes(revealKey) && !attempted.has(revealKey) ? reveal : undefined;
       const alignment = !opening && !transport && !revealedControl && !comparison && panel ? alignPanelMechanism(local, panel, rows, nonPoint, attempted, budget) : undefined;
       const mechanism = alignment ?? transport;
-      const mechanismMove = alignment && !alignment.route ? { motion: alignment.motion, trial: alignment.trial } : undefined;
+      const mechanismMove = alignment && !alignment.route && alignment.motion.delta
+        ? { motion: alignment.motion, trial: alignment.trial, toolFrom: alignment.mechanism.region,
+          toolTo: shiftedPanelBox(alignment.mechanism.region, alignment.motion.delta) } : undefined;
       const transportMove = transport && !transport.route ? { tool: transport.motion.tool,
         ...((transport.bridge?.first.to ?? transport.first?.destination)
           ? { expected: (transport.bridge?.first.to ?? transport.first?.destination)! } : {}) } : undefined;
@@ -1551,9 +1566,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: transport.bridge ? 'The attached support is positioned for another step toward the crossing. The tool and support previously moved together under this control.'
           : 'The visible control can act on the tool from this footing. Test whether the tool still carries its attached support from the current position.',
         expected: 'Compare the tool and support positions. Check whether they move together and remain attached.',
-      } : alignment?.mechanism.dock && mechanismMove?.motion.delta ? {
+      } : alignment?.mechanism.dock && mechanismMove ? {
         why: `Earlier use measured a movement of the tool from this footing. The same movement would bring it closer to the visible support at ${panelPosition(alignment.mechanism.dock)}.`,
-        expected: `Check whether the tool reaches ${panelPosition(shiftedPanelBox(alignment.mechanism.region, mechanismMove.motion.delta))}.`,
+        expected: `Check whether the tool reaches ${panelPosition(mechanismMove.toolTo)}.`,
       } : revealedControl ? {
         why: retestedControl ? 'The animated part changed its visible position or appearance. Retest the same control in the updated arrangement.'
           : `Contact at ${panelPosition(revealedControl.contact)} revealed a new command on the panel. Test it to identify which part of the board it affects.`,
@@ -2012,10 +2027,6 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           : actor ? ' The piece’s position remains unresolved.' : '';
         const elsewhere = terrain && !changed && changedWithin(rows, afterRows, area) ? ' The playing surface changed elsewhere.' : '';
         observed = `${region} ${changed ? 'changed' : 'kept its appearance'}.${movement}${elsewhere}`;
-      } else if (proposal.mechanismMove && proposal.panel && before.level_epoch === after.level_epoch && before.state === after.state) {
-        const tool = state.animatedPanelControls?.[proposal.mechanismMove.motion.tool]?.region;
-        const delta = tool && panelToolTranslation(rows, afterRows, proposal.panel.area, tool);
-        if (tool && delta) observed = `The tool moved from ${panelPosition(tool)} to ${panelPosition(shiftedPanelBox(tool, delta))}.`;
       }
       return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
         : expected ? (matched ? 'collection_edit_confirmed' : 'collection_edit_contradicted')
@@ -2496,7 +2507,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }
       if (!completion) reviewEvidence ??= (proposal.repeatedProbe ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined)
         ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
-      return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}), ...accessAnimation };
+      const resolutionFinding = !completion ? checkPanelToolMove(proposal, rows, afterRows) : undefined;
+      return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
+        ...(resolutionFinding ? { resolutionFinding } : {}), ...accessAnimation };
     },
     requestedStopReason(observation) {
       if (state.fieldLoss?.ref === observation.observation_ref) {

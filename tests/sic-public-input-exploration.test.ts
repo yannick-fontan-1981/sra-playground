@@ -262,6 +262,48 @@ test('a terrain control retest describes its prior region and the measured retur
   assert.match(verdict.observed ?? '', /area around board position.*changed.*piece stayed/);
 });
 
+test('a moved tool receives a forecast verdict while an unresolved return remains open', async () => {
+  const board = (toolOffset: number) => Array.from({ length: 18 }, (_, y) => Array.from({ length: 32 }, (_, x) => {
+    if (x < 16) {
+      if (x >= 4 && x <= 5 && y >= 4 && y <= 5) return 14;
+      const u = x - 10 - toolOffset;
+      return y === 11 && (u === 0 || u === 1) || y === 12 && u === 0 ? 8 : 1;
+    }
+    return y >= 6 && y <= 8 && [20, 23, 26, 29].some(start => x === start || x === start + 1) ? 7 : 2;
+  }));
+  const inputs = [1, 2, 3, 4].map(id => ({ action_ref: `ACTION${id}`, data: {} }));
+  const refs = [...inputs.map(input => input.action_ref), 'ACTION6'];
+  const observe = (rows: NativeRows, step: number) => measureNativeObservation({
+    frame_rows: rows, frame_hash: String(step), level: 1, levels_completed: 0,
+    available_action_refs: refs, state: 'NOT_FINISHED',
+  }, step);
+  const rows = board(0), before = await observe(rows, 1), panel = visibleCommandPanel(rows);
+  assert.ok(panel);
+  const button = panel.buttons[0]!, [x, y] = componentCenterPoint(button);
+  const command = { action_ref: 'ACTION6', data: { x, y } };
+  const footing = { command, box: button.bbox, ink: button.color, contact: [4, 4, 5, 5],
+    before: 'earlier', observation: before.observation_ref };
+  const testedTool = `${observedCommandKey(command)}:8,8/8,1`;
+  for (const [offset, expected] of [[-2, 'supported'], [-3, 'refuted'], [0, undefined]] as const) {
+    const family = createSicPublicInputExploration();
+    await family.attachPrograms!(new NativeKnowledgeStore('tool-translation-verdict', 'current'));
+    family.restore({ ...family.state(), epoch: before.level_epoch,
+      panelWalker: { ink: 14, floor: 1, controls: {} },
+      animatedPanelControls: { tool: { control: footing, region: [10, 11, 11, 12], dock: [4, 11, 5, 12],
+        frames: [1], tested: [testedTool], evidence: 'earlier_tool_activity' } },
+      panelMechanismMotions: [{ footing, delta: [-2, 0], tool: 'tool', evidence: 'earlier_measured_translation' }],
+    });
+    const proposal = await family.propose(before, rows, inputs, 12);
+    assert.ok(proposal?.mechanismMove, JSON.stringify({ actions: proposal?.actions, reason: proposal?.question }));
+    assert.deepEqual(proposal.actions, [command]);
+    const returned = board(offset), after = await observe(returned, 2);
+    const checked = await family.after(proposal, 0, before, after, rows, returned);
+    assert.equal(checked.matched, null);
+    const recorded = await family.record(before, after, command, rows, returned, proposal, 0, [returned]);
+    assert.equal(recorded.resolutionFinding?.verdict, expected);
+  }
+});
+
 test('a panel comparison projects a guarded route using measured commands and an untested matching marker', () => {
   const board = (ax: number, ay: number, mark = true) => Array.from({ length: 14 }, (_, y) =>
     Array.from({ length: 14 }, (_, x) => {
