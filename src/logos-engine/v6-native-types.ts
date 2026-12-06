@@ -111,6 +111,8 @@ export interface NativeCompletionWitness {
   /** This frame matches the settled board after the game is won on the same level. */
   readonly settled?: true;
   readonly bounds: NativeBox;
+  /** Label the compared regions in an arrangement observed at submission. */
+  readonly focus?: readonly { readonly label: string; readonly box: NativeBox }[];
 }
 
 export interface NativeAnimationWitness {

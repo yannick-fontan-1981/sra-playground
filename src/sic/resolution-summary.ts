@@ -39,7 +39,8 @@ export interface ResolutionStep {
   readonly publicResponse?: true;
   readonly result: string;
   readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null;
-    readonly beforeLabel?: string; readonly afterLabel?: string; readonly caption?: string };
+    readonly beforeLabel?: string; readonly afterLabel?: string; readonly caption?: string;
+    readonly focus?: ResolutionEvidence['boardFocus'] };
 }
 
 export interface ResolutionLevel {

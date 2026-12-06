@@ -42,12 +42,17 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
   before: NativeRows, frames: readonly NativeRows[]) {
   if (witness.frameIndex === null) {
     if (!coversRegion(before, witness.bounds)) return undefined;
+    const [left, top, right, bottom] = witness.bounds;
+    const focus = witness.focus?.flatMap(({ label, box: [l, t, r, b] }) =>
+      l >= left && t >= top && r <= right && b <= bottom && l <= r && t <= b
+        ? [{ label, box: [l - left, t - top, r - left, b - top] as NativeBox }] : []);
     return {
       label: 'Submitted arrangement',
       ...(witness.effectOnly ? { caption: 'Visible arrangement at submission' } : {}),
       beforeLabel: 'Board at submission',
       before: cropReturn(before, witness.bounds, 1),
       after: null,
+      ...(focus?.length ? { focus } : {}),
     };
   }
   const { frameIndex, beforeFrameIndex } = witness;
