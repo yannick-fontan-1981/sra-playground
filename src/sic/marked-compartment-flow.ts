@@ -307,11 +307,11 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         && (!batching || chamber.contents.some(([ink]) => ink !== scene.normal));
       const rank = (chamber: Chamber) => 4 * Number(isOutlet(chamber)) + 3 * Number(startsBatch(chamber))
         + 2 * Number(sourceAt(chamber) >= 0) + Number(available(chamber));
-      const marked = scene.marked.filter(chamber => !attempted.includes(attemptFor(chamber)) && !batching?.used.includes(sourceAt(chamber)))
+      const ordered = scene.marked.filter(chamber => !attempted.includes(attemptFor(chamber)) && !batching?.used.includes(sourceAt(chamber)))
         .sort((a, b) => rank(b) - rank(a) || (downstream ? downstream(b) - downstream(a) : 0)
-          || a.box[0] - b.box[0] || a.box[1] - b.box[1])
-        // An unavailable outlet control does not invalidate the other ready inputs.
-        .find(chamber => outletControl(scene, memory, chamber, rows) !== null);
+          || a.box[0] - b.box[0] || a.box[1] - b.box[1]);
+      // An unavailable outlet control does not invalidate the other ready inputs.
+      const marked = ordered.find(chamber => outletControl(scene, memory, chamber, rows) !== null);
       // A running process may temporarily cover its own highlighted outline.
       const pending = batching?.pending, wait = !marked && pending && pending.waits < 2;
       const choice = marked ?? (wait ? pending.chamber : null);
@@ -330,15 +330,34 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       const action: NativeCommand = wait ? { action_ref: 'ACTION5', data: {} } : { action_ref: 'ACTION6', data: { x, y } };
       const actions = [action];
       const outlet = isOutlet(choice);
-      const why = wait ? 'A previously started process is still being tracked. Give it a turn and check whether its compartment changes.'
+      const chamberAt = (chamber: Chamber) => `the chamber at row ${chamber.box[1] + 1}, column ${chamber.box[0] + 1}`;
+      let why = wait ? `SIC is waiting for the process in ${chamberAt(choice)} to finish. Give it another turn to check whether the contents or marking change.`
         : outlet ? 'This marked chamber contains material and the same outlet produced official progress on an earlier board.'
           : startsBatch(choice) ? 'The marked chamber can start the next batch. Its position and contents match the preparation for the downstream outlet.'
             : sourceAt(choice) >= 0 ? 'This marked source is part of the current batch and its input is still available to try.'
-              : available(choice) ? `The chamber is marked and contains ${choice.filled} visible material pixels, so its input is ready to test.`
+              : available(choice) ? `The marked chamber contains ${choice.filled} occupied pixels. Its input can test what happens to that material.`
                 : 'The marked chamber is an available control for advancing the process, with its material effect still to be checked.';
+      const alternative = marked && ordered.slice(ordered.indexOf(marked) + 1)
+        .find(chamber => outletControl(scene, memory, chamber, rows) !== null);
+      const priorities = [
+        { matches: isOutlet, reason: 'The selected outlet produced progress on an earlier board.' },
+        { matches: startsBatch, reason: 'The selected control can start the batch that supplies the outlet.' },
+        { matches: (chamber: Chamber) => sourceAt(chamber) >= 0, reason: 'The selected input is already part of the current batch.' },
+        { matches: available, reason: 'The selected chamber has material available to process this turn.' },
+      ];
+      let alternatives;
+      if (alternative) {
+        const comparison = rank(choice) > rank(alternative)
+          ? priorities.find(({ matches }) => matches(choice) && !matches(alternative))!.reason
+          : downstream && downstream(choice) > downstream(alternative)
+            ? 'The chambers have equal priority, so SIC tries the one farther along the route toward the outlet first.'
+            : 'The chambers have equal priority and the board order puts the selected chamber first.';
+        why += ` SIC also considered ${chamberAt(alternative)}. ${comparison}`;
+        alternatives = [{ id: `Use ${chamberAt(alternative)}`, applicability: 'applicable', result: 'lower_priority', reason: comparison }];
+      }
       const expected = outlet ? 'The outlet should release its visible contents. Check whether the return also advances the level.'
-        : concurrent ? 'Check the selected input and the downstream compartment during the same turn.'
-          : 'Compare the compartment and its immediate surroundings after the turn.';
+        : concurrent ? `Check how ${chamberAt(choice)} responds and whether the contents of ${chamberAt(concurrent)} farther along the route change in the same turn.`
+          : `Compare the material and marking of ${chamberAt(choice)} before and after this command, and look for a response in the neighboring chambers.`;
       const review = { box: choice.box, filled: choice.filled, mark: scene.mark, normal: scene.normal, background: scene.background,
         chambers: memory.chambers, ...(outlet ? { outlet: selected.release ?? { box: choice.box,
           pigments: choice.contents.map(([pigment]) => pigment), empty: [scene.background, scene.normal, scene.mark] } } : {}) };
@@ -357,7 +376,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         ...(concurrent ? { concurrentRegion: concurrent.box } : {}),
         attempt: wait ? `wait:${pending.waits}:${attemptFor(choice)}` : attemptFor(choice), needId: need.id,
         steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
-          resolutionExplanation: { why, expected, evidence } }],
+          resolutionExplanation: { why, expected, evidence, ...(alternatives ? { alternatives } : {}) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Advance material toward the outlet that led to progress',
           situation, mode: strategy === 'deliver_from_confirmed_outlet' ? 'solving' : 'assimilation',
