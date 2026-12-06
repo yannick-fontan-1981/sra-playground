@@ -38,7 +38,7 @@ export function measurePressureStop(rows: NativeRows, state: PressureState, ink:
 }
 
 export function planPressureWithStop(field: PressureField, start: Pose, controls: PressureState['controls'],
-  commands: readonly string[], limit: number, interrupted: () => boolean): MovableStopStep[] {
+  commands: readonly string[], limit: number, interrupted: () => boolean, openings?: MovableStopStep[]): MovableStopStep[] {
   const span = field.terrain.length, maximumStates = 300_000;
   const identity = ({ positions: [a, b], cell, selected }: Pose) => ((a * span + b) * span + cell) * 2 + Number(selected);
   type Node = { pose: Pose; parent: number; depth: number; step?: MovableStopStep };
@@ -59,6 +59,7 @@ export function planPressureWithStop(field: PressureField, start: Pose, controls
       if (seen.has(key) || queue.length >= maximumStates) return;
       seen.add(key);
       queue.push({ pose: step.pose, parent: i, depth: depth + 1, step });
+      if (i === 0) openings?.push(step);
     };
     for (const [index, command] of commands.entries()) {
       const action = { action_ref: command, data: {} };
