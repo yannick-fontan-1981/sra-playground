@@ -58,17 +58,17 @@ const location = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 
 function explainChase(current: PursuitState, move: PursuitMove, verified: boolean) {
   const { expected: projected, contactAt, contactIn } = move;
-  const movedStone = current.obstacles.find(obstacle => same(obstacle, projected.actor));
-  const stoneLanding = movedStone && projected.obstacles.find(obstacle => !current.obstacles.some(site => same(obstacle, site)));
+  const movedObstacle = current.obstacles.find(obstacle => same(obstacle, projected.actor));
+  const obstacleLanding = movedObstacle && projected.obstacles.find(obstacle => !current.obstacles.some(site => same(obstacle, site)));
   const reduced = projected.peers.length < current.peers.length;
   const timing = contactIn === 1 ? 'one move' : `${contactIn} moves`;
   const locationText = contactAt ? ` at ${location(contactAt)}` : '';
   const route = `The shortest route found under the ${verified ? 'measured retreat pattern' : 'current retreat hypothesis'} reaches a projected contact${locationText} in ${timing}.`;
   const why = reduced ? `The controlled piece can reach a tracked target’s tile at ${location(projected.actor)} on this move. This tests the effect of contact.`
-    : movedStone && stoneLanding ? `The model shifts the stone out of ${location(movedStone)}, leaving room for the controlled piece. ${route}`
+    : movedObstacle && obstacleLanding ? `The model shifts the obstacle out of ${location(movedObstacle)}, leaving room for the controlled piece. ${route}`
       : route;
-  const stone = stoneLanding ? ` The stone should reach ${location(stoneLanding)}.` : '';
-  return { why, expected: `Check for the controlled piece at ${location(projected.actor)}. The model expects ${countVisibleTargets(projected.peers)}.${stone}` };
+  const obstacle = obstacleLanding ? ` The obstacle should reach ${location(obstacleLanding)}.` : '';
+  return { why, expected: `Check for the controlled piece at ${location(projected.actor)}. The model expects ${countVisibleTargets(projected.peers)}.${obstacle}` };
 }
 
 function countVisibleTargets(points: readonly NativePoint[]) {
