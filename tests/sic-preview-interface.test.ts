@@ -10,7 +10,7 @@ import { evidencedPlanGroup, transferredPreviewGroup } from '../src/sic/experime
 import { createPreparedEffects } from '../src/sic/test-prepared-effects.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createSicPivotCargo } from '../src/sic/pivot-cargo.ts';
-import { acceptPreviewCarry, carryPreviewBindings, checkWitnessedPreview, newPreviewLearning,
+import { acceptPreviewCarry, carryPreviewBindings, checkWitnessedPreview, compareUnobservedPreview, newPreviewLearning,
   observePreviewBindings, observeWinningPreviewArrival, observeWinningPreviewReaction, offerWitnessedPreview, visualLayout } from '../src/sic/witnessed-preview-transfer.ts';
 
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-preview-transfer-public.json.gz', import.meta.url))).toString());
@@ -200,6 +200,23 @@ test('a winning preview can show a partial reaction while the matching peer stay
   assert.equal(observeWinningPreviewReaction(withPeer, before, after, initial, nextBoard, [initial, partial, nextBoard])?.peers, 0);
   partial[variant.target[1]]![variant.target[0]] = 0;
   assert.equal(observeWinningPreviewReaction(withPeer, before, after, initial, nextBoard, [initial, partial, nextBoard]), undefined);
+});
+
+test('an unresolved preview presents the changed silhouette and the indicated site without claiming an arrival', async () => {
+  const v = variants[0]!, sample = await acquire(v, 'unresolved-preview-comparison');
+  const { current, currentRows } = sample;
+  const learning = acceptPreviewCarry(carryPreviewBindings(sample.family.state!().previewLearning, sample.after, current), current);
+  const offer = offerWitnessedPreview(learning, current, visualLayout(current, currentRows), new Set(current.available_action_refs));
+  assert.ok(offer);
+  const partial = currentRows.map(row => [...row]);
+  partial[v.current[1]]![v.current[0]] = 0;
+  const comparison = compareUnobservedPreview(offer, current, partial, [currentRows, partial]);
+  assert.ok(comparison);
+  assert.match(comparison.observed, /^1 of the \d+ pixels in the piece’s starting silhouette differ/);
+  assert.match(comparison.observed, /original marker pixels are still visible/);
+  assert.equal(comparison.resolutionAnimation?.frameIndex, 1);
+  assert.deepEqual(comparison.resolutionAnimation?.focus?.map(region => region.label),
+    ['Starting position of the tracked piece', 'Indicated arrival position']);
 });
 
 test('an unchanged command refutes duplicate bindings of the same identified interface without erasing another learned role', async () => {

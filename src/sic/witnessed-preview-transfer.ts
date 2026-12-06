@@ -1,9 +1,9 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
-import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { same, diff, type XY } from './access-terrain.ts';
 import { poseRole } from './occupancy-programs.ts';
-import { observedPatternArrival } from './completion-evidence.ts';
+import { observedPatternArrival, observedTrackedRegions } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 
 import {
@@ -531,6 +531,32 @@ function previewBodies(x: ReadOffer, before: NativeObservation) {
   return { origin: origins[0]!, peers };
 }
 
+function previewMarker(x: ReadOffer, before: NativeObservation) {
+  const markers = before.entities.filter(entity => poseRole(entity) === x.indicator && same(entityCenter(entity), x.indicated));
+  return markers.length === 1 ? markers[0] : undefined;
+}
+
+export function compareUnobservedPreview(x: ReadOffer, before: NativeObservation, returned: NativeRows, frames: readonly NativeRows[]) {
+  const tracked = previewBodies(x, before), marker = previewMarker(x, before);
+  if (!tracked || returned[tracked.origin.bbox[3]]?.[tracked.origin.bbox[2]] === undefined) return undefined;
+  const { origin, peers } = tracked, [left, top] = origin.bbox;
+  const preserved = peers.filter(peer => visibleAtRecordedPosition(returned, peer));
+  const changed = origin.mask.filter(([dx, dy]) => returned[top + dy]?.[left + dx] !== origin.palette_value).length;
+  const focus: NativeBoardFocus[] = [{ label: 'Starting position of the tracked piece', box: origin.bbox }];
+  if (marker) focus.push({ label: 'Indicated arrival position', box: marker.bbox });
+  if (preserved[0]) focus.push({ label: 'Matching shape still visible at its earlier position', box: preserved[0].bbox });
+  const originEvidence = changed
+    ? `${changed} of the ${origin.mask.length} pixels in the piece’s starting silhouette differ in the settled return.`
+    : 'The original pixels of the tracked piece are still visible at its starting position.';
+  const markerEvidence = marker && (visibleAtRecordedPosition(returned, marker)
+    ? 'The original marker pixels are still visible at the indicated position.'
+    : 'The marker’s appearance also changed at the indicated position.');
+  const peerEvidence = preserved.length === 1 ? 'One matching shape is still visible at its earlier position.'
+    : preserved.length > 1 ? `${preserved.length} matching shapes are still visible at their earlier positions.` : '';
+  return { observed: [originEvidence, markerEvidence, peerEvidence].filter(Boolean).join(' '),
+    resolutionAnimation: observedTrackedRegions(frames, returned, focus) };
+}
+
 export function observeWinningPreviewArrival(x: ReadOffer, before: NativeObservation, after: NativeObservation,
   rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[]) {
   const tracked = previewBodies(x, before);
@@ -554,8 +580,7 @@ export function observeWinningPreviewReaction(x: ReadOffer, before: NativeObserv
   const tracked = previewBodies(x, before);
   if (!tracked) return undefined;
   const { origin, peers } = tracked;
-  const markers = before.entities.filter(entity => poseRole(entity) === x.indicator && same(entityCenter(entity), x.indicated));
-  const marker = markers.length === 1 ? markers[0]! : undefined;
+  const marker = previewMarker(x, before);
   if (!peers.length && !marker) return undefined;
   const [left, top] = origin.bbox;
   const ink = origin.palette_value;

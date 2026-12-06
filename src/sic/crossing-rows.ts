@@ -7,7 +7,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
-import { observedCommandLabel } from './public-command-label.ts';
+import { boardPixelLocation, observedCommandLabel } from './public-command-label.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
 
 export const crossingRowsId = 'sic_crossing_rows';
@@ -126,18 +126,40 @@ function matchingSquares(layout: CrossedPrefixLayout, rows: NativeRows) {
   return matches;
 }
 
+function explainSwatch(local: State, controller: CrossedPrefixController) {
+  const pattern = local.pattern;
+  const original = local.layout.controllers.find(item => item.key === controller.key);
+  if (!pattern || !original) return;
+  const chosen = pattern.choices[controller.key]!;
+  const supplied = Array.from({ length: controller.length }, (_, i) => crossedPrefixCell(controller, i)).filter(([x, y]) =>
+    pattern.pairs[y]?.[x]?.owner === controller.axis);
+  const first = supplied[0];
+  const why = first
+    ? `The prepared crossings keep this swatch’s color at ${squareName(first)}${supplied.length > 1 ? ` and ${supplied.length - 1} more ${supplied.length === 2 ? 'square' : 'squares'}` : ''}. That color matches the reference there.`
+    : `The prepared crossings let the other lines supply the reference colors where they meet ${laneName(controller)}.`;
+  const alternatives = [original, ...original.alternatives].filter(swatch => !equal(swatch.point, chosen.point)).map((swatch): AgendaEntry => {
+    const changesReference = swatch.color !== chosen.color && !!first;
+    return { id: `Select the swatch at ${boardPixelLocation(...swatch.point)}`, applicability: 'applicable',
+      result: changesReference ? 'no_plan' : 'lower_priority',
+      reason: changesReference
+        ? `With the prepared command pair at ${squareName(first)}, this swatch would leave a different color from the reference.`
+        : 'This swatch would preserve the reference colors with the prepared command pairs. The plan already uses the selected swatch.' };
+  });
+  return { why, alternatives };
+}
+
 function explainCrossingChoice(local: State, choice: Choice, measured: boolean, experiment: CrossingExperiment | undefined,
-  evidence: string[], otherInputs: readonly AgendaEntry[] = []) {
+  evidence: string[], otherInputs: readonly AgendaEntry[] = [], chosenPair?: CrossingPair) {
   const { controller, interaction, cell } = choice, lane = laneName(controller), square = squareName(cell);
   const rows = controller.axis === 0 ? 'row' : 'column';
   if (choice.selecting) {
+    const swatch = explainSwatch(local, controller);
     const subject = controller.axis === 0 ? `Row ${controller.lane + 1}` : `Column ${controller.lane + 1}`;
     const why = experiment ? `${subject} and ${laneName(experiment.peer)} would bring different colors to the crossing at ${squareName(experiment.cell)}. ${experiment.peerReady
       ? `The color from ${laneName(experiment.peer)} is already there. Select ${lane} to bring in its color and check which color stays.`
       : `SIC advances ${lane} first to put one color in place for the crossing.`}`
-      : local.pattern ? `The measured crossing rules select this swatch for ${lane}. Its color is needed in the projected pattern.`
-        : `The next unfinished line is ${lane}. Select it because its next square at ${square} still needs a contribution.`;
-    const alternatives: AgendaEntry[] = [];
+      : swatch?.why ?? `The next unfinished line is ${lane}. Select it because its next square at ${square} still needs a contribution.`;
+    const alternatives: AgendaEntry[] = swatch && !experiment ? [...swatch.alternatives] : [];
     if (experiment && !experiment.peerReady) alternatives.push({ id: `Select ${laneName(experiment.peer)} first`,
       applicability: 'applicable', result: 'lower_priority', reason: 'Both lines can reach the test square. SIC starts with the row and then introduces the column color.' });
     if (experiment?.other) {
@@ -160,12 +182,33 @@ function explainCrossingChoice(local: State, choice: Choice, measured: boolean, 
     const why = known ? `This command pair was measured at a crossing before. Using it here is projected to keep the color from ${expectedLane}, which matches the reference at ${square}.`
       : `The two lines contribute different colors at ${square}. ${measured ? 'This input has advanced the line before. ' : ''}The crossing can show whether it keeps the reference color from ${expectedLane}.`;
     return { purpose: known ? 'Preserve the reference color at the crossing' : 'Test which color stays at the crossing',
-      why, expected: `Check that ${lane} reaches the crossing at ${square}. If it reaches the square, compare the color there with its reference.`, evidence, ...alternatives };
+      why, expected: `Check that ${lane} reaches the crossing at ${square}. If it reaches the square, compare the color there with its reference.`,
+      ...(chosenPair ? { primaryEvidence: chosenPair.proof } : {}), evidence, ...alternatives };
   }
   const expected = `Look for the color of ${lane} in the next square at ${square}.`;
   const why = measured ? `This command has advanced a ${rows} before. SIC uses it because the next square of ${lane} is ready to receive its color.`
     : `This input still needs a measured effect on ${lane}. The next square at ${square} provides a visible check of advancement.`;
-  return { purpose: measured ? `Extend ${lane} by one square` : `Measure an advance of ${lane}`, why, expected, evidence, ...alternatives };
+  return { purpose: measured ? `Extend ${lane} by one square` : `Measure an advance of ${lane}`, why, expected,
+    ...(chosenPair ? { primaryEvidence: chosenPair.proof } : {}), evidence, ...alternatives };
+}
+
+function compareCrossingCommands(pairs: readonly CrossingPair[], controller: CrossedPrefixController, peer: CrossedPrefixController,
+  cell: NativePoint, desired: number, planned: CrossingPair, available: readonly string[]): AgendaEntry[] {
+  const companion = planned.commands[peer.axis];
+  return available.filter(ref => ref !== planned.commands[controller.axis]).map(ref => {
+    const measured = pairs.filter(pair => pair.commands[controller.axis] === ref && pair.commands[peer.axis] === companion);
+    const evidence = measured.map(pair => pair.proof);
+    const matching = measured.filter(pair => (pair.owner === controller.axis ? controller.color : peer.color) === desired);
+    const wrong = measured.length > 0 && !matching.length;
+    const partner = `${laneName(peer)} uses ${observedCommandLabel(companion) ?? companion}`;
+    const reason = wrong
+      ? `When ${partner}, this pair has kept a color different from the reference at ${squareName(cell)}.`
+      : !measured.length ? `SIC has yet to measure this pair when ${partner}. The prepared pattern uses a pair with a known color outcome.`
+        : matching.length === measured.length ? `When ${partner}, this pair has also kept the reference color. The prepared pattern uses the selected pair.`
+          : `When ${partner}, earlier tests of this pair kept different colors. The prepared pattern uses the selected pair.`;
+    return { id: observedCommandLabel(ref) ?? ref, applicability: measured.length ? 'applicable' : 'undetermined',
+      result: wrong ? 'no_plan' : 'lower_priority', reason, evidence };
+  });
 }
 
 function describeCrossingReturn(local: State, choice: Choice, first: NativeRows, second: NativeRows,
@@ -338,7 +381,8 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
       if (!action || tested(action)) return null;
       const measured = !selecting && learned.includes(action.action_ref)
         && (!!composed || (local.transferred ? preferred.includes(action.action_ref) : !crossing || local.crossed));
-      const otherInputs = selecting ? [] : candidates.filter(input => input !== plain).map((input): AgendaEntry => {
+      const otherInputs = selecting ? [] : composed ? compareCrossingCommands(local.pairs ?? [], controller, peer, cell, expected, composed, available)
+        : candidates.filter(input => input !== plain).map((input): AgendaEntry => {
         const tried = tested(input);
         return { id: observedCommandLabel(input.action_ref) ?? input.action_ref,
           applicability: tried ? 'inapplicable' : 'applicable', result: tried ? 'skipped' : 'lower_priority',
@@ -396,7 +440,8 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
         needId: need.id,
         steps: actions.map((action, index) => ({ action, expected_after: route ? route[index]!.cell : null,
           ...(binding ? { point_binding: binding } : {}),
-          resolutionExplanation: explainCrossingChoice(local, prefix[index]!, measured, crossingExperiment, evidence, index === 0 ? otherInputs : []) })),
+          resolutionExplanation: explainCrossingChoice(local, prefix[index]!, measured, crossingExperiment, evidence,
+            index === 0 ? otherInputs : [], index === 0 ? selectedPair : undefined) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

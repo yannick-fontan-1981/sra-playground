@@ -1,8 +1,13 @@
 export type LineCell = readonly [row: number, column: number];
 type Player = 1 | -1;
 type Board = number[][];
-export type DropChoice = { cell: LineCell; reason: 'complete' | 'block' | 'prepare'; line: LineCell[] };
+type DropForecast = { cell: LineCell; score: number; bound: 'exact' | 'at_most' };
+type DropPreparation = { depth: number; alternatives: DropForecast[]; score: number };
+export type DropChoice = { cell: LineCell; line: LineCell[] } &
+  ({ reason: 'complete'; otherTacticalCells: LineCell[] } | { reason: 'block'; otherTacticalCells: LineCell[] }
+  | { reason: 'prepare'; preparation?: DropPreparation });
 const axes = [[1, 0], [0, 1], [1, 1], [1, -1]] as const;
+export const lineCompletionScore = 100_000;
 
 export function lineAt(board: readonly number[][], [row, col]: LineCell, player: Player): LineCell[] {
   if (board[row]?.[col] !== player) return [];
@@ -44,10 +49,10 @@ export function chooseLineDrop(measured: readonly number[][], length: number): D
   });
   const initial = open();
   if (!initial.length || length < 2 || length > Math.max(width, height)) return null;
-  const immediate = winningDrops(board, initial, 1, length)[0];
-  if (immediate) return { ...immediate, reason: 'complete' };
+  const [immediate, ...otherWins] = winningDrops(board, initial, 1, length);
+  if (immediate) return { ...immediate, reason: 'complete', otherTacticalCells: otherWins.map(drop => drop.cell) };
   const threats = winningDrops(board, initial, -1, length);
-  if (threats.length) return { ...threats[0]!, reason: 'block' };
+  if (threats.length) return { ...threats[0]!, reason: 'block', otherTacticalCells: threats.slice(1).map(drop => drop.cell) };
 
   const windows: LineCell[][] = [];
   for (let r = 0; r < height; r++) for (let c = 0; c < width; c++) for (const [dy, dx] of axes) {
@@ -71,7 +76,7 @@ export function chooseLineDrop(measured: readonly number[][], length: number): D
     return score;
   }
 
-  const win = 100_000, maxNodes = 65_000;
+  const win = lineCompletionScore, maxNodes = 65_000;
   let nodes = 0;
   function search(player: Player, depth: number, alpha: number, beta: number): number {
     if (++nodes >= maxNodes) return 0;
@@ -95,20 +100,24 @@ export function chooseLineDrop(measured: readonly number[][], length: number): D
   }
 
   let chosen = initial[0]!;
+  let preparation: DropPreparation | undefined;
   for (const depth of [3, 5, 7]) {
     let best = -Infinity, at = chosen;
     const candidates = [chosen, ...initial.filter(cell => cell !== chosen)];
+    const forecasts: DropForecast[] = [];
     for (const cell of candidates) {
       const [r, c] = cell;
       board[r]![c] = 1;
       const score = -search(-1, depth - 1, -Infinity, -best);
       board[r]![c] = 0;
+      forecasts.push({ cell, score, bound: score > best ? 'exact' : 'at_most' });
       if (score > best) { best = score; at = cell; }
       if (nodes >= maxNodes || best >= win) break;
     }
     if (nodes >= maxNodes) break;
     chosen = at;
+    preparation = { depth, score: best, alternatives: forecasts.filter(forecast => forecast.cell !== chosen) };
     if (best >= win) break;
   }
-  return { cell: chosen, reason: 'prepare', line: [] };
+  return { cell: chosen, reason: 'prepare', line: [], ...(preparation ? { preparation } : {}) };
 }
