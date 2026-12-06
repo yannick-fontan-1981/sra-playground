@@ -84,7 +84,7 @@ import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool,
   panelTransportPose, unchangedPanelTransport } from './panel-mechanism-probe.ts';
 import { comparePanelSupportAccess } from './panel-access-comparison.ts';
 import { planPanelBridge, type PanelBridgeTarget } from './panel-bridge-planning.ts';
-import { explainInputChoice } from './observed-command-explanation.ts';
+import { explainInputChoice, observeInputMovement } from './observed-command-explanation.ts';
 
 export const publicInputExplorationId = 'sic_public_input_exploration';
 export const projectedPublicEffectsGroup = 'test_projected_public_effect';
@@ -2498,8 +2498,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       if (!completion) reviewEvidence ??= (proposal.repeatedProbe ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined)
         ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
       const resolutionFinding = !completion ? checkPanelToolMove(proposal, rows, afterRows) : undefined;
+      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation
+          && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
+          && /^ACTION[1-4]$/.test(command.action_ref)
+        ? observeInputMovement(rows, afterRows, frames ?? [], before.palette ?? []) : undefined;
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
-        ...(resolutionFinding ? { resolutionFinding } : {}), ...accessAnimation };
+        ...(resolutionFinding ? { resolutionFinding } : {}), ...accessAnimation, ...visibleMovement };
     },
     requestedStopReason(observation) {
       if (state.fieldLoss?.ref === observation.observation_ref) {

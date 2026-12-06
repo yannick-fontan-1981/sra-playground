@@ -1,6 +1,9 @@
 import { colorName } from './contact-discoveries.ts';
+import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { ObservedCommandChoice } from './observed-command-frontier.ts';
 import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
+import { describeDisplacement, measureComponentTranslations } from './observed-translation.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 
 type CommandChoiceTarget = {
   marker: boolean;
@@ -76,4 +79,36 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
     ...(choice.criterion === 'deferred' && change ? { evidence: [change.evidence] } : {}),
     ...(alternatives.length ? { alternatives } : {}),
   };
+}
+
+/** Report a unique visible displacement, or a displacement distinct from a shared shift. */
+export function observeInputMovement(before: NativeRows, after: NativeRows, frames: readonly NativeRows[], palette: readonly string[]) {
+  const width = before[0]?.length;
+  if (!width || before.length !== after.length || width !== after[0]?.length) return;
+  const area = before.length * width;
+  const matches = measureComponentTranslations(before, after, part => part.area >= 4 && part.area * 4 < area);
+  if (!matches.length) return;
+  const shifts = new Map<string, typeof matches>();
+  for (const match of matches) {
+    const key = match.displacement.join(',');
+    const group = shifts.get(key) ?? [];
+    group.push(match);
+    shifts.set(key, group);
+  }
+  const common = [...shifts.values()].find(group => group.length >= 2 && group.length === matches.length - 1);
+  if (matches.length > 1 && !common) return;
+  const movement = common ? matches.find(match => !common.includes(match))! : matches[0]!;
+  const color = colorName(movement.from.color, palette);
+  const focus = [
+    { label: 'Shape before the command', box: movement.from.bbox },
+    { label: 'Matching shape in the return', box: movement.to.bbox },
+  ];
+  if (common) focus.push(
+    { label: 'Reference shape before the command', box: common[0]!.from.bbox },
+    { label: 'Reference shape in the return', box: common[0]!.to.bbox },
+  );
+  const animation = observedTrackedRegions(frames, after, focus);
+  const change = `A matching ${color} shape appears ${describeDisplacement(movement.displacement)} from its previous position.`;
+  const shift = common ? ` ${common.length} other matched shapes share a shift of ${describeDisplacement(common[0]!.displacement)}.` : '';
+  return { reviewEvidence: change + shift, ...(animation ? { resolutionAnimation: animation } : {}) };
 }

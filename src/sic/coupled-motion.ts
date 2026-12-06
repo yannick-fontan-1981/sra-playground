@@ -101,10 +101,13 @@ function explainPairedMove(route: NonNullable<Candidate['route']>, pair: Coupled
   const prior = gap(previous), next = gap(planned), moves = route.actions.length - index;
   const finish = route.expected.at(-1)?.[0];
   const held = planned.findIndex((box, member) => same(box, previous[member]));
+  const approach = next >= prior && held < 0
+    ? route.expected.findIndex((positions, step) => step > index && gap(positions) < prior) : -1;
   const along = next === 0 ? `This command projects both pieces onto the same place at ${pairPosition(planned[0]!)}.`
     : held >= 0 ? `The model leaves the piece at ${pairPosition(previous[held]!)} in place while the other reaches ${pairPosition(planned[1 - held]!)}.`
       : next < prior ? 'The measured responses predict that both pieces will move closer.'
-        : 'The measured responses predict a repositioning that enables a later approach.';
+        : approach >= 0 ? `The spacing ${next === prior ? 'stays the same' : 'grows'} on this move. The projected route first brings the pieces closer than they are now after ${approach - index + 1} moves, including this one.`
+          : 'The measured responses predict a repositioning that enables a later approach.';
   const alternatives = index === 0 ? openings.filter(opening => opening.action !== route.actions[0]).flatMap(opening => {
     const label = observedCommandLabel(opening.action);
     return label ? [lowerPriority(`Start with ${label}`, `This moves the pieces to ${pairPosition(opening.pieces[0])} and ${pairPosition(opening.pieces[1])} in the model. The search first found a meeting with the selected route, in ${moves} moves.`)] : [];
