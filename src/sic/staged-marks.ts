@@ -1,6 +1,6 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
@@ -78,6 +78,34 @@ export function readStagedMarks(parts: Part[], model: Model): Scene | null {
     return visible.length ? [{ box: p.bbox, marks: visible.map(m => ({ box: m.bbox, color: m.color })) }] : [];
   });
   return { preview: previews[0]!.bbox, layers };
+}
+
+function newMarkedLayer(before: Scene, after: Scene) {
+  return after.layers.find(layer => !before.layers.some(old => same(old.box, layer.box) && old.marks.length === layer.marks.length));
+}
+
+function stagedMarkComparison({ choice, scene, local }: MarksProposal, confirmed: string | null,
+  settled: NativeRows, frames: readonly NativeRows[] | undefined) {
+  if (!choice.selectedMark || !frames?.length
+    || confirmed !== 'new_marked_layer_observed' && confirmed !== 'preview_alignment_observed') return undefined;
+  const after = readStagedMarks(geometricComponents(settled), local.model);
+  if (!after) return undefined;
+  const focus: NativeBoardFocus[] = [{ label: 'Selected source mark', box: choice.selectedMark },
+    ...(choice.otherMarks ?? []).map(box => ({ label: 'Other missing source mark', box })),
+    { label: 'Outline before the command', box: scene.preview }];
+  if (confirmed === 'new_marked_layer_observed') {
+    const layer = newMarkedLayer(scene, after);
+    if (!layer) return undefined;
+    focus.push({ label: 'New marked layer', box: layer.box });
+  } else {
+    focus.push({ label: 'Outline after alignment', box: after.preview });
+  }
+  const regions = focus.map(({ box }) => box);
+  const bounds = encloseReturnRegions(regions[0]!, regions.slice(1));
+  const witness = observedCompletionFrame(frames, bounds, frame => regions.every(([left, top, right, bottom]) =>
+    settled.slice(top, bottom + 1).every((row, y) => row.slice(left, right + 1)
+      .every((value, x) => frame[top + y]?.[left + x] === value))));
+  return witness && { ...witness, comparison: 'tracked_sites' as const, focus };
 }
 
 export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<State, 'model' | 'resizeRef' | 'rejected'>): Choice | null {
@@ -369,7 +397,8 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
       const observed = confirmed === 'preview_alignment_observed' ? 'The outline moved to cover the selected mark horizontally.'
         : confirmed === 'new_marked_layer_observed' ? 'A new marked layer appeared.'
           : confirmed === 'preview_narrowed_and_marks_preserved' ? 'The outline narrowed and the combined marks stayed visible in their layer.' : undefined;
-      return { events: [], ...(observed ? { reviewEvidence: observed } : {}) };
+      const comparison = stagedMarkComparison(proposal, confirmed, second, frames);
+      return { events: [], ...(observed ? { reviewEvidence: observed } : {}), ...(comparison ? { resolutionAnimation: comparison } : {}) };
     },
     state: () => ({ state, learned, planning }),
     restore(value: NativeRecord) {
@@ -391,6 +420,5 @@ export function checkStagedMarkStep({ local, scene: before, choice }: { scene: S
       && after.layers.some(layer => same(layer.box, combined.box) && containsSignatures(layer, signatures))
       ? 'preview_narrowed_and_marks_preserved' : null;
   }
-  return after.layers.some(layer => !before.layers.some(old => same(old.box, layer.box) && old.marks.length === layer.marks.length))
-    ? 'new_marked_layer_observed' : null;
+  return newMarkedLayer(before, after) ? 'new_marked_layer_observed' : null;
 }

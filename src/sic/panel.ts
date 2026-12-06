@@ -11,7 +11,7 @@ import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
 import { isCompletionProof, recordedExplorationOutcome, type ResolutionLevel, type ResolutionStep } from './resolution-summary.ts';
-import { boardPixelLocation } from './public-command-label.ts';
+import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
 import ls20ShapeExit from './ls20-review-evidence.json';
@@ -2657,9 +2657,20 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       content.append(lastAction);
     }
     if (level.repeatedReturns) {
-      const { firstAction, actions, period } = level.repeatedReturns;
+      const { firstAction, actions, period, setupInputs } = level.repeatedReturns;
       const sequence = period === 1 ? 'The same command and visible board' : `The same sequence of ${period} commands and visible boards`;
       showField(content, 'Repeated returns', `${sequence} repeated across the last ${actions} actions, starting at action ${firstAction}.`);
+      if (setupInputs?.length) {
+        const names = setupInputs.map(input => publicActionLabels[`ACTION${input}`] ?? `Action ${input}`);
+        const commands = new Intl.ListFormat('en', { type: 'conjunction' }).format(names);
+        showField(content, 'Experiments still open', `The repeated commands (${commands}) were preparation. Each plan still called for another command before its test.`);
+        const first = document.createElement('button');
+        first.type = 'button';
+        first.className = 'sic-resolution-evidence-link';
+        first.textContent = `Review setup · action ${firstAction}`;
+        first.addEventListener('click', () => openAction(firstAction, level.level));
+        content.append(first);
+      }
     }
     if (level.recentObjectives) {
       const { commands, repeated } = level.recentObjectives;

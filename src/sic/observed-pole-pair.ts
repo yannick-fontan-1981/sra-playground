@@ -5,6 +5,8 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { coupledPiecesKey, settleCoupledPieces, type CoupledPiece as Piece } from './coupled-piece-settling.ts';
 import { planCoupledApproach } from './coupled-approach.ts';
+import { observedCommandLabel } from './public-command-label.ts';
+import type { AgendaEntry } from './strategy-agenda.ts';
 
 export const observedPolePairId = 'sic_reorient_observed_coupled_pair';
 export const observedPolePairStrategies = {
@@ -204,6 +206,7 @@ function findCoupledStep(pieces: Piece[], network: Network, turns: [string, numb
     { pieces, depth: 0, first: null, attempt: '' },
   ];
   const visited = new Set([scene]), limit = Math.min(remaining, 12);
+  const firstSteps: Step[] = [];
   for (let head = 0; head < queue.length && head < 2400; head++) {
     if (deadline()) break;
     const current = queue[head]!;
@@ -221,9 +224,10 @@ function findCoupledStep(pieces: Piece[], network: Network, turns: [string, numb
       const destination = coupledPiecesKey(step.expected);
       if (visited.has(destination)) continue;
       visited.add(destination);
+      if (!current.first) firstSteps.push(step);
       const first = current.first ?? step;
       if (step.action.action_ref !== 'ACTION6' && step.expected.some(piece => samePoint(piece.point, layout.goal))) {
-        return { step: first, attempt, length: current.depth + 1 };
+        return { step: first, attempt, length: current.depth + 1, otherFirstSteps: firstSteps.filter(candidate => candidate !== first) };
       }
       queue.push({ pieces: step.expected, depth: current.depth + 1, first, attempt });
     }
@@ -288,7 +292,7 @@ async function proposeCoupledNetwork(
   let step: Step | null = pending[0] ?? direct?.step ?? null;
   let follow = pending.slice(1);
   let routeReason = pending.length ? 'Continue the projected route because the visible arrangement matches its last check.'
-    : direct ? `The shortest route found with the measured turns uses ${direct.length} ${direct.length === 1 ? 'command' : 'commands'} to settle a piece on the marked cell.`
+    : direct ? `SIC searches routes made of selections and measured turns. The first route it found to the marked cell at ${cell(layout.goal)} uses ${direct.length} ${direct.length === 1 ? 'command' : 'commands'}.`
       : 'The search has yet to find a route with the measured turns. Try a control whose turn direction is still unknown.';
   if (!step) {
     const trial = available.find(input => /^ACTION[1-4]$/.test(input) && !Object.hasOwn(memory.turns, input));
@@ -315,6 +319,12 @@ async function proposeCoupledNetwork(
   const label = observedPolePairStrategies[strategy];
   const ref = observation.observation_ref, parent = 'G_official_completion';
   const evidence: [string, ...string[]] = [ref, ...new Set([...memory.refs, ...network.refs].filter(value => value !== ref))];
+  const alternatives = direct?.otherFirstSteps.map((candidate): AgendaEntry => ({
+    id: candidate.action.action_ref === 'ACTION6' ? `Select the piece at ${cell(candidate.focus)}`
+      : `Turn the piece at ${cell(candidate.focus)} with ${observedCommandLabel(candidate.action.action_ref) ?? 'the measured control'}`,
+    applicability: 'applicable', result: 'lower_priority',
+    reason: `A route starting here had yet to reach the mark when SIC found the route in ${direct.length} ${direct.length === 1 ? 'command' : 'commands'}. ${coupledPositionChange(pieces, candidate.expected, layout.goal)}`,
+  }));
   const explanation = {
     why: `${routeReason} ${selecting ? `Select the piece at ${cell(focus)} so its marked faces can be turned.`
       : step.probe ? `Compare the possible quarter-turns of the piece at ${cell(focus)} and the position each predicts.`
@@ -324,6 +334,7 @@ async function proposeCoupledNetwork(
         `${quarter === 1 ? 'Clockwise' : 'Counterclockwise'} prediction. ${coupledPositionChange(pieces, settled, layout.goal)}`).join(' ')
         : `Compare the returned face orientations and occupied cells with the projection. ${coupledPositionChange(pieces, expected, layout.goal)}`,
     evidence,
+    ...(alternatives?.length ? { alternatives } : {}),
   };
   const point: NativePoint = [layout.grid.x + focus[0] * layout.grid.pitch, layout.grid.y + focus[1] * layout.grid.pitch];
   const binding = selecting ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
