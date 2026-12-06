@@ -11,7 +11,7 @@ type Position = { members: PairCells; auxiliaries: number[]; selected: number | 
 type Step = { position: Position; direction?: number; click?: NativeBox; auxiliary?: number; parking?: number; stoppedMember?: number };
 export type AuxiliaryRoute = { epoch: number; field: Field; position: Position; steps: Step[];
   focusPaint: { pair: number; auxiliary: number } | null; evidence: string[]; frame: string; stopped?: boolean;
-  initialLeftFirst?: boolean; singleAuxiliary?: boolean };
+  initialLeftFirst?: boolean; singleAuxiliary?: boolean; clearances?: { cell: number; evidence: string }[] };
 
 function cellBox(field: Field, cell: number): NativeBox {
   const left = field.left + cell % field.width * field.pitch;
@@ -227,6 +227,93 @@ export function auxiliarySubjects({ field, position, steps }: AuxiliaryRoute) {
     ...(step.auxiliary === undefined ? {} : { auxiliary: insetBox(field, position.auxiliaries[step.auxiliary]!),
       nextAuxiliary: insetBox(field, step.position.auxiliaries[step.auxiliary]!),
       ...(destination === undefined ? {} : { parking: cellBox(field, destination) }) }) };
+}
+
+function auxiliaryLocation(field: Field, cell: number) {
+  const [left, top] = cellBox(field, cell);
+  return `column ${left + 1}, row ${top + 1}`;
+}
+
+function memberLocations(field: Field, [first, second]: PairCells) {
+  return first === second ? auxiliaryLocation(field, first)
+    : `${auxiliaryLocation(field, first)} and ${auxiliaryLocation(field, second)}`;
+}
+
+function pairUsesTileAt(steps: readonly Step[], cell: number) {
+  return steps.findIndex(step => step.auxiliary === undefined && !step.click && step.position.members.includes(cell));
+}
+
+export function rememberAuxiliaryClearance({ field, position, steps, clearances = [] }: AuxiliaryRoute,
+  rows: NativeRows, evidence: string) {
+  const step = steps[0]!;
+  const remaining = clearances.filter(clearance => !step.position.auxiliaries.includes(clearance.cell));
+  if (step.auxiliary === undefined || step.click) return remaining;
+  const vacated = position.auxiliaries[step.auxiliary]!;
+  if (uniformInk(rows, cellBox(field, vacated)) !== field.floorColor || pairUsesTileAt(steps, vacated) < 0) return remaining;
+  return [...remaining.filter(clearance => clearance.cell !== vacated), { cell: vacated, evidence }];
+}
+
+export function explainAuxiliaryStep({ field, position, steps, clearances = [] }: AuxiliaryRoute) {
+  const step = steps[0]!;
+  const [meeting, other] = steps.at(-1)!.position.members;
+  const goal = meeting === other
+    ? `The route projects the two pieces meeting at ${auxiliaryLocation(field, meeting)} in ${steps.length} ${steps.length === 1 ? 'command' : 'commands'}, including this one.`
+    : 'The plan uses the measured shared directions to bring the two pieces together.';
+  const located = memberLocations(field, step.position.members);
+  const pair = `Check both pieces at ${located}.`;
+  if (step.auxiliary !== undefined) {
+    const obstacle = position.auxiliaries[step.auxiliary]!;
+    const from = auxiliaryLocation(field, obstacle);
+    const destination = auxiliaryLocation(field, step.position.auxiliaries[step.auxiliary]!);
+    const stop = steps.find(candidate => candidate.stoppedMember !== undefined);
+    const reuse = pairUsesTileAt(steps, obstacle);
+    const placement = step.parking !== undefined ? `The plan parks the obstacle at ${auxiliaryLocation(field, step.parking)}.${reuse >= 0
+      ? ` A piece is projected to cross the tile currently occupied by the obstacle at ${from} in ${reuse} more ${reuse === 1 ? 'command' : 'commands'}.` : ''}`
+      : stop ? `The plan uses the obstacle at ${auxiliaryLocation(field, stop.position.auxiliaries[step.auxiliary]!)} to hold one piece while the other moves.`
+        : 'This prepares the positions needed to give control back to the pair.';
+    if (step.click) return {
+      why: `Selecting the obstacle at ${from} lets SIC test whether it can move independently. ${placement} ${goal}`,
+      expected: `Check that the obstacle takes the selection color and stays at ${from}. ${pair}`,
+    };
+    return {
+      why: `${placement} ${goal}`,
+      expected: `The selected obstacle should move from ${from} to ${destination}. ${pair}`,
+    };
+  }
+  if (step.click) return {
+    why: `The obstacle placement is ready. Selecting a matching piece tests whether the directional controls return to the pair. ${goal}`,
+    expected: `Check that both pieces take the shared selection color. ${pair}`,
+  };
+  if (step.stoppedMember !== undefined) return {
+    why: `The obstacle at ${auxiliaryLocation(field, position.auxiliaries[0]!)} blocks the projected move from ${auxiliaryLocation(field, position.members[step.stoppedMember]!)}. The same input can still move the other piece. ${goal}`,
+    expected: `One piece should stay at its current tile. ${pair}`,
+  };
+  const crossing = clearances.map(clearance => ({ ...clearance, index: pairUsesTileAt(steps, clearance.cell) }))
+    .filter(entry => entry.index >= 0).sort((a, b) => a.index - b.index)[0];
+  return crossing ? {
+    why: `The route uses the tile at ${auxiliaryLocation(field, crossing.cell)} after the obstacle was moved away. ${goal}`,
+    expected: pair, primaryEvidence: crossing.evidence,
+  } : { why: goal, expected: pair };
+}
+
+export function describeVerifiedAuxiliaryStep({ field, position, steps }: AuxiliaryRoute, cleared?: number) {
+  const step = steps[0]!;
+  const locations = memberLocations(field, step.position.members);
+  if (step.click) {
+    const color = step.auxiliary === undefined ? 'Both pieces show the shared selection color.'
+      : `The obstacle at ${auxiliaryLocation(field, step.position.auxiliaries[step.auxiliary]!)} shows the selection color.`;
+    return `${color} The two pieces stayed at ${locations}.`;
+  }
+  if (step.auxiliary !== undefined) {
+    const exposed = cleared === undefined ? '' : ` The tile at ${auxiliaryLocation(field, cleared)} now shows the floor pattern.`;
+    return `The obstacle moved to ${auxiliaryLocation(field, step.position.auxiliaries[step.auxiliary]!)}.${exposed} The two pieces stayed at ${locations}.`;
+  }
+  if (step.stoppedMember !== undefined) {
+    const stationary = auxiliaryLocation(field, position.members[step.stoppedMember]!);
+    const moved = auxiliaryLocation(field, step.position.members[step.stoppedMember === 0 ? 1 : 0]);
+    return `One piece stayed at ${stationary}. The other reached ${moved}.`;
+  }
+  return `The two pieces reached ${locations}.`;
 }
 
 export function verifyAuxiliaryStep(route: AuxiliaryRoute, before: NativeRows, after: NativeRows): { focusPaint: AuxiliaryRoute['focusPaint'] } | null {
