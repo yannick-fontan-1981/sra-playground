@@ -2,7 +2,10 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
-import { observedCommandFrontier, observedCommandState, rememberCommandReturn, type ObservedCommandGraph } from './observed-command-frontier.ts';
+import { explainInputChoice } from './observed-command-explanation.ts';
+import { observedCommandFrontier, observedCommandState, rememberCommandReturn, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
+import { boardPixelLocation } from './public-command-label.ts';
+import { observedRepeatedInputChange } from './repeated-input-targets.ts';
 
 export const trialRepeatedLinearControlsId = 'sic_trial_repeated_linear_controls';
 export const trialRepeatedLinearControlsStrategies = {
@@ -10,10 +13,12 @@ export const trialRepeatedLinearControlsStrategies = {
   P07: 'Follow an observed return to an untested linear element',
 };
 
-type Target = { key: string; point: NativePoint; box: NativeBox };
+type Target = { key: string; point: NativePoint; box: NativeBox; length: number };
 type State = { epoch: number; tested: number; transitions: ObservedCommandGraph; options: Record<string, string[]> };
-type Proposal = NativeProposal & { source: string; target: Target; keys: string[]; needId: string; expected?: string };
+type Proposal = NativeProposal & { source: string; target: Target; comparableSites: NativeBox[]; keys: string[]; needId: string; expected?: string };
 const initialize = (epoch: number): State => ({ epoch, tested: 0, transitions: {}, options: {} });
+const lineCenter = ([left, top, right, bottom]: NativeBox): NativePoint =>
+  [Math.floor((left + right) / 2), Math.floor((top + bottom) / 2)];
 
 function repeatedTargets(rows: NativeRows): Target[] {
   const byLength = new Map<number, Target[]>();
@@ -23,11 +28,11 @@ function repeatedTargets(rows: NativeRows): Target[] {
     const length = Math.max(width, height);
     const axisLength = width > height ? rows[0]!.length : rows.length;
     if (Math.min(width, height) !== 1 || length < 2 || length * 2 >= axisLength) continue;
-    const point: NativePoint = [Math.floor((left + right) / 2), Math.floor((top + bottom) / 2)];
+    const point = lineCenter(box);
     const key = point.join(',');
     const group = byLength.get(length);
-    if (group) group.push({ key, point, box });
-    else byLength.set(length, [{ key, point, box }]);
+    if (group) group.push({ key, point, box, length });
+    else byLength.set(length, [{ key, point, box, length }]);
   }
   return [...byLength.values()].filter(group => group.length > 1).flat();
 }
@@ -48,8 +53,9 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
       if (budget < 1) return null;
       const ref = observation.observation_ref, source = observedCommandState(observation);
       const targets = repeatedTargets(rows), keys = targets.map(target => target.key);
+      let choice: ObservedCommandChoice | undefined;
       const frontier = observedCommandFrontier(local.transitions, source, keys, budget,
-        position => position === source ? keys : local.options[position] ?? []);
+        position => position === source ? keys : local.options[position] ?? [], undefined, selected => { choice = selected; });
       const target = frontier && targets.find(candidate => candidate.key === frontier.action);
       if (!target) return null;
 
@@ -70,11 +76,23 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
       const command = { action_ref: 'ACTION6', data: { x, y } };
       const actions = [command], expected = frontier.first?.destination;
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, target.point, { reason: label, evidence });
+      const comparableSites = targets.filter(peer => peer !== target && peer.length === target.length).map(peer => peer.box);
+      const addressedChoice = choice && { ...choice, probe: `ACTION6:${choice.probe}`,
+        alternative: choice.alternative ? `ACTION6:${choice.alternative}` : undefined,
+        nearestAlternatives: choice.nearestAlternatives.map(peer => ({ ...peer, action: `ACTION6:${peer.action}` })) };
+      const comparison = addressedChoice && explainInputChoice(addressedChoice, frontier.depth, null, undefined, observation.palette ?? []);
+      const resolutionExplanation = {
+        ...comparison, purpose: label, evidence,
+        why: routeSupported ? comparison?.why ?? 'A measured click reaches an arrangement with an untested line.'
+          : ['Several visible lines have the same length.', comparison?.why].filter(Boolean).join(' '),
+        expected: routeSupported ? 'Check whether the previous change repeats before testing the next line.'
+          : 'Check whether the clicked line changes and whether other lines of the same length respond or the board changes elsewhere.',
+      };
       return {
-        status: 'proposed', kind: trialRepeatedLinearControlsId, source, target, keys, actions, needId: need.id,
+        status: 'proposed', kind: trialRepeatedLinearControlsId, source, target, comparableSites, keys, actions, needId: need.id,
         ...(expected ? { expected } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action: command, expected_after: null, point_binding: witness }],
+        steps: [{ action: command, expected_after: null, point_binding: witness, resolutionExplanation }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: { ...facts, repeatedLinearTargets: targets.length } },
@@ -91,14 +109,17 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'linear_target_bound' : 'linear_target_context_changed' };
     },
-    after(proposal, _index, before, after) {
+    after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const destination = observedCommandState(after);
       const matched = proposal.expected ? proposal.expected === destination : null;
       const reason = matched === false ? 'previous_click_return_contradicted'
         : destination === proposal.source ? 'click_left_interface_unchanged' : 'click_changed_interface';
-      return { matched, seal_prefix: true, reason };
+      const observed = !proposal.expected && before.level_epoch === after.level_epoch && before.state === after.state
+        ? observedRepeatedInputChange(first, second, proposal.target.box, proposal.comparableSites ?? [], 'lines of the same length',
+          box => boardPixelLocation(...lineCenter(box))) : undefined;
+      return { matched, seal_prefix: true, reason, ...(observed ? { observed } : {}) };
     },
     record(before, after, _command, _first, _second, proposal) {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };

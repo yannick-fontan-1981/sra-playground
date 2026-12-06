@@ -174,6 +174,12 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
       } : strategy === 'repeat_verified_extension' && rise !== null ? {
         why: `The previous click raised the top and extended the sides by ${rise} pixels. The sides are still shorter than those in the reference.`,
         expected: `Check whether the same face raises the top by another ${rise} pixels while the sides keep their width and base.`,
+      } : strategy === 'test_matching_surface' ? {
+        why: 'The empty area fits the example’s shape and leaves room for the sides. Test whether clicking here starts a new form in the workspace.',
+        expected: 'Check whether a top face matching the example appears at the selected site in the workspace.',
+      } : strategy === 'measure_visible_extension' ? {
+        why: 'A matching face appeared in the workspace with sides shorter than the reference. Test whether another click on top raises that face and lengthens the sides.',
+        expected: 'Check how far the top rises and whether the sides extend by the same amount while their widths and bases stay fixed.',
       } : undefined;
       return { status: 'proposed', kind: family, actions, local, projection, needId: need.id,
         steps: [{ action: command, expected_after: null, point_binding: binding,
@@ -196,9 +202,12 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
     after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const matched = proposal.projection.compound ? matchesCompound(proposal.projection, first, second)
-        : observedRise(proposal, before, after, first, second) !== null;
-      return { matched, seal_prefix: true, reason: matched ? 'face_effect_observed' : 'face_effect_unconfirmed' };
+      const rise = proposal.projection.compound ? null : observedRise(proposal, before, after, first, second);
+      const matched = proposal.projection.compound ? matchesCompound(proposal.projection, first, second) : rise !== null;
+      const observed = rise === 0 ? 'A top face matching the example appeared at the selected site.'
+        : rise !== null ? `The top rose by ${rise} pixels. The sides extended upward by the same amount and kept their widths and bases.` : undefined;
+      return { matched, seal_prefix: true, reason: matched ? 'face_effect_observed' : 'face_effect_unconfirmed',
+        ...(observed ? { observed } : {}) };
     },
     record(before, after, _command, first, second, proposal, _index, frames) {
       if (after.levels_completed > before.levels_completed && portable) portable.boundary_ref = after.observation_ref;

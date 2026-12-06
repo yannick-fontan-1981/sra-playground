@@ -7,6 +7,7 @@ import { findRelayPlan, relayControlOccupied, relayControlWeighted, relayGateClo
 import { planHydraulicRelay } from './observed-hydraulic-relay.ts';
 import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformRelayModel, type PlatformStep } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
+import { maximumResolutionExplanationLength } from './plan-step.ts';
 import { mechanismDisposition, type ObservedMechanism } from './mechanism-evidence.ts';
 import { accessBridges, boardOf, firstCargoMove, type CargoState } from './alignment-exploration.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
@@ -2215,25 +2216,46 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   if (otherLandings.length) expected.push(`Check the reflected ${otherLandings.length === 1 ? 'piece' : 'pieces'} at ${cellsNamed(otherLandings)}.`);
   else if (loaded.length) expected.push(`Check the ${loaded.length === 1 ? 'weight' : 'weights'} at ${cellsNamed(loaded)}.`);
   if (supports.length) expected.push(`Check for ${supports.length === 1 ? 'a stable foothold' : 'stable footholds'} at ${cellsNamed(supports)}.`);
+  const changes: { cell: number; subject: 'passage' | 'platform'; effect: 'open' | 'close' | 'become available' | 'retract' }[] = [];
   if (step.circuitTrial !== undefined || step.pressureTrial) expected.push('Check which passages or platforms change while the control is held.');
   else if (relay && h.relayField) {
     for (const gate of h.relayField.gates) {
       const prior = relayGateClosed(gate, relay.before, h.relayField.plate);
-      if (prior !== relayGateClosed(gate, relay.after, h.relayField.plate)) expected.push(`Check whether the passage at ${relaySquare(gate.cell)} ${prior ? 'opens' : 'closes'}.`);
+      if (prior !== relayGateClosed(gate, relay.after, h.relayField.plate)) {
+        changes.push({ cell: gate.cell, subject: 'passage', effect: prior ? 'open' : 'close' });
+      }
     }
     for (const mark of h.relayField.platforms ?? []) {
       const available = relayPlatformAvailable(mark, relay.after);
       if (!relay.after.supports.includes(mark.cell) && available !== relayPlatformAvailable(mark, relay.before)) {
-        expected.push(`Check whether the platform at ${relaySquare(mark.cell)} ${available ? 'becomes available' : 'retracts'}.`);
+        changes.push({ cell: mark.cell, subject: 'platform', effect: available ? 'become available' : 'retract' });
       }
     }
   } else if (platform && h.platformField) {
     for (const mark of h.platformField.platforms) {
       const available = platformAvailable(mark, platform.after);
-      if (available !== platformAvailable(mark, platform.before)) expected.push(`Check whether the platform at ${relaySquare(mark.cell)} ${available ? 'becomes available' : 'retracts'}.`);
+      if (available !== platformAvailable(mark, platform.before)) {
+        changes.push({ cell: mark.cell, subject: 'platform', effect: available ? 'become available' : 'retract' });
+      }
     }
   }
-  return { purpose, why, expected: expected.join(' ') };
+  const singular = { open: 'opens', close: 'closes', 'become available': 'becomes available', retract: 'retracts' };
+  const detailed = [...expected, ...changes.map(({ cell, subject, effect }) =>
+    `Check whether the ${subject} at ${relaySquare(cell)} ${singular[effect]}.`)].join(' ');
+  if (detailed.length <= maximumResolutionExplanationLength) return { purpose, why, expected: detailed };
+  const grouped = new Map<string, { subject: string; effect: string; cells: number[] }>();
+  for (const { cell, subject, effect } of changes) {
+    const key = `${subject}:${effect}`;
+    const group = grouped.get(key) ?? { subject, effect, cells: [] };
+    group.cells.push(cell);
+    grouped.set(key, group);
+  }
+  const groups = [...grouped.values()];
+  const count = ({ subject, cells }: typeof groups[number]) => `${cells.length} ${subject}${cells.length === 1 ? '' : 's'}`;
+  const compact = [...expected, ...groups.map(group =>
+    `Check the ${count(group)} predicted to ${group.effect} at ${group.cells.map(relaySquare).join(' · ')}.`)].join(' ');
+  return { purpose, why, expected: compact.length <= maximumResolutionExplanationLength ? compact
+    : [...expected, ...groups.map(group => `Check the ${count(group)} predicted to ${group.effect}.`)].join(' ') };
 }
 
 function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index: number, h: History) {

@@ -27,9 +27,12 @@ test('an outlined piece can only approach a frame after its predicted translatio
     const start = await family.propose(first, initial, inputs, 10);
     assert.ok(start);
     assert.equal(start.strategy, 'test_outline_motion');
+    assert.match(start.steps?.[0]?.resolutionExplanation?.expected ?? '', /leaves board position.*appears at board position/);
     const rows = translated ? changed : initial;
     const next = translated ? second : await observe(initial, 2);
-    assert.equal((await family.after(start, 0, first, next, initial, rows)).matched, translated);
+    const checked = await family.after(start, 0, first, next, initial, rows);
+    assert.equal(checked.matched, translated);
+    assert.match(checked.observed ?? '', translated ? /The outline left.*appeared/ : /proposed move.*unverified/);
     await family.record(first, next, start.actions[0]!, initial, rows, start, 0, []);
     assert.equal((await family.propose(next, rows, inputs, 9))?.strategy, translated ? 'approach_framed_locus' : undefined);
   }
