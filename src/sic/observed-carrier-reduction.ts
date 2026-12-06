@@ -34,6 +34,7 @@ type State = { epoch: number; model: ReductionModel; controls: Record<string, Mo
   selected: ReductionPoint | null; selectedSupports: Supports | null; stopped: boolean; refs: string[]; view?: CarrierView;
   followVacated?: boolean; peerJumpEvidence?: string; peerJumpRefuted?: true;
   ingress?: ReductionPoint; traffic?: CarrierBoundaryTraffic;
+  routeRevision?: { observationRef: string; explanation: string };
   segment?: Segment; reveal?: { direction: ReductionPoint; testedLandings: string[] } };
 type Choice = { stage: 'probe' | 'move' | 'select' | 'jump'; command: NativeCommand; effect: Packed | null;
   addressed: ReductionPoint | null; source: ReductionPoint | null; landing: ReductionPoint | null; intermediate?: ReductionPoint;
@@ -57,10 +58,14 @@ function nextSupportedJump(scene: ReductionScene, segment: Segment, stage: Choic
   return { source: jump[1], landing: jump[2], railMoves, arrangement: packReductionState(arrangement) };
 }
 
-function boardPlace({ model, view }: Pick<State, 'model' | 'view'>, point: ReductionPoint) {
+function visibleBoardPosition({ model, view }: Pick<State, 'model' | 'view'>, point: ReductionPoint) {
   const [l, t, r, b] = boxFor(model, point, view?.offset);
   return l >= 0 && t >= 0 && r < model.width && b < model.height
-    ? `board position (${Math.floor((l + r + 1) / 2)}, ${Math.floor((t + b + 1) / 2)})` : 'a square beyond the current view';
+    ? `board position (${Math.floor((l + r + 1) / 2)}, ${Math.floor((t + b + 1) / 2)})` : null;
+}
+
+function boardPlace(location: Pick<State, 'model' | 'view'>, point: ReductionPoint) {
+  return visibleBoardPosition(location, point) ?? 'a square beyond the current view';
 }
 
 function describeJumpPreparation(local: State, before: Packed, jump: PlannedJump, index: number) {
@@ -97,6 +102,19 @@ function describeFollowingJump(local: State, segment: Segment, landing: Reductio
   const middle = [(source[0] + destination[0]) / 2, (source[1] + destination[1]) / 2];
   return same(middle, support) ? ` Leaving the support in place also prepares the next jump from ${start} to ${end}.`
     : ` The next planned jump goes from ${start} to ${end}.`;
+}
+
+function describeLaterRailLanding(local: State, scene: ReductionScene, before: Packed, choice: Choice, segment: Segment, index: number) {
+  if (choice.stage !== 'move' || choice.reframes || !choice.effect) return undefined;
+  const newLandings = choice.effect[1].filter(point => !hasPosition(before[1], point) && !scene.floor.has(point.join(',')));
+  if (!newLandings.length) return undefined;
+  let jumps = 0;
+  for (const operation of segment.path.slice(index + 1)) {
+    if (operation[0] === 'move') break;
+    if (++jumps > 1 && hasPosition(newLandings, operation[2])) {
+      return `The platform moves into place for a later jump to ${boardPlace(local, operation[2])}.`;
+    }
+  }
 }
 
 function describeRouteComparison(local: State, segment: Segment, comparison: NonNullable<ReductionSearchResult['comparison']>,
@@ -177,7 +195,8 @@ function describePlatformMotion(before: Packed, after: Packed | null, local: Sta
   return motion + (follows ? ` Compare the ${follows === 1 ? 'piece or support' : 'pieces or supports'} expected to move with them.` : '');
 }
 
-function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, local: State, matched: boolean | null): string | undefined {
+function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, local: State, matched: boolean | null,
+  priorView?: State): string | undefined {
   if (choice.stage === 'select') return matched ? `The selection appeared at ${boardPlace(local, choice.source!)}. The piece is ready for the planned jump.`
     : 'The click did not show the selection needed for the jump.';
   if (choice.stage === 'move' || choice.stage === 'probe') {
@@ -209,7 +228,11 @@ function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, lo
     return `The ${name} moved ${moved}.` + (followed ? ' A piece or support moved with it.' : '');
   }
   const reduced = before[0].length - after[0].length;
-  const arrived = matched && choice.landing ? `The piece reached ${boardPlace(local, choice.landing)}. ` : '';
+  const landing = choice.landing && visibleBoardPosition(local, choice.landing);
+  const earlierLanding = priorView && choice.landing && visibleBoardPosition(priorView, choice.landing);
+  const arrived = !matched || !choice.landing ? '' : !landing ? 'The planned landing is outside the current view. '
+    : priorView && earlierLanding !== landing ? `The piece reached the planned landing, now shown at ${landing}. `
+      : `The piece reached ${landing}. `;
   if (reduced > 0) return arrived + (reduced === 1 ? 'The measured piece count decreased by one.' : `The measured piece count decreased by ${reduced}.`);
   if (reduced !== 0) return undefined;
   return arrived + (matched && choice.intermediate ? 'The intermediate piece or support stayed in place.' : 'The tracked piece count stayed the same.');
@@ -604,6 +627,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
       const search = segment.purpose === 'solve' ? result : segment.purpose === 'reduce' ? partial : reveal;
       const comparison = !retainedSegment && !surveyIngress && !choice.reframes && search?.comparison
         ? describeRouteComparison(local, segment, search.comparison, result?.status) : null;
+      const revision = !retainedSegment && local.routeRevision?.observationRef === ref ? local.routeRevision : undefined;
       const locus = choice.addressed ? await ObservedInputDomain.makeLocusWitness(observation, rows, [Number(action.data.x), Number(action.data.y)], { reason: label, evidence }) : null;
       if (choice.addressed && !locus) return null;
       const objective = { kind: 'join_visible_population_through_supported_jumps', scope: ref.split(':revision:', 1)[0]!,
@@ -619,14 +643,16 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         ...(actions.length > 1 ? { directionalSeries } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((item, i) => {
-          const explanation = describeCarrierChoice(directionalSeries[i] ?? choice, local,
-            directionalSeries[i - 1]?.effect ?? current, segment, jump, i, operation[0] === 'move' ? operation[1] : undefined, revealGoal);
+          const before = directionalSeries[i - 1]?.effect ?? current, next = directionalSeries[i] ?? choice;
+          const explanation = describeCarrierChoice(next, local, before, segment, jump, i,
+            operation[0] === 'move' ? operation[1] : undefined, revealGoal);
+          const laterLanding = describeLaterRailLanding(local, scene, before, next, segment, i);
           return { action: item, ...(locus ? { point_binding: locus } : {}),
             expected_after: directionalSeries[i]?.effect ?? choice.effect,
-            resolutionExplanation: i === 0 && comparison
-              ? { ...explanation, why: `${explanation.why} ${comparison.why}`,
-                ...(comparison.alternatives.length ? { alternatives: comparison.alternatives } : {}) }
-              : explanation };
+            resolutionExplanation: { ...explanation,
+              why: [explanation.why, laterLanding, i === 0 ? comparison?.why : undefined].filter(Boolean).join(' '),
+              ...(i === 0 && comparison?.alternatives.length ? { alternatives: comparison.alternatives } : {}),
+              ...(i === 0 && revision ? { revision, primaryEvidence: revision.observationRef } : {}) } };
         }),
         sicSituationCard: { strategy, need: 'Bring the separated pieces into one reachable group',
           situation, mode: choice.stage === 'probe' || choice.peerTrial || surveyIngress || segment.purpose === 'reveal' ? 'exploration' : 'solving', evidence, agenda: [],
@@ -666,7 +692,8 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         const matched = !next || !selected ? false : next.matches;
         const observation = !next ? 'The return could not be aligned with the mapped rails. The next move needs a fresh check.'
           : !selected ? 'The click did not show the selection needed for the jump.'
-          : describeCarrierReturn(start, packed(unpackCarrierView(next.view)), choice, { ...local, model: next.nextModel, view: next.view }, matched);
+          : describeCarrierReturn(start, packed(unpackCarrierView(next.view)), choice, { ...local, model: next.nextModel, view: next.view }, matched,
+            next.cameraChanged ? local : undefined);
         const arrivals = next?.loadedArrivals.length ? `${next.loadedArrivals.length === 1 ? 'One platform arrived' : `${next.loadedArrivals.length} platforms arrived`} carrying a piece.`
           : next?.enteringCarriers ? `${next.enteringCarriers} ${next.enteringCarriers === 1 ? 'rail outline entered' : 'rail outlines entered'} the visible area.` : undefined;
         const discoveries = next?.newPegs ? `${next.newPegs === 1 ? 'One additional piece came' : `${next.newPegs} additional pieces came`} into view.` : undefined;
@@ -716,7 +743,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         const selected = choice.stage === 'select' && next?.matches && visibleSelection(local.model, choice.addressed!, first, second, local.view.offset)
           ? choice.addressed : null;
         const direction = choice.stage === 'probe' && next ? fitCarrierMotion(scene, packed(unpackCarrierView(next.view))) : null;
-        const { segment, ingress, ...retained } = local;
+        const { segment, ingress, routeRevision: _, ...retained } = local;
         const newPlot = next?.matches && next.cameraChanged && !local.model.plot ? readPlot(after, next.nextModel) : undefined;
         let learnedPlot = false;
         if (next && newPlot) {
@@ -744,6 +771,13 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
             .filter(cell => testedTargets.has(cell) && !scene.pegs.has(cell) && !scene.auxiliaries?.has(cell)) : [];
         const peerTest = choice.peerTrial && choice.stage === 'jump';
         const arrival = surveyIngress && next?.matches && next.loadedArrivals.length === 1 ? next.loadedArrivals[0] : null;
+        const discoveredPieces = next?.newPegs ?? 0;
+        const changedScene = next?.matches && !remaining.length
+          ? discoveredPieces ? `The previous return revealed ${discoveredPieces === 1 ? 'one additional piece' : `${discoveredPieces} additional pieces`}. SIC plans again with their positions in the map.`
+            : learnedPlot ? 'The previous return exposed a new support. SIC includes it when planning the next jump.'
+              : learnedVacancy ? 'The previous return showed how a platform follows another into its former position. SIC uses that motion to plan again.'
+                : next.enteringCarriers || next.leavingCarriers ? 'The set of visible platforms changed. SIC plans again from the measured platform positions.' : null
+          : null;
         state = { ...retained, selected, model: next?.nextModel ?? local.model, view: next?.view ?? local.view,
           ...(surveyIngress && next?.matches && motion && (ingress || next.enteringCarriers) ? { ingress: motion } : {}),
           ...(arrival && motion ? { traffic: { cell: arrival, inward: motion } } : {}),
@@ -752,6 +786,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
           ...(peerTest && next?.matches === true ? { peerJumpEvidence: after.observation_ref }
             : peerTest && next?.matches === false ? { peerJumpRefuted: true } : {}),
           ...(segment && remaining.length ? { segment: { ...segment, path: remaining } } : {}),
+          ...(changedScene ? { routeRevision: { observationRef: after.observation_ref, explanation: changedScene } } : {}),
           ...(learnedVacancy ? { followVacated: true } : {}),
           refs: [...local.refs.slice(-6), after.observation_ref],
           tested: choice.stage === 'probe' ? [...local.tested, scopeAttempt(action.action_ref, current)] : local.tested,
