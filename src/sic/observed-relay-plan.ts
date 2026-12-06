@@ -20,6 +20,7 @@ export type RelayModel = {
   linkedControls?: boolean;
   trialControl?: number;
   trialWeightOnly?: boolean;
+  jointMotion?: readonly ({ peerReach: number; pieceReach: number } | undefined)[];
   guidingControls?: number[];
   platforms?: RelayPlatform[];
   heldBy?: {actor:number; cell:number};
@@ -114,6 +115,26 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
   if(state)return {state,keys:[...transfers.values()]};
 }
 
+function jointMoves(model: RelayModel, state: RelayState, start: number, axis: number,
+  ranges: NonNullable<RelayModel['jointMotion']>[number]) {
+  const moving = new Map([[start, start + axis]]);
+  if (!ranges) return moving;
+  for (const [cells, reach] of [[state.actors, ranges.peerReach], [state.loads, ranges.pieceReach]] as const) {
+    for (const cell of cells) {
+      const horizontal = Math.abs(cell % 64 - start % 64);
+      const vertical = Math.abs(Math.floor(cell / 64) - Math.floor(start / 64));
+      const destination = cell + axis;
+      if (cell !== start && Math.max(horizontal, vertical) <= reach
+        && !blocked(model, state, destination) && stands(model, state, destination)) moving.set(cell, destination);
+    }
+  }
+  for (;;) {
+    const blockedOrigins = [...moving].filter(([, destination]) => occupied(state, destination) && !moving.has(destination));
+    if (!blockedOrigins.length) return moving;
+    for (const [origin] of blockedOrigins) moving.delete(origin);
+  }
+}
+
 function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch[] {
   const out:Branch[]=[];
   for(const [actor,start] of origin.actors.entries()){
@@ -135,6 +156,15 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
       for(const {action,axis} of controls){
         const dest=at+axis;
         if(blocked(model,s,dest))continue;
+        const ranges = model.jointMotion?.[actor];
+        if (ranges) {
+          const moving = jointMoves(model, s, at, axis, ranges);
+          if (moving.size > 1 && moving.has(at)) {
+            const after = shift(model, s, moving);
+            if (after) emit(action, after);
+            continue;
+          }
+        }
         if(occupied(s,dest)){
           const moves=new Map([[at,dest]]);
           let p=dest, count=0;
