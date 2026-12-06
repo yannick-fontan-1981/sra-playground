@@ -36,12 +36,14 @@ type Motion = { input: string; prediction: Move };
 type ParallelDelivery = { ink: number; ref: string; track?: NativePoint; returns: Record<string, Record<string, number>>;
   probes: Record<string, string[]>; approach: Motion[]; waits: Record<string, number> };
 type Intent = 'motion' | 'attach' | 'release';
+type DeliveryRoute = { part: NativePoint; receiver: NativePoint; approach: NativePoint | null; actions: number };
 type TransferRoute = { part: NativePoint; contact: NativePoint; landing: NativePoint; handoff: boolean };
+type ComparedRoutes<Route> = Route & { count: number; alternatives: readonly Route[] };
 type Step = { input: string; intent: Intent; prediction: Move | null; target: NativePoint | null; waitForTransport?: true;
   intercept?: true;
   interceptApproach?: { stance: NativePoint; forecastTurns?: number };
-  route?: Motion[]; delivery?: { part: NativePoint; receiver: NativePoint; actions: number; alternatives: number };
-  transfer?: TransferRoute & { alternatives: number } };
+  route?: Motion[]; delivery?: ComparedRoutes<DeliveryRoute>;
+  transfer?: ComparedRoutes<TransferRoute & { moves: number }> };
 type TransferOption = { step: Step; cost: number; transfer: TransferRoute };
 type WalkStep = { input: string; before: Scene; after: Scene; cargoBefore: NativePoint | null; cargoAfter: NativePoint | null;
   withdrawnContact?: NativePoint };
@@ -86,16 +88,41 @@ function contactForecastDue(step: Step, index: number): NativePoint | null {
   return step.interceptApproach?.forecastTurns === index + 1 ? step.target : null;
 }
 
+function explainDeliveryAlternatives(step: Step) {
+  const compareCost = (selected: number, other: number, unit: string, tie: string) => other === selected
+    ? `Both routes require ${selected} ${unit}${selected === 1 ? '' : 's'}. ${tie}`
+    : `This route requires ${other} ${unit}${other === 1 ? '' : 's'} from the current position. The selected route requires ${selected}.`;
+  const option = (id: string, reason: string) => ({ id, reason, applicability: 'applicable', result: 'lower_priority' });
+  const { delivery, transfer } = step;
+  if (delivery) return delivery.alternatives.map(({ part, receiver, approach, actions }) => option(
+    `Deliver the part at ${deliveryPosition(part)} to ${deliveryPosition(receiver)}${approach ? ` via ${deliveryPosition(approach)}` : ''}`,
+    compareCost(delivery.actions, actions, 'command', !same(delivery.part, part)
+      ? 'For equal-length routes, SIC orders parts by column, then row.'
+      : !same(delivery.receiver, receiver) ? 'For this part, SIC breaks the tie by ordering receivers by column, then row.'
+        : 'For the same part and receiver, SIC breaks the tie with its fixed order of facing directions.'),
+  ));
+  if (transfer) return transfer.alternatives.map(({ part, landing, contact, handoff, moves }) => option(
+    `Bring the part at ${deliveryPosition(part)} to ${handoff ? 'the handoff tile at ' : ''}${deliveryPosition(landing)} via ${deliveryPosition(contact)}`,
+    compareCost(transfer.moves, moves, 'movement command', !same(transfer.part, part)
+      ? 'For equal-length routes, SIC orders parts by column, then row.'
+      : 'For this part, SIC keeps the first approach it considered.'),
+  ));
+  return [];
+}
+
 function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: number, known: boolean) {
   const { geometry, held } = local;
   if (step.delivery) {
-    const { part, receiver, actions, alternatives } = step.delivery;
+    const { part, receiver, approach, actions, count } = step.delivery;
     if (step.intent === 'release' && same(part, receiver)) {
       return `The part is already over the receiving cell at ${deliveryPosition(receiver)}. Releasing it tests whether it stays there in its resting state.`;
     }
     const required = actions - index;
-    return `The selected delivery takes the part from ${deliveryPosition(part)} to the receiver at ${deliveryPosition(receiver)}. `
-      + `${required} ${required === 1 ? 'action remains' : 'actions remain'} on the selected route. It has the fewest actions among ${alternatives} ${alternatives === 1 ? 'route' : 'routes'} the model could complete.`;
+    const stance = approach && index === 0 ? ` First approach the part from ${deliveryPosition(approach)}.` : '';
+    const comparison = index > 0 ? '' : count === 1 ? ' This is the only complete route the model found.'
+      : ` It has the fewest commands among ${count} routes the model could complete.`;
+    return `Deliver the part at ${deliveryPosition(part)} to the receiver at ${deliveryPosition(receiver)}.${stance} `
+      + `${required} ${required === 1 ? 'command remains' : 'commands remain'} on the selected route.${comparison}`;
   }
   if (step.interceptApproach && step.target) {
     const stance = deliveryPosition(step.interceptApproach.stance);
@@ -119,13 +146,14 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
   }
   if (step.intercept) return 'The other carrier is directly in front. A contact here tests whether it can be removed from the delivery route.';
   if (step.transfer) {
-    const { part, contact, landing, handoff, alternatives } = step.transfer;
+    const { part, contact, landing, handoff, count, moves } = step.transfer;
     const destination = handoff ? `the handoff tile at ${deliveryPosition(landing)}` : `the receiving cell at ${deliveryPosition(landing)}`;
-    if (step.intent === 'release') return `The part is at ${destination}. Check whether it stays there after detaching.`;
-    if (step.intent === 'attach') return `The part at ${deliveryPosition(part)} is in front. Test whether it attaches so it can be brought to ${destination}.`;
+    const comparison = index === 0 && count > 1
+      ? ` This route uses ${moves} movement ${moves === 1 ? 'command' : 'commands'}, the fewest among ${count} projected routes.` : '';
+    if (step.intent === 'release') return `The part is at ${destination}. Check whether it stays there after detaching.${comparison}`;
+    if (step.intent === 'attach') return `The part at ${deliveryPosition(part)} is in front. Test whether it attaches so it can be brought to ${destination}.${comparison}`;
     const remaining = step.route ? step.route.length - index : 0;
     const progress = remaining ? ` This leg has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.` : '';
-    const comparison = index === 0 && alternatives > 1 ? ` SIC chose the fewest movement commands among ${alternatives} projected routes.` : '';
     const purpose = handoff ? ' The other piece can then try collecting it from the other side.' : '';
     return (held ? `Carry the attached part toward ${destination}. The route has room for both pieces.`
       : `Approach ${deliveryPosition(contact)} to face the part at ${deliveryPosition(part)} before carrying it to ${destination}.`)
@@ -668,8 +696,12 @@ function planDelivery(local: State, scene: Scene, rows: NativeRows, commands: Re
   }
   choices.sort((a, b) => a.length - b.length || a.index - b.index || compare(a.target, b.target) || compare(a.face, b.face));
   const chosen = choices[0];
-  return chosen ? { ...chosen.step, delivery: { part: parts[chosen.index]!, receiver: chosen.target,
-    actions: chosen.length, alternatives: choices.length } } : null;
+  if (!chosen) return null;
+  const describeRoute = ({ index, target, face, length }: (typeof choices)[number]): DeliveryRoute => {
+    const part = parts[index]!;
+    return { part, receiver: target, approach: held ? null : sub(part, face), actions: length };
+  };
+  return { ...chosen.step, delivery: { ...describeRoute(chosen), count: choices.length, alternatives: choices.slice(1, 4).map(describeRoute) } };
 }
 
 function parallelReceiverGeometry(rows: NativeRows, candidate: Geometry | null, previous: State | null): Geometry | null {
@@ -803,7 +835,9 @@ function onSendingSide(relay: Relay, site: NativePoint): boolean {
 
 function chosenTransfer(options: TransferOption[]): Step | null {
   const selected = options[0];
-  return selected ? { ...selected.step, transfer: { ...selected.transfer, alternatives: options.length } } : null;
+  if (!selected) return null;
+  return { ...selected.step, transfer: { ...selected.transfer, moves: selected.cost, count: options.length,
+    alternatives: options.slice(1, 4).map(({ transfer, cost }) => ({ ...transfer, moves: cost })) } };
 }
 
 function planPassage(local: State, scene: Scene, commands: Readonly<Record<string, NativePoint>>, peers: NativePoint[]): Step | null {
@@ -1432,7 +1466,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(step.target)}` : ' in place'} after detaching.`
             : deliveryMovement(origin, motion);
           const why = explainDeliveryChoice(local, origin, step, index, !!known);
-          return { action, expected_after, resolutionExplanation: { why, expected, evidence } };
+          const alternatives = index === 0 ? explainDeliveryAlternatives(step) : [];
+          return { action, expected_after, resolutionExplanation: { why, expected, evidence,
+            ...(alternatives.length ? { alternatives } : {}) } };
         }),
         ...(walk ? { walk } : {}), ...(peerGuard ? { peerGuard } : {}),
         ...(sectorWalk && peerGuard ? { sectorWalk: true } : {}),

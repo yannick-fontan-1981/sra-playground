@@ -359,7 +359,7 @@ function sameExecution(previous: ResolutionStep, next: ResolutionStep): boolean 
     && previous.title === next.title && previous.check?.matched === true && next.check?.matched === true
     && !previous.check.experimentVerdict && !next.check.experimentVerdict
     && !previous.completed && !next.completed && !previous.recovery && !next.recovery
-    && !previous.projectedPaths && !next.projectedPaths
+    && !previous.projectedPaths && !next.projectedPaths && !previous.decisionBoard && !next.decisionBoard
     && previous.proof?.label !== 'Observed animation' && next.proof?.label !== 'Observed animation'
     && !previous.publicResponse && !next.publicResponse
     && previous.recordedEffect === next.recordedEffect && (!next.recordedEffect || previous.result === next.result)
@@ -491,8 +491,9 @@ export class ResolutionHistory {
       this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
     }
     const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
-    const focus = plan?.resolutionEvidence?.boardFocus;
-    const decisionBoard = step.completed && before && focus && !isCompletionProof(step.proof?.label)
+    const evidence = plan?.resolutionEvidence;
+    const focus = evidence?.boardFocus;
+    const decisionBoard = (step.completed || evidence?.retainDecisionBoard) && before && focus && !isCompletionProof(step.proof?.label)
       ? captureDecisionBoard(before, focus) : undefined;
     const decided = !!(receipt.decision || plan);
     if (decided) level.decisions++;
