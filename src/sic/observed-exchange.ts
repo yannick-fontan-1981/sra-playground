@@ -502,13 +502,22 @@ export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number,
   const finishesAtExit = plan.steps.at(-1)?.after.actor === field.exit;
   const preservedControl = pressureTarget && !field.unresolvedControls?.includes(pressureTarget)
     && previous.pieces.includes(pressureTarget) && next.pieces.includes(pressureTarget);
+  const [x, y] = point(next.actor);
+  const clearance = field.threat && next.threats?.length
+    ? Math.min(...next.threats.map(cell => {
+      const [u, v] = point(cell);
+      return Math.abs(x - u) + Math.abs(y - v);
+    })) / plan.roles.grid.pitch : 0;
+  const safeLanding = !preservedControl && Number.isInteger(clearance) && clearance >= 2
+    ? `An earlier landing beside a hazard ended the run. This step goes through ${cellName(next.actor)}, ${clearance} squares from the nearest tracked hazard, toward the exit at (${field.exit}).`
+    : undefined;
   const walkingReason = passage && doorOpen(passage, previous)
     ? `The passage at (${next.actor}) is open in the current arrangement. This move takes the controlled piece through it.`
-    : finishesAtExit
+    : safeLanding ?? (finishesAtExit
       ? `This step goes through ${cellName(next.actor)} toward the identified exit at (${field.exit}). The route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.`
       : preservedControl
         ? `The weight keeps the linked control at (${pressureTarget}) pressed while the controlled piece crosses ${cellName(next.actor)} on the route to the exit at (${field.exit}).`
-        : `This step goes through ${cellName(next.actor)} toward the next interaction in the projected route.`;
+        : `This step goes through ${cellName(next.actor)} toward the next interaction in the projected route.`);
   const why = next.actor === field.exit ? 'The route reaches the previously identified exit with this move.'
     : bridgeTarget && !previous.bridges?.includes(bridgeTarget)
       ? `The route needs a foothold on ${cellName(bridgeTarget)}. Earlier contact showed how a closing passage can turn a movable piece into a support there.`
