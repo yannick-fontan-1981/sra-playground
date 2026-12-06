@@ -2,6 +2,8 @@ import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-nati
 import { inferFrameRoleGrid } from './frame-role-hypotheses.ts';
 
 export type LandingOutline = { readonly landing: NativeBox; readonly actor: NativeBox; readonly ink: number };
+export type LandingPeer = { readonly selected: NativeBox; readonly candidate: NativeBox;
+  readonly ink: number; readonly peerInk: number; readonly marker: number };
 
 function tile(rows: NativeRows, [left, top, right, bottom]: NativeBox): number[] {
   return rows.slice(top, bottom + 1).flatMap(row => row.slice(left, right + 1));
@@ -54,4 +56,31 @@ export function reachedLandingOutline(rows: NativeRows, outline: LandingOutline)
   const pitch = outline.landing[2] - outline.landing[0] + 1;
   return crossAt(tile(rows, outline.landing), pitch)?.ink === outline.ink
     && crossAt(tile(rows, outline.actor), pitch)?.ink !== outline.ink;
+}
+
+export function landingPeers(rows: NativeRows, outline: LandingOutline, floor: number): LandingPeer[] {
+  const grid = inferFrameRoleGrid(rows);
+  if (!grid || grid.cellWidthPx !== grid.cellHeightPx) return [];
+  const { cellWidthPx: pitch, originXPx, originYPx, columns, rows: height } = grid;
+  const selected = crossAt(tile(rows, outline.landing), pitch);
+  if (selected?.ink !== outline.ink || selected.marker === undefined) return [];
+  const peers: LandingPeer[] = [];
+  for (let row = 0; row < height; row++) for (let column = 0; column < columns; column++) {
+    const x = originXPx + column * pitch, y = originYPx + row * pitch;
+    const candidate: NativeBox = [x, y, x + pitch - 1, y + pitch - 1];
+    const pixels = tile(rows, candidate), body = crossAt(pixels, pitch);
+    if (body && body.ink !== selected.ink && body.marker === undefined && pixels[0] === floor
+      && pixels[pitch - 1] === floor && pixels[pixels.length - pitch] === floor && pixels.at(-1) === floor) {
+      peers.push({ selected: outline.landing, candidate, ink: selected.ink, peerInk: body.ink, marker: selected.marker });
+    }
+  }
+  const distance = ([x, y]: NativeBox) => Math.abs(x - outline.actor[0]) + Math.abs(y - outline.actor[1]);
+  return peers.sort((a, b) => distance(a.candidate) - distance(b.candidate));
+}
+
+export function selectionReachedPeer(rows: NativeRows, proof: LandingPeer): boolean {
+  const pitch = proof.candidate[2] - proof.candidate[0] + 1;
+  const selected = crossAt(tile(rows, proof.selected), pitch), peer = crossAt(tile(rows, proof.candidate), pitch);
+  return selected?.ink === proof.ink && selected.marker === undefined
+    && peer?.ink === proof.peerInk && peer.marker === proof.marker;
 }

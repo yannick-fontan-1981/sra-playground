@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { observeLandingOutline, reachedLandingOutline } from '../src/sic/visible-landing-outline.ts';
+import { landingPeers, observeLandingOutline, reachedLandingOutline, selectionReachedPeer } from '../src/sic/visible-landing-outline.ts';
 
 for (const pitch of [3, 5]) test(`a ${pitch}-pixel outline over a patterned surface predicts a landing to test`, () => {
   const size = 8 * pitch + 4, midpoint = Math.floor(pitch / 2);
@@ -32,6 +32,18 @@ for (const pitch of [3, 5]) test(`a ${pitch}-pixel outline over a patterned surf
   assert.equal(outline.actor[0], 2 + 2 * pitch);
   assert.equal(reachedLandingOutline(aligned, outline), false);
   assert.equal(reachedLandingOutline(landed, outline), true);
+
+  const other = pitch === 3 ? 6 : 14;
+  paint(landed, 3, 2, cross(other));
+  paint(landed, 0, 0, cross(7));
+  const peers = landingPeers(landed, outline, 3);
+  assert.deepEqual(peers.map(peer => peer.peerInk), [other, 7]);
+  assert.equal(selectionReachedPeer(landed, peers[0]!), false);
+  paint(landed, 5, 5, cross(12));
+  paint(landed, 3, 2, cross(other, 0));
+  assert.equal(selectionReachedPeer(landed, peers[0]!), true);
+  assert.equal(selectionReachedPeer(landed, peers[1]!), false);
+
   assert.equal(observeLandingOutline(aligned, aligned), undefined);
   paint(before, 5, 5, cross(1));
   assert.equal(observeLandingOutline(before, aligned), undefined);
