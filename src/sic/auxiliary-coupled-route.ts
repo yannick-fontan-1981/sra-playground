@@ -9,9 +9,15 @@ type Field = { top: number; left: number; pitch: number; height: number; width: 
 type PairCells = readonly [number, number];
 type Position = { members: PairCells; auxiliaries: number[]; selected: number | null };
 type Step = { position: Position; direction?: number; click?: NativeBox; auxiliary?: number; parking?: number; stoppedMember?: number };
+type ParkingStart = { readonly first?: Pick<Parking, 'auxiliary' | 'destination'>; readonly commands: number };
+type StartingChoices = { readonly planLength: number } & (
+  { readonly kind: 'parking'; readonly alternatives: readonly ParkingStart[] }
+  | { readonly kind: 'movable_stop'; readonly starts: readonly Step[] }
+);
 export type AuxiliaryRoute = { epoch: number; field: Field; position: Position; steps: Step[];
   focusPaint: { pair: number; auxiliary: number } | null; evidence: string[]; frame: string; stopped?: boolean;
-  initialLeftFirst?: boolean; singleAuxiliary?: boolean; clearances?: { cell: number; evidence: string }[] };
+  initialLeftFirst?: boolean; singleAuxiliary?: boolean; clearances?: { cell: number; evidence: string }[];
+  startingChoices?: StartingChoices };
 
 function cellBox(field: Field, cell: number): NativeBox {
   const left = field.left + cell % field.width * field.pitch;
@@ -89,11 +95,20 @@ function parkingOptions(field: Field, position: Position, auxiliary: number): Pa
   return options;
 }
 
-function planParking(field: Field, position: Position): Step[] | null {
+function planParking(field: Field, position: Position) {
   let budget = 3500;
+  const parkingKey = (start?: Pick<Parking, 'auxiliary' | 'destination'>) =>
+    start ? `${start.auxiliary}:${start.destination}` : 'keep_positions';
+  const starts = new Map<string, ParkingStart>();
   const find = (current: Position, moves: Parking[], cost: number, best: Step[] | null): Step[] | null => {
     if (budget-- <= 0 || (best && cost >= best.length)) return best;
     const route = meetingPath(field, current.members, current.auxiliaries);
+    if (route) {
+      const first = moves[0], key = parkingKey(first), commands = cost + route.length;
+      if (commands < (starts.get(key)?.commands ?? Infinity)) {
+        starts.set(key, { ...(first ? { first: { auxiliary: first.auxiliary, destination: first.destination } } : {}), commands });
+      }
+    }
     if (route && (!best || cost + route.length < best.length)) {
       let projected = position;
       const steps: Step[] = [];
@@ -128,21 +143,29 @@ function planParking(field: Field, position: Position): Step[] | null {
     }
     return best;
   };
-  return find(position, [], 0, null);
+  const steps = find(position, [], 0, null);
+  if (!steps?.length) return null;
+  const first = steps[0]!;
+  const selected = parkingKey(first.auxiliary !== undefined && first.parking !== undefined
+    ? { auxiliary: first.auxiliary, destination: first.parking } : undefined);
+  const alternatives = [...starts.entries()].filter(([key]) => key !== selected).map(([, start]) => start)
+    .sort((a, b) => a.commands - b.commands).slice(0, 3);
+  return { steps, startingChoices: { kind: 'parking', alternatives, planLength: steps.length } satisfies StartingChoices };
 }
 
-function planWithMovableStop(field: Field, start: Position, remaining: number): Step[] | null {
+function planWithMovableStop(field: Field, start: Position, remaining: number) {
   type Node = { position: Position; parent: number; step?: Step; depth: number };
   const signature = ({ members, auxiliaries: [block], selected }: Position) => [...members, block, selected ?? -1].join(',');
   const queue: Node[] = [{ position: start, parent: -1, depth: 0 }];
   const seen = new Set([signature(start)]);
+  const starts: Step[] = [];
   for (let i = 0; i < queue.length; i++) {
     const { position, depth } = queue[i]!;
     const { selected, members, auxiliaries } = position;
     if (members[0] === members[1]) {
       const path: Step[] = [];
       for (let node = queue[i]!; node.step; node = queue[node.parent]!) path.push(node.step);
-      return path.reverse();
+      return { steps: path.reverse(), startingChoices: { kind: 'movable_stop', starts, planLength: path.length } satisfies StartingChoices };
     }
     if (depth >= remaining) continue;
     const [block] = auxiliaries;
@@ -151,6 +174,7 @@ function planWithMovableStop(field: Field, start: Position, remaining: number): 
       if (seen.has(key) || queue.length >= 30_000) return;
       seen.add(key);
       queue.push({ position: step.position, step, parent: i, depth: depth + 1 });
+      if (i === 0) starts.push(step);
     };
     if (selected === null) {
       for (const [direction, motion] of field.controls.entries()) {
@@ -209,12 +233,12 @@ export function measureAuxiliaryRoute(rows: NativeRows, pair: CoupledPair, floor
   const position = { members, auxiliaries, selected: null };
   const initialLeftFirst = members[0] % width < members[1] % width;
   if (knownAuxiliary !== undefined) {
-    const steps = planWithMovableStop(field, position, remaining);
-    return steps?.length ? { epoch, frame, field, position, steps, focusPaint: null, evidence, initialLeftFirst, singleAuxiliary: true } : null;
+    const plan = planWithMovableStop(field, position, remaining);
+    return plan?.steps.length ? { epoch, frame, field, position, ...plan, focusPaint: null, evidence, initialLeftFirst, singleAuxiliary: true } : null;
   }
-  const steps = planParking(field, position);
-  if (!steps?.[0]?.click) return null;
-  return { epoch, frame, field, position, steps, focusPaint: null, evidence, initialLeftFirst };
+  const plan = planParking(field, position);
+  if (!plan?.steps[0]?.click) return null;
+  return { epoch, frame, field, position, ...plan, focusPaint: null, evidence, initialLeftFirst };
 }
 
 export function auxiliarySubjects({ field, position, steps }: AuxiliaryRoute) {
@@ -253,8 +277,34 @@ export function rememberAuxiliaryClearance({ field, position, steps, clearances 
   return [...remaining.filter(clearance => clearance.cell !== vacated), { cell: vacated, evidence }];
 }
 
-export function explainAuxiliaryStep({ field, position, steps, clearances = [] }: AuxiliaryRoute) {
+function explainAuxiliaryStarts(field: Field, position: Position, step: Step, startingChoices: StartingChoices) {
+  const option = (id: string, reason: string) => ({ id, reason, applicability: 'applicable', result: 'lower_priority' });
+  if (startingChoices.kind === 'parking') return startingChoices.alternatives.map(({ first, commands }) => {
+    const label = first
+      ? `Start by moving the obstacle at ${auxiliaryLocation(field, position.auxiliaries[first.auxiliary]!)} to ${auxiliaryLocation(field, first.destination)}`
+      : 'Keep the obstacles in their current places';
+    const reason = commands === startingChoices.planLength
+      ? `This route also needs ${commands} commands. SIC found the selected route first.`
+      : `The model found a ${commands}-command route with this start. The selected route needs ${startingChoices.planLength} commands.`;
+    return option(label, reason);
+  });
+  return startingChoices.starts.filter(candidate => candidate !== step).slice(0, 3).map(candidate => {
+    let label: string;
+    if (candidate.auxiliary === undefined) {
+      label = candidate.click ? 'Return control to the pair' : `Move the pieces to ${memberLocations(field, candidate.position.members)}`;
+    } else if (candidate.click) {
+      label = `Select the obstacle at ${auxiliaryLocation(field, position.auxiliaries[candidate.auxiliary]!)}`;
+    } else {
+      label = `Move the obstacle to ${auxiliaryLocation(field, candidate.position.auxiliaries[candidate.auxiliary]!)}`;
+    }
+    return option(label, `The search considered this opening and found a meeting with the selected route first, in ${startingChoices.planLength} commands.`);
+  });
+}
+
+export function explainAuxiliaryStep({ field, position, steps, clearances = [], startingChoices }: AuxiliaryRoute) {
   const step = steps[0]!;
+  const alternatives = startingChoices?.planLength === steps.length ? explainAuxiliaryStarts(field, position, step, startingChoices) : [];
+  const comparison = alternatives.length ? { alternatives } : {};
   const [meeting, other] = steps.at(-1)!.position.members;
   const goal = meeting === other
     ? `The route projects the two pieces meeting at ${auxiliaryLocation(field, meeting)} in ${steps.length} ${steps.length === 1 ? 'command' : 'commands'}, including this one.`
@@ -273,27 +323,27 @@ export function explainAuxiliaryStep({ field, position, steps, clearances = [] }
         : 'This prepares the positions needed to give control back to the pair.';
     if (step.click) return {
       why: `Selecting the obstacle at ${from} lets SIC test whether it can move independently. ${placement} ${goal}`,
-      expected: `Check that the obstacle takes the selection color and stays at ${from}. ${pair}`,
+      expected: `Check that the obstacle takes the selection color and stays at ${from}. ${pair}`, ...comparison,
     };
     return {
       why: `${placement} ${goal}`,
-      expected: `The selected obstacle should move from ${from} to ${destination}. ${pair}`,
+      expected: `The selected obstacle should move from ${from} to ${destination}. ${pair}`, ...comparison,
     };
   }
   if (step.click) return {
     why: `The obstacle placement is ready. Selecting a matching piece tests whether the directional controls return to the pair. ${goal}`,
-    expected: `Check that both pieces take the shared selection color. ${pair}`,
+    expected: `Check that both pieces take the shared selection color. ${pair}`, ...comparison,
   };
   if (step.stoppedMember !== undefined) return {
     why: `The obstacle at ${auxiliaryLocation(field, position.auxiliaries[0]!)} blocks the projected move from ${auxiliaryLocation(field, position.members[step.stoppedMember]!)}. The same input can still move the other piece. ${goal}`,
-    expected: `One piece should stay at its current tile. ${pair}`,
+    expected: `One piece should stay at its current tile. ${pair}`, ...comparison,
   };
   const crossing = clearances.map(clearance => ({ ...clearance, index: pairUsesTileAt(steps, clearance.cell) }))
     .filter(entry => entry.index >= 0).sort((a, b) => a.index - b.index)[0];
   return crossing ? {
     why: `The route uses the tile at ${auxiliaryLocation(field, crossing.cell)} after the obstacle was moved away. ${goal}`,
-    expected: pair, primaryEvidence: crossing.evidence,
-  } : { why: goal, expected: pair };
+    expected: pair, primaryEvidence: crossing.evidence, ...comparison,
+  } : { why: goal, expected: pair, ...comparison };
 }
 
 export function describeVerifiedAuxiliaryStep({ field, position, steps }: AuxiliaryRoute, cleared?: number) {

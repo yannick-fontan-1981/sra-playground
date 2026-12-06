@@ -55,6 +55,8 @@ test('two separately controlled bodies can divide a constellation of the same co
   if (next?.kind === 'move') {
     assert.equal(next.key, 'right');
     assert.deepEqual(next.goal, [10, 5]);
+    assert.equal(next.commands, 1);
+    assert.deepEqual(next.routeStarts, ['up', 'down', 'left', 'right']);
   }
 });
 
@@ -63,10 +65,12 @@ test('an obstructed outline can change its span and an obstructed line can stay 
   const motion: StopMemory['motion'] = [['up', [0, -1]], ['down', [0, 1]], ['left', [-1, 0]], ['right', [1, 0]]];
   const frame: StopScene = { active: 0, pieces: [{ color: 8, shape: { kind: 'frame', box: [2, 6, 6, 10] },
     markers: [[3, 5], [6, 5], [3, 10], [6, 10]] }] };
-  const route = planStopPlacement(layout, frame, motion, [])!;
+  const starts: string[] = [];
+  const route = planStopPlacement(layout, frame, motion, [], starts)!;
   assert.equal(route.length, 1);
   assert.equal(route[0]!.effect, 'frame:horizontal');
   assert.ok(coversStopMarkers(route[0]!.expected.pieces[0]!));
+  assert.ok(starts.includes(route[0]!.action) && starts.length > 1);
 
   const unchanged = Array.from({ length: 16 }, () => Array<number>(16).fill(0));
   for (let x = 2; x <= 6; x++) unchanged[6]![x] = unchanged[10]![x] = 8;
@@ -77,7 +81,9 @@ test('an obstructed outline can change its span and an obstructed line can stay 
   const refuted = observeStopPlacement(local, route[0]!, unchanged, 'contact-did-not-deform');
   assert.deepEqual(refuted.confirmed, []);
   assert.deepEqual(refuted.rejected, [stopEdgeKey(frame, 'right')]);
-  assert.notEqual(planStopPlacement(layout, frame, motion, refuted.rejected)?.[0]?.action, 'right');
+  const remainingStarts: string[] = [];
+  assert.notEqual(planStopPlacement(layout, frame, motion, refuted.rejected, remainingStarts)?.[0]?.action, 'right');
+  assert.ok(!remainingStarts.includes('right'));
 
   const cross: StopScene = { active: 0, pieces: [{ color: 9,
     shape: { kind: 'cross', horizontal: [3, 6, 11], vertical: [3, 6, 9] }, markers: [[4, 6], [12, 6], [6, 3], [6, 9]] }] };

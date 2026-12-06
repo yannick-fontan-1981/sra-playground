@@ -157,13 +157,15 @@ export function nextMarkerMaterialMove(measured: ConstellationEvidence, keys: re
     return allPlaced ? null : { kind: 'cycle' as const };
   }
   type Move = { key: string; next: Point; contact?: MaterialContact };
-  type State = { pose: Point; ready: boolean; first: Move | null; source?: NativeBox };
+  type State = { pose: Point; ready: boolean; first: Move | null; commands: number; source?: NativeBox };
   const motions = [...measured.motion].filter(([key]) => keys.includes(key));
-  const queue: State[] = [{ pose: current, ready: body.color === destination.color, first: null }];
+  const queue: State[] = [{ pose: current, ready: body.color === destination.color, first: null, commands: 0 }];
+  const routeStarts: string[] = [];
   const seen = new Set<string>();
   for (let i = 0; i < queue.length; i++) {
     const state = queue[i]!, goal = state.ready ? goals.get(pointKey(state.pose)) : undefined;
-    if (goal && state.first) return { kind: 'move' as const, ...state.first, goal, source: state.source };
+    if (goal && state.first) return { kind: 'move' as const, ...state.first, goal, source: state.source,
+      commands: state.commands, routeStarts };
     for (const [key, vector] of motions) {
       const next = constellationPlus(state.pose, vector), [x, y] = next;
       if (x < 0 || y < 0 || x >= model.width || y >= model.height || model.boundary_overlay.has(next)) continue;
@@ -174,7 +176,8 @@ export function nextMarkerMaterialMove(measured: ConstellationEvidence, keys: re
       const visit = pointKey(next) + ':' + ready;
       if (seen.has(visit)) continue;
       seen.add(visit);
-      queue.push({ pose: next, ready, source: expected ? region.box : state.source,
+      if (!state.first) routeStarts.push(key);
+      queue.push({ pose: next, ready, source: expected ? region.box : state.source, commands: state.commands + 1,
         first: state.first ?? { key, next, ...(region ? { contact: { region, expected } } : {}) } });
     }
   }

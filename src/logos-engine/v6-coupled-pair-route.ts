@@ -20,6 +20,7 @@ export interface CoupledPairRoute {
   one_sided_steps: number;
   grid_ref: string;
 }
+export type CoupledPairOpening = { action: string; pieces: readonly [CoupledPairBox, CoupledPairBox] };
 type Position = readonly [row: number, column: number];
 type JointState = readonly [firstRow: number, firstColumn: number, secondRow: number, secondColumn: number];
 interface Cell {
@@ -57,6 +58,7 @@ export function jointCoupledPairRoute(
   limit: number,
   _evidence: readonly string[] = [],
   excludeMixtures = false,
+  openings?: CoupledPairOpening[],
 ): CoupledPairRoute | null {
   const size = pair.size, entries = Object.entries(controls);
   if (!entries.length || entries.some(([, delta]) => Math.abs(delta[0]!) + Math.abs(delta[1]!) !== size)) return null;
@@ -131,6 +133,10 @@ export function jointCoupledPairRoute(
   const maxDepth = Math.min(40, Math.max(1, Math.trunc(Math.min(40, limit))));
   const queue: SearchNode[] = [{ state: initial, depth: 0, parent: null, action: null }];
   const visited = new Set([stateKey(initial)]);
+  const pixelBox = (row: number, column: number): CoupledPairBox => {
+    const top = rowOffset + row * size, left = columnOffset + column * size;
+    return [top, left, top + size - 1, left + size - 1];
+  };
   let expanded = 0, endpoint = -1;
   for (let cursor = 0; cursor < queue.length && expanded < 4096; cursor++) {
     const node = queue[cursor]!;
@@ -144,6 +150,7 @@ export function jointCoupledPairRoute(
       if (visited.has(key)) continue;
       visited.add(key);
       queue.push({ state: next, depth: node.depth + 1, parent: cursor, action });
+      if (cursor === 0) openings?.push({ action, pieces: [pixelBox(next[0], next[1]), pixelBox(next[2], next[3])] });
     }
   }
   if (endpoint < 0) return null;
@@ -153,10 +160,6 @@ export function jointCoupledPairRoute(
   if (!actions.length) return null;
   const deltaByAction = new Map(deltas), expected: CoupledPairBox[][] = [];
   let replay = initial, oneSided = 0;
-  const pixelBox = (row: number, column: number): CoupledPairBox => {
-    const top = rowOffset + row * size, left = columnOffset + column * size;
-    return [top, left, top + size - 1, left + size - 1];
-  };
   for (const action of actions) {
     const next = transition(replay, deltaByAction.get(action)!)!;
     const firstMoved = next[0] !== replay[0] || next[1] !== replay[1];
