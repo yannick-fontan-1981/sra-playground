@@ -17,6 +17,7 @@ export interface ResolutionStep {
   readonly title: string;
   readonly rationale?: string;
   readonly expected?: string;
+  readonly plannedTest?: ResolutionEvidence['plannedTest'];
   readonly measurement?: boolean;
   readonly evidence?: ResolutionEvidence['observations'];
   readonly revision?: ResolutionEvidence['revision'];
@@ -50,6 +51,8 @@ export interface ResolutionLevel {
   readonly phases: readonly ResolutionStep[];
   readonly timeline: readonly ResolutionStep[];
   readonly stop?: string;
+  readonly stoppedAt?: { readonly action: number; readonly result: string; readonly plannedTest?: ResolutionEvidence['plannedTest'] };
+  readonly repeatedReturns?: { readonly firstAction: number; readonly actions: number; readonly period: number };
   readonly recentObjectives?: { readonly commands: number; readonly repeated: readonly { readonly title: string; readonly count: number }[] };
   readonly omitted: number;
 }
@@ -61,7 +64,7 @@ export function isCompletionProof(label: string | undefined): boolean {
 type PublicAction = { readonly sessionId: string; readonly level: number; readonly sequence: number;
   readonly command: number; readonly completed: boolean };
 type Landmark = { readonly priority: number; readonly step: ResolutionStep; readonly captured?: true;
-  readonly measured?: readonly string[]; readonly decided?: boolean };
+  readonly measured?: readonly string[]; readonly decided?: boolean; readonly returnIdentity?: string };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof'] }>; };
@@ -300,6 +303,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     step: { action: receipt.sequence, latest: receipt.sequence, count: 1, command: receipt.command,
       title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
+      ...(evidence?.plannedTest ? { plannedTest: evidence.plannedTest } : {}),
       ...(evidence?.mode === 'measurement' ? { measurement: true } : {}),
       evidence: evidence?.observations, revision: evidence?.revision, alternatives: evidence?.alternatives, execution: evidence?.execution,
       ...(opening ? { contactFindings: receipt.contactDiscoveries!.findings.slice(0, 3) } : {}),
@@ -379,6 +383,22 @@ function countRecentObjectives(actions: readonly Landmark[]) {
   return repeated.length ? { commands: recent.length, repeated } : undefined;
 }
 
+function findRepeatedReturns(actions: readonly Landmark[], recoveries: ReadonlyMap<number, string>): ResolutionLevel['repeatedReturns'] {
+  const recent = actions.slice(-96);
+  const identities = recent.map(({ step, returnIdentity }) => recoveries.has(step.action) ? undefined : returnIdentity);
+  let repeated: ResolutionLevel['repeatedReturns'];
+  for (let period = 1; period * 3 <= recent.length; period++) {
+    if (identities.slice(-period).some(identity => identity === undefined)) break;
+    let first = recent.length - period;
+    while (first > 0 && identities[first - 1] !== undefined && identities[first - 1] === identities[first - 1 + period]) first--;
+    const actions = recent.length - first;
+    if (actions >= 3 * period && (!repeated || actions > repeated.actions)) {
+      repeated = { firstAction: recent[first]!.step.action, period, actions };
+    }
+  }
+  return repeated;
+}
+
 /** Keep every executed command in order. Group only consecutive, checked steps of one released plan. */
 export class ResolutionHistory {
   private session: string | null = null;
@@ -427,7 +447,10 @@ export class ResolutionHistory {
     if (why) level.reasons++;
     if (checked) level.checks++;
     if (contradicted) level.contradictions++;
-    level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true, measured, decided });
+    const fingerprint = receipt.nativeCheck?.boardFingerprint;
+    const returnIdentity = fingerprint && decided && !step.returnedToStart && !step.completed && (receipt.command !== 6 || receipt.clickPosition)
+      ? JSON.stringify([step.title, receipt.command, receipt.clickPosition, fingerprint]) : undefined;
+    level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true, measured, decided, returnIdentity });
   }
 
   recordEffects(sessionId: string, returns: readonly RecordedResolutionReturn[], animation?: {
@@ -465,7 +488,12 @@ export class ResolutionHistory {
       });
       const { actions, decisions, reasons, checks, contradictions, completedAt, stop } = record;
       const recentObjectives = stop ? countRecentObjectives(history) : undefined;
-      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, recentObjectives,
+      const last = stop && history.at(-1)?.captured ? entries.at(-1)?.step : undefined;
+      const plannedTest = last?.check?.matched === true && last.check.experimentVerdict !== 'refuted'
+        && !last.recovery && !last.returnedToStart ? last.plannedTest : undefined;
+      const stoppedAt = last ? { action: last.action, result: last.result, ...(plannedTest ? { plannedTest } : {}) } : undefined;
+      const repeatedReturns = stop ? findRepeatedReturns(history, record.recoveries) : undefined;
+      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, stoppedAt, repeatedReturns, recentObjectives,
         phases: selectPhases(entries), timeline: entries.map(item => item.step), omitted: actions - decisions };
     });
   }

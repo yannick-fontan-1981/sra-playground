@@ -9,6 +9,7 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 
 export const queuedPlacementId = 'sic_queued_placement';
 export const learnQueuedPlacementId = 'sic_place_after_observed_queue_controls';
@@ -33,6 +34,21 @@ type Control = { kind: 'translate'; delta: number } | { kind: 'reorder'; permuta
 type Proposal = NativeProposal & { model: Model; geometry: NativeRecord; preparations: (Preparation | null)[];
   preview: unknown; needId: string; visibleInks?: number[] };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+function explainObservedControl(control: Control, previous: Control | undefined): string {
+  if (control.kind === 'receive') return 'An animation frame shows the incoming group settle in its column.';
+  if (control.kind === 'translate') {
+    const distance = Math.abs(control.delta), direction = control.delta < 0 ? 'left' : 'right';
+    return `The group moved ${distance} ${distance === 1 ? 'column' : 'columns'} ${direction} without changing order. The settled cells stayed in place.`;
+  }
+  const count = control.permutations.length;
+  const earlierCount = previous?.kind === 'reorder' ? previous.permutations.length : null;
+  const evidence = count === 0 ? 'The new order contradicts the reorderings SIC had kept.'
+    : earlierCount !== null && earlierCount > count ? `This narrows the possible reorderings from ${earlierCount} to ${count}.`
+    : count === 1 ? 'One reordering fits the observed groups.'
+    : `${count} reorderings still fit the observed groups.`;
+  return `The group changed order within its column. The settled cells stayed in place. ${evidence}`;
+}
 
 function projectPreparation(width: number, rows: readonly number[], empty: number, law: Control | undefined, current: Preparation): Preparation | null {
   if (!law || !(law.kind === 'translate' || law.kind === 'reorder' && law.permutations.length === 1)) return null;
@@ -179,6 +195,7 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
       }
       const field = fieldBounds(scene.geometry);
       const placementColumn = direct?.column ?? mark.column;
+      const inputLabel = observedCommandLabel(action_ref) ?? 'This input';
       const directOutcomes: readonly { removed: number }[] = direct?.outcomes ?? [];
       const reason = horizon
         ? horizon.groups === 1
@@ -199,9 +216,9 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
           } : control?.kind === 'receive' ? {
             why: reason, expected: `The group should settle in column ${(preparations[index - 1]?.column ?? mark.column) + 1}. Watch which occupied cells clear.`,
           } : { why: control?.kind === 'reorder' && control.permutations.length > 1
-            ? 'Earlier returns still fit several possible reorderings. The current group gives another way to tell them apart.'
+            ? `Earlier returns still fit ${control.permutations.length} ways for ${inputLabel} to reorder the group. SIC tests that ambiguity first, using the group now in column ${mark.column + 1}.`
             : control ? 'The earlier return identifies this control, but its effect on the current group still needs checking.'
-              : 'This input has no measured effect on the incoming group yet. Its return can identify a move, a reorder or a placement.',
+              : `${inputLabel} comes first among the unmeasured controls that SIC can still test on this group in column ${mark.column + 1}. Finding which inputs move, reorder or place the group is needed to plan where it lands.`,
           expected: 'Compare the column, the order of the group and the settled cells after this input.' };
           return { action, expected_after: null, resolutionExplanation };
         }), binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -251,7 +268,10 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
       if (state && proposal.visibleInks) state = { ...state,
         levelsCompleted: before.levels_completed,
         observedInks: [...new Set<number>([...state.observedInks ?? [], ...proposal.visibleInks])].sort((a, b) => a - b) };
-      return { events: [], ...resolution };
+      const control = state?.controls?.[command.action_ref];
+      const observation = control && equal(control.evidence, [before.observation_ref, after.observation_ref])
+        ? explainObservedControl(control, previous?.controls?.[command.action_ref]) : undefined;
+      return { events: [], ...(observation ? { reviewEvidence: observation } : {}), ...resolution };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as Model); },

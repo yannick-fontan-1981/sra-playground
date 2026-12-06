@@ -87,13 +87,16 @@ function tracePlannedPushes(route: TransportPath, start: Occupancy) {
   return pushes;
 }
 
-function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush: number, nextPush?: PlannedPush) {
+function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush: number, nextPush: PlannedPush | undefined,
+  shortestRouteLength?: number) {
   const destination = nextPush && geometry.targets.find(point => equal(point, nextPush.body.end));
   const later = nextPush && destination && !equal(destination, nextPush.to)
     ? ` The route later brings this piece to the marked site at ${transportSquare(destination)}.` : '';
+  const routeReason = shortestRouteLength === undefined ? ''
+    : ` Under the current push model, a shortest route to fill all marked sites takes ${shortestRouteLength} ${shortestRouteLength === 1 ? 'command' : 'commands'} from here.`;
   if (!leg.push) return {
     purpose: 'Walk to the next position without pushing',
-    why: nextPush ? `The next push starts from ${transportSquare(nextPush.stance)} and should move the piece at ${transportSquare(nextPush.from)} to ${transportSquare(nextPush.to)}. This approach takes ${movesToPush} ${movesToPush === 1 ? 'move' : 'moves'}.${later}`
+    why: nextPush ? `The next push starts from ${transportSquare(nextPush.stance)} and should move the piece at ${transportSquare(nextPush.from)} to ${transportSquare(nextPush.to)}. This approach takes ${movesToPush} ${movesToPush === 1 ? 'move' : 'moves'}.${later}${routeReason}`
       : 'This move tests the approach while leaving the other bodies in place.',
     expected: `Check that the controlled piece reaches ${transportSquare(leg.predicted[0])} and the other pieces stay in place.`,
   };
@@ -105,7 +108,7 @@ function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush
     : projected < occupied ? `${displacement} The route temporarily frees a marked site. It now projects ${projected} of ${geometry.targets.length} occupied sites.${later}`.trim()
       : displacement ? `${displacement}${later}` : 'The planned route needs this push to reposition the body before a later placement.';
   return { purpose: projected > occupied ? 'Push a movable piece onto a marked site' : 'Push a movable piece to prepare the route',
-    why: reason, expected: landing
+    why: `${reason}${routeReason}`, expected: landing
       ? `Check the controlled piece at ${transportSquare(leg.predicted[0])} and the pushed piece${place}.`
       : 'Compare the returned positions of the controlled piece and the body with the projection.' };
 }
@@ -209,7 +212,8 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         steps: commands.map((action, index) => {
           const nextPush = route.slice(index).findIndex(([, pushing]) => pushing);
           return { action, expected_after: legs[index]!.predicted,
-            resolutionExplanation: explainTransportStep(geometry, legs[index]!, nextPush, nextPush >= 0 ? pushes.get(index + nextPush) : undefined) };
+            resolutionExplanation: explainTransportStep(geometry, legs[index]!, nextPush,
+              nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && index === 0 ? route.length : undefined) };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Test whether the bodies can occupy the matching sites',

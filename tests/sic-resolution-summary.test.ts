@@ -4,7 +4,7 @@ import { cropCompletionWitness, measureCompletionBars, observedPatternArrival, o
   observeSettledWinningResponse } from '../src/sic/completion-evidence.ts';
 import { observeDirectionalReturn, type DirectionalReturn } from '../src/sic/directional-return.ts';
 import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
-import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
+import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { observeScopedWinningReaction } from '../src/sic/observed-role-completion.ts';
 import { chooseSwitchingJump, type JumpTile, type SwitchingScene } from '../src/sic/switching-jump-route.ts';
 import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
@@ -299,6 +299,23 @@ test('a measured animation stays attached to the intermediate action that produc
   assert.equal(level?.timeline[1]?.proof, undefined);
 });
 
+test('a winning action can show unchanged sites without treating them as proof of the projected effect', () => {
+  const sessionId = 'trial', action = 2, history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: action, command: 6, completed: true });
+  const returns = readRecordedResolutionReturns({ sessionId, sequence: action, trace: [{
+    kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [{
+      action, before: 'trial:epoch:1:revision:2:frame:before', after: 'trial:epoch:2:revision:3:frame:after',
+      effect: 'The selected site kept its color.', animation: { frameIndex: 0, bounds: [0, 0, 0, 0], comparison: 'tracked_sites' },
+    }],
+  }] });
+  history.recordEffects(sessionId, returns, { action, before: [[2]], frames: [[[2]], [[4]]] });
+  const step = history.within(sessionId)[0]!.timeline[0]!;
+  assert.equal(step.completed, true);
+  assert.equal(step.proof?.label, 'Observed comparison');
+  assert.equal(isCompletionProof(step.proof?.label), false);
+  assert.deepEqual(step.proof?.after, [[2]]);
+});
+
 test('key decisions retain findings, animations and a revision based on an earlier action', () => {
   const history = new ResolutionHistory(), sessionId = 'trial';
   for (let action = 1; action <= 16; action++) {
@@ -351,7 +368,8 @@ test('summary attributes physical Undo and Reset to the action that consumed the
   assert.match(level!.phases[1]!.recovery!, /reset the level/);
 });
 
-function authorized(sequence: number, strategyId: string, index: number, hasReason = true, nativeReason?: string) {
+function authorized(sequence: number, strategyId: string, index: number, hasReason = true, nativeReason?: string,
+  plannedTest?: { question: string; setupCommands: number }) {
   const family = 'a_family_the_ui_does_not_register';
   const ref = 'trial:epoch:2:revision:3:frame:board';
   const strategy = 'use_measured_contact';
@@ -359,7 +377,7 @@ function authorized(sequence: number, strategyId: string, index: number, hasReas
     proposal: { binding: { observation_ref: ref }, actions: Array.from({ length: 3 }, () => ({ action_ref: 'ACTION4' })),
       question: { reason: 'Reach the marked cell', hypothesis_refs: ['trial:epoch:1:revision:2:frame:proof', ref, 'elsewhere:epoch:1:revision:2:frame:wrong'] },
       steps: Array.from({ length: 3 }, () => ({ expected_after: { position: [2, 3] },
-        ...(nativeReason ? { resolutionExplanation: { why: nativeReason } } : {}) })),
+        ...(nativeReason || plannedTest ? { resolutionExplanation: { why: nativeReason, plannedTest } } : {}) })),
       sicSituationCard: { strategy, situation: 'Reach the marked cell', agenda: hasReason ? [
         { id: strategy, result: 'selected', applicability: 'applicable', reason: 'This shape hit the same kind of marked cell in an earlier test.' },
         { id: 'try_original_control', result: 'no_plan', applicability: 'applicable', reason: 'The control has no measured path to this site.' },
@@ -426,6 +444,52 @@ test('summarize only contiguous verified steps and keep contradictions, stopping
   assert.deepEqual(level?.phases.slice(0, 2).map(phase => [phase.action, phase.latest]), [[3, 4], [5, 5]]);
   assert.equal(level?.phases.find(phase => phase.action === 9)?.check?.matched, false);
   assert.equal(level?.phases.at(-1)?.action, 17);
+});
+
+test('a stop cites the last verified command and the experiment that it was still preparing', () => {
+  const history = new ResolutionHistory();
+  const question = 'Does the marked object move under contact?';
+  for (const sequence of [3, 4]) {
+    history.observe({ sessionId: 'trial', level: 2, sequence, command: 4, completed: false });
+    const plan = authorized(sequence - 1, 'approach', sequence - 3, true, undefined, { question, setupCommands: 5 - sequence });
+    history.capture(receipt(sequence, 2, 'walk_confirmed', true), plan);
+  }
+  history.recordStop('trial', 2, 'level_action_budget');
+  const [stopped] = history.within('trial');
+  assert.equal(stopped!.phases[0]!.action, 3);
+  assert.equal(stopped!.stoppedAt?.action, 4);
+  assert.equal(stopped!.stoppedAt?.result, stopped!.timeline.at(-1)?.result);
+  assert.deepEqual(stopped!.stoppedAt?.plannedTest, { question, setupCommands: 1 });
+
+  history.observe({ sessionId: 'trial', level: 2, sequence: 5, command: 4, completed: false });
+  assert.equal(history.within('trial')[0]!.stoppedAt, undefined);
+  const interrupted = authorized(4, 'approach', 2, true, undefined, { question, setupCommands: 0 });
+  history.capture(receipt(5, 2, 'walk_contradicted', false), interrupted);
+  history.recordStop('trial', 2, 'level_action_budget');
+  assert.equal(history.within('trial')[0]!.stoppedAt?.action, 5);
+  assert.equal(history.within('trial')[0]!.stoppedAt?.plannedTest, undefined);
+});
+
+test('a stopped run shows a repeated sequence only when the commands and visible boards repeat', () => {
+  const history = new ResolutionHistory();
+  const add = (sequence: number, command: number, fingerprint: string) => {
+    const native = readNativeResolution({ sessionId: 'trial', sequence, level: 2, phase: null, proposal: null, lastDecision: 'walk',
+      trace: [{ kind: 'actual_outcome', family: 'walk', action: sequence, matched: true, reason: 'walk_confirmed',
+        observation_ref: `trial:epoch:2:revision:${sequence + 1}:frame:${fingerprint}` }] });
+    assert.equal(native?.outcome?.boardFingerprint, fingerprint);
+    history.observe({ sessionId: 'trial', sequence, level: 2, command, completed: false });
+    history.capture({ ...receipt(sequence, 2, 'walk_confirmed', true), command, nativeCheck: native!.outcome! },
+      authorized(sequence - 1, 'walk', 0));
+  };
+  for (let sequence = 1; sequence <= 7; sequence++) {
+    add(sequence, sequence % 2 ? 3 : 4, sequence % 2 ? '1111111111111111' : '2222222222222222');
+  }
+  history.recordStop('trial', 2, 'level_action_budget');
+  assert.deepEqual(history.within('trial')[0]!.repeatedReturns, { firstAction: 1, period: 2, actions: 7 });
+
+  add(8, 4, '3333333333333333');
+  history.recordStop('trial', 2, 'level_action_budget');
+  assert.equal(history.within('trial')[0]!.repeatedReturns, undefined);
 });
 
 test('the summary gives a command with an animation its own row inside a larger plan', () => {

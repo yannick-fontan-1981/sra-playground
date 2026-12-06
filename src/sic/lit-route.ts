@@ -190,7 +190,12 @@ function explainLightRoute(plan: Plan, scene: Scene) {
     : 'Keeping the piece in place gives SIC another view of the patrol positions to test for a repeating pattern.';
   if (plan.refuge) return 'The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.';
   if (plan.timed) return 'The measured patrol cycle predicts that each tile on this route will be clear when the piece reaches it.';
-  if (same(plan.target, scene.goal)) return 'Every tile in the selected corridor to the exit is unlit in the current view.';
+  if (same(plan.target, scene.goal)) {
+    const length = plan.route.length;
+    if (length === 0) return 'SIC tests the exit at the position where it already sees the piece.';
+    const route = length === 1 ? 'the only tile on the route is unlit' : `all ${length} tiles on the shortest mapped route are unlit`;
+    return `SIC can try to reach the exit directly because ${route} in the current view.`;
+  }
   return `The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. ${plan.toward} ${plan.toward === 1 ? 'tile remains' : 'tiles remain'} from there.`;
 }
 

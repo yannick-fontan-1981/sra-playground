@@ -1,4 +1,4 @@
-import type { NativeAnimationWitness, NativeBox, NativeCommand, NativeCompletionWitness, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeAnimationWitness, NativeBox, NativeCommand, NativeCompletionWitness, NativeObservation, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
@@ -64,11 +64,12 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
   };
 }
 
-export function cropObservedAnimation(witness: NativeAnimationWitness, before: NativeRows, frames: readonly NativeRows[]) {
+export function cropObservedAnimation(witness: NativeReturnAnimation, before: NativeRows, frames: readonly NativeRows[]) {
   const after = frames[witness.frameIndex];
   if (!after || !coversRegion(before, witness.bounds) || !coversRegion(after, witness.bounds)) return undefined;
   return {
-    label: 'Observed animation',
+    label: witness.comparison === 'tracked_sites' ? 'Observed comparison' : 'Observed animation',
+    ...(witness.comparison === 'tracked_sites' ? { caption: 'Compare the tracked sites' } : {}),
     beforeLabel: 'Before the tested action',
     afterLabel: 'Animation frame ' + (witness.frameIndex + 1) + ' from the tested action',
     before: cropReturn(before, witness.bounds, 1),
