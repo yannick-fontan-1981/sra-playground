@@ -174,6 +174,7 @@ export interface ResolutionEvidence {
   readonly expected?: string;
   readonly plannedTest?: { readonly question: string; readonly setupCommands: number };
   readonly projectedPaths?: { readonly destination: string; readonly paths: readonly (readonly NativePoint[])[] };
+  readonly boardFocus?: readonly { readonly label: string; readonly box: NativeBox }[];
   readonly revision?: { readonly level: number; readonly action: number; readonly explanation: string; readonly openQuestion?: string };
   readonly observations: readonly { level: number; action: number }[];
   readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
@@ -402,6 +403,11 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
     && paths.every(path => Array.isArray(path) && path.length >= 2 && path.length <= 256
       && path.every(point => Array.isArray(point) && point.length === 2 && point.every(Number.isSafeInteger)))
     ? { destination, paths: paths as readonly (readonly NativePoint[])[] } : undefined;
+  const boardFocus = Array.isArray(explanation?.boardFocus) ? explanation.boardFocus.slice(0, 4).flatMap(value => {
+    const subject = record(value), title = label(subject?.label), box = subject?.box;
+    return title && Array.isArray(box) && box.length === 4 && box.every(value => natural(value) !== null)
+      && box[0] <= box[2] && box[1] <= box[3] ? [{ label: title, box: box as unknown as NativeBox }] : [];
+  }) : [];
   const test = record(explanation?.plannedTest);
   const testQuestion = label(test?.question);
   const setupCommands = natural(test?.setupCommands);
@@ -430,6 +436,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
     ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands } } : {}),
     ...(projectedPaths ? { projectedPaths } : {}),
+    ...(boardFocus.length ? { boardFocus } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
     observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),

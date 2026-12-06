@@ -1495,7 +1495,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         return { action: step.command, expected_after: step.to, ...(travelExplanation && local.travel ? {
           resolutionExplanation: { why: travelExplanation.why,
             expected: `Check the controlled piece at ${travelSquare(local.travel.grid, landing)}${reachesMark ? ' and whether contact with the mark opens access or advances the level' : ' after this move'}.`,
-            evidence: proof },
+            evidence: proof, ...(reachesMark ? {
+              boardFocus: [{ label: 'Controlled piece', box: step.from }, { label: 'Marked destination', box: step.to }],
+            } : {}) },
         } : {}) };
       })
         : walk ? walk.route.map((step, index) => ({ action: step.command, expected_after: step.to, ...(walkPurpose ? {
