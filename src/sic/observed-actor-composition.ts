@@ -56,6 +56,7 @@ type History = {
   accessAnchor?: Cell;
   pendingCrossing?: AccessPlan;
   selectedObjectTrial?: { readonly observation: string; readonly offer: Offer };
+  interruptedCalibration?: { readonly observation: string; readonly actor: number };
   destinationGroups?:Cell[][];
   mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
   circuitTrials?:Record<number,string>;
@@ -2114,6 +2115,9 @@ const controlPlanTitles: Readonly<Record<string, string>> = {
 };
 
 function actorSelectionReason(offer: Offer, index: number, actor: string) {
+  if (offer.kind === 'resume_movement_measurement_after_control_test') {
+    return `The previous click confirmed that the other piece can be selected. Return control to the ${actor}, whose movement is already observed, to measure the remaining directions from its last observed position.`;
+  }
   if (offer.selectionTargets) {
     const count = offer.selectionTargets.length;
     return `The board shows ${count} matching destinations and ${count} similar pieces. The controls already moved one piece. Test whether clicking the ${actor} transfers control before deciding which piece can reach each destination.`;
@@ -2702,6 +2706,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     : offer.kind === 'calibrate_actor_action' ? 'Learn what this control does to the selected piece'
       : offer.kind === 'bring_actor_to_unoccupied_destination' ? 'Move a piece toward an empty marked destination'
         : offer.kind === 'verify_transfer_of_control' ? 'Test whether another piece receives control'
+        : offer.kind === 'resume_movement_measurement_after_control_test' ? 'Resume measuring movement after confirming the second control'
         : steps[0]?.exchangeTrial ? 'Check whether the same command reverses the distant exchange'
           : offer.kind === 'test_observed_object_interaction' ? 'Test how a nearby object responds to a command'
             : offer.approach?.kind === 'contact' ? 'Test how the object responds to contact'
@@ -2877,7 +2882,14 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
       const continued = following && o.available_action_refs.includes(following.action.action_ref) && actorStepIsBound(scene,h,o,following)
         ? selectedTest : undefined;
-      const offer=[continued,planned,directed,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
+      const interrupted = h.interruptedCalibration;
+      const priorController = interrupted?.observation === o.observation_ref && direct?.kind === 'calibrate_actor_action'
+        && h.directions.length < cardinal.length && o.available_action_refs.includes('ACTION6')
+        ? scene.actors.find(actor => actor.ink === interrupted.actor && !scene.goals.includes(actor.cell)) : undefined;
+      const resumeCalibration: Offer | undefined = direct && priorController && !h.guarded.includes(JSON.stringify([scene.active.ink, scene.active.cell, 'ACTION6', priorController.ink]))
+        ? { ink: priorController.ink, kind: 'resume_movement_measurement_after_control_test', score: direct.score,
+          steps: [actorSwitch(scene, h, priorController)] } : undefined;
+      const offer=[continued,planned,resumeCalibration,directed,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
@@ -3117,6 +3129,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(step.select!==undefined){
         if(observed.ink===step.select && before.actors.every(part=>after.actors.some(end=>part.ink===end.ink&&part.cell===end.cell))){
           h.selections[observed.ink]=a.observation_ref;
+          if (p.offer.selectionTargets && h.roles[actor.ink]?.moved && !h.roles[observed.ink]?.moved) {
+            h.interruptedCalibration = { observation: a.observation_ref, actor: actor.ink };
+          }
           const following = p.offer.steps[1];
           const retain = p.offer.kind === 'test_observed_object_interaction' && (h.shape.supportAccent !== undefined || h.reflectedRoster);
           if (retain && p.offer.test
