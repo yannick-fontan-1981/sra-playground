@@ -10,6 +10,7 @@ import { bestContactPlan, contactScene, newContactHistory, observeContact, type 
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { motionIntoFootprint } from './observed-translation.ts';
 import { measureRetainedTransport, rememberTransportAppearance, type TransportAppearance } from './transport-contact-observation.ts';
+import { publicActionLabels } from './public-command-label.ts';
 
 export const transportContactId = 'sic_transport_contact';
 export const learnTransportAccessId = 'sic_learn_transport_access';
@@ -32,6 +33,7 @@ type Geometry = { scale: number; offset: NativePoint; floor: NativePoint[]; targ
 type Occupancy = ReturnType<typeof jointStatePair>;
 type TransportLeg = { before: Occupancy; predicted: Occupancy; push: boolean };
 type TransportPath = ReturnType<typeof exactJointPath>['path'];
+type TransportStart = ReturnType<typeof exactJointPath>['consideredStarts'][number];
 type PlannedPush = { from: NativePoint; to: NativePoint; stance: NativePoint; body: { end: NativePoint } };
 type Proposal = NativeProposal & { geometry: Geometry; route: TransportLeg[]; needId: string; usesRetainedAppearance?: boolean; contactBasis?: ContactBasis };
 type State = { epoch: number; geometry: Geometry | null; evidence: readonly string[]; refuted: string[];
@@ -117,6 +119,17 @@ function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush
     } : {}) };
 }
 
+function explainTransportStarts(choices: TransportStart[], selected: string, available: readonly string[]) {
+  return choices.filter(choice => choice.action !== selected && available.includes(choice.action)).map(choice => ({
+    id: publicActionLabels[choice.action],
+    applicability: choice.kind === 'blocked' ? 'inapplicable' : 'applicable',
+    result: choice.kind === 'blocked' || choice.kind === 'cannot_reach_target' ? 'no_plan' : 'lower_priority',
+    reason: choice.kind === 'blocked' ? 'The mapped floor and the current piece positions leave no legal move in this direction.'
+      : choice.kind === 'cannot_reach_target' ? `This push would leave a piece at ${transportSquare(choice.destination)}. The mapped positions for pushing give it no route to any marked site.`
+        : `This starts by ${choice.kind === 'push' ? 'pushing the piece at' : 'walking to'} ${transportSquare(choice.landing)}. The search found a complete arrangement first through ${publicActionLabels[selected]}.`,
+  }));
+}
+
 export function createSicTransportContact(family = transportContactId): NativeFamily<Proposal> {
   const learns = family === learnTransportAccessId;
   let state = empty();
@@ -159,9 +172,14 @@ export function createSicTransportContact(family = transportContactId): NativeFa
       const motion = observed && motionIntoFootprint(observed, sprite(geometry, current[0]));
       const direction = observed ? directions[observed.command] : null;
       const established = !!direction && !!motion && motion.every((delta, axis) => delta === direction[axis]! * geometry.scale);
-      let route: TransportPath;
+      let route: TransportPath, starts: TransportStart[] = [];
       try {
-        route = induced?.route ?? exactJointPath(scene, directions, deadline, () => clock() / 1000).path;
+        if (induced) route = induced.route;
+        else {
+          const searched = exactJointPath(scene, directions, deadline, () => clock() / 1000);
+          route = searched.path;
+          starts = searched.consideredStarts;
+        }
       } catch {
         return null;
       }
@@ -200,6 +218,11 @@ export function createSicTransportContact(family = transportContactId): NativeFa
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `${learns ? family : 'transport'}:${need.id}`, commands = [command];
       const pushes = tracePlannedPushes(route, current);
+      const alternatives = explainTransportStarts(starts, action, observation.available_action_refs);
+      const routePoints = route.length <= 255 ? [current[0], ...route.map(([, , [position]]) => position)].map(position => {
+        const [left, top, right, bottom] = sprite(geometry, position);
+        return [Math.floor((left + right) / 2), Math.floor((top + bottom) / 2)] as NativePoint;
+      }) : [];
       const legs: TransportLeg[] = [{ before: current, predicted, push }];
       if (local.geometry && (!push || local.pushRef)) for (const [input, pushing, [next, boxes]] of route.slice(1, maximumCommittedActions)) {
         const previous = legs.at(-1)!.predicted;
@@ -216,8 +239,13 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         steps: commands.map((action, index) => {
           const nextPush = route.slice(index).findIndex(([, pushing]) => pushing);
           return { action, expected_after: legs[index]!.predicted,
-            resolutionExplanation: explainTransportStep(geometry, legs[index]!, nextPush,
-              nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && index === 0 ? route.length : undefined) };
+            resolutionExplanation: {
+              ...explainTransportStep(geometry, legs[index]!, nextPush,
+                nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && index === 0 ? route.length : undefined),
+              ...(index === 0 && alternatives.length ? { alternatives } : {}),
+              ...(index === 0 && routePoints.length > 2
+                ? { projectedPaths: { destination: 'Fill all marked sites', paths: [routePoints] } } : {}),
+            } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Test whether the bodies can occupy the matching sites',

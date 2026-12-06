@@ -8,7 +8,11 @@ type Input = PursuitDirection[0];
 export type PursuitRoles = { actor: number; peer: number; obstacle: number };
 export type PursuitTerrain = Pick<PursuitRoles, 'actor' | 'peer'> & { cells: Record<string, boolean>; pitch: number; size: number };
 export type PursuitState = { actor: NativePoint; peers: NativePoint[]; obstacles: NativePoint[] };
-export type PursuitMove = { input: Input; expected: PursuitState; contactIn: number; contactAt?: NativePoint };
+type PursuitStart = { input: Input; landing: NativePoint; status: 'previously_contradicted' | 'no_projection' | 'projected' };
+export type PursuitMove = {
+  input: Input; expected: PursuitState; contactIn: number; contactAt: NativePoint;
+  path: NativePoint[]; consideredStarts: PursuitStart[];
+};
 
 export const pursuitPointKey = ([x, y]: NativePoint) => `${x},${y}`;
 const same = ([x, y]: NativePoint, [u, v]: NativePoint) => x === u && y === v;
@@ -69,21 +73,29 @@ export function projectPursuit(state: PursuitState, terrain: PursuitTerrain, inp
 
 export function planPursuit(state: PursuitState, terrain: PursuitTerrain, retreatOrder: PursuitDirection[],
   rejected: Set<string>, remaining: number): PursuitMove | null {
-  const queue: { at: PursuitState; move: PursuitMove | null; depth: number }[] = [{ at: state, move: null, depth: 0 }];
+  const queue: { at: PursuitState; move: Pick<PursuitMove, 'input' | 'expected'> | null; depth: number; parent: number }[] =
+    [{ at: state, move: null, depth: 0, parent: -1 }];
   const visited = new Set([pursuitStateKey(state)]);
+  const consideredStarts: PursuitStart[] = [];
   for (let cursor = 0; cursor < queue.length && cursor < 8_192; cursor++) {
     const { at, move, depth } = queue[cursor]!;
     if (depth >= remaining) continue;
     for (const input of pursuitDirections) {
-      if (rejected.has(pursuitTrialKey(at, input[0]))) continue;
-      const expected = projectPursuit(at, terrain, input, retreatOrder);
+      const contradicted = rejected.has(pursuitTrialKey(at, input[0]));
+      const expected = contradicted ? null : projectPursuit(at, terrain, input, retreatOrder);
+      if (cursor === 0) consideredStarts.push({ input: input[0], landing: shift(at.actor, input, terrain.pitch),
+        status: contradicted ? 'previously_contradicted' : expected ? 'projected' : 'no_projection' });
       if (!expected) continue;
-      const first = move ?? { input: input[0], expected, contactIn: 0 };
-      if (expected.peers.length < state.peers.length) return { ...first, contactIn: depth + 1, contactAt: expected.actor };
+      const first = move ?? { input: input[0], expected };
+      if (expected.peers.length < state.peers.length) {
+        const path = [expected.actor];
+        for (let index = cursor; index >= 0; index = queue[index]!.parent) path.push(queue[index]!.at.actor);
+        return { ...first, contactIn: depth + 1, contactAt: expected.actor, path: path.reverse(), consideredStarts };
+      }
       const key = pursuitStateKey(expected);
       if (visited.has(key)) continue;
       visited.add(key);
-      queue.push({ at: expected, move: first, depth: depth + 1 });
+      queue.push({ at: expected, move: first, depth: depth + 1, parent: cursor });
     }
   }
   return null;

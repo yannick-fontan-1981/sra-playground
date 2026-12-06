@@ -58,19 +58,28 @@ const edgeKey = (p: Pair, input: Input) => pairKey(p) + '/' + input;
 const box = ([x, y]: NativePoint, size: number): NativeBox => [x, y, x + size - 1, y + size - 1];
 const location = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 
-function explainChase(current: PursuitState, move: PursuitMove, verified: boolean) {
+function explainChase(current: PursuitState, move: PursuitMove, verified: boolean, available: readonly string[]) {
   const { expected: projected, contactAt, contactIn } = move;
   const movedObstacle = current.obstacles.find(obstacle => same(obstacle, projected.actor));
   const obstacleLanding = movedObstacle && projected.obstacles.find(obstacle => !current.obstacles.some(site => same(obstacle, site)));
   const reduced = projected.peers.length < current.peers.length;
   const timing = contactIn === 1 ? 'one move' : `${contactIn} moves`;
-  const locationText = contactAt ? ` at ${location(contactAt)}` : '';
-  const route = `The shortest route found under the ${verified ? 'measured retreat pattern' : 'current retreat hypothesis'} reaches a projected contact${locationText} in ${timing}.`;
+  const alternatives = move.consideredStarts.filter(start => start.input !== move.input && available.includes(start.input)).map(start => ({
+    id: publicActionLabels[start.input],
+    applicability: start.status === 'projected' ? 'applicable' : 'inapplicable',
+    result: start.status === 'projected' ? 'lower_priority' : 'no_plan',
+    reason: start.status === 'previously_contradicted' ? 'A previous test from this arrangement contradicted the projected response.'
+      : start.status === 'no_projection' ? `The current model projects no usable next arrangement through ${location(start.landing)}.`
+        : `This starts at ${location(start.landing)}. The search found the displayed contact route first through ${publicActionLabels[move.input]}.`,
+  }));
+  const route = `${publicActionLabels[move.input]} starts the shortest route found under the ${verified ? 'measured retreat pattern' : 'current retreat hypothesis'}. It reaches a projected contact at ${location(contactAt)} in ${timing}.`;
   const why = reduced ? `The controlled piece can reach a tracked target’s tile at ${location(projected.actor)} on this move. This tests the effect of contact.`
     : movedObstacle && obstacleLanding ? `The model shifts the obstacle out of ${location(movedObstacle)}, leaving room for the controlled piece. ${route}`
       : route;
   const obstacle = obstacleLanding ? ` The obstacle should reach ${location(obstacleLanding)}.` : '';
-  return { why, expected: `Check for the controlled piece at ${location(projected.actor)}. The model expects ${countVisibleTargets(projected.peers)}.${obstacle}` };
+  return { why, expected: `Check for the controlled piece at ${location(projected.actor)}. The model expects ${countVisibleTargets(projected.peers)}.${obstacle}`,
+    ...(move.path.length > 2 ? { projectedPaths: { destination: `Possible contact at ${location(contactAt)}`, paths: [move.path] } } : {}),
+    ...(alternatives.length ? { alternatives } : {}) };
 }
 
 function countVisibleTargets(points: readonly NativePoint[]) {
@@ -510,7 +519,7 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
             return { status: 'proposed', kind: family, actions,
               crowd: { local, current: observed, move: planned, obstacle: inherited.roles.obstacle }, needId: need.id,
               binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, expected_after: planned.expected,
-                resolutionExplanation: explainChase(observed, planned, local.verified) }],
+                resolutionExplanation: explainChase(observed, planned, local.verified, observation.available_action_refs) }],
               sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
                 edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
               sicSituationCard: { strategy, need: 'Reach the remaining moving sprites', situation, evidence, agenda: [], mode,
