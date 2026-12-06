@@ -492,12 +492,23 @@ test('SIC probes repeated interior markers while requiring independent visible a
       frame_rows: rows, frame_hash: String(repeated), level: 1, levels_completed: 0,
       available_action_refs: ['ACTION6'], state: 'NOT_FINISHED',
     }, 1);
-    const proposed = await createSicPublicInputExploration().propose(observation, rows, [], 12);
+    const family = createSicPublicInputExploration();
+    const proposed = await family.propose(observation, rows, [], 12);
     assert.ok(proposed);
     assert.equal(proposed.sicSituationCard.strategy, repeated ? 'test_repeated_marker' : 'compare_public_input');
     assert.equal(rows[proposed.actions[0]!.data.y!]![proposed.actions[0]!.data.x!], repeated ? 7 : 3);
     if (repeated) {
       assert.match(proposed.steps?.[0]?.resolutionExplanation?.expected ?? '', /clicked mark changes on its own, other marks respond/);
+      const command = proposed.actions[0]!;
+      const afterRows = rows.map(row => [...row]);
+      const [x, y] = command.data.x === 2 && command.data.y === 2 ? [4, 2] : [2, 2];
+      afterRows[y]![x] = 9;
+      const after = await measureNativeObservation({
+        frame_rows: afterRows, frame_hash: 'repeated mark return', level: 1, levels_completed: 0,
+        available_action_refs: ['ACTION6'], state: 'NOT_FINISHED',
+      }, 2);
+      const result = await family.record(observation, after, command, rows, afterRows, proposed, 0, [afterRows]);
+      assert.match(result.reviewEvidence ?? '', /kept its appearance.*1 of the 7 other matching marks/);
     }
   }
 });
@@ -528,6 +539,14 @@ test('stationary clicks and a stationary non-point command give a smaller repeat
   assert.equal(trial.sicSituationCard.strategy, 'test_repeated_target');
   assert.equal(rows[trial.actions[0]!.data.y!]![trial.actions[0]!.data.x!], 7);
   assert.match(trial.steps?.[0]?.resolutionExplanation?.expected ?? '', /one shape, the group, or another part of the board/);
+  const afterRows = rows.map(row => [...row]);
+  afterRows[0]![0] = 9;
+  const returned = await measureNativeObservation({
+    frame_rows: afterRows, frame_hash: 'repeated target return', level: 1, levels_completed: 0,
+    available_action_refs: ['ACTION5', 'ACTION6'], state: 'NOT_FINISHED',
+  }, 7);
+  const result = await family.record(before, returned, trial.actions[0]!, rows, afterRows, trial, 0, [afterRows]);
+  assert.match(result.reviewEvidence ?? '', /kept its appearance.*0 of the 4 other same-sized shapes.*Other parts of the settled board changed/);
 });
 
 test('motion measurement reports unique component translations and rejects ambiguous destination masks', () => {
