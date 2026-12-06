@@ -500,11 +500,15 @@ export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number,
   const passage = field.doors[next.actor];
   const remaining = plan.steps.length - index - 1;
   const finishesAtExit = plan.steps.at(-1)?.after.actor === field.exit;
+  const preservedControl = pressureTarget && !field.unresolvedControls?.includes(pressureTarget)
+    && previous.pieces.includes(pressureTarget) && next.pieces.includes(pressureTarget);
   const walkingReason = passage && doorOpen(passage, previous)
     ? `The passage at (${next.actor}) is open in the current arrangement. This move takes the controlled piece through it.`
     : finishesAtExit
       ? `This step goes through ${cellName(next.actor)} toward the identified exit at (${field.exit}). The route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.`
-      : `This step goes through ${cellName(next.actor)} toward the next interaction in the projected route.`;
+      : preservedControl
+        ? `The weight keeps the linked control at (${pressureTarget}) pressed while the controlled piece crosses ${cellName(next.actor)} on the route to the exit at (${field.exit}).`
+        : `This step goes through ${cellName(next.actor)} toward the next interaction in the projected route.`;
   const why = next.actor === field.exit ? 'The route reaches the previously identified exit with this move.'
     : bridgeTarget && !previous.bridges?.includes(bridgeTarget)
       ? `The route needs a foothold on ${cellName(bridgeTarget)}. Earlier contact showed how a closing passage can turn a movable piece into a support there.`
