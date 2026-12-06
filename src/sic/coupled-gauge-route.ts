@@ -1,5 +1,5 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCommand, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -8,7 +8,7 @@ import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { chooseClearanceRoute, clearanceEdge, clearanceMoved, clearanceObserved, clearanceProject, extensionButtonMask,
   readClearanceLayout, type ClearanceLayout, type ClearanceMove, type ClearanceProjection, type ExtensionWitness } from './extension-clearance.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { chooseTurningRoute, initialTurningPose, moveTurningPose, projectTurningPose, readTurningLayout, turningEdge, turningObserved,
   type TurningLayout, type TurningMove, type TurningPose, type TurnSign } from './turning-extensions.ts';
 
@@ -316,6 +316,21 @@ function planStep(memory: Memory): Step | null {
     expected: project(memory.scene.base, memory.measured, movedBy(memory.lengths, move)) };
 }
 
+function buttonTrialComparison(memory: Memory, step: Step, result: Layout, settled: NativeRows, frames: readonly NativeRows[]) {
+  const { base, controls } = memory.scene;
+  const pair = controls[step.index]!.buttons;
+  const focus: NativeBoardFocus[] = [
+    { label: 'Tested button', box: pair[step.button].box },
+    { label: 'Other button of the same color', box: pair[otherButton(step.button)].box },
+    { label: 'Bar before the press', box: base.bodies[step.index]! },
+    { label: 'Marker before the press', box: dot(base.marker) },
+  ];
+  const extended = result.bodies[step.index]!;
+  if (!same(base.bodies[step.index]!, extended)) focus.push({ label: 'Bar after the press', box: extended });
+  if (!same(base.marker, result.marker)) focus.push({ label: 'Marker after the press', box: dot(result.marker) });
+  return observedTrackedRegions(frames, settled, focus);
+}
+
 export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
   let state: Memory | null = null;
   let clearance: ClearanceMemory | null = null;
@@ -533,18 +548,25 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const [barLeft, barTop] = layout.bodies[step.index]!;
       const why = step.kind === 'measure'
         ? memory.ineffective === null
-          ? `The button shares its color with the bar starting at ${position([barLeft, barTop])}. Test which pieces respond.`
-          : 'The first button left the arrangement unchanged. The second button of the same color can reveal how this bar moves.'
+          ? `Both buttons share their color with the bar starting at ${position([barLeft, barTop])}. Their effects are still open. SIC begins with the first button it detected and watches which pieces respond.`
+          : 'The first button left the bars and marker in place. The other button shares the color of the same bar. Testing it from this arrangement can show whether the two controls have different effects.'
         : step.kind === 'reverse'
-          ? 'The first button extended a bar and moved the marker. Test the companion button before planning to use that motion in reverse.'
+          ? 'The previous press extended the bar and moved the marker. Test its companion button before planning to use that motion in reverse.'
           : `This measured movement keeps the bars clear of the divider on the route to the target at ${position(scene.target)}. ${routeLength(memory.route.length)}`;
       const change = step.expected && describeBarChanges(changedBars(layout.bodies, step.expected.bodies),
         markerChanges([layout.marker], [step.expected.marker], [scene.target]));
+      const companion = scene.controls[step.index]!.buttons[otherButton(step.button)];
+      const alternatives = step.kind === 'measure' ? [{ id: `Press the other button at ${position(companion.point)}`,
+        applicability: 'applicable', result: 'lower_priority', reason: memory.ineffective === null
+          ? 'The color links both buttons to the same bar. Their effects are unmeasured here. The order in which SIC detected them breaks the tie.'
+          : 'Its recorded press left the bars and marker in place. The other button still has a response to measure.' }] : [];
       return {
         status: 'proposed', kind: coupledGaugeRouteId, memory, step, needId: need.id, actions: [action],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: witness, expected_after: step.expected, resolutionExplanation: {
           why, expected: change ?? 'Check whether a bar extends and whether the marker or other bars move with it.',
+          ...(alternatives.length ? { alternatives } : {}),
+          ...(step.kind === 'measure' && memory.ineffective !== null ? { primaryEvidence: memory.lastRef } : {}),
         } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -678,10 +700,18 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         if (pending) {
           state = { ...state, pending, stopped: false };
           const length = Math.abs(pending.shift[0]) + Math.abs(pending.shift[1]);
-          const linked = pending.carried.length ? ` ${barText(pending.carried.length)} moved by the same amount.` : '';
-          return { events: [], reviewEvidence: `The selected bar extended by ${length} ${length === 1 ? 'pixel' : 'pixels'}. The marker moved with that extension to ${position(layout.marker)}.` + linked };
+          const linked = pending.carried.length === 1 ? ' One other bar moved by the same amount.'
+            : pending.carried.length > 1 ? ` ${pending.carried.length} other bars moved by the same amount.` : '';
+          const comparison = buttonTrialComparison(memory, step, layout, second, frames);
+          const observed = `The selected bar extended by ${length} ${length === 1 ? 'pixel' : 'pixels'}. The marker moved with that extension to ${position(layout.marker)}.` + linked;
+          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+            ...(comparison ? { resolutionAnimation: comparison } : {}) };
         }
-        else if (memory.ineffective === null && sameLayout(scene.base, layout)) state = { ...state, ineffective: step.button, stopped: false };
+        else if (memory.ineffective === null && sameLayout(scene.base, layout)) {
+          state = { ...state, ineffective: step.button, stopped: false };
+          const comparison = buttonTrialComparison(memory, step, layout, second, frames);
+          if (comparison) return { events: [], reviewEvidence: describeBarChanges(0, []), resolutionAnimation: comparison };
+        }
         else if (!sameLayout(scene.base, layout)) return { events: [],
           reviewEvidence: 'The arrangement changed. The bar, marker and other pieces did not follow the same extension pattern, so this return cannot establish a reusable motion.' };
       } else if (step.expected && sameLayout(layout, step.expected)) {
