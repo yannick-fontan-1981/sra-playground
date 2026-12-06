@@ -12,6 +12,9 @@ import { accessBridges, boardOf, firstCargoMove, type CargoState } from './align
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { diagonalAperture } from './visible-reflection.ts';
 import { inferFrameRoleGrid, lightness, proposeFrameRoles } from './frame-role-hypotheses.ts';
+import { observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
+import { proposeCoverage } from './plan-controlled-coverage.ts';
+import { poseId, sitePoint, type TransportForecast, type TransportState } from './transport-observations.ts';
 
 export const observedActorCompositionId = 'sic_observed_actor_composition';
 
@@ -31,6 +34,7 @@ type History = {
   epoch: number; shape?: Shape; directions: Direction[]; roles: Record<number, Role>; selections: Record<number, string>; transfer?: RoleTransfer;
   guarded: string[]; goals: Cell[]; plates: Cell[]; supports: Record<Cell,string>; trigger?: string; gates: Record<Cell,{accent:number;open:boolean}>; switches: Record<Cell,number>;
   reflectedRoster?: string;
+  cooperativeCoverage?: Coverage;
   lastPush?: { ink: number; direction: string; object: Cell };
   obstruction?: { ink: number; stance: Cell; object: Cell };
   projectionInk?: number; relayField?: RelayField; relay?: RelayStep[]; relayChecked: string[]; relayLoads?: number[]; seenChain?: boolean; seenPlate?: boolean;
@@ -73,6 +77,7 @@ type AccessPlan = { readonly source: NativeBox; readonly footing: NativeBox; rea
 type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
   cargoReceipt?: { from: Cell; to: Cell; glyph: string };
   loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
+  coverage?: TransportForecast;
   roster?: {ink:number;cell:Cell}[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
   exchangeTrial?: ExchangeTrial; };
 type Approach = { kind: 'contact' | 'alignment'; binding: string };
@@ -1840,6 +1845,53 @@ function fresh(epoch: number): History {
   return {epoch,directions:[],roles:{},selections:{},guarded:[],goals:[],plates:[],supports:{},gates:{},switches:{},relayChecked:[]};
 }
 
+function coverageSite(site: number, coverage: Coverage, shape: Shape): Cell {
+  const [x, y] = sitePoint(coverage.grid, site) as [number, number];
+  return key([Math.floor((x - shape.phase[0]) / shape.pitch), Math.floor((y - shape.phase[1]) / shape.pitch)]);
+}
+
+function describeCoverageReturn(o: NativeObservation, field: Coverage, shape: Shape, prior: TransportState, current: TransportState) {
+  const square = (site: number) => boardSquare(coverageSite(site, field, shape));
+  const movements = current.subjects.flatMap((site, side) => site === prior.subjects[side] ? []
+    : [`The ${appearance(o, field.inks[side]!)} moved to ${square(site)}.`]);
+  if (prior.active !== current.active) movements.push(`The selection mark moved to the ${appearance(o, field.inks[current.active])}.`);
+  const supported = field.controls.every(site => current.pieces.includes(site));
+  return [...movements, `The movable pieces are now at ${current.pieces.map(square).join(' and ')}.`,
+    supported ? 'Every linked control carries a piece.' : 'At least one control still needs to be held.'].join(' ');
+}
+
+function coverageOffer(h: History, o: NativeObservation, rows: NativeRows, remaining: number): Offer | undefined {
+  const c = h.cooperativeCoverage, shape = h.shape;
+  if (!c || !shape) return;
+  const forecast = proposeCoverage(c, rows, o.available_action_refs, remaining, 1500);
+  if (!forecast) return;
+  const [action_ref, target] = forecast.command.split(':');
+  if (!action_ref || !o.available_action_refs.includes(action_ref)) return;
+  const [x, y] = target?.split(',').map(Number) ?? [];
+  const select = action_ref === 'ACTION6' ? c.inks[forecast.expected.active] : undefined;
+  if (action_ref === 'ACTION6' && (x === undefined || y === undefined || select === c.inks[forecast.from.active])) return;
+  const actor = c.inks[forecast.from.active], from = coverageSite(forecast.from.subjects[forecast.from.active], c, shape);
+  const step: Step = { from, actor, action: { action_ref, data: x === undefined || y === undefined ? {} : { x, y } },
+    ...(select === undefined ? {} : { select }), coverage: forecast };
+  return { ink: actor, steps: [step], kind: forecast.purpose, score: 1000,
+    destinations: c.goals.map(site => coverageSite(site, c, shape)) };
+}
+
+function occupiedCoverageFrame(coverage: Coverage, frames: readonly NativeRows[]) {
+  const sites = [...coverage.goals, ...coverage.controls, coverage.gate].map(site => sitePoint(coverage.grid, site));
+  const columns = sites.map(point => point[0]!), rows = sites.map(point => point[1]!);
+  const margin = Math.floor(coverage.grid.pitch / 2);
+  const bounds: NativeBox = [Math.min(...columns) - margin, Math.min(...rows) - margin,
+    Math.max(...columns) + margin, Math.max(...rows) + margin];
+  const proof = observedCompletionFrame(frames, bounds, frame => {
+    const reading = readCoverage(coverage, frame);
+    return !!reading && coverage.goals.every(site => reading.subjects.includes(site))
+      && coverage.controls.every(site => reading.pieces.includes(site));
+  });
+  return proof ? { resolutionCompletion: proof,
+    reviewEvidence: 'The winning animation shows both pieces on the destination marks while each linked control remains occupied.' } : undefined;
+}
+
 function restoreRoles(h: History, shape: Shape, o: NativeObservation) {
   const commands = [...o.available_action_refs].sort().join(',');
   const motif = JSON.stringify([shape.pitch,shape.mask]);
@@ -2051,6 +2103,19 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
   const target = offer.target === undefined ? undefined : boardSquare(offer.target);
   const routeLength = offer.steps.length - index;
   const commandsLeft = `${routeLength} ${routeLength === 1 ? 'command' : 'commands'}`;
+  if (step.coverage && h.cooperativeCoverage && h.shape) {
+    const plan = step.coverage, field = h.cooperativeCoverage;
+    const square = (site: number) => boardSquare(coverageSite(site, field, h.shape!));
+    const targets = field.controls.map(square).join(' and ');
+    const measured = plan.purpose.startsWith('measure_') || plan.purpose.startsWith('reach_a_site_');
+    const result = plan.expected.pieces.map(square).join(' and ');
+    return {
+      why: measured ? `The matching controls are at ${targets}. Test how this command moves the selected piece and nearby pieces before planning where to leave them.`
+        : `The observed movements allow SIC to work toward keeping the matching controls occupied at ${targets}. This command is part of that placement plan.`,
+      expected: measured ? 'Compare each piece and the linked opening after the command.'
+        : `Check that the movable pieces occupy ${result} and check whether the linked passage changes.`,
+    };
+  }
   if (offer.kind === 'test_reflector_move_for_access' && offer.alignment?.placement) {
     const { mirror, placement, stance, destination, clear } = offer.alignment;
     return {
@@ -2457,6 +2522,15 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
     async propose(o,rows,_,remaining,execution) {
       if (h.epoch!==o.level_epoch) h={...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{})};
       h.available=[...o.available_action_refs];
+      const coverage = coverageOffer(h, o, rows, remaining);
+      if (coverage) {
+        const step = coverage.steps[0]!;
+        const evidence = [...new Set([o.observation_ref, ...step.coverage!.evidence])];
+        const witness = step.action.action_ref === 'ACTION6'
+          ? await ObservedInputDomain.makeLocusWitness(o, rows, [step.action.data.x!, step.action.data.y!],
+            { reason: 'Select the measured controller for the linked placements', evidence }) : undefined;
+        return proposed(o, coverage, witness ? [{ ...step, point_binding: witness }] : coverage.steps, evidence, h);
+      }
       const mechanisms = execution?.readObservedMechanisms?.() ?? [];
       const roster = mechanisms.find(witness => witness.effect === 'selectable_reflection_roster' && witness.epoch === o.level_epoch);
       if (roster) applyReflectedRoster(h, o, rows, roster);
@@ -2560,6 +2634,12 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       return proposed(o,offer,steps,evidence,h);
     },
     before(p,index,packet,o) {
+      const forecast = p.steps[index]?.coverage;
+      if (forecast && h.cooperativeCoverage) {
+        const state = readCoverage(h.cooperativeCoverage, packet.frame_rows);
+        const admitted = p.binding.observation_ref === o.observation_ref && !!state && poseId(state) === poseId(forecast.from);
+        return { admitted, reason: admitted ? 'joint_piece_pose_preserved' : 'joint_piece_pose_changed' };
+      }
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
       const admitted=!!scene && actorStepIsBound(scene,h,o,step);
       const modelBound=!step.relay||!!scene&&relayAgreement(scene,h,step.relay.before)
@@ -2585,6 +2665,14 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
     after(p,index,b,a,first,second) {
       const step=p.steps[index]!;
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
+      if (step.coverage && h.cooperativeCoverage && h.shape) {
+        const field = h.cooperativeCoverage, observed = readCoverage(field, second);
+        if (boundary) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
+        const matched = observed ? poseId(observed) === poseId(step.coverage.expected) : null;
+        return { matched, seal_prefix: true, reason: matched ? 'joint_piece_placement_verified' : 'joint_piece_placement_to_recheck',
+          observed: observed ? describeCoverageReturn(a, field, h.shape, step.coverage.from, observed)
+            : 'The positions are partly obscured in this return.' };
+      }
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
       if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a))return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
@@ -2628,9 +2716,29 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
     record(b,a,action,first,second,p,index,frames) {
-      const proof = a.levels_completed > b.levels_completed ? observeActorCompletion(first, frames ?? [], p, index, h) : undefined;
+      const proof = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
+        ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
+        ?? observeActorCompletion(first, frames ?? [], p, index, h) : undefined;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
+      if (!h.cooperativeCoverage && step.select !== undefined && before && after?.active.ink === step.select) {
+        const { pitch, phase } = h.shape;
+        const box = (cell: Cell): NativeBox => {
+          const [x, y] = point(cell), left = phase[0] + x * pitch, top = phase[1] + y * pitch;
+          return [left, top, left + pitch - 1, top + pitch - 1];
+        };
+        const memory = registerCoverage(first, second, box(before.active.cell), box(after.active.cell), a.observation_ref);
+        if (memory) { memory.testContacts = true; h.cooperativeCoverage = memory; }
+      }
+      if (h.cooperativeCoverage) {
+        const input = action.action_ref === 'ACTION6' ? `ACTION6:${action.data.x},${action.data.y}` : action.action_ref;
+        const field = h.cooperativeCoverage;
+        observeCoverage(field, first, second, input, a.observation_ref, step.coverage);
+        if (!before || !after) {
+          const prior = readCoverage(field, first), returned = readCoverage(field, second);
+          if (prior && returned) return { events: [], ...proof, reviewEvidence: describeCoverageReturn(a, field, h.shape, prior, returned) };
+        }
+      }
       if(!before||!after) return {events:[],...proof};
       if(unplannedMaterialLoss(h,step,before,after,b,a)){
         h.materialLoss={evidence:a.observation_ref,choice:materialChoice(b,action),...(p.offer.test?{test:p.offer.test}:{})};
