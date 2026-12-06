@@ -10,7 +10,7 @@ import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } 
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
-import { isCompletionProof, recordedExplorationOutcome, type ResolutionLevel } from './resolution-summary.ts';
+import { isCompletionProof, recordedExplorationOutcome, type ResolutionLevel, type ResolutionStep } from './resolution-summary.ts';
 import { boardPixelLocation } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
@@ -1480,6 +1480,58 @@ function renderProjectedRoute(frame: NativeRows, palette: readonly string[], sta
   return figure;
 }
 
+function renderProjectedPaths({ destination, paths }: NonNullable<ResolutionStep['projectedPaths']>): HTMLElement {
+  const figure = document.createElement('figure'), canvas = document.createElement('canvas');
+  const caption = document.createElement('figcaption');
+  figure.className = 'sic-projected-route';
+  const points = paths.flat(), xs = points.map(([x]) => x), ys = points.map(([, y]) => y);
+  const left = Math.min(...xs), top = Math.min(...ys);
+  const width = Math.max(...xs) - left, height = Math.max(...ys) - top;
+  const margin = 16, scale = 220 / Math.max(width, height, 1);
+  canvas.width = Math.ceil(width * scale) + margin * 2;
+  canvas.height = Math.ceil(height * scale) + margin * 2;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', `${paths.length} projected ${paths.length === 1 ? 'route' : 'routes'} to ${destination}.`);
+  caption.textContent = 'Chart routes before the move. Circles mark possible starts, arrows show the chosen move, and dashes mark the remaining route to the square.';
+  figure.append(canvas, caption);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return figure;
+  ctx.fillStyle = '#171b21';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const place = ([x, y]: NativePoint): NativePoint => [margin + (x - left) * scale, margin + (y - top) * scale];
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#a5b4c5';
+  ctx.setLineDash([5, 4]);
+  for (const path of paths) {
+    ctx.beginPath();
+    ctx.moveTo(...place(path[1]!));
+    for (const point of path.slice(2)) ctx.lineTo(...place(point));
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  ctx.strokeStyle = '#fff';
+  for (const path of paths) {
+    const [x, y] = place(path[0]!), [toX, toY] = place(path[1]!);
+    const dx = toX - x, dy = toY - y, length = Math.hypot(dx, dy);
+    if (!length) continue;
+    const ux = dx / length, uy = dy / length, tipX = x + dx * 0.65, tipY = y + dy * 0.65;
+    ctx.beginPath();
+    ctx.moveTo(x, y); ctx.lineTo(toX, toY);
+    ctx.moveTo(tipX - ux * 6 + uy * 4, tipY - uy * 6 - ux * 4);
+    ctx.lineTo(tipX, tipY); ctx.lineTo(tipX - ux * 6 - uy * 4, tipY - uy * 6 + ux * 4);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#171b21';
+  for (const path of paths) {
+    const [x, y] = place(path[0]!);
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  }
+  const [goalX, goalY] = place(paths[0]!.at(-1)!);
+  ctx.fillStyle = '#ffe14a';
+  ctx.fillRect(goalX - 5, goalY - 5, 10, 10);
+  return figure;
+}
+
 function explorationOutcome(reason: string | null | undefined): string | null {
   return reason === 'official_boundary' ? 'The game advanced beyond this level.' : recordedExplorationOutcome(reason);
 }
@@ -2618,6 +2670,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         : phase.check ? 'The check left an open question.' : null;
       if (verdict && phase.count === 1) showField(row, 'Verdict', verdict);
       if (phase.recovery) showField(row, 'Recovery', phase.recovery);
+      if (phase.projectedPaths) {
+        const detail = document.createElement('details'), caption = document.createElement('summary');
+        detail.dataset.sicPhase = `${level.level}:${phase.action}:projection`;
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? (phase.completed === true);
+        caption.textContent = 'Route considered before this move';
+        detail.append(caption, renderProjectedPaths(phase.projectedPaths));
+        row.append(detail);
+      }
       if (phase.revision) {
         const { action: source, level: sourceLevel, explanation, openQuestion } = phase.revision;
         showField(row, 'Why the plan changed', explanation);
