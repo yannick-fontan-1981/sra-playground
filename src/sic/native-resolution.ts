@@ -4,6 +4,7 @@ import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { StrategyObjective } from './native-plan-receipt.ts';
 import { missingControlNeed, missingControlStrategy, type MissingControlWitness } from './missing-control-strategy.ts';
 import { readControlEffectTrigger } from './control-effect-trigger.ts';
+import { groupTestsExhausted } from './group-test-exhaustion.ts';
 import { contactRecoveryStrategies, isContactStrategy, isRecoveryStop, rootedRecoveryStrategy,
   type ContactRecoveryNeed, type ContactStrategy } from './active-recovery.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
@@ -453,10 +454,41 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const whyChanged = label(statedRevision?.explanation);
   const openQuestion = label(statedRevision?.openQuestion);
   const revisionSource = earlier(statedRevision?.observationRef);
-  const revision = revisionSource && whyChanged
+  let revision = revisionSource && whyChanged
     ? { level: revisionSource.level, action: null, observationRef: revisionSource.observationRef,
       explanation: whyChanged, ...(openQuestion ? { openQuestion } : {}) }
     : undefined;
+  const selection = record(proposal.resolutionSelection);
+  const selectedAt = earlier(record(proposal.binding)?.observation_ref);
+  if (!revision && index === 0 && selectedAt && planReceipt?.family && Array.isArray(selection?.visited)
+      && Array.isArray(selection?.groupTests)) {
+    const tried = new Map<string, { attempts: number; candidates: number; latest: boolean }>();
+    for (const entry of selection.groupTests) {
+      const receipt = record(entry), refusal = record(receipt?.refusal);
+      const family = label(receipt?.family), lastAttempt = earlier(refusal?.lastAttemptRef);
+      const attempts = natural(refusal?.attempts), candidates = natural(refusal?.candidates);
+      if (family && family !== planReceipt.family && selection.visited.includes(receipt?.group)
+          && refusal?.reason === groupTestsExhausted && refusal.release_authority === false
+          && refusal.observation_ref === selectedAt.observationRef && lastAttempt?.level === selectedAt.level
+          && lastAttempt.revision <= selectedAt.revision && attempts && candidates) {
+        tried.set(family, { attempts, candidates, latest: lastAttempt.observationRef === selectedAt.observationRef });
+      }
+    }
+    const approaches = [...tried.values()];
+    const latest = approaches.find(approach => approach.latest);
+    if (latest) {
+      const clicks = approaches.reduce((total, approach) => total + approach.attempts, 0);
+      const tests = clicks === 1 ? '1 click' : `${clicks} clicks`;
+      const exhausted = approaches.length > 1
+        ? `${approaches.length} approaches used ${tests} to test the group response. Those approaches had no further test to offer on this board.`
+        : `The preceding approach used ${tests} to test the group response and had no further test to offer on this board.`;
+      revision = { level: selectedAt.level, observationRef: selectedAt.observationRef, action: null,
+        explanation: `${exhausted} SIC moved on to the next available approach.`,
+        openQuestion: latest.candidates === 1 ? 'One candidate remains possible for the group response.'
+          : `${latest.candidates} candidates remain possible for the group response.`,
+      };
+    }
+  }
   const id = label(planReceipt?.id);
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {

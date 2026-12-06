@@ -167,6 +167,7 @@ import { createCompositionTrials, compositionFamily, compositionPrior, cycleGrou
 import { createPreparedEffects, preparedEffectsId } from '../sic/test-prepared-effects.ts';
 import { preparationReturns } from '../sic/preparation-experiments.ts';
 import { decidePlanContinuation, maximumCommittedActions } from '../sic/plan-step.ts';
+import { groupTestsExhausted } from '../sic/group-test-exhaustion.ts';
 import { planningGroupsWithExperiments } from '../sic/experiment-selection-groups.ts';
 import { recurrentExperimentGroup } from '../sic/experiment-arbitration.ts';
 import { sourceFieldRelations } from '../sic/compose-field-relations.ts';
@@ -1008,6 +1009,10 @@ export class NativeV6Runtime implements NativeV6Backend {
       if (typeof result.selected !== 'string') return null;
       const offered = this.planning.offers.get(result.selected);
       if (!offered) throw new Error('The selection does not bind an offered native family');
+      const groupTests = this.planning.refusals.filter(entry => entry.refusal?.reason === groupTestsExhausted);
+      if (groupTests.some(entry => entry.refusal.lastAttemptRef === this.observation!.observation_ref)) {
+        offered.proposal.resolutionSelection = { visited: result.visited, groupTests };
+      }
       if (this.caller) {
         offered.proposal.strategy_receipt = { ...this.selectionReceipt, visited: result.visited, selected: result.selected, deferred_curiosity: this.caller.deferredCuriosity,
           ...(this.familyAgendaReceipt ? { agenda: this.familyAgendaReceipt } : {}),

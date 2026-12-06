@@ -5,6 +5,7 @@ import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativePro
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
+import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 
 export const subsetExperimentId = 'sic_subset_experiment';
 const objective = 'G_official_completion';
@@ -25,7 +26,7 @@ type Scene = { boxes: NativeBox[]; focus: number[]; universe_ref: string; scope_
   controls: { color: string; bbox: NativeBox; shape: readonly [number, number, unknown]; area: number }[] };
 type Choice = { point: NativePoint; shape?: string; group: number[] };
 type State = { epoch: number; universe: string; possible: number[]; tried: string[]; press: Record<string, string>; navigation: Record<string, string>;
-  posteriorRef?: string | null };
+  posteriorRef?: string | null; lastAttemptRef?: string | null };
 type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: string;
   sicLocalDecision: { strategy: Strategy } & NativeRecord };
 const empty: State = { epoch: 0, universe: '', possible: [], tried: [], press: {}, navigation: {} };
@@ -40,14 +41,17 @@ function finding(verdict: NonNullable<NativeRecordResult['resolutionFinding']>['
 
 export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
   let memory = structuredClone(empty);
+  let exhausted: ReturnType<typeof exhaustedGroupTests> = null;
   function domain(observation: NativeObservation, scene: Scene): State {
     if (memory.epoch === observation.level_epoch && memory.universe === scene.universe_ref) return memory;
     return { ...memory, epoch: observation.level_epoch, universe: scene.universe_ref,
-      possible: scene.boxes.map((_, i) => i), tried: [], posteriorRef: null };
+      possible: scene.boxes.map((_, i) => i), tried: [], posteriorRef: null, lastAttemptRef: null };
   }
   return {
     id: subsetExperimentId,
+    currentProposalRefusal: observation => exhausted?.observation_ref === observation.observation_ref ? exhausted : null,
     async propose(observation, rows, _inputs, remaining) {
+      exhausted = null;
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       const scene = measureSubsetScene(rows) as Scene | null;
       if (!scene) return null;
@@ -74,7 +78,10 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const facts = Object.fromEntries(order.map(id => [id, { value: !!offers[id], evidence: [ref] as const }]));
       const planners = Object.fromEntries(order.map(id => [id, () => offers[id] ?? null])) as Record<Strategy, () => Choice | null>;
       const { selected } = resolveStrategyGraph({ graph, mode: 'active', facts, planners });
-      if (!selected) return null;
+      if (!selected) {
+        exhausted = exhaustedGroupTests(observation, current.tried.length, current.possible.length, current.lastAttemptRef);
+        return null;
+      }
       const { id: strategy, plan: choice } = selected, [x, y] = choice.point;
       const label = labels[strategy], command = { action_ref: 'ACTION6', data: { x, y } };
       const prior = choice.shape && (current.press[choice.shape] ?? current.navigation[choice.shape]);
@@ -139,6 +146,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
     record(before, after, _command, rows, returned, proposal, _index, frames) {
       memory = structuredClone(proposal.domain);
       memory.tried.push(proposal.key);
+      memory.lastAttemptRef = after.observation_ref;
       const scene = measureSubsetScene(rows);
       if (!scene) return { events: [] };
       let frameIndex = -1;

@@ -773,6 +773,31 @@ test('a plan change links to a real prior return in the same session', () => {
   assert.equal(decide('trial:epoch:1:revision:5:frame:future')?.resolutionEvidence?.revision, undefined);
 });
 
+test('exhausted group tests explain the next approach once and keep the candidates open', () => {
+  const family = 'new_approach';
+  const ref = 'trial:epoch:2:revision:9:frame:current', older = 'trial:epoch:2:revision:5:frame:previous';
+  const refusal = (owner: string, attempts: number, lastAttemptRef: string, group = 'group_tests') => ({
+    family: owner, group, refusal: { reason: 'group_tests_exhausted', observation_ref: ref, release_authority: false,
+      attempts, candidates: 6, lastAttemptRef },
+  });
+  const decide = (groupTests: readonly ReturnType<typeof refusal>[], index = 0) => readNativeResolution({
+    sessionId: 'trial', sequence: 23, level: 2, phase: 'authorised_not_executed', lastDecision: family,
+    proposal: { actions: [{ action_ref: 'ACTION4' }], binding: { observation_ref: ref }, steps: [{}, {}],
+      resolutionSelection: { visited: ['group_tests', 'next_approach'], groupTests } },
+    trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index, admitted: true },
+      { kind: 'sic_native_plan', id: 'causal', observationRef: ref, authority: 'sicOnly', family, planned: 2 }],
+  })?.resolutionEvidence?.revision;
+  const first = refusal('first_try', 4, older), latest = refusal('second_try', 4, ref);
+  const irrelevant = refusal('unvisited', 10, ref, 'later_group');
+  assert.deepEqual(decide([first, latest, latest, irrelevant]), {
+    level: 2, action: null, observationRef: ref,
+    explanation: '2 approaches used 8 clicks to test the group response. Those approaches had no further test to offer on this board. SIC moved on to the next available approach.',
+    openQuestion: '6 candidates remain possible for the group response.',
+  });
+  assert.equal(decide([first, irrelevant]), undefined);
+  assert.equal(decide([first, latest], 1), undefined);
+});
+
 test('evidence links use the executed level and action after a transition and a reset', () => {
   const history = new ResolutionHistory(), sessionId = 'trial', family = 'causal_fixture';
   const won = 'trial:epoch:2:revision:2:frame:new-board';
