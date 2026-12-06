@@ -8,7 +8,7 @@ import { rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-
 import { cropReturn } from '../src/logos-engine/v6-public-return-visuals.ts';
 
 const capped = (text, size = 420) => typeof text === 'string' && text ? text.slice(0, size) : undefined;
-const compactStep = ({ proof, contactFindings, ...step }) => ({ ...step, ...(proof ? { proof: { label: proof.label, action: proof.action, afterLabel: proof.afterLabel } } : {}) });
+const compactStep = ({ proof, contactFindings, decisionBoard, ...step }) => ({ ...step, ...(proof ? { proof: { label: proof.label, action: proof.action, afterLabel: proof.afterLabel } } : {}) });
 const historyDetailsLimit = 96;
 const terms = /\b(?:crate|water|mirror|door|gate|button|pressure plate|platform|enemy|key|furnace|carrier|switch|teleport)\b/gi;
 
@@ -56,11 +56,11 @@ export function createResolutionAudit() {
       ...(manipulation ? { manipulation } : {}),
       ...(gate && !boundary ? { pressureProof: proofAt(gate, before, next) } : {}),
       ...(native?.resourceAccess && !boundary ? { accessProof: accessProofAt(native.resourceAccess, before, next) } : {}) };
-    history.capture(full, native);
+    history.capture(full, native, before.frame);
     // One receipt through the same model distinguishes rationale from a title or a pixel-count fallback.
     const detail = new ResolutionHistory();
     detail.observe(publicAction);
-    detail.capture(full, native);
+    detail.capture(full, native, before.frame);
     const phase = detail.within(session)[0]?.phases[0];
     const bindingRevision = Number(state.proposal?.binding?.observation_ref?.match(/:revision:(\d+):frame:/)?.[1]);
     const prior = [...new Set([...(state.proposal?.sicSituationCard?.evidence ?? []),
@@ -130,6 +130,8 @@ export function createResolutionAudit() {
       const timelineByAction = new Map(visible?.timeline.map(item => [item.action, item]));
       for (const row of rows) {
         const step = timelineByAction.get(row.sequence);
+        row.decisionWitness = Boolean(step?.decisionBoard);
+        if (step?.decisionBoard) row.decisionFocusLabels = step.decisionBoard.focus.map(site => site.label);
         if (step?.completed && isCompletionProof(step.proof?.label)) {
           row.completionWitness = true;
           row.completionFrame = step.proof.afterLabel ?? null;

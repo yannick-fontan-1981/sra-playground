@@ -1,5 +1,5 @@
-import type { NativeRows } from '../logos-engine/v6-native-types.ts';
-import { describeMeasuredPatch } from '../logos-engine/v6-public-return-visuals.ts';
+import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -19,6 +19,7 @@ export interface ResolutionStep {
   readonly expected?: string;
   readonly plannedTest?: ResolutionEvidence['plannedTest'];
   readonly projectedPaths?: ResolutionEvidence['projectedPaths'];
+  readonly decisionBoard?: { readonly rows: NativeRows; readonly focus: NonNullable<ResolutionEvidence['boardFocus']> };
   readonly measurement?: boolean;
   readonly evidence?: ResolutionEvidence['observations'];
   readonly revision?: ResolutionEvidence['revision'];
@@ -356,6 +357,20 @@ function sameExecution(previous: ResolutionStep, next: ResolutionStep): boolean 
     && !previous.returnedToStart && !next.returnedToStart;
 }
 
+function captureDecisionBoard(rows: NativeRows, supplied: NonNullable<ResolutionEvidence['boardFocus']>): ResolutionStep['decisionBoard'] {
+  const width = rows[0]?.length ?? 0;
+  const focus = supplied.filter(({ box: [left, top, right, bottom] }) => left >= 0 && top >= 0
+    && right < width && bottom < rows.length && left <= right && top <= bottom);
+  if (!focus.length) return;
+  const [l, t, r, b] = encloseReturnRegions(focus[0]!.box, focus.slice(1).map(({ box }) => box));
+  const window: NativeBox = [Math.max(l - 3, 0), Math.max(t - 3, 0), Math.min(r + 3, width - 1), Math.min(b + 3, rows.length - 1)];
+  if (rows.slice(window[1], window[3] + 1).some(row => row.length <= window[2])) return;
+  const [left, top] = window;
+  return { rows: cropReturn(rows, window, 1), focus: focus.map(({ label, box: [x, y, endX, endY] }) => ({
+    label, box: [x - left, y - top, endX - left, endY - top],
+  })) };
+}
+
 function selectPhases(actions: readonly Landmark[]): readonly ResolutionStep[] {
   const grouped: Landmark[] = [];
   for (const item of actions) {
@@ -443,11 +458,14 @@ export class ResolutionHistory {
     if (sessionId === this.session && current && !current.completedAt) current.stop = stopCause[reason];
   }
 
-  capture(receipt: DirectionalReturn, plan: NativeResolution | null): void {
+  capture(receipt: DirectionalReturn, plan: NativeResolution | null, before?: NativeRows): void {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
     const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
+    const focus = plan?.resolutionEvidence?.boardFocus;
+    const decisionBoard = step.completed && before && focus && !isCompletionProof(step.proof?.label)
+      ? captureDecisionBoard(before, focus) : undefined;
     const decided = !!(receipt.decision || plan);
     if (decided) level.decisions++;
     if (why) level.reasons++;
@@ -456,7 +474,8 @@ export class ResolutionHistory {
     const fingerprint = receipt.nativeCheck?.boardFingerprint;
     const returnIdentity = fingerprint && decided && !step.returnedToStart && !step.completed && (receipt.command !== 6 || receipt.clickPosition)
       ? JSON.stringify([step.title, receipt.command, receipt.clickPosition, fingerprint]) : undefined;
-    level.actionsByNumber.set(receipt.sequence, { priority, step, captured: true, measured, decided, returnIdentity });
+    level.actionsByNumber.set(receipt.sequence, { priority, step: decisionBoard ? { ...step, decisionBoard } : step,
+      captured: true, measured, decided, returnIdentity });
   }
 
   recordEffects(sessionId: string, returns: readonly RecordedResolutionReturn[], animation?: {
@@ -487,7 +506,7 @@ export class ResolutionHistory {
         if (step.completed) unique.push('The game recorded another completed level.');
         return { priority: Math.max(priority, effect.proof ? 101 : 82), step: { ...step,
           ...(recovery ? { recovery } : {}),
-          ...(effect.proof ? { proof: effect.proof } : {}),
+          ...(effect.proof ? { proof: effect.proof, decisionBoard: undefined } : {}),
           recordedEffect: true as const,
           result: unique.map(value => /[.!?]$/.test(value) ? value : value + '.').join(' '),
         } };

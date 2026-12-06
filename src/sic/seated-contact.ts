@@ -117,13 +117,15 @@ const roomExperiment = {
     expected: 'Compare the next landing with the recorded floor on the way to the exit.' },
 } satisfies Record<RoomIntent, { why: string; expected: string }>;
 
-function explainFrameStep(local: State, leg: Step, roomStep: RoomStep | null, remaining: number, trial: boolean) {
+function explainFrameStep(local: State, leg: Step, from: NativePoint, roomStep: RoomStep | null, remaining: number, trial: boolean) {
   const towardFrame = same(leg.at, origin(local.scene.frame.bbox));
   const direction = publicActionLabels[leg.direction[0]];
   const tile = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
   if (local.seated && towardFrame) return {
     why: `The piece already touches the frame, and touching left the game on the same level. ${direction} points into the frame, testing whether the piece must enter it.`,
     expected: 'Look for the piece’s pattern inside the frame and check whether the level advances.',
+    boardFocus: [{ label: 'Piece touching the frame', box: footprint(from, local.scene.side) },
+      { label: 'Receiving frame', box: local.scene.frame.bbox }],
   };
   if (roomStep?.probe) return { why: 'This tile could connect the current position to the next visible target, but darkness hides whether it is passable.',
     expected: 'Check where the piece lands. If it stays in place, rule out this step from the current position.' };
@@ -248,7 +250,7 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         status: 'proposed', kind: family, local, path, needId: need.id, ...(roomStep ? { roomStep } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: path.map((leg, index) => ({ action: actions[index], expected_after: leg.at,
-          resolutionExplanation: explainFrameStep(local, leg, roomStep, planned!.length - index, probe) })),
+          resolutionExplanation: explainFrameStep(local, leg, path[index - 1]?.at ?? local.at, roomStep, planned!.length - index, probe) })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
