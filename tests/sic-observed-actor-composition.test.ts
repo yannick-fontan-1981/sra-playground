@@ -12,7 +12,7 @@ const same = (a: Point,b: Point) => a[0]===b[0] && a[1]===b[1];
 const add = (a: Point,b: Point): Point => [a[0]+b[0],a[1]+b[1]];
 
 function habitat(pitch: number, inks: readonly number[], commands: readonly [string,Point][],
-  secondary: 'withdrawal' | 'activation', options: { rejectSelection?: boolean; duplicatePeer?: boolean; level?: number; offset?: Point; hideGoals?: boolean; pressure?: Point; loadPositions?: readonly Point[]; idleSolo?:boolean; destinationGroups?:readonly (readonly Point[])[];
+  secondary: 'withdrawal' | 'activation', options: { rejectSelection?: boolean; duplicatePeer?: boolean; level?: number; offset?: Point; hideGoals?: boolean; pressure?: Point; loadPositions?: readonly Point[]; idleSolo?:boolean; destinationGroups?:readonly (readonly Point[])[]; markedPeerSupport?: boolean;
     objects?:readonly {cell:Point;paint:(x:number,y:number)=>number}[] } = {}) {
   const span = 12, alignment = 1, floor = 2, background = 3, cargoInk = 5, inset = 6;
   const marker = 7, destination = 8;
@@ -43,7 +43,10 @@ function habitat(pitch: number, inks: readonly number[], commands: readonly [str
     for(const [i,p] of actors.entries()){
       if(!present.has(i))continue;
       tile(p,(x,y)=>{
-        if(x!==middle&&y!==middle)return floor;
+        if(x!==middle&&y!==middle){
+          if(!options.markedPeerSupport||i!==1)return floor;
+          return x===0&&y===0 ? marker : 13;
+        }
         if(i===active&&!(options.idleSolo&&present.size===1)&&x===middle+facing[0]*middle&&y===middle+facing[1]*middle)return marker;
         return inks[i]!;
       });
@@ -182,6 +185,36 @@ test('a click that fails to transfer the selection never proves a second role', 
   assert.ok(result.declinedSelections>0);
   assert.equal(result.state.selections[10],undefined);
   assert.equal(result.contact.size,0);
+});
+
+test('matched destinations make untested control of a similar piece a priority', async () => {
+  for (const fixture of [{ pitch: 3, inks: [9, 10], motors: directions, marked: false }, { pitch: 5, inks: [11, 9], motors: permuted, marked: true }]) {
+    const center = (fixture.pitch - 1) / 2;
+    const game = habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation', {
+      destinationGroups: [[[2, 1], [7, 8]]], loadPositions: [], markedPeerSupport: fixture.marked,
+      ...(fixture.marked ? { objects: [{ cell: [5, 6], paint: (x: number, y: number) => x === center || y === center ? 4 : 2 }] } : {}),
+    });
+    const family = createObservedActorComposition();
+    const initial = await game.observed();
+    const calibration = await family.propose(initial.observation, initial.packet.frame_rows, [], 24);
+    assert.deepEqual(family.state().shape?.inks, [...fixture.inks].sort((a, b) => a - b));
+    const up = calibration!.actions[0]!;
+    assert.equal(up.action_ref, fixture.motors[0]![0]);
+    game.perform(up);
+    const moved = await game.observed();
+    await family.record(initial.observation, moved.observation, up, initial.packet.frame_rows, moved.packet.frame_rows, calibration!, 0, []);
+    const selection = await family.propose(moved.observation, moved.packet.frame_rows, [], 23);
+    assert.equal(selection?.sicLocalDecision.strategy, 'verify_transfer_of_control');
+    assert.match(selection?.steps[0]?.resolutionExplanation?.why ?? '', /2 matching destinations and 2 similar pieces/);
+    const click = selection!.actions[0]!;
+    assert.equal(click.action_ref, 'ACTION6');
+    game.perform(click);
+    const selected = await game.observed();
+    const result = await family.after(selection!, 0, moved.observation, selected.observation, moved.packet.frame_rows, selected.packet.frame_rows);
+    assert.equal(result.matched, true);
+    await family.record(moved.observation, selected.observation, click, moved.packet.frame_rows, selected.packet.frame_rows, selection!, 0, []);
+    assert.ok(family.state().selections[fixture.inks[1]!]);
+  }
 });
 
 
