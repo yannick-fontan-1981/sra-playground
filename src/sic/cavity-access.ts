@@ -6,7 +6,7 @@ import { firstSceneChange, observedCompletionFrame } from './completion-evidence
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { acquireTemporalOpening, intersectsBox, movingOpeningMask, planTemporalCavity } from './temporal-cavity.ts';
-import { explainInputChoice } from './observed-command-explanation.ts';
+import { explainInputChoice, observeInputMovement } from './observed-command-explanation.ts';
 import { observedCommandFrontier, rememberCommandReturn, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
 import { addressedCommandLabel } from './public-command-label.ts';
 import { pairedOpenings } from './paired-opening.ts';
@@ -45,7 +45,7 @@ type State = { epoch: number; body: readonly [number, number, number] | null; fl
   slots: readonly NativeBox[]; slotEvidence: string | null; slotChecks?: number;
   lastSlotReturn?: string; lastRepeatedSlotReturn?: string };
 type Proposal = NativeProposal & { key: string; needId: string; expectedStop?: NativePoint; expectedFrame?: string; reviewOpenings?: readonly NativeBox[];
-  slots?: readonly NativeBox[]; comparesSlot?: true; joint?: { local: JointSlide; step: JointSlideStep } };
+  slots?: readonly NativeBox[]; comparesSlot?: true; measuresDirection?: true; joint?: { local: JointSlide; step: JointSlideStep } };
 const empty: State = { epoch: 0, body: null, floor: null, directions: {}, recent: null, tried: [], packet: [], stop: null,
   motion: null, motionEvidence: [], transitions: {}, slots: [], slotEvidence: null };
 
@@ -239,7 +239,7 @@ function observeMeasuredOpening(before: NativeRows, frames: readonly NativeRows[
           [left + dx, top + dy, right + dx, bottom + dy];
         return ([[width, 0], [-width, 0], [0, height], [0, -height]] as const).flatMap(([dx, dy]) => {
           const proof = paintedOpeningContact(before, active, ink, origin, target, shift(target, dx, dy), shift(target, 2 * dx, 2 * dy));
-          return proof ? [{ proof, contactOnly: true }] : [];
+          return proof ? [{ proof, origin, target, contactOnly: true }] : [];
         });
       }
       const bounds = encloseReturnRegions(origin, [target]), visibleTarget = inkInBox(before, target, ink) === 0;
@@ -253,7 +253,7 @@ function observeMeasuredOpening(before: NativeRows, frames: readonly NativeRows[
         // The piece can partly disappear behind a marking drawn inside the opening.
         return visible.length === 0 && visibleTarget && inkInBox(frame, target, ink) * 4 >= width * height * 3;
       });
-      return proof ? [{ proof, contactOnly: false }] : [];
+      return proof ? [{ proof, origin, target, contactOnly: false }] : [];
     });
   });
   return arrivals.length === 1 ? arrivals[0] : undefined;
@@ -403,12 +403,12 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const timed = options.find(command => command.action_ref === temporal?.action && !local.tried.includes(key(command.action_ref)));
       const known = options.find(command => command.action_ref === path[0] && !local.tried.includes(key(command.action_ref)));
       const unmeasured = visibleFit && !slots.length ? options.filter(command => !Object.hasOwn(local.directions, command.action_ref)) : [];
-      const untested = unmeasured.find(command => !local.tried.some(attempt => attempt.endsWith(`:${command.action_ref}`)))
+      const attemptsFor = (action: string) => local.tried.filter(attempt => attempt.endsWith(`:${action}`)).length;
+      const firstTests = unmeasured.filter(command => attemptsFor(command.action_ref) === 0);
+      const untested = firstTests[0]
         ?? (body?.length === 1 && local.floor !== null
-          ? unmeasured.filter(command => !local.tried.includes(key(command.action_ref))).sort((a, b) => {
-            const attempts = (action: string) => local.tried.filter(attempt => attempt.endsWith(`:${action}`)).length;
-            return attempts(a.action_ref) - attempts(b.action_ref);
-          })[0]
+          ? unmeasured.filter(command => !local.tried.includes(key(command.action_ref)))
+            .sort((a, b) => attemptsFor(a.action_ref) - attemptsFor(b.action_ref))[0]
           : undefined);
       // A slot inferred from a visual arrangement may have no mechanical role. Hand off after
       // a bounded comparison when there is still no measured route or timed slide to follow.
@@ -461,6 +461,12 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const revisited = strategy === 'compare_access_to_slot' && local.lastRepeatedSlotReturn === ref;
       const earlierArrival = revisited ? Object.values(local.transitions).flat().find(transition =>
         transition.destination === observation.frame_hash && transition.evidence !== ref)?.evidence : undefined;
+      const direction = strategy === 'learn_slide_control' ? addressedCommandLabel(command.action_ref) : undefined;
+      const otherFirstTests = direction ? firstTests.filter(other => other !== command).flatMap(other => {
+        const id = addressedCommandLabel(other.action_ref);
+        return id ? [{ id, applicability: 'applicable', result: 'lower_priority',
+          reason: `This direction is also untried. The test order puts ${direction} first.` }] : [];
+      }) : [];
       const explanation = strategy === 'follow_timed_slide' && temporal ? {
         why: `Two possible reactions of the obstacle were consistent with earlier observations. Both project the same stop for this command on a route of ${temporal.distance} ${temporal.distance === 1 ? 'command' : 'commands'}.`,
         expected: 'Check both the obstacle’s next position and whether the piece stops at the predicted square.',
@@ -471,9 +477,11 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       } : strategy === 'learn_slide_control' ? {
         why: local.tried.some(attempt => attempt.endsWith(`:${command.action_ref}`))
           ? 'Earlier tests did not establish a slide for this direction. The pieces are in a different arrangement, so SIC can try it again.'
-          : 'This available direction has not been tried. SIC tests which matching piece, if any, moves and where it comes to rest.',
+          : `${otherFirstTests.length ? `The test order puts ${direction} first among the untried directions.`
+            : 'This available direction has not been tried.'} SIC tests which matching piece, if any, moves and where it comes to rest.`,
         expected: 'Compare the matching pieces before and after the command to identify the one that moved and its stopping point.',
         mode: 'measurement',
+        ...(otherFirstTests.length ? { alternatives: otherFirstTests } : {}),
       } : {
         why: [slots.length ? opening : 'The obstacle can reach different positions, so earlier tests may give a different stopping point.',
           ranked?.why].filter(Boolean).join(' '),
@@ -512,6 +520,7 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         ...(frontier?.first?.destination ? { expectedFrame: frontier.first.destination } : {}),
         ...(slots.length && !local.slotEvidence ? { slots } : {}),
         ...(strategy === 'compare_access_to_slot' ? { comparesSlot: true } : {}),
+        ...(strategy === 'learn_slide_control' ? { measuresDirection: true } : {}),
         key: key(command.action_ref), needId: need.id, binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],
         question: { reason: label, hypothesis_refs: proof }, route_refs: proof,
@@ -572,17 +581,51 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         return { events: [], ...(joint && step.temporarilyVacatesSeat
           ? { reviewEvidence: 'The piece left its opening during the planned move. Both placements remain in the plan.' } : {}) };
       }
-      const arrival = proposal.reviewOpenings && after.levels_completed > before.levels_completed
+      const scored = after.levels_completed > before.levels_completed;
+      const withinScene = before.level_epoch === after.level_epoch && before.state === after.state;
+      const checksSlot = withinScene && proposal.comparesSlot && !proposal.expectedFrame;
+      const arrival = proposal.reviewOpenings && (scored || checksSlot)
         ? observeMeasuredOpening(first, frames, state, proposal.reviewOpenings) : undefined;
       const event = learn(before, after, command, first, second, frames, proposal);
+      const events = event ? [event] : [];
       const repeated = proposal.comparesSlot && state.lastRepeatedSlotReturn === after.observation_ref;
-      return { events: event ? [event] : [], ...(arrival ? { resolutionCompletion: arrival.proof,
-        reviewEvidence: arrival.contactOnly ? 'The animation tracks a moving piece to one of the openings. At contact, the same-colored shapes appear joined.'
-          : 'The animation shows the measured moving piece overlap the opening during the slide.' } : repeated ? {
-        reviewEvidence: before.frame_hash === after.frame_hash
+      if (arrival) {
+        const contact = arrival.contactOnly
+          ? 'The animation tracks a moving piece to one of the openings. At contact, the same-colored shapes appear joined.'
+          : 'The animation shows a moving piece overlap the opening during the slide.';
+        if (scored) return { events, resolutionCompletion: arrival.proof, reviewEvidence: contact };
+        const observed = `${contact} The level stays open. The purpose of the opening remains unconfirmed.`;
+        return { events, reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+          resolutionAnimation: { ...arrival.proof, comparison: 'tracked_sites', focus: [
+            { label: 'Moving piece before the command', box: arrival.origin },
+            { label: 'Opening reached during the slide', box: arrival.target },
+          ] } };
+      }
+      const sameBoard = before.frame_hash === after.frame_hash;
+      const movement = withinScene && !scored && !proposal.expectedFrame && (checksSlot || proposal.measuresDirection)
+        ? observeInputMovement(first, second, frames, before.palette ?? []) : undefined;
+      const repeatEvidence = repeated
+        ? sameBoard
           ? 'The settled board matches the arrangement immediately before the test.'
-          : 'The settled board matches an arrangement SIC had already observed.',
-      } : {}) };
+          : 'The settled board matches an arrangement SIC had already observed.'
+        : '';
+      if (checksSlot) {
+        const limitation = 'The return has no clear view of a piece entering the opening. Whether it can receive the piece remains open.';
+        const observed = [movement?.reviewEvidence, repeatEvidence, limitation].filter(Boolean).join(' ');
+        return { events, ...movement, reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
+      }
+      if (withinScene && proposal.measuresDirection && !movement) {
+        const measured = state.directions[command.action_ref];
+        if (measured?.ref === after.observation_ref) {
+          const [row, column] = measured.delta;
+          const direction = row ? (row < 0 ? 'up' : 'down') : (column < 0 ? 'left' : 'right');
+          return { events, reviewEvidence: `The ordered animation frames show the matching piece moving ${direction} during the slide.` };
+        }
+        return { events, reviewEvidence: sameBoard
+          ? 'The settled board matches its starting arrangement. This return leaves the slide direction unconfirmed.'
+          : 'The board changed. SIC could not identify a matching piece and establish its direction from this return.' };
+      }
+      return { events, ...movement, ...(repeatEvidence ? { reviewEvidence: repeatEvidence } : {}) };
     },
     observePublicOutcome(before, after, command, first, second, frames) {
       learn(before, after, command, first, second, frames);

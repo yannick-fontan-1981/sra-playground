@@ -7,6 +7,8 @@ type R = Record<string, any>;
 type Point = [number, number];
 export interface JointScene { scale: number; offset: Point; floor: Set<string>; boxes: Set<string>; targets: Set<string>; player: Point; wall_count: number; sprite_count: number }
 export type JointState = [Point, Set<string>];
+type JointStart = { action: string } & (
+  { kind: 'blocked' } | { kind: 'cannot_reach_target'; destination: Point } | { kind: 'walk' | 'push'; landing: Point });
 const key = (p: readonly number[]): string => p.join(',');
 const point = (s: string): Point => s.split(',').map(Number) as Point;
 const compare = (a: readonly number[], b: readonly number[]): number => { for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i]! - b[i]!; return a.length - b.length; };
@@ -75,7 +77,8 @@ export function jointSuccessor(state: JointState, direction: readonly number[], 
   const moved = new Set(boxes); moved.delete(key(q)); moved.add(key(destination)); return [[q, moved], true];
 }
 
-export function exactJointPath(scene: JointScene, directions: R, deadline: number, now: () => number = () => performance.now() / 1000): { path: [string, boolean, JointState][]; states: number; dead: number } {
+export function exactJointPath(scene: JointScene, directions: R, deadline: number, now: () => number = () => performance.now() / 1000):
+  { path: [string, boolean, JointState][]; states: number; dead: number; consideredStarts: JointStart[] } {
   const { floor, targets } = scene, safe = new Set(targets), todo = [...targets].map(point);
   for (let i = 0; i < todo.length; i++) for (const [dx, dy] of Object.values(directions) as Point[]) {
     const p = todo[i]!, predecessor: Point = [p[0] - dx, p[1] - dy], support: Point = [p[0] - 2 * dx, p[1] - 2 * dy];
@@ -83,15 +86,28 @@ export function exactJointPath(scene: JointScene, directions: R, deadline: numbe
   }
   if (!subset(scene.boxes, safe)) throw new Error('Observed body on certified dead cell');
   const start: JointState = [scene.player, scene.boxes], queue = [start], parents = new Map<string, [JointState, string, boolean] | null>([[stateKey(start), null]]);
+  const consideredStarts: JointStart[] = [];
   let end: JointState | null = null;
   for (let cursor = 0; cursor < queue.length; cursor++) {
     if (parents.size % 1024 === 0 && now() >= deadline) throw new Error('Level deadline during finite search');
     const state = queue[cursor]!;
     if (state[1].size === targets.size && subset(state[1], targets)) { end = state; break; }
     for (const [action, direction] of Object.entries(directions)) {
-      const result = jointSuccessor(state, direction, floor); if (!result) continue;
+      const result = jointSuccessor(state, direction, floor);
+      if (!result) {
+        if (cursor === 0) consideredStarts.push({ action, kind: 'blocked' });
+        continue;
+      }
       const [next, push] = result, k = stateKey(next);
-      if (!subset(next[1], safe) || parents.has(k)) continue;
+      const allowed = subset(next[1], safe);
+      if (cursor === 0) {
+        if (allowed) consideredStarts.push({ action, kind: push ? 'push' : 'walk', landing: next[0] });
+        else {
+          const body = [...next[1]].find(position => !safe.has(position));
+          if (body) consideredStarts.push({ action, kind: 'cannot_reach_target', destination: point(body) });
+        }
+      }
+      if (!allowed || parents.has(k)) continue;
       parents.set(k, [state, action, push]); queue.push(next);
     }
   }
@@ -99,7 +115,7 @@ export function exactJointPath(scene: JointScene, directions: R, deadline: numbe
   const path: [string, boolean, JointState][] = [];
   let cursor: JointState = end;
   while (parents.get(stateKey(cursor)) !== null) { const parent: [JointState, string, boolean] = parents.get(stateKey(cursor))!; path.push([parent[1], parent[2], cursor]); cursor = parent[0]; }
-  return { path: path.reverse(), states: parents.size, dead: floor.size - safe.size };
+  return { path: path.reverse(), states: parents.size, dead: floor.size - safe.size, consideredStarts };
 }
 
 export class JointTransport implements NativeFamily<any> {

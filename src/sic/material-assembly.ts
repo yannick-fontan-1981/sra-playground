@@ -2,10 +2,11 @@ import { measureTypedCarriers, typedReplacementCandidate, typedMaterialDescendan
   typedChildPresent, typedLocalChildMark, typedMaterialDigest, typedSmallParts, novelTypedControls, rotatedTypedMarks,
   currentTypedMarks, typedControlMatches } from '../logos-engine/v6-typed-material-observation.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { pythonEqual } from '../logos-engine/v6-operations.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
@@ -90,10 +91,11 @@ function explainAssemblyStep(strategy: AssemblyStrategy, choice: Choice, local: 
         expected: 'Look for smaller pieces that retain the earlier marks.' };
     case 'orient_produced_core': {
       const turns = local.rotation?.turns;
+      const primaryEvidence = local.rotation?.evidence.at(-1) ?? choice.recalled?.evidence.at(-1);
       return { why: turns ? 'The current orientation misses a match already observed. Use the control that was seen turning the marks to bring them toward that orientation.'
         : 'An earlier delivery matched these marks in a different orientation. Test the separate control to see if it turns the selected piece’s marks.',
       expected: turns ? `The same piece should stay in place while its marks rotate by ${turns === 1 ? 'one quarter turn' : `${turns} quarter turns`} in the measured direction.`
-        : 'Look for the same marks at rotated positions within the piece.' };
+        : 'Look for the same marks at rotated positions within the piece.', ...(primaryEvidence ? { primaryEvidence } : {}) };
     }
     case 'select_produced_piece':
     case 'deliver_produced_piece': {
@@ -103,7 +105,13 @@ function explainAssemblyStep(strategy: AssemblyStrategy, choice: Choice, local: 
           : 'Only one open frame shows the same color as the body of this piece. SIC tests that match.';
       const assignment = choice.assignment;
       const allocation = assignment && assignment.totalTurns > 0 ? ` Among the previously supported matches, this pairing minimizes the total turns. This piece needs ${assignment.pieceTurns} of the ${assignment.totalTurns} turns.` : '';
-      return { why: reason + allocation,
+      const child = choice.child, request = choice.request;
+      const core = child && visibleCore(child);
+      const earlier = choice.recalled ?? (core && request ? local.deliveries?.filter(delivery =>
+        delivery.core === core && pythonEqual(delivery.destination, request.descriptor)).at(-1) : undefined);
+      const primaryEvidence = earlier?.evidence.at(-1);
+      const placement = request ? ` The candidate frame is at ${boardPixelLocation(...request.point)}.` : '';
+      return { why: reason + placement + allocation, ...(primaryEvidence ? { primaryEvidence } : {}),
         expected: strategy === 'select_produced_piece' ? 'Check for a selection mark around this piece while the piece itself stays in place.'
           : 'Check whether the piece leaves its original position and the selected frame changes.' };
     }
@@ -273,7 +281,7 @@ function deliveryReceipt(choice: Choice, before: NativeObservation, after: Nativ
     evidence: [choice.child.source_ref, before.observation_ref, after.observation_ref] };
 }
 
-function observeFinalDelivery(choice: Choice, filled: NativeBox[], before: NativeRows, frames: readonly NativeRows[]) {
+function observeDeliveredCore(choice: Choice, filled: NativeBox[], before: NativeRows, frames: readonly NativeRows[]) {
   const { child, request } = choice;
   if (!child || !request || !typedChildPresent(child, before)) return undefined;
   const [l, t, r, b] = request.bbox;
@@ -492,9 +500,10 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
             ...(local.initialParts ? { parts: local.initialParts } : {}), calibrations: local.calibrations,
             ...(retained ? { turn: retained } : {}) };
         }
-        const resolutionCompletion = finalDelivery ? observeFinalDelivery(choice, local.filled, first, frames) : undefined;
+        const resolutionCompletion = finalDelivery ? observeDeliveredCore(choice, local.filled, first, frames) : undefined;
         if (resolutionCompletion) return { events: [], resolutionCompletion,
-          reviewEvidence: 'The winning animation shows the piece’s internal marks inside the targeted frame. They left the original position, and the previously filled frames stayed the same.' };
+          reviewEvidence: 'The winning animation shows the piece’s internal marks move from the original position into the targeted frame.'
+            + (local.filled.length ? ' The previously filled frames stayed the same.' : '') };
         return { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
@@ -502,6 +511,7 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         evidence: [...local.evidence.slice(-4), after.observation_ref], stopped: true };
       const measurement = { ...config, observed_body_shapes: local.calibrations };
       let reviewEvidence: string | undefined;
+      let resolutionAnimation: NativeReturnAnimation | undefined;
       if (strategy === 'activate_material_source' && choice.source && spawnedCarriers(proposal, before, after, first, second)) {
         next.sources = local.sources?.filter(source => !same(source.bbox, choice.source!.bbox)) ?? [];
         next.stopped = false;
@@ -552,11 +562,20 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         const receipt = deliveryReceipt(choice, before, after);
         if (receipt) next.deliveries = [...(local.deliveries ?? []), receipt];
         next.stopped = false;
-        reviewEvidence = 'The selected piece left its original position and the targeted frame changed. SIC records this pairing for later pieces with the same marks.';
+        const tracked = [{ label: 'Original position of the selected piece', box: child.bbox },
+          { label: 'Candidate receiving frame', box: request.bbox }];
+        const arrival = observeDeliveredCore(choice, local.filled, first, frames);
+        resolutionAnimation = arrival ? { ...arrival, comparison: 'tracked_sites', focus: tracked }
+          : observedTrackedRegions(frames, second, tracked);
+        const observed = arrival
+          ? 'The piece’s internal marks appear inside the targeted frame and disappear from their original position.'
+            + (local.filled.length ? ' Previously filled frames stay the same.' : '')
+          : 'The selected piece left its original position and the targeted frame changed.';
+        reviewEvidence = `${observed} SIC records this pairing for later pieces with the same marks.`;
       }
       if (learns && !next.stopped && !next.confirmed?.includes(strategy)) next.confirmed = [...(next.confirmed ?? []), strategy];
       state = next;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, completed }),
     restore(value: NativeRecord) {
