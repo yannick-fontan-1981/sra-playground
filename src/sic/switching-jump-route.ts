@@ -9,7 +9,8 @@ export type SwitchingLayout = { memory: JumpMemory; background: number; cells: J
   gates: JumpGate[]; actorInk: number; actorMask: NativePoint[] };
 export type SwitchingScene = { layout: SwitchingLayout; actor: JumpTile; moves: JumpTile[]; phase: number;
   collection: 'remaining' | 'under_piece' | 'confirmed'; };
-export type SwitchingStep = { target: JumpTile; distance: number; phase: number; switches: boolean };
+type JumpMilestone = { kind: 'change_layout' | 'use_open_cell' | 'reach_mark'; at: NativePoint; jumps: number };
+export type SwitchingStep = { target: JumpTile; distance: number; phase: number; switches: boolean; nextMilestone?: JumpMilestone };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -146,7 +147,8 @@ export function chooseSwitchingJump(scene: SwitchingScene, remaining: number, re
   const canToggle = new Set(switches.map(tile => pointKey(tile.point))), phases = [...new Set(gateGroup.values())];
   const goalKey = pointKey(goal.point), markerKey = pointKey(marker.point);
   const neighbors = new Map(cells.map(tile => [tile, cells.filter(to => jumpFits(tile, to, memory.offsets))]));
-  type Candidate = { tile: JumpTile; phase: number; acquired: boolean; distance: number; first?: Omit<SwitchingStep, 'distance'> };
+  type Candidate = { tile: JumpTile; phase: number; acquired: boolean; distance: number; previous?: Candidate;
+    first?: Omit<SwitchingStep, 'distance' | 'nextMilestone'> };
   const known = new Set<string>();
   const queue: Candidate[] = [{ tile: actor, phase, acquired: collection !== 'remaining', distance: 0 }];
   for (const move of queue) {
@@ -161,26 +163,38 @@ export function chooseSwitchingJump(scene: SwitchingScene, remaining: number, re
       const acquired = move.acquired || tileKey === markerKey, distance = move.distance + 1;
       const first = move.first ?? { target: tile, phase: nextPhase, switches: toggles };
       if (tileKey === goalKey) {
-        if (acquired) return { ...first, distance };
+        if (acquired) {
+          const route: Candidate[] = [];
+          for (let leg: Candidate | undefined = move; leg?.previous; leg = leg.previous) route.push(leg);
+          route.reverse();
+          const nextMilestone = route.slice(1).flatMap<JumpMilestone>(leg => {
+            const tileKey = pointKey(leg.tile.point), at = leg.tile.point, jumps = leg.distance;
+            if (canToggle.has(tileKey)) return [{ kind: 'change_layout', at, jumps }];
+            if (leg.acquired && !leg.previous?.acquired) return [{ kind: 'reach_mark', at, jumps }];
+            if (gateGroup.has(tileKey)) return [{ kind: 'use_open_cell', at, jumps }];
+            return [];
+          })[0];
+          return { ...first, distance, ...(nextMilestone ? { nextMilestone } : {}) };
+        }
         continue;
       }
       const key = [tileKey, nextPhase, acquired].join(':');
       if (known.has(key)) continue;
       known.add(key);
-      queue.push({ tile, phase: nextPhase, acquired, distance, first });
+      queue.push({ tile, phase: nextPhase, acquired, distance, first, previous: move });
     }
   }
   return null;
 }
 
-export function observeSwitchingJump(rows: NativeRows, previous: SwitchingScene, step: SwitchingStep): string | null {
+export function observeSwitchingJump(rows: NativeRows, previous: SwitchingScene, step: SwitchingStep) {
   const next = readSwitchingScene(rows, previous.layout);
   if (!next || pointKey(next.actor.point) !== pointKey(step.target.point) || next.phase !== step.phase) return null;
   const onMarker = pointKey(step.target.point) === pointKey(previous.layout.marker.point);
   const expectedCollection = onMarker ? 'under_piece' : previous.collection === 'under_piece' ? 'confirmed' : previous.collection;
   if (next.collection !== expectedCollection) return null;
-  if (step.switches) return 'switch_changed_the_open_group_and_updated_highlights';
-  if (onMarker && previous.collection === 'remaining') return 'seal_under_piece_pending_departure';
-  if (previous.collection === 'under_piece') return 'seal_absence_verified_after_departure';
-  return 'landing_and_phase_specific_highlights_confirmed';
+  const reason = step.switches ? 'switch_changed_the_open_group_and_updated_highlights'
+    : onMarker && previous.collection === 'remaining' ? 'seal_under_piece_pending_departure'
+      : previous.collection === 'under_piece' ? 'seal_absence_verified_after_departure' : 'landing_and_phase_specific_highlights_confirmed';
+  return { reason, scene: next };
 }
