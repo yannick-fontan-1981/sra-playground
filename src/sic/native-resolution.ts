@@ -1,4 +1,5 @@
 import { boardPixelLocation, publicActionLabels as actions } from './public-command-label.ts';
+import { maximumResolutionExplanationLength } from './plan-step.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { StrategyObjective } from './native-plan-receipt.ts';
 import { missingControlNeed, missingControlStrategy, type MissingControlWitness } from './missing-control-strategy.ts';
@@ -265,7 +266,7 @@ export interface SicObjective {
 const record = (value: unknown): Record<string, unknown> | null =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 const label = (value: unknown) => typeof value === 'string' && value.length <= 320 ? value : null;
-const explanationText = (value: unknown) => typeof value === 'string' && value.length <= 720 ? value : null;
+const explanationText = (value: unknown) => typeof value === 'string' && value.length <= maximumResolutionExplanationLength ? value : null;
 const natural = (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
 
 function readAgenda<Id extends string>(value: unknown, accepts: (id: unknown) => id is Id): AgendaEntry<Id>[] {
