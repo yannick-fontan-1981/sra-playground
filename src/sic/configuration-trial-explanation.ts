@@ -1,4 +1,5 @@
 import type { NativeBox, NativeObservation, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { describeMeasuredPatch, encloseReturnRegions, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { colorName } from './contact-discoveries.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import type { ConfigurationMemory, ConfigurationTrial } from './configuration-trials.ts';
@@ -61,8 +62,22 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
     const visible = oldBoard.flatMap((frame, index) => frame.length ? [{ frame, index }] : []);
     const unchanged = visible.length > 0 && visible.every(({ frame }) => sites.every(site => read(frame, site.site) === site.from));
     const receipt = unchanged ? ` In ${visible.length === 1 ? 'the one frame' : `all ${visible.length} frames`} from the preceding board, the targeted site stays ${color(addressed.from)} and the other tracked sites keep their colors.` : '';
+    const unverified = `SIC expected ${expected} with the other tracked colors unchanged.${receipt}`;
+    if (unchanged) {
+      for (const { frame, index } of visible.slice().reverse()) {
+        const changes = measureChangedRegions(first, frame);
+        const region = changes.regions[0];
+        if (!region) continue;
+        const detail = describeMeasuredPatch(previewChangedRegions(first, frame, changes));
+        if (!detail) continue;
+        return {
+          reviewEvidence: `${unverified} The animation shows a change elsewhere on the same board. ${detail} The level advanced before the expected combination could be verified.`,
+          resolutionCompletion: { frameIndex: index, bounds: encloseReturnRegions(bounds, [region.box]), effectOnly: true },
+        };
+      }
+    }
     const comparison = unchanged ? visible.at(-1) : undefined;
-    return { reviewEvidence: `SIC expected ${expected} with the other tracked colors unchanged.${receipt} The level advanced before that combination could be verified.`,
+    return { reviewEvidence: `${unverified} The level advanced before that combination could be verified.`,
       ...(comparison ? { resolutionAnimation: { frameIndex: comparison.index, bounds, comparison: 'tracked_sites' } } : {}) };
   }
   if (before.level_epoch !== after.level_epoch || before.state !== after.state) return undefined;
