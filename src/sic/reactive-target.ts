@@ -56,15 +56,19 @@ const edgeKey = (p: Pair, input: Input) => pairKey(p) + '/' + input;
 const box = ([x, y]: NativePoint, size: number): NativeBox => [x, y, x + size - 1, y + size - 1];
 const location = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 
-function explainChase(current: PursuitState, projected: PursuitState, contactIn: number, verified: boolean) {
-  const movedStone = current.obstacles.some(obstacle => same(obstacle, projected.actor));
+function explainChase(current: PursuitState, move: PursuitMove, verified: boolean) {
+  const { expected: projected, contactAt, contactIn } = move;
+  const movedObstacle = current.obstacles.find(obstacle => same(obstacle, projected.actor));
+  const obstacleLanding = movedObstacle && projected.obstacles.find(obstacle => !current.obstacles.some(site => same(obstacle, site)));
   const reduced = projected.peers.length < current.peers.length;
-  const why = movedStone ? 'This move shifts a stone out of the planned landing and changes the routes the target can use to retreat.'
-    : reduced ? 'The controlled piece can reach a tracked target’s tile on this move. This tests whether contact removes that target.'
-      : `${verified ? 'The measured retreat pattern supports' : 'The current retreat hypothesis suggests'} this route to a contact in ${contactIn === 1 ? 'one move' : `${contactIn} moves`}.`;
-  return { why, expected: `Check for the controlled piece at ${location(projected.actor)}. ${reduced
-    ? `The forecast leaves ${projected.peers.length} moving ${projected.peers.length === 1 ? 'target' : 'targets'}.`
-    : 'Compare the target’s reply and the positions of the stones with the forecast.'}` };
+  const timing = contactIn === 1 ? 'one move' : `${contactIn} moves`;
+  const locationText = contactAt ? ` at ${location(contactAt)}` : '';
+  const route = `The shortest route found under the ${verified ? 'measured retreat pattern' : 'current retreat hypothesis'} reaches a projected contact${locationText} in ${timing}.`;
+  const why = reduced ? `The controlled piece can reach a tracked target’s tile at ${location(projected.actor)} on this move. This tests the effect of contact.`
+    : movedObstacle && obstacleLanding ? `The model shifts the obstacle out of ${location(movedObstacle)}, leaving room for the controlled piece. ${route}`
+      : route;
+  const obstacle = obstacleLanding ? ` The obstacle should reach ${location(obstacleLanding)}.` : '';
+  return { why, expected: `Check for the controlled piece at ${location(projected.actor)}. The model expects ${countVisibleTargets(projected.peers)}.${obstacle}` };
 }
 
 function countVisibleTargets(points: readonly NativePoint[]) {
@@ -479,7 +483,7 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
             return { status: 'proposed', kind: family, actions,
               crowd: { local, current: observed, move: planned, obstacle: inherited.roles.obstacle }, needId: need.id,
               binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, expected_after: planned.expected,
-                resolutionExplanation: explainChase(observed, planned.expected, planned.contactIn, local.verified) }],
+                resolutionExplanation: explainChase(observed, planned, local.verified) }],
               sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
                 edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
               sicSituationCard: { strategy, need: 'Reach the remaining moving sprites', situation, evidence, agenda: [], mode,
@@ -703,9 +707,13 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         const verified = !!actual && pursuitStateKey(actual) === pursuitStateKey(move.expected);
         const rejected = verified ? local.rejected : [...local.rejected.slice(-31), pursuitTrialKey(current, move.input)];
         pursuit = { ...local, verified, rejected, blocked: !actual, refs: [...local.refs.slice(-4), after.observation_ref] };
-        return { events: [], reviewEvidence: actual && actual.peers.length < current.peers.length ? 'A tracked target disappeared on contact.'
-          : verified ? 'The piece, the targets and the stones took the projected positions.'
-            : 'The response differed from the forecast. The next plan uses the returned positions.' };
+        if (!actual) return { events: [], resolutionFinding: { verdict: 'undecided',
+          observed: 'The return leaves the positions of the pieces and obstacles unresolved.' } };
+        const displaced = actual.obstacles.filter(obstacle => !current.obstacles.some(site => same(site, obstacle)));
+        const stones = displaced.length ? ` The displaced ${displaced.length === 1 ? 'obstacle is' : 'obstacles are'} at ${displaced.map(location).join(' and ')}.` : '';
+        const returned = `The controlled piece is at ${location(actual.actor)}. The return shows ${countVisibleTargets(actual.peers)}.${stones}`;
+        return { events: [], reviewEvidence: verified ? returned
+          : `${returned} The response differed from the forecast. SIC plans from the returned positions.` };
       }
       const leg = proposal.walk?.[index], at = leg?.from ?? proposal.at, plan = leg?.plan ?? proposal.plan;
       const local = index > 0 ? memory ?? proposal.local : proposal.local;

@@ -8,7 +8,7 @@ type Input = PursuitDirection[0];
 export type PursuitRoles = { actor: number; peer: number; obstacle: number };
 export type PursuitTerrain = Pick<PursuitRoles, 'actor' | 'peer'> & { cells: Record<string, boolean>; pitch: number; size: number };
 export type PursuitState = { actor: NativePoint; peers: NativePoint[]; obstacles: NativePoint[] };
-export type PursuitMove = { input: Input; expected: PursuitState; contactIn: number };
+export type PursuitMove = { input: Input; expected: PursuitState; contactIn: number; contactAt?: NativePoint };
 
 export const pursuitPointKey = ([x, y]: NativePoint) => `${x},${y}`;
 const same = ([x, y]: NativePoint, [u, v]: NativePoint) => x === u && y === v;
@@ -79,7 +79,7 @@ export function planPursuit(state: PursuitState, terrain: PursuitTerrain, retrea
       const expected = projectPursuit(at, terrain, input, retreatOrder);
       if (!expected) continue;
       const first = move ?? { input: input[0], expected, contactIn: 0 };
-      if (expected.peers.length < state.peers.length) return { ...first, contactIn: depth + 1 };
+      if (expected.peers.length < state.peers.length) return { ...first, contactIn: depth + 1, contactAt: expected.actor };
       const key = pursuitStateKey(expected);
       if (visited.has(key)) continue;
       visited.add(key);
