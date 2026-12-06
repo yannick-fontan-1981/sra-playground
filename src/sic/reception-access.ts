@@ -301,9 +301,9 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       if (!selected) return null;
       const strategy = selected.id, choice: Choice = { action: selected.plan.input, expected: selected.plan.expected };
       const label = navigationPrimitives[strategy], parent = 'G_official_completion';
-      const situation = strategy === 'P02' ? 'Test whether the carrier can receive a result while staying at the matching support'
-        : strategy === 'P07' ? 'Follow observed displacements toward the matching support'
-        : 'Measure a direction toward the candidate support';
+      const situation = strategy === 'P02' ? 'Check for a request change while the controlled piece stays on the support'
+        : strategy === 'P07' ? 'Follow measured moves toward the candidate support'
+        : 'Test a direction to locate or move the controlled piece';
       const objective = { kind: 'reach_support_for_visible_request', scope: ref.split(':revision:', 1)[0]!, subjects: ['visible_request', 'carrier', 'distinct_support'],
         parentObjective: parent, satisfactionContract: 'official_progress_after_arrival_at_the_candidate_support' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = `${family === receptionAccessId ? 'reception-access' : family}:${need.id}`;
@@ -311,24 +311,31 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       const route = strategy === 'P07' ? (path as Leg[]).slice(0, Math.min(maximumCommittedActions, 48 - local.count)) : [];
       const routeEnd = path?.at(-1)?.to;
       const actions = route.length > 1 ? route.map(leg => ({ action_ref: leg.action_ref, data: {} })) : [command];
+      const candidateSupport = `A symbol below the field matched a shape inside it. The distinct support at ${where(target)} is the candidate destination.`;
+      const probeReason = !from && recover === choice.action
+        ? 'The last return gives no unique match for the corner pattern. Try the opposite direction to see whether it identifies one piece.'
+        : from
+          ? `${candidateSupport} The corner pattern identifies one piece. Using ordinary arrow directions, this untried input has the closest projected landing to the support.`
+          : `${candidateSupport} The corner pattern gives no unique match for the controlled piece, so SIC starts with the first available direction it has yet to measure.`;
+      const probeExpected = from
+        ? `Check whether the piece moves one square from ${where(from)}, stays there, or can no longer be identified by its corners.`
+        : 'Check whether the return identifies a single piece with the corner pattern.';
       return { status: 'proposed', kind: family, actions, local, choice, attempt: key(choice.action), from,
         ...(actions.length > 1 ? { route } : {}),
         wait: strategy === 'P02', needId: need.id,
         steps: actions.map((action, index) => {
           const next = route[index]?.to ?? choice.expected;
-          const resolutionExplanation = strategy === 'P02' ? { why: 'The carrier is already on the matching support. Use a direction that cannot move it off that square.',
-            expected: 'The carrier should stay on the support while the request has time to arrive.' }
+          const resolutionExplanation = strategy === 'P02' ? { why: `The controlled piece already occupies ${where(target)}. The measured movement for this input points outside the field, so SIC tests whether the request changes while the piece stays there.`,
+            expected: 'Watch for the piece to stay on the support and for a visible change in the request.' }
             : strategy === 'P07' ? { why: equal(routeEnd ?? null, target)
               ? `The measured moves give SIC a shortest route to the support at ${where(target)}. It has ${path!.length - index} ${path!.length - index === 1 ? 'move' : 'moves'} left before it can test reception there.`
               : `With the moves measured so far, ${where(routeEnd!)} is the closest reachable position to the support at ${where(target)}. Reach it to continue measuring access.`,
-              expected: next ? `The carrier should reach ${where(next)}.` : 'Check the next visible position of the carrier.' }
-              : { why: !from && recover === choice.action ? 'The carrier left view after the last direction. Try the opposite direction to recover its position.'
-                : 'Test a direction whose displacement is still unknown. The support indicates where the carrier needs to go.',
-              expected: 'See whether the carrier moves one square, stays in place, or returns into view.' };
+              expected: next ? `The controlled piece should reach ${where(next)}.` : 'Check the next visible position of the controlled piece.' }
+              : { why: probeReason, expected: probeExpected };
           return { action, expected_after: route[index]?.to ?? null, resolutionExplanation };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        sicSituationCard: { strategy, need: 'Bring the carrier to the support for the visible request', mode, triggerCard: card,
+        sicSituationCard: { strategy, need: 'Reach the candidate support and check for a request change', mode, triggerCard: card,
           situation, agenda: entries, evidence, actor: from ? box(from, scene.pitch) : null, target: box(target, scene.pitch),
           request: scene.counterparts[0]!.request_bbox },
         question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
@@ -474,8 +481,12 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       if (!position) {
         const visible = candidates.length ? `${candidates.length} shapes matched the corner pattern used to track the controlled piece.`
           : 'No visible shape matched the corner pattern used to track the controlled piece.';
-        const observed = `${visible} ${expected ? `Its predicted position at ${where(expected)} remains unverified.` : 'Its position remains open.'}`;
+        const observed = `${visible} ${expected ? `Its predicted position at ${where(expected)} remains unverified.` : 'The position of the controlled piece remains unverified.'}`;
         return { events: [], resolutionFinding: { verdict: 'undecided', observed } };
+      }
+      if (!from && !expected) {
+        const observed = `Exactly one visible shape matches the corner pattern at ${where(position)}. SIC has a unique position to track.`;
+        return { events: [], resolutionFinding: { verdict: 'supported', observed } };
       }
       return { events: [] };
     },

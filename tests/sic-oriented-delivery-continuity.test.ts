@@ -28,7 +28,7 @@ async function witnessedRoom(rotated = false) {
   };
   function frame(tick: number, options: { blocked?: boolean; ambiguous?: boolean; lostCargo?: boolean; unpairedShift?: boolean; targetTaken?: boolean; secondOwner?: boolean; interference?: boolean; distantCargo?: boolean; duplicatePeer?: boolean; ambiguousPeers?: boolean; peerTick?: number; peerReleased?: boolean; unfamiliarPeerShell?: boolean; ambiguousPeerCargo?: boolean; peerFloor?: boolean;
     ownPose?: NativePoint; ownFace?: NativePoint; ownCargo?: NativePoint; ownShell?: number; extraBoxes?: NativePoint[]; peerShell?: number;
-    contact?: { site: NativePoint; shell: number }; otherCarrier?: NativePoint; omitPeer?: boolean } = {}) {
+    contact?: { site: NativePoint; shell: number }; otherCarrier?: NativePoint; interferenceSite?: NativePoint; omitPeer?: boolean } = {}) {
     const rows = Array.from({ length: 64 }, () => Array<number>(64).fill(background));
     const receiverTiles: NativePoint[] = [[8, 2], [9, 2], [9, 5], [10, 5]];
     for (const site of receiverTiles) paint(rows, site, (x, y) => {
@@ -67,6 +67,7 @@ async function witnessedRoom(rotated = false) {
     if (options.secondOwner) paint(rows, [3 + peerTick, 6], () => rotated ? 0 : 6);
     if (options.ambiguous) paint(rows, [0, 8], own);
     if (options.interference) paint(rows, [0, 9], () => interferingInk);
+    if (options.interferenceSite) paint(rows, options.interferenceSite, () => interferingInk);
     return rows;
   }
   const packet = (rows: number[][]): GameObservation => ({ gameCode: 'PUBLIC', frame: rows, frames: [rows], state: 'NOT_FINISHED',
@@ -215,6 +216,38 @@ test('a settled parallel route uses the remaining action budget beyond its ordin
   assert.ok(proposal);
   assert.equal(proposal.actions.length, 3);
   assert.ok(proposal.actions.every(action => action.action_ref === room.command));
+});
+
+test('a timed contact reports the other piece separately from the controlled position', async () => {
+  const room = await settledParallelRoom();
+  const prior = room.family.state().state as Record<string, any>;
+  room.family.restore({ state: { ...prior, held: null,
+    parallel: { ...prior.parallel, returns: { '5,5': { '4,5': 2 } } } } });
+  const position = { ownPose: [3, 5] as NativePoint, distantCargo: true, omitPeer: true, extraBoxes: [[8, 8]] as NativePoint[] };
+  const first = room.frame(2, { ...position, interferenceSite: [5, 5] });
+  const before = await room.observe(first, 4);
+  const proposal = await room.family.propose(before, first, [], 3);
+  assert.ok(proposal);
+  assert.equal(proposal.actions[0]?.action_ref, 'ACTION5');
+  assert.match(proposal.steps?.[0]?.resolutionExplanation?.expected ?? '', /contact square at row 6, column 5 this turn/);
+
+  for (const outcome of [
+    { site: [4, 5], verdict: 'supported', observed: /visible at the predicted contact square/ },
+    { site: [5, 5], verdict: 'refuted', observed: /visible at row 6, column 6/ },
+    { site: [4, 5], interference: true, verdict: 'undecided', observed: /2 visible shapes match the tracked appearance/ },
+    { verdict: 'undecided', observed: /position remains unresolved/ },
+  ] as const) {
+    const second = room.frame(2, {
+      ...position, interferenceSite: 'site' in outcome ? [...outcome.site] : undefined, interference: 'interference' in outcome,
+    });
+    const after = await room.observe(second, 5);
+    const check = await room.family.after(proposal, 0, before, after, first, second);
+    assert.equal(check.matched, true, 'The controlled movement is checked independently');
+    const result = await room.family.record(before, after, proposal.actions[0]!, first, second, proposal, 0, []);
+    assert.equal(result?.resolutionFinding?.verdict, outcome.verdict);
+    assert.match(result?.resolutionFinding?.observed ?? '', outcome.observed);
+    assert.equal(result?.reviewEvidence, undefined, 'The forecast finding already includes the controlled return');
+  }
 });
 
 test('a retained last-part approach is consumed once per actual return and stays unitary', async () => {

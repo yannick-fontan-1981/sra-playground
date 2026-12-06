@@ -82,6 +82,10 @@ function deliveryMovement(scene: Scene, motion: Move | null) {
   return motion.cargo ? `${pose} The attached part should follow to ${deliveryPosition(motion.cargo)}.` : pose;
 }
 
+function contactForecastDue(step: Step, index: number): NativePoint | null {
+  return step.interceptApproach?.forecastTurns === index + 1 ? step.target : null;
+}
+
 function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: number, known: boolean) {
   const { geometry, held } = local;
   if (step.delivery) {
@@ -296,6 +300,39 @@ function carrierForms(rows: NativeRows, geometry: Geometry, ink: number) {
       value === (inset && (y === 0 || x === 0 || y === pitch - 1 || x === pitch - 1) ? rim : ink)));
     return matches ? [{ point, inset }] : [];
   });
+}
+
+function contactForecastReturn(geometry: Geometry, ink: number, target: NativePoint, before: NativeRows, after: NativeRows) {
+  const actual = carrierForms(after, geometry, ink);
+  if (!actual.length) return { verdict: 'undecided' as const,
+    observed: 'The return gives no visible match for the other moving piece. Its position remains unresolved.' };
+  const site = deliveryPosition(target);
+  const atTarget = actual.some(form => same(form.point, target));
+  if (actual.length > 1 || carrierForms(before, geometry, ink).length !== 1) {
+    const location = atTarget ? `A matching shape occupies the predicted contact square at ${site}.`
+      : `No matching shape occupies the predicted contact square at ${site}.`;
+    const ambiguity = actual.length > 1 ? `${actual.length} visible shapes match the tracked appearance.`
+      : 'The earlier image gives no unique match for that appearance.';
+    return { verdict: 'undecided' as const,
+      observed: `${location} ${ambiguity}` };
+  }
+  if (atTarget) return { verdict: 'supported' as const,
+    observed: `The other moving piece is visible at the predicted contact square, ${site}.` };
+  return { verdict: 'refuted' as const,
+    observed: `The other moving piece is visible at ${deliveryPosition(actual[0]!.point)}. Its forecast contact square was ${site}.` };
+}
+
+function reportContactForecast(result: ReturnType<typeof deliveryReturn>, local: State, step: Step, index: number,
+  scene: Scene, first: NativeRows, second: NativeRows) {
+  const due = contactForecastDue(step, index);
+  const ink = local.parallel?.ink ?? local.sectorInterception?.ink;
+  if (!due || ink === undefined || !step.prediction) return result;
+  const peer = contactForecastReturn(local.geometry, ink, due, first, second);
+  const ownMatched = same(scene.pose, step.prediction.pose) && same(scene.face, step.prediction.face);
+  const verdict = ownMatched ? peer.verdict : 'refuted';
+  const position = ownMatched ? '' : ' The controlled piece missed its predicted position or facing.';
+  const observed = [result.reviewEvidence, peer.observed + position].filter(Boolean).join(' ');
+  return { events: result.events, resolutionFinding: { verdict, observed } };
 }
 
 function carrierPositions(observation: NativeObservation, local: State): Map<string, NativePoint[]> {
@@ -1384,8 +1421,10 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           const expected_after = deliveryWait && destination
             ? { pose: destination.pose, face: destination.face, cargo: null } : destination ?? prediction;
           const motion = destination ? { pose: destination.pose, face: destination.face, cargo: walk?.[index]?.cargoAfter ?? null } : prediction;
+          const due = contactForecastDue(step, index);
           const expected = step.intercept
-            ? 'Check what changes when the other carrier is contacted.'
+            ? 'Check whether the other moving piece leaves the contact square while the controlled piece keeps its position and facing.'
+            : due ? `${deliveryMovement(origin, motion)} Check whether the other moving piece is visible at the contact square at ${deliveryPosition(due)} this turn.`
             : step.waitForTransport ? `${deliveryMovement(origin, motion)} ${step.interceptApproach && step.target
               ? `Watch how the other moving piece approaches the predicted contact square at ${deliveryPosition(step.target)}.`
               : 'Watch whether an undelivered part moves.'}`
@@ -1604,7 +1643,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       }
       if (local.parallel) {
         state = { ...next, held: sceneHeld(scene), tried: local.tried };
-        return completion ?? deliveryReturn(local, step, old, scene, state.held, external.shifts.length);
+        return completion ?? reportContactForecast(deliveryReturn(local, step, old, scene, state.held, external.shifts.length),
+          local, step, index, scene, first, second);
       }
       if (local.geometry.transferPads && local.interference) {
         const transfer = external.transports.find(item => local.geometry.transferPads!.some(pad => same(pad, item.box)));
@@ -1644,7 +1684,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           if (next.held && moved) next.loaded = { ...local.loaded, [action.action_ref]: delta };
         } else if (moved) next.free = { ...local.free, [action.action_ref]: delta };
         state = next;
-        return completion ?? deliveryReturn(local, step, old, scene, next.held, external.shifts.length);
+        return completion ?? reportContactForecast(deliveryReturn(local, step, old, scene, next.held, external.shifts.length),
+          local, step, index, scene, first, second);
       }
       const contactChanged = changed.includes(key(ahead));
       if (step.intent !== 'motion' && !moved && contactChanged && (next.sharedEvidence || changed.length === 1)) {

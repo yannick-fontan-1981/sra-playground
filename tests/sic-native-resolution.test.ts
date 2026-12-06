@@ -56,6 +56,9 @@ import type { DirectionalReturn } from '../src/sic/directional-return.ts';
 
 test('native explanation separates the pending step, its guard, and the latest observed result', () => {
   const command = { action_ref: 'ACTION1' };
+  const rows = [8, 9, 10, 11, 12, 13, 14];
+  const sites = (column: number) => rows.map(row => `row ${row}, column ${column}`).join(' · ');
+  const observed = `7 passages opened at ${sites(13)}. 7 passages closed at ${sites(7)}.`;
   const info = readNativeResolution({
     sessionId: 's', sequence: 2, level: 1, lastDecision: 'morphology', phase: 'authorised_not_executed',
     proposal: { kind: 'morphology_probe', actions: [command, command],
@@ -63,7 +66,7 @@ test('native explanation separates the pending step, its guard, and the latest o
     trace: [
       { kind: 'proposal', family: 'morphology' },
       { kind: 'actual_outcome', family: 'other', matched: false, observation_ref: 'old:epoch:1:revision:3:frame:1' },
-      { kind: 'actual_outcome', family: 'morphology', matched: true, observation_ref: 's:epoch:1:revision:3:frame:2' },
+      { kind: 'actual_outcome', family: 'morphology', matched: true, observed, observation_ref: 's:epoch:1:revision:3:frame:2' },
       { kind: 'before_guard', family: 'morphology', index: 1, reason: 'current_geometry_bound', admitted: true },
     ],
   });
@@ -71,6 +74,7 @@ test('native explanation separates the pending step, its guard, and the latest o
   assert.equal(info?.nextIndex, 1);
   assert.deepEqual(info?.steps, [{ action: 'Up', expected: 'Position (10, 15)' }, { action: 'Up', expected: null }]);
   assert.equal(info?.outcome?.matched, true);
+  assert.equal(info?.outcome?.observed, observed);
 });
 
 test('a released plan without a morphology proposal can show its expected destination', () => {
