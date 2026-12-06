@@ -23,7 +23,7 @@ type State = { layout: string; models: Record<string, Model>; count: number };
 type Board = { positions: NativePoint[]; size: number; targetSlots: number[]; targetValues: [number, number][] };
 type Track = { across: 0 | 1; lanes: number[]; indices: number[]; alternating: number[] };
 type Geometry = { layout: string; tracks: Track[]; rings?: number[][]; radial?: number[][]; bent?: number[][]; diagonals?: number[][] };
-type SlotLeg = { control: NativePoint; values: number[]; prediction: number[] | null };
+type SlotLeg = { control: NativePoint; values: number[]; prediction: number[] | null; reviewSlot?: number };
 type Proposal = NativeProposal & { local: State; board: Board; route: SlotLeg[]; needId: string };
 const key = (value: unknown) => JSON.stringify(value);
 const sortedControls = (scene: OrbitField) => [...scene.controls.values()].sort((a, b) => a.key[0] - b.key[0] || a.key[1] - b.key[1]);
@@ -33,23 +33,64 @@ const predict = (permutation: readonly number[], values: readonly number[]) => p
 const maxProjectedStates = 32 ** 3;
 const maxMeasuredSlots = 128;
 
-function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, moves: number, alternatives: number,
-  palette: readonly string[]) {
+export function nextSlotMatch(values: readonly number[], targets: ReadonlyMap<number, number>,
+  permutations: readonly (readonly number[])[]) {
+  let arrangement = values;
+  for (const [index, permutation] of permutations.entries()) {
+    arrangement = predict(permutation, arrangement);
+    const match = [...targets].find(([slot, ink]) => values[slot] !== ink && arrangement[slot] === ink);
+    if (!match) continue;
+    const [target, ink] = match;
+    let to = target;
+    for (let remaining = index; remaining > 0; remaining--) to = permutations[remaining]![to]!;
+    return { target, ink, from: permutations[0]![to]!, to, clicks: index + 1 };
+  }
+}
+
+function slotLocation(positions: readonly NativePoint[], slot: number): string {
+  const [column, row] = positions[slot]!;
+  return `row ${row}, column ${column}`;
+}
+
+function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, positions: readonly NativePoint[],
+  palette: readonly string[], route: readonly number[][], model?: Model) {
   const { values, prediction } = leg;
-  if (!prediction) return {
-    why: alternatives > 1 ? `This arrangement lets the return distinguish between ${alternatives} possible effects of the selected control.`
-      : 'This visible control has no observed return on the current layout. Testing it can reveal which slots it rearranges.',
-    expected: 'Compare the position of each color before and after the click.',
-  };
-  const matched = [...targets].filter(([slot, ink]) => prediction[slot] === ink);
+  const at = (slot: number) => slotLocation(positions, slot);
+  const color = (ink: number) => colorName(ink, palette);
+  const evidence = model ? { primaryEvidence: model.evidence } : {};
+  if (!prediction) {
+    const alternatives = model?.permutations.map(permutation => predict(permutation, values)) ?? [];
+    const slot = values.findIndex((_, i) => alternatives.some(option => option[i] !== alternatives[0]?.[i]));
+    if (slot >= 0) {
+      leg.reviewSlot = slot;
+      const colors = [...new Set(alternatives.map(option => color(option[slot]!)))];
+      return {
+        ...evidence,
+        why: `${alternatives.length} rearrangements fit the earlier return for this control. They predict different colors at ${at(slot)} in the current layout.`,
+        expected: `Check the color at ${at(slot)}. The candidate rearrangements predict ${colors.join(' or ')} there.`,
+      };
+    }
+    const [target, ink] = [...targets].find(([i, wanted]) => values[i] !== wanted)!;
+    return {
+      ...evidence,
+      why: `The mark at ${at(target)} needs ${color(ink)}. This control has no measured effect on the current layout. Testing it can reveal a way to move the colors toward their marks.`,
+      expected: 'Compare the position of each color before and after the click.',
+    };
+  }
+  const matched = [...targets].filter(([slot, ink]) => prediction[slot] === ink).length;
   const previously = [...targets].filter(([slot, ink]) => values[slot] === ink).length;
-  const changed = matched.filter(([slot, ink]) => values[slot] !== ink);
-  const progress = changed.length === 1 ? `This control is predicted to place ${colorName(changed[0]![1], palette)} in a marked slot where it is needed.`
-    : changed.length > 1 ? `This control is predicted to put the right colors in ${changed.length} additional marked slots.`
-      : matched.length < previously ? 'The shortest measured route temporarily shifts a color away from its mark to prepare a later rearrangement.'
-        : 'This rearrangement sets up the next click in the shortest measured route to the marked colors.';
-  return { why: `${progress} The route has ${moves} ${moves === 1 ? 'click' : 'clicks'} left.`,
-    expected: `Check the rearranged colors and whether ${matched.length} of the ${targets.size} marked slots match their target colors.` };
+  const match = nextSlotMatch(values, targets, route);
+  const movement = match && match.from !== match.to && values[match.to] !== match.ink ? match : null;
+  if (movement) leg.reviewSlot = movement.to;
+  const progress = match
+    ? `The shortest route using measured controls is projected to match the ${color(match.ink)} mark at ${at(match.target)} in ${match.clicks} ${match.clicks === 1 ? 'click' : 'clicks'}, counting this one.`
+    : 'This click is part of the shortest measured route to the marked colors.';
+  return {
+    ...evidence,
+    why: `${progress}${movement ? ` This click brings ${color(movement.ink)} from ${at(movement.from)} to ${at(movement.to)}.` : ''}${matched < previously
+      ? ` The route temporarily reduces the number of matches from ${previously} to ${matched}.` : ''}`,
+    expected: `${movement ? `Check for ${color(movement.ink)} at ${at(movement.to)}. ` : ''}The model projects ${matched} of the ${targets.size} marked slots matching their target colors.`,
+  };
 }
 
 function visibleControlInputs(observation: NativeObservation): NativeCommand[] {
@@ -234,8 +275,9 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const prediction = operator ? predict(operator.permutation, values) : null;
       const route: SlotLeg[] = [{ control: control.key, values, prediction }];
       const palette = observation.palette ?? [];
+      const permutations = strategy === 'P07' ? path!.map(target => operators.get(key(target))!.permutation) : [];
       const steps = [{ action: command, expected_after: prediction, point_binding: pointBinding,
-        resolutionExplanation: explainSlotMove(route[0]!, targets, path?.length ?? 1, local.models[key(control.key)]?.permutations.length ?? 0, palette) }];
+        resolutionExplanation: explainSlotMove(route[0]!, targets, positions, palette, permutations, local.models[key(control.key)]) }];
       if (strategy === 'P07') for (const target of path!.slice(1, maximumCommittedActions)) {
         const next = operators.get(key(target)), previous = route.at(-1)!.prediction;
         if (!next || !previous) break;
@@ -247,7 +289,8 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         route.push({ control: target, values: previous, prediction });
         actions.push(action);
         steps.push({ action, expected_after: prediction, point_binding: witness,
-          resolutionExplanation: explainSlotMove(route.at(-1)!, targets, path!.length - route.length + 1, 0, palette) });
+          resolutionExplanation: explainSlotMove(route.at(-1)!, targets, positions, palette,
+            permutations.slice(route.length - 1), local.models[key(target)]) });
       }
       const moving = operator?.permutation.flatMap((from, to) => from === to ? [] : [to]) ?? [];
       const distributed = tracks.find(track => track.indices.length === moving.length && track.indices.every(i => moving.includes(i)));
@@ -321,8 +364,8 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return result;
       const local = (index > 0 && state?.layout === proposal.local.layout ? state : null) ?? proposal.local;
-      const { positions, size, targetSlots } = proposal.board;
-      const { control, values, prediction } = proposal.route[index]!;
+      const { positions, size, targetSlots, targetValues } = proposal.board;
+      const { control, values, prediction, reviewSlot } = proposal.route[index]!;
       const actual = orbitValues(second, positions, size);
       const prior = local.models[key(control)];
       let permutations: number[][] = [];
@@ -337,12 +380,18 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       state = { ...local, models: { ...local.models, [key(control)]: model }, count: local.count + 1 };
       if (result.resolutionCompletion || !actual.length) return result;
       const changed = actual.filter((ink, i) => values[i] !== ink).length;
+      const palette = after.palette ?? before.palette ?? [];
+      const received = reviewSlot === undefined ? '' : `${colorName(actual[reviewSlot]!, palette)} is visible at ${slotLocation(positions, reviewSlot)}. `;
+      const matches = targetValues.filter(([slot, ink]) => actual[slot] === ink).length;
+      const count = `${matches} of the ${targetValues.length} marked slots match their target colors.`;
+      const difference = prediction?.findIndex((ink, slot) => actual[slot] !== ink) ?? -1;
       const reviewEvidence = prediction ? key(prediction) === key(actual)
-        ? 'The colors took the projected positions.'
-        : 'The returned arrangement differed from the measured rearrangement. SIC must check which effects remain compatible.'
-        : changed ? `The click changed the colors at ${changed} ${changed === 1 ? 'slot' : 'slots'}. ${permutations.length === 1
+        ? `${received}${count} Colors changed at ${changed} ${changed === 1 ? 'slot' : 'slots'} as projected.`
+        : `At ${slotLocation(positions, difference)}, the model projected ${colorName(prediction[difference]!, palette)} and the return shows ${colorName(actual[difference]!, palette)}. ${count} SIC must check which rearrangement still fits.`
+        : changed ? `${received}The click changed the colors at ${changed} ${changed === 1 ? 'slot' : 'slots'}. ${permutations.length === 1
           ? 'One measured rearrangement accounts for the result.'
-          : `${permutations.length} of the tested rearrangements account for the result.`}` : 'The returned colors stayed in the same positions.';
+          : permutations.length ? `${permutations.length} of the tested rearrangements account for the result.`
+            : 'No tested rearrangement accounts for all the changes.'}` : `${received}The returned colors stayed in the same positions.`;
       return { ...result, reviewEvidence };
     },
     state: () => ({ state, ...(retained ? { retained } : {}) }),
