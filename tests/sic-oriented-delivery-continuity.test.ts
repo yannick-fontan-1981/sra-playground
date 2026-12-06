@@ -234,7 +234,7 @@ test('a timed contact reports the other piece separately from the controlled pos
   for (const outcome of [
     { site: [4, 5], verdict: 'supported', observed: /visible at the predicted contact square/ },
     { site: [5, 5], verdict: 'refuted', observed: /visible at row 6, column 6/ },
-    { site: [4, 5], interference: true, verdict: 'undecided', observed: /Identification remains ambiguous/ },
+    { site: [4, 5], interference: true, verdict: 'undecided', observed: /2 visible shapes match the tracked appearance/ },
     { verdict: 'undecided', observed: /position remains unresolved/ },
   ] as const) {
     const second = room.frame(2, {
@@ -246,6 +246,7 @@ test('a timed contact reports the other piece separately from the controlled pos
     const result = await room.family.record(before, after, proposal.actions[0]!, first, second, proposal, 0, []);
     assert.equal(result?.resolutionFinding?.verdict, outcome.verdict);
     assert.match(result?.resolutionFinding?.observed ?? '', outcome.observed);
+    assert.equal(result?.reviewEvidence, undefined, 'The forecast finding already includes the controlled return');
   }
 });
 

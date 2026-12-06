@@ -311,8 +311,10 @@ function contactForecastReturn(geometry: Geometry, ink: number, target: NativePo
   if (actual.length > 1 || carrierForms(before, geometry, ink).length !== 1) {
     const location = atTarget ? `A matching shape occupies the predicted contact square at ${site}.`
       : `No matching shape occupies the predicted contact square at ${site}.`;
+    const ambiguity = actual.length > 1 ? `${actual.length} visible shapes match the tracked appearance.`
+      : 'The earlier image gives no unique match for that appearance.';
     return { verdict: 'undecided' as const,
-      observed: `${location} Identification remains ambiguous across the two frames.` };
+      observed: `${location} ${ambiguity}` };
   }
   if (atTarget) return { verdict: 'supported' as const,
     observed: `The other moving piece is visible at the predicted contact square, ${site}.` };
@@ -330,7 +332,7 @@ function reportContactForecast(result: ReturnType<typeof deliveryReturn>, local:
   const verdict = ownMatched ? peer.verdict : 'refuted';
   const position = ownMatched ? '' : ' The controlled piece missed its predicted position or facing.';
   const observed = [result.reviewEvidence, peer.observed + position].filter(Boolean).join(' ');
-  return { ...result, resolutionFinding: { verdict, observed } };
+  return { events: result.events, resolutionFinding: { verdict, observed } };
 }
 
 function carrierPositions(observation: NativeObservation, local: State): Map<string, NativePoint[]> {
