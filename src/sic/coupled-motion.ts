@@ -1,7 +1,7 @@
 import { matchCoupledPair, measureCoupledPairs, type CoupledPair, type CoupledPairBox, type CoupledPairDelta } from '../logos-engine/v6-coupled-pair-observation.ts';
 import { jointCoupledPairRoute, type CoupledPairRoute } from '../logos-engine/v6-coupled-pair-route.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { supportParts } from '../logos-engine/v6-support-measurements.ts';
 import { auxiliarySubjects, describeVerifiedAuxiliaryStep, explainAuxiliaryStep, measureAuxiliaryRoute, rememberAuxiliaryClearance,
   verifyAuxiliaryStep, type AuxiliaryRoute } from './auxiliary-coupled-route.ts';
@@ -13,7 +13,7 @@ import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedCommandLabel } from './public-command-label.ts';
-import { confirmedPressureControl, measurePressureField, planPressureRoute, pressureCellBox, pressureOpen,
+import { confirmedPressureControl, measureHeldPressureMeeting, measurePressureField, planPressureRoute, pressureCellBox, pressureOpen,
   readPressureResponse, verifyPressureFrame, type PressureState, type PressureStep } from './pressure-coupled-route.ts';
 import { measurePressureStop, planPressureWithStop, verifyPressureStop, type MovableStop } from './pressure-movable-stop.ts';
 
@@ -574,6 +574,23 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
           }
           if (expected && (stop ? verifyPressureStop(first, field, stop, stop.pose) : verifyPressureFrame(first, field, prior))) {
             const cell = (position: number) => pressurePosition(field.width, position);
+            const obstacleBox = stop && stopStep?.pose.cell === stop.pose.cell
+              ? pressureCellBox(field, stop.pose.cell) : undefined;
+            const areas = prior.map(position => pressureCellBox(field, position));
+            if (obstacleBox) areas.push(obstacleBox);
+            const reaction = observedCompletionFrame(frames, encloseReturnRegions(areas[0]!, areas.slice(1)),
+              frame => visible.has(frame) && !!measureHeldPressureMeeting(first, frame, field, prior, expected.positions));
+            if (reaction) {
+              const frame = frames[reaction.frameIndex]!;
+              const { departure, destination } = measureHeldPressureMeeting(first, frame, field, prior, expected.positions)!;
+              const settled = before.level_epoch === after.level_epoch && before.level === after.level
+                && frame.length === second.length && frame.every((row, y) =>
+                  row.length === second[y]?.length && row.every((ink, x) => ink === second[y]?.[x]));
+              const obstacle = obstacleBox && JSON.stringify(cropReturn(first, obstacleBox, 1)) === JSON.stringify(cropReturn(frame, obstacleBox, 1))
+                ? ` The obstacle stays at ${cell(stop!.pose.cell)}.` : '';
+              return { events: [], resolutionCompletion: { ...reaction, effectOnly: true, ...(settled ? { settled } : {}) },
+                reviewEvidence: `The moving piece’s starting tile at ${cell(departure)} shows floor again. One piece shape is visible at the projected meeting tile at ${cell(destination)}.${obstacle} The return supports the planned meeting at that tile.` };
+            }
             const holder = prior.find(position => field.relations.some(relation => relation.plates.includes(position)));
             const gateVisible = field.relations.find(relation => holder !== undefined && relation.plates.includes(holder))?.gates
               .some(gate => !prior.includes(gate) && gate !== stop?.pose.cell);
