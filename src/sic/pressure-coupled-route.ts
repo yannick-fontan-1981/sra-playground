@@ -92,6 +92,19 @@ export function verifyPressureFrame(rows: NativeRows, field: PressureField, posi
   return true;
 }
 
+export function measureHeldPressureMeeting(first: NativeRows, returned: NativeRows, field: PressureField,
+  prior: Positions, projected: Positions) {
+  const [destination, other] = projected;
+  if (destination !== other || prior[0] === prior[1] || !prior.includes(destination)) return;
+  const departure = prior[0] === destination ? prior[1] : prior[0];
+  if (field.terrain[departure] !== field.floor || field.gateOf[departure] !== -1) return;
+  const from = pressureCellBox(field, departure), to = pressureCellBox(field, destination);
+  if (tileInk(first, from) === field.paint && tileInk(first, to) === field.paint
+    && tileInk(returned, from) === field.floor && tileInk(returned, to) === field.paint) {
+    return { departure, destination };
+  }
+}
+
 export function pressureDestination(field: PressureField, from: number, [dx, dy]: NativePoint) {
   const [x, y] = point(field.width, from), next: NativePoint = [x + dx, y + dy];
   return next[0] >= 0 && next[1] >= 0 && next[0] < field.width && next[1] < field.height

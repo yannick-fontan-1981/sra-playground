@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { measurePressureField, pressureCellBox, projectPressureControl, readPressureResponse, verifyPressureFrame,
+import { measureHeldPressureMeeting, measurePressureField, pressureCellBox, projectPressureControl, readPressureResponse, verifyPressureFrame,
   type PressureField } from '../src/sic/pressure-coupled-route.ts';
 
 const width = 5;
@@ -15,6 +15,32 @@ const gates = Array<number>(25).fill(-1);
 gates[gate] = 0;
 const field: PressureField = { unit: 2, width, height: 5, origin: [0, 0], floor: 5, paint: 9,
   terrain, gateOf: gates, relations: [{ ink: 2, plates: [plate], gates: [gate] }] };
+
+test('a winning return can show the vacated departure and the form at the held meeting tile', () => {
+  const departure = index(1, 4);
+  const prior = [departure, plate] as const;
+  const projected = [plate, plate] as const;
+  const board = () => Array.from({ length: 10 }, () => Array<number>(10).fill(field.floor));
+  const draw = (rows: number[][], cell: number, ink: number) => {
+    const [left, top, right, bottom] = pressureCellBox(field, cell);
+    for (let row = top; row <= bottom; row++) rows[row]!.fill(ink, left, right + 1);
+  };
+  const before = board(), returned = board();
+  draw(before, departure, field.paint);
+  draw(before, plate, field.paint);
+  draw(returned, plate, field.paint);
+  draw(returned, gate, terrain[gate]!);
+
+  assert.deepEqual(measureHeldPressureMeeting(before, returned, field, prior, projected),
+    { departure, destination: plate });
+  assert.equal(measureHeldPressureMeeting(before, returned, field, prior, [plate, gate]), undefined);
+
+  draw(returned, departure, field.paint);
+  assert.equal(measureHeldPressureMeeting(before, returned, field, prior, projected), undefined);
+  draw(returned, departure, field.floor);
+  draw(returned, plate, field.floor);
+  assert.equal(measureHeldPressureMeeting(before, returned, field, prior, projected), undefined);
+});
 
 test('use a directional stop to keep one piece on its plate while the other crosses', () => {
   const start = [plate, index(3, 3)] as const;
