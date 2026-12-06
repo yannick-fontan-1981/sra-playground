@@ -3,7 +3,8 @@ import { jointCoupledPairRoute, type CoupledPairRoute } from '../logos-engine/v6
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { supportParts } from '../logos-engine/v6-support-measurements.ts';
-import { auxiliarySubjects, measureAuxiliaryRoute, verifyAuxiliaryStep, type AuxiliaryRoute } from './auxiliary-coupled-route.ts';
+import { auxiliarySubjects, describeVerifiedAuxiliaryStep, explainAuxiliaryStep, measureAuxiliaryRoute,
+  verifyAuxiliaryStep, type AuxiliaryRoute } from './auxiliary-coupled-route.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -295,12 +296,6 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       const cell = (position: number) => pressurePosition(field.width, position);
       if (probe || !step) return { why: `This direction has no return with the pieces at ${cell(previous[0])} and ${cell(previous[1])}.`,
         expected: 'Check which piece moves and whether reaching or leaving a marked surface changes a passage.' };
-      if (stopStep) return { why: stopStep.command === 'ACTION6' ? (stopStep.pose.selected
-        ? 'The route needs to reposition the separate stop while leaving the two pieces in place.'
-        : 'The stop is in its planned spot. Select the pair again so its next direction can use that stop.')
-        : held !== undefined ? 'The relocated stop holds one piece in place so the same direction can move the other.'
-          : 'The stop must move before the two pieces can use the planned passage.',
-        expected: 'Compare the returned stop and piece positions with the planned configuration.' };
       const crossing = step.gateCrossings[0];
       const changed = step.changes[0];
       const holder = previous.find((site, member) => site === step.positions[member] && field.relations.some(relation => relation.plates.includes(site)));
@@ -310,6 +305,29 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       const intendedOpen = changed !== undefined && pressureOpen(field, step.positions)[changed];
       const crossingCell = crossing === undefined ? undefined : step.positions.find((site, member) =>
         field.gateOf[site] === crossing && previous[member] !== site);
+      if (stop && stopStep) {
+        const projected = stopStep.pose;
+        const final = stop.remaining.at(-1)!.pose.positions;
+        const total = stop.remaining.length;
+        const target = final[0] === final[1]
+          ? `The plan projects a meeting at ${cell(final[0])} in ${total} ${total === 1 ? 'command' : 'commands'}, including this one.`
+          : 'The plan uses the movable obstacle to bring the two pieces together.';
+        const nextStop = stop.remaining.find(candidate => candidate.pose.cell !== stop.pose.cell)?.pose.cell;
+        const nextStopText = nextStop === undefined ? '' : ` The route next moves it to ${cell(nextStop)}.`;
+        const passage = crossingCell !== undefined ? `One piece is projected to cross the passage at ${cell(crossingCell)}.`
+          : rule && plate !== undefined ? `Changing the occupancy of the mark at ${cell(plate)} is projected to ${intendedOpen ? 'open' : 'close'} the passage at ${cell(rule.gates[0]!)}.` : '';
+        const why = stopStep.command === 'ACTION6' ? (projected.selected
+          ? `SIC selects the obstacle at ${cell(stop.pose.cell)} to test moving it independently.${nextStopText}`
+          : `The obstacle is in its planned position at ${cell(stop.pose.cell)}. Select the pair to restore its shared controls.`)
+          : projected.selected ? `The selected obstacle moves toward ${cell(projected.cell)} while the two pieces stay in place.`
+            : held !== undefined ? `The obstacle at ${cell(stop.pose.cell)} holds the piece at ${cell(previous[held]!)} while the other advances.`
+              : passage || 'The measured directions advance the two pieces toward their meeting point.';
+        const observedFocus = stopStep.command === 'ACTION6'
+          ? (projected.selected ? 'Check for the selection color on the obstacle. ' : 'Check for the shared color of the two pieces. ') : '';
+        const expectedGate = rule ? ` Check whether the passage at ${cell(rule.gates[0]!)} ${intendedOpen ? 'opens' : 'closes'}.` : '';
+        return { why: `${why} ${target}`,
+          expected: `${observedFocus}${positionsAfter} Check for the obstacle at ${cell(projected.cell)}.${expectedGate}` };
+      }
       return {
         why: crossingCell !== undefined ? `One piece can use the predicted opening at ${cell(crossingCell)} on the route toward the other.`
           : plate !== undefined ? `This move ${intendedOpen ? 'places a piece on' : 'takes a piece off'} the mark at ${cell(plate)}. The matching passage is predicted to ${intendedOpen ? 'open' : 'close'}.`
@@ -398,16 +416,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         satisfactionContract: 'official_progress_after_the_joint_meeting_test' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = 'coupled-motion:' + need.id, subjects = auxiliarySubjects(local);
-      const resolutionExplanation = {
-        why: step.click ? step.auxiliary === undefined
-          ? 'The obstacle is in its planned position. Select a matching piece to return the direction commands to the pair.'
-          : 'The obstacle occupies part of the route. Selecting it can allow the direction commands to move it independently.'
-          : step.stoppedMember !== undefined ? 'The obstacle limits the movement of one piece. The other can use the same command to move nearer.'
-            : step.auxiliary !== undefined ? 'Moving the selected obstacle clears space for the pair while its positions stay fixed.'
-              : 'The measured directions give the two pieces a route through the space now available.',
-        expected: step.click ? 'Check which pieces have the selection color and whether their positions stay fixed.'
-          : 'Compare the positions of the two pieces and the obstacle against the plan.',
-      };
+      const resolutionExplanation = explainAuxiliaryStep(local);
       return { status: 'proposed', kind: verifyCoupledRouteId, auxiliary: local, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: epoch },
         steps: [{ action, expected_after: subjects, ...(witness ? { point_binding: witness } : {}), resolutionExplanation }],
@@ -601,6 +610,15 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
           return `The passage at ${pressurePosition(local.field.width, gate)} ${effect} when ${effect === 'opened' ? 'a piece reached' : 'the last piece left'} its matching mark.`;
         });
         const changes = [...describePassages(opened, 'opened'), ...describePassages(closed, 'closed')];
+        if (stop && stopStep && proof) {
+          const cell = (position: number) => pressurePosition(local.field.width, position);
+          const next = stopStep.pose;
+          const focus = stop.pose.selected !== next.selected ? (next.selected
+            ? 'The obstacle shows the selection color.' : 'The two pieces show their shared color.') : '';
+          const obstacle = `The obstacle ${stop.pose.cell === next.cell ? 'stayed' : 'arrived'} at ${cell(next.cell)}.`;
+          const members = `The two pieces are visible at ${cell(next.positions[0])} and ${cell(next.positions[1])}.`;
+          return { events: [], reviewEvidence: [focus, obstacle, members, ...changes].filter(Boolean).join(' ') };
+        }
         if (changes.length) return { events: [], reviewEvidence: changes.join(' ') };
         if (expected || seen) {
           const moved = positions.flatMap((cell, member) => cell === local.positions[member] ? []
@@ -647,8 +665,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         const step = local.steps[0]!;
         auxiliary = verified ? { ...local, focusPaint: verified.focusPaint, position: step.position, steps: local.steps.slice(1),
           evidence: [...local.evidence.slice(-7), after.observation_ref], frame: after.frame_hash } : { ...local, stopped: true };
-        return { events: [], ...(verified && step.stoppedMember !== undefined
-          ? { reviewEvidence: 'The return shows one piece stopping at the relocated auxiliary while the other continues.' } : {}) };
+        return { events: [], ...(verified ? { reviewEvidence: describeVerifiedAuxiliaryStep(local) } : {}) };
       }
       const local = (index > 0 && state?.frame === before.frame_hash ? state : null) ?? proposal.local;
       const previous = local.pair, route = proposal.candidate.route, expected = route?.expected[index];
