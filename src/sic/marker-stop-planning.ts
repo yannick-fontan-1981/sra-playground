@@ -7,6 +7,7 @@ import { assignStopTargets, coversStopMarkers, measureMaterialStopScene, measure
   reconcileStopMaterial, stopEdgeKey, stopSceneMatches, stopShapeBox,
   type StopLayout, type StopScene, type StopStep } from './marker-stop-placement.ts';
 import { describeAxisTranslation, maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
+import { addressedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export type StopControls = { motion: [string, Point][]; selector: string; refs: string[] };
@@ -20,6 +21,31 @@ const location = ([l, t, r, b]: NativeBox) => `board position (${Math.round((l +
 const dimensions = ([l, t, r, b]: NativeBox) => `${r - l + 1} × ${b - t + 1} pixels`;
 const glyph = (shape: StopScene['pieces'][number]['shape']) => shape.kind === 'cross' ? 'cross' : 'outline';
 const numberOf = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
+
+export function describeMarkerRouteStarts(starts: readonly string[], selected: string, commands: number) {
+  return {
+    why: `The shortest route the model found fits the assigned markers in ${numberOf(commands, 'command')}.`,
+    alternatives: starts.filter(input => input !== selected).map(input => ({
+      id: `Start with ${addressedCommandLabel(input) ?? input}`,
+      applicability: 'applicable', result: 'lower_priority',
+      reason: 'The model could project this first move. Its search reached the marker fit with the selected route first.',
+    })),
+  };
+}
+
+function describeMarkerAssignment(comparison: NonNullable<ReturnType<typeof assignStopTargets>>['assignmentComparison'],
+  palette: readonly string[]) {
+  return {
+    why: `The selected assignment covers the marker groups with ${numberOf(comparison.cost, 'modeled move')} across all pieces.`,
+    alternatives: comparison.alternatives.map(({ colors, cost }) => ({
+      id: `Assign marker colors in piece order · ${colors.map(color => colorName(color, palette)).join(', ')}`,
+      applicability: 'applicable', result: 'lower_priority',
+      reason: cost === comparison.cost
+        ? `This assignment also uses ${numberOf(cost, 'modeled move')}. SIC keeps the first complete assignment at that cost.`
+        : `This assignment needs ${numberOf(cost, 'modeled move')}. The selected assignment needs ${comparison.cost}.`,
+    })),
+  };
+}
 
 function shiftDescription(before: NativeBox, after: NativeBox) {
   return describeAxisTranslation([before[0], before[1]], [after[0], after[1]]);
@@ -89,6 +115,7 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
   retained: StopMemory | null, controls: StopControls | null, decide: NativeProgramHandle | undefined, execution?: NativeExecution) {
   const epoch = observation.level_epoch;
   let local = retained?.epoch === epoch ? retained : null;
+  let assignmentComparison: NonNullable<ReturnType<typeof assignStopTargets>>['assignmentComparison'] | undefined;
   if (!local && controls) {
     const vectors = controls.motion.filter(([action]) => keys.includes(action));
     if (vectors.length !== 4 || !keys.includes(controls.selector)) return null;
@@ -101,16 +128,21 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
     } else {
       const colored = measureMaterialStopScene(observation, rows, stride);
       const assignment = colored ? assignStopTargets(colored.layout, colored.scene, colored.targets, vectors) : null;
-      if (colored && assignment) local = { ...controls, motion: vectors, layout: colored.layout, ...assignment, epoch, confirmed: [], rejected: [] };
+      if (colored && assignment) {
+        assignmentComparison = assignment.assignmentComparison;
+        local = { ...controls, motion: vectors, layout: colored.layout, scene: assignment.scene, route: assignment.route, epoch,
+          confirmed: [], rejected: [] };
+      }
     }
   }
   if (!local || local.retired || !stopSceneMatches(rows, local.layout, local.scene)) return null;
   const { scene, layout } = local;
   const selecting = coversStopMarkers(scene.pieces[scene.active]!);
   if (selecting && scene.pieces.every(coversStopMarkers)) return null;
+  const routeStarts = [...(assignmentComparison?.routeStarts ?? [])];
   const route = selecting ? [{ action: local.selector,
     expected: { ...scene, active: (scene.active + 1) % scene.pieces.length }, effect: null }]
-    : local.route.length ? local.route : planStopPlacement(layout, scene, local.motion, local.rejected);
+    : local.route.length ? local.route : planStopPlacement(layout, scene, local.motion, local.rejected, routeStarts);
   if (!route?.length) return null;
   const unconfirmed = route.findIndex(step => {
     const effect = effectKey(step);
@@ -139,9 +171,16 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
       : layout.materials && scene.pieces[scene.active]!.targetColor !== scene.pieces[scene.active]!.color
         ? 'Reach the color source for this piece and its assigned markers'
         : 'Follow the visible route to the required shape and marker position';
+  const compared = routeStarts.length ? describeMarkerRouteStarts(routeStarts, route[0]!.action, route.length) : null;
+  const assignment = assignmentComparison ? describeMarkerAssignment(assignmentComparison, observation.palette ?? []) : null;
+  const alternatives = [...(assignment?.alternatives ?? []), ...(compared?.alternatives ?? [])];
   return { status: 'proposed', kind: 'sic_verify_marker_placement', actions, stopMemory: { ...local, route },
-    stopSteps: steps, needId: need.id, steps: steps.map((step, i) => ({ action: actions[i]!, expected_after: step.expected,
-      resolutionExplanation: explainStopStep(steps[i - 1]?.expected ?? scene, step, route, i, observation.palette ?? [], evidence) })),
+    stopSteps: steps, needId: need.id, steps: steps.map((step, i) => {
+      const explanation = explainStopStep(steps[i - 1]?.expected ?? scene, step, route, i, observation.palette ?? [], evidence);
+      return { action: actions[i]!, expected_after: step.expected, resolutionExplanation: i === 0 && (compared || assignment)
+        ? { ...explanation, why: [explanation.why, assignment?.why, compared?.why].filter(Boolean).join(' '),
+          ...(alternatives.length ? { alternatives } : {}) } : explanation };
+    }),
     binding: { observation_ref: ref, level_epoch: epoch, levels_completed: observation.levels_completed },
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
       edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },

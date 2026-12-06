@@ -16,8 +16,17 @@ test('a shared route cites the return that exposed its later crossing tile', () 
       { position: { ...resumed, members: [5, 9] }, direction: 3 },
       { position: { ...resumed, members: [6, 6] }, direction: 3 },
     ],
+    startingChoices: {
+      kind: 'parking',
+      planLength: 4,
+      alternatives: [{ first: { auxiliary: 0, destination: 11 }, commands: 6 }],
+    },
     focusPaint: null,
   };
+  const opening = explainAuxiliaryStep(route);
+  assert.match(opening.alternatives?.[0]?.id ?? '', /column 13, row 9/);
+  assert.match(opening.alternatives?.[0]?.reason ?? '', /6-command route.*needs 4 commands/);
+
   const returned = Array.from({ length: 12 }, () => Array<number>(16).fill(1));
   returned[4]![4] = 8;
   assert.deepEqual(rememberAuxiliaryClearance(route, returned, 'obstacle-return'), []);
@@ -28,4 +37,5 @@ test('a shared route cites the return that exposed its later crossing tile', () 
   const crossing = explainAuxiliaryStep({ ...route, position: resumed, steps: route.steps.slice(2), clearances });
   assert.match(crossing.why, /uses the tile at column 5, row 5/);
   assert.equal(crossing.primaryEvidence, 'obstacle-return');
+  assert.equal(crossing.alternatives, undefined);
 });

@@ -156,7 +156,8 @@ export function confirmedPressureControl(field: PressureField, before: Positions
   return inverse.length === 1 ? inverse[0]! : null;
 }
 
-export function planPressureRoute(state: PressureState, available: readonly string[], limit: number, interrupted: () => boolean = () => false) {
+export function planPressureRoute(state: PressureState, available: readonly string[], limit: number,
+  interrupted: () => boolean = () => false, openings?: PressureStep[]) {
   const { field, controls } = state, span = field.terrain.length;
   const identity = ([a, b]: Positions) => a * span + b;
   const tested = new Uint8Array(span * span);
@@ -178,6 +179,7 @@ export function planPressureRoute(state: PressureState, available: readonly stri
       if (!step || tested[identity(step.positions)]) continue;
       tested[identity(step.positions)] = 1;
       queue.push({ positions: step.positions, predecessor: i, depth: item.depth + 1, step });
+      if (i === 0) openings?.push(step);
     }
   }
   return [];
