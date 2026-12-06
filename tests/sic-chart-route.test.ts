@@ -4,6 +4,7 @@ import { chartEdgeKey, chartPointKey, type ChartEdge, type ChartRectangle, type 
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { createSicChartRoute } from '../src/sic/chart-route.ts';
 import { measureCompactChart } from '../src/sic/compact-chart.ts';
+import { readNativeResolution } from '../src/sic/native-resolution.ts';
 
 const node = (x: number, y: number, inside: number): ChartRectangle => ({
   center: [x, y], bbox: [x - 2, y - 2, x + 2, y + 2], size: 5, edge: 3, corner: 3, inside, center_value: inside,
@@ -27,11 +28,27 @@ test('a room that already revealed a chart can be crossed on the return from a k
   const observation = await measureNativeObservation({ frame_rows: rows, frame_hash: 'with-key', level: 1,
     levels_completed: 0, state: 'NOT_FINISHED', available_action_refs: ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'] }, 1);
   const family = createSicChartRoute();
-  family.restore({ state: { chart, positions: [keyRoom.center], open: [], visited: [chartPointKey(keyRoom.center)],
-    attempts: [], evidence: ['chart'], frame: observation.frame_hash, chartRooms: [revealed, current].map(room => chartPointKey(room.center)) } });
+  const state = { chart, positions: [keyRoom.center], open: [], visited: [chartPointKey(keyRoom.center)],
+    attempts: [], evidence: ['chart'], frame: observation.frame_hash, chartRooms: [revealed, current].map(room => chartPointKey(room.center)) };
+  family.restore({ state });
   const proposal = await family.propose(observation, rows, [], 4);
   assert.equal(proposal?.actions[0]?.action_ref, 'ACTION2');
   assert.deepEqual(proposal?.edges[0]?.to, current.center);
+
+  family.restore({ state: { ...state, positions: [revealed.center, current.center] } });
+  const uncertain = await family.propose(observation, rows, [], 4);
+  assert.ok(uncertain);
+  assert.equal(uncertain.actions[0]?.action_ref, 'ACTION4');
+  assert.equal(uncertain.landingOptions, 1);
+  const resolution = readNativeResolution({
+    sessionId: 's', sequence: 1, level: 1, phase: 'authorised_not_executed',
+    lastDecision: family.id, proposal: { ...uncertain, binding: { observation_ref: 's:epoch:1:revision:2:frame:with-key' } },
+    trace: [{ kind: 'proposal', family: family.id }, { kind: 'before_guard', family: family.id, index: 0, admitted: true }],
+  });
+  assert.deepEqual(resolution?.resolutionEvidence?.projectedPaths?.paths, [
+    [revealed.center, current.center, exit.center], [current.center, exit.center],
+  ]);
+  assert.match(resolution?.resolutionEvidence?.why ?? '', /1 of the 2 possible locations/);
 });
 
 test('register touching rooms and read a gated edge from the room boundary', async () => {

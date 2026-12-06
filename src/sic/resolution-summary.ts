@@ -18,6 +18,7 @@ export interface ResolutionStep {
   readonly rationale?: string;
   readonly expected?: string;
   readonly plannedTest?: ResolutionEvidence['plannedTest'];
+  readonly projectedPaths?: ResolutionEvidence['projectedPaths'];
   readonly measurement?: boolean;
   readonly evidence?: ResolutionEvidence['observations'];
   readonly revision?: ResolutionEvidence['revision'];
@@ -307,6 +308,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
       ...(evidence?.plannedTest ? { plannedTest: evidence.plannedTest } : {}),
+      ...(evidence?.projectedPaths ? { projectedPaths: evidence.projectedPaths } : {}),
       ...(evidence?.mode === 'measurement' ? { measurement: true } : {}),
       evidence: evidence?.observations, revision: evidence?.revision, alternatives: evidence?.alternatives, execution: evidence?.execution,
       ...(opening ? { contactFindings: receipt.contactDiscoveries!.findings.slice(0, 3) } : {}),
@@ -347,6 +349,7 @@ function sameExecution(previous: ResolutionStep, next: ResolutionStep): boolean 
     && previous.title === next.title && previous.check?.matched === true && next.check?.matched === true
     && !previous.check.experimentVerdict && !next.check.experimentVerdict
     && !previous.completed && !next.completed && !previous.recovery && !next.recovery
+    && !previous.projectedPaths && !next.projectedPaths
     && previous.proof?.label !== 'Observed animation' && next.proof?.label !== 'Observed animation'
     && !previous.publicResponse && !next.publicResponse
     && previous.recordedEffect === next.recordedEffect && (!next.recordedEffect || previous.result === next.result)

@@ -117,7 +117,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         if (!match) return [];
         const attempt = JSON.stringify([observation.frame_hash, positions, match[0], local.open, held]);
         if (local.attempts.includes(attempt)) return [];
-        return [{ target, edges, action: { action_ref: match[0], data: {} } satisfies NativeCommand, attempt,
+        return [{ target, edges, routes, action: { action_ref: match[0], data: {} } satisfies NativeCommand, attempt,
           distance: Math.max(...routes.map(path => path!.length)) }];
       }).sort((a, b) => a.distance - b.distance);
       const prerequisite = offers.find(offer => offer.target !== goals[0]);
@@ -145,12 +145,13 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const direction = publicActionLabels[offer.action.action_ref];
       const goalMarker = `the ${ink} marker matching the start`;
       const locationsAtGoal = `${landingOptions} of the ${offer.edges.length} possible locations`;
+      const room = fresh ? 'the starting room' : 'the inferred room';
       const why = isPrerequisite
         ? `Visit the ${ink} marker before the destination. Its color matches a link and is absent from the visible slots. ${direction} starts the ${offer.distance === 1 ? 'one-move' : `${offer.distance}-move`} route to the marker.`
-        : isFinalLink ? `${direction} connects every plausible room to ${goalMarker} on this move.`
-          : positions.length > 1 ? `The shortest usable routes from all ${positions.length} plausible rooms start with ${direction}.${landingOptions
-            ? ` It can reach ${goalMarker} now from ${locationsAtGoal}.` : ''} The longest of those routes takes ${offer.distance} moves.`
-            : `${direction} starts the shortest usable route of ${offer.distance} moves to ${goalMarker}. The route avoids links whose matching color is still missing.`;
+        : isFinalLink ? `${direction} leads to ${goalMarker} on the chart from ${positions.length === 1 ? room : 'every possible room'}.`
+          : positions.length > 1 ? `The return leaves ${positions.length} possible rooms. ${direction} is the first move on a shortest usable route from each room.${landingOptions
+            ? ` It can reach ${goalMarker} now from ${locationsAtGoal}.` : ` The longest route takes ${offer.distance} moves to reach ${goalMarker}.`}`
+            : `${direction} starts the shortest usable route of ${offer.distance} moves to ${goalMarker} from ${room}.`;
       const expected = isFinalLink ? 'Check whether this last connection advances the game, and look for a position mark that confirms the landing.'
         : landingOptions > 0 ? `Check for a position mark near ${goalMarker} or an advance to the next level.`
         : provisional ? 'Check whether this direction really leads through the suggested connection.'
@@ -165,8 +166,10 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         chartOrigin: chart.nodes.find(node => same(node.center, chart.origin))?.bbox,
         chartPosition: chart.nodes.find(node => same(node.center, chart.current))?.bbox,
       } : {};
+      const projectedPaths = { destination: isPrerequisite ? `the ${ink} marker with the matching link color` : goalMarker,
+        paths: offer.routes.map((route, index) => [positions[index]!, ...route!.map(edge => edge.to)]) };
       return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
-        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected } }],
+        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
