@@ -1,12 +1,16 @@
 import type { NativeBox } from '../logos-engine/v6-native-types.ts';
 import type { GeometricComponent } from '../logos-engine/v6-native-observer.ts';
 
+export function repeatedRectangleSize(part: GeometricComponent): string | null {
+  const [left, top, right, bottom] = part.bbox;
+  return part.rectangular && right > left && bottom > top ? `${right - left},${bottom - top}` : null;
+}
+
 export function repeatedInputTargets(components: readonly GeometricComponent[], covered: ReadonlySet<GeometricComponent>, limit: number) {
   const groups = new Map<string, GeometricComponent[]>();
   for (const part of components) {
-    const [left, top, right, bottom] = part.bbox;
-    if (!part.rectangular || right <= left || bottom <= top) continue;
-    const key = `${right - left},${bottom - top}`;
+    const key = repeatedRectangleSize(part);
+    if (!key) continue;
     const group = groups.get(key) ?? [];
     group.push(part);
     groups.set(key, group);
