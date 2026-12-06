@@ -3,8 +3,8 @@ import { measuredMetricScene } from '../logos-engine/v6-metric-composition.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
-import { chooseStackStep, readStackExample, type PatternExample, type PatternGrid as Grid, type PatternPiece as Piece,
-  type PatternPiles, type PatternStep } from './pattern-stacks.ts';
+import { chooseStackStep, comparePatternMoves, readStackExample, type PatternExample, type PatternGrid as Grid,
+  type PatternMove, type PatternPiece as Piece, type PatternPiles, type PatternStep } from './pattern-stacks.ts';
 
 export const observedPatternLayoutId = 'sic_match_observed_pattern_layout';
 export const observedPatternLayoutStrategies = {
@@ -43,8 +43,23 @@ const goalSatisfied = (scene: Scene, pieces: Piece[]) => pieces.length === scene
 const cellBox = (grid: Grid, [c, r]: NativePoint): NativeBox =>
   [grid.xs[c]!, grid.ys[r]!, grid.xs[c + 1]! - 1, grid.ys[r + 1]! - 1];
 
-function previewStepExplanation(intent: PatternStep['intent'], piece: Piece, goal: NativePoint,
-  move: PatternStep['move'], covered?: Piece) {
+function comparePreviewOptions(chosen: PatternMove, alternative?: PatternMove) {
+  if (!alternative) return undefined;
+  const selection = chosen.piece.selected && !alternative.piece.selected;
+  const difference = alternative.move.length - chosen.move.length;
+  const other = `the piece at ${namedCell(alternative.piece.cell)} toward ${namedCell(alternative.goal)}`;
+  const reason = selection ? `SIC can continue moving the selected piece. Moving ${other} would start with a new selection.`
+    : difference ? `Moving ${other} takes ${alternative.move.length} moves, compared with ${chosen.move.length} for the chosen route.`
+      : `Both options take ${chosen.move.length} ${chosen.move.length === 1 ? 'move' : 'moves'}. SIC keeps the first option it considered.`;
+  return {
+    id: `Move ${other}`,
+    applicability: 'applicable', result: 'lower_priority', reason,
+  };
+}
+
+function previewStepExplanation(intent: PatternStep['intent'], chosen: PatternMove,
+  covered?: Piece, alternative?: PatternMove) {
+  const { piece, goal, move } = chosen;
   const destination = namedCell(goal);
   const why = {
     align: `The piece matches the example's color at ${destination}. The measured controls give it a route of ${move.length} ${move.length === 1 ? 'step' : 'steps'} there.`,
@@ -52,12 +67,15 @@ function previewStepExplanation(intent: PatternStep['intent'], piece: Piece, goa
     uncover: `A color required by the example is missing from the visible pieces. Moving this top piece toward ${destination} can reveal what is underneath.`,
     clear: `This piece occupies a position needed by the example. It can be moved toward the free cell at ${destination} to make that position available.`,
   }[intent];
+  const comparison = comparePreviewOptions(chosen, alternative);
+  const selection = piece.selected ? '' : ' The piece needs to be selected before a direction can move it.';
   return {
-    why: piece.selected ? why : `${why} The piece needs to be selected before a direction can move it.`,
+    why: `${why}${selection}${comparison ? ` ${comparison.reason}` : ''}`,
     expected: !piece.selected ? `The selection mark should move to the piece at ${namedCell(piece.cell)}. The pieces should stay in place.`
       : covered ? `Check which color is visible when both pieces occupy ${namedCell(move.step)}.`
       : intent === 'uncover' ? `Check that the top piece reaches ${namedCell(move.step)} and look for a piece at its former position.`
       : `The selected piece should reach ${namedCell(move.step)} while the unrelated pieces keep their positions.`,
+    ...(comparison ? { alternatives: [comparison] } : {}),
   };
 }
 
@@ -236,8 +254,7 @@ function previewRoutes(scene: Scene, controls: Moves) {
     });
   });
   const spareRoutes = routes.filter(({ piece }) => !scene.goals[piece.color]);
-  return (spareRoutes.length ? spareRoutes : routes)
-    .sort((a, b) => Number(b.piece.selected) - Number(a.piece.selected) || a.move.length - b.move.length);
+  return (spareRoutes.length ? spareRoutes : routes).sort(comparePatternMoves);
 }
 
 function singleChange(pieces: Piece[], after: Piece[], focus: Piece) {
@@ -321,7 +338,10 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
       piles: Object.fromEntries(pieces.map(piece => [key(piece.cell), { colors: [piece.color], unknownBelow: true }])) };
     if (Object.keys(stack.piles).length !== pieces.length || pieces.some(piece => stack.piles[key(piece.cell)]?.colors[0] !== piece.color)) return null;
     const controls = Object.fromEntries(Object.entries(retained.controls).filter(([input]) => observation.available_action_refs.includes(input)));
-    const choice = chooseStackStep(grid, pieces, goals, stack.piles, (piece, goal, occupied, cover) => nextMove(grid, piece, goal, controls, occupied, cover));
+    let alternative: PatternMove | undefined;
+    const choice = chooseStackStep(grid, pieces, goals, stack.piles,
+      (piece, goal, occupied, cover) => nextMove(grid, piece, goal, controls, occupied, cover),
+      other => { alternative = other; });
     if (!choice) return null;
     const { piece, intent, covered, move } = choice, focus = cellBox(grid, piece.cell), [x, y] = center(focus);
     const strategy = !piece.selected ? 'select_piece_to_match_preview' : intent === 'uncover' ? 'reveal_piece_under_stack'
@@ -339,7 +359,7 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
     return { status: 'proposed', kind: observedPatternLayoutId, actions, stack, pieces, choice, destination, refs: evidence, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       steps: [{ action, ...(point ? { point_binding: point } : {}), expected_after: destination,
-        resolutionExplanation: previewStepExplanation(intent, piece, choice.goal, move, covered) }],
+        resolutionExplanation: previewStepExplanation(intent, choice, covered, alternative) }],
       sicSituationCard: { strategy, need: 'Match the visible pieces to the example', situation: label,
         mode: intent === 'uncover' ? 'exploration' : piece.selected ? 'solving' : 'assimilation', evidence, agenda: [], focus,
         destination: cellBox(grid, choice.goal), example: goals.find(sample => same(sample.cell, choice.goal))?.box ?? null,
@@ -407,7 +427,7 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
       if (!pieces || pieces.length !== retained.pieces.length || pieces.some(piece => !retained.pieces.some(known => piece.color === known.color))) return null;
       const scene = { ...retained, pieces };
       const controls = Object.fromEntries(Object.entries(witness.controls).filter(([input]) => observation.available_action_refs.includes(input)));
-      const next = previewRoutes(scene, controls)[0];
+      const [next, alternative] = previewRoutes(scene, controls);
       if (!next) return null;
       const { piece, move, goal: target, covered } = next, focus = cellBox(scene.grid, piece.cell), [x, y] = center(focus);
       const strategy = !piece.selected ? 'select_piece_to_match_preview' : covered ? 'cover_piece_to_match_preview'
@@ -427,7 +447,7 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
         ...(piece.selected && covered ? { covered } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: destination,
-          resolutionExplanation: previewStepExplanation(scene.goals[piece.color] ? 'align' : 'park', piece, target, move, covered) }],
+          resolutionExplanation: previewStepExplanation(scene.goals[piece.color] ? 'align' : 'park', next, covered, alternative) }],
         sicSituationCard: { strategy, need: 'Match the arrangement shown in the example', situation: label,
           mode: piece.selected ? covered ? 'exploration' : 'solving' : 'assimilation', evidence, agenda: [], focus,
           destination: cellBox(scene.grid, target), example: scene.preview.find(sample => sample.color === piece.color)?.box ?? null,

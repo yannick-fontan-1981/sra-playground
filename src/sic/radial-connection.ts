@@ -34,16 +34,23 @@ const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b
 const openingDirections = ['up', 'right', 'down', 'left'];
 
 function explainTurn({ before, cell }: Rotation, turn: number | null, connected: readonly number[][]) {
-  if (turn === null) return {
-    why: 'This tile needs a different orientation in the connected layout. A click can test how it turns.',
-    expected: 'Compare the directions of this tile’s openings before and after the click.',
-  };
-  const expected = rotateRadialPorts(before.cells[cell]!.ports, turn);
+  const tile = before.cells[cell]!, directions = (ports: readonly number[]) => ports.map(port => openingDirections[port]).join(', ');
+  const target = directions(connected[cell]!);
+  if (turn === null) {
+    const clockwise = directions(rotateRadialPorts(tile.ports, 1)), counterclockwise = directions(rotateRadialPorts(tile.ports, 3));
+    const [x, y] = tile.point;
+    return {
+      why: `The tile at (${x}, ${y}) opens ${directions(tile.ports)}. The connected layout needs openings facing ${target} here. This is the first tile in the scan that needs to turn. The click tests which quarter-turn the control applies.`,
+      expected: clockwise === counterclockwise
+        ? `Both quarter-turns would give openings facing ${clockwise} on this tile, leaving the turn direction open. Check the openings after the click.`
+        : `A clockwise quarter-turn gives openings facing ${clockwise}. A counterclockwise turn gives openings facing ${counterclockwise}. Compare these with the returned tile.`,
+    };
+  }
+  const expected = rotateRadialPorts(tile.ports, turn);
   const last = before.cells.every((tile, index) => equal(index === cell ? expected : tile.ports, connected[index]));
-  const directions = (ports: readonly number[]) => ports.map(port => openingDirections[port]).join(', ');
   return {
-    why: last ? 'This quarter-turn is projected to join the final openings and connect every tile.'
-      : `The connected arrangement requires openings facing ${directions(connected[cell]!)} on this tile. The click turns it ${turn === 1 ? 'clockwise' : 'counterclockwise'}.`,
+    why: last ? `This quarter-turn should bring the final tile’s openings to ${target} and connect every tile.`
+      : `The connected arrangement requires openings facing ${target} on this tile. The click turns it ${turn === 1 ? 'clockwise' : 'counterclockwise'}.`,
     expected: `Check for openings facing ${directions(expected)} on the tile that turns.`,
   };
 }

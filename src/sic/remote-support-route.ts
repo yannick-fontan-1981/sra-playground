@@ -207,23 +207,39 @@ function carriedReturn(model: CarriedSupport, update: CarriedSupport, step: Carr
   return { events: [], reviewEvidence: observed };
 }
 
-function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, remaining: number) {
-  const target = position(origin(phaseFootprint(scene.terrain, scene.target)));
-  const landing = position(origin(phaseFootprint(scene.terrain, step.next.cell)));
-  if ('control' in step && step.probing) return {
-    why: `The support’s layout order is still being measured. The cursor can wait at ${landing} while SIC tests the control at ${position(center(scene.controls[step.control]!))}.`,
-    expected: 'Check whether the terrain takes a new layout or returns to its starting layout, with the cursor still in place.',
-  };
-  if ('control' in step) return {
-    why: `The route to ${target} needs the switch to the next measured layout. In that layout the cursor’s current cell still has support.`,
-    expected: `The terrain should match layout ${step.next.phases[step.control]! + 1} for this control, with the cursor still at ${landing}.`,
-  };
+function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, route: readonly PhaseStep[]) {
+  const at = (cell: number) => position(origin(phaseFootprint(scene.terrain, cell)));
+  const target = at(scene.target);
+  const landing = at(step.next.cell);
+  if ('control' in step && step.probing) {
+    const sampled = scene.cycles[step.control]!.phases.length;
+    return {
+      why: `SIC can plan a crossing once it knows the order in which this control changes the terrain. It has measured ${sampled} ${sampled === 1 ? 'layout' : 'layouts'} and can test the control at ${position(center(scene.controls[step.control]!))} with the cursor starting on supported ground at ${landing}.`,
+      expected: `Check that the cursor stays at ${landing}. Compare the terrain with its starting layout. A match closes the measured cycle. Otherwise record which cells changed.`,
+    };
+  }
+  if ('control' in step) {
+    const on = position(center(scene.controls[step.control]!));
+    const layout = step.next.phases[step.control]! + 1;
+    const next = route[1];
+    const onward = next && 'direction' in next ? ` The next move then leads to ${at(next.next.cell)}.` : '';
+    return {
+      why: `The route to ${target} uses the measured layout ${layout} reached by the control at ${on}. The cursor’s current cell stays supported.${onward}`,
+      expected: `The terrain should match layout ${layout} for this control, with the cursor still at ${landing}.`,
+    };
+  }
   if ('portal' in step) return {
-    why: `A paired pad gives the selected route to ${target} a way across the gap in the current layout.`,
+    why: `The route to ${target} uses the previously verified transfer from the patterned pad at ${at(scene.position.cell)} to its partner at ${landing}.`,
     expected: `The cursor should land on the matching pad at ${landing} with the terrain in the same layout.`,
   };
+  const nextInteraction = route.findIndex(candidate => !('direction' in candidate));
+  const interaction = route[nextInteraction];
+  const beforeInteraction = route[nextInteraction - 1];
+  const approach = interaction && beforeInteraction && !('direction' in interaction)
+    ? ` This leg leads to ${at(beforeInteraction.next.cell)}, where SIC can ${'portal' in interaction ? 'transfer from the patterned pad' : `use the control at ${position(center(scene.controls[interaction.control]!))}`}.`
+    : '';
   return {
-    why: `The current layout supports the whole cursor at ${landing}. This is the next tile of the measured route to ${target}, with ${remaining} ${remaining === 1 ? 'action left' : 'actions left'} including this one.`,
+    why: `The current layout supports the whole cursor at ${landing}. The shortest supported route SIC found to ${target} has ${route.length} ${route.length === 1 ? 'action left' : 'actions left'} including this one.${approach}`,
     expected: `The cursor should land at ${landing} with the terrain in the same layout.`,
   };
 }
@@ -647,7 +663,7 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
       phased: { epoch, scene: { ...measured, route: probe ? [] : route }, refs: prior?.refs ?? [], lastRef: ref, stopped: false },
       actions: [action], binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, expected_after: landing, ...(pointBinding ? { point_binding: pointBinding } : {}),
-        resolutionExplanation: { ...explainPhasedStep(measured, step, route.length), evidence } }],
+        resolutionExplanation: { ...explainPhasedStep(measured, step, route), evidence } }],
       sicSituationCard: { strategy: navigation.selected.id, need: 'Maintain support throughout the route',
         mode, situation, agenda: navigation.entries, triggerCard: navigation.card, evidence, actor, target, control: actionBox, landing,
         affectedSupport: 'control' in step ? phaseAffectedSupport(measured, step.control) : null },
