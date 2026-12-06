@@ -180,7 +180,7 @@ export interface ResolutionEvidence {
   readonly mode?: 'measurement';
   readonly why?: string;
   readonly expected?: string;
-  readonly plannedTest?: { readonly question: string; readonly setupCommands: number };
+  readonly plannedTest?: { readonly question: string; readonly setupCommands: number; readonly testPending?: true };
   readonly projectedPaths?: { readonly destination: string; readonly paths: readonly (readonly NativePoint[])[] };
   readonly boardFocus?: readonly NativeBoardFocus[];
   readonly revision?: ResolutionEvidenceSource & { readonly explanation: string; readonly openQuestion?: string };
@@ -531,7 +531,9 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
-    ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands } } : {}),
+    ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands,
+      ...(test?.testPending === true ? { testPending: true as const } : {}),
+    } } : {}),
     ...(projectedPaths ? { projectedPaths } : {}),
     ...(boardFocus.length ? { boardFocus } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),

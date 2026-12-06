@@ -600,6 +600,27 @@ test('a stopped run shows a repeated sequence only when the commands and visible
   assert.equal(history.within('trial')[0]!.repeatedReturns, undefined);
 });
 
+test('a repeated sequence reports preparation only when every return leaves its test pending', () => {
+  const explain = (anotherCommand: boolean) => {
+    const history = new ResolutionHistory();
+    for (let sequence = 1; sequence <= 6; sequence++) {
+      const x = sequence % 2 ? 21 : 24;
+      const boardFingerprint = sequence % 2 ? '1111111111111111' : '2222222222222222';
+      const plannedTest = { question: 'How does the marked piece respond to contact?', setupCommands: 0,
+        ...(anotherCommand || sequence !== 6 ? { testPending: true as const } : {}),
+      };
+      history.observe({ sessionId: 'trial', level: 2, sequence, command: 6, completed: false });
+      history.capture({ ...receipt(sequence, 2, 'selected', true), command: 6, clickPosition: [x, 37],
+        nativeCheck: { family: 'fixture', matched: true, reason: 'selected', boardFingerprint } },
+      authorized(sequence - 1, 'prepare_contact', 0, false, undefined, plannedTest));
+    }
+    history.recordStop('trial', 2, 'level_action_budget');
+    return history.within('trial')[0]!.repeatedReturns;
+  };
+  assert.deepEqual(explain(true), { firstAction: 1, period: 2, actions: 6, setupInputs: [6] });
+  assert.deepEqual(explain(false), { firstAction: 1, period: 2, actions: 6 });
+});
+
 test('the summary gives a command with an animation its own row inside a larger plan', () => {
   const history = new ResolutionHistory();
   for (let sequence = 3; sequence <= 5; sequence++) {
