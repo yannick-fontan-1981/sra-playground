@@ -1,7 +1,7 @@
 import { framedRows, value } from '../logos-engine/v6-coupled-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -9,6 +9,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseCascade, measureLogicCascade, readCascade, type Cascade, type CascadeChoice, type CascadeReading } from './logic-cascade.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const displayCouplingId = 'sic_display_coupling';
 export const displayCouplingStrategies = {
@@ -34,6 +35,30 @@ type SpacingProposal = NativeProposal & { cascade?: undefined; local: State; ind
   sicSituationCard: Record<string, unknown> & { strategy: keyof typeof displayCouplingStrategies } };
 type CascadeState = { epoch: number; layout: Cascade; samples: CascadeReading[]; refs: string[]; blocked: string[]; inconsistent?: true };
 type Proposal = SpacingProposal | (NativeProposal & { needId: string; cascade: { local: CascadeState; current: CascadeReading; choice: CascadeChoice } });
+
+function signalLocations(points: readonly NativePoint[]): string {
+  const named = points.slice(0, 2).map(point => boardPixelLocation(...point)).join(' and ');
+  return points.length > 2 ? `${named} and ${points.length - 2} more` : named;
+}
+
+function describeCascadeReturn(layout: Cascade, current: CascadeReading, returned: CascadeReading): string {
+  const components = layout.gates.flatMap((gate, index) => returned.active[index] !== current.active[index] ? [gate.cell] : []);
+  const inputs = layout.gates.flatMap((gate, index) => gate.ports.filter((_, port) => returned.ports[index]![port] !== current.ports[index]![port]));
+  const intermediate = components.length ? `${components.length === 1 ? 'An intermediate component' : 'Intermediate components'} changed state at ${signalLocations(components)}.`
+    : inputs.length ? `${inputs.length === 1 ? 'A signal input' : 'Signal inputs'} changed color at ${signalLocations(inputs)}.`
+      : 'The clicked control changed state. The intermediate readings held.';
+  if (layout.terminals && returned.lamps) {
+    const changed = layout.terminals.flatMap(({ lamp: [x, y] }, index): NativePoint[] =>
+      returned.lamps![index] !== current.lamps?.[index] ? [[x, y]] : []);
+    const terminals = changed.length === 1 ? 'A terminal indicator' : 'Terminal indicators';
+    const terminalResult = changed.length ? `${terminals} changed color at ${signalLocations(changed)}.`
+      : `All ${layout.terminals.length} terminal indicators kept their colors.`;
+    return `${intermediate} ${terminalResult}`;
+  }
+  const [x, y] = layout.lamp, indicator = boardPixelLocation(x, y);
+  return `${intermediate} The final indicator at ${indicator} ${returned.lamp === current.lamp ? 'kept its color' : 'changed color'}.`;
+}
+
 const values = (rows: NativeRows, boxes: NativeBox[]) => {
   const measured = boxes.map(box => value(rows, box));
   return measured.some(color => color === null) ? null : measured as number[];
@@ -205,7 +230,7 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
         : 'Test the new switch setting and compare the intermediate signals with the final lamp.';
     const activation = Math.round(choice.predictedActivation * 100);
     const terminal = layout.terminals ? 'all terminal indicators' : 'the final indicator';
-    const ranked = `SIC compared ${choice.settingsCompared} untested ${choice.settingsCompared === 1 ? 'setting' : 'settings'}. This setting ranked highest among those with an available next move, with ${activation}% estimated activation for ${terminal} and a penalty for extra clicks.`;
+    const ranked = `SIC compared ${choice.settingsCompared} untested ${choice.settingsCompared === 1 ? 'setting' : 'settings'}. This setting ranked first among those SIC could start with an available click. The rules that fit earlier observations gave it an estimated activation score of ${activation} out of 100 for ${terminal}, before subtracting the cost of extra clicks.`;
     const next = choice.distance === 1 ? 'This click reaches that setting.'
       : choice.seen ? `This click revisits a known setting on the ${choice.distance}-click route to it.`
         : `This click visits a new intermediate setting on the ${choice.distance}-click route to it.`;
@@ -336,14 +361,7 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
           refs: [...local.refs.slice(-5), ref], blocked: matched ? local.blocked : [...local.blocked, `${current.setting}:${choice.index}`],
           ...(inconsistent ? { inconsistent: true as const } : {}) };
         if (!returned || !matched || inconsistent) return { events: [] };
-        const gates = returned.active.filter((active, i) => active !== current.active[i]).length;
-        const ports = returned.ports.reduce((sum, row, index) => sum + row.filter((value, j) => value !== current.ports[index]![j]).length, 0);
-        const lamps = returned.lamps?.filter((ink, index) => ink !== current.lamps?.[index]).length;
-        const lamp = lamps !== undefined ? `Terminal lamps changed state (${lamps}).`
-          : returned.lamp === current.lamp ? 'The final lamp held its state.' : 'The final lamp changed.';
-        const reviewEvidence = gates ? `Intermediate components changed state (${gates}). ${lamp}`
-          : ports ? `Inputs of intermediate components changed (${ports}). ${lamp}` : 'The switch changed. SIC retained the new joint setting.';
-        return { events: [], reviewEvidence };
+        return { events: [], reviewEvidence: describeCascadeReturn(local.layout, current, returned) };
       }
       if (after.levels_completed > before.levels_completed) {
         scored = scoreSpacing(proposal, after, frames);
