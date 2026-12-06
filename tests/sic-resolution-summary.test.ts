@@ -344,6 +344,29 @@ test('a measured animation stays attached to the intermediate action that produc
   assert.equal(level?.timeline[1]?.proof, undefined);
 });
 
+test('a tracked comparison keeps the same labeled locations on both cropped frames', () => {
+  const sessionId = 'trial', action = 2, history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: action, command: 6, completed: false });
+  const returns = readRecordedResolutionReturns({ sessionId, sequence: action, trace: [{
+    kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [{
+      action, before: 'trial:epoch:1:revision:2:frame:before', after: 'trial:epoch:1:revision:3:frame:after',
+      effect: 'The passage changed while the control stayed in place.',
+      animation: { frameIndex: 0, bounds: [2, 1, 4, 2], comparison: 'tracked_sites', focus: [
+        { label: 'Control', box: [2, 1, 2, 1] }, { label: 'Passage', box: [3, 2, 4, 2] },
+        { label: 'Outside the crop', box: [0, 0, 0, 0] },
+      ] },
+    }],
+  }] });
+  const before = [[0, 0, 0, 0, 0], [0, 0, 6, 0, 0], [0, 0, 0, 2, 2]];
+  const after = [[0, 0, 0, 0, 0], [0, 0, 6, 0, 0], [0, 0, 0, 3, 3]];
+  history.recordEffects(sessionId, returns, { action, before, frames: [after] });
+  assert.deepEqual(history.within(sessionId)[0]?.timeline[0]?.proof, {
+    action, label: 'Observed comparison', caption: 'Compare the tracked sites', beforeLabel: 'Before the tested action',
+    afterLabel: 'Animation frame 1 from the tested action', before: [[6, 0, 0], [0, 2, 2]], after: [[6, 0, 0], [0, 3, 3]],
+    focus: [{ label: 'Control', box: [0, 0, 0, 0] }, { label: 'Passage', box: [1, 1, 2, 1] }],
+  });
+});
+
 test('a winning action can show unchanged sites without treating them as proof of the projected effect', () => {
   const sessionId = 'trial', action = 2, history = new ResolutionHistory();
   history.observe({ sessionId, level: 1, sequence: action, command: 6, completed: true });

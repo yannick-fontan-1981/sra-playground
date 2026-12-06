@@ -166,9 +166,14 @@
 .sic-sprite canvas{display:block;width:auto;height:44px;max-width:90px;object-fit:contain;image-rendering:pixelated}
 .sic-resolution-completion .sic-sprite canvas{height:88px;max-width:min(34vw,184px)}
 .sic-resolution-decision-board .sic-sprite canvas{width:min(180px,58vw);height:auto;max-width:none}
+.sic-sprites.sic-resolution-board-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));max-width:360px;align-items:start}
+.sic-resolution-board-comparison .sic-sprite{width:100%}
+.sic-resolution-board-comparison .sic-sprite canvas{width:100%;height:auto;max-width:none}
+.sic-resolution-board-comparison .sic-board-focus-legend{grid-column:1/-1;margin:0}
 .sic-board-focus{--focus-color:#fff;--focus-style:solid}
 .sic-board-focus[data-focus="1"]{--focus-color:#ffe14a;--focus-style:dashed}
-.sic-board-focus[data-focus="2"],.sic-board-focus[data-focus="3"]{--focus-color:#63e8de;--focus-style:dotted}
+.sic-board-focus[data-focus="2"]{--focus-color:#63e8de;--focus-style:dotted}
+.sic-board-focus[data-focus="3"]{--focus-color:#ffade9;--focus-style:dashed}
 .sic-sprite .sic-board-focus{position:absolute;box-sizing:border-box;outline:2px var(--focus-style) var(--focus-color);box-shadow:0 0 0 3px #181a20;pointer-events:none}
 .sic-board-focus-legend{display:flex;gap:5px 10px;flex-wrap:wrap;justify-content:center;list-style:none;padding:0;margin:5px 0 0}
 .sic-board-focus-legend li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border:1px var(--focus-style) var(--focus-color);background:#181a20}
