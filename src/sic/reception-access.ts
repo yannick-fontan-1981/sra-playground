@@ -460,7 +460,9 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
         }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const { wait } = proposal, position = carrier(second, local.scene), controls = { ...local.controls };
+      const { wait } = proposal, controls = { ...local.controls };
+      const candidates = receptionServiceCarriers(second, local.scene);
+      const position = candidates.length === 1 ? candidates[0]!.anchor as NativePoint : null;
       if (from && position) {
         const delta: NativePoint = [position[0] - from[0], position[1] - from[1]];
         if (Math.abs(delta[0]) + Math.abs(delta[1]) === local.scene.pitch && (delta[0] === 0 || delta[1] === 0)) controls[issued.action_ref] = delta;
@@ -469,6 +471,12 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       state = { ...local, count: local.count + 1, controls, trials: equal(from, position) || !position ? [...local.trials, attempt] : local.trials, waits: local.waits + Number(wait),
         last: { action: issued.action_ref, from }, stopped: wait && !equal(position, local.scene.target.anchor),
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
+      if (!position) {
+        const visible = candidates.length ? `${candidates.length} shapes matched the corner pattern used to track the controlled piece.`
+          : 'No visible shape matched the corner pattern used to track the controlled piece.';
+        const observed = `${visible} ${expected ? `Its predicted position at ${where(expected)} remains unverified.` : 'Its position remains open.'}`;
+        return { events: [], resolutionFinding: { verdict: 'undecided', observed } };
+      }
       return { events: [] };
     },
     state: () => ({ state, ...(remembered ? { remembered } : {}), ...(activation ? { activation } : {}), ...(sequence ? { sequence } : {}) }),

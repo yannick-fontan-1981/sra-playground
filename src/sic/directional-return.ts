@@ -10,6 +10,7 @@ export interface DirectionalReturn {
   readonly sessionId: string;
   readonly sequence: number;
   readonly command: number;
+  readonly clickPosition?: NativePoint;
   readonly fromLevel: number;
   readonly toLevel: number;
   readonly frameCount?: number;

@@ -35,6 +35,7 @@ export function createResolutionAudit() {
       ? observeLs20Restart(before.frame, next.frame, next.frames) : undefined;
     const boundary = before.level !== next.level || before.state !== next.state || !!restart;
     const seed = { sessionId: session, sequence, command: action.id, fromLevel: before.level, toLevel: next.level, frameCount: Math.max(1, next.frames.length),
+      ...(action.id === 6 ? { clickPosition: [action.data.x, action.data.y] } : {}),
       ...(restart ? { restart } : {}),
       ...(detailed && native ? { decision: captureDecisionSprites(native, before.frame, boundary ? null : next.frame) } : {}) };
     const receipt = observeDirectionalReturn(seed, before.frame, next.frame, boundary, detailed ? previous : undefined, { before, after: next });
