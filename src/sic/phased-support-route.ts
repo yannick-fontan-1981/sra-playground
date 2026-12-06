@@ -96,6 +96,15 @@ function projected(state: PhasedSupport, position: PhasePosition): number[] {
   return result;
 }
 
+export function phaseTerrainChanges(state: PhasedSupport, from: PhasePosition, to: PhasePosition) {
+  const before = projected(state, from), after = projected(state, to);
+  const supported = (ink: number, cell: number) => cell === state.target || state.pads.some(pad => pad.cell === cell)
+    || ink >= 0 && !state.terrain.voids.includes(ink);
+  return after.flatMap((ink, cell) => cell === to.cell || before[cell] === ink ? [] : [{
+    cell, at: point(state.terrain, cell), wasSupported: supported(before[cell]!, cell), isSupported: supported(ink, cell),
+  }]);
+}
+
 function matchesPads(state: PhasedSupport, rows: NativeRows, actor: number) {
   return state.pads.every(pad => {
     if (pad.cell === actor) return true;
