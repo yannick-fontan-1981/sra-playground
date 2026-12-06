@@ -1,9 +1,29 @@
-import type { NativeBox } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { GeometricComponent } from '../logos-engine/v6-native-observer.ts';
 
 export function repeatedRectangleSize(part: GeometricComponent): string | null {
   const [left, top, right, bottom] = part.bbox;
   return part.rectangular && right > left && bottom > top ? `${right - left},${bottom - top}` : null;
+}
+
+export function observedRepeatedInputChange(before: NativeRows, after: NativeRows, target: NativeBox,
+  sites: readonly NativeBox[], peers: string): string | undefined {
+  if (!sites.length || before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
+  const position = ([l, t, r, b]: NativeBox) => `board position (${Math.round((l + r) / 2)}, ${Math.round((t + b) / 2)})`;
+  const changedWithin = ([l, t, r, b]: NativeBox) => {
+    for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (before[y]?.[x] !== after[y]?.[x]) return true;
+    return false;
+  };
+  const changed = sites.filter(changedWithin);
+  const clicked = `At ${position(target)}, the clicked spot ${changedWithin(target) ? 'changed in the settled image' : 'kept its appearance'}.`;
+  const examples = changed.slice(0, 2).map(position).join(' and ');
+  const comparison = changed.length
+    ? `${changed.length} of the ${sites.length} other ${peers} showed a change at their original positions, including ${examples}.`
+    : `The ${sites.length} other ${peers} looked the same at their original positions.`;
+  const compared = [target, ...sites];
+  const outsideChanged = before.some((row, y) => row.some((ink, x) => ink !== after[y]![x]
+    && !compared.some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b)));
+  return `${clicked} ${comparison}${outsideChanged ? ' The settled board changed outside these positions.' : ''}`;
 }
 
 export function repeatedInputTargets(components: readonly GeometricComponent[], covered: ReadonlySet<GeometricComponent>, limit: number) {

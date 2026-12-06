@@ -34,7 +34,7 @@ import { observedCommandFrontier, observedCommandKey as commandKey, observedComm
 import { addressedCommandLabel } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
-import { repeatedInputTargets, repeatedRectangleSize } from './repeated-input-targets.ts';
+import { observedRepeatedInputChange, repeatedInputTargets, repeatedRectangleSize } from './repeated-input-targets.ts';
 import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, travelSquare, observedTravelActor, observeTravel,
   readTravelGrid, type MarkContact, type ObservedTravel } from './observed-travel-frontier.ts';
 import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn,
@@ -293,6 +293,7 @@ function checkPanelToolMove(proposal: Proposal, before: NativeRows, after: Nativ
   const { mechanismMove, panel } = proposal;
   if (!mechanismMove || !panel) return undefined;
   const { toolFrom, toolTo } = mechanismMove;
+  if (!toolFrom || !toolTo) return undefined;
   const delta = panelToolTranslation(before, after, panel.area, toolFrom);
   if (!delta) return undefined;
   const arrived = shiftedPanelBox(toolFrom, delta);
@@ -627,19 +628,8 @@ function observeRepeatedClick(probe: NonNullable<Proposal['repeatedProbe']>, bef
   const sites = parts.filter(part => part !== selected && (markers
     ? part.area === 1 && markers.has(`${part.bbox[0]},${part.bbox[1]}`)
     : size !== null && repeatedRectangleSize(part) === size)).map(part => part.bbox);
-  if (!sites.length) return undefined;
-  const changed = sites.filter(site => changedWithin(before, after, site));
-  const clickedChanged = changedWithin(before, after, probe.target);
-  const clicked = `At ${panelPosition(probe.target)}, the clicked spot ${clickedChanged ? 'changed in the settled image' : 'kept its appearance'}.`;
-  const peers = probe.kind === 'marker' ? 'matching marks' : 'same-sized shapes';
-  const examples = changed.slice(0, 2).map(panelPosition).join(' and ');
-  const comparison = changed.length
-    ? `${changed.length} of the ${sites.length} other ${peers} showed a change at their original positions, including ${examples}.`
-    : `The ${sites.length} other ${peers} looked the same at their original positions.`;
-  const compared = [probe.target, ...sites];
-  const outsideChanged = before.some((row, y) => row.some((ink, x) => ink !== after[y]![x]
-    && !compared.some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b)));
-  return `${clicked} ${comparison}${outsideChanged ? ' The settled board changed outside these positions.' : ''}`;
+  return observedRepeatedInputChange(before, after, probe.target, sites,
+    probe.kind === 'marker' ? 'matching marks' : 'same-sized shapes');
 }
 
 function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[], includeRepeated: boolean) {
