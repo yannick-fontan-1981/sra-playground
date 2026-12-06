@@ -502,7 +502,8 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         }
         const resolutionCompletion = finalDelivery ? observeDeliveredCore(choice, local.filled, first, frames) : undefined;
         if (resolutionCompletion) return { events: [], resolutionCompletion,
-          reviewEvidence: 'The winning animation shows the piece’s internal marks inside the targeted frame. They left the original position, and the previously filled frames stayed the same.' };
+          reviewEvidence: 'The winning animation shows the piece’s internal marks move from the original position into the targeted frame.'
+            + (local.filled.length ? ' The previously filled frames stayed the same.' : '') };
         return { events: [] };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
@@ -567,7 +568,8 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         resolutionAnimation = arrival ? { ...arrival, comparison: 'tracked_sites', focus: tracked }
           : observedTrackedRegions(frames, second, tracked);
         const observed = arrival
-          ? 'The piece’s internal marks appear inside the targeted frame and disappear from their original position. Previously filled frames stay the same.'
+          ? 'The piece’s internal marks appear inside the targeted frame and disappear from their original position.'
+            + (local.filled.length ? ' Previously filled frames stay the same.' : '')
           : 'The selected piece left its original position and the targeted frame changed.';
         reviewEvidence = `${observed} SIC records this pairing for later pieces with the same marks.`;
       }
