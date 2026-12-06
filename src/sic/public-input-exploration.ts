@@ -273,7 +273,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   orderedEntry?: OrderedEntry;
   slotTransfer?: { layout: VisibleSlotLayout; ref: string };
   recheck: { until: number; evidence: readonly string[] } | null };
-type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
+type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   fieldCarryPlan?: FieldCarryPlan;
   coveragePushSeries?: readonly CoverageMovementStep[];
   checkCoverageExit?: true;
@@ -342,6 +342,19 @@ function observeWinningPanelWalk(proposal: Proposal, walker: PanelWalker, index:
   return { events: [], reviewEvidence: arriving
     ? `The last move was expected to reach the contact square at ${destination}. The board transition leaves the contact unverified.`
     : `The level advanced during an approach to ${panelPosition(target)}. The predicted next position was ${destination}, which remains unverified in the return.` };
+}
+
+function observeWinningMarkedWalk(proposal: Proposal, travel: ObservedTravel | undefined, index: number,
+  before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
+  const step = proposal.walkingSeries?.[index], mark = proposal.walkingMark;
+  if (!travel || !step || !mark || step.to[0] !== mark[0] || step.to[1] !== mark[1]) return undefined;
+  const location = travelSquare(travel.grid, mark);
+  const active = completionAnimationOnOldBoard(before, after, first, second, frames);
+  const arrival = observedCompletionFrame(active, encloseReturnRegions(step.from, [step.to]), frame =>
+    walkingReturn(step, first, frame, travelOccupies(travel, frame, step.to) && !travelOccupies(travel, frame, step.from)));
+  return arrival ? { events: [], resolutionCompletion: { ...arrival, effectOnly: true as const },
+    reviewEvidence: `The animation shows the piece reaching the mark at ${location} on the command that advanced the level.` }
+    : { events: [], reviewEvidence: `This measured step was expected to put the piece on the mark at ${location}. The contact remains unverified in the available images.` };
 }
 
 function changedWithin(before: NativeRows, after: NativeRows, [l, t, r, b]: NativeBox) {
@@ -1417,6 +1430,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: proof };
       const series=!walk && frontier===travelFrontier && travel && 'approach' in travel && Array.isArray(travel.approach)
         ? bindWalkingSeries(travel.approach,rows,remaining):undefined;
+      const walkingMark = series && travel && 'purpose' in travel && travel.purpose === 'approach' ? travel.target : undefined;
       const pushSeries = !walk && !series && frontier === coverageFrontier ? coverage?.pushSeries : undefined;
       const pullSeries = !walk && !series && frontier === coverageFrontier ? coverage?.pullSeries : undefined;
       const contactSeries = !walk && !series && !pushSeries && !pullSeries && selectedExperiment && local.travel && local.contactMemory && local.coverage
@@ -1433,10 +1447,15 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
             : approach ? `The marker at ${panelPosition(walkTarget)} matches the available panel control. Take this route to test the control while the piece covers that marker.`
               : `The object at ${panelPosition(walkTarget)} sits at the edge of the measured floor. Reaching it lets SIC test whether contact changes access.`);
       const travelExplanation = frontier === travelFrontier && travel && 'explanation' in travel ? travel.explanation : undefined;
-      const steps = series ? series.map(step => ({ action: step.command, expected_after: step.to, ...(travelExplanation && local.travel ? {
-        resolutionExplanation: { why: travelExplanation.why,
-          expected: `Check the controlled piece at ${travelSquare(local.travel.grid, [step.to[0], step.to[1]])} before continuing toward the mark.`, evidence: proof },
-      } : {}) }))
+      const steps = series ? series.map(step => {
+        const landing: NativePoint = [step.to[0], step.to[1]];
+        const reachesMark = walkingMark && walkingMark[0] === landing[0] && walkingMark[1] === landing[1];
+        return { action: step.command, expected_after: step.to, ...(travelExplanation && local.travel ? {
+          resolutionExplanation: { why: travelExplanation.why,
+            expected: `Check the controlled piece at ${travelSquare(local.travel.grid, landing)}${reachesMark ? ' and whether contact with the mark opens access or advances the level' : ' after this move'}.`,
+            evidence: proof },
+        } : {}) };
+      })
         : walk ? walk.route.map((step, index) => ({ action: step.command, expected_after: step.to, ...(walkPurpose ? {
           resolutionExplanation: { why: `${walkPurpose} This is step ${index + 1} of ${walk.route.length} on the measured approach.`,
             expected: `Check the piece at ${panelPosition(step.to)} and watch for any change to the visible controls.`, evidence: proof },
@@ -1507,7 +1526,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;
       return {
-        status: 'proposed', kind: publicInputExplorationId, actions, ...(series?{walkingSeries:series}:{}), source, candidates: keys, needId: need.id,
+        status: 'proposed', kind: publicInputExplorationId, actions, ...(series?{walkingSeries:series}:{}),
+        ...(walkingMark ? { walkingMark } : {}), source, candidates: keys, needId: need.id,
         ...(coverageExplanation ? { checkCoverageExit: true as const } : {}),
         ...(pushSeries ? { coveragePushSeries: pushSeries } : {}),
         ...(pullSeries ? { coveragePullSeries: pullSeries } : {}),
@@ -2013,8 +2033,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const receiver = !earlierCompletion && !fallbackCompletion && fallback && scored && command.action_ref === 'ACTION5'
         && before.available_action_refs.includes('ACTION6') && frames.length >= 3 ? configuredScene(rows) : null;
       const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames) : undefined);
-      const walked = !evidence && !fallbackCompletion && scored && state.panelWalker
-        ? observeWinningPanelWalk(proposal, state.panelWalker, index, before, after, rows, afterRows, frames) : undefined;
+      const walked = !evidence && !fallbackCompletion && scored
+        ? observeWinningMarkedWalk(proposal, state.travel, index, before, after, rows, afterRows, frames)
+          ?? (state.panelWalker ? observeWinningPanelWalk(proposal, state.panelWalker, index, before, after, rows, afterRows, frames) : undefined)
+        : undefined;
       const reaction = !evidence && !fallbackCompletion && !walked?.resolutionCompletion && scored
         ? observeFinalInputReaction(rows, frames, { clicked: proposal.selectedBox, command, palette: before.palette,
           settledNext: before.level_epoch === after.level_epoch && before.level === after.level ? undefined : afterRows }) : undefined;
