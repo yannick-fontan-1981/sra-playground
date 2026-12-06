@@ -454,14 +454,23 @@ export function matchesChannelOpening(before: NativeRows, rows: NativeRows, layo
 
 type ChannelOpening = NonNullable<ReturnType<typeof nextChannelTile>>;
 
+function closedChannelCells(layout: Layout, threads: readonly Thread[], step: ChannelOpening, rows: NativeRows) {
+  const route = threads.find(thread => thread.pair === step.pair || key(thread.pair.from.point) === key(step.pair.from.point)
+    && key(thread.pair.to.point) === key(step.pair.to.point));
+  return route?.clicks.filter(tile => measureTile(rows, ...tile.point, layout.pitch).color === layout.closed);
+}
+
+const closedCells = (count: number) => `${count} closed ${count === 1 ? 'cell' : 'cells'}`;
+const channelCell = ([column, row]: NativePoint) => `column ${column}, row ${row}`;
+
 export function explainChannelOpening(layout: Layout, threads: Thread[], step: ChannelOpening, rows: NativeRows, tested: boolean) {
   const { pair, completes, merging } = step;
   const { clicks } = threads.find(thread => thread.pair === pair)!;
-  const left = clicks.filter(tile => measureTile(rows, ...tile.point, layout.pitch).color === layout.closed).length;
+  const left = closedChannelCells(layout, threads, step, rows)!.length;
   const outletsLabel = pair.branches?.length ? 'outlets' : 'outlet';
   const target = `the ${outletsLabel} marked with ${pair.other ? 'the proposed mixture' : 'the source’s color'}`;
   const aim = left === 1 ? `This is the last closed cell on the planned route to ${target}.`
-    : `${left} closed cells remain on the planned route to ${target}.`;
+    : `${closedCells(left)} remain on the planned route to ${target}.`;
   const reason = left < clicks.length ? 'Earlier openings established the connection up to this point.'
     : tested ? 'Earlier selections opened cells, so the same action can start this connection.'
     : 'Selecting this cell tests whether the planned connection can be opened.';
@@ -469,11 +478,12 @@ export function explainChannelOpening(layout: Layout, threads: Thread[], step: C
     why: merging ? `The two source paths meet at this cell. ${aim}` : `${aim} ${reason}`,
     expected: merging ? 'The selected cell should open where the two source colors meet. Check whether their mixture appears and neighboring outlets keep their colors.'
       : completes ? `The selected cell should open and the marked ${outletsLabel} of this connection should take the planned color.`
-      : 'The selected cell should change from closed to open. The remaining cells and outlets can then be checked against the plan.',
+      : `The selected cell at ${channelCell(step.tile.point)} should open. The plan then has ${closedCells(left - 1)} left before the marked ${outletsLabel}.`,
   };
 }
 
-export function observeChannelOpening(before: NativeRows, after: NativeRows, layout: Layout, step: ChannelOpening): string {
+export function observeChannelOpening(before: NativeRows, after: NativeRows, layout: Layout, step: ChannelOpening,
+  threads: readonly Thread[]): string {
   const { pair, merging } = step;
   const sinks = outlets(pair);
   const filled = (rows: NativeRows) => sinks.filter(target => {
@@ -481,10 +491,15 @@ export function observeChannelOpening(before: NativeRows, after: NativeRows, lay
     return tile.color === pair.color && tile.count >= layout.pitch ** 2 - 1;
   }).length;
   const previous = filled(before), current = filled(after);
-  const opening = merging ? 'The selected cell opened and the measured mixture appeared.' : 'The selected cell changed from closed to open.';
-  if (previous === current) return current === sinks.length ? opening : `${opening} The connection is still incomplete at the marked outlet${sinks.length === 1 ? '' : 's'}.`;
+  const opening = merging ? 'The selected cell opened and the measured mixture appeared.'
+    : `The selected cell at ${channelCell(step.tile.point)} opened.`;
+  const remainder = closedChannelCells(layout, threads, step, after);
+  const unfinished = remainder?.length
+    ? ` The planned route has ${closedCells(remainder.length)} left. The next one is at ${channelCell(remainder[0]!.point)}.`
+    : ` The marked outlet${sinks.length === 1 ? ' is' : 's are'} still awaiting the planned color.`;
+  if (previous === current) return current === sinks.length ? opening : opening + unfinished;
   if (sinks.length === 1 && current === 1) return `${opening} The marked outlet now shows the planned color.`;
-  return `${opening} The number of outlets showing the planned color changed from ${previous} to ${current} of ${sinks.length}.`;
+  return `${opening} The number of outlets showing the planned color changed from ${previous} to ${current} of ${sinks.length}.${current < sinks.length && remainder?.length ? unfinished : ''}`;
 }
 
 export function observeChannelCompletion(before: NativeRows, frames: readonly NativeRows[], layout: Layout, step: ChannelOpening) {
@@ -640,7 +655,7 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
       const observedBranch = proposal.pair.branches?.length && separated && opened
         && endpointReached(second, proposal.pair, state.layout.pitch) && !endpointReached(first, proposal.pair, state.layout.pitch);
       const reviewEvidence = observedBranch ? 'The same circuit filled all its outlets and preserved the neighboring circuits.'
-        : separated && opened ? observeChannelOpening(first, second, state.layout, proposal) : undefined;
+        : separated && opened ? observeChannelOpening(first, second, state.layout, proposal, state.threads) : undefined;
       return completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ memory, recipes, observedEpoch, observedScope, observed }),
