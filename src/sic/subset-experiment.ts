@@ -30,6 +30,7 @@ type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: str
 const empty: State = { epoch: 0, universe: '', possible: [], tried: [], press: {}, navigation: {} };
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const attempt = (focus: readonly number[], point: NativePoint) => JSON.stringify([focus, point]);
+const site = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
 export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
   let memory = structuredClone(empty);
@@ -50,17 +51,17 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         const point = center(control.bbox), shape = JSON.stringify(control.shape), group = scene.scope_members[control.color] ?? [];
         const overlap = current.possible.filter(member => group.includes(member)).length;
         return overlap && !current.tried.includes(attempt(scene.focus, point))
-          ? [{ point, shape, group, overlap, density: control.area / control.shape[0] }] : [];
+          ? [{ point, shape, group, overlap, markPixels: control.area, markColumns: control.shape[0], density: control.area / control.shape[0] }] : [];
       });
       const distinct = candidates.filter(offer => offer.overlap < current.possible.length);
       const imbalance = (overlap: number) => Math.max(overlap, current.possible.length - overlap);
-      const split = distinct.filter(offer => Object.hasOwn(current.press, offer.shape))
-        .sort((a, b) => imbalance(a.overlap) - imbalance(b.overlap))[0];
-      const trial = !Object.keys(current.press).length ? distinct.filter(offer => !Object.hasOwn(current.navigation, offer.shape))
-        .sort((a, b) => b.density - a.density)[0] : undefined;
-      const access = current.possible.length > 2 ? candidates.find(offer => !Object.hasOwn(current.press, offer.shape)) : undefined;
-      const single = current.possible.map(member => ({ point: center(scene.boxes[member]!), group: [member] }))
-        .find(offer => !current.tried.includes(attempt(scene.focus, offer.point)));
+      const [split, otherSplit] = distinct.filter(offer => Object.hasOwn(current.press, offer.shape))
+        .sort((a, b) => imbalance(a.overlap) - imbalance(b.overlap));
+      const [trial, otherTrial] = !Object.keys(current.press).length ? distinct.filter(offer => !Object.hasOwn(current.navigation, offer.shape))
+        .sort((a, b) => b.density - a.density) : [];
+      const [access, otherAccess] = current.possible.length > 2 ? candidates.filter(offer => !Object.hasOwn(current.press, offer.shape)) : [];
+      const [single, otherSingle] = current.possible.map(member => ({ point: center(scene.boxes[member]!), group: [member] }))
+        .filter(offer => !current.tried.includes(attempt(scene.focus, offer.point)));
       const offers: Record<Strategy, Choice | undefined> = {
         separate_candidates: split, learn_group_control: trial, access_smaller_group: access, confirm_candidate: single,
       };
@@ -74,14 +75,26 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const proof = [...new Set([ref, ...(prior ? [prior] : []), ...(current.posteriorRef ? [current.posteriorRef] : [])])];
       const inside = current.possible.filter(member => choice.group.includes(member)).length;
       const outside = current.possible.length - inside;
+      const other = { separate_candidates: otherSplit, learn_group_control: otherTrial,
+        access_smaller_group: otherAccess, confirm_candidate: otherSingle }[strategy];
+      let alternatives;
+      if (other) {
+        const tie = 'The two options rank equally, so the earlier one in the test order is tried first.';
+        const reason = strategy === 'separate_candidates' && otherSplit && imbalance(inside) < imbalance(otherSplit.overlap)
+          ? `The other group can leave ${imbalance(otherSplit.overlap)} candidates, compared with ${imbalance(inside)} for this group.`
+          : strategy === 'learn_group_control' && trial && otherTrial && trial.density > otherTrial.density
+            ? `The chosen mark has ${trial.markPixels} filled pixels over ${trial.markColumns} columns. The other has ${otherTrial.markPixels} over ${otherTrial.markColumns} columns. SIC tests the denser mark first.`
+            : tie;
+        alternatives = [{ id: `Test ${site(other.point)}`, applicability: 'applicable', result: 'lower_priority', reason }];
+      }
       const reasons = {
         separate_candidates: {
           why: `The control tests a known group with ${inside} candidates inside and ${outside} outside. Either outcome leaves at most ${Math.max(inside, outside)} candidates, the tightest bound from the available group tests.`,
-          expected: 'If one candidate causes the broader response, a response across the board supports this group. A response confined to the group supports the candidates outside it.',
+          expected: 'Under the one-candidate hypothesis, a broad response keeps the candidates inside this group. A local response keeps those outside it. Only a classified response can narrow the list.',
         },
         learn_group_control: {
           why: `The control covers ${inside} of ${current.possible.length} candidates. Its mark has the most filled pixels per column among the untested controls that divide the candidates.`,
-          expected: 'Look for a response across the board, a response confined to the group, or a different visible group.',
+          expected: 'A broad or local animation would show a group test. A change in which group is visible would show a navigation control. An unchanged return leaves the role open.',
         },
         access_smaller_group: {
           why: prior ? 'This kind of control previously changed which group was visible. A narrower group could make a more informative test possible.'
@@ -89,9 +102,10 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
           expected: 'Check whether a new group becomes visible and whether the candidate set needs to change.',
         },
         confirm_candidate: {
-          why: current.possible.length === 1 ? 'One candidate remains under the current explanation. Its own visible location can now be tested directly.'
-            : 'The best available group tests have been exhausted. This is the first remaining candidate whose location is still untested in this view.',
-          expected: 'Check the direct response of this candidate and whether the game confirms progress.',
+          why: current.possible.length === 1 ? `One candidate remains under the current hypothesis. Its cell at ${site(choice.point)} can now be tested directly.`
+            : `The current view offers no suitable group test. The cell at ${site(choice.point)} is the first untested candidate of the ${current.possible.length} remaining.`,
+          expected: `A broad response would support this candidate. A response that stays at the cell would ${current.possible.length === 1
+            ? 'contradict the remaining hypothesis' : 'support looking elsewhere'}. Check whether the game records progress.`,
         },
       };
       const goal = { kind: 'identify_influential_member', scope: ref.split(':revision:', 1)[0]!, subjects: [scene.universe_ref],
@@ -101,7 +115,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, choice.point, { reason: label, evidence: proof });
       return { status: 'proposed', kind: subsetExperimentId, choice, domain: current, key: attempt(scene.focus, choice.point),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
-          resolutionExplanation: { ...reasons[strategy], evidence: proof } }],
+          resolutionExplanation: { ...reasons[strategy], evidence: proof, ...(alternatives ? { alternatives } : {}) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],
         question: { reason: label, hypothesis_refs: proof }, route_refs: proof,
