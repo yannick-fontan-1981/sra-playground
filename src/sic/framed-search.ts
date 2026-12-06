@@ -2,6 +2,7 @@ import { measureFramedWindow } from '../logos-engine/v6-framed-window-observatio
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { publicActionLabels } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 
@@ -20,6 +21,24 @@ type Proposal = NativeProposal & { local: State; command: NativeCommand; attempt
 const directions = ['ACTION3', 'ACTION4', 'ACTION1', 'ACTION2'];
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const crop = (rows: NativeRows, [l, t, r, b]: NativeBox) => rows.slice(t, b + 1).map(row => row.slice(l, r + 1));
+
+function explainStableView(width: number, height: number, examined: number, command: NativeCommand,
+  window: NativeBox | null, repeat: boolean, options: number) {
+  const sample = `the ${width} × ${height} sample`;
+  if (window) return {
+    why: `The area beginning at row ${window[1] + 1}, column ${window[0] + 1} is the only one of ${examined} positions that matches ${sample} pixel for pixel.`,
+    expected: 'Click inside the matching area to see whether the game accepts it and advances.',
+  };
+  const direction = publicActionLabels[command.action_ref] ?? command.action_ref;
+  const choice = repeat
+    ? `${direction} already changed the larger view while the sample stayed fixed. SIC repeats that direction to bring a different view into comparison.`
+    : options > 1 ? `${direction} comes first in SIC’s test order for the ${options} directions untried on this view.`
+      : `${direction} is the remaining direction to test on this view.`;
+  return {
+    why: `The aim is to find ${sample} in the larger image. The current view has zero exact matches across ${examined} positions. ${choice}`,
+    expected: 'Check whether the larger view changes, the sample stays in place and a matching area comes into view.',
+  };
+}
 
 function compareView(local: State, first: NativeRows, second: NativeRows) {
   return { preserved: equal(crop(first, local.reference), crop(second, local.reference)),
@@ -67,14 +86,7 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       if (decision?.result !== strategy) return null;
       const command = viewInput, parent = 'G_official_completion';
       const label = unique ? framedSearchStrategies.point_to_unique_window : stableReferenceStrategies[strategy];
-      const explanation = unique ? {
-        why: `Only one of the ${scene.examined_windows} positions in this view matches the ${width} × ${height} sample pixel for pixel.`,
-        expected: 'Click inside the matching area to see whether the game accepts it and advances.',
-      } : {
-        why: repeat ? 'An earlier move in this direction changed the larger view while the reference stayed in place. The current view still has no exact match.'
-          : `None of the ${scene.examined_windows} positions matches the reference. This direction has no recorded return on the current view.`,
-        expected: 'Check whether the larger view changes, the sample stays in place and a matching area comes into view.',
-      };
+      const explanation = explainStableView(width, height, scene.examined_windows, command, window, repeat, supported.length);
       const objective = { kind: 'find_framed_reference', scope: ref.split(':revision:', 1)[0]!, subjects: ['framed_sample', 'search_view'],
         parentObjective: parent, satisfactionContract: 'official_progress_after_pointing_to_exact_reference_match' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
@@ -126,8 +138,14 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
         tried: [...local.tried, proposal.attempt], stopped: !preserved || !!proposal.window,
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
       if (window) return { events: [], reviewEvidence: 'The click on the measured match did not advance the game in this view.' };
-      return { events: [], reviewEvidence: changed && preserved ? 'The larger view changed and the framed sample stayed in place.'
-        : preserved ? 'The larger view and the sample both stayed in place.' : 'The framed sample changed during this test.' };
+      if (!changed || !preserved) return { events: [], reviewEvidence: preserved
+        ? 'The larger view and the sample both stayed in place.' : 'The framed sample changed during this test.' };
+      const scene = measureFramedWindow(second, true);
+      const count = scene && equal(scene.image_box, local.image) && equal(scene.reference_box, local.reference)
+        ? scene.matches.length : null;
+      const match = count === null ? '' : count === 1 ? ' One position in this view now matches the sample exactly.'
+        : ` The comparison now finds ${count} exact matches.`;
+      return { events: [], reviewEvidence: `The larger view changed and the framed sample stayed in place.${match}` };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

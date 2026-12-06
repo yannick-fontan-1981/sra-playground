@@ -153,26 +153,42 @@ const sprite = ([x, y]: NativePoint): NativeBox => [x + 1, y + 1, x + 2, y + 2];
 const boardPosition = ([x, y]: NativePoint) => `(${x}, ${y})`;
 const squarePosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
+function explainPassageChoice(route: SurfaceRoute) {
+  if (route.goal && route.probe) return `The projected route to the destination uses an opening at ${squarePosition(route.probe.focus.cell)} with an opposite-facing counterpart at the same position on a mapped surface. The crossing is still a hypothesis.`;
+  const choice = route.probeChoice;
+  if (!choice) return '';
+  const evidence = route.preferred
+    ? `Earlier crossings ${route.preferredContext ? 'with mapped floor immediately beyond the opening' : 'where the mapped floor ends at the opening'} revealed another exit or the destination. SIC gives this kind of approach priority.`
+    : 'The destination is still disconnected on the current map.';
+  if (choice.crossings === 1) return `${evidence} This is the only untested crossing reachable on the map.`;
+  const compared = route.preferred ? choice.preferred : choice.crossings;
+  const returning = !route.preferred && choice.reversals > 0;
+  const context = route.preferred ? ' with that approach' : '';
+  const ranking = compared === 1 ? 'This is the only reachable crossing with that approach.'
+    : choice.tied > 1 ? `${choice.tied} of ${compared} crossings${context} tie for the ${returning ? 'lowest route cost' : 'shortest approach'}. SIC tests the first one found by the route search.`
+      : `SIC chose the ${returning ? 'lowest-cost route' : 'shortest approach'} among ${compared} crossings${context}.`;
+  const reversal = returning ? ' A crossing back through an opening counts as four extra walking moves in this comparison.' : '';
+  return `${evidence} ${ranking}${reversal}`;
+}
+
 function explainSurfaceStep(route: SurfaceRoute, step: SurfacePlan, index: number) {
   const milestone = nextPlanMilestone(route.steps, index, leg => leg.kind !== 'move');
   const opening = milestone?.step ?? route.probe;
   const distance = (moves: number) => `${moves} ${moves === 1 ? 'move' : 'moves'}`;
-  const purpose = route.goal && route.probe
-    ? 'A matching opening on another surface could connect this route to the destination.'
-    : route.preferred ? 'Earlier openings with the same approach left a way onward.'
-      : !route.goal ? 'The destination is still disconnected on the current map.' : '';
+  const purpose = explainPassageChoice(route);
   if (!step.expected) return {
-    why: `${purpose} Test the opening at ${squarePosition(step.focus.cell)} to find where it leads.`,
+    why: [purpose, `Test the opening at ${squarePosition(step.focus.cell)} to find where it leads.`].filter(Boolean).join(' '),
     expected: 'Check whether the controlled piece arrives on a different surface and what is reachable from there.',
   };
   const target = squarePosition(step.expected.cell);
   return step.kind === 'linked' ? {
-    why: `An earlier crossing showed where the opening at ${squarePosition(step.focus.cell)} leads. Use it to reach the other surface on the selected route.`,
+    why: `An earlier crossing showed where the opening at ${squarePosition(step.focus.cell)} leads. This transfer follows ${route.goal && !route.probe
+      ? 'the shortest mapped route to the destination.' : 'a verified link on the approach to the next crossing.'}${purpose ? ` ${purpose}` : ''}`,
     expected: `The controlled piece should cross and appear at ${target} on that surface.`,
   } : {
     why: opening
       ? `Follow the mapped cells toward the ${opening.kind === 'probe' ? 'untested' : 'linked'} opening at ${squarePosition(opening.focus.cell)}${milestone ? `, ${distance(milestone.moves)} away including the crossing` : ''}.${purpose ? ` ${purpose}` : ''}`
-      : `The mapped route to the destination has ${distance(route.length - index)} left. This step stays on the current surface.`,
+      : `The shortest mapped route to the destination has ${distance(route.length - index)} left. This step stays on the current surface.`,
     expected: `The controlled piece should reach ${target} on the current surface.`,
   };
 }
