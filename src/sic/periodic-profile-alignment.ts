@@ -1,6 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 
 export const periodicProfileAlignmentId = 'sic_verify_periodic_profile_alignment';
@@ -17,7 +18,8 @@ type Directions = Record<string, number>;
 type Witness = { epoch: number; gauges: number; directions: Directions; refs: string[] };
 type Local = { epoch: number; layout: Layout; gain: number[] | null; refs: string[]; stopped: boolean };
 type Step = { action: NativeCommand; shifts: number[] | null; selected: number; box: NativeBox;
-  strategy: keyof typeof periodicProfileStrategies; routeLength?: number };
+  strategy: keyof typeof periodicProfileStrategies; routeLength?: number;
+  next?: { command: string; totals: number[] } };
 type Proposal = NativeProposal & { local: Local; current: Sample; step: Step; needId: string };
 
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -125,6 +127,12 @@ function gaugeReadings(layout: Layout, totals: number[]): string {
     .sort((first, second) => first.x - second.x).map(({ reading }) => reading).join(', ');
 }
 
+function profileCommand(layout: Layout, step: Step) {
+  if (step.strategy === 'select_profile_for_residual') return `select pattern ${step.selected + 1} from the left`;
+  if (step.action.action_ref === 'ACTION6') return `click the ${equal(step.box, layout.buttons[0]) ? 'left' : 'right'} shared button`;
+  return `press ${observedCommandLabel(step.action.action_ref) ?? 'the measured control'}`;
+}
+
 function explainStep(layout: Layout, current: Sample, step: Step) {
   const readings = `Gauge heights from left to right are ${gaugeReadings(layout, current.totals)} pixels.`;
   if (!step.shifts) return {
@@ -137,8 +145,15 @@ function explainStep(layout: Layout, current: Sample, step: Step) {
     ? `Select pattern ${step.selected + 1} from the left so the following moves can shift it.`
     : step.action.action_ref === 'ACTION6' ? 'Use the shared button to shift the patterns together.'
       : `Shift the selected pattern, number ${step.selected + 1} from the left.`;
-  const forecast = gaugeReadings(layout, totalsAfter(layout, current, step.shifts));
-  return { why: `${readings} ${reason} ${route}`,
+  const predicted = totalsAfter(layout, current, step.shifts);
+  const forecast = gaugeReadings(layout, predicted);
+  const difference = (values: number[]) => layout.gauges.reduce((sum, gauge, i) => sum + Math.abs(values[i]! - gauge.height), 0);
+  const beforeGap = difference(current.totals), afterGap = difference(predicted);
+  const temporaryDetour = afterGap > beforeGap
+    ? ` The first move temporarily increases the total difference from the marked heights from ${beforeGap} to ${afterGap} pixels.` : '';
+  const next = step.next && (temporaryDetour || step.strategy === 'select_profile_for_residual')
+    ? ` The route then projects that SIC will ${step.next.command}, bringing the gauges to ${gaugeReadings(layout, step.next.totals)} pixels.` : '';
+  return { why: `${readings} ${reason} ${route}${temporaryDetour}${next}`,
     expected: step.strategy === 'select_profile_for_residual' ? 'The selection should change while all gauge readings stay the same.'
       : `After this move the gauges should read ${forecast} pixels, from left to right.` };
 }
@@ -146,14 +161,17 @@ function explainStep(layout: Layout, current: Sample, step: Step) {
 function chooseStep(layout: Layout, sample: Sample, gain: number[] | null, inputs: Directions, remaining: number): Step | null {
   if (!gain) return { action: click(center(layout.buttons[1])), shifts: null, selected: sample.selected, box: layout.buttons[1], strategy: 'measure_collective_shift' };
   const zero = gain.map(() => 0);
-  const queue: { offsets: number[]; selected: number; depth: number; first: Step | null }[] = [
+  const queue: { offsets: number[]; selected: number; depth: number; first: Step | null;
+    next?: { step: Step; offsets: number[] } }[] = [
     { offsets: zero, selected: sample.selected, depth: 0, first: null },
   ];
   const seen = new Set<string>();
   for (let head = 0; head < queue.length && head < 4096; head++) {
     const current = queue[head]!;
     if (current.first && satisfied(layout, totalsAfter(layout, sample, current.offsets))) {
-      return { ...current.first, routeLength: current.depth };
+      return { ...current.first, routeLength: current.depth, ...(current.next ? {
+        next: { command: profileCommand(layout, current.next.step), totals: totalsAfter(layout, sample, current.next.offsets) },
+      } : {}) };
     }
     if (current.depth >= remaining) continue;
     const { selected } = current, box = layout.selectors[selected]!;
@@ -172,7 +190,8 @@ function chooseStep(layout: Layout, sample: Sample, gain: number[] | null, input
       const key = JSON.stringify([offsets, step.selected]);
       if (seen.has(key)) continue;
       seen.add(key);
-      queue.push({ offsets, selected: step.selected, depth: current.depth + 1, first: current.first ?? step });
+      const next = current.depth === 1 ? { step, offsets } : current.next;
+      queue.push({ offsets, selected: step.selected, depth: current.depth + 1, first: current.first ?? step, next });
     }
   }
   return null;
