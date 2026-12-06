@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { OrbitConstraints, orbitSilhouette, orbitHull, orbitCycles, measureOrbitField, orbitValues, fitOrbit, orbitRoute } from '../src/logos-engine/v6-orbit-constraints.ts';
+import { OrbitConstraints, orbitSilhouette, orbitHull, orbitCycles, measureOrbitField, orbitValues, fitOrbit, orbitRoute,
+  type OrbitOpening } from '../src/logos-engine/v6-orbit-constraints.ts';
 import { Containment, containmentNeighborhood, fillContainmentSupport, measureContainmentScene, containmentContactPose,
   measureContainmentPositions, containmentAdd, containmentDistance } from '../src/logos-engine/v6-containment.ts';
 import { ObservedInputDomain } from '../src/logos-engine/v6-native-observer.ts';
@@ -40,6 +41,18 @@ async function executeCase(sample: any): Promise<unknown> {
 for (const sample of reference.cases) test(`original V6 ${sample.family} helper parity: ${sample.id}`, async () => {
   if (sample.error) await assert.rejects(() => executeCase(sample), (error: unknown) => error instanceof Error && error.message === sample.error);
   else assert.deepEqual(plain(await executeCase(sample)), sample.expected);
+});
+
+test('orbit opening comparisons keep a tied effect and bound the unsuccessful start', () => {
+  const first = [1, 1] as const, tie = [3, 1] as const, incomplete = [5, 1] as const;
+  const operators = new Map([
+    [pointKey(first), { key: first, permutation: [1, 0, 2, 3] }],
+    [pointKey(tie), { key: tie, permutation: [1, 0, 3, 2] }],
+    [pointKey(incomplete), { key: incomplete, permutation: [0, 2, 1, 3] }],
+  ]);
+  const openings: OrbitOpening[] = [];
+  assert.deepEqual(orbitRoute([1, 0, 0, 0], new Map([[1, 1]]), operators, 3, openings), [first]);
+  assert.deepEqual(openings, [{ key: tie, matching: 1, clicks: 1 }, { key: incomplete, matching: 0, clicks: null }]);
 });
 
 for (const scenario of reference.scenarios) test(`original V6 ${scenario.family} complete memory parity: ${scenario.id}`, async () => {

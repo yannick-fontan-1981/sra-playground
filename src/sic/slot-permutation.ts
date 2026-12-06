@@ -1,6 +1,6 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { fitOrbit, measureOrbitField, orbitCycles, orbitRoute, orbitValues, type OrbitField } from '../logos-engine/v6-orbit-constraints.ts';
+import { fitOrbit, measureOrbitField, orbitCycles, orbitRoute, orbitValues, type OrbitField, type OrbitOpening } from '../logos-engine/v6-orbit-constraints.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRecordResult } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -23,6 +23,7 @@ type State = { layout: string; models: Record<string, Model>; count: number };
 type Board = { positions: NativePoint[]; size: number; targetSlots: number[]; targetValues: [number, number][] };
 type Track = { across: 0 | 1; lanes: number[]; indices: number[]; alternating: number[] };
 type Geometry = { layout: string; tracks: Track[]; rings?: number[][]; radial?: number[][]; bent?: number[][]; diagonals?: number[][] };
+type SlotAlternative = { id: string; applicability: 'applicable'; result: 'lower_priority'; reason: string };
 type SlotLeg = { control: NativePoint; values: number[]; prediction: number[] | null; reviewSlot?: number };
 type Proposal = NativeProposal & { local: State; board: Board; route: SlotLeg[]; needId: string };
 const key = (value: unknown) => JSON.stringify(value);
@@ -56,13 +57,30 @@ function slotBounds([column, row]: NativePoint, size: number): NativeBox {
   return [column, row, column + size - 1, row + size - 1];
 }
 
+function slotAlternative([column, row]: NativePoint, reason: string): SlotAlternative {
+  return { id: `Click the control at row ${row}, column ${column}`, applicability: 'applicable', result: 'lower_priority', reason };
+}
+
+function explainMeasuredOpenings(openings: readonly OrbitOpening[], targetCount: number, selectedClicks: number) {
+  const length = selectedClicks === 1 ? 'one click' : `${selectedClicks} clicks`;
+  return openings.map(({ key, matching, clicks }) => {
+    const effect = `After this click, ${matching} of ${targetCount} marked slots have the target color in the model.`;
+    const comparison = clicks === selectedClicks
+      ? `It can also match all marks in ${length}. SIC found the selected route first.`
+      : `The search found no route within ${length} with this opening and the measured controls.`;
+    return slotAlternative(key, `${effect} ${comparison}`);
+  });
+}
+
 function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, positions: readonly NativePoint[],
-  size: number, palette: readonly string[], route: readonly number[][], model?: Model, trialReason?: string) {
+  size: number, palette: readonly string[], route: readonly number[][], model?: Model, trialReason?: string,
+  choices: readonly SlotAlternative[] = []) {
   const { values, prediction } = leg;
   const at = (slot: number) => slotLocation(positions, slot);
   const color = (ink: number) => colorName(ink, palette);
   const focus = (slot: number, label: string) => ({ label, box: slotBounds(positions[slot]!, size) });
   const evidence = model ? { primaryEvidence: model.evidence } : {};
+  const comparison = choices.length ? { alternatives: choices } : {};
   if (!prediction) {
     const alternatives = model?.permutations.map(permutation => predict(permutation, values)) ?? [];
     const slot = values.findIndex((_, i) => alternatives.some(option => option[i] !== alternatives[0]?.[i]));
@@ -79,6 +97,7 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
     const [target, ink] = [...targets].find(([i, wanted]) => values[i] !== wanted)!;
     return {
       ...evidence,
+      ...comparison,
       why: `The mark at ${at(target)} needs ${color(ink)}. ${trialReason ?? 'SIC needs to measure what this control does on the current layout.'} Testing it can reveal a way to move colors toward their marks.`,
       expected: 'Compare the position of each color before and after the click.',
       boardFocus: [focus(target, 'Marked destination')],
@@ -94,6 +113,7 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
     : 'This click is part of the shortest measured route to the marked colors.';
   return {
     ...evidence,
+    ...comparison,
     why: `${progress}${movement ? ` This click brings ${color(movement.ink)} from ${at(movement.from)} to ${at(movement.to)}.` : ''}${matched < previously
       ? ` The route temporarily reduces the number of matches from ${previously} to ${matched}.` : ''}`,
     expected: `${movement ? `Check for ${color(movement.ink)} at ${at(movement.to)}. ` : ''}SIC expects ${matched} of ${targets.size} target colors in place after this click.`,
@@ -204,10 +224,23 @@ function prioritizeTrials(tracks: readonly Track[], size: number, controls: Retu
     return alignments.size === 1 ? [...alignments][0]! : null;
   };
   const covered = Object.values(models).map(model => axis(model.key));
-  const novel = unmeasured.find(control => { const aligned = axis(control.key); return aligned !== null && !covered.includes(aligned); });
-  if (novel) return { control: novel, reason: `This control lines up with a ${axis(novel.key) === 0 ? 'column' : 'row'} of slots. SIC is starting with an alignment it has yet to test.` };
-  return { control: first, reason: unmeasured.length === 1 ? 'This is the only untested control on this layout.'
-    : 'SIC tries the leftmost of the untested controls, using the uppermost to break ties.' };
+  const newAlignment = (point: NativePoint) => {
+    const aligned = axis(point);
+    return aligned !== null && !covered.includes(aligned);
+  };
+  const novel = unmeasured.find(control => newAlignment(control.key));
+  const control = novel ?? first;
+  const reason = novel
+    ? `This control lines up with a ${axis(novel.key) === 0 ? 'column' : 'row'} of slots. SIC is starting with an alignment it has yet to test.`
+    : unmeasured.length === 1 ? 'This is the only untested control on this layout.'
+      : 'SIC tries the leftmost of the untested controls, using the uppermost to break ties.';
+  const choices = unmeasured.filter(candidate => candidate !== control).slice(0, 3).map(candidate => {
+    const comparison = novel && !newAlignment(candidate.key)
+      ? 'SIC prioritizes the control with a visible alignment it has yet to test.'
+      : 'The selected control comes first in the test order from left to right, with the uppermost control first in a tie.';
+    return slotAlternative(candidate.key, `Its effect is still open. ${comparison}`);
+  });
+  return { control, reason, choices };
 }
 
 export function createSicVerifySlotPermutation(family = verifySlotPermutationId, transferObservedPermutation = false): NativeFamily<Proposal> {
@@ -256,8 +289,9 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       }
       const operators = new Map(Object.entries(local.models).flatMap(([ref, model]) =>
         model.permutations.length === 1 ? [[ref, { key: model.key, permutation: model.permutations[0]! }] as const] : []));
+      const openings: OrbitOpening[] = [];
       const path = !extended || projectionWithinLimit(targets, operators.values(), maxProjectedStates)
-        ? orbitRoute(values, targets, operators, Math.min(remaining, 32 - local.count)) : null;
+        ? orbitRoute(values, targets, operators, Math.min(remaining, 32 - local.count), openings) : null;
       const next = path?.length ? scene.controls.get(key(path[0])) : null;
       if (learns && !recalled && !next) return null;
       const unmeasured = prioritizeTrials(tracks, size, controls, local.models);
@@ -290,9 +324,11 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const route: SlotLeg[] = [{ control: control.key, values, prediction }];
       const palette = observation.palette ?? [];
       const permutations = strategy === 'P07' ? path!.map(target => operators.get(key(target))!.permutation) : [];
+      const choices = phase === 'test_slot_permutation' ? unmeasured?.choices
+        : phase === 'apply_slot_permutation' ? explainMeasuredOpenings(openings, targets.size, permutations.length) : undefined;
       const steps = [{ action: command, expected_after: prediction, point_binding: pointBinding,
         resolutionExplanation: explainSlotMove(route[0]!, targets, positions, size, palette, permutations,
-          local.models[key(control.key)], phase === 'test_slot_permutation' ? unmeasured?.reason : undefined) }];
+          local.models[key(control.key)], phase === 'test_slot_permutation' ? unmeasured?.reason : undefined, choices) }];
       if (strategy === 'P07') for (const target of path!.slice(1, maximumCommittedActions)) {
         const next = operators.get(key(target)), previous = route.at(-1)!.prediction;
         if (!next || !previous) break;
