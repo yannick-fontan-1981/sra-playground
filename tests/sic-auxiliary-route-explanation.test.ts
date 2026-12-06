@@ -27,5 +27,5 @@ test('a shared route cites the return that exposed its later crossing tile', () 
   assert.deepEqual(clearances, [{ cell: 5, evidence: 'obstacle-return' }]);
   const crossing = explainAuxiliaryStep({ ...route, position: resumed, steps: route.steps.slice(2), clearances });
   assert.match(crossing.why, /uses the tile at column 5, row 5/);
-  assert.deepEqual(crossing.evidence, ['obstacle-return', 'latest-return']);
+  assert.equal(crossing.primaryEvidence, 'obstacle-return');
 });

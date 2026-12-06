@@ -433,6 +433,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     return source && source.revision > 1 && source.revision <= currentRevision ? source : undefined;
   };
   const observations = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
+  const primary = earlier(explanation?.primaryEvidence);
   for (const refs of [explanation?.evidence, selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
     if (!Array.isArray(refs)) continue;
     for (const ref of refs.slice(0, 16)) {
@@ -457,7 +458,11 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     ...(boardFocus.length ? { boardFocus } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
-    observations: [...observations.values()].sort((first, second) => second.revision - first.revision).slice(0, 8)
+    observations: [
+      ...(primary ? [primary] : []),
+      ...[...observations.values()].filter(source => source.observationRef !== primary?.observationRef)
+        .sort((first, second) => second.revision - first.revision),
+    ].slice(0, 8)
       .map(({ level, observationRef }) => ({ level, action: null, observationRef })),
     alternatives: [...comparedInputs, ...agenda].filter(item => item.result !== 'selected').map(item => ({
       name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]

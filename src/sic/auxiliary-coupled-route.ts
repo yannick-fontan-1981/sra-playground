@@ -253,7 +253,7 @@ export function rememberAuxiliaryClearance({ field, position, steps, clearances 
   return [...remaining.filter(clearance => clearance.cell !== vacated), { cell: vacated, evidence }];
 }
 
-export function explainAuxiliaryStep({ field, position, steps, evidence, clearances = [] }: AuxiliaryRoute) {
+export function explainAuxiliaryStep({ field, position, steps, clearances = [] }: AuxiliaryRoute) {
   const step = steps[0]!;
   const [meeting, other] = steps.at(-1)!.position.members;
   const goal = meeting === other
@@ -292,7 +292,7 @@ export function explainAuxiliaryStep({ field, position, steps, evidence, clearan
     .filter(entry => entry.index >= 0).sort((a, b) => a.index - b.index)[0];
   return crossing ? {
     why: `The route uses the tile at ${auxiliaryLocation(field, crossing.cell)} after the obstacle was moved away. ${goal}`,
-    expected: pair, evidence: [...new Set([crossing.evidence, ...evidence])],
+    expected: pair, primaryEvidence: crossing.evidence,
   } : { why: goal, expected: pair };
 }
 
