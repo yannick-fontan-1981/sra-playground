@@ -4,12 +4,40 @@ import { measureNativeObservation, publicFrameHash, v6Canonical } from '../src/l
 import { createSs06Backend } from '../src/games/sinking-star-ss06.ts';
 import { createSs07Backend } from '../src/games/sinking-star-ss07.ts';
 import { createObservedActorComposition } from '../src/sic/observed-actor-composition.ts';
-import { relayGateClosed } from '../src/sic/observed-relay-plan.ts';
+import { findRelayPlan, relayGateClosed, type RelayModel, type RelayState } from '../src/sic/observed-relay-plan.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
 type Point = readonly [number, number];
 const same = (a: Point,b: Point) => a[0]===b[0] && a[1]===b[1];
 const add = (a: Point,b: Point): Point => [a[0]+b[0],a[1]+b[1]];
+
+test('a relay uses measured joint motion only within reach and on a visible route', async () => {
+  const instances = [
+    { actor: 3 + 2 * 64, peer: 3 + 4 * 64, piece: 4 + 3 * 64, axis: 1, action: 'east' },
+    { actor: 10 + 8 * 64, peer: 12 + 8 * 64, piece: 11 + 7 * 64, axis: -64, action: 'north' },
+  ];
+  for (const { actor, peer, piece, axis, action } of instances) {
+    const control = piece + axis;
+    const gate = { cell: control + axis, control, closedWhenPressed: false };
+    const origin: RelayState = { actors: [actor, peer], loads: [piece], reflectors: [], supports: [] };
+    const model: RelayModel = { floor: new Set([actor, peer, piece, actor + axis, peer + axis, control, gate.cell]),
+      water: new Set(), gates: [gate], plate: null, goals: [actor + axis, peer + axis], arms: [],
+      controls: [[{ action, axis }], []], capacity: [0, 0], trigger: '',
+      jointMotion: [{ peerReach: 2, pieceReach: 1 }, undefined] };
+    const options = { maxNodes: 20, yieldControl: async () => {} };
+    const route = await findRelayPlan(model, origin, options);
+    assert.equal(route?.length, 1);
+    assert.equal(route[0]?.action, action);
+    assert.deepEqual(route[0]?.after.actors, model.goals);
+    assert.deepEqual(route[0]?.after.loads, [control]);
+    assert.equal(relayGateClosed(gate, route[0]!.after, null), false);
+    assert.equal(await findRelayPlan({ ...model, jointMotion: undefined }, origin, options), undefined);
+    assert.equal(await findRelayPlan({ ...model, jointMotion: [{ peerReach: 1, pieceReach: 1 }] }, origin, options), undefined);
+    const blocked = new Set(model.floor);
+    blocked.delete(peer + axis);
+    assert.equal(await findRelayPlan({ ...model, floor: blocked }, origin, options), undefined);
+  }
+});
 
 function habitat(pitch: number, inks: readonly number[], commands: readonly [string,Point][],
   secondary: 'withdrawal' | 'activation', options: { rejectSelection?: boolean; duplicatePeer?: boolean; level?: number; offset?: Point; hideGoals?: boolean; pressure?: Point; loadPositions?: readonly Point[]; idleSolo?:boolean; destinationGroups?:readonly (readonly Point[])[]; markedPeerSupport?: boolean;
