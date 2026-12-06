@@ -8,6 +8,7 @@ import { V6AgentService } from '../src/runtime/v6-agent-service.ts';
 import { BrowserV6Agent } from '../src/runtime/v6-agent.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createSicFramedContact, learnPatternAccessId } from '../src/sic/framed-contact.ts';
+import { readResolutionStop } from '../src/sic/native-resolution.ts';
 import { standalonePlanningFamilies } from '../src/sic/standalone-families.ts';
 import type { GameObservation } from '../src/runtime/browser-games.ts';
 import { emptyV6Snapshot, toV6PublicObservation, V6_REFERENCE_COMMIT, v6FrameHash } from '../src/runtime/v6-agent-protocol.ts';
@@ -212,6 +213,25 @@ test('native service binds one immutable ticket, preserves it on resume and burn
   assert.notEqual(next.ticket?.id, first.ticket.id); assert.equal(backend.resumes, 1);
 });
 
+test('an unavailable proposed command explains the native stop without releasing a ticket', async () => {
+  const family: NativeFamily = {
+    id: 'unavailable-probe',
+    propose: () => ({ status: 'proposed', kind: 'unavailable-probe', actions: [{ action_ref: 'ACTION5', data: {} }], steps: [{}] }),
+    before: () => { throw new Error('An unavailable command must stop before checking the board'); },
+    after: () => ({ matched: null, seal_prefix: true, reason: 'unused' }),
+    record: () => ({ events: [] }), state: () => ({}), restore: () => {},
+  };
+  const service = new V6AgentService(() => new NativeV6Runtime({ families: [family],
+    sourceDigest: 'test-unavailable-probe', maxPointOccurrences: 250 }));
+  const result = await service.handle(init());
+  assert.equal(result.kind, 'stopped');
+  assert.equal(result.command, null);
+  assert.equal(result.ticket, null);
+  const state = { ...result.snapshot, sessionId: result.sessionId, sequence: result.snapshot.actions };
+  assert.deepEqual(readResolutionStop(state), { description: 'SIC considered Space. The game did not offer that command in the current position.' });
+  assert.equal(readResolutionStop({ ...state, sequence: state.sequence + 1 }), undefined);
+});
+
 test('bad outcome identity, timing and animation packets do not consume a native service authorization', async () => {
   const backend = new RecordingBackend(); const service = new V6AgentService(() => backend);
   const first = await service.handle(init());
@@ -399,6 +419,34 @@ test('SIC retains a witnessed fatal command across a same-level reset and author
   const next = await service.handle({ type: 'resume', sessionId, sequence: 1 });
   assert.ok(next.ticket, next.snapshot.reason ?? 'SIC must authorize the alternative control');
   assert.notEqual(next.ticket.actionRef, first.ticket.actionRef);
+});
+
+test('a refused fatal command cites its earlier loss after a same-level reset', async () => {
+  const family: NativeFamily = {
+    id: 'sic_observed_actor_composition',
+    propose: () => ({ status: 'proposed', kind: 'sic_observed_actor_composition',
+      sicLocalDecision: { strategy: 'test_observed_object_interaction' },
+      actions: [{ action_ref: 'ACTION1', data: {} }], steps: [{}] }),
+    before: () => ({ admitted: true, reason: 'current' }),
+    after: () => ({ matched: false, seal_prefix: true, reason: 'lost' }),
+    record: () => ({ events: [] }), state: () => ({}), restore: () => {},
+  };
+  const service = new V6AgentService(() => new NativeV6Runtime({ families: [family],
+    sourceDigest: 'test-fatal-stop-evidence', maxPointOccurrences: 250 }));
+  const sessionId = 'fatal-stop-evidence', entry = board();
+  const first = await service.handle({ ...init(sessionId), observation: toV6PublicObservation(entry, 0) });
+  assert.ok(first.ticket);
+  const lost = await service.handle({ type: 'advance', sessionId, sequence: 1, ticketId: first.ticket.id, executionMs: 1,
+    observation: toV6PublicObservation({ ...entry, state: 'GAME_OVER' }, 1) });
+  assert.equal(lost.snapshot.reason, sicObservedGameOver);
+  await service.handle({ type: 'reset_level', sessionId, sequence: 1, observation: toV6PublicObservation(entry, 1) });
+  const stopped = await service.handle({ type: 'resume', sessionId, sequence: 1 });
+  assert.equal(stopped.kind, 'stopped');
+  assert.equal(stopped.ticket, null);
+  assert.deepEqual(readResolutionStop({ ...stopped.snapshot, sessionId, sequence: stopped.snapshot.actions }), {
+    description: 'SIC considered Up. This same command had already led to game over in the current position.',
+    lossAction: 1,
+  });
 });
 
 test('a declared walk reconciles the confirmed prefix when its next landing changes', async () => {

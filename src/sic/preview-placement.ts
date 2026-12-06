@@ -9,6 +9,8 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
+import { explainOrderedControlProbe } from './ordered-control-probe.ts';
+import { publicActionLabels } from './public-command-label.ts';
 
 export const previewPlacementId = 'sic_preview_placement';
 export const verifyPreviewPlacementId = 'sic_verify_preview_placement';
@@ -46,7 +48,8 @@ function bounds(scene: Scene, pose: Pose): NativeBox {
     left + (Math.max(...cols) + 1) * q - 1, top + (Math.max(...rows) + 1) * q - 1];
 }
 
-function explainPreviewStep(phase: Strategy, local: State, predicted: Pose | null, stepsLeft: number) {
+function explainPreviewStep(phase: Strategy, local: State, predicted: Pose | null, stepsLeft: number,
+  probe: ReturnType<typeof explainOrderedControlProbe> | null) {
   if (phase === 'switch_to_complementary_piece') return {
     why: 'The current piece fits its part of the frame. The remaining space needs the next assigned outline.',
     expected: 'Check that the fitted piece stays in place as the next piece takes on the selection color.',
@@ -56,8 +59,9 @@ function explainPreviewStep(phase: Strategy, local: State, predicted: Pose | nul
     expected: 'Look for the piece to change to a selection color while keeping the same outline.',
   };
   if (!predicted) return {
-    why: 'The selected outline has no observed response to this input here. The return can reveal a movement or a turn.',
+    why: `${probe ? `${probe.why} ` : ''}SIC is looking for a movement or a turn it can use to fit the selected piece into the frame.`,
     expected: 'Compare the piece’s position and outline before and after the input.',
+    ...(probe ? { alternatives: probe.alternatives } : {}),
   };
   const arrives = poseKey(predicted) === poseKey(local.goal);
   const [left, top] = bounds(local.scene, predicted);
@@ -210,8 +214,9 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
       const commands = inputs.filter(command => /^ACTION[1-5]$/.test(command.action_ref));
       const path = scene.selected && !nextPiece ? previewRoute(scene, local.goal, local.controls, current, commands, remaining)?.path : null;
       const route = path?.[0] ?? null;
-      const probe = scene.selected ? commands.find(command => !local.controls[command.action_ref]
-        && !local.tried.includes(key([poseKey(current), command.action_ref]))) ?? null : null;
+      const measured = (input: string) => !!local.controls[input];
+      const triedHere = (input: string) => local.tried.includes(key([poseKey(current), input]));
+      const probe = scene.selected ? commands.find(({ action_ref }) => !measured(action_ref) && !triedHere(action_ref)) ?? null : null;
       const point = previewPackingPointFor(scene, nextPiece?.piece ?? piece);
       const click: NativeCommand = { action_ref: 'ACTION6', data: point };
       const ref = observation.observation_ref;
@@ -227,6 +232,14 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
       if (!command) return null;
       const phase = selectedRoute ? 'move_preview_into_partition' : nextPiece ? 'switch_to_complementary_piece'
         : command === click ? 'select_piece_for_partition' : 'test_preview_control';
+      const probeExplanation = phase === 'test_preview_control'
+        ? explainOrderedControlProbe(command.action_ref, commands.map(input => input.action_ref), 'with the piece in this position and orientation',
+          measured, triedHere)
+        : null;
+      if (probeExplanation && local.tried.some(attempt => JSON.parse(attempt)[1] === command.action_ref)) {
+        const input = publicActionLabels[command.action_ref];
+        probeExplanation.why = `SIC tried ${input} with the piece in a different position or orientation. ${probeExplanation.why}`;
+      }
       const label = previewPlacementStrategies[phase];
       const parent = 'G_official_completion';
       const goal = { kind: 'complete_visible_partition', scope: ref.split(':revision:', 1)[0]!,
@@ -248,7 +261,7 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
         steps: actions.map((action, index) => ({ action, expected_after: series?.[index]?.pose ?? null,
           ...(binding ? { point_binding: binding } : {}),
           resolutionExplanation: explainPreviewStep(phase, local, series?.[index]?.pose ?? selectedRoute?.pose ?? null,
-            (path?.length ?? 1) - index - 1) })),
+            (path?.length ?? 1) - index - 1, probeExplanation) })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -329,7 +342,9 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
         : effect?.kind === 'transform' ? `The outline ${transformLabels[effect.transform]} while its anchor stayed in place.`
           : poseKey(current) === poseKey(observed) ? 'The selected outline kept its shape and position. This input still has no measured movement or turn here.'
             : 'The selected outline changed. A single movement or turn that accounts for the return remains unresolved.';
-      return { events: [], reviewEvidence };
+      return { events: [], reviewEvidence,
+        ...(strategy === 'test_preview_control' && effect ? { resolutionFinding: { verdict: 'supported', observed: reviewEvidence } } : {}),
+      };
     },
     state: () => ({ state, transfer }),
     restore(value: NativeRecord) {

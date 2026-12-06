@@ -6,6 +6,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { measureGroupResponse, observeVisibleScope, type VisibleScope } from './observed-group-effects.ts';
+import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 
 export const learnScopeEffectsId = 'sic_learn_scope_effects';
 export const learnVisibleGroupEffectsId = 'sic_learn_visible_group_effects';
@@ -14,7 +15,7 @@ type Scene = VisibleScope;
 type Mode = 'test' | 'navigate';
 type Effect = { mode: Mode; ref: string };
 type State = { epoch: number; universe: string; possible: number[]; tried: string[];
-  effects: Record<string, Effect>; refs: string[]; hypothesisRefuted: boolean };
+  effects: Record<string, Effect>; refs: string[]; hypothesisRefuted: boolean; lastAttemptRef?: string };
 type Choice = { box: NativeBox; point: NativePoint; key: string; shape?: string; mode?: Mode; support?: string;
   group: number[]; possibleAfter: number; density: number };
 type Proposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
@@ -87,13 +88,16 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
   const readScene = (rows: NativeRows): Scene | null => fromVisibleGroups
     ? observeVisibleScope(rows) : measureSubsetScene(rows) as Scene | null;
   let memory: State | null = null;
+  let exhausted: ReturnType<typeof exhaustedGroupTests> = null;
   let decide: NativeProgramHandle | undefined;
   return {
     id: family,
+    currentProposalRefusal: observation => exhausted?.observation_ref === observation.observation_ref ? exhausted : null,
     async attachPrograms(registry) {
       if (fromVisibleGroups) decide = await registry.registerProgram(chooseLanding, {}, await landingModule());
     },
     async propose(observation, rows, _inputs, remaining, execution) {
+      exhausted = null;
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       if (fromVisibleGroups && observation.available_action_refs.some(action => /^ACTION[1-5]$/.test(action))) return null;
       const scene = readScene(rows);
@@ -104,7 +108,10 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       };
       if (local.hypothesisRefuted) return null;
       const choice = choose(scene, local);
-      if (!choice) return null;
+      if (!choice) {
+        exhausted = exhaustedGroupTests(observation, local.tried.length, local.possible.length, local.lastAttemptRef);
+        return null;
+      }
       const ref = observation.observation_ref;
       const prior = [...new Set([choice.support, ...local.refs].filter((value): value is string => !!value && value !== ref))];
       const evidence: [string, ...string[]] = [ref, ...prior];
@@ -166,7 +173,7 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
         const tested = new Set(feedback.tested), result = feedback.reachesEverySite ? 'GLOBAL' : 'LOCAL';
         const possible = local.possible.filter(member => tested.has(member) === feedback.reachesEverySite);
         const effects = choice.shape ? { ...local.effects, [choice.shape]: { mode: 'test' as const, ref: after.observation_ref } } : local.effects;
-        memory = { ...local, possible, tried, refs, effects, hypothesisRefuted: !possible.length };
+        memory = { ...local, possible, tried, refs, effects, hypothesisRefuted: !possible.length, lastAttemptRef: after.observation_ref };
         return { events: [{ kind: 'sic_observed_scope_feedback', result, tested: tested.size,
           candidates: possible.length, modelRefuted: !possible.length, observation: after.observation_ref }],
           reviewEvidence: `${tested.size} sites reacted first. The effect ${feedback.reachesEverySite ? 'spread to the whole grid' : 'stayed inside the tested group'}. ${possible.length} candidates remained.` };
@@ -174,7 +181,7 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       const next = readScene(returned);
       const changed = next?.universe_ref === scene.universe_ref && JSON.stringify(next?.focus) !== JSON.stringify(scene.focus);
       const effects = choice.shape && changed ? { ...local.effects, [choice.shape]: { mode: 'navigate' as const, ref: after.observation_ref } } : local.effects;
-      memory = { ...local, tried, effects, refs: changed ? refs : local.refs };
+      memory = { ...local, tried, effects, refs: changed ? refs : local.refs, lastAttemptRef: after.observation_ref };
       return changed ? { events: [{ kind: 'sic_observed_scope_navigation', candidates: local.possible.length, observation: after.observation_ref }],
         reviewEvidence: `The visible group changed. ${local.possible.length} candidates remained.` }
         : { events: [], reviewEvidence: `The group and the scope of its reaction remain unresolved. All ${local.possible.length} candidates are still possible.` };

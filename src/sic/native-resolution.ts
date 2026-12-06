@@ -4,6 +4,7 @@ import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { StrategyObjective } from './native-plan-receipt.ts';
 import { missingControlNeed, missingControlStrategy, type MissingControlWitness } from './missing-control-strategy.ts';
 import { readControlEffectTrigger } from './control-effect-trigger.ts';
+import { groupTestsExhausted } from './group-test-exhaustion.ts';
 import { contactRecoveryStrategies, isContactStrategy, isRecoveryStop, rootedRecoveryStrategy,
   type ContactRecoveryNeed, type ContactStrategy } from './active-recovery.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
@@ -290,6 +291,44 @@ export function readRecoveryRefusal(agent: { sessionId: string | null; sequence:
   return agenda.length ? { reason: refusal.reason, agenda } : null;
 }
 
+export interface ResolutionStopEvidence {
+  readonly description: string;
+  readonly lossAction?: number;
+}
+
+export function readResolutionStop(agent: {
+  sessionId: string | null; level: number; sequence: number; reason: string | null; trace: readonly unknown[];
+}): ResolutionStopEvidence | undefined {
+  if (agent.reason !== 'no_admissible_prefix' || !agent.sessionId) return;
+  const stop = record(agent.trace.at(-1));
+  if (stop?.kind !== 'stop' || stop.reason !== agent.reason) return;
+  const refusal = record(stop.refused_command);
+  const observed = label(refusal?.observation_ref);
+  if (refusal?.sequence !== agent.sequence || !observed?.startsWith(`${agent.sessionId}:epoch:${agent.level}:revision:`)) return;
+  const gate = label(refusal?.gate);
+  if (gate === 'missing_command') return { description: 'The proposed plan contained no next command.' };
+  const command = label(refusal?.command);
+  const input = command && actions[command];
+  if (typeof input !== 'string' || !input) return;
+  const [x, y] = Array.isArray(refusal?.click) && refusal.click.length === 2 ? refusal.click.map(natural) : [];
+  const attempted = command === 'ACTION6'
+    ? x != null && y != null ? `a click at ${boardPixelLocation(x, y)}` : 'a click'
+    : input;
+  const considered = `SIC considered ${attempted}.`;
+  if (gate === 'unavailable_control') return { description: `${considered} The game did not offer that command in the current position.` };
+  if (gate === 'observed_fatal_choice') {
+    const lossAction = natural(refusal.loss_action);
+    return { description: `${considered} This same command had already led to game over in the current position.`,
+      ...(lossAction && lossAction <= agent.sequence ? { lossAction } : {}) };
+  }
+  if (gate === 'addressed_occurrence_changed') return { description: `${considered} Its intended target no longer matched the board.` };
+  if (gate === 'path_premise_changed:actor_or_contact_changed') {
+    return { description: `${considered} The latest board no longer matched the actor or contact required for the move.` };
+  }
+  if (gate?.startsWith('path_premise_changed:')) return { description: `${considered} The latest board failed the checks for that step.` };
+  if (gate === 'src_action_set_not_released') return { description: `${considered} The current decision did not authorize that command.` };
+}
+
 export function readFrontierRefusal(agent: Parameters<typeof readRecoveryRefusal>[0]) {
   if (!agent.sessionId) return [];
   const scope = `${agent.sessionId}:epoch:${agent.level}:revision:${agent.sequence + 1}:frame:`;
@@ -453,10 +492,41 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const whyChanged = label(statedRevision?.explanation);
   const openQuestion = label(statedRevision?.openQuestion);
   const revisionSource = earlier(statedRevision?.observationRef);
-  const revision = revisionSource && whyChanged
+  let revision = revisionSource && whyChanged
     ? { level: revisionSource.level, action: null, observationRef: revisionSource.observationRef,
       explanation: whyChanged, ...(openQuestion ? { openQuestion } : {}) }
     : undefined;
+  const selection = record(proposal.resolutionSelection);
+  const selectedAt = earlier(record(proposal.binding)?.observation_ref);
+  if (!revision && index === 0 && selectedAt && planReceipt?.family && Array.isArray(selection?.visited)
+      && Array.isArray(selection?.groupTests)) {
+    const tried = new Map<string, { attempts: number; candidates: number; latest: boolean }>();
+    for (const entry of selection.groupTests) {
+      const receipt = record(entry), refusal = record(receipt?.refusal);
+      const family = label(receipt?.family), lastAttempt = earlier(refusal?.lastAttemptRef);
+      const attempts = natural(refusal?.attempts), candidates = natural(refusal?.candidates);
+      if (family && family !== planReceipt.family && selection.visited.includes(receipt?.group)
+          && refusal?.reason === groupTestsExhausted && refusal.release_authority === false
+          && refusal.observation_ref === selectedAt.observationRef && lastAttempt?.level === selectedAt.level
+          && lastAttempt.revision <= selectedAt.revision && attempts && candidates) {
+        tried.set(family, { attempts, candidates, latest: lastAttempt.observationRef === selectedAt.observationRef });
+      }
+    }
+    const approaches = [...tried.values()];
+    const latest = approaches.find(approach => approach.latest);
+    if (latest) {
+      const clicks = approaches.reduce((total, approach) => total + approach.attempts, 0);
+      const tests = clicks === 1 ? '1 click' : `${clicks} clicks`;
+      const exhausted = approaches.length > 1
+        ? `${approaches.length} approaches used ${tests} to test the group response. Those approaches had no further test to offer on this board.`
+        : `The preceding approach used ${tests} to test the group response and had no further test to offer on this board.`;
+      revision = { level: selectedAt.level, observationRef: selectedAt.observationRef, action: null,
+        explanation: `${exhausted} SIC moved on to the next available approach.`,
+        openQuestion: latest.candidates === 1 ? 'One candidate remains possible for the group response.'
+          : `${latest.candidates} candidates remain possible for the group response.`,
+      };
+    }
+  }
   const id = label(planReceipt?.id);
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {
@@ -1407,8 +1477,14 @@ export function readNativeResolution(agent: {
   if (situationCard && (family === stagedMarksId || family === verifyCombinedMarksId)) {
     const preview = bounds(card?.focus), target = bounds(card?.target);
     const fixture = bounds(card?.fixture), reference = bounds(card?.reference);
+    const selectedMark = bounds(card?.selectedMark);
     if (preview) subjects.push({ label: 'Placement preview', box: preview });
-    if (target) subjects.push({ label: fixture ? 'Proposed placement' : 'Visible mark source or reference', box: target });
+    if (selectedMark) subjects.push({ label: 'Selected source mark', box: selectedMark });
+    else if (target) subjects.push({ label: fixture ? 'Proposed placement' : 'Visible mark source or reference', box: target });
+    if (Array.isArray(card?.otherMarks)) for (const mark of card.otherMarks) {
+      const box = bounds(mark);
+      if (box) subjects.push({ label: 'Other missing source mark', box });
+    }
     if (fixture) subjects.push({ label: 'Fixed support', box: fixture });
     if (reference) subjects.push({ label: 'Target to reach', box: reference });
     if (Array.isArray(card?.carriers)) for (const carrier of card.carriers) {
