@@ -25,6 +25,18 @@ export function observedCompletionFrame(frames: readonly NativeRows[], bounds: N
   return frameIndex < 0 ? undefined : { frameIndex, bounds };
 }
 
+/** Locate the actual animation frame that shows the measured settled regions. */
+export function observedTrackedRegions(frames: readonly NativeRows[], settled: NativeRows,
+  focus: readonly NativeBoardFocus[]): NativeReturnAnimation | undefined {
+  const regions = focus.map(({ box }) => box);
+  if (!regions.length || regions.some(box => !coversRegion(settled, box))) return undefined;
+  const bounds = encloseReturnRegions(regions[0]!, regions.slice(1));
+  const witness = observedCompletionFrame(frames, bounds, frame => regions.every(([left, top, right, bottom]) =>
+    settled.slice(top, bottom + 1).every((row, y) => row.slice(left, right + 1)
+      .every((value, x) => frame[top + y]?.[left + x] === value))));
+  return witness && { ...witness, comparison: 'tracked_sites', focus };
+}
+
 export function observedPatternArrival(before: NativeRows, frames: readonly NativeRows[],
   { source, destination, mask, ink }: { source: NativeBox; destination: NativeBox; mask: readonly NativePoint[]; ink: number }) {
   const [left, top, right, bottom] = source, [x, y, r, b] = destination;

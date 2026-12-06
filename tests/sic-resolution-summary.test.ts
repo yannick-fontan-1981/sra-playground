@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cropCompletionWitness, measureCompletionBars, observedPatternArrival, observeFinalInputReaction,
-  observeSettledWinningResponse } from '../src/sic/completion-evidence.ts';
+  observeSettledWinningResponse, observedTrackedRegions } from '../src/sic/completion-evidence.ts';
 import { observeDirectionalReturn, type DirectionalReturn } from '../src/sic/directional-return.ts';
 import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
 import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summary.ts';
@@ -42,6 +42,17 @@ test('a winning arrival needs a new pattern at the destination and a change at i
   assert.equal(observedPatternArrival(source, [both], track), undefined);
   assert.equal(observedPatternArrival(both, [arrived], track), undefined);
   assert.deepEqual(observedPatternArrival(source, [both, arrived], track), { frameIndex: 1, bounds: [0, 0, 5, 1] });
+});
+
+test('a comparison needs one returned frame showing all of its measured sites', () => {
+  const settled = [[7, 0, 0], [0, 0, 0], [0, 0, 4]];
+  const first = [[7, 0, 0], [0, 0, 0], [0, 0, 0]];
+  const comparison = [[7, 0, 0], [0, 8, 0], [0, 0, 4]];
+  const focus = [{ label: 'Control', box: [0, 0, 0, 0] }, { label: 'Measured site', box: [2, 2, 2, 2] }] as const;
+  assert.deepEqual(observedTrackedRegions([first, comparison], settled, focus), {
+    frameIndex: 1, bounds: [0, 0, 2, 2], comparison: 'tracked_sites', focus,
+  });
+  assert.equal(observedTrackedRegions([first], settled, focus), undefined);
 });
 
 test('a scoped winning reaction shows the old board and leaves the predicted landing unverified', () => {

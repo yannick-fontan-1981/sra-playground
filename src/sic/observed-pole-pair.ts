@@ -1,6 +1,6 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { coupledPiecesKey, settleCoupledPieces, type CoupledPiece as Piece } from './coupled-piece-settling.ts';
@@ -267,9 +267,13 @@ function coupledPositionChange(before: Piece[], returned: Piece[], goal: NativeP
 
 function describeNetworkReturn(step: Step, first: NativeRows, layout: Layout, result: ReturnType<typeof readNetworkReturn>) {
   if (step.action.action_ref === 'ACTION6') return 'The selected piece is now marked. The occupied cells and orientations are unchanged.';
-  const turn = result.quarter === undefined ? 'The settled arrangement matches the forecast.'
-    : `The returned face orientations identify a quarter-turn ${turnDirection(result.quarter)}.`;
-  return `${turn} ${coupledPositionChange(readPieces(first, layout), result.pieces, layout.goal)}`;
+  const before = readPieces(first, layout);
+  const oldActive = before.find(piece => piece.selected), newActive = result.pieces.find(piece => piece.selected);
+  const delta = oldActive && newActive ? (newActive.direction - oldActive.direction + 4) % 4 : 0;
+  const quarter = result.quarter ?? (delta === 1 ? 1 : delta === 3 ? -1 : undefined);
+  const turn = quarter === undefined ? 'The settled arrangement matches the forecast.'
+    : `The returned face orientations identify a quarter-turn ${turnDirection(quarter)}.`;
+  return `${turn} ${coupledPositionChange(before, result.pieces, layout.goal)}`;
 }
 
 async function proposeCoupledNetwork(
@@ -486,13 +490,24 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
           ...(matched && proposal.follow?.length ? { continuation: { arrangement: actual, steps: proposal.follow } } : {}) };
         if (quarter !== undefined) witness = { ...witness, turns: { ...witness.turns, [action.action_ref]: quarter },
           refs: [...witness.refs.slice(-4), after.observation_ref] };
-        if (quarter === undefined) return { events: [], ...completion };
-        const bounds = encloseReturnRegions(box(layout.grid, proposal.step.focus),
-          [...readPieces(first, layout), ...pieces].map(piece => box(layout.grid, piece.point)));
+        if (!matched) return { events: [], ...completion };
+        const startingPieces = readPieces(first, layout);
+        if (coupledPiecesKey(startingPieces) === actual) return { events: [], ...completion };
+        const { grid, goal } = layout;
+        const subject = proposal.step.focus;
+        const focus: NativeBoardFocus[] = [{ label: 'Piece affected by the command', box: box(grid, subject) },
+          { label: 'Marked destination', box: box(grid, goal) }];
+        const moved = pieces.filter(piece => !samePoint(piece.point, goal)
+          && !startingPieces.some(prior => samePoint(prior.point, piece.point)));
+        for (const [index, piece] of moved.entries()) focus.push({
+          label: moved.length === 1 ? 'Newly occupied cell' : `Newly occupied cell ${index + 1}`, box: box(grid, piece.point),
+        });
+        const bounds = encloseReturnRegions(box(grid, goal),
+          [...startingPieces, ...pieces].map(piece => box(grid, piece.point)));
         const trial = observedCompletionFrame(frames, bounds,
           rows => coupledPiecesKey(readPieces(rows, layout)) === actual);
-        return { events: [], ...completion,
-          ...(trial?.frameIndex != null ? { resolutionAnimation: { frameIndex: trial.frameIndex, bounds } } : {}) };
+        return { events: [], ...completion, reviewEvidence: describeNetworkReturn(proposal.step, first, layout, { matched, quarter, actual, pieces }),
+          ...(trial ? { resolutionAnimation: { ...trial, comparison: 'tracked_sites' as const, focus } } : {}) };
       }
       const changed = confirmPairReturn(proposal, second, witness.turns), previous = proposal.local;
       local = { ...previous, stage: previous.stage === 0 ? 1 : 2, stopped: !changed || previous.stage === 2 };
