@@ -57,6 +57,9 @@ test('a matching new board cannot confirm the previous combination', () => {
   assert.match(review?.reviewEvidence ?? '', /before that combination could be verified/);
   assert.match(review?.reviewEvidence ?? '', /the one frame from the preceding board, the targeted site stays color 3/);
   assert.equal(review?.resolutionCompletion, undefined);
+  assert.deepEqual(review?.resolutionAnimation, { frameIndex: 0, bounds: [0, 0, 4, 0], comparison: 'tracked_sites' });
+  const comparisonMissing = reviewConfigurationTrial(trial, memory, before, after, first, second, [second]);
+  assert.equal(comparisonMissing?.resolutionAnimation, undefined);
 });
 
 test('requires two distinct controls, an available command and a known local value', () => {

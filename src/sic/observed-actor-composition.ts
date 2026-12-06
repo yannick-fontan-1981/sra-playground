@@ -1,6 +1,7 @@
 import { colorName } from './contact-discoveries.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
 import { planHydraulicRelay } from './observed-hydraulic-relay.ts';
@@ -15,7 +16,7 @@ export const observedActorCompositionId = 'sic_observed_actor_composition';
 type Point = readonly [number, number];
 type Cell = string;
 type Actor = { ink: number; cell: Cell; marker: number | null };
-type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number };
+type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; supportAccent?: number };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string; exchanges?: RemoteExchange[] };
@@ -44,6 +45,7 @@ type History = {
   arrangements?:Record<string,string>;
   accessAnchor?: Cell;
   pendingCrossing?: AccessPlan;
+  selectedObjectTrial?: { readonly observation: string; readonly actor: number; readonly test: string; readonly target?: Cell };
   destinationGroups?:Cell[][];
   mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
   circuitTrials?:Record<number,string>;
@@ -76,6 +78,7 @@ type InterruptedApproach = { approach: Approach; ink: number; remaining: number;
 type FailedApproach = { prefix: string[]; interruption: InterruptedApproach };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; access?: AccessPlan;
   alignment?: TransferAlignment;
+  selectionTargets?: readonly Cell[];
   contactContrast?: string; exchangeScope?: string; approach?: Approach; resumedApproach?: InterruptedApproach; alternativeTo?: InterruptedApproach };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
@@ -171,9 +174,20 @@ function motif(pixels: number[], mask: number[], markedFloor?: number) {
   return {ink, floor, marker:accent<0?null:mask[accent]!};
 }
 
+function markedSupport(pixels: number[], mask: number[]) {
+  const outside = pixels.filter((_, index) => !mask.includes(index));
+  if (outside.length < 4) return;
+  const [a, b, c] = outside;
+  const floor = a === b || a === c ? a : b === c ? b : undefined;
+  if (floor === undefined) return;
+  const accents = outside.filter(ink => ink !== floor);
+  return accents.length === 1 ? { floor, accent: accents[0]! } : undefined;
+}
+
 function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
   if (!o.available_action_refs.includes('ACTION6') || o.available_action_refs.length<5) return;
-  const proposals = new Map<string, Shape>();
+  const proposals = new Map<string, Shape>(), markedProposals = new Map<string, Shape>();
+  const backing = backingColor(rows);
   for (const part of o.entities) {
     const [x,y,right,bottom] = part.bbox, pitch = right-x+1;
     if (part.rectangular || pitch<3 || pitch>7 || pitch%2===0 || pitch!==bottom-y+1 || part.area<pitch+1) continue;
@@ -181,25 +195,30 @@ function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
     const mask = pixels.flatMap((ink,i) => ink===part.palette_value?[i]:[]);
     if (mask.length!==part.area || mask.length>=pixels.length-2
       || mask.some(index => !mask.includes(pixels.length-1-index))) continue;
-    const anchor = motif(pixels,mask);
+    const support = markedSupport(pixels,mask);
+    const anchor = motif(pixels,mask,support?.floor);
     if (!anchor || anchor.marker!==null) continue;
-    const phase: Point = [x%pitch,y%pitch], peers: number[] = [];
+    const phase: Point = [x%pitch,y%pitch], peers: { ink: number; floor: number }[] = [];
     let anchors = 0;
     for(let v=phase[1];v+pitch<=rows.length;v+=pitch) for(let u=phase[0];u+pitch<=rows[0]!.length;u+=pitch) {
-      const other = motif(readTile(rows,u,v,pitch),mask);
-      if (!other || other.floor!==anchor.floor) continue;
-      if (other.ink===anchor.ink && other.marker===null) anchors++;
-      if (other.ink!==anchor.ink && other.marker!==null) {
-        const [mx,my] = [other.marker%pitch,Math.floor(other.marker/pitch)], center = (pitch-1)/2;
-        if ((mx===center)!==(my===center)) peers.push(other.ink);
+      const tile = readTile(rows,u,v,pitch);
+      const other = motif(tile,mask);
+      const apparentAnchor = other ?? (support ? motif(tile,mask,markedSupport(tile,mask)?.floor) : null);
+      if (apparentAnchor?.ink === anchor.ink && apparentAnchor.floor === anchor.floor && apparentAnchor.marker === null) anchors++;
+      if (other && other.ink !== anchor.ink && other.marker !== null && markerAxis(other.marker,pitch)) {
+        const compatible = support ? tile[other.marker] === support.accent : other.floor === anchor.floor;
+        if (compatible) peers.push({ ink: other.ink, floor: other.floor });
       }
     }
-    if (anchors!==1 || peers.length!==1) continue;
-    const inks = [anchor.ink,peers[0]!].sort((a,b)=>a-b);
-    const backing = backingColor(rows);
-    proposals.set(JSON.stringify([pitch,phase,mask,inks]),{pitch,phase,mask,inks,floor:anchor.floor,backing});
+    const peer = peers[0];
+    if (anchors!==1 || peers.length!==1 || !peer) continue;
+    const inks = [anchor.ink,peer.ink].sort((a,b)=>a-b);
+    const results = support ? markedProposals : proposals;
+    results.set(JSON.stringify([pitch,phase,mask,inks]),{pitch,phase,mask,inks,floor:peer.floor,backing,
+      ...(support ? { supportAccent: support.accent } : {}) });
   }
-  return proposals.size===1 ? proposals.values().next().value : undefined;
+  const candidates = markedProposals.size ? markedProposals : proposals;
+  return candidates.size===1 ? candidates.values().next().value : undefined;
 }
 
 function compatibleRoles(o:NativeObservation,previous:RoleTransfer) {
@@ -262,7 +281,11 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), pixels=readTile(rows,x,y,pitch);
     const marked=history.plates.includes(cell)||history.supports[cell]||history.platformField?.bindings[encode(cell)]||history.hydraulic?.bindings[encode(cell)];
-    const body=motif(pixels,mask,marked?floor:undefined);
+    let body=motif(pixels,mask,marked?floor:undefined);
+    if (!body && shape.supportAccent !== undefined && inks.includes(pixels[mid]!)) {
+      const support = markedSupport(pixels,mask);
+      if (support?.accent === shape.supportAccent) body = motif(pixels,mask,support.floor);
+    }
     const uniform=pixels.every(value=>value===pixels[0]);
     if(body && inks.includes(body.ink)) actors.push({ink:body.ink,cell,marker:body.marker});
     const edge = pixels.filter((_,i)=>i%pitch===0 || i%pitch===pitch-1 || i<pitch || i>=pitch*(pitch-1));
@@ -871,6 +894,8 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
   const aim = (cell:Cell) => Math.min(40,...openGoals.map(goal=>distance(cell,goal)));
   const offers: Offer[]=[];
   const inputs = o.available_action_refs.filter(x=>x!=='ACTION6');
+  const matchingDestinations = h.shape?.supportAccent !== undefined && o.available_action_refs.includes('ACTION6') && h.roles[scene.active.ink]?.moved
+    && scene.actors.length > 1 && scene.goals.length === scene.actors.length ? scene.goals : undefined;
   for(const actor of scene.actors) {
     if (parked.has(actor.ink)) continue;
     const selection = actor.ink===active.ink?[]:[{action:address(actor.cell,h.shape!),from:active.cell,actor:active.ink,select:actor.ink}];
@@ -960,7 +985,12 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
         }
       }
     }
-    if (selection.length && !h.selections[actor.ink]) add([],'verify_transfer_of_control',bestKnown?.contact?80:155);
+    if (selection.length && !h.selections[actor.ink]) {
+      const selectionTargets = !bestKnown?.moved ? matchingDestinations : undefined;
+      if (selectionTargets) offers.push({ ink: actor.ink, steps: selection, kind: 'verify_transfer_of_control',
+        score: 1020, selectionTargets });
+      else add([],'verify_transfer_of_control',bestKnown?.contact?80:155);
+    }
     if (actor.ink===active.ink) for (const action of inputs) {
       const direction=h.directions.find(d=>isDirectional(d,action));
       const test=JSON.stringify([actor.ink,actor.cell,action,'calibration']);
@@ -1450,7 +1480,12 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
       }
     }
   }
-  const chosen = opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
+  opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
+  const continuation = h.selectedObjectTrial;
+  const retained = continuation?.observation === o.observation_ref && continuation.actor === scene.active.ink
+    ? opportunities.filter(offer => offer.ink === continuation.actor && offer.steps[0]?.select === undefined) : [];
+  const chosen = retained.find(offer => offer.test === continuation?.test)
+    ?? retained.find(offer => offer.target === continuation?.target) ?? opportunities[0];
   if (chosen && !chosen.exchangeScope && contrast && contrast.score >= chosen.score) chosen.contactContrast = contrast.evidence;
   return chosen;
 }
@@ -1820,6 +1855,10 @@ const controlPlanTitles: Readonly<Record<string, string>> = {
 };
 
 function actorSelectionReason(offer: Offer, index: number, actor: string) {
+  if (offer.selectionTargets) {
+    const count = offer.selectionTargets.length;
+    return `The board shows ${count} matching destinations and ${count} similar pieces. The controls already moved one piece. Test whether clicking the ${actor} transfers control before deciding which piece can reach each destination.`;
+  }
   const intended = offer.steps[index]!.select;
   const follow = offer.steps.slice(index + 1).filter(step => step.select === undefined && step.actor === intended);
   const release = follow.find(step => step.clearLinkedObstruction !== undefined);
@@ -2215,12 +2254,28 @@ function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[]
     : 'The winning animation shows all of the marked destinations occupied together in one frame.' } : undefined;
 }
 
+function plannedActorTest(offer: Offer, index: number) {
+  const remainingSteps = offer.steps.length - index - 1;
+  if (offer.kind === 'approach_a_visible_transfer_alignment' && offer.alignment) {
+    const { stance, destination } = offer.alignment;
+    return { question: `Does the planned alignment at ${boardSquare(stance)} show a landing preview at ${boardSquare(destination)}?`,
+      setupCommands: remainingSteps };
+  }
+  if (remainingSteps <= 0 || !offer.target) return undefined;
+  const interaction = offer.steps.at(-1);
+  if (!interaction || !(interaction.contact || offer.approach?.kind === 'contact')) return undefined;
+  const input = observedCommandLabel(interaction.action.action_ref) ?? 'the planned command';
+  return { question: `How does the object at ${boardSquare(offer.target)} respond to ${input} from ${boardSquare(interaction.from)}?`,
+    setupCommands: remainingSteps - 1 };
+}
+
 function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History) {
   const actions=steps.map(step=>step.action), reason=offer.access
     ? offer.access.crossing ? `Cross to the ${offer.access.region} platform`
       : offer.access.committing ? `Build the crossing to the ${offer.access.region} platform` : `Reserve a movable object for the ${offer.access.region} platform`
     : offer.kind === 'calibrate_actor_action' ? 'Learn what this control does to the selected piece'
       : offer.kind === 'bring_actor_to_unoccupied_destination' ? 'Move a piece toward an empty marked destination'
+        : offer.kind === 'verify_transfer_of_control' ? 'Test whether another piece receives control'
         : steps[0]?.exchangeTrial ? 'Check whether the same command reverses the distant exchange'
           : offer.kind === 'test_observed_object_interaction' ? 'Test how a nearby object responds to a command'
             : offer.approach?.kind === 'contact' ? 'Test how the object responds to contact'
@@ -2235,7 +2290,13 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       :objectTest?'execute_contact_with_the_observed_instance_and_measure_its_return':'observe_the_predicted_actor_or_interaction'};
   const needId=sicNeedId(goal);
   const id='actor-composition:'+needId;
-  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map((step,index)=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step,index,h) ?? null})),offer,
+  const explainedSteps = steps.map((step, index) => {
+    const explanation = describeActorStep(o, offer, step, index, h);
+    const plannedTest = plannedActorTest(offer, index);
+    return { ...step, expected_after: step.to ? point(step.to) : null,
+      resolutionExplanation: plannedTest ? { ...explanation, plannedTest } : explanation ?? null };
+  });
+  return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
     question:{reason,hypothesis_refs:evidence},route_refs:evidence,
     compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],
@@ -2476,6 +2537,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(step.select!==undefined){
         if(observed.ink===step.select && before.actors.every(part=>after.actors.some(end=>part.ink===end.ink&&part.cell===end.cell))){
           h.selections[observed.ink]=a.observation_ref;
+          if (h.shape.supportAccent !== undefined && p.offer.kind === 'test_observed_object_interaction' && p.offer.test) {
+            h.selectedObjectTrial = { observation: a.observation_ref, actor: observed.ink, test: p.offer.test, target: p.offer.target };
+          }
         }else h.guarded.push(JSON.stringify([actor.ink,actor.cell,'ACTION6',step.select]));
       }else if(p.offer.kind==='calibrate_actor_action'){
         const axis=markerAxis(observed.marker,h.shape.pitch), prior=markerAxis(actor.marker,h.shape.pitch);

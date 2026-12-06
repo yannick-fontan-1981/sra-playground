@@ -137,6 +137,10 @@ export function createResolutionAudit() {
             : step.proof.caption || step.possibleWinningCondition ? 'reaction' : 'animation';
           row.proof = true;
         }
+        if (step?.proof?.label === 'Observed comparison' && step.proof.action === row.sequence) {
+          row.comparisonFrame = step.proof.afterLabel ?? null;
+          row.proof = true;
+        }
         if (step?.proof?.label === 'Observed animation' && step.proof.action === row.sequence) {
           row.animationFrame = step.proof.afterLabel ?? null;
           row.animationWitness = true;

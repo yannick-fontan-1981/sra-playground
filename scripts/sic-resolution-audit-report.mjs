@@ -142,7 +142,8 @@ function rate(level) {
       : finishingEvidence === 'official' ? 'official' : unverifiedEnding.test(done.result ?? '') ? 'projected' : 'claimed');
   const completion = finishingSupport === null ? null : endingScores[finishingSupport];
   const finalCheck = done ? { action: done.sequence, expected: done.expected, observed: done.result,
-    image: done.completionFrame ?? done.animationFrame ?? null,
+    image: done.completionFrame ?? done.animationFrame ?? done.comparisonFrame ?? null,
+    comparisonOnly: Boolean(done.comparisonFrame && !done.completionFrame && !done.animationFrame),
     returnedFrameCount: done.returnedFrameCount ?? null, onlyNextLevelImage: done.onlyNextLevelImage ?? null } : null;
 
   const objectiveClarity = row => {
@@ -223,6 +224,21 @@ const summary = {
   counts: Object.fromEntries(Object.keys(issues).map(kind => [kind, rounds.reduce((sum, game) => sum + (game.flaws[kind]?.count ?? 0), 0)])),
 };
 const reviewedLevels = rounds.flatMap(game => game.levelResults);
+const stoppedLevels = rounds.flatMap(game => game.levelResults.flatMap(level => {
+  if (!level.summary?.stop || level.won) return [];
+  const returnAtStop = level.summary.stoppedAt;
+  return [{
+    game: game.code, level: level.level, actions: level.actions, reason: level.summary.stop,
+    action: returnAtStop?.action ?? null, result: returnAtStop?.result ?? null,
+    plannedTest: returnAtStop?.plannedTest ?? null,
+  }];
+}));
+summary.stoppedLevels = {
+  total: stoppedLevels.length,
+  withLastReturn: stoppedLevels.filter(level => level.action !== null && level.result).length,
+  withPendingTest: stoppedLevels.filter(level => level.plannedTest).length,
+  levels: stoppedLevels,
+};
 summary.finishingEvidence = {
   board: reviewedLevels.filter(level => level.finishingEvidence === 'board').length,
   described: reviewedLevels.filter(level => level.finishingEvidence === 'described').length,
@@ -235,6 +251,7 @@ summary.finishingSupport = Object.fromEntries(Object.keys(endingLabels).map(kind
 ]));
 const winsWithoutImage = reviewedLevels.filter(level => level.finalCheck
   && !['animation', 'reaction', 'submission'].includes(level.finishingSupport));
+summary.finishingComparisons = reviewedLevels.filter(level => level.finalCheck?.comparisonOnly).length;
 summary.finishesWithoutImage = {
   total: winsWithoutImage.length,
   nextLevelImageOnly: winsWithoutImage.filter(level => level.finalCheck.onlyNextLevelImage === true).length,
@@ -274,6 +291,7 @@ const md = [
   '',
   'La note de fin vaut 5 pour l’effet attendu visible, 3 pour une réaction partielle ou l’état observé à la dernière commande, 1 pour une prévision explicite encore à vérifier et 0 pour un verdict ou une affirmation sans preuve associée. Une image de l’effet attendu ne suffit pas à établir une règle de victoire universelle.',
   'Les observations de fin, les images associées et les prévisions sont listées dans [preuves-de-fin.csv](preuves-de-fin.csv).',
+  'Les images de comparaison montrent l’état des sites suivis. La note de fin continue de refléter l’effet prévu qui a pu être vérifié.',
   'La note de justification distingue le titre répété, un motif à relire, un lien explicite et un lien également rattaché à un retour antérieur. Les signalements orientent la lecture humaine des exemples.',
   '',
   'Sur ' + summary.projectedActions + ' actions projetées : ' + summary.publicPlans + ' plans retenus, ' + summary.statedReasons
@@ -281,7 +299,7 @@ const md = [
   '',
   'Les notes sur 5 appliquent la même grille aux décisions et aux phases visibles. Un score vide signifie que le critère est non applicable ou sans données. Un jeu arrêté peut avoir un bon résumé du parcours effectivement joué.',
   '',
-  'Les fins reçoivent 5 pour une image associée à une mesure, 2,5 pour un effet décrit sans cette image et 0 quand le résumé établit seulement la progression officielle. Une prévision écrite avant le geste reste comptée parmi les fins au verdict officiel si aucun retour ne la confirme.',
+  'Le rapport indique le dernier retour disponible et l’expérience encore ouverte pour chaque arrêt documenté.',
   '',
   '## Définition des critères',
   '',
@@ -296,6 +314,16 @@ for (const game of rounds) {
     game.reached + '/' + game.listed + ' niveaux visités, ' + game.won + ' gagnés, ' + game.actions + ' actions.'
       + (game.terminal ? ' Fin du rejeu — ' + line(game.terminal) + '.' : ''), '',
     scoreNames.map(key => criteria[key] + ' ' + (game.notes[key] === null ? '—' : game.notes[key] + '/5')).join(' · '), '');
+  for (const stop of stoppedLevels.filter(level => level.game === game.code)) {
+    md.push('#### Arrêt au niveau ' + stop.level, '', stop.reason);
+    if (stop.action !== null && stop.result) md.push('', 'Action ' + stop.action + '. ' + line(stop.result));
+    if (stop.plannedTest) {
+      md.push('', 'Expérience ouverte — ' + line(stop.plannedTest.question));
+      const setup = stop.plannedTest.setupCommands;
+      if (setup > 0) md.push('Le dernier plan prévoyait encore ' + setup + ' commande' + (setup === 1 ? '' : 's') + ' de préparation.');
+    }
+    md.push('');
+  }
   for (const [kind, item] of Object.entries(game.flaws).sort((a, b) => b[1].count - a[1].count)) {
     md.push('- ' + issues[kind] + ' (' + item.count + ').');
     for (const sample of item.samples.slice(0, 2)) {

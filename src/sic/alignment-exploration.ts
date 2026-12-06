@@ -61,6 +61,20 @@ type CargoMove = { readonly actor: 0 | 1; readonly from: number; readonly to: nu
 export type CargoState = { readonly actors: readonly [number, number]; readonly crates: readonly number[]; readonly supports: readonly number[];
   readonly active: 0 | 1; readonly first?: CargoMove; readonly cost: number };
 
+function landingPreview(board: Board, from: number, to: number, actor: Actor, other: Actor): boolean {
+  const subject = board.pixels[from], landing = board.pixels[to];
+  if (!subject || !landing) return false;
+  const mask = subject.map(pixel => pixel === actor.color || pixel === actor.highlight);
+  const ink = landing[mask.indexOf(true)];
+  if (ink === undefined || [actor.color, other.color, actor.highlight].includes(ink)) return false;
+  return mask.filter(Boolean).length >= actor.ink && mask.some(value => !value)
+    && mask.every((on, i) => (landing[i] === ink) === on);
+}
+
+function centerLabel([left, top, right, bottom]: NativeBox): string {
+  return `row ${Math.floor((top + bottom) / 2) + 1}, column ${Math.floor((left + right) / 2) + 1}`;
+}
+
 export function routes(board: Board, start: number, canEnter: (from: number, to: number, dir: Direction) => boolean): Reach {
   const paths: Reach = new Map([[start, []]]), queue = [start];
   for (const from of queue) for (const dir of board.directions) {
@@ -249,8 +263,15 @@ export function planAlignment(scene: ExplorationScene, rows: NativeRows, palette
     if (!dry.has(landing) || evidence.probes?.includes(`${side}:${at}:${landing}`)) return [];
     const placements = bridgePath(board, actors, landing, dry, wet, crates.length);
     if (!placements || placements.includes(at)) return [];
-    return [{ at, shift, landing, side, gap, placements, rank: side === 'bottom' && gap > 0 ? 0 : 1 }];
-  })).sort((a, b) => a.rank - b.rank || Number(!!a.shift) - Number(!!b.shift)
+    const other = inletDirections.find(candidate => candidate.side !== side);
+    const span = board.distance(at, landing);
+    const projected = other ? board.move(at, other.dir, span) : -1;
+    const outlet = goals.includes(projected) ? projected : undefined;
+    const preview = outlet !== undefined && landing === activeIndex
+      && landingPreview(board, landing, outlet, [pusher, puller][active]!, [pusher, puller][1 - active]!);
+    return [{ at, shift, landing, side, gap, placements, span, outlet, preview,
+      rank: side === 'bottom' && gap > 0 ? 0 : 1 }];
+  })).sort((a, b) => Number(b.preview) - Number(a.preview) || a.rank - b.rank || Number(!!a.shift) - Number(!!b.shift)
     || a.placements.length - b.placements.length || a.gap - b.gap);
   const down = board.move(markAt, contactDirections[1]), right = board.move(markAt, contactDirections[3]);
   const rightPath = bridgePath(board, actors, right, dry, wet, Infinity);
@@ -260,10 +281,14 @@ export function planAlignment(scene: ExplorationScene, rows: NativeRows, palette
       ? `The cell on the right needs ${rightPath.length} footholds. Only ${crates.length} movable objects are available to build them.` : '',
   ].filter(Boolean).join(' ');
   for (const goal of approaches) {
-    const { side, landing, placements, at, shift } = goal;
-    const reason = side === 'bottom'
+    const { side, landing, placements, at, shift, span, outlet, preview } = goal;
+    const access = side === 'bottom'
       ? `Choose the bottom opening.${shift && directLimits ? ` ${directLimits}` : ''} This aligns the sprite with the isolated foothold. ${placements.length ? `The path needs ${placements.length} more foothold${placements.length === 1 ? '' : 's'}.` : 'The foothold is now reachable.'}`
       : 'Choose the right opening. There is a route to the foothold on that side.';
+    const reach = outlet === undefined ? ''
+      : ` The foothold lies ${span} ${span === 1 ? 'cell' : 'cells'} from the sprite. The same distance along the other axis would reach the marked destination at ${centerLabel(board.boxes[outlet]!)}.`;
+    const reason = preview ? `The actor is on the foothold and a matching landing outline is visible at ${centerLabel(board.boxes[outlet!]!)}.`
+      : `${access}${reach}`;
     const { build, select } = choose(side, `Test alignment from the ${side}`, reason);
     if (shift) {
       if (active !== 0) {
@@ -286,10 +311,13 @@ export function planAlignment(scene: ExplorationScene, rows: NativeRows, palette
         }
         continue;
       }
-      if (path.length >= limit) return build(`walk:${landing}`, 'approach', 'test_crossing', 'Approach the alignment foothold.', landing, path.slice(0, limit));
+      if (path.length) return build(`walk:${landing}`, 'approach', 'test_crossing',
+        'Reach the foothold and check for a landing outline before testing the transfer.', landing, path.slice(0, limit));
       return build(`probe:${side}:${at}:${landing}`, 'probe', 'test_mark',
-        'Use Space from the aligned foothold. Compare the next board for a move, an opened route, or no effect.', landing,
-        [...path, { action: 'ACTION5', position: board.boxes[landing]! }]);
+        preview ? 'Test Space and check whether the actor reaches that visible landing.'
+          : 'Test Space from the aligned foothold. Compare the next board for a move, an opened route, or no effect.', landing,
+        [{ action: 'ACTION5', position: board.boxes[landing]! }],
+        preview ? { alignment: { phase: 'probe', side, preview: board.boxes[outlet!]! } } : undefined);
     }
     const move = firstCargoMove(board, { actors, active, crates, supports: [], cost: 0 }, dry, placements, markAt, refused);
     if (!move) continue;
