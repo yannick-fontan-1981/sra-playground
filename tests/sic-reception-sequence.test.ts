@@ -27,7 +27,7 @@ test('a receipt persists on departure and is cleared when the original display r
     supports: [first, second], walls: [], blocked: [], failures: [], exhausted: [], receipts: [],
     tick: 0, waits: 0, target: first, evidence: [],
   };
-  const hold = { input: 'ACTION3', to: first, support: first, hold: true };
+  const hold = { input: 'ACTION3', to: first, support: first, hold: true } as const;
   const distorted = [...initialBadge];
   distorted[0] = 0;
   assert.equal(recordReceptionSequence(state, hold, frame(first, distorted), 'flash', 'flash').next.receipts.length, 0);
@@ -35,7 +35,7 @@ test('a receipt persists on departure and is cleared when the original display r
   const observed = recordReceptionSequence(state, hold, frame(first, capturedBadge), 'captured', 'capture').next;
   assert.deepEqual(observed.receipts.map(receipt => [receipt.badge, receipt.confirmed]), [[0, false]]);
   const route = chooseReceptionSequence(observed, remembered, ['ACTION3', 'ACTION4'], 10);
-  assert.deepEqual(route, { input: 'ACTION4', to: start, support: second, hold: false });
+  assert.deepEqual(route, { input: 'ACTION4', to: start, support: second, hold: false, distance: 2 });
   assert.ok(route);
 
   const confirmed = recordReceptionSequence(observed, route, frame(start, capturedBadge), 'departed', 'departure').next;
