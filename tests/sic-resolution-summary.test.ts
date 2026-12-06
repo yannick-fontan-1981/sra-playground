@@ -344,6 +344,18 @@ test('key decisions retain findings, animations and a revision based on an earli
   assert.equal(level?.timeline.length, 16);
 });
 
+test('key decisions include the observed passage change in a long placement plan', () => {
+  const history = new ResolutionHistory(), sessionId = 'trial';
+  for (let action = 1; action <= 16; action++) {
+    history.observe({ sessionId, level: 1, sequence: action, command: 4, completed: action === 16 });
+    const reason = action === 13 ? 'linked_passage_changed_under_complete_coverage' : 'walk_confirmed';
+    history.capture(receipt(action, 1, reason, true), authorized(action - 1, 'place', 0));
+  }
+  const [level] = history.within(sessionId);
+  assert.ok(level?.phases.some(phase => phase.action === 13));
+  assert.equal(level?.timeline.length, 16);
+});
+
 test('the action number identifies a native return after a recovery has advanced the observation revision', () => {
   const result = readNativeResolution({ sessionId: 'trial', sequence: 5, level: 2, lastDecision: 'fixture',
     proposal: null, phase: 'acquired', trace: [

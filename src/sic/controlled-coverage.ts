@@ -50,6 +50,7 @@ export type Coverage = {
   pullCandidate?: TransportSide;
   peerPush?: Partial<Record<TransportSide, string>>;
   refusedPeerPush?: Partial<Record<TransportSide, string>>;
+  jointMotion?: Partial<Record<TransportSide, { reach: number; evidence: string }>>;
   opening?: string;
   plan?: TransportStep[];
 };
@@ -314,6 +315,12 @@ export function coverageGateChanged(c: Coverage, rows: NativeRows, state: Transp
   const tile = tiles(c.grid, rows)[c.gate];
   return tile?.some((ink, index) => ink !== c.closed[index] && !c.inks.includes(ink));
 }
+
+export function coverageOpeningObserved(c: Coverage, before: TransportState, after: TransportState,
+  b: NativeRows, a: NativeRows): boolean {
+  return !maintained(c, before) && maintained(c, after)
+    && coverageGateChanged(c, b, before) === false && coverageGateChanged(c, a, after) === true;
+}
 export function observeCoverage(
   c: Coverage,
   b: NativeRows,
@@ -341,6 +348,14 @@ export function observeCoverage(
     c.tried[poseId(before) + '/' + op] = true;
     const dx = (end % cols) - (start % cols),
       dy = Math.floor(end / cols) - Math.floor(start / cols);
+    const peerStart = before.subjects[peer], peerEnd = after.subjects[peer];
+    if (side === after.active && Math.abs(dx) + Math.abs(dy) === 1 && end !== peerStart
+      && peerEnd !== peerStart && peerEnd === neighbor(c.grid, peerStart, dx, dy)) {
+      const reach = Math.max(Math.abs(start % cols - peerStart % cols),
+        Math.abs(Math.floor(start / cols) - Math.floor(peerStart / cols)));
+      const witnessed = c.jointMotion ??= {};
+      if ((witnessed[side]?.reach ?? 0) < reach) witnessed[side] = { reach, evidence: ref };
+    }
     const motor = c.motors[op],
       touch =
         motor &&
@@ -389,11 +404,7 @@ export function observeCoverage(
       }
     }
   }
-  if (
-    maintained(c, after) &&
-    !maintained(c, before) &&
-    coverageGateChanged(c, a, after)
-  ) {
+  if (coverageOpeningObserved(c, before, after, b, a)) {
     c.opening = ref;
   }
   if (f) {

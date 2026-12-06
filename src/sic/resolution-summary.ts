@@ -133,6 +133,9 @@ const checkDescriptions: Readonly<Record<string, string>> = {
   verify_joint_positions_and_held_passages: 'Both piece positions and the held passages matched the forecast.',
 };
 const milestonePriorities: Readonly<Record<string, number>> = {
+  linked_passage_changed_under_complete_coverage: 104,
+  passage_opened: 102,
+  passage_closed: 102,
   aligned_actor_reached_goal: 99,
   crate_formed_crossing_foothold: 98,
   target_displaced_by_contact: 91,
