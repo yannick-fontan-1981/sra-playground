@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { contactStanceCost } from '../src/sic/coverage-contact-stance.ts';
 import {
+  coverageGateChanged,
   registerCoverage,
   readCoverage,
   observeCoverage,
@@ -67,6 +68,18 @@ test('independent motion establishes a subject-specific range that can be reused
   assert.equal(proposal?.purpose, 'measure_direction_for_coverage');
   assert.ok(proposal.evidence.includes('move'));
   assert.equal(proposal?.command, 'ACTION2');
+});
+
+test('a visibly changed passage and an obscured passage give different evidence', () => {
+  const before = scene(0), selected = scene(1);
+  const field = registerCoverage(before, selected, [3, 9, 5, 11], [9, 9, 11, 11], 'select')!;
+  const state = readCoverage(field, selected)!;
+  assert.equal(coverageGateChanged(field, selected, state), false);
+
+  for (let y = 9; y < 12; y++) selected[y]!.fill(1, 21, 24);
+  assert.equal(coverageGateChanged(field, selected, state), true);
+  assert.equal(coverageGateChanged(field, selected, { ...state, pieces: [state.pieces[0]!, field.gate] }), undefined);
+  assert.equal(coverageGateChanged(field, selected, { ...state, subjects: [field.gate, state.subjects[1]] }), undefined);
 });
 test('contact and traction remain distinct alternatives to a range model', () => {
   const sample = (x: number, y: number, moved: boolean): PieceRelation => ({

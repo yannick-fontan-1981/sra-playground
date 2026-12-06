@@ -308,6 +308,12 @@ export function readCoverage(
 }
 export const maintained = (c: Coverage, s: TransportState) =>
   c.controls.every((n) => s.pieces.includes(n));
+
+export function coverageGateChanged(c: Coverage, rows: NativeRows, state: TransportState): boolean | undefined {
+  if (state.subjects.includes(c.gate) || state.pieces.includes(c.gate)) return;
+  const tile = tiles(c.grid, rows)[c.gate];
+  return tile?.some((ink, index) => ink !== c.closed[index] && !c.inks.includes(ink));
+}
 export function observeCoverage(
   c: Coverage,
   b: NativeRows,
@@ -386,11 +392,9 @@ export function observeCoverage(
   if (
     maintained(c, after) &&
     !maintained(c, before) &&
-    !after.subjects.includes(c.gate)
+    coverageGateChanged(c, a, after)
   ) {
-    const t = tiles(c.grid, a)[c.gate]!;
-    if (t.some((v, j) => v !== c.closed[j] && !c.inks.includes(v)))
-      c.opening = ref;
+    c.opening = ref;
   }
   if (f) {
     if (f.purpose === 'measure_direction_for_coverage')
