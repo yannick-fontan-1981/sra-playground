@@ -6,6 +6,7 @@ import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
+import { colorName } from './contact-discoveries.ts';
 import { actionFootprint, binaryChanges, binaryEffectClass, followsBinaryEffect, readBinaryField, solveBinaryField,
   type BinaryField, type FieldChange } from './binary-field-effects.ts';
 
@@ -33,6 +34,19 @@ const pointOrder = (a: NativePoint, b: NativePoint) => a[0] - b[0] || a[1] - b[1
 const cellBox = ([x, y]: NativePoint, [w, h]: NativePoint): NativeBox => [x, y, x + w - 1, y + h - 1];
 const equalPoint = (a: NativePoint, b: NativePoint) => pointOrder(a, b) === 0;
 const inside = ([l, t, r, b]: NativeBox, x: number, y: number) => l <= x && x <= r && t <= y && y <= b;
+const boardCell = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+const list = new Intl.ListFormat('en', { type: 'conjunction' });
+
+function fieldChanges(changes: readonly FieldChange[], palette: readonly string[]) {
+  const first = changes.slice(0, 3).map(({ box: [x, y], from, to }) => {
+    const source = colorName(from, palette), destination = colorName(to, palette);
+    const colors = source === destination ? `from ${source} (color ${from}) to ${destination} (color ${to})`
+      : `from ${source} to ${destination}`;
+    return `${boardCell([x, y])} ${colors}`;
+  });
+  if (changes.length > 3) first.push(`${changes.length - 3} more cells`);
+  return list.format(first);
+}
 function uniformValue(rows: NativeRows, [l, t, r, b]: NativeBox): number | null {
   const value = rows[t]?.[l];
   return value !== undefined && rows.slice(t, b + 1).every(row => row.slice(l, r + 1).every(sample => sample === value)) ? value : null;
@@ -215,21 +229,26 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       if (!pointBinding) return null;
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const explain = (target: Cell) => {
+        const [left, top] = target.box;
+        const region = boardCell([left, top]);
+        const palette = observation.palette ?? [];
         if (target.binary) {
-          const count = target.binary.changes.length;
           return { evidence, why: target.expected === null
-            ? 'The marks identify a candidate control. Its effect is still needed to plan a repair of the field.'
-            : 'The full repair uses this control because its measured footprint contributes to the required changes.',
-          expected: `Check whether the ${count} predicted cell${count === 1 ? '' : 's'} change while the rest of the field stays unchanged.` };
+            ? `The marking at ${region} suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.`
+            : `The repair uses the measured effect of the control at ${region} to make the field match the examples.`,
+          expected: `Check for predicted color changes at ${fieldChanges(target.binary.changes, palette)}. The rest of the field should stay as it was.` };
         }
         const count = target.sourcePoints.length;
-        const mismatch = count === 1 ? 'A visible example gives a constraint that this cell violates.'
-          : `${count} example positions constrain this cell, whose current value disagrees with those constraints.`;
+        const locations = list.format(target.sourcePoints.slice(0, 3).map(boardCell));
+        const sources = count > 3 ? `${locations} and ${count - 3} more` : locations;
+        const mismatch = count === 1 ? `The example at ${sources} disagrees with the cell at ${region}.`
+          : count > 1 ? `The cell at ${region} disagrees with the constraints from example positions at ${sources}.`
+            : `The cell at ${region} disagrees with the pattern of the field.`;
         return { evidence, why: mismatch + (target.expected === null ? ' SIC still needs to measure the effect of the click.'
           : target.intermediate ? ' A measured rewrite gives an intermediate value on the way to a match.'
             : ' The measured rewrite leads to a value allowed by the examples.'),
           expected: target.expected === null ? 'Measure the new cell value and check whether the other cells stay in place.'
-            : 'The selected cell should take the next measured value while the other cells stay unchanged.' };
+            : `The cell at ${region} should become ${colorName(target.expected, palette)} while the other cells stay unchanged.` };
       };
       const steps = [{ action, point_binding: pointBinding, expected_after: cell.expected, resolutionExplanation: explain(cell) }];
       const referencesFor = (cell: Cell) => cell.sourcePoints.flatMap(point => {
@@ -326,14 +345,22 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
           else grouped.confirmed = [...new Set([...(grouped.confirmed ?? []), effect])];
         }
         state = { ...local, grouped, count: local.count + 1, evidence: [...local.evidence.slice(-4), after.observation_ref] };
-        return { events: [] };
+        const predicted = fieldChanges(cell.binary.changes, before.palette ?? []);
+        return { events: [], reviewEvidence: matched ? `The predicted color changes appeared at ${predicted}. The rest of the field stayed the same.`
+          : `The return differed from the predicted color changes at ${predicted} or changed another part of the field. SIC stopped this repair plan.` };
       }
       const value = uniformValue(second, cell.box);
-      const localRewrite = value !== null && value !== cell.actual && fieldUnchangedOutside(field, cell.box, first, second);
+      const outsideStayed = fieldUnchangedOutside(field, cell.box, first, second);
+      const localRewrite = value !== null && value !== cell.actual && outsideStayed;
       state = { ...local, count: local.count + 1, evidence: [...local.evidence.slice(-4), after.observation_ref],
         rejected: localRewrite ? local.rejected : [...local.rejected, cell.address + ',' + cell.actual],
         effects: localRewrite ? [...local.effects, { address: cell.address, from: cell.actual, to: value }] : local.effects };
-      return { events: [] };
+      const palette = before.palette ?? [];
+      const [x, y] = cell.box;
+      const observed = value === null ? `The cell at ${boardCell([x, y])} returned without a uniform color.`
+        : value === cell.actual ? `The cell at ${boardCell([x, y])} stayed ${colorName(value, palette)}.`
+          : `The cell at ${boardCell([x, y])} changed from ${colorName(cell.actual, palette)} to ${colorName(value, palette)}.`;
+      return { events: [], reviewEvidence: `${observed} ${outsideStayed ? 'The rest of the field stayed the same.' : 'Other parts of the field also changed.'}` };
     },
     state: () => ({ state, transfer }),
     restore(value: NativeRecord) {

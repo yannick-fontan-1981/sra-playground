@@ -157,25 +157,48 @@ function exposureStepSummary(board: ExposureBoard, before: ExposureState, after:
   return { filled: afterMatches.length, previous: beforeMatches.length, newMatches, moved, recolored };
 }
 
-function explainExposureStep(board: ExposureBoard, before: ExposureState, after: ExposureState, operation: number, evidence: string[]) {
-  const { filled, previous, newMatches, moved, recolored } = exposureStepSummary(board, before, after);
+function exposureRouteDetails(board: ExposureBoard, initial: ExposureState, route: readonly number[],
+  project: ReturnType<typeof exposureRules>['project']) {
+  let before = initial;
+  return route.map(operation => {
+    const after = project(before, operation);
+    const step = { before, after, operation, summary: exposureStepSummary(board, before, after) };
+    before = after;
+    return step;
+  });
+}
+
+function explainExposureStep(board: ExposureBoard, route: ReturnType<typeof exposureRouteDetails>, index: number, evidence: string[]) {
+  const { before, after, operation, summary: { filled, previous, newMatches, moved, recolored } } = route[index]!;
+  const square = (cell: number) => squareName(exposurePoint(cell, board.width));
   const movingCursor = after.actor !== before.actor;
   const heading = bearings[after.facing];
-  const destination = squareName(exposurePoint(after.actor, board.width));
+  const destination = square(after.actor);
   const action = operation >= 5 ? `Turn the beam ${heading}` : operation === 4 ? 'Keep the beam pointed in its current direction'
     : `Move the cursor toward ${destination}`;
   const purpose = filled === board.goals.length ? 'Complete the remaining receiver matches'
     : filled < previous ? 'Temporarily free a receiver to continue the route' : action;
   const firstMatch = newMatches[0];
-  const why = filled > previous && firstMatch ? `${action} to make ${newMatches.length === 1 ? 'a new match' : `${newMatches.length} new matches`}. The model expects the receiver at ${squareName(exposurePoint(firstMatch.cell, board.width))} to hold the required color.`
+  const laterIndex = route.findIndex(({ summary }, i) => i > index && (summary.newMatches.length || summary.moved.length || summary.recolored.length));
+  const later = route[laterIndex]?.summary;
+  const delay = laterIndex - index;
+  const effect = later?.newMatches[0] ? `a match at the receiver at ${square(later.newMatches[0].cell)}`
+    : later?.moved[0] ? `a piece reaching ${square(later.moved[0].cell)}`
+      : later?.recolored[0] ? `a piece changing color at ${square(later.recolored[0].cell)}` : undefined;
+  const preparation = effect ? `${action} as part of the approach. ${delay === 1 ? 'On the next command' : `In ${delay} more commands`}, the model projects ${effect}.`
+    : `${action} while preserving the current piece arrangement.`;
+  const why = filled > previous && firstMatch ? `${action} to make ${newMatches.length === 1 ? 'a new match' : `${newMatches.length} new matches`}. The model expects the receiver at ${square(firstMatch.cell)} to hold the required color.`
     : filled < previous ? 'The route temporarily releases a filled receiver. It uses the changed arrangement to work on the others before restoring all required matches.'
-    : moved.length ? `${action} because the measured interaction can reposition a piece for the next part of the route.`
-      : recolored.length ? `${action} because the measured beam changes which pieces have the colors needed by their receivers.`
-        : `${action} to prepare the position or aim needed for a later placement.`;
+    : moved.length ? `${action} to bring a piece to ${square(moved[0]!.cell)} along the planned route.`
+      : recolored.length ? `${action} to change a piece’s color at ${square(recolored[0]!.cell)} along the planned route.`
+        : preparation;
   const cursor = movingCursor ? `The cursor should reach ${destination}.` : 'The cursor should stay in place.';
-  const movement = moved.length ? ` Look for pieces in ${moved.length} new ${moved.length === 1 ? 'square' : 'squares'}.` : '';
-  const colors = recolored.length ? ` Look for changed colors in ${recolored.length} occupied ${recolored.length === 1 ? 'square' : 'squares'}.` : '';
-  return { purpose, why, expected: `${cursor}${movement}${colors} The model expects ${filled} of the ${board.goals.length} receivers to match.`, evidence };
+  const facing = before.facing !== after.facing ? ` The beam should point ${heading}.` : '';
+  const movement = moved.length === 1 ? ` Look for a piece at ${square(moved[0]!.cell)}.`
+    : moved.length ? ` Look for pieces in ${moved.length} new squares.` : '';
+  const colors = recolored.length === 1 ? ` Look for a color change at ${square(recolored[0]!.cell)}.`
+    : recolored.length ? ` Look for changed colors in ${recolored.length} occupied squares.` : '';
+  return { purpose, why, expected: `${cursor}${facing}${movement}${colors} The model expects ${filled} of the ${board.goals.length} receivers to match.`, evidence };
 }
 
 function describeExposureReturn(board: ExposureBoard, before: ExposureState, after: ExposureState) {
@@ -359,8 +382,10 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
     const actions: NativeCommand[] = [], steps: NativeRecord[] = [], forecasts: ExposureState[] = [];
     const inactiveInk = new Set(scene.dial.filter(d => exposureBearing(d.vector) !== current.facing)
       .map(d => rows[d.point[1]]?.[d.point[0]]));
-    let prior = current;
-    for (const operation of route.slice(0, fitted ? Math.min(remaining, maximumCommittedActions) : 1)) {
+    const unavailable = route.findIndex(operation => !commands.has(operation));
+    const routeDetails = exposureRouteDetails(board, current, unavailable < 0 ? route : route.slice(0, unavailable), rules.project);
+    for (const [index, { operation, before: prior, after: forecast }] of
+      routeDetails.slice(0, fitted ? Math.min(remaining, maximumCommittedActions) : 1).entries()) {
       const command = commands.get(operation);
       if (!command) break;
       let binding;
@@ -375,12 +400,10 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
           binding = await ObservedInputDomain.projectLocusWitness(binding, memory.dialInk);
         }
       }
-      const forecast = rules.project(prior, operation);
       actions.push(command);
       steps.push({ action: command, expected_after: forecast, ...(binding ? { point_binding: binding } : {}),
-        resolutionExplanation: explainExposureStep(board, prior, forecast, operation, evidence) });
+        resolutionExplanation: explainExposureStep(board, routeDetails, index, evidence) });
       forecasts.push(forecast);
-      prior = forecast;
     }
     const parent = 'G_official_completion';
     const goal = { kind: 'satisfy_receivers_through_coupled_motion_and_exposure', scope: ref.split(':revision:', 1)[0]!,

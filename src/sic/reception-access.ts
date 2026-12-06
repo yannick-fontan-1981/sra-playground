@@ -125,13 +125,18 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
     const id = family + ':' + need.id, pitch = local.layout.pitch;
     const action = { action_ref: step.input, data: {} }, actions = [action];
-    const served = local.receipts.filter(receipt => receipt.confirmed).length;
+    const remainingRequests = local.badges.length - local.receipts.length;
+    const requests = `${remainingRequests} ${remainingRequests === 1 ? 'request still lacks' : 'requests still lack'} a recorded badge change.`;
+    const activeSupport = `the active support at ${where(step.support)}`;
+    const waitingOnRoute = equal(local.at, step.to);
+    const retainedReturn = local.receipts.length ? ' The earlier badge changes should stay visible.' : '';
     const explanation = step.hold ? {
-      why: `The carrier is at the active support at ${where(step.support)}. This direction keeps it there while another request can arrive.`,
-      expected: 'The carrier should stay on the support. Look for the next request badge to change.',
+      why: `${requests} The controlled piece is already on ${activeSupport}. This input should keep it there so SIC can check for a badge change.`,
+      expected: `The piece should stay at ${where(step.to)}. Look for a badge to change while it occupies the support.${retainedReturn}`,
     } : {
-      why: `This route reaches the active support at ${where(step.support)}. ${served} of ${local.badges.length} requests already have a confirmed return.`,
-      expected: `The carrier should reach ${where(step.to)} and retain the observed badge changes.`,
+      why: `${requests} The shortest route SIC found to ${activeSupport}, which has no recorded receipt, takes ${step.distance === 1 ? 'one command' : `${step.distance} commands`}. ${waitingOnRoute
+        ? 'Its first command keeps the piece in place for this turn.' : 'Reaching that support lets SIC test which badge changes there.'}`,
+      expected: `The controlled piece should ${waitingOnRoute ? 'stay at' : 'reach'} ${where(step.to)}.${retainedReturn}`,
     };
     return { status: 'proposed', kind: family, sequence: local, step, needId: need.id, actions,
       binding: { observation_ref: ref, level_epoch: local.epoch }, steps: [{ action, expected_after: step.to, resolutionExplanation: explanation }],
