@@ -7,7 +7,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
-import { beginRecording, chooseRecording, linkedTransfers, needsTransferPulse, observeRecording, openSupports, recordingActor, recordingPulseEvidence, replaySprites,
+import { beginRecording, chooseRecording, linkedTransfers, needsTransferPulse, observeRecording, openSupports, projectRecordedEffects, recordingActor, recordingPulseEvidence, replaySprites,
   transferForChoice, type Recording, type RecordingChoice, type RecordingScene } from './recorded-replay-access.ts';
 
 export const replayAccessId = 'sic_replay_access';
@@ -41,9 +41,18 @@ const location = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const countLabel = (n: number, singular: string, plural = `${singular}s`) => `${n} ${n === 1 ? singular : plural}`;
 const confirmed = (observed: string) => ({ events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported' as const, observed } });
 
+function replayCheck(recording: Recording, landing: NativePoint) {
+  const projection = projectRecordedEffects(recording, landing);
+  const peers = projection.peers.filter(peer => !equal(peer.at, landing)).map(peer => peer.holding
+    ? `a piece holding the contact at ${location(peer.at)}` : `a replayed piece at ${location(peer.at)}`);
+  const due = projection.due[0];
+  const check = [peers.join(' and '),
+    due ? `${countLabel(projection.due.length, 'exposed terrain pixel')} changing, including ${location(due.pixel)}` : ''].filter(Boolean);
+  return { check, support: projection.preparedLanding?.pixel, hasRecordings: projection.peers.length > 0 };
+}
+
 function explainRecording(choice: RecordingChoice, measuringShift: boolean, pulseProbe: boolean) {
   const { recording, destination, expected } = choice, tick = recording.path.length;
-  const active = countLabel(recording.paths.length, 'recorded route');
   if (choice.intent === 'commit') return {
     why: recording.pendingPulse ? `The contact produced a brief signal on step ${recording.pendingPulse.tick}. Saving this route lets the next piece use that signal at the same step.`
       : `The current contact changed ${countLabel(recording.pending.length, 'distant pixel')}. Saving the route lets one piece hold the contact while the controlled piece moves on.`,
@@ -61,11 +70,13 @@ function explainRecording(choice: RecordingChoice, measuringShift: boolean, puls
   };
   const goal = recording.node ? `the contact at ${location(destination)}` : `the receiver at ${location(destination)}`;
   const remaining = countLabel(recording.route.length, 'move');
+  const replay = replayCheck(recording, expected);
   return {
-    why: `The route to ${goal} has ${remaining} left. ${recording.paths.length
-      ? `This landing fits the positions and passage changes predicted from ${active} at step ${tick}.`
-      : 'The next landing follows the geometry and direction commands already measured.'}`,
-    expected: `Check the controlled piece at ${location(expected)}.${recording.paths.length ? ' Check the pieces following the recorded routes and any passage they are due to open.' : ''}`,
+    why: `The route to ${goal} has ${remaining} left. ${replay.support
+      ? `This landing uses ground at ${location(replay.support)} that an earlier recording is predicted to restore.`
+      : replay.hasRecordings ? `This landing fits the measured geometry and the recorded pieces’ positions on step ${tick}.`
+        : 'The next landing follows the geometry and direction commands already measured.'}`,
+    expected: [`Check the controlled piece at ${location(expected)}.`, ...replay.check.map(check => `Also check for ${check}.`)].join(' '),
   };
 }
 

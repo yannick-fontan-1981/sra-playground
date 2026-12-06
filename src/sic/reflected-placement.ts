@@ -12,6 +12,7 @@ import type { DirectionalMotion } from './observed-translation.ts';
 import { checkObservedMotion, chooseObservedMotion, observedMotionModule } from './reflected-motion-card.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { observeScopedWinningReaction } from './observed-role-completion.ts';
 import {
   countProjectedOrthogonalCoverage, coversOrthogonalTargets, measureOrthogonalReflection, moveOrthogonalContributor,
   orthogonalBox, orthogonalFocusKey, orthogonalReflectionBoxes,
@@ -94,6 +95,28 @@ function box(world: World, cells: Set<string>): NativeBox | null {
   const points = sortedPoints(cells).map(p => at(world, point(p)));
   const xs = points.map(p => p[0]), ys = points.map(p => p[1]), half = Math.floor(world.pitch / 2);
   return [Math.min(...xs) - half, Math.min(...ys) - half, Math.max(...xs) - half + world.pitch - 1, Math.max(...ys) - half + world.pitch - 1];
+}
+
+function latticeStripe(origin: NativePoint, pitch: number, size: NativePoint, axis: number, dimension: 0 | 1): NativeBox {
+  const [left, top] = origin;
+  const edge = axis * pitch;
+  return dimension === 0 ? [left + edge, top, left + edge + pitch - 1, top + size[1] * pitch - 1]
+    : [left, top + edge, left + size[0] * pitch - 1, top + edge + pitch - 1];
+}
+
+function reflectedReactionAreas(before: World, after: World): NativeBox[] {
+  const figures = [before, after].flatMap(world => world.bodies.flatMap(body =>
+    [box(world, body), box(world, reflectCoverPoints(body, world.axis, world.dim))].filter((bounds): bounds is NativeBox => !!bounds)));
+  if (before.axis === after.axis) return figures;
+  return [...figures, ...[before, after].map(world => latticeStripe(world.phase, world.pitch, [world.nx, world.ny], world.axis, world.dim))];
+}
+
+function orthogonalReactionAreas(before: OrthogonalWorld, after: OrthogonalWorld): NativeBox[] {
+  const figures = [before, after].flatMap(world => [
+    ...(world.body.length ? [orthogonalBox(world, world.body)] : []), ...orthogonalReflectionBoxes(world),
+  ]);
+  return [...figures, ...([0, 1] as const).flatMap(dim => before.axes[dim] === after.axes[dim] ? []
+    : [before, after].map(world => latticeStripe(world.phase, world.pitch, world.size, world.axes[dim], dim)))];
 }
 
 function moveWorld(world: World, owner: Owner, delta: NativePoint): World {
@@ -524,11 +547,13 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
           const previous = proposal.predictions[index - 1] ?? local.world;
           const witness = expected?.targets.length ? observedCompletionFrame(frames, orthogonalBox(expected, expected.targets),
             frame => coversOrthogonalTargets(expected, frame, previous)) : undefined;
-          return { events: [], ...(witness ? { resolutionCompletion: witness,
-            reviewEvidence: 'The winning animation shows a piece or one of its reflections covering every marked cell.' }
-            : expected?.targets.length ? {
-              reviewEvidence: `SIC projected that this move would cover ${countProjectedOrthogonalCoverage(expected)} of ${expected.targets.length} marked cells with the piece and its reflections. The final coverage remains unverified in the return.`,
-            } : {}) };
+          if (witness) return { events: [], resolutionCompletion: witness,
+            reviewEvidence: 'The winning animation shows a piece or one of its reflections covering every marked cell.' };
+          if (!expected?.targets.length) return { events: [] };
+          const target = orthogonalBox(expected, expected.targets);
+          const reaction = observeScopedWinningReaction(before, after, first, rows, frames, [target, ...orthogonalReactionAreas(previous, expected)]);
+          return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
+            reviewEvidence: `SIC projected that this move would cover ${countProjectedOrthogonalCoverage(expected)} of ${expected.targets.length} marked cells with the piece and its reflections.${reaction ? ` ${reaction.detail}` : ''} The final coverage remains unverified in the return.` };
         }
         const world = after.level_epoch === before.level_epoch && after.state === before.state
           ? orthogonalReturn(proposal, index, rows) : null;
@@ -562,9 +587,11 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
         }) : undefined;
         if (witness) return { events: [], resolutionCompletion: witness,
           reviewEvidence: 'The winning animation shows the pieces and their reflections covering the marked target.' };
-        return { events: [], ...(expected?.targets.size ? {
-          reviewEvidence: `SIC projected that this move would cover ${countProjectedCoverage(expected)} of ${expected.targets.size} marked cells with the pieces and their reflections. The final coverage remains unverified in the return.`,
-        } : {}) };
+        if (!expected?.targets.size || !bounds) return { events: [] };
+        const previous = index > 0 && plan.route?.[index - 1] ? decodeReflectedWorld(plan.route[index - 1]!) as World : world;
+        const reaction = observeScopedWinningReaction(before, after, first, rows, frames, [bounds, ...reflectedReactionAreas(previous, expected)]);
+        return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
+          reviewEvidence: `SIC projected that this move would cover ${countProjectedCoverage(expected)} of ${expected.targets.size} marked cells with the pieces and their reflections.${reaction ? ` ${reaction.detail}` : ''} The final coverage remains unverified in the return.` };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const scene = measureReflectedLattice(rows, world, true) as Scene | null;

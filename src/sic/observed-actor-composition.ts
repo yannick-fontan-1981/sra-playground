@@ -1813,6 +1813,30 @@ function boardSquare(cell: Cell) {
 const relaySquare = (cell: number) => boardSquare(decodeCell(cell));
 const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' and ');
 
+const controlPlanTitles: Readonly<Record<string, string>> = {
+  verify_gate_release_on_blocking_object: 'Test whether releasing the marked control clears an obstruction',
+  place_weight_for_shared_gate: 'Keep the linked passage available with an object on the control',
+  hold_relay_gate_with_observed_load: 'Hold the marked control with a movable object',
+};
+
+function actorSelectionReason(offer: Offer, index: number, actor: string) {
+  const intended = offer.steps[index]!.select;
+  const follow = offer.steps.slice(index + 1).filter(step => step.select === undefined && step.actor === intended);
+  const release = follow.find(step => step.clearLinkedObstruction !== undefined);
+  if (release?.clearLinkedObstruction !== undefined) return `The ${actor} occupies the control at ${boardSquare(release.from)}. The planned move takes it away to test whether the obstruction at ${boardSquare(release.clearLinkedObstruction)} clears.`;
+  if (offer.target !== undefined && (offer.kind === 'place_weight_for_shared_gate' || offer.kind === 'hold_relay_gate_with_observed_load')) {
+    return `The route uses the ${actor} to place a movable object on the control at ${boardSquare(offer.target)}. Holding it with an object can leave the passage available while the pieces move elsewhere.`;
+  }
+  const movement = follow.find(step => step.loads?.from.length && step.loads.to.length);
+  if (movement?.loads) {
+    const source = movement.loads.from.find(cell => !movement.loads!.to.includes(cell));
+    const destination = movement.loads.to.find(cell => !movement.loads!.from.includes(cell));
+    if (source && destination) return `The route uses the ${actor} to move the objects, freeing ${boardSquare(source)} and filling ${boardSquare(destination)}. Confirm its selection before trying that move.`;
+  }
+  return follow[0]?.to ? `The next planned move uses the ${actor} to reach ${boardSquare(follow[0].to)}. Check that it receives the controls before starting the move.`
+    : `Select the ${actor} for the next test and confirm that the controls now apply to it.`;
+}
+
 function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string) {
   const relay = step.relay, platform = step.platform;
   if (!relay && !platform) return undefined;
@@ -1935,8 +1959,13 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     expected: 'Both patterns should return to their original squares. The selected piece should stay where it is.',
   };
   if (step.select !== undefined) return {
-    why: 'The next route or experiment uses a different piece. SIC needs to see which piece receives the controls before continuing.',
+    why: actorSelectionReason(offer, index, actor),
     expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
+  };
+  if (step.clearLinkedObstruction !== undefined) return {
+    why: `The occupied control at ${boardSquare(step.from)} is linked to the obstructed square at ${boardSquare(step.clearLinkedObstruction)}. Moving its occupant away tests whether the obstruction depends on the control.`,
+    expected: `Check that the ${actor} leaves the control${landing ? ` for ${landing}` : ''}. Compare the object and the surface at ${boardSquare(step.clearLinkedObstruction)} after the change.`,
+    mode: 'measurement',
   };
   const linked = describeLinkedStep(offer, step, h, actor);
   if (linked) return linked;
@@ -2196,7 +2225,8 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
           : offer.kind === 'test_observed_object_interaction' ? 'Test how a nearby object responds to a command'
             : offer.approach?.kind === 'contact' ? 'Test how the object responds to contact'
               : offer.kind === 'approach_a_visible_transfer_alignment' ? 'Reach a position that could line up a transfer'
-                : offer.kind === 'verify_visible_transport_destination' ? 'Test whether the indicated landing works' : offer.kind.replaceAll('_',' ');
+                : offer.kind === 'verify_visible_transport_destination' ? 'Test whether the indicated landing works'
+                  : controlPlanTitles[offer.kind] ?? offer.kind.replaceAll('_',' ');
   const objectTest=offer.kind==='test_observed_object_interaction'&&offer.target!==undefined;
   const goal={kind:offer.kind,scope:o.observation_ref.split(':revision:',1)[0]!,
     subjects:offer.destinations?.map(cell=>'destination@'+cell)??(objectTest?[String(offer.ink),'object@'+offer.target]:[String(offer.ink)]),
@@ -2624,6 +2654,20 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         const reviewEvidence = describeActorReturn(a, step, before, after, true) + ' ' + changedApproachResult;
         const witness = showObservedCells(h.shape, after, [step.from, after.active.cell, interruption.landing], frames);
         return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: witness } : {}) };
+      }
+      if (!proof && a.levels_completed === b.levels_completed && step.clearLinkedObstruction
+        && pressureHeld(before, step.from) && !pressureHeld(after, step.from)) {
+        const cell = step.clearLinkedObstruction, place = boardSquare(cell);
+        const tile = after.tiles.get(cell);
+        if (tile) {
+          const movement = `The piece left the control at ${boardSquare(step.from)}.`;
+          const reviewEvidence = tile.object
+            ? `${movement} An object still occupies ${place}. This release did not clear that square.`
+            : tile.gate ? `${movement} The object no longer covers ${place}. The marking beneath it now shows a ${tile.gate.open ? 'passable' : 'blocked'} square.`
+              : `${movement} The object no longer occupies ${place}. The return leaves access through that square to be tested.`;
+          const witness = showObservedCells(h.shape, after, [step.from, after.active.cell, cell], frames);
+          return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: witness } : {}) };
+        }
       }
       return {events:[],...proof,...(animation ? { resolutionAnimation: animation } : {})};
     },

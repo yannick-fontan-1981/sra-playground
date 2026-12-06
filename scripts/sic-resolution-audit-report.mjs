@@ -41,6 +41,8 @@ function rationaleQuality(row) {
 }
 
 const vague = /^(?:the (?:settled board|native check|game increased|game recorded another|game returned)|a command return was recorded|part of the board changed|this action has no comparable)/i;
+const locatedStop = /^the settled board confirms that the piece at row \d+, column \d+ (?:stops at row \d+, column \d+|stays there)\b/i;
+const vagueReturn = text => vague.test(text ?? '') && !locatedStop.test(text ?? '');
 const roles = /\b(?:crate|water|mirror|door|gate|button|pressure plate|platform|enemy|key|furnace|carrier|switch|teleport)\b/i;
 const opaque = /\b(?:[a-z]+_[a-z_]+|(?:OP|ACTION|P)\d+|observation_ref|native check matched)\b/i;
 const alternative = /\b(?:compare|either|choose|instead|alternative|only|versus|whether|otherwise|if|failed|blocked|closer|shorter|more|less|best)\b/i;
@@ -110,7 +112,7 @@ function rate(level) {
     else if (!distinct(row.why, row.title)) issue('restatedAction', row);
     else if (rationaleQuality(row) < .8) issue('selectionReview', row);
     if (row.prior.length && !row.evidence && !row.proof && !/\b(?:action|source|prior|evidence)\b/i.test(row.why ?? '')) issue('implicitEvidence', row);
-    if (vague.test(row.result ?? '')) issue('vagueReturn', row);
+    if (vagueReturn(row.result)) issue('vagueReturn', row);
     if (opaque.test([row.title, row.result].join(' '))) issue('opaque', row);
     if (row.candidates && !row.displayedAlternatives && !alternative.test(row.why ?? '')) issue('unpublishedAlternatives', row);
   }
@@ -131,7 +133,7 @@ function rate(level) {
   }
   const done = rows.findLast(row => row.completed);
   const finishingEvidence = !done ? null : done.completionWitness ? 'board'
-    : done.recordedEffect && !vague.test(done.result ?? '') ? 'described' : 'official';
+    : done.recordedEffect && !vagueReturn(done.result) ? 'described' : 'official';
   if (finishingEvidence === 'official') issue('terminalGap', done);
   if (finishingEvidence === 'described') issue('finishClaimWithoutBoard', done);
   const plannedOfficialFinish = finishingEvidence === 'official' && Boolean(done.expected && done.why);
