@@ -57,7 +57,7 @@ function slotBounds([column, row]: NativePoint, size: number): NativeBox {
 }
 
 function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, positions: readonly NativePoint[],
-  size: number, palette: readonly string[], route: readonly number[][], model?: Model) {
+  size: number, palette: readonly string[], route: readonly number[][], model?: Model, trialReason?: string) {
   const { values, prediction } = leg;
   const at = (slot: number) => slotLocation(positions, slot);
   const color = (ink: number) => colorName(ink, palette);
@@ -79,7 +79,7 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
     const [target, ink] = [...targets].find(([i, wanted]) => values[i] !== wanted)!;
     return {
       ...evidence,
-      why: `The mark at ${at(target)} needs ${color(ink)}. SIC has yet to measure what this control does on the current layout. Testing it can reveal a way to move colors toward their marks.`,
+      why: `The mark at ${at(target)} needs ${color(ink)}. ${trialReason ?? 'SIC needs to measure what this control does on the current layout.'} Testing it can reveal a way to move colors toward their marks.`,
       expected: 'Compare the position of each color before and after the click.',
       boardFocus: [focus(target, 'Marked destination')],
     };
@@ -196,7 +196,8 @@ function fitSlotPermutations(before: readonly number[], after: readonly number[]
 
 function prioritizeTrials(tracks: readonly Track[], size: number, controls: ReturnType<typeof sortedControls>, models: State['models']) {
   const unmeasured = controls.filter(control => !models[key(control.key)]);
-  if (!tracks.length) return unmeasured[0];
+  const first = unmeasured[0];
+  if (!first) return null;
   const axis = (point: NativePoint) => {
     const alignments = new Set(tracks.filter(track => track.lanes.some(lane =>
       lane <= point[track.across] && point[track.across] < lane + size)).map(track => track.across));
@@ -204,7 +205,9 @@ function prioritizeTrials(tracks: readonly Track[], size: number, controls: Retu
   };
   const covered = Object.values(models).map(model => axis(model.key));
   const novel = unmeasured.find(control => { const aligned = axis(control.key); return aligned !== null && !covered.includes(aligned); });
-  return novel ?? unmeasured[0];
+  if (novel) return { control: novel, reason: `This control lines up with a ${axis(novel.key) === 0 ? 'column' : 'row'} of slots. SIC is starting with an alignment it has yet to test.` };
+  return { control: first, reason: unmeasured.length === 1 ? 'This is the only untested control on this layout.'
+    : 'SIC tries the leftmost of the untested controls, using the uppermost to break ties.' };
 }
 
 export function createSicVerifySlotPermutation(family = verifySlotPermutationId, transferObservedPermutation = false): NativeFamily<Proposal> {
@@ -266,7 +269,7 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       });
       const ref = observation.observation_ref;
       const evidence: [string, ...string[]] = [ref, ...new Set([...(recalled?.refs ?? []), ...Object.values(local.models).map(model => model.evidence)])];
-      const trial = unmeasured ?? ambiguous;
+      const trial = unmeasured?.control ?? ambiguous;
       const mode = execution?.reasoningMode ?? (next ? 'solving' : 'exploration');
       const facts = { routeSupported: !!next, eligibleProbe: !!trial, knownInteraction: false, mode };
       const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
@@ -288,7 +291,8 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const palette = observation.palette ?? [];
       const permutations = strategy === 'P07' ? path!.map(target => operators.get(key(target))!.permutation) : [];
       const steps = [{ action: command, expected_after: prediction, point_binding: pointBinding,
-        resolutionExplanation: explainSlotMove(route[0]!, targets, positions, size, palette, permutations, local.models[key(control.key)]) }];
+        resolutionExplanation: explainSlotMove(route[0]!, targets, positions, size, palette, permutations,
+          local.models[key(control.key)], phase === 'test_slot_permutation' ? unmeasured?.reason : undefined) }];
       if (strategy === 'P07') for (const target of path!.slice(1, maximumCommittedActions)) {
         const next = operators.get(key(target)), previous = route.at(-1)!.prediction;
         if (!next || !previous) break;
