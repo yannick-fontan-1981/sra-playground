@@ -111,10 +111,12 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
   const progress = match
     ? `The shortest route using measured controls is projected to match the ${color(match.ink)} mark at ${at(match.target)} in ${match.clicks} ${match.clicks === 1 ? 'click' : 'clicks'}, counting this one.`
     : 'This click is part of the shortest measured route to the marked colors.';
+  const finish = choices.length && match && match.clicks < route.length
+    ? ` The complete route matches all ${targets.size} marked slots in ${route.length} clicks.` : '';
   return {
     ...evidence,
     ...comparison,
-    why: `${progress}${movement ? ` This click brings ${color(movement.ink)} from ${at(movement.from)} to ${at(movement.to)}.` : ''}${matched < previously
+    why: `${progress}${finish}${movement ? ` This click brings ${color(movement.ink)} from ${at(movement.from)} to ${at(movement.to)}.` : ''}${matched < previously
       ? ` The route temporarily reduces the number of matches from ${previously} to ${matched}.` : ''}`,
     expected: `${movement ? `Check for ${color(movement.ink)} at ${at(movement.to)}. ` : ''}SIC expects ${matched} of ${targets.size} target colors in place after this click.`,
     ...(match ? { boardFocus: [
