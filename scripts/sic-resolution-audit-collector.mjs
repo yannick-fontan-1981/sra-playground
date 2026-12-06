@@ -132,6 +132,10 @@ export function createResolutionAudit() {
         const step = timelineByAction.get(row.sequence);
         row.decisionWitness = Boolean(step?.decisionBoard);
         if (step?.decisionBoard) row.decisionFocusLabels = step.decisionBoard.focus.map(site => site.label);
+        row.evidence = step?.evidence?.length ?? 0;
+        row.changedPlanAfter = step?.revision?.action ?? null;
+        row.citedActions = (step?.evidence ?? []).filter(ref => ref.action !== null).map(ref => [ref.level, ref.action]);
+        row.unlinkedObservations = row.evidence - row.citedActions.length;
         if (step?.completed && isCompletionProof(step.proof?.label)) {
           row.completionWitness = true;
           row.completionFrame = step.proof.afterLabel ?? null;
