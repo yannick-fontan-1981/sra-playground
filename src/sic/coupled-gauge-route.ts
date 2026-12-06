@@ -5,7 +5,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { chooseClearanceRoute, clearanceEdge, clearanceMoved, clearanceObserved, clearanceProject, extensionButtonMask,
+import { chooseClearanceRoute, clearanceEdge, clearanceMoved, clearanceObserved, clearancePressAlternatives, clearanceProject, extensionButtonMask,
   readClearanceLayout, type ClearanceLayout, type ClearanceMove, type ClearanceProjection, type ExtensionWitness } from './extension-clearance.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
@@ -460,11 +460,24 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, button.point, { reason: situation, evidence });
     if (!witness) return null;
     const markers = markerChanges(clearanceMarkers(layout, geometry), clearanceMarkers(layout, expected), layout.targets.map(({ at }) => at));
+    const barPosition = (index: number) => {
+      const [left, top] = geometry.boxes[index]!;
+      return position([left, top]);
+    };
+    const alternatives = clearancePressAlternatives(layout, current.lengths, current.blocked, move).map(other => {
+      const reason = other.kind === 'fits' ? `${describeBarChanges(changedBars(geometry.boxes, other.projected.boxes),
+        markerChanges(clearanceMarkers(layout, geometry), clearanceMarkers(layout, other.projected), layout.targets.map(({ at }) => at)))} The prepared route starts with the selected control.`
+        : other.kind === 'overlap' ? `The model predicts an overlap between the bars currently starting at ${barPosition(other.bars[0])} and ${barPosition(other.bars[1])}.`
+          : other.kind === 'contradicted' ? 'The earlier return from this arrangement contradicted the predicted movement.'
+            : 'The projected extension would exceed the mapped field or leave a bar with no length.';
+      return { id: `Press the button at ${position(other.point)}`, applicability: other.kind === 'fits' ? 'applicable' : 'inapplicable',
+        result: other.kind === 'fits' ? 'lower_priority' : 'no_plan', reason };
+    });
     const why = reopensTarget ? 'The other assembly needs room. Move this marker off its target temporarily so the other bars can pass.'
       : restoresTarget ? 'The other assembly has cleared the path. Return this marker to the target it reached earlier.'
       : move.receivers ? `This control changes ${barText(move.receivers.length)} together. The projected motion keeps their paths clear.`
         : target ? `This press is on a collision-free route to the target at ${position(target.at)}.`
-          : 'The marked bars need a clear path. Change the shape of the obstructing group before moving them.';
+          : `The marked bars need a clear path. This press first changes the bar starting at ${barPosition(move.body)} to make room along the route.`;
     const parent = 'G_official_completion';
     const objective = { kind: 'clear_corridors_for_marked_extensions', scope: ref.split(':revision:', 1)[0]!,
       subjects: layout.targets.map(goal => goal.at.join(',')), parentObjective: parent, satisfactionContract: 'official_progress_after_all_markers_align' };
@@ -475,6 +488,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       steps: [{ action, point_binding: witness, expected_after: expected, resolutionExplanation: {
         why: `${why} ${routeLength(route.length)}`,
         expected: describeBarChanges(changedBars(geometry.boxes, expected.boxes), markers),
+        ...(alternatives.length ? { alternatives } : {}),
       } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
