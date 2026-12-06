@@ -8,7 +8,18 @@ export type RuleEditor = {
   evidence: string[]; count: number;
 };
 type Graph = Map<string, Map<string, string>>;
-export type RuleEditChoice = { actions: string[]; goal: string[]; exploration: boolean; dictionaries?: number };
+type RuleRouteCost = { first: string; count: number };
+export type RuleEditChoice = { actions: string[]; goal: string[]; exploration: boolean; dictionaries?: number;
+  survey?: readonly string[]; comparedRoutes?: readonly RuleRouteCost[] };
+
+function withComparedRoutes(choice: RuleEditChoice, costs: readonly RuleRouteCost[]): RuleEditChoice {
+  const selected = choice.actions[0];
+  const shortest = new Map<string, number>();
+  for (const { first, count } of costs) {
+    if (first !== selected && count < (shortest.get(first) ?? Infinity)) shortest.set(first, count);
+  }
+  return shortest.size ? { ...choice, comparedRoutes: [...shortest].map(([first, count]) => ({ first, count })) } : choice;
+}
 const identity = (type: number, glyph: string) => JSON.stringify([type, glyph]);
 const context = (type: number, arity: number, glyph: string, action: string) => JSON.stringify([type, arity, glyph, action]);
 const groupKey = (type: number, arity: number) => JSON.stringify([type, arity]);
@@ -71,9 +82,15 @@ export function chooseRuleEdits(local: RuleEditor, current: WordState, keys: rea
     const path = wordVisitPlan(typed(word), typed(goal), at, labels, directions);
     return path?.length ? [{ actions: path, goal, exploration: false }] : [];
   }).sort((a, b) => a.actions.length - b.actions.length);
-  if (complete.length) return complete[0]!;
-  const survey = keys.find(action => !directions.has(action) && !mutations.includes(action) && !local.attempted.includes(action));
-  if (survey) return { actions: [survey], goal: local.goals[0]!, exploration: true };
+  if (complete.length) {
+    const choice = complete[0]!;
+    const costs = complete.map(candidate => ({ first: candidate.actions[0]!, count: candidate.actions.length }));
+    return withComparedRoutes(choice, costs);
+  }
+  const unmeasured = keys.filter(action => !directions.has(action) && !mutations.includes(action) && !local.attempted.includes(action));
+  const survey = unmeasured[0];
+  if (survey) return { actions: [survey], goal: local.goals[0]!, exploration: true,
+    ...(unmeasured.length > 1 ? { survey: unmeasured } : {}) };
   const candidates = local.goals.flatMap(goal => {
     let estimate = 0;
     const needed: { actions: string[]; cost: number; exploration: boolean }[] = [];
@@ -112,6 +129,7 @@ function chooseComposedEdits(local: RuleEditor, current: WordState, keys: readon
   const goals = composeRuleAssignments(local.layout, word, domains.map(paths => [...paths.keys()]));
   if (goals.some(goal => goal.every((value, i) => value === word[i]))) return null;
   const walks = new Map<string, string[] | null>();
+  const costs: RuleRouteCost[] = [];
   let best: RuleEditChoice | null = null;
   for (const goal of goals) {
     const edits = new Map(goal.flatMap((value, i) => value !== word[i] ? [[i, domains[i]!.get(value)!] as const] : []));
@@ -120,6 +138,8 @@ function chooseComposedEdits(local: RuleEditor, current: WordState, keys: readon
     const walk = walks.get(signature);
     if (!walk) continue;
     const cost = walk.length + [...edits.values()].reduce((sum, path) => sum + path.length, 0);
+    const first = edits.get(focused)?.[0] ?? walk[0];
+    if (first) costs.push({ first, count: cost });
     if (best && cost >= best.actions.length) continue;
     const actions = [...(edits.get(focused) ?? [])];
     edits.delete(focused);
@@ -131,10 +151,12 @@ function chooseComposedEdits(local: RuleEditor, current: WordState, keys: readon
     }
     best = { actions, goal, exploration: false, dictionaries: goals.length };
   }
-  if (best) return best;
-  const survey = keys.find(action => !directions.has(action) && !mutations.includes(action) && !local.attempted.includes(action));
+  if (best) return withComparedRoutes(best, costs);
+  const unmeasured = keys.filter(action => !directions.has(action) && !mutations.includes(action) && !local.attempted.includes(action));
+  const survey = unmeasured[0];
   const actions = survey ? [survey] : probes.sort((a, b) => a.length - b.length)[0];
-  return actions ? { actions, goal: [...word], exploration: actions.length === 1, dictionaries: goals.length } : null;
+  return actions ? { actions, goal: [...word], exploration: actions.length === 1, dictionaries: goals.length,
+    ...(survey && unmeasured.length > 1 ? { survey: unmeasured } : {}) } : null;
 }
 
 function walkRuleRing(targets: Iterable<number>, directions: ReadonlyMap<string, number>, start: number, size: number): string[] | null {

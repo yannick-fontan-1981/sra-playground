@@ -2,6 +2,7 @@ import { measureWordScene, wordFocus, wordGlyphs, wordVisitPlan, type WordRecord
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
@@ -32,6 +33,7 @@ const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b
 const modulo = (a: number, n: number) => (a % n + n) % n;
 const trialKey = (action: string, current: WordState) => JSON.stringify([action, current]);
 const symbolSlot = (index: number) => `slot ${index + 1}`;
+const inputName = (action: string) => observedCommandLabel(action) ?? action;
 const ruleSide = (index: number) => `rule ${Math.floor(index / 2) + 1}’s ${index % 2 === 0 ? 'input' : 'output'}`;
 const nextEdit = (route: readonly WordLeg[], from: number) => route.slice(from).find(leg => leg.before[1] === leg.after[1]);
 const changedSlots = (before: readonly string[], after: readonly string[]) =>
@@ -241,12 +243,27 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
     const targetReason = () => goalSequence ? (local.layout.middleType === undefined
       ? ' This rule table must turn the fixed source into the fixed target.'
       : ' The first table translates the source into intermediate symbols. The second table turns those into the fixed target.') : '';
+    const otherSurveys = choice.survey?.filter(candidate => candidate !== action) ?? [];
+    const ruleChoiceExplanation = otherSurveys.length ? {
+      why: 'SIC uses command order to choose among the unmeasured controls for this rule table.',
+      alternatives: otherSurveys.map(candidate => ({ id: `Test ${inputName(candidate)}`, applicability: 'applicable',
+        result: 'lower_priority', reason: 'This control can also be measured. It comes later in the command order.' })),
+    } : choice.comparedRoutes?.length ? {
+      why: `The complete route from this position needs ${choice.actions.length} commands. SIC keeps the shortest of the measured routes for a rule table that fits both examples.`,
+      alternatives: choice.comparedRoutes.map(candidate => ({ id: `Start the rule edits with ${inputName(candidate.first)}`,
+        applicability: 'applicable', result: 'lower_priority', reason: candidate.count === choice.actions.length
+          ? `This route also needs ${candidate.count} commands. The search keeps the first compatible table when the counts tie.`
+          : `The shortest complete route starting with this command needs ${candidate.count} commands.` })),
+    } : undefined;
     return { status: 'proposed', kind: verifySequenceEditsId, actions, current, expected, ruleLegs, ruleEditor: local, needId: need.id,
       ...(goalSequence ? { goal: goalSequence } : {}),
       steps: actions.map((item, i) => {
         const leg = ruleLegs[i], projected = leg?.after ?? expected;
+        const explanation = explainGlyphStep(leg?.before ?? current, projected, goalSequence, ruleSide, nextEdit(ruleLegs, i + 1), targetReason);
         return { action: item, expected_after: projected,
-          resolutionExplanation: explainGlyphStep(leg?.before ?? current, projected, goalSequence, ruleSide, nextEdit(ruleLegs, i + 1), targetReason) };
+          resolutionExplanation: i === 0 && ruleChoiceExplanation ? { ...explanation,
+            why: `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,
+          } : explanation };
       }),
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -283,8 +300,9 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
       const edits = new Map(usable.flatMap(action => local.edits[action] ? [[action, new Map(local.edits[action])]] as const : []));
       const directions = new Map(usable.flatMap(action => local.directions[action] ? [[action, local.directions[action]]] as const : []));
       const path = wordVisitPlan(word, scene.target, at, edits, directions), route = path?.[0];
-      const test = usable.find(action => edits.has(action) && !closedCycle(edits.get(action)!, word[at]!))
-        ?? usable.find(action => !local.tried.includes(action));
+      const openCycleProbes = usable.filter(action => edits.has(action) && !closedCycle(edits.get(action)!, word[at]!));
+      const unmeasuredCommands = usable.filter(action => !local.tried.includes(action));
+      const test = openCycleProbes[0] ?? unmeasuredCommands[0];
       const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
       const mode = execution?.reasoningMode ?? 'exploration';
       const facts = { routeSupported: !!route, eligibleProbe: !!test, knownInteraction: false, mode };
@@ -322,7 +340,28 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
           const leg = planned[i], projected = leg?.after ?? expected;
           const explanation = explainGlyphStep(leg?.before ?? current, projected, scene.target, symbolSlot, nextEdit(planned, i + 1),
             targetReason, edits.has(action));
-          return { action: item, expected_after: actions.length > 1 ? leg!.after : null, resolutionExplanation: explanation };
+          if (strategy !== 'P05' || i !== 0) {
+            return { action: item, expected_after: actions.length > 1 ? leg!.after : null, resolutionExplanation: explanation };
+          }
+          const openCycle = openCycleProbes.includes(action);
+          const alternatives = keys.filter(candidate => candidate !== action).map(candidate => {
+            const usableHere = usable.includes(candidate);
+            const cycleCandidate = openCycleProbes.includes(candidate);
+            const unmeasured = unmeasuredCommands.includes(candidate);
+            const reason = !usableHere ? 'An earlier test from this arrangement did not give a usable edit or cursor move.'
+              : cycleCandidate ? 'This command can also fill a gap in a measured edit cycle. It comes later in the command order.'
+              : unmeasured ? openCycle ? 'Its effect remains open. SIC first extends a cycle for which it has already measured an edit.'
+                : 'Its effect remains open. It comes later in the command order.'
+              : directions.has(candidate) ? 'This command already has a measured cursor movement.'
+              : 'This command has been tested and offers no open edit cycle for the focused symbol.';
+            return { id: `Test ${inputName(candidate)}`, applicability: usableHere ? 'applicable' : 'inapplicable',
+              result: usableHere && (cycleCandidate || unmeasured) ? 'lower_priority' : 'skipped', reason };
+          });
+          const priority = openCycle
+            ? 'SIC measures a missing step in a partly known edit cycle first.'
+            : 'SIC takes the first unmeasured command in command order.';
+          return { action: item, expected_after: null,
+            resolutionExplanation: { ...explanation, why: `${explanation.why} ${priority}`, alternatives } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
