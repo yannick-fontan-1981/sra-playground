@@ -1,7 +1,7 @@
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
-import { readTravelGrid, type ObservedTravel } from './observed-travel-frontier.ts';
+import { readTravelGrid, travelSquare, type ObservedTravel } from './observed-travel-frontier.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 
 type Cells = ReturnType<typeof readTravelGrid>['cells'];
@@ -238,9 +238,33 @@ export function assessExchange(local: ObservedExchange | undefined, travel: Obse
   if (second.pieces.length !== 1) return;
   const start = getPose(local.layout, local.body, travel.actor, first);
   const returned = getPose(local.layout, local.body, second.pieces[0]!, second.cells);
-  const satisfied = plan.goal === 'test_transport' ? !!witnessedSupport(local, travel, start, returned, first, second.cells)
-    : plan.goal === 'hold_control' && plan.subjects.every(cell => returned.pieces.includes(cell));
-  return { matched: satisfied || poseKey(returned) === poseKey(plan.prediction.pose), satisfied };
+  const transported = plan.goal === 'test_transport' ? witnessedSupport(local, travel, start, returned, first, second.cells) : undefined;
+  const heldControl = plan.goal === 'hold_control' && plan.subjects.every(cell => returned.pieces.includes(cell));
+  const satisfied = !!transported || heldControl;
+  const square = (cell: string) => travelSquare(travel.grid, point(cell));
+  const move = start.actor === returned.actor ? 'stayed at' : 'reached';
+  const arrival = `The controlled piece ${move} ${square(returned.actor)}.`;
+  const detail = transported
+    ? ` The movable piece left the barrier at ${square(transported.gate)} and a foothold appeared at ${square(transported.support)}.`
+    : exchangeMovement(start, returned).swap ? ` The movable piece took the controlled piece’s previous square at ${square(start.actor)}.`
+      : heldControl ? ` A movable piece is now holding the control at ${square(plan.subjects[0]!)}.` : '';
+  return { matched: satisfied || poseKey(returned) === poseKey(plan.prediction.pose), satisfied, observed: arrival + detail };
+}
+
+export function explainExchangeTrialStep(plan: ExchangePlan, grid: ObservedTravel['grid'], evidence: readonly string[]) {
+  const square = (cell: string) => travelSquare(grid, point(cell));
+  const [target, control] = plan.subjects;
+  const pose = plan.prediction.pose;
+  const purpose = plan.goal === 'test_transport'
+    ? `The plan places a movable piece on the barrier at ${square(target!)} and brings the controlled piece to ${square(control!)} to test the linked control.`
+    : plan.goal === 'hold_control' ? `The plan leaves a movable piece holding the marked control at ${square(target!)}.`
+      : `The plan follows the measured route toward the identified exit at ${square(target!)}.`;
+  const origin = square(plan.focus), destination = square(pose.actor);
+  const movement = plan.partner
+    ? ` Check whether the movable piece takes the square the controlled piece leaves at ${origin}.` : '';
+  const transport = plan.goal === 'test_transport' && pose.actor === control && pose.pieces.includes(target!)
+    ? ' Then look for the movable piece leaving the barrier and a new foothold beyond it.' : '';
+  return { why: purpose, expected: `Check whether the controlled piece reaches ${destination}.${movement}${transport}`, evidence };
 }
 
 export function rememberExchangeVictory(local: ObservedExchange | undefined, travel: ObservedTravel | undefined,

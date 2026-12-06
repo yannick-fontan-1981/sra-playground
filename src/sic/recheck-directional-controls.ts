@@ -3,9 +3,10 @@ import type { NativeFamily, NativeObservation, NativeProgramHandle, NativePropos
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { shapeTargets, type ShapeTargetOrder } from './interior-shape-targets.ts';
 import { sicNeedId } from './need-identity.ts';
+import { explainInputChoice } from './observed-command-explanation.ts';
 import { commandPanelState, visibleCommandPanel, type VisibleCommandPanel } from './visible-command-panel.ts';
 import { observedCommandFrontier, observedCommandKey, observedCommandState, oppositeDirection, rememberCommandReturn,
-  stationaryCommandEvidence, type ObservedCommandGraph } from './observed-command-frontier.ts';
+  stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
 
 export const recheckDirectionalControlsId = 'sic_recheck_directional_controls';
 export const recheckDirectionalControlsStrategies = {
@@ -86,8 +87,10 @@ export function createSicRecheckDirectionalControls(): NativeFamily<Proposal> {
       const candidates = [...named, ...targets.map(target => target.command)];
       const keys = candidates.map(observedCommandKey);
       const lastChange = local.lastChange?.destination === source ? local.lastChange : null;
+      let choice: ObservedCommandChoice | undefined;
       const frontier = observedCommandFrontier(history.transitions, source, keys, budget,
-        board => board === source ? keys : history.options[board] ?? [], lastChange ? oppositeDirection[lastChange.action] : undefined);
+        board => board === source ? keys : history.options[board] ?? [], lastChange ? oppositeDirection[lastChange.action] : undefined,
+        comparison => { choice = comparison; });
       const input = frontier?.action;
       const command = candidates.find(candidate => observedCommandKey(candidate) === input);
       if (!frontier || !command) return null;
@@ -119,13 +122,19 @@ export function createSicRecheckDirectionalControls(): NativeFamily<Proposal> {
       const actions = [command], expected = frontier.first?.destination;
       const witness = target ? await ObservedInputDomain.makeLocusWitness(observation, rows,
         [command.data.x!, command.data.y!], { reason: situation, evidence }) : null;
+      const explanation = choice && explainInputChoice(choice, frontier.depth, lastChange, undefined, observation.palette ?? []);
+      const premise = stage === 'activation' ? 'All directions tested in this arrangement left the interface unchanged.'
+        : stage === 'recheck' ? 'An alternate key changed the interface. SIC checks the directional controls after that change.' : '';
+      const resolutionExplanation = explanation && { ...explanation,
+        why: [premise, explanation.why].filter(Boolean).join(' '), evidence };
       return {
         status: 'proposed', kind: recheckDirectionalControlsId, stage, source, candidates: keys, directions,
         ...(stationary ? { activationEvidence: stationary } : {}),
         ...(panel ? { panel } : {}),
         ...(expected ? { expected } : {}), ...(shapeSearch ? { shapeSearch } : {}), actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}) }],
+        steps: [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
+          ...(resolutionExplanation ? { resolutionExplanation } : {}) }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: { ...facts, stage, ...(shapeSearch ? { targetOrder: shapeSearch.order } : {}) } },
@@ -142,14 +151,24 @@ export function createSicRecheckDirectionalControls(): NativeFamily<Proposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'direction_probe_bound' : 'direction_probe_context_changed' };
     },
-    after(proposal, _index, before, after, _first, second) {
+    after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const destination = experimentState(after, second, proposal.panel);
       const matched = proposal.expected ? proposal.expected === destination : null;
       const reason = matched === false ? 'observed_control_return_contradicted'
         : destination === proposal.source ? 'control_left_interface_unchanged' : 'control_changed_interface';
-      return { matched, seal_prefix: true, reason };
+      const zone = changedZone(first, second);
+      const controlsChanged = before.available_action_refs.length !== after.available_action_refs.length
+        || before.available_action_refs.some(ref => !after.available_action_refs.includes(ref));
+      const observed = zone === 'unchanged'
+        ? (controlsChanged ? 'The available commands changed and the settled image stayed the same.'
+          : 'The settled image and the available commands stayed the same.')
+        : zone === 'boundary'
+          ? (controlsChanged ? 'The outer edge of the settled image and the available commands changed.'
+            : 'Only the outer edge of the settled image changed. The available commands stayed the same.')
+          : undefined;
+      return { matched, seal_prefix: true, reason, ...(observed ? { observed } : {}) };
     },
     record(before, after, command, first, second, proposal) {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };

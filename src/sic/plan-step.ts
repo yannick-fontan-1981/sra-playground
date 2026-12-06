@@ -1,6 +1,7 @@
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 export const maximumCommittedActions = 16;
+export const maximumResolutionExplanationLength = 720;
 
 /** The next planned test or transition, counting the action that reaches it. */
 export function nextPlanMilestone<T>(route: readonly T[], from: number, matches: (step: T) => boolean) {
