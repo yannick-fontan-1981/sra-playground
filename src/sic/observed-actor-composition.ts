@@ -2168,6 +2168,19 @@ function groupLinkedFieldChanges(changes: readonly LinkedFieldChange[]) {
 const linkedFieldCount = ({ subject, cells }: ReturnType<typeof groupLinkedFieldChanges>[number]) =>
   `${cells.length} ${subject}${cells.length === 1 ? '' : 's'}`;
 
+function linkedFieldSites(cells: readonly number[]) {
+  if (cells.length < 2) return cells.map(relaySquare).join(' · ');
+  const ordered = [...cells].sort((a, b) => a - b);
+  const first = ordered[0]!, last = ordered[ordered.length - 1]!;
+  const firstRow = Math.floor(first / 64) + 1, lastRow = Math.floor(last / 64) + 1;
+  const firstColumn = first % 64 + 1, lastColumn = last % 64 + 1;
+  if (ordered.every((cell, index) => cell === first + 64 * index)) return `rows ${firstRow}–${lastRow} in column ${firstColumn}`;
+  if (firstRow === lastRow && ordered.every((cell, index) => cell === first + index)) {
+    return `columns ${firstColumn}–${lastColumn} in row ${firstRow}`;
+  }
+  return ordered.map(relaySquare).join(' · ');
+}
+
 function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string) {
   const relay = step.relay, platform = step.platform;
   if (!relay && !platform) return undefined;
@@ -2265,7 +2278,7 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   if (detailed.length <= maximumResolutionExplanationLength) return { purpose, why, expected: detailed };
   const groups = groupLinkedFieldChanges(changes);
   const compact = [...expected, ...groups.map(group =>
-    `Check the ${linkedFieldCount(group)} predicted to ${group.effect} at ${group.cells.map(relaySquare).join(' · ')}.`)].join(' ');
+    `Check the ${linkedFieldCount(group)} predicted to ${group.effect} at ${linkedFieldSites(group.cells)}.`)].join(' ');
   return { purpose, why, expected: compact.length <= maximumResolutionExplanationLength ? compact
     : [...expected, ...groups.map(group => `Check the ${linkedFieldCount(group)} predicted to ${group.effect}.`)].join(' ') };
 }
@@ -2562,13 +2575,11 @@ function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prio
     effects.push('The observed arrangement differs from the route forecast. SIC stops this plan.');
   }
   const past = { open: 'opened', close: 'closed', 'become available': 'became available', retract: 'retracted' };
-  const detailed = [...preparation, ...changes.map(change =>
-    `The ${change.subject} at ${relaySquare(change.cell)} ${past[change.effect]}.`), ...effects].join(' ');
-  if (detailed.length <= maximumResolutionExplanationLength || !changes.length) return detailed;
   const groups = groupLinkedFieldChanges(changes);
   const compact = [...preparation, ...groups.map(group =>
-    `${linkedFieldCount(group)} ${past[group.effect]} at ${group.cells.map(relaySquare).join(' · ')}.`), ...effects].join(' ');
-  return compact.length <= maximumResolutionExplanationLength ? compact
+    group.cells.length === 1 ? `The ${group.subject} at ${relaySquare(group.cells[0]!)} ${past[group.effect]}.`
+      : `${linkedFieldCount(group)} ${past[group.effect]} at ${linkedFieldSites(group.cells)}.`), ...effects].join(' ');
+  return compact.length <= maximumResolutionExplanationLength || !groups.length ? compact
     : [...preparation, ...groups.map(group => `${linkedFieldCount(group)} ${past[group.effect]}.`), ...effects].join(' ');
 }
 
