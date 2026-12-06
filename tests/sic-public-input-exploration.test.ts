@@ -546,7 +546,7 @@ test('stationary clicks and a stationary non-point command give a smaller repeat
     available_action_refs: ['ACTION5', 'ACTION6'], state: 'NOT_FINISHED',
   }, 7);
   const result = await family.record(before, returned, trial.actions[0]!, rows, afterRows, trial, 0, [afterRows]);
-  assert.match(result.reviewEvidence ?? '', /kept its appearance.*0 of the 4 other same-sized shapes.*Other parts of the settled board changed/);
+  assert.match(result.reviewEvidence ?? '', /kept its appearance.*4 other same-sized shapes looked the same.*Other parts of the settled board changed/);
 });
 
 test('motion measurement reports unique component translations and rejects ambiguous destination masks', () => {

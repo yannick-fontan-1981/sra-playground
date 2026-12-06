@@ -660,10 +660,12 @@ function observeRepeatedClick(probe: NonNullable<Proposal['repeatedProbe']>, bef
   if (!sites.length) return undefined;
   const changed = sites.filter(site => changedWithin(before, after, site));
   const clickedChanged = changedWithin(before, after, probe.target);
-  const clicked = `The settled image at the clicked position ${panelPosition(probe.target)} ${clickedChanged ? 'changed' : 'kept its appearance'}.`;
+  const clicked = `At ${panelPosition(probe.target)}, the clicked spot ${clickedChanged ? 'changed in the settled image' : 'kept its appearance'}.`;
   const peers = probe.kind === 'marker' ? 'matching marks' : 'same-sized shapes';
   const examples = changed.slice(0, 2).map(panelPosition).join(' and ');
-  const comparison = `The image changed at the original positions of ${changed.length} of the ${sites.length} other ${peers}${examples ? `, including ${examples}` : ''}.`;
+  const comparison = changed.length
+    ? `${changed.length} of the ${sites.length} other ${peers} showed a change at their original positions, including ${examples}.`
+    : `The ${sites.length} other ${peers} looked the same at their original positions.`;
   const boardDiffers = !clickedChanged && changed.length === 0 && before.some((row, j) => row.some((ink, i) => ink !== after[j]![i]));
   return `${clicked} ${comparison}${boardDiffers ? ' Other parts of the settled board changed.' : ''}`;
 }
