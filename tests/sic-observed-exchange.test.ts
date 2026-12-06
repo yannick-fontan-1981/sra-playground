@@ -88,7 +88,10 @@ test('position exchange learns both participants and composes with transport and
       continue;
     }
     const returned = await learn(Number(plan.command.action_ref.slice(6)), plan);
-    if (plan.goal === 'test_transport' && returned?.satisfied) sawTransport = true;
+    if (plan.goal === 'test_transport' && returned?.satisfied) {
+      assert.match(returned.observed, /left the barrier at row .* a foothold appeared at row/);
+      sawTransport = true;
+    }
     sawReflection ||= !!exchange?.last.turns.length;
   }
   assert.ok(sawTransport);

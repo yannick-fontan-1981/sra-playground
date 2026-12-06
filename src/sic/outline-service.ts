@@ -50,6 +50,31 @@ const shift = ([l, t, r, b]: NativeBox, x: number, y: number): NativeBox => [l +
 const box = (outline: OutlineBox): NativeBox => [outline.bbox[0]!, outline.bbox[1]!, outline.bbox[2]!, outline.bbox[3]!];
 const pose = (outline: OutlineBox): Pose => ({ box: box(outline), color: outline.value });
 const size = ([l, t, r, b]: NativeBox): NativePoint => [r - l + 1, b - t + 1];
+const outlinePosition = ([l, t, r, b]: NativeBox) => `board position (${(l + r) / 2}, ${(t + b) / 2})`;
+
+function explainOutlineStep(strategy: Strategy, local: State, origin: NativeBox, move: Move, turnMarker: NativeBox | null, evidence: string[]) {
+  const purpose = outlineServiceStrategies[strategy];
+  if (move.landing) {
+    const why = strategy === 'test_outline_motion'
+      ? `The nearby outline fits the frame’s opening at ${outlinePosition(local.locus)}. Test whether this direction controls that outline.`
+      : strategy === 'approach_framed_locus'
+        ? `The measured direction brings the outline closer to the frame’s matching opening at ${outlinePosition(local.locus)}.`
+        : same(origin, local.target.box)
+          ? 'The controlled outline has reached the matching outline. Repeat the measured direction to test what changes from this alignment.'
+          : `The measured direction brings the controlled outline closer to the receiving outline at ${outlinePosition(local.target.box)}, the destination being tested with the marked body.`;
+    return { purpose, why,
+      expected: `Check whether the controlled outline leaves ${outlinePosition(origin)} and appears at ${outlinePosition(move.landing)}.`, evidence };
+  }
+  if (strategy === 'test_framed_operator') return { purpose,
+    why: `The controlled outline now fits inside the frame at ${outlinePosition(local.locus)}. This alignment gives SIC a place to test the command.`,
+    expected: 'Check whether the surrounding frame opens or stays in place.', evidence };
+  if (turnMarker) return { purpose,
+    why: 'The neighboring body and its separate marker are visible. Test whether this command brings them together.',
+    expected: `Check whether the marked body reaches the marker at ${outlinePosition(turnMarker)}.`, evidence };
+  return { purpose,
+    why: 'The marked piece and matching outline now form one visible shape. This command previously changed the frame when the moving outline fit inside it, so SIC tests what it does at this contact.',
+    expected: 'Watch for a change at the joined shape and check whether the game advances.', evidence };
+}
 
 async function findLocus(rows: NativeRows, epoch: number): Promise<State | null> {
   const shapes = await outlineBoxes(rows), candidates: State[] = [];
@@ -218,14 +243,11 @@ export function createSicOutlineService(family = outlineServiceId,
         }
       }
       const actions = route.map(leg => leg.command);
+      const turnMarker = strategy === 'test_marker_turn' ? companion?.marker ?? null : null;
       return { status: 'proposed', kind: family, actions, strategy, local, route, needId: need.id,
-        turnMarker: strategy === 'test_marker_turn' ? companion?.marker ?? null : null,
-        steps: route.map(leg => ({ action: leg.command, expected_after: leg.landing,
-          ...(strategy === 'verify_outline_contact' ? { resolutionExplanation: {
-            purpose: label,
-            why: 'The marked piece and matching outline now form one visible shape. This command previously changed the frame when the moving outline fit inside it, so SIC tests what it does at this contact.',
-            expected: 'Watch for a change at the joined shape and check whether the game advances.',
-          } } : {}),
+        turnMarker,
+        steps: route.map((leg, index) => ({ action: leg.command, expected_after: leg.landing,
+          resolutionExplanation: explainOutlineStep(strategy, local, route[index - 1]?.landing ?? actor, leg, turnMarker, evidence),
         })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -260,15 +282,21 @@ export function createSicOutlineService(family = outlineServiceId,
         const actor = { ...local.actor, box: proposal.route[index - 1]?.landing ?? local.actor.box };
         const matched = measuredTranslation(first, second, actor, move.landing);
         return { matched, seal_prefix: !matched || index + 1 >= proposal.route.length,
-          reason: matched ? 'outline_translation_observed' : 'outline_translation_contradicted' };
+          reason: matched ? 'outline_translation_observed' : 'outline_translation_contradicted',
+          observed: matched
+            ? `The outline left ${outlinePosition(actor.box)} and appeared at ${outlinePosition(move.landing)}.`
+            : `The return leaves the proposed move to ${outlinePosition(move.landing)} unverified.` };
       }
       if (strategy === 'test_framed_operator') {
         const matched = frameOpened(second, local);
-        return { matched, seal_prefix: true, reason: matched ? 'fitting_frame_removed' : 'fitting_frame_still_visible' };
+        return { matched, seal_prefix: true, reason: matched ? 'fitting_frame_removed' : 'fitting_frame_still_visible',
+          observed: matched ? `The surrounding frame opened at ${outlinePosition(local.locus)}.` : 'The surrounding frame stayed visible.' };
       }
       if (turnMarker) {
         const matched = markerReached(second, local, turnMarker);
-        return { matched, seal_prefix: true, reason: matched ? 'body_reached_marker' : 'body_did_not_reach_marker' };
+        return { matched, seal_prefix: true, reason: matched ? 'body_reached_marker' : 'body_did_not_reach_marker',
+          observed: matched ? `The marked body reached the marker at ${outlinePosition(turnMarker)}.`
+            : `The return leaves contact with the marker at ${outlinePosition(turnMarker)} unverified.` };
       }
       return { matched: null, seal_prefix: true, reason: 'merged_outline_did_not_score' };
     },

@@ -53,7 +53,7 @@ import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, descri
   type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
   type FieldResourceLoss } from './observed-field-carry.ts';
 import { assessExchange, chooseExchange, describeBoundExchangeReturn, describeExchangeSeriesReturn, explainBoundExchangeStep,
-  explainExchangeSeriesStep, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeArrival, observeExchangeThreat,
+  explainExchangeSeriesStep, explainExchangeTrialStep, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeArrival, observeExchangeThreat,
   observeLocalExchangeArrival, planBoundExchange, rememberExchangeVictory, witnessedExchangeStep, type BoundExchange, type BoundExchangePlan, type ExchangePlan, type ExchangeThreat,
   type ExchangeTransfer, type ObservedExchange } from './observed-exchange.ts';
 import { bindContactPullSeries, checkContactPrediction, chooseContactExperiment, contactExperimentAt, contactPullPremise,
@@ -1506,6 +1506,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         command: selectedExchange.command, goal: selectedExchange.goal, focus: selectedExchange.focus, subjects: selectedExchange.subjects,
         ...(selectedExchange.partner ? { partner: selectedExchange.partner } : {}), prediction: selectedExchange.prediction, evidence: selectedExchange.evidence,
       };
+      const exchangeExplanation = exchangePlan && local.travel ? explainExchangeTrialStep(exchangePlan, local.travel.grid, proof) : undefined;
       const walkTarget = approach?.target.marker ?? contact?.target.box;
       const walkPurpose = walkTarget && (uncover ? `The piece covers a source pattern. Move on the measured route to ${panelPosition(walkTarget)} so SIC can read the uncovered pattern.`
         : transport?.bridge ? `The footing at ${panelPosition(walkTarget)} gives access to a control for placing the attached support. Reaching it prepares the next move toward the crossing.`
@@ -1609,7 +1610,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       } : selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
         : coverageExplanation ?? (panelExplanation ? { ...panelExplanation, evidence: proof }
           : probeExplanation ? { ...probeExplanation, evidence: proof }
-            : travelExplanation ? { ...travelExplanation, evidence: proof } : placementExplanation ?? comparisonExplanation ?? repeatedProbeExplanation);
+            : travelExplanation ? { ...travelExplanation, evidence: proof } : placementExplanation ?? comparisonExplanation ?? repeatedProbeExplanation ?? exchangeExplanation);
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;
@@ -1964,7 +1965,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }
       if (!scored && proposal.exchangePlan) {
         const measured = assessExchange(state.exchange, state.travel, rows, afterRows, proposal.exchangePlan);
-        if (measured) return { matched: measured.matched, seal_prefix: true,
+        if (measured) return { matched: measured.matched, seal_prefix: true, observed: measured.observed,
           reason: measured.satisfied ? 'exchange_goal_observed'
             : measured.matched ? 'exchange_projection_confirmed' : 'exchange_projection_contradicted',
           ...(measured.satisfied ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
