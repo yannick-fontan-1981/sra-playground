@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { GAME_CATALOG } from '../src/games/catalog.ts';
 import { historicalReplayReferences, replayCampaignBudgets } from './sic-replay-budgets.mjs';
 
-const source = '2fc4c3f3430035704e0e4e0584b3ccc37276b592';
+const source = 'cf1ac695a8b98d71a48e8861231bd7a104312418';
 const referenceFile = 'docs/architecture/sic-replay-reference-levels-20261126.json';
 const historicalFile = 'docs/architecture/sic-v8-level6-campaign-7bb9f152.json';
 const durationsFile = 'docs/diagnostics/sic-107-4a546a13-20261126/results.jsonl.gz';

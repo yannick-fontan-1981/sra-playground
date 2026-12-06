@@ -10,7 +10,8 @@ import { aimCommands, aimPoseMatches, aimRoute, hasAimedRay, overlaps, readAdapt
   type AimCommand, type AimPose, type AimWitness, type RemoteRoute, type ResizeWitness } from './remote-effect-route.ts';
 import { chooseLinkedCue, measureLinkedCue, observeLinkedCue, type LinkedCue, type LinkedCueStep } from './linked-cue-route.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
-import { publicCompletionFrames } from './observed-role-completion.ts';
+import { completionAnimationOnOldBoard, publicCompletionFrames } from './observed-role-completion.ts';
+import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { colorName } from './contact-discoveries.ts';
 
 export const reproduceCueId = 'sic_reproduce_cue';
@@ -49,17 +50,34 @@ const colorAt = (rows: NativeRows, [x, y]: NativePoint) => rows[y]?.[x];
 
 const boardLocation = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
-function reviewCueArrival(before: NativeObservation, after: NativeObservation, returned: NativeRows,
+function reviewCueArrival(before: NativeObservation, after: NativeObservation, first: NativeRows, returned: NativeRows,
   frames: readonly NativeRows[], start: NativeBox, landing: NativeBox | undefined, target: NativeBox,
   matches: (frame: NativeRows) => boolean) {
   if (!landing || !overlaps(landing, target) || overlaps(start, target)) return;
   const visible = new Set(publicCompletionFrames(before, after, returned, frames));
-  const resolutionCompletion = observedCompletionFrame(frames, union(start, union(landing, target)),
+  const scope = union(start, union(landing, target));
+  const resolutionCompletion = observedCompletionFrame(frames, scope,
     frame => visible.has(frame) && matches(frame));
   const location = boardLocation(center(target));
-  return resolutionCompletion ? { resolutionCompletion,
-    reviewEvidence: `The winning animation shows the piece reach the marked region at ${location}.` }
-    : { reviewEvidence: `The measured movement projected a landing at the marked region at ${location}. The final position remains unverified in the animation.` };
+  if (resolutionCompletion) return { resolutionCompletion,
+    reviewEvidence: `The winning animation shows the piece reach the marked region at ${location}.` };
+  const prediction = `The measured movement projected a landing at the marked region at ${location}.`;
+  const uncertainty = 'The final position remains unverified in the animation.';
+  if (before.level_epoch !== after.level_epoch || before.level !== after.level) {
+    const oldBoard = completionAnimationOnOldBoard(before, after, first, returned, frames);
+    for (let frameIndex = oldBoard.length - 1; frameIndex >= 0; frameIndex--) {
+      const frame = oldBoard[frameIndex]!;
+      if (!frame.length || !unchangedOutside(first, frame, [scope])) continue;
+      const changed = measureChangedRegions(first, frame);
+      if (!changed.regions.some(region => [start, landing, target].some(box => overlaps(region.box, box)))) continue;
+      const visibleEffect = describeMeasuredPatch(previewChangedRegions(first, frame, changed));
+      if (visibleEffect) return {
+        resolutionCompletion: { frameIndex, bounds: scope, effectOnly: true as const },
+        reviewEvidence: `${prediction} Before the scene changed, the animation showed a local reaction. ${visibleEffect} ${uncertainty}`,
+      };
+    }
+  }
+  return { reviewEvidence: `${prediction} ${uncertainty}` };
 }
 
 function explainCueStep(local: State, step: Step) {
@@ -678,7 +696,7 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       if (isLinked(proposal)) {
         const { linked: route, linkedStep: step } = proposal;
         const completion = won && step.kind === 'exit' && step.expected
-          ? reviewCueArrival(before, after, second, frames ?? [], route.pose.box, step.expected.box, route.scene.exit,
+          ? reviewCueArrival(before, after, first, second, frames ?? [], route.pose.box, step.expected.box, route.scene.exit,
             frame => aimPoseMatches(frame, route.scene[route.size], step.expected!)
               && !aimPoseMatches(frame, route.scene[route.size], route.pose)) : undefined;
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
@@ -691,7 +709,7 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       if (isRemote(proposal)) {
         const { remote, aiming } = proposal;
         const completion = won && aiming.kind === 'exit'
-          ? reviewCueArrival(before, after, second, frames ?? [], aiming.pose.box, aiming.expected.box, remote.route.exit,
+          ? reviewCueArrival(before, after, first, second, frames ?? [], aiming.pose.box, aiming.expected.box, remote.route.exit,
             frame => aimPoseMatches(frame, remote.route.witness, aiming.expected)
               && !aimPoseMatches(frame, remote.route.witness, aiming.pose)) : undefined;
         if (after.levels_completed > before.levels_completed && remote.opened && remote.recipe?.length && !remote.adaptation && witness) {
@@ -717,7 +735,7 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       const bound = cueStep(proposal, index, index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local);
       const { local, step } = bound;
       const completion = won && step.kind === 'approach' && local.receiver
-        ? reviewCueArrival(before, after, second, frames ?? [], local.receiver, step.predicted, local.scene.goal, frame => {
+        ? reviewCueArrival(before, after, first, second, frames ?? [], local.receiver, step.predicted, local.scene.goal, frame => {
           const next = controlled(frame, local.scene);
           return !!next && next.every((coordinate, i) => coordinate === step.predicted?.[i]);
         }) : undefined;

@@ -122,38 +122,53 @@ function projectedSlideChange(local: JointSlide, step: JointSlideStep) {
   return { moved, phaseChanges };
 }
 
+function slideLocation([column, row]: NativePoint): string {
+  return `row ${row + 1}, column ${column + 1}`;
+}
+
+function slideReturnPositions(local: JointSlide, step: JointSlideStep): string {
+  const stops = step.next.pieces.map(({ at }, index) => {
+    const previous = local.world.pieces[index]!.at;
+    return previous[0] === at[0] && previous[1] === at[1]
+      ? `the piece at ${slideLocation(previous)} stays there`
+      : `the piece at ${slideLocation(previous)} stops at ${slideLocation(at)}`;
+  });
+  const obstacles = step.next.patrols.map(({ at, direction: [dx, dy] }) => {
+    const heading = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
+    return `the obstacle is centered at ${slideLocation(at)}, heading ${heading}`;
+  });
+  return [...stops, ...obstacles].join(' and ');
+}
+
 function explainJointSlide(local: JointSlide, step: JointSlideStep, observedSeam: boolean, rejectedContact?: string) {
   const multiple = !!local.board.open, { moved, phaseChanges } = projectedSlideChange(local, step);
   const distance = step.distance + (step.distance === 1 ? ' command' : ' commands');
   const basis = local.refs.length > 1 ? 'Using the measured slide' : 'Using a provisional slide model';
-  const aim = multiple ? 'bring both pieces to their openings together' : 'approach the matching opening';
+  const matching = slideLocation(local.board.colored.at);
+  const openings = local.board.open ? `${matching} and ${slideLocation(local.board.open)}` : matching;
+  const aim = multiple ? `bring both pieces to their openings at ${openings} together` : `approach the matching opening at ${matching}`;
   const why = step.temporarilyVacatesSeat
     ? `One piece is already in its opening. The route moves it aside so the other piece can approach, then puts both in place within ${distance}.`
     : step.crossedSeam ? (observedSeam
       ? `An earlier animation shows this slide continuing across opposite edges. SIC can use that crossing to ${aim}.`
       : `The projected route crosses between opposite edges to ${aim}. The next animation can test that crossing.`)
     : !moved && phaseChanges
-      ? `${multiple ? 'Both pieces' : 'The piece'} can stay in place while the obstacle changes phase. The projected route needs ${distance}, including this one.`
+      ? `This command keeps ${multiple ? 'both pieces' : 'the piece'} in place while the obstacle advances or turns. The projected route reaches the ${multiple ? 'two openings' : 'opening'} at ${openings} in ${distance}, including this one.`
     : step.goal === 'contact'
-      ? `${basis}, SIC found a way to contact the opening in ${distance}. It can test whether contact along the slide is sufficient.`
-    : multiple ? `The projected route puts both pieces in compatible openings on the same return in ${distance}. This command starts that route.`
-    : `${basis}${local.world.patrols.length ? ' and the projected obstacle positions' : ''}, SIC found a route of ${distance} to come to rest in the matching opening.`;
-  const expected = multiple ? 'Compare both resting positions and the obstacle phase against the projected slide.'
-    : step.goal === 'contact' ? 'Check the resting position and whether the piece passes through the opening on this slide.'
-    : 'Check where the piece comes to rest. The route needs an actual stop in the opening.';
+      ? `${basis}, SIC found a way to contact the opening at ${matching} in ${distance}. The route tests whether contact during a slide is sufficient to advance.`
+    : multiple ? `The route aims to stop both pieces in their openings at ${openings} on the same return in ${distance}.`
+    : `${basis}${local.world.patrols.length ? ' and the projected obstacle positions' : ''}, SIC found a route of ${distance} to stop in the matching opening at ${matching}.`;
+  const returnCheck = `On this command, check whether ${slideReturnPositions(local, step)}.`;
+  const expected = step.goal === 'contact' && step.reachedSlot
+    ? `${returnCheck} The animation can also show contact with the opening at ${matching}.`
+    : returnCheck;
   const revision = rejectedContact && step.goal === 'settle' ? { observationRef: rejectedContact,
     explanation: 'The earlier contact trial did not advance the level. SIC is testing a route that brings the piece to rest in the opening.' } : undefined;
   return { why, expected, ...(revision ? { revision } : {}) };
 }
 
 function observedJointStop(local: JointSlide, step: JointSlideStep) {
-  const { moved, phaseChanges } = projectedSlideChange(local, step);
-  const pieces = local.world.pieces.length;
-  const position = moved === 0 ? pieces === 1 ? 'The piece stayed in place.' : 'Both pieces stayed in place.'
-    : pieces === 1 ? 'The piece reached its predicted resting square.'
-    : moved === 1 ? 'One piece moved to its predicted resting square while the other stayed in place.'
-    : 'Both pieces reached their predicted resting squares.';
-  return position + (phaseChanges ? ' The obstacle’s new position and heading matched the projection.' : '');
+  return `The settled board confirms that ${slideReturnPositions(local, step)}.`;
 }
 
 function filledBox(rows: NativeRows, [left, top, right, bottom]: NativeBox, ink: number) {

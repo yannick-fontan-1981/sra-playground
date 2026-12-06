@@ -218,6 +218,19 @@ function isSupportedTile(layout: ToolLayout, pixels: number[], allowSupportInk =
     || pixels.length === 4 && ink === pixels[3] && pixels[1] === pixels[2] && ink !== pixels[1];
 }
 
+export function carriedTerrainChanges(state: CarriedSupport, control: number, nextPhase: number) {
+  const cycle = state.switchCycles?.find(item => item.index === control);
+  if (!cycle) return [];
+  const previous = cycle.phases[cycle.current], next = cycle.phases[nextPhase];
+  if (!previous || !next) return [];
+  return [...new Set([...Object.keys(previous), ...Object.keys(next)])].flatMap(at => {
+    const before = previous[at] ?? cycle.start[at], after = next[at] ?? cycle.start[at];
+    if (before === after || !before || !after) return [];
+    return [{ at: point(at), wasSupported: isSupportedTile(state.layout, before.split(',').map(Number), true),
+      isSupported: isSupportedTile(state.layout, after.split(',').map(Number), true) }];
+  });
+}
+
 function readTerrain(layout: ToolLayout, rows: NativeRows, from: NativePoint) {
   const { field: [l, t, r, b], pitch, handleInk, actorInk, targetInk, voids } = layout;
   const floor = new Set<string>(), pads = new Map<string, { point: NativePoint; inks: number[] }[]>();

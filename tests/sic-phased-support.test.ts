@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { observePhaseStep, planPhasedSupport, type PhasedSupport } from '../src/sic/phased-support-route.ts';
+import { observePhaseStep, phaseTerrainChanges, planPhasedSupport, type PhasedSupport } from '../src/sic/phased-support-route.ts';
 
 const scene: PhasedSupport = {
   terrain: { origin: [0, 0], width: 5, height: 2, pitch: 2, voids: [5], base: [2, 2, 5, 5, 2, -1, 5, 5, 5, -1] },
@@ -25,8 +25,13 @@ test('identical intermediate appearances retain separate positions in an observe
 
 test('the route advances a cycle only if the current actor cell still has support', () => {
   const cycles: PhasedSupport['cycles'] = [{ phases: [[], [[2, 1]], [[3, 1]], [[2, 1], [3, 1]]], closed: true }];
-  const route = planPhasedSupport({ ...scene, cycles }, [3], 10);
+  const measured = { ...scene, cycles };
+  const route = planPhasedSupport(measured, [3], 10);
   assert.deepEqual(route.map(step => [step.next.cell, step.next.phases[0]]), [
     [1, 1], [1, 2], [1, 3], [2, 3], [3, 3], [4, 3],
+  ]);
+  assert.deepEqual(phaseTerrainChanges(measured, route[0]!.next, route[1]!.next), [
+    { cell: 2, at: [4, 0], wasSupported: true, isSupported: false },
+    { cell: 3, at: [6, 0], wasSupported: false, isSupported: true },
   ]);
 });
