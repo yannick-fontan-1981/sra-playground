@@ -62,6 +62,24 @@ test('a matching new board cannot confirm the previous combination', () => {
   assert.equal(comparisonMissing?.resolutionAnimation, undefined);
 });
 
+test('preserves a reaction outside unchanged configuration sites before the board advances', () => {
+  const memory = observedPair();
+  const first = [...board(3,6), ...Array.from({ length: 4 }, () => Array<number>(5).fill(3))];
+  const trial = nextConfiguration(memory, first, ['ACTION6'])!;
+  const before = { level: 1, level_epoch: 1, levels_completed: 0 } as NativeObservation;
+  const after = { ...before, level: 2, level_epoch: 2, levels_completed: 1 };
+  const reaction = first.map(row => [...row]);
+  reaction[2]![2] = 8;
+  reaction[2]![3] = 8;
+  const next = first.map(() => Array<number>(5).fill(9));
+  const review = reviewConfigurationTrial(trial, memory, before, after, first, next, [first, reaction, first, next]);
+  assert.deepEqual(review?.resolutionCompletion, { frameIndex: 1, bounds: [0, 0, 4, 2], effectOnly: true });
+  assert.match(review?.reviewEvidence ?? '', /targeted site stays color 3/);
+  assert.match(review?.reviewEvidence ?? '', /change elsewhere on the same board/);
+  assert.match(review?.reviewEvidence ?? '', /expected combination could be verified/);
+  assert.equal(review?.resolutionFinding, undefined);
+});
+
 test('requires two distinct controls, an available command and a known local value', () => {
   const memory = newConfigurationMemory();
   observeConfiguration(memory, board(3,3), board(8,3), left, 'left-out');
