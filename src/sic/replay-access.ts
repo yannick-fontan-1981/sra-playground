@@ -7,6 +7,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { beginRecording, chooseRecording, linkedTransfers, needsTransferPulse, observeRecording, openSupports, projectRecordedEffects, recordingActor, recordingPulseEvidence, replaySprites,
   transferForChoice, type Recording, type RecordingChoice, type RecordingScene } from './recorded-replay-access.ts';
 
@@ -378,11 +379,15 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         origin = step.to;
       }
       const actions = walk.length > 1 ? commands : [action];
+      const inputLabel = observedCommandLabel(input) ?? 'This input';
+      const missingMovement = proposed
+        ? `SIC still needs a command that moves the piece from ${location(from)} to ${location(proposed.to)}, the next position in this test.`
+        : `SIC needs to learn another way to move the piece from ${location(from)} to work toward ${location(destination)}.`;
       const explanation = intention === 'replay' ? {
         why: 'Contact opened the distant passage, leaving it restored the obstruction, and returning opened it again. This control remains untested while the passage is open.',
         expected: 'Check whether the controlled piece returns to its start and whether a second piece begins following the earlier route.',
       } : intention === 'probe' ? {
-        why: `SIC is measuring which command moves the piece toward the linked contact at ${location(contact)}. This command has yet to be tested at the current position.`,
+        why: `${missingMovement} ${inputLabel} comes first among controls with unknown movement that remain untried at this position.`,
         expected: 'Check whether the controlled piece moves one cell and in which direction.',
       } : local.replay ? {
         why: completed ? 'The recording is due to have reached its contact. The visible footholds support a route toward the receiver.'
