@@ -10,6 +10,7 @@ export interface ObservedMechanism {
   readonly result: readonly string[];
   readonly footprint: readonly [number, number];
   readonly consumesSubject?: true;
+  readonly supportsActor?: string;
 }
 
 const effectPolicy = compileStrategyGraph({
