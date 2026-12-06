@@ -201,7 +201,12 @@ function boardObservation(receipt: DirectionalReturn): string | undefined {
   }
   if (receipt.stationary) return patch ? `The previously tracked shape stayed in place. ${patch}` : 'The previously tracked shape stayed in place.';
   if (patch) return patch;
-  if (receipt.publicResponse?.commandsUnchanged) return 'The settled board and the available commands were the same as before this input.';
+  if (receipt.publicResponse?.commandsUnchanged) {
+    const point = receipt.clickPosition;
+    const label = publicActionLabels[`ACTION${receipt.command}`];
+    const input = point ? `the click at row ${point[1] + 1}, column ${point[0] + 1}` : label ?? 'this input';
+    return `After ${input} in this arrangement, the final board and available inputs matched those before the test.`;
+  }
   if (receipt.changes) return 'The settled board showed no visible change.';
   return undefined;
 }
