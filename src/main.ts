@@ -20,7 +20,7 @@ import { ResolutionHistory } from './sic/resolution-summary.ts';
 import { observeSpace, type SpaceReturn } from './sic/space-return.ts';
 import { compareStckRank, type StckRankTrial } from './sic/stck-stack.ts';
 import { matchObservedRotation, observeDirectionalReturn, samplePublicAnimation, type DirectionalReturn } from './sic/directional-return.ts';
-import { captureDecisionSprites, readNativeResolution, readRecordedResolutionReturns, type NativeResolution } from './sic/native-resolution.ts';
+import { captureDecisionSprites, readNativeResolution, readRecordedResolutionReturns, readResolutionStop, type NativeResolution } from './sic/native-resolution.ts';
 import { defaultRecoveryPack, isRecoveryStop } from './sic/active-recovery.ts';
 import { observeLs20Restart, recordPursuedObjective, type PursuedObjective } from './sic/recovery.ts';
 import ls20ReviewEvidence from './sic/ls20-review-evidence.json';
@@ -2307,7 +2307,7 @@ const agent = new BrowserV6Agent({
       }
     }
     if (state.status === 'stopped' && state.sessionId && state.reason) {
-      resolutionHistory.recordStop(state.sessionId, state.level, state.reason);
+      resolutionHistory.recordStop(state.sessionId, state.level, state.reason, readResolutionStop(state));
     }
     agentState = state;
     refreshSrcEditor(state);

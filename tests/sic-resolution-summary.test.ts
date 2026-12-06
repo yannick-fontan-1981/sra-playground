@@ -7,7 +7,32 @@ import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/
 import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { observeScopedWinningReaction } from '../src/sic/observed-role-completion.ts';
 import { chooseSwitchingJump, type JumpTile, type SwitchingScene } from '../src/sic/switching-jump-route.ts';
+import { chooseStagedMarkStep } from '../src/sic/staged-marks.ts';
 import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
+
+test('a deposit explanation uses the same coverage and source order as the command', () => {
+  const model = {
+    reference: { box: [9, 0, 20, 3], mark: [12, 1, 15, 2], color: 7 },
+    donors: [
+      { box: [0, 7, 7, 10], mark: [2, 8, 3, 9], color: 6 },
+      { box: [22, 7, 29, 10], mark: [25, 8, 26, 9], color: 6 },
+    ],
+    outlineHeight: 8,
+  } as const;
+  const local = { model: { ...model, donors: [...model.donors] }, resizeRef: null, rejected: [] };
+  const covered = chooseStagedMarkStep({ preview: [13, 14, 29, 21], layers: [] }, local);
+  assert.equal(covered?.input, 'ACTION5');
+  assert.deepEqual(covered?.selectedMark, model.donors[1].mark);
+  assert.match(covered?.alternatives?.[0]?.reason ?? '', /outside the outline.*alignment click first/);
+  const bothUncovered = chooseStagedMarkStep({ preview: [4, 14, 24, 21], layers: [] }, local);
+  assert.equal(bothUncovered?.input, 'ACTION6');
+  assert.deepEqual(bothUncovered?.selectedMark, model.donors[0].mark);
+  assert.match(bothUncovered?.alternatives?.[0]?.reason ?? '', /Both missing marks need alignment.*order it detected/);
+  const measured = { box: [22, 14, 29, 21], marks: [{ box: [25, 16, 26, 17], color: 8 }] } as const;
+  const oneMissing = chooseStagedMarkStep({ preview: [13, 22, 29, 29], layers: [{ ...measured, marks: [...measured.marks] }] }, local);
+  assert.deepEqual(oneMissing?.selectedMark, model.donors[0].mark);
+  assert.equal(oneMissing?.alternatives, undefined);
+});
 
 test('a winning arrival needs a new pattern at the destination and a change at its source', () => {
   const source = [[7, 7, 0, 0, 0, 0], [7, 0, 0, 0, 0, 0]];
@@ -593,6 +618,18 @@ test('the summary gives a command with an animation its own row inside a larger 
   assert.equal(witness?.proof?.label, 'Observed animation');
 });
 
+test('a stop links to a retained loss in the current level and clears when play continues', () => {
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: 1, completed: true });
+  history.observe({ sessionId: 'trial', level: 2, sequence: 2, command: 1, completed: false });
+  history.recordStop('trial', 2, 'no_admissible_prefix', { description: 'Up is blocked by an observed loss.', lossAction: 1 });
+  assert.equal(history.within('trial')[1]?.stopEvidenceAction, undefined);
+  history.recordStop('trial', 2, 'no_admissible_prefix', { description: 'Up is blocked by an observed loss.', lossAction: 2 });
+  assert.equal(history.within('trial')[1]?.stopEvidenceAction, 2);
+  history.observe({ sessionId: 'trial', level: 2, sequence: 3, command: 2, completed: false });
+  assert.equal(history.within('trial')[1]?.stopEvidenceAction, undefined);
+});
+
 test('retain the winning test and its measurement alongside official progression', () => {
   const history = new ResolutionHistory();
   history.observe({ sessionId: 'trial', sequence: 3, level: 2, command: 4, completed: true });
@@ -771,6 +808,31 @@ test('a plan change links to a real prior return in the same session', () => {
     explanation: 'The target became inactive.' });
   assert.equal(decide('other:epoch:1:revision:4:frame:other')?.resolutionEvidence?.revision, undefined);
   assert.equal(decide('trial:epoch:1:revision:5:frame:future')?.resolutionEvidence?.revision, undefined);
+});
+
+test('exhausted group tests explain the next approach once and keep the candidates open', () => {
+  const family = 'new_approach';
+  const ref = 'trial:epoch:2:revision:9:frame:current', older = 'trial:epoch:2:revision:5:frame:previous';
+  const refusal = (owner: string, attempts: number, lastAttemptRef: string, group = 'group_tests') => ({
+    family: owner, group, refusal: { reason: 'group_tests_exhausted', observation_ref: ref, release_authority: false,
+      attempts, candidates: 6, lastAttemptRef },
+  });
+  const decide = (groupTests: readonly ReturnType<typeof refusal>[], index = 0) => readNativeResolution({
+    sessionId: 'trial', sequence: 23, level: 2, phase: 'authorised_not_executed', lastDecision: family,
+    proposal: { actions: [{ action_ref: 'ACTION4' }], binding: { observation_ref: ref }, steps: [{}, {}],
+      resolutionSelection: { visited: ['group_tests', 'next_approach'], groupTests } },
+    trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index, admitted: true },
+      { kind: 'sic_native_plan', id: 'causal', observationRef: ref, authority: 'sicOnly', family, planned: 2 }],
+  })?.resolutionEvidence?.revision;
+  const first = refusal('first_try', 4, older), latest = refusal('second_try', 4, ref);
+  const irrelevant = refusal('unvisited', 10, ref, 'later_group');
+  assert.deepEqual(decide([first, latest, latest, irrelevant]), {
+    level: 2, action: null, observationRef: ref,
+    explanation: '2 approaches used 8 clicks to test the group response. Those approaches had no further test to offer on this board. SIC moved on to the next available approach.',
+    openQuestion: '6 candidates remain possible for the group response.',
+  });
+  assert.equal(decide([first, irrelevant]), undefined);
+  assert.equal(decide([first, latest], 1), undefined);
 });
 
 test('evidence links use the executed level and action after a transition and a reset', () => {

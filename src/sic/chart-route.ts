@@ -6,7 +6,7 @@ import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureCompactChart } from './compact-chart.ts';
 import { colorName } from './contact-discoveries.ts';
-import { publicActionLabels } from './public-command-label.ts';
+import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 
 export const chartRouteId = 'sic_chart_route';
 export const learnChartRouteId = 'sic_follow_observed_links';
@@ -24,8 +24,20 @@ const graph = compileStrategyGraph({ id: 'route_by_visible_links_and_prerequisit
 const directions = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION4: [1, 0] } as const;
 type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; visited: string[]; attempts: string[];
   evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[] };
-type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number };
+type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
+  goalTarget?: ChartPoint };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
+const chartLocation = (point: ChartPoint) => boardPixelLocation(...point);
+const positionList = new Intl.ListFormat('en', { type: 'conjunction' });
+
+function finishingBranches(edges: readonly ChartEdge[], target: ChartPoint) {
+  return edges.filter(edge => same(edge.to, target));
+}
+
+function roomsOnChart(edges: readonly ChartEdge[]) {
+  return edges.length === 1 ? `the chart room at ${chartLocation(edges[0]!.from)}`
+    : `the chart rooms at ${positionList.format(edges.map(edge => chartLocation(edge.from)))}`;
+}
 
 function boundaryAdmission(edge: ChartEdge, color: number, chart: MeasuredChart, frames: readonly NativeRows[], final: NativeRows) {
   const [dx, dy] = edge.delta, width = final[0]!.length, height = chart.field_bottom, thickness = 2 * chart.nodes[0]!.size;
@@ -139,7 +151,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const provisional = Array.isArray(chart.unconfirmed) && offer.edges.some(edge => chart.unconfirmed.includes(chartEdgeKey(edge)));
       const reason = provisional ? 'Test the next connection suggested by touching rooms on the compact chart' : label;
       const isPrerequisite = strategy === 'visit_visible_prerequisite';
-      const landingOptions = isPrerequisite ? 0 : offer.edges.filter(edge => same(edge.to, offer.target.center)).length;
+      const goalTarget = isPrerequisite ? undefined : offer.target.center;
+      const endingBranches = goalTarget ? finishingBranches(offer.edges, goalTarget) : [];
+      const landingOptions = endingBranches.length;
       const isFinalLink = landingOptions === offer.edges.length;
       const ink = colorName(offer.target.inside!, observation.palette ?? []);
       const direction = publicActionLabels[offer.action.action_ref];
@@ -153,7 +167,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
             ? ` It can reach ${goalMarker} now from ${locationsAtGoal}.` : ` The longest route takes ${offer.distance} moves to reach ${goalMarker}.`}`
             : `${direction} starts the shortest usable route of ${offer.distance} moves to ${goalMarker} from ${room}.`;
       const expected = isFinalLink ? 'Check whether this last connection advances the game, and look for a position mark that confirms the landing.'
-        : landingOptions > 0 ? `Check for a position mark near ${goalMarker} or an advance to the next level.`
+        : landingOptions > 0 ? `This move reaches ${goalMarker} on the chart only from ${roomsOnChart(endingBranches)}. Check for a position mark at the destination or an advance to the next level.`
         : provisional ? 'Check whether this direction really leads through the suggested connection.'
         : isPrerequisite && offer.distance === 1 ? `Check whether reaching this marker adds ${ink} to a visible slot.`
           : 'Compare the returned room and any visible position mark with the next link in the chart.';
@@ -169,6 +183,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const projectedPaths = { destination: isPrerequisite ? `the ${ink} marker with the matching link color` : goalMarker,
         paths: offer.routes.map((route, index) => [positions[index]!, ...route!.map(edge => edge.to)]) };
       return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
+        ...(goalTarget ? { goalTarget } : {}),
         steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -204,7 +219,12 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         const direction = publicActionLabels[command.action_ref];
         const paths = proposal.landingOptions === edges.length ? 'every plausible position'
           : `${proposal.landingOptions} of the ${edges.length} plausible positions`;
-        return { events: [], reviewEvidence: `${direction} was predicted to reach the marker matching the start from ${paths}. The landing remains unverified in the returned frames.` };
+        const target = proposal.goalTarget;
+        const favored = target && proposal.landingOptions < edges.length ? finishingBranches(edges, target) : [];
+        const inference = favored.length
+          ? ` If reaching that marker completes the level, the advance favors ${roomsOnChart(favored)} as the position before the move.`
+          : '';
+        return { events: [], reviewEvidence: `${direction} was predicted to reach the marker matching the start from ${paths}.${inference} The returned images leave the landing position open.` };
       }
       const from = chartInventory(first, local.chart);
       const changed = chartScene(first, local.chart) !== chartScene(second, local.chart);

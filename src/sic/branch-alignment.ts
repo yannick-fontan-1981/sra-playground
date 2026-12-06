@@ -12,6 +12,7 @@ import { arrangeDirectedBranches, directedBranchBox, directedBranchOpenings, dir
   placeDirectedBranches, projectDirectedBranches, verifyDirectedBranches, type DirectedBranchLayout } from './directed-branch-layout.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
+import { explainOrderedControlProbe } from './ordered-control-probe.ts';
 
 export const branchAlignmentId = 'sic_branch_alignment';
 export const verifyBranchAlignmentId = 'sic_verify_branch_alignment';
@@ -345,7 +346,9 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
         throw error;
       }
       const [positions, active] = current, contextKey = (action: NativeCommand) => JSON.stringify([current, action]);
-      const unused = keys.filter(action => !local.controls[action] && !local.tried.includes(contextKey(plain(action))));
+      const measured = (input: string) => !!local.controls[input];
+      const triedHere = (input: string) => local.tried.includes(contextKey(plain(input)));
+      const unused = keys.filter(input => !measured(input) && !triedHere(input));
       const displaced = displacements?.flatMap((value, index) => value === 0 ? [] : [index]);
       const index = displaced?.includes(active) ? active : displaced?.[0] ?? active;
       const box = branchBbox(positions[index]!, model.bars[index]!.length, model);
@@ -371,6 +374,10 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       const launching = strategy === 'P05' && !!launch;
       const phase = strategy === 'P07' ? 'align_contributor_to_openings' : launching ? 'test_aligned_propagation'
         : selecting ? 'select_unaligned_contributor' : 'learn_contributor_control';
+      const probeExplanation = launching || phase === 'learn_contributor_control'
+        ? explainOrderedControlProbe(action.action_ref, keys, 'with the bars in these positions and the same bar highlighted',
+          measured, triedHere)
+        : null;
       const attempt = contextKey(action);
       if (local.tried.includes(attempt)) return null;
       const label = branchAlignmentStrategies[phase], parent = 'G_official_completion';
@@ -395,15 +402,21 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
         const projected = approach[i];
         const rays = projected && branchPropagated(projected[0].map(position => position[model.tangent] / model.unit), model);
         const predicted = rays ? model.goals.filter(goal => rays.has(goal)).length : undefined;
-        const description = launching ? launchExplanation(model.goals.length) : projected ? {
+        const launchDescription = launching ? launchExplanation(model.goals.length) : null;
+        const description = launchDescription ? {
+          ...launchDescription,
+          why: `${launchDescription.why} ${probeExplanation!.why}`,
+          alternatives: probeExplanation!.alternatives,
+        } : projected ? {
           why: `The branch layout uses the bar starting at ${boardPoint(planned)} to split the flow toward the marked openings.`,
           expected: `Check the bar at ${boardPoint(projected[0][index]!)}. The projected flow from that arrangement reaches ${predicted} of ${model.goals.length} openings.`,
         } : selecting ? {
           why: `The next alignment needs the bar at ${boardPoint(positions[index]!)} to move toward ${boardPoint(planned)}.`,
           expected: 'Check that the highlight moves to that bar before moving it.',
         } : {
-          why: 'SIC needs to measure this input before using it to position the bar for the branch layout.',
-          expected: 'Compare the bar’s position and which piece carries the highlight after the command.',
+          why: `${probeExplanation!.why} SIC needs to measure how this command moves the selected bar so it can line it up with the openings.`,
+          expected: 'Check where the bar moves and whether the same piece stays highlighted.',
+          alternatives: probeExplanation!.alternatives,
         };
         return { action: input, expected_after: projected ?? null, resolutionExplanation: { ...description, evidence },
           ...(binding ? { point_binding: binding } : {}) };
@@ -536,7 +549,9 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       const attempt = index === 0 ? proposal.attempt : JSON.stringify([current, issued]);
       state = { ...local, controls, controlEvidence, positions: next?.[0] ?? current[0], stopped: !next || proposal.launch,
         tried: [...local.tried, attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [], reviewEvidence, ...completion };
+      const learnedControl = !expected && !proposal.launch && !local.controls[issued.action_ref] && controls[issued.action_ref];
+      return { events: [], reviewEvidence, ...completion, ...(learnedControl && reviewEvidence
+        ? { resolutionFinding: { verdict: 'supported', observed: reviewEvidence } } : {}) };
     },
     state: () => ({ state, confirmed, stacked, ...(directed ? { directed } : {}) }),
     restore(value: NativeRecord) {
