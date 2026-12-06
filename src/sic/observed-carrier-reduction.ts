@@ -230,12 +230,21 @@ function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, lo
   const reduced = before[0].length - after[0].length;
   const landing = choice.landing && visibleBoardPosition(local, choice.landing);
   const earlierLanding = priorView && choice.landing && visibleBoardPosition(priorView, choice.landing);
-  const arrived = !matched || !choice.landing ? '' : !landing ? 'The planned landing is outside the current view. '
-    : priorView && earlierLanding !== landing ? `The piece reached the planned landing, now shown at ${landing}. `
-      : `The piece reached ${landing}. `;
-  if (reduced > 0) return arrived + (reduced === 1 ? 'The measured piece count decreased by one.' : `The measured piece count decreased by ${reduced}.`);
-  if (reduced !== 0) return undefined;
-  return arrived + (matched && choice.intermediate ? 'The intermediate piece or support stayed in place.' : 'The tracked piece count stayed the same.');
+  const arrived = !matched || !choice.landing ? '' : !landing ? 'The planned landing is outside the current view.'
+    : priorView && earlierLanding !== landing ? `The piece reached the planned landing, now shown at ${landing}.`
+      : `The piece reached ${landing}.`;
+  let crossing: string | undefined;
+  if (matched && choice.source && choice.landing && choice.effect && choice.effect[0].length < before[0].length) {
+    const middle: ReductionPoint = [(choice.source[0] + choice.landing[0]) / 2, (choice.source[1] + choice.landing[1]) / 2];
+    if (hasPosition(before[0], middle) && !hasPosition(after[0], middle)) {
+      const position = visibleBoardPosition(local, middle);
+      crossing = position ? `The crossed piece disappeared from ${position}${priorView ? ' in the shifted view' : ''}.`
+        : 'The crossed square is outside the current view. This return leaves its occupancy unverified.';
+    }
+  }
+  const count = reduced > 0 ? reduced === 1 ? 'The measured piece count decreased by one.' : `The measured piece count decreased by ${reduced}.`
+    : reduced === 0 ? matched && choice.intermediate ? 'The intermediate piece or support stayed in place.' : 'The tracked piece count stayed the same.' : '';
+  return [arrived, crossing, count].filter(Boolean).join(' ') || undefined;
 }
 
 const packed = (scene: ReductionScene) => packReductionState(reductionState(scene));
