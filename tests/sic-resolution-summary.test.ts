@@ -263,12 +263,16 @@ test('an observed submission shows the prepared board without borrowing a later 
     kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [{
       action, before: 'trial:epoch:1:revision:4:frame:prepared', after: 'trial:epoch:2:revision:5:frame:next',
       effect: 'The submitted arrangement matched the visible reference.',
-      completion: { frameIndex: null, bounds: [1, 0, 2, 0] },
+      completion: { frameIndex: null, bounds: [1, 0, 2, 0], focus: [
+        { label: 'Sample', box: [1, 0, 1, 0] }, { label: 'Matching region', box: [2, 0, 2, 0] },
+        { label: 'Outside the submitted region', box: [0, 0, 0, 0] },
+      ] },
     }],
   }] });
   history.recordEffects(sessionId, recorded, { action, before: [[0, 1, 2]], frames: [[[9, 9, 9]]] });
   assert.deepEqual(history.within(sessionId)[0]?.timeline[0]?.proof, {
     action, label: 'Submitted arrangement', beforeLabel: 'Board at submission', before: [[1, 2]], after: null,
+    focus: [{ label: 'Sample', box: [0, 0, 0, 0] }, { label: 'Matching region', box: [1, 0, 1, 0] }],
   });
 });
 
