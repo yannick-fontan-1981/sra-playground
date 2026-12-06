@@ -124,7 +124,7 @@ import { informationStrategies, isInformationStrategy, type InformationStrategy 
 import { openNeedLabels, readSicNeed } from './need-registry.ts';
 import { openingCuriosityLabel } from './opening-curiosity.ts';
 import { isFrontierInputOrder, type FrontierChoiceEvidence, type FrontierInputOrder, type FrontierLocalRule } from './frontier-configuration.ts';
-import type { NativeAnimationWitness, NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCompletionWitness, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 const situationStrategies = { ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
   ...transportContactStrategies, ...bandAlignmentStrategies, ...sharedArrivalStrategies, ...outlineServiceStrategies,
@@ -237,6 +237,7 @@ export interface NativeResolution {
   readonly nextIndex: number | null;
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
     readonly observed?: string;
+    readonly boardFingerprint?: string;
     readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
     readonly frontierOutcome?: { readonly objective: string; readonly status: 'observed' | 'access_interrupted' };
     readonly viewOutcome?: { readonly objective: string; readonly status: 'expanded' | 'no_new_area' | 'unregistered'; readonly newPixels: number | null };
@@ -327,7 +328,7 @@ export interface RecordedResolutionReturn {
   readonly action: number;
   readonly effect: string;
   readonly completion?: NativeCompletionWitness;
-  readonly animation?: NativeAnimationWitness;
+  readonly animation?: NativeReturnAnimation;
 }
 
 function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
@@ -361,9 +362,11 @@ export function readRecordedResolutionReturns(agent: {
     const effect = typeof item?.effect === 'string' ? item.effect.trim() : '';
     if (!action || action > agent.sequence || action <= agent.sequence - count || !before || !after
       || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
-    const completion = readBoardWitness(item?.completion), rawAnimation = readBoardWitness(item?.animation);
+    const completion = readBoardWitness(item?.completion), animationRecord = record(item?.animation);
+    const rawAnimation = readBoardWitness(animationRecord);
     const animation = rawAnimation && rawAnimation.frameIndex !== null
-      ? { frameIndex: rawAnimation.frameIndex, bounds: rawAnimation.bounds } : undefined;
+      ? { frameIndex: rawAnimation.frameIndex, bounds: rawAnimation.bounds,
+        ...(animationRecord?.comparison === 'tracked_sites' ? { comparison: 'tracked_sites' as const } : {}) } : undefined;
     return [{ level: Number(before[1]), action, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }];
   });
 }
@@ -450,6 +453,8 @@ export function readNativeResolution(agent: {
   const verdict = finding?.verdict;
   const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
   const observed = label(finding?.observed) ?? label(result?.observed);
+  const boardFingerprint = typeof result?.observation_ref === 'string'
+    ? /:frame:([a-f0-9]{16})$/.exec(result.observation_ref)?.[1] : undefined;
   const scope = `${agent.sessionId}:epoch:`;
   const history: NativeResolution['history'] = entries.flatMap(event => {
     const ref = event?.observation_ref;
@@ -1926,6 +1931,7 @@ export function readNativeResolution(agent: {
     history, outcome: outcomeFamily && (result?.matched === null || typeof result?.matched === 'boolean')
       ? { family: outcomeFamily, matched: result.matched, reason: label(result.reason),
         ...(observed ? { observed } : {}), ...(experimentVerdict ? { experimentVerdict } : {}),
+        ...(boardFingerprint ? { boardFingerprint } : {}),
         ...(recoveryNeed ? { recoveryNeed } : {}), ...(frontierOutcome ? { frontierOutcome } : {}), ...(viewOutcome ? { viewOutcome } : {}),
         ...(informationOutcome ? { informationOutcome } : {}) } : null };
 }

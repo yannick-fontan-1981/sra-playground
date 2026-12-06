@@ -2556,6 +2556,11 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       lastAction.addEventListener('click', () => openAction(action, level.level));
       content.append(lastAction);
     }
+    if (level.repeatedReturns) {
+      const { firstAction, actions, period } = level.repeatedReturns;
+      const sequence = period === 1 ? 'The same command and visible board' : `The same sequence of ${period} commands and visible boards`;
+      showField(content, 'Repeated returns', `${sequence} repeated across the last ${actions} actions, starting at action ${firstAction}.`);
+    }
     if (level.recentObjectives) {
       const { commands, repeated } = level.recentObjectives;
       const objectives = repeated.map(({ title, count }) => `${count} pursued “${title}”`).join(' and ');

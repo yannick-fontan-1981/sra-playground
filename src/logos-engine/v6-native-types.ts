@@ -118,10 +118,14 @@ export interface NativeAnimationWitness {
   readonly bounds: NativeBox;
 }
 
+export interface NativeReturnAnimation extends NativeAnimationWitness {
+  readonly comparison?: 'tracked_sites';
+}
+
 export interface NativeRecordResult extends NativeRecord {
   readonly events: readonly unknown[];
   readonly resolutionCompletion?: NativeCompletionWitness;
-  readonly resolutionAnimation?: NativeAnimationWitness;
+  readonly resolutionAnimation?: NativeReturnAnimation;
   readonly resolutionFinding?: {
     readonly verdict: 'supported' | 'refuted' | 'undecided';
     readonly observed: string;
