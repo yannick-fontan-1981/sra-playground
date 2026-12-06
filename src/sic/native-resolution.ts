@@ -1477,8 +1477,14 @@ export function readNativeResolution(agent: {
   if (situationCard && (family === stagedMarksId || family === verifyCombinedMarksId)) {
     const preview = bounds(card?.focus), target = bounds(card?.target);
     const fixture = bounds(card?.fixture), reference = bounds(card?.reference);
+    const selectedMark = bounds(card?.selectedMark);
     if (preview) subjects.push({ label: 'Placement preview', box: preview });
-    if (target) subjects.push({ label: fixture ? 'Proposed placement' : 'Visible mark source or reference', box: target });
+    if (selectedMark) subjects.push({ label: 'Selected source mark', box: selectedMark });
+    else if (target) subjects.push({ label: fixture ? 'Proposed placement' : 'Visible mark source or reference', box: target });
+    if (Array.isArray(card?.otherMarks)) for (const mark of card.otherMarks) {
+      const box = bounds(mark);
+      if (box) subjects.push({ label: 'Other missing source mark', box });
+    }
     if (fixture) subjects.push({ label: 'Fixed support', box: fixture });
     if (reference) subjects.push({ label: 'Target to reach', box: reference });
     if (Array.isArray(card?.carriers)) for (const carrier of card.carriers) {

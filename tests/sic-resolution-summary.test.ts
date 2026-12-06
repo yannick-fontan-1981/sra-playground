@@ -7,7 +7,32 @@ import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/
 import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { observeScopedWinningReaction } from '../src/sic/observed-role-completion.ts';
 import { chooseSwitchingJump, type JumpTile, type SwitchingScene } from '../src/sic/switching-jump-route.ts';
+import { chooseStagedMarkStep } from '../src/sic/staged-marks.ts';
 import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
+
+test('a deposit explanation uses the same coverage and source order as the command', () => {
+  const model = {
+    reference: { box: [9, 0, 20, 3], mark: [12, 1, 15, 2], color: 7 },
+    donors: [
+      { box: [0, 7, 7, 10], mark: [2, 8, 3, 9], color: 6 },
+      { box: [22, 7, 29, 10], mark: [25, 8, 26, 9], color: 6 },
+    ],
+    outlineHeight: 8,
+  } as const;
+  const local = { model: { ...model, donors: [...model.donors] }, resizeRef: null, rejected: [] };
+  const covered = chooseStagedMarkStep({ preview: [13, 14, 29, 21], layers: [] }, local);
+  assert.equal(covered?.input, 'ACTION5');
+  assert.deepEqual(covered?.selectedMark, model.donors[1].mark);
+  assert.match(covered?.alternatives?.[0]?.reason ?? '', /outside the outline.*alignment click first/);
+  const bothUncovered = chooseStagedMarkStep({ preview: [4, 14, 24, 21], layers: [] }, local);
+  assert.equal(bothUncovered?.input, 'ACTION6');
+  assert.deepEqual(bothUncovered?.selectedMark, model.donors[0].mark);
+  assert.match(bothUncovered?.alternatives?.[0]?.reason ?? '', /Both missing marks need alignment.*order it detected/);
+  const measured = { box: [22, 14, 29, 21], marks: [{ box: [25, 16, 26, 17], color: 8 }] } as const;
+  const oneMissing = chooseStagedMarkStep({ preview: [13, 22, 29, 29], layers: [{ ...measured, marks: [...measured.marks] }] }, local);
+  assert.deepEqual(oneMissing?.selectedMark, model.donors[0].mark);
+  assert.equal(oneMissing?.alternatives, undefined);
+});
 
 test('a winning arrival needs a new pattern at the destination and a change at its source', () => {
   const source = [[7, 7, 0, 0, 0, 0], [7, 0, 0, 0, 0, 0]];
