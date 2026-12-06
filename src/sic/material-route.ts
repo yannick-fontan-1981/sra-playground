@@ -14,6 +14,7 @@ import { observeGuardDiversion, planGuardDiversion, type GuardDiversion, type Gu
 import { observeCombinedEncounter, planCombinedEncounter, type EncounterMemory, type EncounterStep } from './material-route-encounter.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { observeScopedWinningReaction } from './observed-role-completion.ts';
 
 export const materialRouteId = 'sic_material_route';
 export const verifyConnectedRouteId = 'sic_verify_connected_route';
@@ -394,7 +395,19 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
               reviewEvidence: 'The full pattern of the controlled piece appeared on the planned tile, and the previous tile showed its floor again.' };
           }
         }
-        return { events: [], ...(to ? { reviewEvidence: `The final command aimed for the connected tile at ${tilePosition(to)}. The landing remains unverified in the return.` } : {}) };
+        if (!to) return { events: [] };
+        const start = displayBox(actor.bbox), landing = displayBox(to);
+        const scope = encloseReturnRegions(start, [landing]);
+        const edgeRow = first.length - 1;
+        const edge: NativeBox = [0, edgeRow, first[0]!.length - 1, edgeRow];
+        const reaction = observeScopedWinningReaction(before, after, first, second, frames, [scope, edge], [start, landing]);
+        const edgeAfter = reaction && frames[reaction.resolutionCompletion.frameIndex]?.[edgeRow];
+        const edgeChanges = edgeAfter ? first[edgeRow]!.filter((ink, x) => ink !== edgeAfter[x]).length : 0;
+        const intended = `The final command aimed for the connected tile at ${tilePosition(to)}.`;
+        const edgeDetail = edgeChanges ? ` The bottom edge also changed at ${edgeChanges} ${edgeChanges === 1 ? 'pixel' : 'pixels'}.` : '';
+        const uncertainty = 'The landing remains unverified in the return.';
+        return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
+          reviewEvidence: [intended, reaction ? `The animation shows a change along the approach. ${reaction.detail}${edgeDetail}` : '', uncertainty].filter(Boolean).join(' ') };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       if (choice.encounter) {

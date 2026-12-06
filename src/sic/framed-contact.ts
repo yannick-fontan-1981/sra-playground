@@ -4,7 +4,7 @@ import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativePro
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
-import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
+import { completionAnimationOnOldBoard, observeScopedWinningReaction } from './observed-role-completion.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureInsetContact } from './inset-contact.ts';
@@ -187,9 +187,14 @@ function observeInsetArrival(proposal: Proposal, body: Body, source: NativePoint
     footprint(plan.target, body.pitch), first, active, () => true);
   if (witness) return { events: [], resolutionCompletion: { ...witness, effectOnly: true as const },
     reviewEvidence: `The animation shows the piece reach ${landing}${arrivedAtTarget ? ', the inlaid motif it was approaching' : ` on its way to the inlaid motif at ${target}`}. The exact winning condition remains open.` };
-  return { events: [], reviewEvidence: arrivedAtTarget
-    ? `SIC expected the piece to reach the inlaid motif at ${target}. The board transition leaves contact unverified.`
-    : `The level advanced during the approach to the inlaid motif at ${target}. The projected next position was ${landing}, which remains unverified.` };
+  const start = footprint(source, body.pitch), end = footprint(plan.landing, body.pitch);
+  const region = encloseReturnRegions(start, [end]);
+  const reaction = observeScopedWinningReaction(before, after, first, second, frames, [region], [start, end]);
+  const forecast = arrivedAtTarget
+    ? `SIC expected the piece to reach the inlaid motif at ${target}. The available images leave contact unverified.`
+    : `The level advanced during the approach to the inlaid motif at ${target}. The projected next position was ${landing}, which remains unverified.`;
+  return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
+    reviewEvidence: reaction ? `${reaction.detail} ${forecast}` : forecast };
 }
 
 function orientedExitEvidence(local: OrientedCycleState, step: CompositeCycleStep, first: NativeRows, frames: readonly NativeRows[]) {
@@ -851,7 +856,20 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           }
           transfer = { epoch: before.level_epoch, rotation, confirmedMoves: state.confirmedMoves, victory: after.observation_ref };
           meter.observe(after.level_epoch, after.observation_ref, second);
-          return compositeEvidence ?? { events: [], reviewEvidence: 'SIC reused the measured rotation to prepare the motif alignment. The board transition leaves the expected arrival unverified.' };
+          if (compositeEvidence) return compositeEvidence;
+          const body = proposal.adoptedBody ?? state.body;
+          const landing = walk?.landing ?? proposal.plan?.landing;
+          const start = body && footprint(walk?.from ?? body.at, body.pitch);
+          const end = body && landing && footprint(landing, body.pitch);
+          const reserve = state.reserveBand ?? proposal.managed?.reserveBand;
+          const gauge: NativeBox | undefined = reserve && [reserve.left, reserve.row, reserve.right - 1, reserve.row + 1];
+          const reaction = start && end && observeScopedWinningReaction(before, after, first, second, frames,
+            [encloseReturnRegions(start, [end]), ...(gauge ? [gauge] : [])], [start, end]);
+          const observedFrame = reaction && frames[reaction.resolutionCompletion.frameIndex];
+          const spent = reserve && observedFrame ? reserveSteps(first, reserve) - reserveSteps(observedFrame, reserve) : 0;
+          const cost = spent > 0 ? ` The measured reserve fell by ${moves(spent)}.` : '';
+          return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
+            reviewEvidence: `SIC reused the measured rotation to prepare the motif alignment.${landing ? ` The move was expected to reach ${position(landing)}.` : ''}${reaction ? ` ${reaction.detail}${cost}` : ''} The available images leave the final arrival unverified.` };
         }
         if (compositeEvidence && (after.level_epoch !== before.level_epoch || after.state !== before.state)) return compositeEvidence;
         const step = proposal.cycle?.step;

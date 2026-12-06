@@ -4,6 +4,8 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { blockedRouteStep, rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
 import { sicNeedId } from './need-identity.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observeScopedWinningReaction } from './observed-role-completion.ts';
 
 export const pointReachId = 'sic_point_reach';
 export const verifyPointAccessId = 'sic_verify_measured_point_access';
@@ -20,6 +22,10 @@ const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const inside = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => x >= l && x <= r && y >= t && y <= b;
 const square = (p: Part, n: number) => width(p.bbox) === n && height(p.bbox) === n && p.area === n ** 2;
 const pointLabel = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
+const spriteBox = ([x, y]: NativePoint, side: number): NativeBox => {
+  const half = Math.floor(side / 2);
+  return [x - half, y - half, x - half + side - 1, y - half + side - 1];
+};
 
 export function measurePointReach(rows: NativeRows, parts: Part[]): Layout | null {
   const frameWidth = rows[0]?.length ?? 0;
@@ -101,8 +107,6 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
         subjects: [layout.goal.join(',')], parentObjective: parent, satisfactionContract: 'official_progress_after_receptor_contact' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = verifyPointAccessId + ':' + need.id, action = { action_ref: 'ACTION6', data: { x: target[0], y: target[1] } };
-      const half = Math.floor(layout.side / 2);
-      const sprite = ([x, y]: NativePoint): NativeBox => [x - half, y - half, x - half + layout.side - 1, y - half + layout.side - 1];
       const situation = strategy === 'P05' ? 'Test whether the sprite can move to a nearby point and measure the cost'
         : contact ? 'Test contact with the framed receptor using the measured range' : 'Move toward the receptor in steps supported by the measured range';
       const destination = pointLabel(target);
@@ -120,7 +124,7 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
         sicSituationCard: { strategy, need: 'Reach the receptor within the visible reserve', situation, evidence, agenda: [],
-          mode, triggerCard: decision.receipt.workflow, actor: sprite(actor), focus: sprite(target), goal: layout.goal, reserve: layout.reserve },
+          mode, triggerCard: decision.receipt.workflow, actor: spriteBox(actor, layout.side), focus: spriteBox(target, layout.side), goal: layout.goal, reserve: layout.reserve },
         question: { reason: situation, hypothesis_refs: evidence }, route_refs: evidence,
         compositions: [{ id, observed: false, open_question: situation, relations: ['contributes_to:' + parent] }],
         sicLocalDecision: { strategy, objective: { id, label: navigationPrimitives[strategy], parent }, need },
@@ -141,11 +145,20 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
       return { matched: arrived && (proposal.local.unitCost === null || spent === proposal.local.unitCost), seal_prefix: true,
         reason: arrived ? 'point_landing_observed' : spent > 0 ? 'point_refused_and_reserve_spent' : 'point_landing_missing' };
     },
-    record(before, after, _action, _first, second, proposal) {
+    record(before, after, _action, first, second, proposal, _index, frames = []) {
       const { local, actor, target, reserve } = proposal;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
-        return { events: [], ...(after.levels_completed > before.levels_completed && inside(local.layout.goal, target)
-          ? { reviewEvidence: `SIC clicked inside the receiving frame at ${pointLabel(target)}. The square’s landing at that point remains unverified in the return.` } : {}) };
+        if (after.levels_completed <= before.levels_completed || !inside(local.layout.goal, target)) return { events: [] };
+        const { layout } = local;
+        const start = spriteBox(actor, layout.side), destination = spriteBox(target, layout.side);
+        const movement = encloseReturnRegions(start, [destination]);
+        const reaction = observeScopedWinningReaction(before, after, first, second, frames, [movement, layout.goal, layout.reserve],
+          [start, destination, layout.goal, layout.reserve]);
+        const frame = reaction && frames[reaction.resolutionCompletion.frameIndex];
+        const spent = frame ? reserve - pointReachReserve(frame, layout) : 0;
+        const cost = spent > 0 ? ` The reserve bar shrank by ${spent} ${spent === 1 ? 'pixel' : 'pixels'} before the scene changed.` : '';
+        return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
+          reviewEvidence: `SIC clicked inside the receiving frame at ${pointLabel(target)}. ${reaction ? reaction.detail + cost + ' ' : ''}The square’s final position remains unverified.` };
       }
       const actual = pointReachActor(geometricComponents(second), local.layout), arrived = !!actual && same(actual, target);
       const distance = Math.hypot(actor[0] - target[0], actor[1] - target[1]);
