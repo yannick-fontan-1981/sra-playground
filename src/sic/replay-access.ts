@@ -100,21 +100,52 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
   const remaining = countLabel(recording.route.length, 'move');
   const replay = replayCheck(recording, expected);
   const choiceBasis = recording.node ? recording.contactChoice : undefined;
-  const reason = choiceBasis
-    ? choiceBasis.reachable === 1
-      ? `SIC chose ${goal} as the only reachable contact. ${remaining} left.`
-      : choiceBasis.alternative === choiceBasis.moves
-        ? `SIC chose ${goal} first in its test order among equally short routes. ${remaining} left.`
-        : `The route SIC chose to ${goal} takes ${countLabel(choiceBasis.moves, 'move')}. The shortest route to another contact takes ${countLabel(choiceBasis.alternative!, 'move')}. ${remaining} left.`
-    : !recording.node && recording.paths.length && recording.paths.length >= recording.scene.slots.length - 1
-      ? `The recorded routes fill the slots available for replays. The plan heads for ${goal} with ${remaining} left.`
-      : `The route to ${goal} has ${remaining} left.`;
+  let reason = `The route to ${goal} has ${remaining} left.`;
+  if (choiceBasis) {
+    if (recording.route.length < choiceBasis.moves) {
+      reason = `Continue to ${goal}. ${remaining} left.`;
+    } else if (choiceBasis.considered === 1) {
+      reason = `SIC chose ${goal} as the only contact eligible for this test. ${remaining} left.`;
+    } else if (choiceBasis.reachable === 1) {
+      reason = `SIC found one usable route to a contact in the current model. It leads to ${goal} in ${remaining}.`;
+    } else if (choiceBasis.alternative === choiceBasis.moves) {
+      reason = `SIC chose ${goal} first in its test order among equally short routes. ${remaining} left.`;
+    } else if (choiceBasis.alternative !== undefined) {
+      reason = `The route SIC chose to ${goal} takes ${remaining}. The shortest route to another contact takes ${countLabel(choiceBasis.alternative, 'move')}.`;
+    }
+  } else if (!recording.node && recording.paths.length && recording.paths.length >= recording.scene.slots.length - 1) {
+    reason = `The recorded routes fill the slots available for replays. The plan heads for ${goal} with ${remaining} left.`;
+  }
   return {
     why: `${reason} ${replay.support
       ? `This landing uses ground at ${location(replay.support)} that an earlier recording is predicted to restore.`
       : replay.hasRecordings ? `This landing fits the measured geometry and the recorded pieces’ positions on step ${tick}.`
         : 'The next landing follows the geometry and direction commands already measured.'}`,
     expected: [`Check the controlled piece at ${location(expected)}.`, ...replay.check.map(check => `Also check for ${check}.`)].join(' '),
+  };
+}
+
+function explainRecordedRoute(choice: RecordingChoice, from: NativePoint) {
+  if (choice.intent !== 'move') return {};
+  const { recording, destination } = choice;
+  const choiceBasis = recording.node ? recording.contactChoice : undefined;
+  const alternatives = choiceBasis && recording.route.length === choiceBasis.moves ? (choiceBasis.alternatives ?? []).map(({ position, moves }) => ({
+    id: `Approach the contact at ${location(position)}`,
+    applicability: 'applicable',
+    result: moves === null ? 'no_plan' : 'lower_priority',
+    reason: moves === null ? 'The search found no usable approach to this contact with the measured floor and replayed pieces.'
+      : moves === choiceBasis.moves ? `This route also takes ${countLabel(moves, 'move')}. SIC chose the first contact in the test order.`
+        : `This route takes ${countLabel(moves, 'move')}. The selected contact takes ${countLabel(choiceBasis.moves, 'move')}.`,
+  })) : [];
+  const jump = recording.route.findIndex(step => step.entry);
+  const walk = jump < 0 ? recording.route : recording.route.slice(0, jump);
+  const paths = walk.length ? [[from, ...walk.map(step => step.position)]] : [];
+  return {
+    ...(alternatives.length ? { alternatives } : {}),
+    ...(paths.length ? { projectedPaths: {
+      destination: jump < 0 ? `${recording.node ? 'Contact' : 'Receiver'} at ${location(destination)}` : 'Approach to the linked frame',
+      paths,
+    } } : {}),
   };
 }
 
@@ -249,7 +280,8 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
   return {
     status: 'proposed', kind: family, actions, needId: need.id, recordingChoice: choice,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action: choice.command, expected_after: choice.expected,
-      resolutionExplanation: { ...explainRecording(choice, measuringShift?.block, pulseProbe, transfer), evidence } }],
+      resolutionExplanation: { ...explainRecording(choice, measuringShift?.block, pulseProbe, transfer),
+        ...explainRecordedRoute(choice, from), evidence } }],
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
       edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
     sicSituationCard: { strategy, need: 'Keep the recorded contacts active while reaching the receiver', situation, evidence, agenda: [],
@@ -383,7 +415,9 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         situation = 'Test the remaining control while the distant passage is open';
       }
       const known = proposed && Object.entries(local.controls).find(([, delta]) => equal(delta, proposed!.delta))?.[0];
-      const probe = !known && !replayAction ? controls.find(input => !local.controls[input] && !local.tried.includes(positionKey(from) + ':' + input)) : null;
+      const untested = !known && !replayAction
+        ? controls.filter(input => !local.controls[input] && !local.tried.includes(positionKey(from) + ':' + input)) : [];
+      const probe = untested[0];
       const input = known ?? replayAction ?? probe;
       if (!input) return null;
       const facts = { routeSupported: !!known, eligibleProbe: !!(replayAction || probe), knownInteraction: false, mode };
@@ -422,6 +456,11 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         expected: local.entered.length && !local.restored && equal(from, contact)
           ? 'Check which way the piece moves. If it leaves the contact, compare the distant patch with how it looked before contact.'
           : 'Check whether the controlled piece moves one cell and in which direction.',
+        alternatives: untested.slice(1, 4).map(action => ({
+          id: observedCommandLabel(action)!,
+          applicability: 'applicable', result: 'lower_priority',
+          reason: `Its effect is still open here. SIC tests ${inputLabel} first in the order of unmeasured controls.`,
+        })),
       } : local.replay ? {
         why: completed ? 'The recording is due to have reached its contact. The visible footholds support a route toward the receiver.'
           : 'This move uses a tile already measured open and tests where the other piece is on its recorded route.',
