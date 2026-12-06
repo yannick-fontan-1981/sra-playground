@@ -2148,6 +2148,26 @@ function reflectedRoute(field: RelayField | undefined, relay: RelayStep, origin:
   }
 }
 
+type LinkedFieldChange = {
+  cell: number;
+  subject: 'passage' | 'platform';
+  effect: 'open' | 'close' | 'become available' | 'retract';
+};
+
+function groupLinkedFieldChanges(changes: readonly LinkedFieldChange[]) {
+  const grouped = new Map<string, Omit<LinkedFieldChange, 'cell'> & { cells: number[] }>();
+  for (const { cell, subject, effect } of changes) {
+    const key = `${subject}:${effect}`;
+    const group = grouped.get(key) ?? { subject, effect, cells: [] };
+    group.cells.push(cell);
+    grouped.set(key, group);
+  }
+  return [...grouped.values()];
+}
+
+const linkedFieldCount = ({ subject, cells }: ReturnType<typeof groupLinkedFieldChanges>[number]) =>
+  `${cells.length} ${subject}${cells.length === 1 ? '' : 's'}`;
+
 function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string) {
   const relay = step.relay, platform = step.platform;
   if (!relay && !platform) return undefined;
@@ -2216,7 +2236,7 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   if (otherLandings.length) expected.push(`Check the reflected ${otherLandings.length === 1 ? 'piece' : 'pieces'} at ${cellsNamed(otherLandings)}.`);
   else if (loaded.length) expected.push(`Check the ${loaded.length === 1 ? 'weight' : 'weights'} at ${cellsNamed(loaded)}.`);
   if (supports.length) expected.push(`Check for ${supports.length === 1 ? 'a stable foothold' : 'stable footholds'} at ${cellsNamed(supports)}.`);
-  const changes: { cell: number; subject: 'passage' | 'platform'; effect: 'open' | 'close' | 'become available' | 'retract' }[] = [];
+  const changes: LinkedFieldChange[] = [];
   if (step.circuitTrial !== undefined || step.pressureTrial) expected.push('Check which passages or platforms change while the control is held.');
   else if (relay && h.relayField) {
     for (const gate of h.relayField.gates) {
@@ -2243,19 +2263,11 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   const detailed = [...expected, ...changes.map(({ cell, subject, effect }) =>
     `Check whether the ${subject} at ${relaySquare(cell)} ${singular[effect]}.`)].join(' ');
   if (detailed.length <= maximumResolutionExplanationLength) return { purpose, why, expected: detailed };
-  const grouped = new Map<string, { subject: string; effect: string; cells: number[] }>();
-  for (const { cell, subject, effect } of changes) {
-    const key = `${subject}:${effect}`;
-    const group = grouped.get(key) ?? { subject, effect, cells: [] };
-    group.cells.push(cell);
-    grouped.set(key, group);
-  }
-  const groups = [...grouped.values()];
-  const count = ({ subject, cells }: typeof groups[number]) => `${cells.length} ${subject}${cells.length === 1 ? '' : 's'}`;
+  const groups = groupLinkedFieldChanges(changes);
   const compact = [...expected, ...groups.map(group =>
-    `Check the ${count(group)} predicted to ${group.effect} at ${group.cells.map(relaySquare).join(' · ')}.`)].join(' ');
+    `Check the ${linkedFieldCount(group)} predicted to ${group.effect} at ${group.cells.map(relaySquare).join(' · ')}.`)].join(' ');
   return { purpose, why, expected: compact.length <= maximumResolutionExplanationLength ? compact
-    : [...expected, ...groups.map(group => `Check the ${count(group)} predicted to ${group.effect}.`)].join(' ') };
+    : [...expected, ...groups.map(group => `Check the ${linkedFieldCount(group)} predicted to ${group.effect}.`)].join(' ') };
 }
 
 function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index: number, h: History) {
@@ -2501,16 +2513,17 @@ function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, cur
 
 function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prior: Scene, scene: Scene, matched: boolean, relayVerified: boolean) {
   const movement = describeActorReturn(o, step, prior, scene, matched);
-  const effects: string[] = [];
+  const preparation = [movement];
   const controls = new Set([...prior.plates, ...scene.plates]);
   for (const control of controls) {
     const pressed = pressureHeld(scene, control);
-    if (pressed !== pressureHeld(prior, control)) effects.push(`The control at ${boardSquare(control)} ${pressed ? 'is now held' : 'was released'}.`);
+    if (pressed !== pressureHeld(prior, control)) preparation.push(`The control at ${boardSquare(control)} ${pressed ? 'is now held' : 'was released'}.`);
   }
+  const changes: LinkedFieldChange[] = [];
   for (const [cell, { gate }] of scene.tiles) {
     const before = prior.tiles.get(cell)?.gate;
     if (before && gate && before.accent === gate.accent && before.open !== gate.open) {
-      effects.push(`The passage at ${boardSquare(cell)} ${gate.open ? 'opened' : 'closed'}.`);
+      changes.push({ cell: encode(cell), subject: 'passage', effect: gate.open ? 'open' : 'close' });
     }
   }
   const platforms = h.platformField?.platforms ?? h.relayField?.platforms ?? [];
@@ -2522,9 +2535,10 @@ function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prio
     const before = platformGlyph(prior.tiles.get(cell), h.shape.pitch, medium, binding.accent);
     const after = platformGlyph(scene.tiles.get(cell), h.shape.pitch, medium, binding.accent);
     if (before?.frame === binding.frame && after?.frame === binding.frame && before.active !== after.active) {
-      effects.push(`The platform at ${boardSquare(cell)} ${after.active ? 'became available' : 'retracted'}.`);
+      changes.push({ cell: mark.cell, subject: 'platform', effect: after.active ? 'become available' : 'retract' });
     }
   }
+  const effects: string[] = [];
   if (step.relay && relayVerified) {
     const supports = step.relay.after.supports.filter(cell => !step.relay!.before.supports.includes(cell));
     if (supports.length) effects.push(`${supports.length === 1 ? 'A new foothold' : 'New footholds'} appeared at ${cellsNamed(supports)}.`);
@@ -2535,7 +2549,9 @@ function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prio
     const oldLoads = step.relay?.before.loads ?? step.platform?.before.loads ?? [];
     const changedLoads = (step.relay?.after.loads ?? step.platform?.after.loads ?? []).filter(cell => !oldLoads.includes(cell));
     if (changedLoads.length) effects.push(`The ${changedLoads.length === 1 ? 'weight' : 'weights'} reached ${cellsNamed(changedLoads)}.`);
-    else if (projected.length && !effects.length) effects.push(`The reflected arrangement matched the projected squares at ${cellsNamed(projected)}.`);
+    else if (projected.length && preparation.length === 1 && !changes.length && !effects.length) {
+      effects.push(`The reflected arrangement matched the projected squares at ${cellsNamed(projected)}.`);
+    }
   }
   if (!matched) {
     if (step.relay && h.relayField) for (const gate of h.relayField.gates) {
@@ -2545,7 +2561,15 @@ function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prio
     }
     effects.push('The observed arrangement differs from the route forecast. SIC stops this plan.');
   }
-  return [movement, ...effects].join(' ');
+  const past = { open: 'opened', close: 'closed', 'become available': 'became available', retract: 'retracted' };
+  const detailed = [...preparation, ...changes.map(change =>
+    `The ${change.subject} at ${relaySquare(change.cell)} ${past[change.effect]}.`), ...effects].join(' ');
+  if (detailed.length <= maximumResolutionExplanationLength || !changes.length) return detailed;
+  const groups = groupLinkedFieldChanges(changes);
+  const compact = [...preparation, ...groups.map(group =>
+    `${linkedFieldCount(group)} ${past[group.effect]} at ${group.cells.map(relaySquare).join(' · ')}.`), ...effects].join(' ');
+  return compact.length <= maximumResolutionExplanationLength ? compact
+    : [...preparation, ...groups.map(group => `${linkedFieldCount(group)} ${past[group.effect]}.`), ...effects].join(' ');
 }
 
 function linkedAnimation(h: History, step: Step, before: Scene, after: Scene, frames: readonly NativeRows[]) {
