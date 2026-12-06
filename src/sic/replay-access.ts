@@ -46,10 +46,13 @@ function contactReturn(scene: Scene, node: Node, at: NativePoint, tracked: reado
   side: 'before' | 'after', returned: NativeRows, frames: readonly NativeRows[]) {
   const region = peerBounds(tracked.map(change => change.pixel));
   if (!region) return;
-  const bounds = encloseReturnRegions(box(node.position, scene.body.size), [box(at, scene.body.size), region]);
+  const contact = box(node.position, scene.body.size);
+  const bounds = encloseReturnRegions(contact, [box(at, scene.body.size), region]);
   const witness = observedCompletionFrame(frames, bounds, frame => tracked.every(change => valueAt(frame, change.pixel) === change[side])
     && scene.body.mask.every(offset => valueAt(frame, add(at, offset)) === valueAt(returned, add(at, offset))));
-  return witness ? { ...witness, comparison: 'tracked_sites' as const } : undefined;
+  return witness ? { ...witness, comparison: 'tracked_sites' as const, focus: [
+    { label: 'Contact cell', box: contact }, { label: 'Tracked part of the distant passage', box: region },
+  ] } : undefined;
 }
 
 function openAtLanding(local: State, rows: NativeRows, landing: NativePoint) {

@@ -798,7 +798,10 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
       });
       return { events: [], reviewEvidence: observed, ...(reason || reactions.length > 1 ? {
         resolutionFinding: { verdict: predictionChanged ? 'refuted' : 'supported', observed },
-      } : {}), ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' } } : {}) };
+      } : {}), ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites', focus: [
+        { label: 'Predicted landing', box: box(actorMatched ? plan.target.peer : plan.target.actor, size) },
+        { label: 'Observed landing', box: box(actorMatched ? actual.peer : actual.actor, size) },
+      ] } } : {}) };
     },
     observePublicOutcome:observeResponse,
     state: () => ({ memory, calibration, witness, pursuit, grip,...(sampledResponse.epoch>=0?{sampledResponse}:{}) }),
