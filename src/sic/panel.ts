@@ -2541,6 +2541,21 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     content.replaceChildren(title, paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
     if (review?.hypothesis) showField(content, 'Goal supported by the return', nativeLabel(review.hypothesis.label));
     if (level.stop) showField(content, 'Why the run stopped', level.stop);
+    if (level.stoppedAt) {
+      const { action, result, plannedTest } = level.stoppedAt;
+      showField(content, `Last return · Action ${action}`, result);
+      if (plannedTest) {
+        showField(content, 'Test still open', plannedTest.question);
+        const count = plannedTest.setupCommands;
+        if (count > 0) content.append(paragraph(`The last plan projected ${count} more ${count === 1 ? 'command' : 'commands'} before the test.`));
+      }
+      const lastAction = document.createElement('button');
+      lastAction.type = 'button';
+      lastAction.className = 'sic-resolution-evidence-link';
+      lastAction.textContent = `Review action ${action}`;
+      lastAction.addEventListener('click', () => openAction(action, level.level));
+      content.append(lastAction);
+    }
     if (level.recentObjectives) {
       const { commands, repeated } = level.recentObjectives;
       const objectives = repeated.map(({ title, count }) => `${count} pursued “${title}”`).join(' and ');

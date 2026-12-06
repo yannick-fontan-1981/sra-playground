@@ -17,6 +17,7 @@ export interface ResolutionStep {
   readonly title: string;
   readonly rationale?: string;
   readonly expected?: string;
+  readonly plannedTest?: ResolutionEvidence['plannedTest'];
   readonly measurement?: boolean;
   readonly evidence?: ResolutionEvidence['observations'];
   readonly revision?: ResolutionEvidence['revision'];
@@ -50,6 +51,7 @@ export interface ResolutionLevel {
   readonly phases: readonly ResolutionStep[];
   readonly timeline: readonly ResolutionStep[];
   readonly stop?: string;
+  readonly stoppedAt?: { readonly action: number; readonly result: string; readonly plannedTest?: ResolutionEvidence['plannedTest'] };
   readonly recentObjectives?: { readonly commands: number; readonly repeated: readonly { readonly title: string; readonly count: number }[] };
   readonly omitted: number;
 }
@@ -300,6 +302,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     step: { action: receipt.sequence, latest: receipt.sequence, count: 1, command: receipt.command,
       title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
+      ...(evidence?.plannedTest ? { plannedTest: evidence.plannedTest } : {}),
       ...(evidence?.mode === 'measurement' ? { measurement: true } : {}),
       evidence: evidence?.observations, revision: evidence?.revision, alternatives: evidence?.alternatives, execution: evidence?.execution,
       ...(opening ? { contactFindings: receipt.contactDiscoveries!.findings.slice(0, 3) } : {}),
@@ -465,7 +468,11 @@ export class ResolutionHistory {
       });
       const { actions, decisions, reasons, checks, contradictions, completedAt, stop } = record;
       const recentObjectives = stop ? countRecentObjectives(history) : undefined;
-      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, recentObjectives,
+      const last = stop && history.at(-1)?.captured ? entries.at(-1)?.step : undefined;
+      const plannedTest = last?.check?.matched === true && last.check.experimentVerdict !== 'refuted'
+        && !last.recovery && !last.returnedToStart ? last.plannedTest : undefined;
+      const stoppedAt = last ? { action: last.action, result: last.result, ...(plannedTest ? { plannedTest } : {}) } : undefined;
+      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, stoppedAt, recentObjectives,
         phases: selectPhases(entries), timeline: entries.map(item => item.step), omitted: actions - decisions };
     });
   }

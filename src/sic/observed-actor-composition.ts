@@ -1,6 +1,7 @@
 import { colorName } from './contact-discoveries.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
 import { planHydraulicRelay } from './observed-hydraulic-relay.ts';
@@ -2215,6 +2216,21 @@ function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[]
     : 'The winning animation shows all of the marked destinations occupied together in one frame.' } : undefined;
 }
 
+function plannedActorTest(offer: Offer, index: number) {
+  const remainingSteps = offer.steps.length - index - 1;
+  if (offer.kind === 'approach_a_visible_transfer_alignment' && offer.alignment) {
+    const { stance, destination } = offer.alignment;
+    return { question: `Does the planned alignment at ${boardSquare(stance)} show a landing preview at ${boardSquare(destination)}?`,
+      setupCommands: remainingSteps };
+  }
+  if (remainingSteps <= 0 || !offer.target) return undefined;
+  const interaction = offer.steps.at(-1);
+  if (!interaction || !(interaction.contact || offer.approach?.kind === 'contact')) return undefined;
+  const input = observedCommandLabel(interaction.action.action_ref) ?? 'the planned command';
+  return { question: `How does the object at ${boardSquare(offer.target)} respond to ${input} from ${boardSquare(interaction.from)}?`,
+    setupCommands: remainingSteps - 1 };
+}
+
 function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History) {
   const actions=steps.map(step=>step.action), reason=offer.access
     ? offer.access.crossing ? `Cross to the ${offer.access.region} platform`
@@ -2235,7 +2251,13 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       :objectTest?'execute_contact_with_the_observed_instance_and_measure_its_return':'observe_the_predicted_actor_or_interaction'};
   const needId=sicNeedId(goal);
   const id='actor-composition:'+needId;
-  return {status:'proposed',kind:observedActorCompositionId,actions,steps:steps.map((step,index)=>({...step,expected_after:step.to?point(step.to):null,resolutionExplanation:describeActorStep(o,offer,step,index,h) ?? null})),offer,
+  const explainedSteps = steps.map((step, index) => {
+    const explanation = describeActorStep(o, offer, step, index, h);
+    const plannedTest = plannedActorTest(offer, index);
+    return { ...step, expected_after: step.to ? point(step.to) : null,
+      resolutionExplanation: plannedTest ? { ...explanation, plannedTest } : explanation ?? null };
+  });
+  return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
     question:{reason,hypothesis_refs:evidence},route_refs:evidence,
     compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],

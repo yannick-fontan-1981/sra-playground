@@ -172,6 +172,7 @@ export interface ResolutionEvidence {
   readonly mode?: 'measurement';
   readonly why?: string;
   readonly expected?: string;
+  readonly plannedTest?: { readonly question: string; readonly setupCommands: number };
   readonly revision?: { readonly level: number; readonly action: number; readonly explanation: string; readonly openQuestion?: string };
   readonly observations: readonly { level: number; action: number }[];
   readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
@@ -390,6 +391,9 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
       : strategy === 'P05' && (source?.eligibleProbe === true || source?.probeNeededInteraction === true) ? 'SIC needs the effect of this control in the current configuration before extending the plan.' : null);
   const predicted = expectedText(step?.expected_after);
   const expected = explanationText(explanation?.expected) ?? (predicted?.startsWith('Position (') ? predicted : null);
+  const test = record(explanation?.plannedTest);
+  const testQuestion = label(test?.question);
+  const setupCommands = natural(test?.setupCommands);
   const observations = new Map<number, { level: number; action: number }>();
   for (const refs of [explanation?.evidence, selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
     if (!Array.isArray(refs)) continue;
@@ -413,6 +417,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
+    ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands } } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
     observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),

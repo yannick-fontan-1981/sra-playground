@@ -351,7 +351,8 @@ test('summary attributes physical Undo and Reset to the action that consumed the
   assert.match(level!.phases[1]!.recovery!, /reset the level/);
 });
 
-function authorized(sequence: number, strategyId: string, index: number, hasReason = true, nativeReason?: string) {
+function authorized(sequence: number, strategyId: string, index: number, hasReason = true, nativeReason?: string,
+  plannedTest?: { question: string; setupCommands: number }) {
   const family = 'a_family_the_ui_does_not_register';
   const ref = 'trial:epoch:2:revision:3:frame:board';
   const strategy = 'use_measured_contact';
@@ -359,7 +360,7 @@ function authorized(sequence: number, strategyId: string, index: number, hasReas
     proposal: { binding: { observation_ref: ref }, actions: Array.from({ length: 3 }, () => ({ action_ref: 'ACTION4' })),
       question: { reason: 'Reach the marked cell', hypothesis_refs: ['trial:epoch:1:revision:2:frame:proof', ref, 'elsewhere:epoch:1:revision:2:frame:wrong'] },
       steps: Array.from({ length: 3 }, () => ({ expected_after: { position: [2, 3] },
-        ...(nativeReason ? { resolutionExplanation: { why: nativeReason } } : {}) })),
+        ...(nativeReason || plannedTest ? { resolutionExplanation: { why: nativeReason, plannedTest } } : {}) })),
       sicSituationCard: { strategy, situation: 'Reach the marked cell', agenda: hasReason ? [
         { id: strategy, result: 'selected', applicability: 'applicable', reason: 'This shape hit the same kind of marked cell in an earlier test.' },
         { id: 'try_original_control', result: 'no_plan', applicability: 'applicable', reason: 'The control has no measured path to this site.' },
@@ -426,6 +427,30 @@ test('summarize only contiguous verified steps and keep contradictions, stopping
   assert.deepEqual(level?.phases.slice(0, 2).map(phase => [phase.action, phase.latest]), [[3, 4], [5, 5]]);
   assert.equal(level?.phases.find(phase => phase.action === 9)?.check?.matched, false);
   assert.equal(level?.phases.at(-1)?.action, 17);
+});
+
+test('a stop cites the last verified command and the experiment that it was still preparing', () => {
+  const history = new ResolutionHistory();
+  const question = 'Does the marked object move under contact?';
+  for (const sequence of [3, 4]) {
+    history.observe({ sessionId: 'trial', level: 2, sequence, command: 4, completed: false });
+    const plan = authorized(sequence - 1, 'approach', sequence - 3, true, undefined, { question, setupCommands: 5 - sequence });
+    history.capture(receipt(sequence, 2, 'walk_confirmed', true), plan);
+  }
+  history.recordStop('trial', 2, 'level_action_budget');
+  const [stopped] = history.within('trial');
+  assert.equal(stopped!.phases[0]!.action, 3);
+  assert.equal(stopped!.stoppedAt?.action, 4);
+  assert.equal(stopped!.stoppedAt?.result, stopped!.timeline.at(-1)?.result);
+  assert.deepEqual(stopped!.stoppedAt?.plannedTest, { question, setupCommands: 1 });
+
+  history.observe({ sessionId: 'trial', level: 2, sequence: 5, command: 4, completed: false });
+  assert.equal(history.within('trial')[0]!.stoppedAt, undefined);
+  const interrupted = authorized(4, 'approach', 2, true, undefined, { question, setupCommands: 0 });
+  history.capture(receipt(5, 2, 'walk_contradicted', false), interrupted);
+  history.recordStop('trial', 2, 'level_action_budget');
+  assert.equal(history.within('trial')[0]!.stoppedAt?.action, 5);
+  assert.equal(history.within('trial')[0]!.stoppedAt?.plannedTest, undefined);
 });
 
 test('the summary gives a command with an animation its own row inside a larger plan', () => {
