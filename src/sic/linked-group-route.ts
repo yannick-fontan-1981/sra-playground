@@ -40,6 +40,19 @@ const centroid = (points: readonly NativePoint[]): NativePoint => [
 const moveAnchor = (points: readonly NativePoint[], move: Move) => points.map((point, i) => i === move.index ? move.point : point);
 const deniedKey = (points: readonly NativePoint[], move: Move) => `${points.map(key).join(';')}|${move.index}|${key(move.point)}`;
 
+function describeProjectedContact(scene: Scene, group: Group, prediction: NativePoint) {
+  const radius = (scene.side - 1) / 2;
+  const [left, top, right, bottom] = areaBox(prediction, radius);
+  const [targetLeft, targetTop, targetRight, targetBottom] = group.target;
+  if (right < targetLeft || left > targetRight || bottom < targetTop || top > targetBottom) return undefined;
+  const pattern = group.bodyPattern ?? group.bodyMask;
+  const touches = pattern && group.marks.filter(([x, y]) => pattern.some(([dx, dy]) => left + dx === x && top + dy === y)).length;
+  if (touches) {
+    return `At the projected position, the piece covers ${touches} destination ${touches === 1 ? 'mark' : 'marks'} before its center lines up. Earlier contact could explain the advance.`;
+  }
+  return 'The square around the piece at its projected position overlaps the destination area before their centers line up. Whether contact triggered the advance remains open.';
+}
+
 function hasAnchor(rows: NativeRows, scene: Scene, [x, y]: NativePoint, colors: readonly number[]): boolean {
   const radius = (scene.side - 1) / 2;
   // Preserve the established anchor position when another sprite covers part of its outline.
@@ -589,8 +602,10 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
         const earlier = local.groups.filter(item => !!item.contactAt).length;
         const expected = same(prediction, target) ? `SIC expected the piece to reach ${location(target)} on this click.`
           : `SIC expected the piece to reach ${location(prediction)} on its way to ${location(target)}. The level advanced before the planned route ended.`;
+        const possibleContact = !group.pickups?.length && !same(prediction, target) ? describeProjectedContact(local.scene, group, prediction) : undefined;
         return { events: [], reviewEvidence: [expected,
           earlier ? `SIC had already observed contact at ${earlier} other ${earlier === 1 ? 'target' : 'targets'}.` : '',
+          possibleContact,
           'The board transition leaves the piece’s final position unverified.'].filter(Boolean).join(' ') };
       }
       const { points, matched, contactColor, acquired } = verifyMove(proposal, after, first, second);
