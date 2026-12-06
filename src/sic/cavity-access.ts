@@ -6,6 +6,7 @@ import { firstSceneChange, observedCompletionFrame } from './completion-evidence
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { acquireTemporalOpening, intersectsBox, movingOpeningMask, planTemporalCavity } from './temporal-cavity.ts';
+import { explainInputChoice } from './observed-command-explanation.ts';
 import { observedCommandFrontier, rememberCommandReturn, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
 import { addressedCommandLabel } from './public-command-label.ts';
 import { pairedOpenings } from './paired-opening.ts';
@@ -451,21 +452,15 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         const [top, left, bottom, right] = measured.open_cavity_core_bbox;
         reviewOpenings = [[left, top, right, bottom]];
       }
-      const candidate = slots[0];
-      const candidateAt = candidate && `(${Math.floor((candidate[0] + candidate[2]) / 2)}, ${Math.floor((candidate[1] + candidate[3]) / 2)})`;
-      const opening = slots.length === 1 ? `Two matching edges mark a possible opening near board position ${candidateAt}.`
-        : `There are ${slots.length} possible openings, including one near board position ${candidateAt}.`;
+      const positions = slots.slice(0, 3).map(([left, top, right, bottom]) =>
+        `(${Math.floor((left + right) / 2)}, ${Math.floor((top + bottom) / 2)})`);
+      const opening = slots.length === 1 ? `Two matching edges mark a possible opening near board position ${positions[0]}.`
+        : `Matching edges mark ${slots.length} possible openings near board positions ${positions.join(', ')}${slots.length > positions.length ? ', and elsewhere' : ''}.`;
       const testedDirection = contrastChoice && addressedCommandLabel(contrastChoice.probe);
-      const alternate = contrastChoice?.alternative && addressedCommandLabel(contrastChoice.alternative);
+      const ranked = contrastChoice && frontier ? explainInputChoice(contrastChoice, frontier.depth, null, undefined, []) : undefined;
       const revisited = strategy === 'compare_access_to_slot' && local.lastRepeatedSlotReturn === ref;
       const earlierArrival = revisited ? Object.values(local.transitions).flat().find(transition =>
         transition.destination === observation.frame_hash && transition.evidence !== ref)?.evidence : undefined;
-      const comparison = testedDirection && contrastChoice?.criterion === 'only'
-        ? `${testedDirection} is the only untried direction on the closest eligible board.`
-        : testedDirection && alternate && contrastChoice?.criterion === 'fewer_returns'
-          ? `${testedDirection} has ${contrastChoice.witnessedReturns} recorded returns, compared with ${contrastChoice.alternativeReturns} for ${alternate}.`
-          : testedDirection && alternate ? `${testedDirection} has the same priority as ${alternate} and was encountered first in the search.`
-          : '';
       const explanation = strategy === 'follow_timed_slide' && temporal ? {
         why: `Two possible reactions of the obstacle were consistent with earlier observations. Both project the same stop for this command on a route of ${temporal.distance} ${temporal.distance === 1 ? 'command' : 'commands'}.`,
         expected: 'Check both the obstacle’s next position and whether the piece stops at the predicted square.',
@@ -480,9 +475,8 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         expected: 'Compare the matching pieces before and after the command to identify the one that moved and its stopping point.',
         mode: 'measurement',
       } : {
-        why: [slots.length ? opening : 'The obstacle has changed phase, giving SIC a new position from which to test movement.',
-          frontier?.depth ? `SIC follows ${frontier.depth} known ${frontier.depth === 1 ? 'step' : 'steps'} before testing ${testedDirection ?? 'the untried direction'}.` : '',
-          comparison].filter(Boolean).join(' '),
+        why: [slots.length ? opening : 'The obstacle can reach different positions, so earlier tests may give a different stopping point.',
+          ranked?.why].filter(Boolean).join(' '),
         expected: frontier?.depth ? 'Check that this command reproduces the known board before continuing to the test.'
           : slots.length ? 'Check whether a piece passes through an opening, stops in it, or stays outside.'
             : 'Compare the piece’s stopping point with the obstacle’s position in this return.',
@@ -490,7 +484,11 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
           explanation: 'The last comparison ended on a known board. SIC uses prior returns from that board to find the next untried test.',
           openQuestion: 'Which visible opening can receive a moving piece?' },
         ...(earlierArrival ? { primaryEvidence: earlierArrival } : {}) } : {}),
-        mode: 'measurement',
+        ...(ranked?.alternatives ? { alternatives: ranked.alternatives } : {}),
+        ...(ranked && 'plannedTest' in ranked ? { plannedTest: { ...ranked.plannedTest, question: slots.length
+          ? `Does ${testedDirection} send a piece into or through an opening?`
+          : `Where does the piece stop after ${testedDirection} at that obstacle position?` } }
+          : { mode: 'measurement' }),
       };
       const motionMask = local.motion ? movingOpeningMask(rows, local.motion) : null;
       const goal = { kind: slots.length ? 'explore_access_to_slot' : 'access_open_cavity',
