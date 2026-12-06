@@ -8,9 +8,10 @@ import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
-import { measurePhasedSupport, observePhaseStep, phaseAffectedSupport, phaseFootprint, planPhasedSupport,
+import { measurePhasedSupport, observePhaseStep, phaseAffectedSupport, phaseFootprint, phaseTerrainChanges, planPhasedSupport,
   type PhasedSupport, type PhaseStep } from './phased-support-route.ts';
-import { measureCarriedSupport, nextCarriedStep, observeCarriedStep, type CarriedMeasurement, type CarriedStep, type CarriedSupport } from './carried-support-route.ts';
+import { carriedTerrainChanges, measureCarriedSupport, nextCarriedStep, observeCarriedStep,
+  type CarriedMeasurement, type CarriedStep, type CarriedSupport } from './carried-support-route.ts';
 
 export const remoteSupportRouteId = 'sic_remote_support_route';
 export const learnRemoteAccessId = 'sic_learn_remote_access';
@@ -117,6 +118,15 @@ function explainRouteStep(local: State, move: Move, stepsLeft: number, palette: 
   };
 }
 
+function terrainChangeDetails(changes: readonly { at: NativePoint; wasSupported: boolean; isSupported: boolean }[]) {
+  const opened = changes.filter(change => !change.wasSupported && change.isSupported);
+  const closed = changes.filter(change => change.wasSupported && !change.isSupported);
+  const describe = (cells: typeof opened, change: 'gain' | 'lose') => cells.length
+    ? `The cell at ${position(cells[0]!.at)}${cells.length > 1 ? ` and ${cells.length - 1} ${cells.length === 2 ? 'other cell' : 'other cells'}` : ''} ${change}${cells.length === 1 ? 's' : ''} ground support.` : '';
+  const details = [describe(opened, 'gain'), describe(closed, 'lose')].filter(Boolean).join(' ');
+  return details || (changes.length ? `The terrain changes at ${position(changes[0]!.at)}${changes.length > 1 ? ` and ${changes.length - 1} other ${changes.length === 2 ? 'cell' : 'cells'}` : ''}.` : '');
+}
+
 function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
   const route = step.route;
   const destinationLabel = route && { destination: 'marked destination', control_mark: 'mark that may reveal a control', transfer_pad: 'transfer pad' }[route.purpose];
@@ -156,11 +166,13 @@ function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
     };
     case 'switch': {
       const sampled = model.switchCycles?.find(cycle => cycle.index === step.index)?.phases.length ?? 0;
+      const phase = step.expectedPhase;
+      const changes = phase === undefined ? '' : terrainChangeDetails(carriedTerrainChanges(model, step.index, phase));
       return {
         why: step.measureCycle ? `The cursor has stable footing for testing the switch at ${position(step.point)}. SIC has logged ${sampled} ${sampled === 1 ? 'layout' : 'layouts'} so far and needs to see which layout follows before relying on a cycle.`
           : step.probe ? `The switch at ${position(step.point)} is still untested from this position with the current passage layout. The cursor has stable support for the test.`
             : `The current footing stays available while the switch at ${position(step.point)} changes the passage to a layout used by the plan.${onward}`,
-        expected: step.expectedPhase !== undefined ? `The passage should match measured layout ${step.expectedPhase + 1}, with the cursor remaining on its current cell.`
+        expected: phase !== undefined ? `Check for measured layout ${phase + 1} while the cursor stays on its current cell.${changes ? ` ${changes}` : ''}`
           : step.edits?.length ? `Check the ${step.edits.length} passage ${step.edits.length === 1 ? 'cell' : 'cells'} expected to change while the cursor keeps its footing.`
             : 'Check what changes in the passage and whether the cursor keeps its footing throughout the return.',
       };
@@ -194,8 +206,13 @@ function carriedReturn(model: CarriedSupport, update: CarriedSupport, step: Carr
       const priorCycle = model.switchCycles?.find(item => item.index === step.index);
       const change = changedCells ? `${changedCells} passage ${changedCells === 1 ? 'cell changed' : 'cells changed'} while the cursor kept its position.`
         : 'The tracked passage cells kept the same appearance when the board settled.';
-      observed = step.measureCycle && cycle?.period && !priorCycle?.period
-        ? `${change} The measured layout returned after ${cycle.period} ${cycle.period === 1 ? 'use' : 'uses'} of the control.` : change;
+      if (step.measureCycle && cycle?.period && !priorCycle?.period) {
+        observed = cycle.period === 1 ? 'Repeated uses of the control showed the same settled layout. The cursor kept its position.'
+          : `${change} The measured layout returned after a cycle of ${cycle.period} uses of the control.`;
+      } else if (step.expectedPhase !== undefined) {
+        const details = terrainChangeDetails(carriedTerrainChanges(model, step.index, step.expectedPhase));
+        observed = `The passage matched layout ${step.expectedPhase + 1}. ${change}${details ? ` ${details}` : ''}`;
+      } else observed = change;
       break;
     }
     case 'walk': observed = `The cursor reached ${position(to)} ${step.carried ? 'on the placed support' : 'on the terrain'}.`;
@@ -221,11 +238,28 @@ function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, route: readonl
   if ('control' in step) {
     const on = position(center(scene.controls[step.control]!));
     const layout = step.next.phases[step.control]! + 1;
+    const changes = phaseTerrainChanges(scene, scene.position, step.next);
+    const sameControl = (leg: PhaseStep) => 'control' in leg && leg.control === step.control;
+    const supportedLanding = (after: number, edits: typeof changes) => {
+      const later = route.slice(after + 1);
+      const nextUse = later.findIndex(sameControl);
+      return (nextUse < 0 ? later : later.slice(0, nextUse)).find(leg => 'direction' in leg
+        && edits.some(change => change.cell === leg.next.cell && !change.wasSupported && change.isSupported));
+    };
+    const supportedByChange = supportedLanding(0, changes);
+    const nextDifferentCommand = route.findIndex(leg => !sameControl(leg));
+    const finalUse = nextDifferentCommand === -1 ? route.length - 1 : nextDifferentCommand - 1;
+    const laterPhase = finalUse > 0 ? route[finalUse]?.next : undefined;
+    const laterLanding = !supportedByChange && laterPhase
+      ? supportedLanding(finalUse, phaseTerrainChanges(scene, scene.position, laterPhase)) : undefined;
     const next = route[1];
-    const onward = next && 'direction' in next ? ` The next move then leads to ${at(next.next.cell)}.` : '';
+    const onward = supportedByChange ? ` This layout adds ground support for the planned landing at ${at(supportedByChange.next.cell)}.`
+      : laterLanding && laterPhase ? ` The route uses this control ${finalUse + 1} times in succession to reach measured layout ${laterPhase.phases[step.control]! + 1}, which adds support at ${at(laterLanding.next.cell)}.`
+        : next && 'direction' in next ? ` The next move then leads to ${at(next.next.cell)}.` : '';
+    const details = terrainChangeDetails(changes);
     return {
       why: `The route to ${target} uses the measured layout ${layout} reached by the control at ${on}. The cursor’s current cell stays supported.${onward}`,
-      expected: `The terrain should match layout ${layout} for this control, with the cursor still at ${landing}.`,
+      expected: `Check for measured layout ${layout} with the cursor still at ${landing}.${details ? ` ${details}` : ''}`,
     };
   }
   if ('portal' in step) return {
@@ -253,7 +287,8 @@ function phaseReturn(scene: PhasedSupport, step: PhaseStep, update: PhasedSuppor
       const cells = cycle.phases.at(-1)!.length;
       return `The measured layout differs from the starting layout at ${cells} ${cells === 1 ? 'cell' : 'cells'}. The cursor stayed at ${at}.`;
     }
-    return `The terrain matched the measured layout ${step.next.phases[step.control]! + 1}. The cursor stayed at ${at}.`;
+    const details = terrainChangeDetails(phaseTerrainChanges(scene, scene.position, step.next));
+    return `The terrain matched the measured layout ${step.next.phases[step.control]! + 1}. The cursor stayed at ${at}.${details ? ` ${details}` : ''}`;
   }
   return 'portal' in step ? `The cursor appeared on the matching pad at ${at} and the passage kept its layout.`
     : `The cursor reached ${at} with the passage still in the same layout.`;
