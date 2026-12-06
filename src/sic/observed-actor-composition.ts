@@ -2341,11 +2341,18 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
       expected: 'Compare the positions of the actor and the visible object after contact.', mode: 'measurement',
     };
   }
-  if (offer.kind === 'calibrate_actor_action') return {
-    mode: 'measurement',
-    why: 'The board identifies an active piece. SIC still needs to measure what this command does in the current arrangement.',
-    expected: 'Watch where the ' + actor + ' goes, or whether its selection mark changes while it stays put.',
-  };
+  if (offer.kind === 'calibrate_actor_action') {
+    const selection = h.selections[step.actor];
+    const verifyMovement = selection && !h.roles[step.actor]?.moved;
+    const input = observedCommandLabel(step.action.action_ref) ?? 'This command';
+    return { mode: 'measurement',
+      why: verifyMovement
+        ? `An earlier click put the selection mark on the ${actor}. SIC uses ${input} to test an unmeasured direction and check whether this piece moves.`
+        : `The board identifies the ${actor} as active. SIC uses ${input} to measure an unknown direction from this arrangement.`,
+      expected: `Watch where the ${actor} goes, or whether its selection mark changes while it stays put.`,
+      ...(verifyMovement ? { evidence: [selection] } : {}),
+    };
+  }
   if (step.expectedActors?.length) return {
     why: 'The plan predicts that one interaction can move several pieces. That is worth checking before planning their routes separately.',
     expected: 'Check the landing position of each piece involved in the transfer.',
