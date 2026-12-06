@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { NativeObservation, NativePoint } from '../src/logos-engine/v6-native-types.ts';
-import { beginRecording, chooseRecording, observeRecording, recordingPulseEvidence, type RecordingScene } from '../src/sic/recorded-replay-access.ts';
+import { beginRecording, chooseRecording, observeRecording, projectRecordedEffects, recordingPulseEvidence,
+  type RecordingScene } from '../src/sic/recorded-replay-access.ts';
 
 const start: NativePoint = [1, 1], entrance: NativePoint = [4, 1], landing: NativePoint = [10, 1];
 const goal: NativePoint = [13, 1];
@@ -101,9 +102,18 @@ test('one recording preserves distinct ticks for two obstacle shifts before hold
   const rewound = structuredClone(field);
   rewound[0]![0] = 2;
   const saved = observeRecording(commit, observation(start), opened, rewound);
-  assert.deepEqual(saved?.paths[0]?.preparations?.map(effect => [effect.tick, effect.ref, effect.retained]),
+  assert.ok(saved);
+  assert.deepEqual(saved.paths[0]?.preparations?.map(effect => [effect.tick, effect.ref, effect.retained]),
     [[1, 'first-shift', true], [2, 'second-shift', true]]);
-  assert.equal(saved?.paths[0]?.changed.length, 1);
+  assert.equal(saved.paths[0]?.changed.length, 1);
+  const firstReplay = projectRecordedEffects(saved, [7, 1]);
+  assert.deepEqual(firstReplay.peers, [{ at: firstContact, holding: false }]);
+  assert.deepEqual(firstReplay.preparedLanding?.pixel, [7, 1]);
+  assert.ok(firstReplay.due.some(change => change.pixel[0] === 10 && change.pixel[1] === 1));
+  assert.equal(projectRecordedEffects(saved, [10, 4]).preparedLanding, undefined);
+  const secondReplay = projectRecordedEffects({ ...saved, path: [start, firstContact] }, [10, 4]);
+  assert.deepEqual(secondReplay.peers, [{ at: secondContact, holding: false }]);
+  assert.deepEqual(secondReplay.preparedLanding?.pixel, [10, 4]);
 });
 
 test('track an independent lane operator separately and verify its change to a linked block', () => {

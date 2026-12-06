@@ -10,8 +10,7 @@ import { aimCommands, aimPoseMatches, aimRoute, hasAimedRay, overlaps, readAdapt
   type AimCommand, type AimPose, type AimWitness, type RemoteRoute, type ResizeWitness } from './remote-effect-route.ts';
 import { chooseLinkedCue, measureLinkedCue, observeLinkedCue, type LinkedCue, type LinkedCueStep } from './linked-cue-route.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
-import { completionAnimationOnOldBoard, publicCompletionFrames } from './observed-role-completion.ts';
-import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observeScopedWinningReaction, publicCompletionFrames } from './observed-role-completion.ts';
 import { colorName } from './contact-discoveries.ts';
 
 export const reproduceCueId = 'sic_reproduce_cue';
@@ -64,18 +63,9 @@ function reviewCueArrival(before: NativeObservation, after: NativeObservation, f
   const prediction = `The measured movement projected a landing at the marked region at ${location}.`;
   const uncertainty = 'The final position remains unverified in the animation.';
   if (before.level_epoch !== after.level_epoch || before.level !== after.level) {
-    const oldBoard = completionAnimationOnOldBoard(before, after, first, returned, frames);
-    for (let frameIndex = oldBoard.length - 1; frameIndex >= 0; frameIndex--) {
-      const frame = oldBoard[frameIndex]!;
-      if (!frame.length || !unchangedOutside(first, frame, [scope])) continue;
-      const changed = measureChangedRegions(first, frame);
-      if (!changed.regions.some(region => [start, landing, target].some(box => overlaps(region.box, box)))) continue;
-      const visibleEffect = describeMeasuredPatch(previewChangedRegions(first, frame, changed));
-      if (visibleEffect) return {
-        resolutionCompletion: { frameIndex, bounds: scope, effectOnly: true as const },
-        reviewEvidence: `${prediction} Before the scene changed, the animation showed a local reaction. ${visibleEffect} ${uncertainty}`,
-      };
-    }
+    const reaction = observeScopedWinningReaction(before, after, first, returned, frames, [scope], [start, landing, target]);
+    if (reaction) return { resolutionCompletion: reaction.resolutionCompletion,
+      reviewEvidence: `${prediction} Before the scene changed, the animation showed a local reaction. ${reaction.detail} ${uncertainty}` };
   }
   return { reviewEvidence: `${prediction} ${uncertainty}` };
 }

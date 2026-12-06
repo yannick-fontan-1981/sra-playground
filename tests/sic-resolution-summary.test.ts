@@ -5,6 +5,8 @@ import { cropCompletionWitness, measureCompletionBars, observedPatternArrival, o
 import { observeDirectionalReturn, type DirectionalReturn } from '../src/sic/directional-return.ts';
 import { readNativeResolution, readRecordedResolutionReturns } from '../src/sic/native-resolution.ts';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
+import { observeScopedWinningReaction } from '../src/sic/observed-role-completion.ts';
+import { chooseSwitchingJump, type JumpTile, type SwitchingScene } from '../src/sic/switching-jump-route.ts';
 import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
 test('a winning arrival needs a new pattern at the destination and a change at its source', () => {
@@ -15,6 +17,37 @@ test('a winning arrival needs a new pattern at the destination and a change at i
   assert.equal(observedPatternArrival(source, [both], track), undefined);
   assert.equal(observedPatternArrival(both, [arrived], track), undefined);
   assert.deepEqual(observedPatternArrival(source, [both, arrived], track), { frameIndex: 1, bounds: [0, 0, 5, 1] });
+});
+
+test('a scoped winning reaction shows the old board and leaves the predicted landing unverified', () => {
+  const board = Array.from({ length: 8 }, () => Array<number>(8).fill(0));
+  const reaction = board.map(row => [...row]);
+  reaction[3]![3] = 4;
+  const unrelated = reaction.map(row => [...row]);
+  unrelated[0]![0] = 6;
+  const next = reaction.map(row => [...row]);
+  next[4]![4] = 5;
+  const before = { level: 1, level_epoch: 1, levels_completed: 0 };
+  const after = { level: 2, level_epoch: 2, levels_completed: 1 };
+  const scope = [[2, 2, 5, 5]] as const;
+  const observed = observeScopedWinningReaction(before, after, board, next, [reaction, unrelated, next], scope);
+  assert.deepEqual(observed?.resolutionCompletion, { frameIndex: 0, bounds: scope[0], effectOnly: true });
+  assert.match(observed?.detail ?? '', /One pixel changed at row 4, column 4/);
+  assert.equal(observeScopedWinningReaction(before, after, board, next, [unrelated, next], scope), undefined);
+  assert.equal(observeScopedWinningReaction(before, after, board, next, [next, next], scope), undefined);
+});
+
+test('a direct highlighted jump to the exit omits the optional route milestone', () => {
+  const actor: JumpTile = { point: [4, 4], box: [4, 4, 4, 4], color: 3 };
+  const goal: JumpTile = { point: [6, 5], box: [6, 5, 6, 5], color: 3 };
+  const scene: SwitchingScene = {
+    layout: {
+      memory: { completed: 1, side: 1, actorArea: 1, goalArea: 1, ground: 3, highlight: 2, offsets: [1, 2], ref: 'start' },
+      background: 0, cells: [actor, goal], goal, marker: actor, switches: [], gates: [], actorInk: 7, actorMask: [[0, 0]],
+    },
+    actor, moves: [goal], phase: 1, collection: 'confirmed',
+  };
+  assert.deepEqual(chooseSwitchingJump(scene, 1, []), { target: goal, distance: 1, phase: 1, switches: false });
 });
 
 function receipt(sequence: number, fromLevel: number, reason: string, matched: boolean | null = null): DirectionalReturn {

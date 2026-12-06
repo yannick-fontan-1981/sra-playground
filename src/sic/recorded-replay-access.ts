@@ -39,6 +39,23 @@ const supportAt = (paths: readonly Contribution[], tick: number) => paths.flatMa
   ...(tick >= item.path.length - 1 ? item.changed : []),
 ]);
 
+export function projectRecordedEffects(state: Recording, landing: NativePoint) {
+  const tick = state.path.length;
+  const peers = state.paths.map(item => {
+    const at = poseAt(item, tick);
+    return { at, holding: tick >= item.path.length - 1 && same(at, item.contact) };
+  });
+  const before = new Map(supportAt(state.paths, tick - 1).map(change => [key(change.pixel), change.after]));
+  const after = new Map(supportAt(state.paths, tick).map(change => [key(change.pixel), change]));
+  const footprint = bodyBox(landing, state.scene.body.size);
+  const occupied = [footprint, ...peers.map(peer => bodyBox(peer.at, state.scene.body.size))];
+  const due = state.lane ? [] : [...after.values()].filter(change => (before.get(key(change.pixel)) ?? change.before) !== change.after
+    && !occupied.some(box => inside(box, change.pixel)));
+  const preparedLanding = [...after.values()].find(change => inside(footprint, change.pixel)
+    && change.before !== state.scene.body.floor && change.after === state.scene.body.floor);
+  return { peers, due, preparedLanding };
+}
+
 export function linkedTransfers(observation: NativeObservation, body: Body & { readonly palette: number }): TransferLink[] {
   const { quantum, start, size: [w, h] } = body;
   const candidates: TransferLink[] = [];
