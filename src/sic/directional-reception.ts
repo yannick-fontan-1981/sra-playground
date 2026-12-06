@@ -152,9 +152,14 @@ function exposureStepSummary(board: ExposureBoard, before: ExposureState, after:
   const beforeMatches = occupiedReceivers(board, before);
   const afterMatches = occupiedReceivers(board, after);
   const newMatches = afterMatches.filter(goal => !beforeMatches.includes(goal));
+  const lostMatches = beforeMatches.filter(goal => !afterMatches.includes(goal));
   const moved = after.pieces.filter(piece => !before.pieces.some(other => other.cell === piece.cell));
   const recolored = after.pieces.filter(piece => before.pieces.some(other => other.cell === piece.cell && other.color !== piece.color));
-  return { filled: afterMatches.length, previous: beforeMatches.length, newMatches, moved, recolored };
+  return { filled: afterMatches.length, newMatches, lostMatches, moved, recolored };
+}
+
+function exposureSites(board: ExposureBoard, pieces: readonly { cell: number }[]) {
+  return pieces.map(({ cell }) => squareName(exposurePoint(cell, board.width))).join(' and ');
 }
 
 function exposureRouteDetails(board: ExposureBoard, initial: ExposureState, route: readonly number[],
@@ -169,46 +174,51 @@ function exposureRouteDetails(board: ExposureBoard, initial: ExposureState, rout
 }
 
 function explainExposureStep(board: ExposureBoard, route: ReturnType<typeof exposureRouteDetails>, index: number, evidence: string[]) {
-  const { before, after, operation, summary: { filled, previous, newMatches, moved, recolored } } = route[index]!;
-  const square = (cell: number) => squareName(exposurePoint(cell, board.width));
+  const { before, after, operation, summary: { filled, newMatches, lostMatches, moved, recolored } } = route[index]!;
   const movingCursor = after.actor !== before.actor;
   const heading = bearings[after.facing];
-  const destination = square(after.actor);
+  const destination = squareName(exposurePoint(after.actor, board.width));
   const action = operation >= 5 ? `Turn the beam ${heading}` : operation === 4 ? 'Keep the beam pointed in its current direction'
     : `Move the cursor toward ${destination}`;
+  const nextMatchIndex = route.findIndex(({ summary }, i) => i > index && summary.newMatches.length > 0);
+  const nextMatches = route[nextMatchIndex]?.summary.newMatches;
+  const delay = nextMatchIndex - index;
+  const milestone = nextMatches?.length ? `The next projected ${nextMatches.length === 1 ? 'match is' : 'matches are'} at ${exposureSites(board, nextMatches)} ${delay === 1 ? 'on the next command' : `in ${delay} more commands`}.` : '';
+  const restoresAll = route.at(-1)!.summary.filled === board.goals.length;
   const purpose = filled === board.goals.length ? 'Complete the remaining receiver matches'
-    : filled < previous ? 'Temporarily free a receiver to continue the route' : action;
-  const firstMatch = newMatches[0];
-  const laterIndex = route.findIndex(({ summary }, i) => i > index && (summary.newMatches.length || summary.moved.length || summary.recolored.length));
-  const later = route[laterIndex]?.summary;
-  const delay = laterIndex - index;
-  const effect = later?.newMatches[0] ? `a match at the receiver at ${square(later.newMatches[0].cell)}`
-    : later?.moved[0] ? `a piece reaching ${square(later.moved[0].cell)}`
-      : later?.recolored[0] ? `a piece changing color at ${square(later.recolored[0].cell)}` : undefined;
-  const preparation = effect ? `${action} as part of the approach. ${delay === 1 ? 'On the next command' : `In ${delay} more commands`}, the model projects ${effect}.`
-    : `${action} while preserving the current piece arrangement.`;
-  const why = filled > previous && firstMatch ? `${action} to make ${newMatches.length === 1 ? 'a new match' : `${newMatches.length} new matches`}. The model expects the receiver at ${square(firstMatch.cell)} to hold the required color.`
-    : filled < previous ? 'The route temporarily releases a filled receiver. It uses the changed arrangement to work on the others before restoring all required matches.'
-    : moved.length ? `${action} to bring a piece to ${square(moved[0]!.cell)} along the planned route.`
-      : recolored.length ? `${action} to change a piece’s color at ${square(recolored[0]!.cell)} along the planned route.`
-        : preparation;
+    : lostMatches.length ? 'Give up a receiver match to continue the route'
+      : newMatches.length ? 'Match a receiver in position and color'
+        : milestone ? 'Set up the next receiver match' : action;
+  const movement = moved.length === 0 ? '' : moved.length === 1
+    ? `The model projects a piece reaching ${exposureSites(board, moved)}.`
+    : moved.length === 2 ? `The model projects pieces reaching ${exposureSites(board, moved)}.`
+    : `The model projects pieces occupying ${moved.length} new squares.`;
+  const colors = recolored.length === 0 ? '' : recolored.length <= 2
+    ? `The model changes the piece color at ${exposureSites(board, recolored)}.`
+    : `The model projects a color change in ${recolored.length} occupied squares.`;
+  const progress = lostMatches.length ? `This step gives up the ${lostMatches.length === 1 ? 'match' : 'matches'} at ${exposureSites(board, lostMatches)}.${restoresAll
+    ? ' The forecast route restores a piece of the required color to every receiver by its end.' : ''}`
+    : newMatches.length ? `The model projects a match in position and color at ${exposureSites(board, newMatches)}.`
+      : milestone ? (restoresAll ? `This route is projected to match all ${board.goals.length} receivers in position and color.` : '')
+      : movement || colors || `${action} while preserving the current piece arrangement.`;
+  const why = [progress, milestone].filter(Boolean).join(' ');
   const cursor = movingCursor ? `The cursor should reach ${destination}.` : 'The cursor should stay in place.';
   const facing = before.facing !== after.facing ? ` The beam should point ${heading}.` : '';
-  const movement = moved.length === 1 ? ` Look for a piece at ${square(moved[0]!.cell)}.`
-    : moved.length ? ` Look for pieces in ${moved.length} new squares.` : '';
-  const colors = recolored.length === 1 ? ` Look for a color change at ${square(recolored[0]!.cell)}.`
-    : recolored.length ? ` Look for changed colors in ${recolored.length} occupied squares.` : '';
-  return { purpose, why, expected: `${cursor}${facing}${movement}${colors} The model expects ${filled} of the ${board.goals.length} receivers to match.`, evidence };
+  return { purpose, why, expected: [cursor + facing, movement, colors, `The model expects ${filled} of the ${board.goals.length} receivers to match.`].filter(Boolean).join(' '), evidence };
 }
 
 function describeExposureReturn(board: ExposureBoard, before: ExposureState, after: ExposureState) {
-  const { filled, moved, recolored } = exposureStepSummary(board, before, after);
+  const { filled, newMatches, lostMatches, moved, recolored } = exposureStepSummary(board, before, after);
   const cursor = before.actor === after.actor ? 'The cursor stayed in place.'
     : `The cursor reached ${squareName(exposurePoint(after.actor, board.width))}.`;
   const facing = before.facing === after.facing ? '' : ` The beam points ${bearings[after.facing]}.`;
-  const movement = moved.length ? ` Pieces occupy ${moved.length} new ${moved.length === 1 ? 'square' : 'squares'}.` : '';
-  const colors = recolored.length ? ` The visible color changed in ${recolored.length} occupied ${recolored.length === 1 ? 'square' : 'squares'}.` : '';
-  return `${cursor}${facing}${movement}${colors} ${filled} of the ${board.goals.length} receivers match in position and color.`;
+  const movement = moved.length === 0 ? '' : moved.length === 1 ? ` A piece occupies ${exposureSites(board, moved)}.`
+    : moved.length === 2 ? ` Pieces occupy ${exposureSites(board, moved)}.` : ` Pieces occupy ${moved.length} new squares.`;
+  const colors = recolored.length === 0 ? '' : recolored.length <= 2
+    ? ` The visible color changed at ${exposureSites(board, recolored)}.` : ` The visible color changed in ${recolored.length} occupied squares.`;
+  const newMatch = newMatches.length ? ` New ${newMatches.length === 1 ? 'match' : 'matches'} at ${exposureSites(board, newMatches)}.` : '';
+  const lostMatch = lostMatches.length ? ` The ${lostMatches.length === 1 ? 'receiver' : 'receivers'} at ${exposureSites(board, lostMatches)} lost ${lostMatches.length === 1 ? 'its match' : 'their matches'}.` : '';
+  return `${cursor}${facing}${movement}${colors}${newMatch}${lostMatch} ${filled} of the ${board.goals.length} receivers match in position and color.`;
 }
 
 function explainVisibleReception(scene: Scene, choice: Choice, direction: NativePoint | undefined,
