@@ -555,10 +555,10 @@ export async function assessFallbackProjection(projection: FallbackProjection, f
   }
   if (check.kind === 'channel') {
     const { memory, tile } = check;
-    const { layout } = memory.plan;
+    const { layout, threads } = memory.plan;
     const matched = matchesChannelOpening(first, second, layout, tile);
     return { matched, memory: state({ ...memory, spent: memory.spent + 1 }, !matched),
-      ...(matched ? { observed: observeChannelOpening(first, second, layout, tile) } : {}) };
+      ...(matched ? { observed: observeChannelOpening(first, second, layout, tile, threads) } : {}) };
   }
   const { memory, scene, offer, target } = check;
   const next = measureProfileTransfer(after, second, false, scene.receiverAnchor);
