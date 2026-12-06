@@ -259,7 +259,7 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         if (witness) return { events: [], resolutionCompletion: witness,
           reviewEvidence: 'The winning animation shows every marked site occupied after the last push.' };
         const remaining = geometry.targets.find(target => !leg.before[1].some(body => equal(body, target)))!;
-        finishExplanation = `The last board had ${occupied} of ${total} marked sites occupied. The final push targeted the empty mark at ${transportSquare(remaining)}. Its occupancy remains unverified in the winning animation.`;
+        finishExplanation = `Before the push, ${occupied} of ${total} marked sites were occupied. The push targeted the empty mark at ${transportSquare(remaining)}. The return leaves its occupancy unverified.`;
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         return { events: [], ...(finishExplanation ? { reviewEvidence: finishExplanation } : {}) };
