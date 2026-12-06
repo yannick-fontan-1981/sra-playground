@@ -481,8 +481,12 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       if (!position) {
         const visible = candidates.length ? `${candidates.length} shapes matched the corner pattern used to track the controlled piece.`
           : 'No visible shape matched the corner pattern used to track the controlled piece.';
-        const observed = `${visible} ${expected ? `Its predicted position at ${where(expected)} remains unverified.` : 'Its position remains open.'}`;
+        const observed = `${visible} ${expected ? `Its predicted position at ${where(expected)} remains unverified.` : 'The position of the controlled piece remains unverified.'}`;
         return { events: [], resolutionFinding: { verdict: 'undecided', observed } };
+      }
+      if (!from && !expected) {
+        const observed = `Exactly one visible shape matches the corner pattern at ${where(position)}. SIC has a unique position to track.`;
+        return { events: [], resolutionFinding: { verdict: 'supported', observed } };
       }
       return { events: [] };
     },
