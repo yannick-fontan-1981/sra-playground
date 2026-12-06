@@ -12,6 +12,7 @@ import { motionIntoFootprint } from './observed-translation.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureGeometryControl, measureSelectedGeometryControl, observeGeometryControl, type GeometryControl } from './port-geometry-control.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { publicActionLabels } from './public-command-label.ts';
 
 export const portPairingId = 'sic_port_pairing';
 export const learnPortPairingId = 'sic_connect_pieces_after_observed_motion';
@@ -58,7 +59,11 @@ function tileBounds(model: PortModel, cells: PointSet): NativeBox {
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs) + model.unit - 1, Math.max(...ys) + model.unit - 1];
 }
 
-const positionLabel = ([, x, y]: PortPose) => `(${x}, ${y})`;
+const gridCellLabel = ([column, row]: Point) => `row ${row + 1}, column ${column + 1}`;
+const positionLabel = ([, x, y]: PortPose) => gridCellLabel([x, y]);
+const rotationNames: Readonly<Record<number, string>> = {
+  1: 'a quarter turn clockwise', 2: 'a half turn', 3: 'a quarter turn counterclockwise',
+};
 
 function completesPortPairing(model: PortModel, poses: readonly PortPose[]) {
   if (model.bodies.some(body => !body.known)) return 0;
@@ -75,33 +80,51 @@ function completesPortPairing(model: PortModel, poses: readonly PortPose[]) {
   return [...counts.values()].every(count => count === 2) ? counts.size : 0;
 }
 
-function describePortStep(strategy: Strategy, step: Choice, prior: readonly PortPose[], goal: readonly PortPose[] | null) {
+function describePortStep(strategy: Strategy, step: Choice, prior: readonly PortPose[], plan: {
+  pairing?: string; target?: PortPose; movesLeft: number; allowsOverlap: boolean;
+  unseenCommands: string[]; measuredTurn?: number;
+}) {
   if (strategy === 'learn_piece_motion') return {
-    why: 'There is no measured displacement for this command. The visible shapes provide a way to track which piece responds.',
+    why: `This is ${plan.unseenCommands.length > 1 ? 'the first command in the remaining test order (' + plan.unseenCommands.join(', ') + ')' : 'the remaining unmeasured command'} for this arrangement. SIC can track the visible shapes to learn which piece responds.`,
     expected: 'Compare each piece’s position and orientation to learn which piece the command controls.',
   };
   if (strategy === 'test_piece_geometry') return {
-    why: 'A separate cell is attached to the selected piece. Testing it can show whether that piece can change shape before arranging its connectors.',
+    why: 'The separate cell attached to the selected piece is the available local control to test. A shape change could give the piece a different set of connection points to pair.',
     expected: 'Compare the selected piece and its connection points while the other pieces keep their positions.',
   };
   if (strategy === 'reveal_piece_connectors') return {
-    why: 'SIC needs to identify or control a different piece before it can place all the connection points.',
+    why: plan.pairing ? `Select the next piece that needs to move. ${plan.pairing}`
+      : 'The connection points on this piece have yet to be measured. Selecting the piece can reveal where they sit so SIC can work out a pairing.',
     expected: 'Check that the selected piece changes appearance while the pieces stay in place.',
   };
   const part = step.part;
-  const target = part === null ? undefined : goal?.[part];
-  if (strategy === 'orient_piece_for_matching' && target) return {
-    why: 'The planned pairing requires this piece to turn before its connectors can meet the other pieces.',
-    expected: 'Compare the orientation with the planned fit and check that the other pieces stay in place.',
-  };
+  const target = plan.target;
+  if (strategy === 'orient_piece_for_matching' && target) {
+    const turn = rotationNames[plan.measuredTurn ?? 0];
+    return { why: `${plan.pairing} ${turn ? 'The measured turn is available to change its orientation toward that fit.'
+      : 'This is the remaining unmeasured command. Try it to see whether it turns the selected piece.'}`,
+    expected: turn ? `Check for ${turn} of the selected piece while the other pieces stay in place.`
+      : 'Check whether the selected piece turns and whether the other pieces stay in place.' };
+  }
   const from = part === null ? undefined : prior[part];
   const to = part === null ? undefined : step.expected?.[part];
   if (!from || !to || !target) return undefined;
-  return {
-    why: step.overlapping ? 'The route with the solid parts separated is blocked. SIC tests whether it can move through a temporary overlap on the way to the final fit.'
-      : `SIC has measured this input. It advances the route to grid position ${positionLabel(target)}, where the connectors are projected to line up.`,
-    expected: `Check that the piece moves from grid position ${positionLabel(from)} to ${positionLabel(to)} while the other pieces stay in place.`,
+  const route = step.overlapping ? 'This step tests whether the piece can move through a temporary overlap.'
+    : plan.allowsOverlap ? 'No route with the solid parts separated was found. This step approaches the overlap to be tested.'
+    : `The shortest route found with the solid parts separated has ${plan.movesLeft} ${plan.movesLeft === 1 ? 'move' : 'moves'} left, including this one.`;
+  return { why: `${plan.pairing} ${route}`,
+    expected: `Check that the top-left corner of the piece moves from ${positionLabel(from)} to ${positionLabel(to)} on the grid while the other pieces stay in place.`,
   };
+}
+
+function describePairingTarget(local: Local, goal: readonly PortPose[], part: number): string {
+  const target = goal[part]!;
+  const attachment = placedPorts(local.model, part, target)[1].sorted();
+  const points = attachment.slice(0, 2).map(gridCellLabel).join(' and ');
+  const remaining = attachment.length > 2 ? ` and ${attachment.length - 2} other ${attachment.length === 3 ? 'site' : 'sites'}` : '';
+  const hasOtherMoves = goal.some((pose, index) => index !== part && !same(pose, local.poses[index]));
+  const pairing = attachment.length ? `The projected fit pairs this piece at ${points}${remaining}${hasOtherMoves ? ' once the other pieces also reach their planned positions' : ''}. ` : '';
+  return `${pairing}The moving piece's top-left corner needs to reach ${positionLabel(target)} on the grid.`;
 }
 
 function selectionChanged(local: Local, part: number, first: NativeRows, second: NativeRows) {
@@ -174,6 +197,7 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       let calibration: Choice | null = null, selection: Choice | null = null, orientation: Choice | null = null, translation: Choice | null = null;
       let reshaping: Choice | null = null;
       let goal: readonly PortPose[] | null = null, part = active;
+      let pathLength = 0, allowsOverlap = false;
       const route: Choice[] = [];
       if (control) {
         const [x, y] = centerOf(model, control.cell);
@@ -203,8 +227,11 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
             const rotate = local.rotate?.action ?? (unknown.length === 1 ? unknown[0] : null);
             if (rotate) orientation = { command: command(rotate), part };
           } else {
-            const path = portAccessPath(model, poses, part, target, vectors) ??
+            const separated = portAccessPath(model, poses, part, target, vectors);
+            const path = separated ??
               (!local.blockedOverlap ? portAccessPath(model, poses, part, target, vectors, true) : null);
+            allowsOverlap = !separated && !!path;
+            pathLength = path?.length ?? 0;
             const other = new Map(poses.flatMap((pose, index) => index === part ? [] : [[index, pose] as const]));
             let [turn, x, y] = current;
             const allowance = local.reshaped ? remaining : Math.min(remaining, 48 - local.attempts.length);
@@ -247,12 +274,18 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = `port-pairing:${need.id}`, choices = choice === translation ? route : [choice];
       const actions = choices.map(step => step.command);
+      const pairing = goal && choice.part !== null ? describePairingTarget(local, goal, choice.part) : undefined;
+      const target = goal && choice.part !== null ? goal[choice.part] : undefined;
+      const unseenCommands = unknown.map(action => publicActionLabels[action] ?? action);
       const binding = choice === selection || choice === reshaping
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [choice.command.data.x!, choice.command.data.y!], { reason: label, evidence }) : undefined;
       if ((learns && strategy === 'reveal_piece_connectors' || strategy === 'test_piece_geometry') && !binding) return null;
       return { status: 'proposed', kind: family, actions, local: { ...local, model: packModel(model) }, choices, strategy, needId: need.id,
         steps: choices.map((step, index) => {
-          const explanation = describePortStep(strategy, step, choices[index - 1]?.expected ?? poses, goal);
+          const explanation = describePortStep(strategy, step, choices[index - 1]?.expected ?? poses, {
+            pairing, target, unseenCommands, allowsOverlap, movesLeft: pathLength - index,
+            measuredTurn: local.rotate?.action === choice.command.action_ref ? local.rotate.turn : undefined,
+          });
           return { action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
             ...(explanation ? { resolutionExplanation: { ...explanation, evidence } } : {}) };
         }),
@@ -301,8 +334,10 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         observed = moved ? moved.join(' ') || 'The tracked pieces stayed in the same positions and orientations.'
           : 'The return did not establish a unique match for the visible piece positions.';
       } else if (strategy === 'translate_piece_for_matching' && choice.part !== null && choice.expected) {
-        observed = matched ? `The visible pieces match the projection with the moved piece at grid position ${positionLabel(choice.expected[choice.part]!)}.`
-          : 'The visible arrangement differs from the projected move. SIC ends this route and checks the new arrangement.';
+        const landing = positionLabel(choice.expected[choice.part]!);
+        observed = !matched ? 'The visible arrangement differs from the projected move. SIC ends this route and checks the new arrangement.'
+          : choice.overlapping ? `The visible arrangement matches the projected overlap with the moving piece's top-left corner at ${landing} on the grid.`
+          : `The moved piece's top-left corner reached ${landing} on the grid. The other pieces kept their positions.`;
       } else if (strategy === 'reveal_piece_connectors') {
         observed = matched ? 'The selected piece changed appearance while the pieces kept their positions.'
           : 'The return did not verify a selection change for this piece.';
@@ -359,6 +394,20 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         blockedOverlap: local.blockedOverlap || !!choice.overlapping && same(next, local.poses), stopped: !next,
         frame: after.frame_hash, attempts: [...local.attempts, contextKey(before.frame_hash, choice.command.action_ref, choice.part)],
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
+      if (strategy === 'orient_piece_for_matching' && choice.part !== null) {
+        const posed = next?.[choice.part];
+        if (!posed) {
+          const observed = 'The settled board leaves the orientation unresolved. SIC ended this route and will reassess the pieces.';
+          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
+        }
+        const turn = (posed[0] - local.poses[choice.part]![0] + 4) % 4;
+        const expectedTurn = local.rotate?.action === issued.action_ref ? local.rotate.turn : undefined;
+        const name = rotationNames[turn];
+        const observed = name ? `The selected piece made ${name}. The other pieces kept their positions.`
+          : 'The selected piece kept its orientation. This return does not establish a turn for the command.';
+        const verdict = name && (!expectedTurn || expectedTurn === turn) ? 'supported' : 'refuted';
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict, observed } };
+      }
       return { events: [], ...completion };
     },
     state: () => ({ state: state && { ...state, model: packModel(state.model) } }),
