@@ -2,7 +2,7 @@ import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { programWorld } from '../logos-engine/v6-program-composition-access.ts';
 import { programFullMatch } from '../logos-engine/v6-program-respondent-observations.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { collectionValues, matchesCollectionEdit, measureCollection } from './collection-experiment.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -35,7 +35,8 @@ const graph = compileStrategyGraph({ id: 'test_effect_of_editing_a_collection', 
 type Strategy = keyof typeof markedCollectionStrategies;
 type State = { epoch: number; edit: string | null; stopped: boolean; count: number; samples?: ProgramEdit[];
   program?: ProgramWitness; retained?: RetainedProgram; respondents?: RespondentContext; scheduled?: ScheduledProgramStep[] };
-type Proposal = NativeProposal & { strategy: Strategy; expected: number[] | null; needId: string; followUp?: ProgramChoice };
+type Proposal = NativeProposal & { strategy: Strategy; expected: number[] | null; needId: string; followUp?: ProgramChoice;
+  editFocus?: readonly NativeBoardFocus[] };
 const empty = (epoch = 0): State => ({ epoch, edit: null, stopped: false, count: 0 });
 
 function layerCount(count: number) {
@@ -229,14 +230,23 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
       const expected = strategy === 'remove_marked_member'
         ? collectionValues(scene.members.filter(part => part !== member).map(part => part.color))
         : edited ? collectionValues([...scene.members.map(part => part.color), edited.color]) : null;
+      const why = strategy === 'remove_marked_member'
+        ? `A layer in the collection is marked, and a separate marked control offers a possible addition. Test the layer first. If the mark identifies what can be removed, the collection should lose one of its ${layerCount(scene.members.length)}.`
+        : strategy === 'insert_marked_contribution'
+          ? `The separate control is still marked and the collection has no marked layer. Use this control to test whether it adds a layer to the ${layerCount(scene.members.length)} already there.`
+          : 'The last edit produced the predicted collection and the marks cleared. Run the edited collection with the one available non-click command to see what effect the layers have together.';
+      const editFocus: readonly NativeBoardFocus[] | undefined = edited ? [
+        { label: strategy === 'remove_marked_member' ? 'Marked layer tested for removal' : 'Marked control tested for addition', box: edited.bbox },
+        ...(strategy === 'remove_marked_member' && contribution ? [{ label: 'Other marked control', box: contribution.bbox }] : []),
+      ] : undefined;
       const goal = { kind: 'test_observed_collection_edit', scope: ref.split(':revision:', 1)[0]!, subjects: ['marked_collection'],
         parentObjective: parent, satisfactionContract: 'observe_official_progress_after_verified_edit' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `marked-collection:${need.id}`, actions = [command];
       const pointBinding = edited ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
-      return { status: 'proposed', kind: markedCollectionId, actions, strategy, expected, needId: need.id,
+      return { status: 'proposed', kind: markedCollectionId, actions, strategy, expected, needId: need.id, ...(editFocus ? { editFocus } : {}),
         steps: [{ action: command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}),
-          resolutionExplanation: { expected: expected ? `Check that the edited sequence contains ${layerCount(expected.length)} in the predicted colors.`
+          resolutionExplanation: { why, expected: expected ? `Check that the edited sequence contains ${layerCount(expected.length)} in the predicted colors.`
             : 'Watch whether the edited elements act in sequence and whether the game confirms progress.', evidence } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Find what changing the marked collection does', mode: 'exploration',
@@ -325,7 +335,19 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
       ] : local.samples;
       state = { ...local, edit: confirmed ? after.observation_ref : null, stopped: !confirmed, count: local.count + 1,
         ...(samples ? { samples } : {}) };
-      return { events: [] };
+      if (!confirmed || !proposal.editFocus || !proposal.expected) return { events: [] };
+      const beforeEdit = measureCollection(first), afterEdit = measureCollection(second);
+      const members = [...(beforeEdit?.members ?? []), ...(afterEdit?.members ?? [])].map(part => part.bbox);
+      if (!members.length) return { events: [] };
+      const collection = encloseReturnRegions(members[0]!, members.slice(1));
+      const focus = [...proposal.editFocus, { label: 'Collection before and after the edit', box: collection }];
+      const bounds = encloseReturnRegions(collection, proposal.editFocus.map(({ box }) => box));
+      const expected = proposal.expected;
+      const comparison = observedCompletionFrame(frames, bounds, frame => matchesCollectionEdit(frame, expected));
+      return { events: [], ...(comparison ? {
+        reviewEvidence: `The edited sequence has ${layerCount(expected.length)} in the predicted colors.`,
+        resolutionAnimation: { ...comparison, comparison: 'tracked_sites' as const, focus },
+      } : {}) };
     },
     state: () => ({ ...state }),
     restore(value: NativeRecord) { state = structuredClone(value as State); },
