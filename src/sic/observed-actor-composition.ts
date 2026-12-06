@@ -2086,6 +2086,22 @@ function boardSquare(cell: Cell) {
   return `row ${y + 1}, column ${x + 1}`;
 }
 
+function reflectionSpan(mirror: Cell, origin: Cell, landing: Cell): string {
+  const [mx, my] = point(mirror);
+  const [ox, oy] = point(origin), [lx, ly] = point(landing);
+  const departure = [ox - mx, oy - my] as const;
+  const arrival = [lx - mx, ly - my] as const;
+  const horizontalDeparture = departure[1] === 0;
+  const offset = horizontalDeparture ? departure[0] : departure[1];
+  const reflected = horizontalDeparture ? arrival[1] : arrival[0];
+  if (!offset || Math.abs(offset) !== Math.abs(reflected) || (horizontalDeparture ? arrival[0] : arrival[1])) return '';
+  const originSide = horizontalDeparture ? (offset > 0 ? 'right' : 'left') : (offset > 0 ? 'below' : 'above');
+  const landingSide = horizontalDeparture ? (reflected > 0 ? 'below' : 'above') : (reflected > 0 ? 'right' : 'left');
+  const relative = (side: string) => side === 'left' || side === 'right' ? `to its ${side}` : `${side} it`;
+  const distance = Math.abs(offset);
+  return ` Starting ${distance} ${distance === 1 ? 'cell' : 'cells'} ${relative(originSide)} would send the piece just as far ${relative(landingSide)}.`;
+}
+
 const relaySquare = (cell: number) => boardSquare(decodeCell(cell));
 const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' and ');
 
@@ -2262,7 +2278,7 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
   if (offer.kind === 'test_reflector_move_for_access' && offer.alignment?.placement) {
     const { mirror, placement, stance, destination, clear } = offer.alignment;
     return {
-      why: `Moving the diagonal piece from ${boardSquare(mirror)} to ${boardSquare(placement)} would line up a departure at ${boardSquare(stance)} with a landing on the side of the matching marks at ${boardSquare(destination)}. The current position offers no equally useful landing from the reachable squares.${clear?.length ? ` The path also requires clearing ${cellsNamed(clear.map(encode))}.` : ''}`,
+      why: `Moving the diagonal piece from ${boardSquare(mirror)} to ${boardSquare(placement)} would line up a departure at ${boardSquare(stance)} with a landing on the side of the matching marks at ${boardSquare(destination)}.${reflectionSpan(placement, stance, destination)} The current position offers no equally useful landing from the reachable squares.${clear?.length ? ` The path also requires clearing ${cellsNamed(clear.map(encode))}.` : ''}`,
       expected: step.select !== undefined ? `Check whether the ${actor} receives the selection mark.`
         : step.reflectorMove ? `Check whether contact moves the diagonal piece to ${boardSquare(placement)} before using it for a transfer.`
           : landing ? `Check that the ${actor} reaches ${landing} on the way to the contact.` : 'Check the approach to the diagonal piece.',
@@ -2374,12 +2390,15 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
       expected: `Check the ${actor}${landing ? ` at ${landing}` : ' on the route to the mark'} and check that the pieces already in position stay there.`,
     };
   }
-  if (offer.kind === 'verify_visible_transport_destination') return {
-    why: offer.alignment && landing
-      ? `The visible outline at ${landing} matches the transfer projected from ${boardSquare(step.from)} around the diagonal piece at ${boardSquare(offer.alignment.mirror)}. Test whether the piece reaches that square.`
-      : 'A visible pattern marks a possible landing square. SIC can try the transfer from this position and check whether the piece actually arrives there.',
-    expected: `Compare the ${actor}’s actual position with the indicated landing square.`,
-  };
+  if (offer.kind === 'verify_visible_transport_destination') {
+    const mirror = offer.alignment?.mirror;
+    return {
+      why: mirror && step.to
+        ? `The visible outline at ${boardSquare(step.to)} matches the transfer projected from ${boardSquare(step.from)} around the diagonal piece at ${boardSquare(mirror)}.${reflectionSpan(mirror, step.from, step.to)} Test whether the piece reaches that square.`
+        : 'A visible pattern marks a possible landing square. SIC can try the transfer from this position and check whether the piece actually arrives there.',
+      expected: `Compare the ${actor}’s actual position with the indicated landing square.`,
+    };
+  }
   if (landing && offer.alignment) {
     const { mirror, stance, destination, placement, gain, distanceToMarks } = offer.alignment;
     const reflector = boardSquare(mirror), origin = boardSquare(stance), arrival = boardSquare(destination);
