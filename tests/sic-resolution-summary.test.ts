@@ -302,6 +302,28 @@ test('the board that motivated the winning command survives a direct level chang
   assert.equal(step()?.decisionBoard, undefined);
 });
 
+test('a recorded reference board is still available when reviewing an earlier completed level', () => {
+  const family = 'chart_reference', sessionId = 'trial';
+  const captureReference = (retainDecisionBoard: boolean) => {
+    const plan = readNativeResolution({ sessionId, sequence: 2, level: 1, lastDecision: family,
+      phase: 'authorised_not_executed', trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index: 0, admitted: true }],
+      proposal: { binding: { observation_ref: 'trial:epoch:1:revision:3:frame:chart' },
+        actions: [{ action_ref: 'ACTION4' }], steps: [{ resolutionExplanation: {
+          why: 'The chart shows an open link toward the matching marker.', retainDecisionBoard,
+          boardFocus: [{ label: 'Matching marker on the chart', box: [2, 0, 2, 0] }],
+        } }] } });
+    const history = new ResolutionHistory();
+    history.observe({ sessionId, level: 1, sequence: 3, command: 4, completed: false });
+    history.capture(receipt(3, 1, 'compared_chart_return'), plan, [[2, 1, 7, 0]]);
+    history.observe({ sessionId, level: 2, sequence: 5, command: 4, completed: false });
+    return history.within(sessionId)[0]?.timeline[0]?.decisionBoard;
+  };
+  assert.deepEqual(captureReference(true), {
+    rows: [[2, 1, 7, 0]], focus: [{ label: 'Matching marker on the chart', box: [2, 0, 2, 0] }],
+  });
+  assert.equal(captureReference(false), undefined);
+});
+
 test('an observed submission shows the prepared board without borrowing a later animation frame', () => {
   const sessionId = 'trial', action = 4;
   const history = new ResolutionHistory();

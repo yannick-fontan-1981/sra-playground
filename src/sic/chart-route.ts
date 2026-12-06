@@ -1,6 +1,6 @@
 import { chartEdgeKey, chartInventory, chartPointKey, chartScene, measureChart, routeChart,
   type ChartEdge, type ChartPoint, type MeasuredChart } from '../logos-engine/v6-chart-navigation-geometry.ts';
-import type { NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -23,9 +23,9 @@ const graph = compileStrategyGraph({ id: 'route_by_visible_links_and_prerequisit
 }, ['prerequisite', 'destination']);
 const directions = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION4: [1, 0] } as const;
 type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; visited: string[]; attempts: string[];
-  evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[] };
+  evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[]; chartBoardRef?: string };
 type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
-  goalTarget?: ChartPoint };
+  goalTarget?: ChartPoint; chartBoard?: true };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
 const chartLocation = (point: ChartPoint) => boardPixelLocation(...point);
 const positionList = new Intl.ListFormat('en', { type: 'conjunction' });
@@ -182,9 +182,18 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       } : {};
       const projectedPaths = { destination: isPrerequisite ? `the ${ink} marker with the matching link color` : goalMarker,
         paths: offer.routes.map((route, index) => [positions[index]!, ...route!.map(edge => edge.to)]) };
+      const startingRoom = fresh && chart.nodes.find(node => same(node.center, chart.origin));
+      const boardFocus: NativeBoardFocus[] | null = startingRoom ? [
+        { label: 'Starting room on the chart', box: startingRoom.bbox },
+        { label: 'Matching marker considered as the destination', box: goals[0]!.bbox },
+        ...(isPrerequisite ? [{ label: 'Marker to test before heading to the destination', box: offer.target.bbox }] : []),
+      ] : null;
       return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
-        ...(goalTarget ? { goalTarget } : {}),
-        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths } }],
+        ...(goalTarget ? { goalTarget } : {}), ...(boardFocus ? { chartBoard: true as const } : {}),
+        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths,
+          ...(boardFocus ? { boardFocus, retainDecisionBoard: true } : {}),
+          ...(local.chartBoardRef ? { primaryEvidence: local.chartBoardRef } : {}),
+        } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -263,6 +272,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const updated = accepted.length ? { ...chart, unconfirmed: chart.unconfirmed.filter((key: string) => !accepted.includes(key)) } : chart;
       state = { ...basis, chart: updated, positions, open: [...new Set(open)], visited: [...new Set(visited)], frame: after.frame_hash,
         ...(fragment ? { chartFrame: after.frame_hash } : {}),
+        ...(proposal.chartBoard ? { chartBoardRef: after.observation_ref } : {}),
         attempts: [...local.attempts, proposal.attempt], evidence: [...new Set([chart.evidence[0]!, ...local.evidence.slice(-3), after.observation_ref])] };
       const opened = !reset && state.open.length > basis.open.length;
       const reviewEvidence = opened && compact ? 'An inventory color disappeared as the animation opened the matching boundary.'
