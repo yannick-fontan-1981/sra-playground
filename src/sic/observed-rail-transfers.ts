@@ -278,7 +278,19 @@ const compareRailEffects = (a: Choice, b: Choice) => b.prediction.filled - a.pre
   || a.prediction.disturbed - b.prediction.disturbed || b.prediction.transfers - a.prediction.transfers
   || a.move.travel - b.move.travel || a.move.rail.row - b.move.rail.row;
 
-function explainRailMove({ move, prediction, continuation }: Choice, board: Board, selection: RailSelection, options: readonly Choice[]) {
+function railPreference(selected: Choice, alternative?: Choice) {
+  if (!alternative) return 'This is the only projected alignment available.';
+  const first = selected.prediction, other = alternative.prediction;
+  if (first.filled !== other.filled) return 'It fills more slots than the next-ranked alignment.';
+  if (first.exposed !== other.exposed) return 'It uncovers more slots than the next-ranked alignment.';
+  if (first.disturbed !== other.disturbed) return 'It leaves more already placed loads in position than the next-ranked alignment.';
+  if (first.transfers !== other.transfers) return `Both alignments make the same progress toward the slots. The selected one projects ${first.transfers} transfers and the next-ranked one projects ${other.transfers}.`;
+  if (selected.move.travel !== alternative.move.travel) return 'Both alignments project the same effects. This one needs a shorter shift.';
+  return 'The projected effects and travel are tied. The search uses the earlier rail in its order.';
+}
+
+function explainRailMove(choice: Choice, board: Board, selection: RailSelection, options: readonly Choice[]) {
+  const { move, prediction, continuation } = choice;
   const direction = move.col < board.trains[move.train]!.col ? 'left' : 'right';
   const effects = prediction.filled ? `This alignment should let a transfer arm move a matching shape into ${countOf(prediction.filled, 'receiving slot')}.`
     : prediction.exposed ? `This alignment should give a transfer arm somewhere to put the obstructing load and uncover ${countOf(prediction.exposed, 'slot')}.`
@@ -290,14 +302,14 @@ function explainRailMove({ move, prediction, continuation }: Choice, board: Boar
   const ranked = options.filter(option => key(option.move.rail) !== key(move.rail)).sort(compareRailEffects).slice(0, 4);
   const priority = selection === 'retained' ? 'This continues the prepared route.'
     : selection === 'preparation' ? 'No available shift is projected to fill or uncover a slot in one move.'
-      : 'SIC ranks immediate moves by slots filled, then slots uncovered, then by preserving already placed loads.';
+      : railPreference(choice, ranked[0]);
   const alternatives = ranked.map(alternative => {
     const { move: other, prediction: result } = alternative;
     const forecast = result.filled || result.exposed
       ? `This alignment projects ${result.filled} slots filled and ${result.exposed} uncovered.`
       : 'This alignment projects no slot filled or uncovered on this move.';
     const preserving = result.disturbed ? ` It would also move ${countOf(result.disturbed, 'already placed load')} out of place.` : '';
-    const distance = ` The shift is ${countOf(other.travel, 'rail cell')}.`;
+    const distance = ` It projects ${result.transfers} transfers over a shift of ${countOf(other.travel, 'rail cell')}.`;
     return { id: `Use the rail at ${railLocation(other.rail)}`, applicability: 'applicable', result: 'lower_priority',
       reason: forecast + preserving + distance };
   });
