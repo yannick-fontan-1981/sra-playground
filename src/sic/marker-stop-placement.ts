@@ -204,7 +204,7 @@ type StopTarget = { color: number; markers: Point[] };
 export function assignStopTargets(layout: StopLayout, scene: StopScene, targets: readonly StopTarget[],
   vectors: readonly [string, Point][]) {
   const choices = scene.pieces.map(piece => targets.filter(target => shapeCouldCover(piece.shape, target.markers)));
-  const paths = new Map<string, StopStep[] | null>();
+  const paths = new Map<string, { route: StopStep[] | null; starts: string[] }>();
   const assignments: StopTarget[][] = [];
   const assign = (selected: StopTarget[]): void => {
     if (selected.length === scene.pieces.length) {
@@ -215,6 +215,7 @@ export function assignStopTargets(layout: StopLayout, scene: StopScene, targets:
   };
   assign([]);
   let result: { targets: StopTarget[]; paths: StopStep[][]; cost: number } | null = null;
+  const ranked: { targets: StopTarget[]; cost: number }[] = [];
   for (const selected of assignments) {
     const assigned = scene.pieces.map((piece, index) => ({ ...piece,
       targetColor: selected[index]!.color, markers: selected[index]!.markers }));
@@ -222,14 +223,21 @@ export function assignStopTargets(layout: StopLayout, scene: StopScene, targets:
     let cost = 0;
     for (const [active, target] of selected.entries()) {
       const key = active + ':' + target.color;
-      if (!paths.has(key)) paths.set(key, planStopPlacement(layout, { pieces: assigned, active }, vectors, []));
-      const path = paths.get(key);
+      if (!paths.has(key)) {
+        const starts: string[] = [];
+        const route = planStopPlacement(layout, { pieces: assigned, active }, vectors, [], starts);
+        paths.set(key, { route, starts });
+      }
+      const path = paths.get(key)!.route;
       if (!path) break;
       routes.push(path);
       cost += path.length;
     }
-    if (routes.length === assigned.length && (!result || cost < result.cost)) {
-      result = { targets: selected, paths: routes, cost };
+    if (routes.length === assigned.length) {
+      ranked.push({ targets: selected, cost });
+      ranked.sort((a, b) => a.cost - b.cost);
+      if (ranked.length > 4) ranked.pop();
+      if (!result || cost < result.cost) result = { targets: selected, paths: routes, cost };
     }
   }
   if (!result) return null;
@@ -238,7 +246,11 @@ export function assignStopTargets(layout: StopLayout, scene: StopScene, targets:
   const route = result.paths[scene.active]!.map(step => ({ ...step,
     expected: { ...scene, pieces: pieces.map((piece, index) => index === scene.active
       ? { ...piece, color: step.expected.pieces[index]!.color, shape: step.expected.pieces[index]!.shape } : piece) } }));
-  return { scene: { ...scene, pieces }, route };
+  const activeTarget = result.targets[scene.active]!;
+  return { scene: { ...scene, pieces }, route, assignmentComparison: {
+    cost: result.cost, routeStarts: paths.get(scene.active + ':' + activeTarget.color)!.starts,
+    alternatives: ranked.slice(1).map(({ targets, cost }) => ({ colors: targets.map(target => target.color), cost })),
+  } };
 }
 
 export function stopSceneMatches(rows: NativeRows, layout: StopLayout, scene: StopScene) {
