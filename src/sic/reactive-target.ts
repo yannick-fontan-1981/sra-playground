@@ -11,6 +11,7 @@ import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedCompletionFrame, observedPatternArrival } from './completion-evidence.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
+import { publicActionLabels } from './public-command-label.ts';
 import { planPursuit, projectPursuit, pursuitDirections, pursuitStateKey, pursuitTrialKey, readPursuitState,
   type PursuitDirection, type PursuitMove, type PursuitRoles, type PursuitState } from './pursuit-forecast.ts';
 import { gripStateMatches, gripTrialKey, planGrippedPursuit, readGripState, type GripLeg, type GripState, type GripTerrain } from './gripped-pursuit.ts';
@@ -28,8 +29,9 @@ type Layout = { actor: number; peer: number; goals: NativePoint[]; cells: Record
 type Pair = { actor: NativePoint; peer: NativePoint };
 type Return = Pair & { evidence: string };
 type Hypothesis = { order: Direction[]; matches: number };
+type ReactionRevision = { observationRef: string; explanation: string };
 type Memory = { epoch: number; layout: Layout; edges: Record<string, Return>; visits: Record<string, number>;
-  hypotheses: Hypothesis[]; refs: string[]; count: number };
+  hypotheses: Hypothesis[]; refs: string[]; count: number; reactionRevision?: ReactionRevision | null };
 type Plan = { input: Input; target: Pair; condition: 'contact' | 'route' | 'probe' };
 type Leg = { from: Pair; plan: Plan; previous: Leg | null };
 type Calibration = { epoch: number; roles: PursuitRoles; orders: Direction[][]; pushRef: string | null };
@@ -280,18 +282,32 @@ function choose(at: Pair, local: Memory): { first: Plan; tail: Leg } | null {
   return probe;
 }
 
-function leadingReactionSquares(local: Memory, actor: NativePoint, peer: NativePoint): readonly NativePoint[] {
-  const best = local.hypotheses[0]!.matches;
-  const squares = local.hypotheses.filter(hypothesis => hypothesis.matches === best)
-    .map(hypothesis => prediction(local.layout, actor, peer, hypothesis.order));
-  return [...new Map(squares.map(square => [key(square), square])).values()];
+function leadingReactions(local: Memory, actor: NativePoint, peer: NativePoint) {
+  const best = local.hypotheses[0]?.matches;
+  const reactions = new Map<string, { square: NativePoint; orders: number }>();
+  for (const hypothesis of local.hypotheses) {
+    if (hypothesis.matches !== best) break;
+    const square = prediction(local.layout, actor, peer, hypothesis.order);
+    const active = reactions.get(key(square));
+    if (active) active.orders++;
+    else reactions.set(key(square), { square, orders: 1 });
+  }
+  return [...reactions.values()];
 }
 
-function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readonly Leg[], index: number) {
+function reactionLabel(layout: Layout, from: NativePoint, to: NativePoint) {
+  const step = inputs.find(direction => same(shift(from, direction, layout.pitch), to));
+  return step ? `Move ${publicActionLabels[step[0]]!.toLowerCase()} to ${location(to)}`
+    : same(from, to) ? `Stay at ${location(to)}` : `Reach ${location(to)}`;
+}
+
+function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readonly Leg[], index: number, revision?: ReactionRevision) {
   const { actor, peer } = plan.target;
+  const changed = revision ? { revision: { ...revision, openQuestion: 'Will the target respond as projected from these observed positions?' } } : {};
   if (plan.condition === 'contact') return {
     why: `The controlled piece can reach ${location(from.peer)}, which is the target’s current tile. That lets SIC test direct contact.`,
     expected: 'Check whether the target disappears, moves away, or remains on the tile.',
+    ...changed,
   };
   const destination = route.at(-1);
   const remaining = route.length - index;
@@ -301,16 +317,27 @@ function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readon
     : destination ? `The search weighs how many moves the test takes and how often its predicted arrangement has appeared. This test takes ${distance} and leads to ${visits ? `an arrangement seen ${visits} ${visits === 1 ? 'time' : 'times'}` : 'a new arrangement'}.`
       : 'SIC takes the first supported direction with an untested response from this arrangement.';
   const receipt = local.edges[edgeKey(from, plan.input)];
+  const contact = destination?.plan.condition === 'contact' ? {
+    projectedPaths: { destination: `Possible contact at ${location(destination.plan.target.actor)}`,
+      paths: [[from.actor, ...route.slice(index).map(leg => leg.plan.target.actor)]] },
+  } : {};
   if (plan.condition === 'route' && receipt) return {
     why: `From these two positions, this command already moved the controlled piece to ${location(actor)}, with the target ending at ${location(peer)}. ${nextTest}`,
     expected: 'Check whether both pieces reach those same positions. A different response would require a new route.',
     evidence: [receipt.evidence],
+    ...changed, ...contact,
   };
-  const alternatives = leadingReactionSquares(local, actor, from.peer).filter(square => !same(square, peer));
+  const alternatives = leadingReactions(local, actor, from.peer).filter(({ square }) => !same(square, peer));
+  const forecast = reactionLabel(local.layout, from.peer, peer);
   return {
     why: `This direction puts the controlled piece at ${location(actor)}, where the target’s response can be checked. ${nextTest}`,
-    expected: alternatives.length ? `The route assumes the target reaches ${location(peer)}. Other equally supported forecasts place it at ${alternatives.map(location).join(' or ')}. Check where it appears.`
+    expected: alternatives.length ? `The route assumes the target will ${forecast.toLowerCase()}. The other leading forecasts expect it to ${alternatives.map(({ square }) => reactionLabel(local.layout, from.peer, square).toLowerCase()).join(' or ')}. Check where it appears.`
       : `Check whether the controlled piece reaches ${location(actor)} and the target reaches ${location(peer)} as predicted.`,
+    ...changed, ...contact,
+    ...(alternatives.length ? { alternatives: alternatives.map(({ square, orders }) => ({
+      id: `Target response · ${reactionLabel(local.layout, from.peer, square)}`, applicability: 'applicable', result: 'lower_priority',
+      reason: `${orders === 1 ? 'One equally supported order predicts' : `${orders} equally supported orders predict`} this response. It leaves the same gap as the response used by the route. The forecasts differ in which direction they try first.`,
+    })) } : {}),
   };
 }
 
@@ -583,8 +610,9 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => {
           const attempted = walk?.[index]?.plan ?? plan;
+          const revision = index === 0 && local.reactionRevision?.observationRef === ref ? local.reactionRevision : undefined;
           return { action, expected_after: walk?.[index]?.predicted ?? plan.target,
-            resolutionExplanation: explainTrackedStep(walk?.[index]?.from ?? at, attempted, local, legs, index) };
+            resolutionExplanation: explainTrackedStep(walk?.[index]?.from ?? at, attempted, local, legs, index, revision) };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -738,21 +766,39 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
       const trial = actual && !local.edges[k] && !same(at.actor, actual.actor) ? actual : null;
       const hypotheses = trial ? local.hypotheses.map(h => ({ ...h, matches: h.matches
         + Number(same(prediction(local.layout, trial.actor, at.peer, h.order), trial.peer)) })).sort((a, b) => b.matches - a.matches) : local.hypotheses;
+      const actorMatched = !!actual && same(actual.actor, plan.target.actor);
+      const predictionChanged = !!actual && (!actorMatched || !same(actual.peer, plan.target.peer));
+      const reactions = actual && actorMatched && plan.condition === 'probe'
+        ? leadingReactions(local, actual.actor, at.peer) : [];
+      const alternative = actual && predictionChanged ? reactions.find(({ square }) => same(square, actual.peer)) : undefined;
+      const reason = actual && predictionChanged && plan.condition !== 'contact'
+        ? actorMatched
+          ? `The route expected the target to ${reactionLabel(local.layout, at.peer, plan.target.peer).toLowerCase()}. The target was observed at ${location(actual.peer)}.${alternative
+            ? ' This matched a competing forecast for the same command.' : ''}`
+          : `The route expected the controlled piece at ${location(plan.target.actor)}. The piece was observed at ${location(actual.actor)}.`
+        : '';
       memory = { ...local, count: local.count + 1, visits: { ...local.visits, [stateKey]: (local.visits[stateKey] ?? 0) + 1 },
         refs: [...local.refs.slice(-4), after.observation_ref], hypotheses,
+        reactionRevision: reason ? { observationRef: after.observation_ref,
+          explanation: `${reason} SIC searched again using the observed positions.` } : null,
         edges: actual ? { ...local.edges, [k]: { ...actual, evidence: after.observation_ref } } : local.edges };
       if (!actual) return { events: [] };
       const describe = (label: string, from: NativePoint, to: NativePoint) => same(from, to)
         ? `${label} stayed at ${location(to)}.` : `${label} moved from ${location(from)} to ${location(to)}.`;
-      const reactions = plan.condition === 'probe' && same(actual.actor, plan.target.actor)
-        ? leadingReactionSquares(local, actual.actor, at.peer) : [];
-      const check = reactions.length > 1 ? (same(plan.target.peer, actual.peer)
-        ? 'This return supports the position assumed by the route.'
-        : reactions.some(square => same(square, actual.peer))
-          ? `The route assumed ${location(plan.target.peer)}. The return supports another forecast for this move.`
-          : 'The target reached a different square from those forecast for this test.') : '';
-      return { events: [], reviewEvidence: [describe('The controlled piece', at.actor, actual.actor),
-        describe('The target', at.peer, actual.peer), check].filter(Boolean).join(' ') };
+      const effect = reason && alternative
+        ? `The route expected the target to ${reactionLabel(local.layout, at.peer, plan.target.peer).toLowerCase()}. ${alternative.orders === 1 ? 'One other direction order predicted' : `${alternative.orders} other direction orders predicted`} the observed reply.${trial
+          ? ' This observation improves their scores. SIC plans again from the observed positions.' : ''}`
+        : reason || (reactions.length > 1 ? 'This reply supports the forecast used by the route. The other proposed replies did not occur in this test.' : '');
+      const observed = [describe('The controlled piece', at.actor, actual.actor), describe('The target', at.peer, actual.peer), effect].filter(Boolean).join(' ');
+      const { size } = local.layout;
+      const bounds = reason && encloseReturnRegions(box(at.actor, size), [at.peer, plan.target.actor, plan.target.peer, actual.actor, actual.peer].map(site => box(site, size)));
+      const animation = bounds && observedCompletionFrame(frames ?? [], bounds, frame => {
+        const returned = positions(geometricComponents(frame), local.layout);
+        return !!returned && same(returned.actor, actual.actor) && same(returned.peer, actual.peer);
+      });
+      return { events: [], reviewEvidence: observed, ...(reason || reactions.length > 1 ? {
+        resolutionFinding: { verdict: predictionChanged ? 'refuted' : 'supported', observed },
+      } : {}), ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' } } : {}) };
     },
     observePublicOutcome:observeResponse,
     state: () => ({ memory, calibration, witness, pursuit, grip,...(sampledResponse.epoch>=0?{sampledResponse}:{}) }),
