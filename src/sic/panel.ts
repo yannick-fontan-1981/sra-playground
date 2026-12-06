@@ -2715,7 +2715,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         const { action: source, level: sourceLevel, explanation, openQuestion } = phase.revision;
         showField(row, 'Why the plan changed', explanation);
         if (openQuestion) showField(row, 'Still to find out', openQuestion);
-        if (levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === source))) {
+        if (source !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === source))) {
           const revised = document.createElement('button');
           revised.type = 'button';
           revised.className = 'sic-resolution-evidence-link';
@@ -2746,13 +2746,15 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         line.append(caption, ' ');
         phase.evidence.forEach((ref, index) => {
           if (index) line.append(' · ');
-          const label = ref.level === level.level ? 'Action ' + ref.action : 'Level ' + ref.level + ', action ' + ref.action;
-          if (levels.some(item => item.level === ref.level && item.timeline.some(step => step.action === ref.action))) {
+          const { action, level: sourceLevel } = ref;
+          const label = action === null ? 'Board observation in level ' + sourceLevel
+            : sourceLevel === level.level ? 'Action ' + action : 'Level ' + sourceLevel + ', action ' + action;
+          if (action !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === action))) {
             const link = document.createElement('button');
             link.type = 'button';
             link.className = 'sic-resolution-evidence-link';
             link.textContent = label;
-            link.addEventListener('click', () => openAction(ref.action, ref.level));
+            link.addEventListener('click', () => openAction(action, sourceLevel));
             line.append(link);
           } else line.append(label);
         });

@@ -167,6 +167,12 @@ interface NativeStrategyContext {
     readonly rate: number; readonly capacity: number | null } | null;
 }
 
+export interface ResolutionEvidenceSource {
+  readonly level: number;
+  readonly action: number | null;
+  readonly observationRef?: string;
+}
+
 export interface ResolutionEvidence {
   readonly purpose?: string;
   readonly mode?: 'measurement';
@@ -175,8 +181,8 @@ export interface ResolutionEvidence {
   readonly plannedTest?: { readonly question: string; readonly setupCommands: number };
   readonly projectedPaths?: { readonly destination: string; readonly paths: readonly (readonly NativePoint[])[] };
   readonly boardFocus?: readonly { readonly label: string; readonly box: NativeBox }[];
-  readonly revision?: { readonly level: number; readonly action: number; readonly explanation: string; readonly openQuestion?: string };
-  readonly observations: readonly { level: number; action: number }[];
+  readonly revision?: ResolutionEvidenceSource & { readonly explanation: string; readonly openQuestion?: string };
+  readonly observations: readonly ResolutionEvidenceSource[];
   readonly alternatives: readonly { name: string; status: AgendaEntry['result']; reason: string }[];
   readonly execution?: { id: string; index: number };
 }
@@ -239,6 +245,7 @@ export interface NativeResolution {
   readonly nextIndex: number | null;
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
     readonly observed?: string;
+    readonly observationRef?: string;
     readonly boardFingerprint?: string;
     readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
     readonly frontierOutcome?: { readonly objective: string; readonly status: 'observed' | 'access_interrupted' };
@@ -373,8 +380,9 @@ export function readRecordedResolutionReturns(agent: {
   });
 }
 
-function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index }: {
-  proposal: TraceRecord; planReceipt: TraceRecord | null | undefined; scope: string; sequence: number; index: number | null;
+function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observedRef, index }: {
+  proposal: TraceRecord; planReceipt: TraceRecord | null | undefined; scope: string; sequence: number;
+  observedRef: unknown; index: number | null;
 }): ResolutionEvidence {
   const question = record(proposal.question);
   const template = record(proposal.bundle_template);
@@ -411,24 +419,33 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
   const test = record(explanation?.plannedTest);
   const testQuestion = label(test?.question);
   const setupCommands = natural(test?.setupCommands);
-  const observations = new Map<number, { level: number; action: number }>();
+  const observation = (value: unknown) => {
+    const observationRef = label(value);
+    const match = observationRef?.startsWith(scope) ? /^(\d+):revision:(\d+):frame:/.exec(observationRef.slice(scope.length)) : null;
+    const revision = match ? natural(Number(match[2])) : null, level = match ? natural(Number(match[1])) : null;
+    return observationRef && revision !== null && level !== null ? { observationRef, level, revision } : undefined;
+  };
+  const currentRevision = Math.max(sequence + 1, observation(observedRef)?.revision ?? 0,
+    observation(record(proposal.binding)?.observation_ref)?.revision ?? 0);
+  const earlier = (value: unknown) => {
+    const source = observation(value);
+    return source && source.revision > 1 && source.revision <= currentRevision ? source : undefined;
+  };
+  const observations = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
   for (const refs of [explanation?.evidence, selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
     if (!Array.isArray(refs)) continue;
     for (const ref of refs.slice(0, 16)) {
-      if (typeof ref !== 'string' || !ref.startsWith(scope)) continue;
-      const match = /^(\d+):revision:(\d+):frame:/.exec(ref.slice(scope.length));
-      const action = match ? Number(match[2]) - 1 : 0;
-      if (match && action > 0 && action <= sequence) observations.set(action, { level: Number(match[1]), action });
+      const source = earlier(ref);
+      if (source) observations.set(source.observationRef, source);
     }
   }
   const statedRevision = record(explanation?.revision);
-  const ref = label(statedRevision?.observationRef);
   const whyChanged = label(statedRevision?.explanation);
   const openQuestion = label(statedRevision?.openQuestion);
-  const sourceRef = ref?.startsWith(scope) ? /^(\d+):revision:(\d+):frame:/.exec(ref.slice(scope.length)) : null;
-  const changedAfter = sourceRef ? Number(sourceRef[2]) - 1 : 0;
-  const revision = sourceRef && changedAfter > 0 && changedAfter <= sequence && whyChanged
-    ? { level: Number(sourceRef[1]), action: changedAfter, explanation: whyChanged, ...(openQuestion ? { openQuestion } : {}) }
+  const revisionSource = earlier(statedRevision?.observationRef);
+  const revision = revisionSource && whyChanged
+    ? { level: revisionSource.level, action: null, observationRef: revisionSource.observationRef,
+      explanation: whyChanged, ...(openQuestion ? { openQuestion } : {}) }
     : undefined;
   const id = label(planReceipt?.id);
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
@@ -439,7 +456,8 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, index 
     ...(boardFocus.length ? { boardFocus } : {}),
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
-    observations: [...observations.values()].sort((first, second) => second.action - first.action).slice(0, 8),
+    observations: [...observations.values()].sort((first, second) => second.revision - first.revision).slice(0, 8)
+      .map(({ level, observationRef }) => ({ level, action: null, observationRef })),
     alternatives: [...comparedInputs, ...agenda].filter(item => item.result !== 'selected').map(item => ({
       name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]
         ?? situationStrategies[item.id as keyof typeof situationStrategies] ?? item.id,
@@ -499,7 +517,7 @@ export function readNativeResolution(agent: {
     && typeof event.observationRef === 'string' && event.observationRef.startsWith(`${scope}${agent.level}:`))
     : result?.sic_plan ? entries.find(event => event?.kind === 'sic_native_plan' && event.id === result.sic_plan) : null;
   const resolutionEvidence = pending && proposal && guard ? readResolutionEvidence({
-    proposal, planReceipt, scope, sequence: agent.sequence, index: natural(guard.index),
+    proposal, planReceipt, scope, sequence: agent.sequence, observedRef: result?.observation_ref, index: natural(guard.index),
   }) : undefined;
   const receiptFamily = label(planReceipt?.family), receiptSize = natural(planReceipt?.planned);
   const releasedPlan = receiptFamily && receiptSize ? { family: receiptFamily, planned: receiptSize, objective: label(planReceipt?.objective) } : undefined;
@@ -1948,6 +1966,7 @@ export function readNativeResolution(agent: {
     nextIndex: pending && guard && Number.isSafeInteger(guard.index) ? Number(guard.index) : null, steps,
     history, outcome: outcomeFamily && (result?.matched === null || typeof result?.matched === 'boolean')
       ? { family: outcomeFamily, matched: result.matched, reason: label(result.reason),
+        ...(typeof result.observation_ref === 'string' ? { observationRef: result.observation_ref } : {}),
         ...(observed ? { observed } : {}), ...(experimentVerdict ? { experimentVerdict } : {}),
         ...(boardFingerprint ? { boardFingerprint } : {}),
         ...(recoveryNeed ? { recoveryNeed } : {}), ...(frontierOutcome ? { frontierOutcome } : {}), ...(viewOutcome ? { viewOutcome } : {}),

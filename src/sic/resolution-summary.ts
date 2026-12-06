@@ -6,7 +6,7 @@ import type { ContactFinding } from './contact-discoveries.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { cropCompletionWitness, cropObservedAnimation } from './completion-evidence.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence } from './native-resolution.ts';
+import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, ResolutionEvidenceSource } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
@@ -425,12 +425,14 @@ export class ResolutionHistory {
   private session: string | null = null;
   private lastAction = 0;
   private readonly levels = new Map<number, MutableLevel>();
+  private readonly returnedObservations = new Map<string, { readonly level: number; readonly action: number }>();
 
   observe(action: PublicAction): void {
     if (action.sessionId !== this.session) {
       this.session = action.sessionId;
       this.lastAction = 0;
       this.levels.clear();
+      this.returnedObservations.clear();
     }
     if (action.sequence <= this.lastAction) return;
     this.lastAction = action.sequence;
@@ -462,6 +464,10 @@ export class ResolutionHistory {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
+    const observationRef = receipt.nativeCheck?.observationRef;
+    if (observationRef?.startsWith(`${receipt.sessionId}:epoch:`)) {
+      this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
+    }
     const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
     const focus = plan?.resolutionEvidence?.boardFocus;
     const decisionBoard = step.completed && before && focus && !isCompletionProof(step.proof?.label)
@@ -495,9 +501,21 @@ export class ResolutionHistory {
 
   within(sessionId: string | null | undefined): readonly ResolutionLevel[] {
     if (!sessionId || sessionId !== this.session) return [];
+    const resolveSource = (source: ResolutionEvidenceSource, action: number): ResolutionEvidenceSource => {
+      if (!source.observationRef) return source;
+      const known = this.returnedObservations.get(source.observationRef);
+      return known && known.action < action ? known : { level: source.level, action: null };
+    };
     return [...this.levels].map(([level, record]) => {
       const history = [...record.actionsByNumber.values()];
-      const entries = history.map(({ step, priority, measured }) => {
+      const entries = history.map(({ step: captured, priority, measured }) => {
+        const evidence = captured.evidence?.map(source => resolveSource(source, captured.action));
+        const revision = captured.revision;
+        const step = evidence?.length || revision ? { ...captured,
+          ...(evidence?.length ? { evidence: [...new Map(evidence.map(source => [`${source.level}:${source.action}`, source])).values()] } : {}),
+          ...(revision ? { revision: { explanation: revision.explanation, ...(revision.openQuestion ? { openQuestion: revision.openQuestion } : {}),
+            ...resolveSource(revision, captured.action) } } : {}),
+        } : captured;
         const recovery = record.recoveries.get(step.action);
         const effect = record.recordedEffects.get(step.action);
         if (!effect) return { priority, step: recovery ? { ...step, recovery } : step };
