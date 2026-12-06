@@ -11,7 +11,7 @@ type Position = { members: PairCells; auxiliaries: number[]; selected: number | 
 type Step = { position: Position; direction?: number; click?: NativeBox; auxiliary?: number; parking?: number; stoppedMember?: number };
 export type AuxiliaryRoute = { epoch: number; field: Field; position: Position; steps: Step[];
   focusPaint: { pair: number; auxiliary: number } | null; evidence: string[]; frame: string; stopped?: boolean;
-  initialLeftFirst?: boolean; singleAuxiliary?: boolean };
+  initialLeftFirst?: boolean; singleAuxiliary?: boolean; clearances?: { cell: number; evidence: string }[] };
 
 function cellBox(field: Field, cell: number): NativeBox {
   const left = field.left + cell % field.width * field.pitch;
@@ -239,7 +239,21 @@ function memberLocations(field: Field, [first, second]: PairCells) {
     : `${auxiliaryLocation(field, first)} and ${auxiliaryLocation(field, second)}`;
 }
 
-export function explainAuxiliaryStep({ field, position, steps }: AuxiliaryRoute) {
+function pairUsesTileAt(steps: readonly Step[], cell: number) {
+  return steps.findIndex(step => step.auxiliary === undefined && !step.click && step.position.members.includes(cell));
+}
+
+export function rememberAuxiliaryClearance({ field, position, steps, clearances = [] }: AuxiliaryRoute,
+  rows: NativeRows, evidence: string) {
+  const step = steps[0]!;
+  const remaining = clearances.filter(clearance => !step.position.auxiliaries.includes(clearance.cell));
+  if (step.auxiliary === undefined || step.click) return remaining;
+  const vacated = position.auxiliaries[step.auxiliary]!;
+  if (uniformInk(rows, cellBox(field, vacated)) !== field.floorColor || pairUsesTileAt(steps, vacated) < 0) return remaining;
+  return [...remaining.filter(clearance => clearance.cell !== vacated), { cell: vacated, evidence }];
+}
+
+export function explainAuxiliaryStep({ field, position, steps, evidence, clearances = [] }: AuxiliaryRoute) {
   const step = steps[0]!;
   const [meeting, other] = steps.at(-1)!.position.members;
   const goal = meeting === other
@@ -248,10 +262,13 @@ export function explainAuxiliaryStep({ field, position, steps }: AuxiliaryRoute)
   const located = memberLocations(field, step.position.members);
   const pair = `Check both pieces at ${located}.`;
   if (step.auxiliary !== undefined) {
-    const from = auxiliaryLocation(field, position.auxiliaries[step.auxiliary]!);
+    const obstacle = position.auxiliaries[step.auxiliary]!;
+    const from = auxiliaryLocation(field, obstacle);
     const destination = auxiliaryLocation(field, step.position.auxiliaries[step.auxiliary]!);
     const stop = steps.find(candidate => candidate.stoppedMember !== undefined);
-    const placement = step.parking !== undefined ? `The plan parks the obstacle at ${auxiliaryLocation(field, step.parking)} to make room for the pair.`
+    const reuse = pairUsesTileAt(steps, obstacle);
+    const placement = step.parking !== undefined ? `The plan parks the obstacle at ${auxiliaryLocation(field, step.parking)}.${reuse >= 0
+      ? ` A piece is projected to cross the tile currently occupied by the obstacle at ${from} in ${reuse} more ${reuse === 1 ? 'command' : 'commands'}.` : ''}`
       : stop ? `The plan uses the obstacle at ${auxiliaryLocation(field, stop.position.auxiliaries[step.auxiliary]!)} to hold one piece while the other moves.`
         : 'This prepares the positions needed to give control back to the pair.';
     if (step.click) return {
@@ -271,10 +288,15 @@ export function explainAuxiliaryStep({ field, position, steps }: AuxiliaryRoute)
     why: `The obstacle at ${auxiliaryLocation(field, position.auxiliaries[0]!)} blocks the projected move from ${auxiliaryLocation(field, position.members[step.stoppedMember]!)}. The same input can still move the other piece. ${goal}`,
     expected: `One piece should stay at its current tile. ${pair}`,
   };
-  return { why: goal, expected: pair };
+  const crossing = clearances.map(clearance => ({ ...clearance, index: pairUsesTileAt(steps, clearance.cell) }))
+    .filter(entry => entry.index >= 0).sort((a, b) => a.index - b.index)[0];
+  return crossing ? {
+    why: `The route uses the tile at ${auxiliaryLocation(field, crossing.cell)} after the obstacle was moved away. ${goal}`,
+    expected: pair, evidence: [...new Set([crossing.evidence, ...evidence])],
+  } : { why: goal, expected: pair };
 }
 
-export function describeVerifiedAuxiliaryStep({ field, position, steps }: AuxiliaryRoute) {
+export function describeVerifiedAuxiliaryStep({ field, position, steps }: AuxiliaryRoute, cleared?: number) {
   const step = steps[0]!;
   const locations = memberLocations(field, step.position.members);
   if (step.click) {
@@ -283,7 +305,8 @@ export function describeVerifiedAuxiliaryStep({ field, position, steps }: Auxili
     return `${color} The two pieces stayed at ${locations}.`;
   }
   if (step.auxiliary !== undefined) {
-    return `The obstacle moved to ${auxiliaryLocation(field, step.position.auxiliaries[step.auxiliary]!)}. The two pieces stayed at ${locations}.`;
+    const exposed = cleared === undefined ? '' : ` The tile at ${auxiliaryLocation(field, cleared)} now shows the floor pattern.`;
+    return `The obstacle moved to ${auxiliaryLocation(field, step.position.auxiliaries[step.auxiliary]!)}.${exposed} The two pieces stayed at ${locations}.`;
   }
   if (step.stoppedMember !== undefined) {
     const stationary = auxiliaryLocation(field, position.members[step.stoppedMember]!);

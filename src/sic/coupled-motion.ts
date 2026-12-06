@@ -3,7 +3,7 @@ import { jointCoupledPairRoute, type CoupledPairRoute } from '../logos-engine/v6
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { supportParts } from '../logos-engine/v6-support-measurements.ts';
-import { auxiliarySubjects, describeVerifiedAuxiliaryStep, explainAuxiliaryStep, measureAuxiliaryRoute,
+import { auxiliarySubjects, describeVerifiedAuxiliaryStep, explainAuxiliaryStep, measureAuxiliaryRoute, rememberAuxiliaryClearance,
   verifyAuxiliaryStep, type AuxiliaryRoute } from './auxiliary-coupled-route.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -398,12 +398,12 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       if (!decision || strategy !== (facts.routeSupported ? 'P07' : facts.knownInteraction ? 'P02' : 'P05')) return null;
       const evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
       const label = local.singleAuxiliary && step.stoppedMember !== undefined
-        ? 'Use the repositioned auxiliary to hold one piece while the other moves'
+        ? 'Use the relocated obstacle to hold one piece while the other moves'
         : local.singleAuxiliary && step.auxiliary !== undefined && !step.click
-          ? 'Move the selected auxiliary to clear the passage and prepare a directional stop'
+          ? 'Move the selected obstacle to clear the passage and prepare a directional stop'
           : step.click ? step.auxiliary === undefined ? 'Return control to the two pieces'
-        : local.focusPaint ? 'Select an auxiliary to clear the passage' : 'Test whether selecting the auxiliary transfers directional control'
-        : step.auxiliary === undefined ? 'Bring together the two pieces with shared controls' : 'Move the selected auxiliary into a side pocket';
+        : local.focusPaint ? 'Select an obstacle to clear the passage' : 'Test whether selecting the obstacle transfers directional control'
+        : step.auxiliary === undefined ? 'Bring together the two pieces with shared controls' : 'Move the selected obstacle into a side pocket';
       const point = step.click ? [Math.floor((step.click[0] + step.click[2] + Number(step.auxiliary !== undefined)) / 2),
         Math.floor((step.click[1] + step.click[3] + Number(step.auxiliary !== undefined)) / 2)] as const : null;
       const witness = point ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
@@ -663,9 +663,12 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       if (proposal.auxiliary) {
         const local = proposal.auxiliary, verified = verifyAuxiliaryStep(local, first, second);
         const step = local.steps[0]!;
+        const clearances = verified ? rememberAuxiliaryClearance(local, second, after.observation_ref) : undefined;
         auxiliary = verified ? { ...local, focusPaint: verified.focusPaint, position: step.position, steps: local.steps.slice(1),
+          clearances,
           evidence: [...local.evidence.slice(-7), after.observation_ref], frame: after.frame_hash } : { ...local, stopped: true };
-        return { events: [], ...(verified ? { reviewEvidence: describeVerifiedAuxiliaryStep(local) } : {}) };
+        const cleared = clearances?.find(entry => entry.evidence === after.observation_ref)?.cell;
+        return { events: [], ...(verified ? { reviewEvidence: describeVerifiedAuxiliaryStep(local, cleared) } : {}) };
       }
       const local = (index > 0 && state?.frame === before.frame_hash ? state : null) ?? proposal.local;
       const previous = local.pair, route = proposal.candidate.route, expected = route?.expected[index];
