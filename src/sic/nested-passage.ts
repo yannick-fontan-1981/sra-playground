@@ -5,6 +5,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { motionIntoFootprint } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const nestedPassageId = 'sic_nested_passage';
 export const learnNestedPassageId = 'sic_connect_openings_after_observed_motion';
@@ -18,6 +19,7 @@ type Layout = { origin: NativePoint; pitch: number; rooms: Room[]; source: { roo
 type State = { epoch: number; layout: Layout; position: Position; refs: string[]; rejected: string[]; route?: Move[]; routeFrame?: string };
 type Move = { position: Position; input: string; click?: NativePoint };
 type RoomRoute = { position: Position; moves: Move[] };
+type OpeningPlan = { first: Move; end: Position; commands: number };
 type Proposal = NativeProposal & { local: State; move: Move; needId: string; attempt: string };
 
 const key = (p: NativePoint) => p.join(',');
@@ -152,18 +154,26 @@ function measure(rows: NativeRows, parts = geometricComponents(rows), splitWalls
   return goal && !allowThinExternalExit ? measure(rows, parts, true, true) : null;
 }
 
-function connected(layout: Layout, position: Position): boolean {
+function connected(layout: Layout, position: Position, path?: NativePoint[]): boolean {
   const walls = new Set(layout.rooms.flatMap((room, i) => room.walls.map(p => key(add(p, position.rooms[i]!)))));
   const start = add(position.rooms[layout.source.room]!, layout.source.point);
   const queue = [start], seen = new Set([key(start)]);
+  const parents = path ? [-1] : undefined;
   const outer = layout.rooms[0]!;
-  for (const at of queue) {
-    if (same(at, layout.exit)) return true;
+  for (const [index, at] of queue.entries()) {
+    if (same(at, layout.exit)) {
+      if (path && parents) {
+        for (let prior = index; prior >= 0; prior = parents[prior]!) path.push(queue[prior]!);
+        path.reverse();
+      }
+      return true;
+    }
     for (const [, dx, dy] of dirs) {
       const [x, y] = nextPoint(at, dx, dy), k = key([x, y]);
       if (x < 0 || y < 0 || x >= outer.width || y >= outer.height || walls.has(k) || seen.has(k)) continue;
       seen.add(k);
       queue.push([x, y]);
+      parents?.push(index);
     }
   }
   return false;
@@ -189,18 +199,18 @@ function translated(layout: Layout, p: Position, dx: number, dy: number): Positi
   return { ...p, rooms };
 }
 
-function choose(local: State): Move | null {
+function choose(local: State): OpeningPlan | null {
   const { position, layout, rejected } = local;
-  const queue: { p: Position; first: Move | null }[] = [{ p: position, first: null }];
+  const queue: { p: Position; first: Move | null; commands: number }[] = [{ p: position, first: null, commands: 0 }];
   const seen = new Set([positionKey(position)]);
   for (let i = 0; i < queue.length && i < 3000; i++) {
-    const { p, first } = queue[i]!;
-    if (connected(layout, p)) return first ?? { position: p, input: 'ACTION5' };
+    const { p, first, commands } = queue[i]!;
+    if (connected(layout, p)) return { first: first ?? { position: p, input: 'ACTION5' }, end: p, commands };
     const offer = (m: Move) => {
       const k = positionKey(m.position);
       if (seen.has(k) || !first && rejected.includes(positionKey(p) + '/' + k)) return;
       seen.add(k);
-      queue.push({ p: m.position, first: first ?? m });
+      queue.push({ p: m.position, first: first ?? m, commands: commands + 1 });
     };
     for (let j = 1; j < layout.rooms.length; j++) if (j !== p.selected) {
       const [x, y] = boxFor(layout, p, j);
@@ -347,6 +357,24 @@ function roomMovement(before: Position, move: Move) {
   return null;
 }
 
+function projectedConnection(layout: Layout, end: Position, selected: number) {
+  const cells: NativePoint[] = [];
+  if (!connected(layout, end, cells) || cells.length < 2) return undefined;
+  const center = (cell: NativePoint): NativePoint => add(layout.origin, cell.map(value => value * layout.pitch + Math.floor(layout.pitch / 2)) as [number, number]);
+  const room = layout.rooms[selected]!, [left, top] = end.rooms[selected]!;
+  const right = left + room.width - 1, bottom = top + room.height - 1;
+  const inside = ([x, y]: NativePoint) => x > left && x < right && y > top && y < bottom;
+  const outside = (cell: NativePoint) => !within([left, top, right, bottom], cell);
+  const opening = cells.find((_, index) => {
+    const prior = cells[index - 1], next = cells[index + 1];
+    return prior && next && (inside(prior) && outside(next) || outside(prior) && inside(next));
+  });
+  const points = cells.filter((at, index) => !index || index === cells.length - 1
+    || !same(sub(at, cells[index - 1]!), sub(cells[index + 1]!, at))).map(center);
+  return { ...(opening ? { opening: boardPixelLocation(...center(opening)) } : {}),
+    projectedPaths: { destination: 'the exit after the room moves', paths: [points], connection: true as const } };
+}
+
 export function createSicNestedPassage(family = nestedPassageId): NativeFamily<Proposal> {
   const learns = family === learnNestedPassageId;
   let state: State | null = null;
@@ -372,7 +400,7 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
         refs: supported && receipt ? [receipt.beforeRef, receipt.afterRef] : [], rejected: [] };
       const immediate = current.route?.length ? null : choose(current);
       const route = current.route?.length ? current.route : immediate ? null : await searchPlacements(current, execution);
-      const move = immediate ?? route?.[0];
+      const move = immediate?.first ?? route?.[0];
       if (!move) return null;
       const local = route ? { ...current, route, routeFrame: observation.frame_hash } : current;
       const ref = observation.observation_ref;
@@ -402,8 +430,11 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const [gx, gy] = add(layout.origin, layout.exit.map(v => v * p) as [number, number]);
       const room = layout.rooms[move.position.selected]!;
       const direction = roomMovement(position, move);
-      const placement = route?.length ? `The projected connection takes ${route.length} ${route.length === 1 ? 'command' : 'commands'} from here.`
-        : 'The search checked arrangements in order of command count until it found a continuous passage.';
+      const end = immediate?.end ?? route?.at(-1)?.position;
+      const projection = end && projectedConnection(layout, end, move.position.selected);
+      const commands = immediate?.commands ?? route?.length ?? 0;
+      const placement = `${immediate ? 'A shortest route in the current model uses' : 'The search found a route using'} ${commands} ${commands === 1 ? 'command' : 'commands'} to align the openings.`
+        + (projection?.opening ? ` The projected passage goes through this room’s opening at ${projection.opening}.` : '');
       const why = move.click ? `The route needs to move the ${room.width} × ${room.height} room separately from its enclosing room. Select it before moving its openings. ${placement}`
         : move.input === 'ACTION5' ? 'The measured openings already give the source a continuous route to the exit. Test that connection with the rooms in place.'
           : `This move shifts the ${room.width} × ${room.height} room${direction ? ` ${direction}` : ''} as part of the arrangement that connects the source to the exit. ${placement}`;
@@ -411,6 +442,7 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
         status: 'proposed', kind: family, local, move, needId: need.id, attempt: positionKey(position) + '/' + positionKey(move.position),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why,
+          ...(projection ? { projectedPaths: projection.projectedPaths } : {}),
           expected: move.click ? 'The chosen room should become highlighted and the walls should stay in place.'
             : move.input === 'ACTION5' ? 'Check whether a path appears from the source to the exit.'
               : `The selected room and its contents should shift together by one cell${direction ? ` ${direction}` : ''}. Check the new alignment of its openings.` },

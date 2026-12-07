@@ -181,7 +181,7 @@ export interface ResolutionEvidence {
   readonly why?: string;
   readonly expected?: string;
   readonly plannedTest?: { readonly question: string; readonly setupCommands: number; readonly testPending?: true };
-  readonly projectedPaths?: { readonly destination: string; readonly paths: readonly (readonly NativePoint[])[] };
+  readonly projectedPaths?: { readonly destination: string; readonly paths: readonly (readonly NativePoint[])[]; readonly connection?: true };
   readonly boardFocus?: readonly NativeBoardFocus[];
   readonly retainDecisionBoard?: true;
   readonly revision?: ResolutionEvidenceSource & { readonly explanation: string; readonly openQuestion?: string;
@@ -466,7 +466,8 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const projectedPaths = destination && Array.isArray(paths) && paths.length > 0 && paths.length <= 4
     && paths.every(path => Array.isArray(path) && path.length >= 2 && path.length <= 256
       && path.every(point => Array.isArray(point) && point.length === 2 && point.every(Number.isSafeInteger)))
-    ? { destination, paths: paths as readonly (readonly NativePoint[])[] } : undefined;
+    ? { destination, paths: paths as readonly (readonly NativePoint[])[],
+      ...(projection?.connection === true ? { connection: true as const } : {}) } : undefined;
   const boardFocus = readBoardFocus(explanation?.boardFocus);
   const test = record(explanation?.plannedTest);
   const testQuestion = label(test?.question);
