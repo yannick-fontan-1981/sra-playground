@@ -6,7 +6,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { diagonalSlotContours, fitDisjointSlotCycles, measureBentSlotCycles, projectionWithinLimit, radialSlotPermutations } from './slot-field-transforms.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 
 export const slotPermutationId = 'sic_slot_permutation';
@@ -432,7 +432,8 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const model = { key: control, permutations, evidence: after.observation_ref, tried: [...(prior?.tried ?? []), key(values)] };
       state = { ...local, models: { ...local.models, [key(control)]: model }, count: local.count + 1 };
       if (result.resolutionCompletion || !actual.length) return result;
-      const changed = actual.filter((ink, i) => values[i] !== ink).length;
+      const changedSlots = actual.flatMap((ink, i) => values[i] !== ink ? [i] : []);
+      const changed = changedSlots.length;
       const palette = after.palette ?? before.palette ?? [];
       const received = reviewSlot === undefined ? '' : `The slot at ${slotLocation(positions, reviewSlot)} ${values[reviewSlot] === actual[reviewSlot]
         ? `still shows ${colorName(actual[reviewSlot]!, palette)}`
@@ -442,9 +443,9 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const count = `The marked slots show ${matches} of ${targetValues.length} target colors${matches === matchesBefore
         ? ', as before' : `, compared with ${matchesBefore} before the click`}.`;
       const difference = prediction?.findIndex((ink, slot) => actual[slot] !== ink) ?? -1;
-      const compatible = permutations.length === 1 ? 'One measured rearrangement accounts for the result.'
-        : permutations.length ? `${permutations.length} of the tested rearrangements account for the result.`
-          : 'No tested rearrangement accounts for all the changes.';
+      const compatible = permutations.length === 1 ? 'One of the tested rearrangements fits all the observed positions.'
+        : permutations.length ? `${permutations.length} tested rearrangements still fit all the observed positions.`
+          : 'The observed positions rule out the rearrangements SIC tested.';
       const intermediate = reviewSlot !== undefined && !targetSlots.includes(reviewSlot)
         ? 'The color reached the planned intermediate slot.' : '';
       const reviewEvidence = prediction ? key(prediction) === key(actual)
@@ -452,9 +453,19 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         : `At ${slotLocation(positions, difference)}, the model projected ${colorName(prediction[difference]!, palette)} and the return shows ${colorName(actual[difference]!, palette)}. ${count} SIC must check which rearrangement still fits.`
         : [received, changed ? `The click changed the colors at ${changed} ${changed === 1 ? 'slot' : 'slots'}.`
           : 'The returned colors stayed in the same positions.', changed || reviewSlot !== undefined ? compatible : ''].filter(Boolean).join(' ');
-      const verdict = permutations.length === 1 ? 'supported' : permutations.length ? 'undecided' : 'refuted';
-      return { ...result, reviewEvidence, ...(!prediction && reviewSlot !== undefined
-        ? { resolutionFinding: { verdict, observed: reviewEvidence } } : {}) };
+      if (prediction) return { ...result, reviewEvidence };
+      const changedMark = changedSlots.find(slot => targetSlots.includes(slot));
+      const shown = [...new Set([reviewSlot, changedMark, ...changedSlots, targetSlots[0]])]
+        .filter((slot): slot is number => slot !== undefined).slice(0, 2);
+      const focus = shown.map(slot => ({
+        label: `${targetSlots.includes(slot) ? 'Marked slot' : 'Color slot'} at ${slotLocation(positions, slot)}`,
+        box: slotBounds(positions[slot]!, size),
+      }));
+      const animation = observedTrackedRegions(frames, second, focus);
+      const verdict = !changed ? 'undecided' : permutations.length === 1 ? 'supported'
+        : prior && !permutations.length ? 'refuted' : 'undecided';
+      return { ...result, reviewEvidence, resolutionFinding: { verdict, observed: reviewEvidence },
+        ...(animation ? { resolutionAnimation: animation } : {}) };
     },
     state: () => ({ state, ...(retained ? { retained } : {}) }),
     restore(value: NativeRecord) {
