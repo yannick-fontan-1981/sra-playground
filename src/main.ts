@@ -2438,31 +2438,31 @@ function updateAgentInterface(): void {
   const needsRestart = Boolean(observation && !state?.sessionId && (observation.level !== 1 || observation.levelsCompleted !== 0));
   const available = mode === 'agent' && ready() && !terminal && grounded && !needsRestart;
   const planning = element<HTMLSelectElement>('#agent-planning');
-  planning.disabled = Boolean(state?.busy) || busy || loading;
+  planning.disabled = solveAllActive || Boolean(state?.busy) || busy || loading;
   const reviewing = Boolean(contradictionReview);
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-sic-prepare]')) {
-    button.disabled = reviewing || !ready() || terminal || !grounded || needsRestart || Boolean(state?.busy || state?.pendingAction)
+    button.disabled = solveAllActive || reviewing || !ready() || terminal || !grounded || needsRestart || Boolean(state?.busy || state?.pendingAction)
       || (mode === 'agent' && !(state?.canStep ?? true));
   }
-  element<HTMLButtonElement>('#agent-step').disabled = reviewing || !available || !(state?.canStep ?? true);
+  element<HTMLButtonElement>('#agent-step').disabled = solveAllActive || reviewing || !available || !(state?.canStep ?? true);
   element<HTMLButtonElement>('#agent-run').disabled = reviewing || solveAllActive || !available || !(state?.canRun ?? true);
   const solveAllButton = element<HTMLButtonElement>('#agent-solve-all');
   solveAllButton.textContent = solveAllActive ? solveAllStopRequested ? 'Stopping…' : 'Stop' : 'Solve All';
   solveAllButton.disabled = solveAllActive ? solveAllStopRequested : reviewing || !available || !(state?.canRun ?? true);
-  element<HTMLButtonElement>('#agent-batch').disabled = reviewing || !available || !(state?.canRun ?? true);
+  element<HTMLButtonElement>('#agent-batch').disabled = solveAllActive || reviewing || !available || !(state?.canRun ?? true);
   element('#agent-sic-review').hidden = selectedGame.code !== 'AS66';
   const reviewToggle = element<HTMLInputElement>('#agent-sic-pause');
   reviewToggle.disabled = reviewing || Boolean(state?.busy);
   const recoveryStop = mode === 'agent' && state?.status === 'stopped' && isRecoveryStop(state.reason) ? state.reason : null;
   const confirm = element<HTMLButtonElement>('#agent-sic-resume');
   confirm.hidden = !reviewing;
-  confirm.disabled = !reviewing || !available || !state?.canRun;
+  confirm.disabled = solveAllActive || !reviewing || !available || !state?.canRun;
   element<HTMLButtonElement>('#agent-pause').disabled = !state?.busy;
   const resetLevel = element<HTMLButtonElement>('#agent-reset-level');
   resetLevel.hidden = mode !== 'agent' || !state?.canResetLevel;
-  resetLevel.disabled = !state?.canResetLevel;
-  element<HTMLButtonElement>('#agent-new-session').disabled = !ready() || Boolean(state?.busy);
-  element<HTMLButtonElement>('#agent-restart').disabled = !ready() || Boolean(state?.busy);
+  resetLevel.disabled = solveAllActive || !state?.canResetLevel;
+  element<HTMLButtonElement>('#agent-new-session').disabled = solveAllActive || !ready() || Boolean(state?.busy);
+  element<HTMLButtonElement>('#agent-restart').disabled = solveAllActive || !ready() || Boolean(state?.busy);
   element('#agent-unsupported').hidden = !needsRestart && !recoveryStop;
   const pausedMessage = state?.message.startsWith('Level completed.') ? 'Level completed.'
     : state?.message.startsWith('One action completed.') ? 'One action completed.'
@@ -3132,7 +3132,7 @@ element('#agent-solve-all').addEventListener('click', () => {
   })();
 });
 element('#agent-batch').addEventListener('click', () => { if (!contradictionReview) void agent.run(16); });
-element('#agent-pause').addEventListener('click', () => agent.pause());
+element('#agent-pause').addEventListener('click', () => { if (solveAllActive) solveAllStopRequested = true; agent.pause(); });
 element('#agent-reset-level').addEventListener('click', () => { contradictionReview = null; void agent.resetLevel(); });
 element('#agent-sic-pause').addEventListener('change', updateAgentInterface);
 element('#agent-sic-resume').addEventListener('click', () => {
