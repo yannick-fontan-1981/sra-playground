@@ -992,6 +992,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
           resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment, m.configurations, o) ?? null }],
         binding: { observation_ref: ref, level_epoch: o.level_epoch },
+        ...(continuation ? { prepared_control_continuation: { observation_ref: ref, level_epoch: o.level_epoch, command } } : {}),
         sicSituationCard: {
           strategy: phase,
           need: label,

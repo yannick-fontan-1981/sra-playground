@@ -82,6 +82,7 @@ export interface NativeProposal extends NativeRecord {
   readonly actions: readonly NativeCommand[];
   readonly steps?: readonly NativeRecord[];
   readonly binding?: NativeRecord;
+  readonly prepared_control_continuation?: { readonly observation_ref: string; readonly level_epoch: number; readonly command: NativeCommand };
   readonly facts?: NativeRecord;
   readonly compositions?: readonly NativeRecord[];
 }
