@@ -649,12 +649,19 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
           const direction = row ? (row < 0 ? 'up' : 'down') : (column < 0 ? 'left' : 'right');
           return { events, reviewEvidence: `The ordered animation frames show the matching piece moving ${direction} during the slide.` };
         }
+        if (sameBoard) {
+          const label = addressedCommandLabel(command.action_ref) ?? 'this command';
+          const unchanged = frames.length > 0 && frames.every(frame => frame.length === first.length && frame.every((row, y) =>
+            row.length === first[y]!.length && row.every((value, x) => value === first[y]![x])));
+          const observation = unchanged
+            ? `After ${label}, every returned image matches the starting board.`
+            : `After ${label}, the final board matches the starting board.`;
+          return { events, reviewEvidence: `${observation} Whether this input can slide a piece in another arrangement remains open.` };
+        }
         const matchingBounds = first.length === second.length && first.every((row, y) => row.length === second[y]?.length);
-        const change = !sameBoard && matchingBounds && first[0]?.length
+        const change = matchingBounds && first[0]?.length
           ? describeMeasuredPatch(previewChangedRegions(first, second, measureChangedRegions(first, second))) : undefined;
-        return { events, reviewEvidence: sameBoard
-          ? 'The settled board matches its starting arrangement. This return leaves the slide direction unconfirmed.'
-          : `${change ?? 'The board changed.'} SIC could not identify a matching piece and establish its direction from this return.` };
+        return { events, reviewEvidence: `${change ?? 'The board changed.'} SIC could not identify a matching piece and establish its direction from this return.` };
       }
       return { events, ...movement, ...(repeatEvidence ? { reviewEvidence: repeatEvidence } : {}) };
     },
