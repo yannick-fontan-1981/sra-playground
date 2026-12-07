@@ -7,6 +7,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { publicActionLabels } from './public-command-label.ts';
 
 export const pivotCargoId = 'sic_pivot_cargo';
 export const learnPivotCargoId = 'sic_deliver_cargo_after_observed_motion';
@@ -67,12 +68,64 @@ function describeCargoReturn(at: Position, move: Move) {
   }
 }
 
+function cargoClearance(floor: ReadonlySet<string>, at: Position) {
+  const fixed = new Set(at.cargo.flatMap((group, index) => index === at.held ? [] : group.map(key)));
+  return (point: NativePoint) => floor.has(key(point)) && !fixed.has(key(point));
+}
+
+function compareCargoApproaches(layout: Layout, at: Position, selected: string, stance: NativePoint, plannedMoves: number) {
+  const floor = new Set(layout.floor);
+  const free = cargoClearance(floor, at);
+  const footprint = at.held < 0 ? [] : at.cargo[at.held]!.map(([x, y]): NativePoint => [x - at.actor[0], y - at.actor[1]]);
+  const blockedTile = (origin: NativePoint) => {
+    for (const [dx, dy] of footprint) {
+      const tile = shift(origin, dx, dy);
+      if (!free(tile)) return tile;
+    }
+  };
+  if (!free(stance) || blockedTile(stance)) return;
+  const distanceToStance = new Map([[key(stance), 0]]);
+  const reachable: NativePoint[] = [stance];
+  for (const position of reachable) {
+    const moves = distanceToStance.get(key(position))!;
+    for (const [, dx, dy] of directions) {
+      const adjacent = shift(position, dx, dy), id = key(adjacent);
+      if (!free(adjacent) || distanceToStance.has(id) || blockedTile(adjacent)) continue;
+      distanceToStance.set(id, moves + 1);
+      reachable.push(adjacent);
+    }
+  }
+  const moveCount = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+  let shortestAlternative = Infinity;
+  const alternatives = directions.filter(([input]) => input !== selected).map(([input, dx, dy]) => {
+    const id = publicActionLabels[input];
+    const landing = shift(at.actor, dx, dy);
+    const blocked = !free(landing) ? landing : blockedTile(landing);
+    if (blocked) return { id, applicability: 'inapplicable', result: 'no_plan',
+      reason: `The ${same(blocked, landing) ? 'controlled piece' : 'attached tiles'} would need ${floor.has(key(blocked))
+        ? 'an occupied cell' : 'a cell outside the mapped floor'} at ${cellPosition(blocked)}.` };
+    const remaining = distanceToStance.get(key(landing));
+    if (remaining === undefined) return { id, applicability: 'applicable', result: 'no_plan',
+      reason: 'The move fits here. The mapped free cells give this arrangement no route to the planned position for the next interaction.' };
+    const count = remaining + 1;
+    shortestAlternative = Math.min(shortestAlternative, count);
+    return { id, applicability: 'applicable', result: 'lower_priority', reason: count === plannedMoves
+      ? `This route reaches the same place for the next action in ${moveCount(count)}. It ties the current plan on this segment.`
+      : `This route reaches the same place for the next action in ${moveCount(count)}. The current plan reaches it in ${moveCount(plannedMoves)}.` };
+  });
+  const why = shortestAlternative === Infinity ? 'This is the only direction that gives a route to that position with the current arrangement.'
+    : shortestAlternative > plannedMoves ? `This approach takes ${moveCount(plannedMoves)}. With the current footprint, the shortest walk that starts another way takes ${moveCount(shortestAlternative)}.`
+      : '';
+  return { alternatives, why };
+}
+
 function explainCargoStep(local: Memory, move: Move, index: number) {
   const at = local.steps[index - 1]?.next ?? local.at;
   const interactionIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
   const nextInteraction = local.steps[interactionIndex];
   const approach = interactionIndex > index ? interactionIndex - index : null;
-  const destination = nextInteraction ? cellPosition(local.steps[interactionIndex - 1]!.next.actor) : null;
+  const stance = nextInteraction ? local.steps[interactionIndex - 1]!.next.actor : undefined;
+  const destination = stance ? cellPosition(stance) : null;
   const subject = move.subject >= 0 ? move.subject : nextInteraction?.subject ?? -1;
   const placement = subject >= 0 ? local.steps.find((step, i) => i >= index && step.intent === 'drop' && step.subject === subject)?.next.cargo[subject] : undefined;
   const deliveredAt = placement ? ` The planned placement is at ${cargoCells(placement)}.` : '';
@@ -87,6 +140,8 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
       return [left + center, top + center] as NativePoint;
     })],
   } : undefined;
+  const comparison = move.intent === 'move' && index === 0 && stance && approach
+    ? compareCargoApproaches(local.layout, at, move.input, stance, approach) : undefined;
   switch (move.intent) {
     case 'attach': return { why: `The only undelivered group within reach has tiles at ${cargoCells(at.cargo[move.subject]!)}.${deliveredAt || ' Attach it so it can be moved to a compatible receiving area.'}`,
       expected: `Look for a color change on ${tiles} that indicates attachment. Their positions should stay the same.` };
@@ -100,16 +155,18 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
     }
     case 'drop': return { why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
       expected: 'Look for the attachment color to clear while the tiles stay on the receiving cells.' };
-    case 'move': return { why: nextInteraction?.intent === 'attach'
+    case 'move': return { why: (nextInteraction?.intent === 'attach'
       ? `This move reaches ${cellPosition(move.next.actor)} on the way to ${destination}, where the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} can attach to the controlled piece. ${approach} ${approach === 1 ? 'move' : 'moves'} to that position.`
       : nextInteraction?.intent === 'turn'
         ? `The controlled piece heads toward ${destination} with the attached tiles. From there, a turn puts them into free cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}.${deliveredAt}`
         : nextInteraction?.intent === 'drop'
           ? `The route moves the attached group onto the receiving cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} in ${approach} ${approach === 1 ? 'move' : 'moves'}. From ${destination}, the controlled piece can release it in place.`
-          : 'The route gives the controlled piece and any attached tiles enough space for the next move.',
+          : 'The route gives the controlled piece and any attached tiles enough space for the next move.')
+      + (comparison?.why ? ` ${comparison.why}` : ''),
     expected: `The controlled piece should reach ${cellPosition(move.next.actor)}.`
       + (at.held < 0 ? ' The other tiles should stay where they are.' : ` The attached group should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`),
-    ...(projectedPaths ? { projectedPaths } : {}) };
+    ...(projectedPaths ? { projectedPaths } : {}),
+    ...(comparison ? { alternatives: comparison.alternatives } : {}) };
   }
 }
 
@@ -228,8 +285,7 @@ function* cargoRoutes(layout: Layout, start: Position, stopAtDelivery: boolean, 
       if (!stopAtDelivery) return;
       continue;
     }
-    const fixed = new Set(at.cargo.flatMap((group, j) => j === at.held ? [] : group.map(key)));
-    const occupiable = (p: NativePoint) => floor.has(key(p)) && !fixed.has(key(p));
+    const occupiable = cargoClearance(floor, at);
     const offer = (input: string, intent: Intent, next: Position, subject: number) => {
       const id = identity(next);
       if (seen.has(id)) return;
