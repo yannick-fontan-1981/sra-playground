@@ -465,10 +465,12 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       }) : undefined;
       const openingBounds: NativeBox | undefined = currentOpening && [currentOpening[0] - Math.floor(p / 2),
         currentOpening[1] - Math.floor(p / 2), currentOpening[0] + Math.ceil(p / 2) - 1, currentOpening[1] + Math.ceil(p / 2) - 1];
+      const choice = direction && alternatives?.every(item => item.applicability === 'inapplicable')
+        ? ` ${publicActionLabels[move.input]} is the only usable shift of this room from its current position.` : '';
       return {
         status: 'proposed', kind: family, local, move, needId: need.id, attempt: positionKey(position) + '/' + positionKey(move.position),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why,
+        steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why: why + choice,
           ...(projection ? { projectedPaths: projection.projectedPaths } : {}),
           ...(alternatives ? { alternatives } : {}),
           ...(openingBounds && move.input !== 'ACTION5' ? { boardFocus: [{ label: 'Opening used by the projected passage, at its current position',
