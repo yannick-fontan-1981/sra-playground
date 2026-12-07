@@ -10,6 +10,7 @@ import { boardPixelLocation, publicActionLabels } from './public-command-label.t
 import { observedTrackedRegions } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { regionChanged } from './observed-click-regions.ts';
+import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 
 export const chartRouteId = 'sic_chart_route';
 export const learnChartRouteId = 'sic_follow_observed_links';
@@ -40,6 +41,33 @@ function finishingBranches(edges: readonly ChartEdge[], target: ChartPoint) {
 function roomsOnChart(edges: readonly ChartEdge[]) {
   return edges.length === 1 ? `the chart room at ${chartLocation(edges[0]!.from)}`
     : `the chart rooms at ${positionList.format(edges.map(edge => chartLocation(edge.from)))}`;
+}
+
+function describeUnlocatedRoom(first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
+  fieldBottom: number, positions: readonly ChartPoint[], unregisteredMark: boolean) {
+  const width = first[0]?.length;
+  const height = Math.min(fieldBottom, first.length, second.length);
+  const bounds: NativeBox | undefined = width && height > 0
+    && first.slice(0, height).every(row => row.length === width)
+    && second.slice(0, height).every(row => row.length === width) ? [0, 0, width - 1, height - 1] : undefined;
+  const patch = bounds && previewChangedRegions(first, second, measureChangedRegions(first, second, [], bounds));
+  const region = patch?.samples[0];
+  const spansRoom = region && width && region.box[2] - region.box[0] + 1 >= 0.8 * width
+    && region.box[3] - region.box[1] + 1 >= 0.8 * height;
+  const roomChange = spansRoom ? 'The change spans most of the room view in both directions.'
+    : (patch && describeMeasuredPatch(patch)) || 'The room view changed.';
+  const resolutionAnimation = region && observedTrackedRegions(frames, second, [{ label: 'Largest visible change in the room view', box: region.box }]);
+  const locations = positionList.format(positions.slice(0, 3).map(chartLocation));
+  const inference = positions.length === 1 ? `The link predicts the room at ${locations} on the chart.`
+    : positions.length > 3 ? `The chart leaves ${positions.length} rooms possible, including ${locations}.`
+      : positions.length > 1 ? `The chart still allows the rooms at ${locations}.` : 'The chart gives no confirmed position.';
+  return {
+    events: [],
+    reviewEvidence: [roomChange, inference,
+      unregisteredMark ? 'The new position mark could not be matched to a room on the earlier chart.'
+        : 'This view has no position mark that verifies where the move ended.'].join(' '),
+    ...(resolutionAnimation ? { resolutionAnimation } : {}),
+  };
 }
 
 function boundaryAdmission(edge: ChartEdge, color: number, chart: MeasuredChart, frames: readonly NativeRows[], final: NativeRows) {
@@ -344,15 +372,6 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ...(proposal.chartBoard ? { chartBoardRef: after.observation_ref } : {}),
         attempts: [...local.attempts, proposal.attempt], evidence: [...new Set([chart.evidence[0]!, ...local.evidence.slice(-3), after.observation_ref])] };
       const openEvidence = opening ? `The ${colorName(opening.color, before.palette ?? [])} mark disappeared from the inventory. The animation shows the same color disappear from part of the ${opening.side} boundary.` : '';
-      const reviewEvidence = openEvidence || (fragment ? compact ? 'The start and position marks register the touching nodes with the previous chart.'
-          : 'The visible position and the shared starting mark register this chart fragment with the previous map.'
-            : located?.inside != null && gained.includes(located.inside)
-              ? `A visible slot gained ${colorName(located.inside, before.palette ?? [])}, matching the marker at the inferred map position.`
-              : reset ? 'The starting chart returned. SIC resumed from its starting marker.'
-                : changed ? positions.length > 1
-                  ? `The room display changed. The route leaves ${positions.length} possible chart positions, so the landing is still uncertain.`
-                  : 'The room display changed after that input. The chart predicts one location, which still needs a visible position mark.'
-                  : `The room display stayed the same. SIC keeps ${positions.length} possible ${positions.length === 1 ? 'position' : 'positions'} because this view cannot confirm whether the move crossed the chart link.`);
       const prerequisiteInk = proposal.prerequisiteInk;
       if (prerequisiteInk !== undefined && gained.includes(prerequisiteInk)) {
         const color = colorName(prerequisiteInk, before.palette ?? []);
@@ -368,7 +387,20 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
             ...(animation ? { resolutionAnimation: animation } : {}) };
         }
       }
-      return { events: [], reviewEvidence, ...(opening?.animation ? { resolutionAnimation: opening.animation } : {}) };
+      const reviewEvidence = openEvidence || (fragment ? compact ? 'The start and position marks register the touching nodes with the previous chart.'
+        : 'The visible position and the shared starting mark register this chart fragment with the previous map.'
+        : located?.inside != null && gained.includes(located.inside)
+          ? `A visible slot gained ${colorName(located.inside, before.palette ?? [])}, matching the marker at the inferred map position.`
+          : reset ? 'The starting chart returned. SIC resumed from its starting marker.' : '');
+      if (!reviewEvidence && atStart) {
+        const marker = anchor.nodes.find(node => same(node.center, anchor.current));
+        const resolutionAnimation = marker && observedTrackedRegions(frames, second, [{ label: 'Position mark at the starting room', box: marker.bbox }]);
+        return { events: [], reviewEvidence: `The returned chart marks the starting room at ${chartLocation(anchor.current)} as the current position.`,
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      }
+      if (!reviewEvidence && changed) return describeUnlocatedRoom(first, second, frames, local.chart.field_bottom, positions, !!anchor);
+      const unchanged = `The room display stayed the same. SIC keeps ${positions.length} possible ${positions.length === 1 ? 'position' : 'positions'} because this view cannot confirm whether the move crossed the chart link.`;
+      return { events: [], reviewEvidence: reviewEvidence || unchanged, ...(opening?.animation ? { resolutionAnimation: opening.animation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as Local | null); },

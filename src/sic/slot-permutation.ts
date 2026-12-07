@@ -434,17 +434,24 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       if (result.resolutionCompletion || !actual.length) return result;
       const changed = actual.filter((ink, i) => values[i] !== ink).length;
       const palette = after.palette ?? before.palette ?? [];
-      const received = reviewSlot === undefined ? '' : `The slot at ${slotLocation(positions, reviewSlot)} shows ${colorName(actual[reviewSlot]!, palette)}. `;
+      const received = reviewSlot === undefined ? '' : `The slot at ${slotLocation(positions, reviewSlot)} ${values[reviewSlot] === actual[reviewSlot]
+        ? `still shows ${colorName(actual[reviewSlot]!, palette)}`
+        : `changed from ${colorName(values[reviewSlot]!, palette)} to ${colorName(actual[reviewSlot]!, palette)}`}.`;
       const matches = targetValues.filter(([slot, ink]) => actual[slot] === ink).length;
-      const count = `The marked slots show ${matches} of ${targetValues.length} target colors.`;
+      const matchesBefore = targetValues.filter(([slot, ink]) => values[slot] === ink).length;
+      const count = `The marked slots show ${matches} of ${targetValues.length} target colors${matches === matchesBefore
+        ? ', as before' : `, compared with ${matchesBefore} before the click`}.`;
       const difference = prediction?.findIndex((ink, slot) => actual[slot] !== ink) ?? -1;
       const compatible = permutations.length === 1 ? 'One measured rearrangement accounts for the result.'
         : permutations.length ? `${permutations.length} of the tested rearrangements account for the result.`
           : 'No tested rearrangement accounts for all the changes.';
+      const intermediate = reviewSlot !== undefined && !targetSlots.includes(reviewSlot)
+        ? 'The color reached the planned intermediate slot.' : '';
       const reviewEvidence = prediction ? key(prediction) === key(actual)
-        ? `${received}${count} Colors changed at ${changed} ${changed === 1 ? 'slot' : 'slots'} as projected.`
+        ? [received, intermediate, count, `Colors changed at ${changed} ${changed === 1 ? 'slot' : 'slots'} as projected.`].filter(Boolean).join(' ')
         : `At ${slotLocation(positions, difference)}, the model projected ${colorName(prediction[difference]!, palette)} and the return shows ${colorName(actual[difference]!, palette)}. ${count} SIC must check which rearrangement still fits.`
-        : `${received}${changed ? `The click changed the colors at ${changed} ${changed === 1 ? 'slot' : 'slots'}.` : 'The returned colors stayed in the same positions.'}${changed || reviewSlot !== undefined ? ` ${compatible}` : ''}`;
+        : [received, changed ? `The click changed the colors at ${changed} ${changed === 1 ? 'slot' : 'slots'}.`
+          : 'The returned colors stayed in the same positions.', changed || reviewSlot !== undefined ? compatible : ''].filter(Boolean).join(' ');
       const verdict = permutations.length === 1 ? 'supported' : permutations.length ? 'undecided' : 'refuted';
       return { ...result, reviewEvidence, ...(!prediction && reviewSlot !== undefined
         ? { resolutionFinding: { verdict, observed: reviewEvidence } } : {}) };
