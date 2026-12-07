@@ -2720,6 +2720,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     if (level.contradictions) content.append(paragraph(`${level.contradictions} prediction${level.contradictions === 1 ? ' was' : 's were'} contradicted. Each is shown below at the point it happened.`));
     const full = view.value === 'full';
     const steps = full ? level.timeline : level.phases;
+    const actionsByNumber = new Map(level.timeline.map(action => [action.action, action]));
     if (!full && steps.length < level.timeline.length) {
       const shown = steps.reduce((sum, phase) => sum + phase.count, 0);
       content.append(paragraph(`${shown} of ${level.actions} commands shown. The full timeline includes each command.`));
@@ -2828,6 +2829,13 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       }
       if (phase.evidence?.length) {
         const cited = phase.evidence.filter(ref => !linkedRevision || ref.action !== linkedRevision.action || ref.level !== linkedRevision.level);
+        const preceding = actionsByNumber.get(phase.action - 1);
+        const lastCheck = preceding?.check;
+        const refuted = lastCheck?.experimentVerdict === 'refuted'
+          || (lastCheck?.experimentVerdict === undefined && lastCheck?.matched === false);
+        const precedingRefutation = refuted && preceding?.execution && phase.execution && preceding.execution.id !== phase.execution.id
+          ? cited.find(ref => ref.level === level.level && ref.action === preceding.action && !ref.primary && !ref.supportsReturn)
+          : undefined;
         const decisionEvidence = cited.filter(ref => !ref.supportsReturn);
         const primary = decisionEvidence.find(ref => ref.primary && ref.action !== null);
         const showEvidence = (name: string, refs: NonNullable<typeof phase.evidence>) => {
@@ -2852,8 +2860,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           row.append(line);
         };
         showEvidence('Earlier evidence for this result', cited.filter(ref => ref.supportsReturn));
+        if (precedingRefutation) showEvidence('Previous result that refuted a prediction', [precedingRefutation]);
         if (primary) showEvidence('Key earlier observation', [primary]);
-        showEvidence(primary ? 'Other cited observations' : 'Earlier observations cited', decisionEvidence.filter(ref => ref !== primary));
+        showEvidence(primary ? 'Other cited observations' : 'Earlier observations cited',
+          decisionEvidence.filter(ref => ref !== primary && ref !== precedingRefutation));
       }
       if (phase.contactFindings?.length) {
         const contact = document.createElement('details'), caption = document.createElement('summary');
