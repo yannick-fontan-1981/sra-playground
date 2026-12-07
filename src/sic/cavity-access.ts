@@ -83,17 +83,37 @@ function observedRectangleTranslation(first: NativeRows, second: NativeRows, mot
   });
 }
 
-export function animationSlideDirection(positions: readonly (NativePoint | null)[], width: number, height: number): NativePoint | null {
-  const directions = new Map<string, NativePoint>();
+type SlidePosition = { point: NativePoint; packetIndex: number };
+
+function measureAnimationSlide(positions: readonly (SlidePosition | null)[], width: number, height: number) {
+  let sample: { direction: NativePoint; previous: SlidePosition; position: SlidePosition } | null = null;
   for (const [i, position] of positions.slice(1).entries()) {
     const previous = positions[i];
     if (!position || !previous) continue;
-    const dr = position[0] - previous[0], dc = position[1] - previous[1];
+    const dr = position.point[0] - previous.point[0], dc = position.point[1] - previous.point[1];
     if ((dr === 0) === (dc === 0) || Math.abs(dr) > height || Math.abs(dc) > width) continue;
     const direction = [Math.sign(dr), Math.sign(dc)] as const;
-    directions.set(direction.join(','), direction);
+    if (sample && (sample.direction[0] !== direction[0] || sample.direction[1] !== direction[1])) return null;
+    sample ??= { direction, previous, position };
   }
-  return directions.size === 1 ? [...directions.values()][0]! : null;
+  return sample;
+}
+
+export function animationSlideDirection(positions: readonly (NativePoint | null)[], width: number, height: number): NativePoint | null {
+  return measureAnimationSlide(positions.map((point, packetIndex) => point && { point, packetIndex }), width, height)?.direction ?? null;
+}
+
+function explainSlideSample(sample: NonNullable<ReturnType<typeof measureAnimationSlide>>, width: number, height: number) {
+  const { previous, position } = sample;
+  const box = ({ point: [row, column] }: SlidePosition): NativeBox => [column, row, column + width - 1, row + height - 1];
+  const start = box(previous), end = box(position);
+  return {
+    ...(previous.packetIndex > 0 ? { beforeFrameIndex: previous.packetIndex - 1 } : {}),
+    frameIndex: position.packetIndex - 1,
+    bounds: encloseReturnRegions(start, [end]),
+    comparison: 'tracked_sites' as const,
+    focus: [{ label: 'Matching shape at the earlier position', box: start }, { label: 'Matching shape at the later position', box: end }],
+  };
 }
 
 function measureAccess(state: State, observation: NativeObservation, rows: NativeRows, bbox: NativeRecord) {
@@ -344,7 +364,10 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const bodies = bodyOutsideMask(frame, body, state.motion);
       return bodies.length === 1 ? [bodies[0]!.bbox.left, bodies[0]!.bbox.top] : null;
     });
-    const direction = animationSlideDirection(positions.flatMap(p => p ? [[p[1], p[0]]] : state.slotBody ? [null] : []), width, height);
+    const visiblePositions = positions.flatMap<SlidePosition | null>((p, packetIndex) =>
+      p ? [{ point: [p[1], p[0]], packetIndex }] : state.slotBody ? [null] : []);
+    const sample = measureAnimationSlide(visiblePositions, width, height);
+    const direction = sample?.direction ?? null;
     if (direction) {
       state.directions[command.action_ref] = { action: command.action_ref, delta: direction, ref: after.observation_ref };
       const known = state.seams ??= [];
@@ -360,8 +383,9 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       state.stop = { claim_ref: after.observation_ref, local_row_pitch: height, local_column_pitch: width,
         revisable_floor_value: state.floor, stop_surface_values: checked.open_cavity_stop_surface_values ?? [] };
     }
-    if (pair && state.recent) return { kind: 'sic_observed_slide', command: command.action_ref,
-      delta: state.recent.delta, direction, observation: after.observation_ref };
+    const event = pair && state.recent ? { kind: 'sic_observed_slide', command: command.action_ref,
+      delta: state.recent.delta, direction, observation: after.observation_ref } : undefined;
+    return { event, sample: frames.length ? sample : null };
   };
   return {
     id: cavityAccessId,
@@ -611,8 +635,8 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const checksSlot = withinScene && proposal.comparesSlot && !proposal.expectedFrame;
       const arrival = proposal.reviewOpenings && (scored || checksSlot)
         ? observeMeasuredOpening(first, frames, state, proposal.reviewOpenings) : undefined;
-      const event = learn(before, after, command, first, second, frames, proposal);
-      const events = event ? [event] : [];
+      const learned = learn(before, after, command, first, second, frames, proposal);
+      const events = learned?.event ? [learned.event] : [];
       const repeated = proposal.comparesSlot && state.lastRepeatedSlotReturn === after.observation_ref;
       if (arrival) {
         const contact = arrival.contactOnly
@@ -647,7 +671,13 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         if (measured?.ref === after.observation_ref) {
           const [row, column] = measured.delta;
           const direction = row ? (row < 0 ? 'up' : 'down') : (column < 0 ? 'left' : 'right');
-          return { events, reviewEvidence: `The ordered animation frames show the matching piece moving ${direction} during the slide.` };
+          const observed = `The ordered animation frames show the matching piece moving ${direction} during the slide.`;
+          const sample = learned?.sample;
+          const body = state.body;
+          return { events, reviewEvidence: observed, ...(sample && body ? {
+            resolutionFinding: { verdict: 'supported' as const, observed },
+            resolutionAnimation: explainSlideSample(sample, body[1], body[2]),
+          } : {}) };
         }
         if (sameBoard) {
           const label = addressedCommandLabel(command.action_ref) ?? 'this command';
