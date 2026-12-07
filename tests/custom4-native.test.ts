@@ -1278,7 +1278,7 @@ test('SS10 uses the observed push and pull to test vertical alignment and finish
     if (follow && !follow.choice.alignment) { assert.ok(!triedIds.has(follow.id)); triedIds.add(follow.id); }
     if (revision === 16) {
       assert.equal(follow?.choice.alignment?.side, 'bottom');
-      assert.match(follow?.choice.question ?? '', /2 more crate footholds/);
+      assert.match(follow?.choice.question ?? '', /The path needs 2 more footholds\./);
     }
     for (const [index, action] of proposal.actions.entries()) {
       const before = current, observedBefore = await observation(), currentPacket = packet();
