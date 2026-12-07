@@ -77,6 +77,14 @@ test('a returned shape can change position separately from the shift shared by t
   assert.match(shared?.reviewEvidence ?? '', /Which shape responds directly to the command remains open/);
   assert.equal(shared?.resolutionAnimation?.frameIndex, 1);
   assert.equal(shared?.resolutionAnimation?.focus?.length, 4);
+  const mixedShift = board([[1, 1, 3], [2, 6, 1], [3, 7, 5]]);
+  const mixed = observeInputMovement(before, mixedShift, [before, mixedShift], ['#000000', '#00ff00', '#0000ff', '#ff0000']);
+  assert.match(mixed?.reviewEvidence ?? '', /matched 3 shapes with 3 different shifts/);
+  assert.match(mixed?.reviewEvidence ?? '', /green shape at row 2, column 2 has a match 2 pixels down/);
+  assert.match(mixed?.reviewEvidence ?? '', /blue shape at row 2, column 6 has a match 1 pixel right/);
+  assert.match(mixed?.reviewEvidence ?? '', /Which shape responds directly to the command remains open/);
+  assert.equal(mixed?.resolutionAnimation?.frameIndex, 1);
+  assert.equal(mixed?.resolutionAnimation?.focus?.length, 4);
 });
 
 test('a scoped winning reaction shows the old board and leaves the predicted landing unverified', () => {

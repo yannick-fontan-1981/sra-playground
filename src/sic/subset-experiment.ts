@@ -88,11 +88,12 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const label = labels[strategy], command = { action_ref: 'ACTION6', data: { x, y } };
       const prior = choice.shape && (current.press[choice.shape] ?? current.navigation[choice.shape]);
       const proof = [...new Set([ref, ...(prior ? [prior] : []), ...(current.posteriorRef ? [current.posteriorRef] : [])])];
-      const narrowing = current.narrowing;
-      const revision = strategy === 'confirm_candidate' && current.possible.length === 1 && narrowing
-        && current.posteriorRef && current.posteriorRef === current.lastAttemptRef
-        ? { observationRef: current.posteriorRef,
-          explanation: `The previous animation ${narrowing.response === 'GLOBAL' ? 'spread across the board' : 'stayed within the responding group'}. Under the current rule, only one of the ${narrowing.previousCount} possible answers remains.`,
+      const narrowing = current.posteriorRef === current.lastAttemptRef ? current.narrowing : null;
+      const narrowingRef = narrowing && current.posteriorRef;
+      const response = narrowing?.response === 'GLOBAL' ? 'spread across the board' : 'stayed within the responding group';
+      const revision = strategy === 'confirm_candidate' && current.possible.length === 1 && narrowing && narrowingRef
+        ? { observationRef: narrowingRef,
+          explanation: `The previous animation ${response}. Under the current rule, only one of the ${narrowing.previousCount} possible answers remains.`,
           openQuestion: 'Will that cell trigger a board-wide response when tested directly?' }
         : undefined;
       const inside = current.possible.filter(member => choice.group.includes(member)).length;
@@ -102,7 +103,8 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       let alternatives;
       if (other) {
         const tie = 'The two options rank equally, so the earlier one in the test order is tried first.';
-        const reason = strategy === 'separate_candidates' && otherSplit && imbalance(inside) < imbalance(otherSplit.overlap)
+        const reason = strategy === 'confirm_candidate' ? 'Both cells are still possible under the current rule. SIC tests them in row order, then column order.'
+          : strategy === 'separate_candidates' && otherSplit && imbalance(inside) < imbalance(otherSplit.overlap)
           ? `The other group can leave ${imbalance(otherSplit.overlap)} candidates, compared with ${imbalance(inside)} for this group.`
           : strategy === 'learn_group_control' && trial && otherTrial && trial.density > otherTrial.density
             ? `The chosen mark has ${trial.markPixels} filled pixels over ${trial.markColumns} columns. The other has ${otherTrial.markPixels} over ${otherTrial.markColumns} columns. SIC tests the denser mark first.`
@@ -125,10 +127,13 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         },
         confirm_candidate: {
           why: current.possible.length === 1 ? `One candidate remains under the current hypothesis. Its cell at ${site(choice.point)} can now be tested directly.`
-            : `The current view offers no suitable group test. The cell at ${site(choice.point)} is the first untested candidate of the ${current.possible.length} remaining.`,
+            : `No verified group test can split these candidates in the current view. SIC tests ${site(choice.point)}, the first untested cell in row and column order.`,
           expected: 'If this is the deciding cell, its response should spread across the board. A response limited to this cell would count against it under the current rule. Check whether the game advances.',
         },
       };
+      const why = narrowing && narrowingRef && !revision
+        ? `The previous animation ${response}. Under the current rule, ${current.possible.length} of ${narrowing.previousCount} candidates remain. ${reasons[strategy].why}`
+        : reasons[strategy].why;
       const goal = { kind: 'identify_influential_member', scope: ref.split(':revision:', 1)[0]!, subjects: [scene.universe_ref],
         parentObjective: objective, satisfactionContract: 'observe_official_progress_after_testing_a_member' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: proof };
@@ -136,8 +141,9 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, choice.point, { reason: label, evidence: proof });
       return { status: 'proposed', kind: subsetExperimentId, choice, domain: current, key: attempt(scene.focus, choice.point),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
-          resolutionExplanation: { ...reasons[strategy], evidence: proof,
-            ...(revision ? { revision, primaryEvidence: revision.observationRef } : {}), ...(alternatives ? { alternatives } : {}) } }],
+          resolutionExplanation: { why, expected: reasons[strategy].expected, evidence: proof,
+            ...(narrowingRef ? { primaryEvidence: narrowingRef } : {}), ...(revision ? { revision } : {}),
+            ...(alternatives ? { alternatives } : {}) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],
         question: { reason: label, hypothesis_refs: proof }, route_refs: proof,
@@ -196,13 +202,13 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         const visible = finishing ? new Set(publicCompletionFrames(before, after, returned, frames)) : undefined;
         const winningOnset = visible?.has(frames[frameIndex]!)
           ? frames.findIndex((frame, index) => visible.has(frame) && startsGroup(frame, index)) : -1;
-        const resolutionCompletion = animation && winningOnset >= 0 ? { ...animation, beforeFrameIndex: winningOnset } : undefined;
         const testedCell = scene.boxes[feedback.tested[0]!] as NativeBox;
         const outside = (scene.boxes as NativeBox[]).find((_, member) => !observed.has(member));
+        const focus = [{ label: 'Example from the first responding group', box: testedCell }, ...(outside
+          ? [{ label: feedback.label === 'GLOBAL' ? 'Example reached later' : 'Example outside the observed response', box: outside }] : [])];
+        const resolutionCompletion = animation && winningOnset >= 0 ? { ...animation, beforeFrameIndex: winningOnset, focus } : undefined;
         const resolutionAnimation = animation ? { ...animation, comparison: 'tracked_sites' as const,
-          ...(onset >= 0 ? { beforeFrameIndex: onset } : {}),
-          focus: [{ label: 'Example from the first responding group', box: testedCell }, ...(outside
-            ? [{ label: feedback.label === 'GLOBAL' ? 'Example reached later' : 'Example outside the observed response', box: outside }] : [])] } : undefined;
+          ...(onset >= 0 ? { beforeFrameIndex: onset } : {}), focus } : undefined;
         const measured = resolutionCompletion
           ? `The clicked cell responds in frame ${winningOnset + 1}. By frame ${frameIndex + 1}, all ${scene.boxes.length} cells have responded.`
           : onset >= 0

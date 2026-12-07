@@ -19,6 +19,7 @@ type Geometry = { pitch: number; phase: NativePoint; core: number; background: n
   targets: NativePoint[]; initial_boxes: NativePoint[]; insetFill?: number; transferPads?: NativePoint[] };
 type Scene = { pose: NativePoint; face: NativePoint; face_value: number; boxes: Record<string, number> };
 type Relay = { axis: 0 | 1; line: number; direction: NativePoint; cells: NativePoint[]; carrier: string; evidence: string[] };
+type RouteRevision = { observationRef: string; explanation: string; contact?: { ink: number; expected: NativePoint } };
 type State = { epoch: number; geometry: Geometry; color: number; held: NativePoint | null; invitation: NativePoint | null;
   free: Record<string, NativePoint>; loaded: Record<string, NativePoint>; tried: string[]; refs: string[]; count: number;
   transports?: readonly Transport[]; sharedEvidence?: string; transportCarriers?: string[]; transportCouplings?: readonly TransportCoupling[];
@@ -26,7 +27,7 @@ type State = { epoch: number; geometry: Geometry; color: number; held: NativePoi
   relay?: Relay; sectorNetwork?: SectorNetwork; passage?: DeliveryPassage; waits?: number; stalledWaits?: number; stopped?: boolean;
   interference?: { ink: number; ref: string }; interceptionRef?: string; interceptedInk?: number;
   rendezvousWaits?: number; transferEvidence?: { part: NativePoint; ref: string }; parallel?: ParallelDelivery;
-  sectorInterception?: ParallelDelivery; routeRevision?: { observationRef: string; explanation: string } };
+  sectorInterception?: ParallelDelivery; routeRevision?: RouteRevision };
 type Transport = { readonly carrier: string; readonly pose: NativePoint; readonly box: NativePoint;
   readonly sources: readonly string[]; readonly shell?: number };
 type TransportCoupling = { readonly carrier: string; readonly shell: number; readonly sources: readonly string[] };
@@ -408,12 +409,14 @@ function contactForecastReturn(geometry: Geometry, ink: number, target: NativePo
   }
   if (atTarget) return { verdict: 'supported' as const,
     observed: `The other moving piece is visible at the predicted contact square, ${site}.` };
+  const actualSite = actual[0]!.point;
   return { verdict: 'refuted' as const,
-    observed: `The other moving piece is visible at ${deliveryPosition(actual[0]!.point)}. Its forecast contact square was ${site}.` };
+    actualSite, observed: `The other moving piece is visible at ${deliveryPosition(actualSite)}. Its forecast contact square was ${site}.` };
 }
 
 function reportContactForecast(result: ReturnType<typeof deliveryReturn>, local: State, step: Step, index: number,
-  scene: Scene, first: NativeRows, second: NativeRows) {
+  scene: Scene, first: NativeRows, second: NativeRows,
+  { next, ref, frames }: { next: State; ref: string; frames: readonly NativeRows[] }) {
   const due = contactForecastDue(step, index);
   const ink = local.parallel?.ink ?? local.sectorInterception?.ink;
   if (!due || ink === undefined || !step.prediction) return result;
@@ -422,6 +425,15 @@ function reportContactForecast(result: ReturnType<typeof deliveryReturn>, local:
   const verdict = ownMatched ? peer.verdict : 'refuted';
   const position = ownMatched ? '' : ' The controlled piece missed its predicted position or facing.';
   const observed = [result.reviewEvidence, peer.observed + position].filter(Boolean).join(' ');
+  if (peer.verdict === 'refuted') {
+    next.routeRevision = { observationRef: ref, explanation: peer.observed, contact: { ink, expected: due } };
+    const resolutionAnimation = observedTrackedRegions(frames, second, [
+      { label: 'Forecast contact square', box: tileBox(local.geometry, due) },
+      { label: 'Other moving piece in the return', box: tileBox(local.geometry, peer.actualSite) },
+    ]);
+    return { events: result.events, resolutionFinding: { verdict, observed }, reviewEvidence: observed,
+      ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+  }
   return { events: result.events, resolutionFinding: { verdict, observed } };
 }
 
@@ -1441,8 +1453,12 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           ?? allowDelivery(local, scene, rows, commands, reserved, step => local.tried.includes(unique(step)));
       if (!step || (!parallel && !((handsOff || carrier && geometry.transferPads) && step.waitForTransport) && local.tried.includes(unique(step)))) return null;
       const ref = observation.observation_ref;
-      const revision = local.routeRevision?.observationRef === ref && (step.delivery || step.transfer || step.route?.length)
-        ? local.routeRevision : undefined;
+      const priorRevision = local.routeRevision?.observationRef === ref ? local.routeRevision : undefined;
+      const priorContact = priorRevision?.contact;
+      const revisedContact = priorContact && priorContact.ink === (local.parallel?.ink ?? local.sectorInterception?.ink)
+        && (step.interceptApproach || step.intercept) && step.target
+        && (!same(step.target, priorContact.expected) || (step.interceptApproach?.forecastTurns ?? 0) > 1);
+      const revision = (priorContact ? revisedContact : step.delivery || step.transfer || step.route?.length) ? priorRevision : undefined;
       const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, local.sharedEvidence, local.interference?.ref, local.interceptionRef, parallel?.ref,
         local.transferEvidence?.ref,
         ...(relay?.evidence ?? []), ...reserved.flatMap(item => item.sources), ...(local.transportCouplings ?? []).flatMap(role => role.sources),
@@ -1782,7 +1798,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       if (local.parallel) {
         state = { ...next, held: sceneHeld(scene), tried: local.tried };
         return completion ?? returnWithDivergence(reportContactForecast(deliveryReturn(local, step, old, scene, state.held, external.shifts.length),
-          local, step, index, scene, first, second));
+          local, step, index, scene, first, second, { next: state, ref: after.observation_ref, frames }));
       }
       if (local.geometry.transferPads && local.interference) {
         const transfer = external.transports.find(item => local.geometry.transferPads!.some(pad => same(pad, item.box)));
@@ -1823,7 +1839,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         } else if (moved) next.free = { ...local.free, [action.action_ref]: delta };
         state = next;
         return completion ?? returnWithDivergence(reportContactForecast(deliveryReturn(local, step, old, scene, next.held, external.shifts.length),
-          local, step, index, scene, first, second));
+          local, step, index, scene, first, second, { next, ref: after.observation_ref, frames }));
       }
       const contactChanged = changed.includes(key(ahead));
       if (step.intent !== 'motion' && !moved && contactChanged && (next.sharedEvidence || changed.length === 1)) {

@@ -113,7 +113,20 @@ export function observeInputMovement(before: NativeRows, after: NativeRows, fram
     };
   }
   const common = [...shifts.values()].find(group => group.length >= 2 && group.length === matches.length - 1);
-  if (matches.length > 1 && !common) return;
+  if (matches.length > 1 && !common) {
+    const examples = [...shifts.values()].slice(0, 2).map(group => group[0]!);
+    const descriptions = examples.map(({ from, displacement }) =>
+      `The ${colorName(from.color, palette)} shape at ${boardPixelLocation(from.bbox[0], from.bbox[1])} has a match ${describeDisplacement(displacement)} from that position.`);
+    const focus = examples.flatMap(({ from, to }, index) => [
+      { label: `Matched shape ${index + 1} before the command`, box: from.bbox },
+      { label: `Matched shape ${index + 1} in the return`, box: to.bbox },
+    ]);
+    const animation = observedTrackedRegions(frames, after, focus);
+    return {
+      reviewEvidence: `SIC matched ${matches.length} shapes with ${shifts.size} different shifts. ${descriptions.join(' ')} Which shape responds directly to the command remains open.`,
+      ...(animation ? { resolutionAnimation: animation } : {}),
+    };
+  }
   const movement = common ? matches.find(match => !common.includes(match))! : matches[0]!;
   const color = colorName(movement.from.color, palette);
   const focus = [

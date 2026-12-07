@@ -1,5 +1,6 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -15,8 +16,8 @@ type Gauge = { x: number; base: number; height: number; box: NativeBox };
 type Layout = { selectors: NativeBox[]; buttons: [NativeBox, NativeBox]; colors: number[]; gauges: Gauge[]; top: number; bottom: number };
 type Sample = { profiles: number[][]; selected: number; totals: number[] };
 type Directions = Record<string, number>;
-type Witness = { epoch: number; gauges: number; directions: Directions; refs: string[] };
-type Local = { epoch: number; layout: Layout; gain: number[] | null; refs: string[]; stopped: boolean };
+type Witness = { epoch: number; gauges: number; directions: Directions; refs: string[]; directionRefs?: Record<string, string> };
+type Local = { epoch: number; layout: Layout; gain: number[] | null; refs: string[]; stopped: boolean; gainRef?: string; leftReverseRef?: string };
 type Step = { action: NativeCommand; shifts: number[] | null; selected: number; box: NativeBox;
   strategy: keyof typeof periodicProfileStrategies; routeLength?: number;
   followUp?: { command: string; totals: number[] }[] };
@@ -176,18 +177,36 @@ function profileCommand(layout: Layout, step: Step) {
   return `press ${observedCommandLabel(step.action.action_ref) ?? 'the measured control'}`;
 }
 
-function explainStep(layout: Layout, current: Sample, step: Step, gain: number[] | null, inputs: Directions) {
+function gaugeFocus(layout: Layout, step: Step) {
+  const control = step.strategy === 'select_profile_for_residual' || step.action.action_ref !== 'ACTION6' ? 'Pattern selector' : 'Shared control';
+  const gauges = [...layout.gauges].sort((left, right) => left.x - right.x);
+  return [{ label: control, box: step.box }, ...gauges.map((gauge, index) => ({
+    label: `Gauge ${index + 1}`,
+    box: [gauge.box[0], layout.bottom + 1, gauge.box[2], gauge.base] as NativeBox,
+  }))];
+}
+
+function shiftDescription(delta: number) {
+  return delta === 0 ? 'stayed in place'
+    : `shifted ${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'column' : 'columns'} ${delta > 0 ? 'right' : 'left'}`;
+}
+
+function explainStep(state: Local, current: Sample, step: Step, inputs: Directions) {
+  const { layout, gain } = state;
   const readings = `The gauges read ${gaugeReadings(layout, current.totals)} pixels from left to right.`;
   if (!step.shifts) return {
-    why: `${readings} Directional controls already move the selected pattern. Test the shared button to learn how it moves the patterns together.`,
+    why: `${readings} Directional controls already move the selected pattern. SIC starts with the right shared button to measure how this kind of control moves the patterns together.`,
     expected: 'Measure the shift of each pattern and check that the same pattern stays selected.',
   };
   const route = step.routeLength === 1 ? 'This measured move reaches every target.'
     : `The shortest route found with the measured controls takes ${step.routeLength} commands.`;
   const reason = step.strategy === 'select_profile_for_residual'
     ? `Select pattern ${step.selected + 1} from the left so the following moves can shift it.`
-    : step.action.action_ref === 'ACTION6' ? 'Shift the patterns together.'
-      : `Shift pattern ${step.selected + 1} from the left.`;
+    : step.action.action_ref === 'ACTION6' ? equal(step.box, layout.buttons[0])
+      ? state.leftReverseRef ? 'The earlier left-button test confirmed the reverse shift. Repeat that measured change.'
+        : 'The model predicts that the left shared button reverses the shift measured with the right shared button.'
+      : 'Clicking the right shared button uses the measured shift of the patterns together.'
+      : `Reuse ${observedCommandLabel(step.action.action_ref) ?? 'the measured direction'} to shift pattern ${step.selected + 1} from the left.`;
   const predicted = totalsAfter(layout, current, step.shifts);
   const forecast = gaugeReadings(layout, predicted);
   const difference = (values: number[]) => layout.gauges.reduce((sum, gauge, i) => sum + Math.abs(values[i]! - gauge.height), 0);
@@ -293,6 +312,7 @@ function shiftReturn(proposal: Proposal, next: Sample | null): number[] | null {
 export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
   let known: Directions = {}, witness: Witness | null = null, local: Local | null = null;
   let refs: string[] = [];
+  let directionRefs: Record<string, string> = {};
   return {
     id: periodicProfileAlignmentId,
     observePublicOutcome(before, after, action, first, second, frames = []) {
@@ -306,7 +326,7 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
           const closing = readSample(frame, layout);
           if (!closing || !satisfied(layout, closing.totals) || !measuredShifts(sample, closing)?.some(shift => shift !== 0)) continue;
           witness = { epoch: after.level_epoch, gauges: layout.gauges.length,
-            directions: { ...known }, refs: [...refs, before.observation_ref, after.observation_ref] };
+            directions: { ...known }, refs: [...refs, before.observation_ref, after.observation_ref], directionRefs: { ...directionRefs } };
           break;
         }
         return;
@@ -316,6 +336,7 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
       if (shift) {
         known = { ...known, [action.action_ref]: shift.delta };
         refs = [...refs.slice(-3), after.observation_ref];
+        directionRefs = { ...directionRefs, [action.action_ref]: after.observation_ref };
       }
     },
     async propose(observation, rows, _inputs, remaining) {
@@ -342,9 +363,14 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
         satisfactionContract: 'compare_each_sum_with_its_target_and_verify_official_progress' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = periodicProfileAlignmentId + ':' + need.id;
       const actions = [step.action];
+      const source = !step.shifts ? witness.directionRefs?.[Object.keys(inputs)[0]!]
+        : step.action.action_ref === 'ACTION6' ? (equal(step.box, layout.buttons[0]) ? state.leftReverseRef : undefined) ?? state.gainRef
+        : witness.directionRefs?.[step.action.action_ref];
+      const explanation = explainStep(state, current, step, inputs);
       return { status: 'proposed', kind: periodicProfileAlignmentId, local: state, step, current, needId: need.id, actions,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action: step.action, expected_after: null, resolutionExplanation: explainStep(layout, current, step, state.gain, inputs),
+        steps: [{ action: step.action, expected_after: null,
+          resolutionExplanation: source ? { ...explanation, primaryEvidence: source, evidence: [...new Set([source, ...evidence])] } : explanation,
           ...(binding ? { point_binding: binding } : {}) }],
         sicSituationCard: { strategy: step.strategy, mode: state.gain ? 'solving' : 'exploration',
           need: 'Make all measured sums meet their targets', situation: label, evidence, agenda: [], control: step.box,
@@ -369,11 +395,9 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
         const readings = `Gauge heights are now ${gaugeReadings(layout, sample.totals)} pixels, from left to right.`;
         if (proposal.step.strategy === 'select_profile_for_residual') {
           observed = `Pattern ${sample.selected + 1} is selected. The gauge readings stayed the same.`;
-        } else if (!proposal.step.shifts) {
-          const movement = shifts.map(delta => delta === 0 ? 'stayed in place'
-            : `shifted ${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'column' : 'columns'} ${delta > 0 ? 'right' : 'left'}`);
-          observed = movement.map((effect, index) => `Pattern ${index + 1} ${effect}.`).join(' ') + ' ' + readings;
-        } else observed = readings;
+        } else if (proposal.step.action.action_ref === 'ACTION6') {
+          observed = shifts.map((delta, index) => `Pattern ${index + 1} ${shiftDescription(delta)}.`).join(' ') + ' ' + readings;
+        } else observed = `Pattern ${sample.selected + 1} ${shiftDescription(shifts[sample.selected]!)}. ${readings}`;
       }
       return { matched, seal_prefix: true, ...(observed ? { observed } : {}),
         reason: matched ? 'relative_profile_shift_verified' : 'profile_prediction_contradicted' };
@@ -391,23 +415,29 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
             refs: [...state.refs.slice(-4), before.observation_ref, after.observation_ref] };
         }
         if (closing >= 0) {
-          const bounds: NativeBox = [Math.min(...layout.gauges.map(gauge => gauge.box[0])), layout.bottom + 1,
-            Math.max(...layout.gauges.map(gauge => gauge.box[2])), Math.max(...layout.gauges.map(gauge => gauge.base))];
-          const resolutionCompletion = observedCompletionFrame(frames, bounds, frame => frame === frames[closing]);
-          if (resolutionCompletion) return { events: [], resolutionCompletion,
+          const focus = gaugeFocus(layout, proposal.step);
+          const bounds = encloseReturnRegions(focus[0]!.box, focus.slice(1).map(region => region.box));
+          const image = observedCompletionFrame(frames, bounds, frame => frame === frames[closing]);
+          if (image) return { events: [], resolutionCompletion: { ...image, focus },
             reviewEvidence: `The winning animation shows every gauge reaching its marked height. From left to right, the readings are ${gaugeReadings(layout, layout.gauges.map(gauge => gauge.height))} pixels.` };
         }
         return { events: [] };
       }
       if (before.level_epoch !== after.level_epoch) return { events: [] };
       const shifts = shiftReturn(proposal, readSample(second, state.layout));
-      local = { ...state, gain: state.gain ?? shifts, stopped: !shifts, refs: [...state.refs.slice(-4), after.observation_ref] };
-      return { events: [] };
+      const confirmedLeft = shifts && proposal.step.strategy === 'align_profile_sums'
+        && proposal.step.action.action_ref === 'ACTION6' && equal(proposal.step.box, state.layout.buttons[0]);
+      local = { ...state, gain: state.gain ?? shifts, stopped: !shifts, refs: [...state.refs.slice(-4), after.observation_ref],
+        ...(!state.gain && shifts ? { gainRef: after.observation_ref } : {}),
+        ...(confirmedLeft ? { leftReverseRef: after.observation_ref } : {}) };
+      const resolutionAnimation = shifts && observedTrackedRegions(frames, second, gaugeFocus(state.layout, proposal.step));
+      return { events: [], ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
-    state: () => ({ known, refs, witness, local }),
+    state: () => ({ known, refs, witness, local, directionRefs }),
     restore(value: NativeRecord) {
       known = structuredClone((value.known as Directions | undefined) ?? {});
       refs = structuredClone((value.refs as string[] | undefined) ?? []);
+      directionRefs = structuredClone((value.directionRefs as Record<string, string> | undefined) ?? {});
       witness = structuredClone((value.witness as Witness | undefined) ?? null);
       local = structuredClone((value.local as Local | undefined) ?? null);
     },
