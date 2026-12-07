@@ -982,7 +982,9 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
         const refusedWalk: RefusedWalk | undefined = carryStep.kind === 'walk' && measured && update && update.blocked.length > carried.model.blocked.length
           ? { from: measured.from, landing: carryStep.expectedActor, observationRef: after.observation_ref } : undefined;
         carryMemory = { ...carried, model: update ?? carried.model, stopped: !update,
-          lastRef: after.observation_ref, refs: [...carried.refs.slice(-7), after.observation_ref], refusedWalk };
+          lastRef: after.observation_ref, refs: [...carried.refs.slice(-7), after.observation_ref] };
+        if (refusedWalk) carryMemory.refusedWalk = refusedWalk;
+        else delete carryMemory.refusedWalk;
         return completion ?? (update && measured ? carriedReturn(carried.model, update, carryStep, measured, refusedWalk, second, frames) : { events: [] });
       }
       if (isPhased(proposal)) {
