@@ -22,7 +22,7 @@ import { carriedBandInks, chooseGlyphRoute, observeGlyphRoute, readGlyph, readGl
   type Glyph, type GlyphRouteMemory, type GlyphRouteState, type GlyphRouteStep } from './managed-glyph-access.ts';
 import { chooseGlyphWorkshopStep, observeGlyphWorkshop, readGlyphWorkshop,
   type GlyphWorkshopState, type GlyphWorkshopStep } from './managed-glyph-workshop.ts';
-import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
+import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphAlignmentContacts, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
   type FogGlyphCarry, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 
@@ -68,12 +68,15 @@ const position = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 
 function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean) {
+  const contacts = step.need === 'rotation' ? fogGlyphAlignmentContacts(local) : undefined;
   const objective = {
     discover_exit: 'The exit is outside the revealed map. This approach can expose a new area while keeping moves in reserve.',
     discover_station: 'The displayed motif still needs a change. The partial map gives a route to a place that may reveal the missing station.',
     shape: 'The outline on the display differs from the exit motif. The route leads to a station that can test or change the outline.',
     color: 'The display color differs from the exit motif. The route aims for a contact that can change the color.',
-    rotation: 'The display has a different orientation from the exit motif. The turn station gives the planned way to align it.',
+    rotation: contacts ? `The exit needs a different orientation. If the station repeats the observed turn, ${contacts === 1
+      ? 'one contact would align the motif' : `${contacts} contacts would align the motif`}.`
+      : 'The display has a different orientation from the exit motif. The turn station gives the planned way to align it.',
     recharge: 'Reaching the recorded refill keeps enough moves for later contacts and travel.',
     exit: 'The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it.',
   }[step.need];
@@ -85,7 +88,13 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
     charge: 'Look for the reserve to increase and the refill to disappear.',
     transport: 'Check where the piece ends up after the transfer.',
   }[step.effect]);
-  return { why: `${objective} The route takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.`,
+  const refill = step.refills?.length === 1 ? ` The route includes the refill at ${position(step.refills[0]!)}.`
+    : step.refills?.length ? ` The route includes ${step.refills.length} refills.` : '';
+  const route = `The route to ${position(step.target)} takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.${refill} The plan projects ${moves(step.units)} left on arrival.`;
+  const evidence = [local.target?.evidence, contacts ? local.carry.rotation.evidence : undefined]
+    .filter((ref): ref is string => !!ref);
+  return { why: `${objective} ${route}`,
+    ...(evidence.length ? { evidence, primaryEvidence: contacts ? local.carry.rotation.evidence : evidence[0] } : {}),
     expected: step.wait ? 'Check which options become available while the piece waits in place.'
       : `Check the piece at ${position(step.to)}. ${effect ?? (effectKnown
         ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
