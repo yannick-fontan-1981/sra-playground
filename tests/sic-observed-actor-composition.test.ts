@@ -41,10 +41,10 @@ test('a relay uses measured joint motion only within reach and on a visible rout
 
 function habitat(pitch: number, inks: readonly number[], commands: readonly [string,Point][],
   secondary: 'withdrawal' | 'activation', options: { rejectSelection?: boolean; duplicatePeer?: boolean; level?: number; offset?: Point; hideGoals?: boolean; pressure?: Point; loadPositions?: readonly Point[]; idleSolo?:boolean; destinationGroups?:readonly (readonly Point[])[]; markedPeerSupport?: boolean;
-    objects?:readonly {cell:Point;paint:(x:number,y:number)=>number}[] } = {}) {
+    actorPositions?: readonly Point[]; objects?:readonly {cell:Point;paint:(x:number,y:number)=>number}[] } = {}) {
   const span = 12, alignment = 1, floor = 2, background = 3, cargoInk = 5, inset = 6;
   const marker = 7, destination = 8;
-  const actorOrigins: Point[] = [[2,3],[2,7],[2,5]];
+  const actorOrigins: readonly Point[] = options.actorPositions ?? [[2,3],[2,7],[2,5]];
   const actors=actorOrigins.slice(0,inks.length).map(p=>add(p,options.offset??[0,0]));
   const cargoOrigins: Point[] = [[4,3],[4,7]];
   const cargo=(options.loadPositions??cargoOrigins).map(p=>add(p,options.offset??[0,0]));
@@ -206,6 +206,36 @@ test('discovers the interaction of an independent command for another selectable
   assert.ok(result.state.roles[9]?.capacity>=1);
   assert.ok(result.state.selections[10]);
   assert.ok(result.contact.has('test_unmeasured_command_near_object:ACTION5'), JSON.stringify({actions:result.actions,contact:[...result.contact],roles:result.state.roles, directions:result.state.directions.map(d=>[d.action,d.axis])}));
+});
+
+for (const fixture of [
+  { pitch: 3, inks: [9, 10], motors: directions, start: [2, 3], peer: [5, 3], goal: [3, 3], obstruction: [4, 3], command: 'ACTION4' },
+  { pitch: 5, inks: [11, 14], motors: permuted, start: [7, 6], peer: [4, 6], goal: [6, 6], obstruction: [5, 6], command: 'ACTION5' },
+] as const) test(`walking with a retained exchange respects the line of sight at pitch ${fixture.pitch}`, async () => {
+  const learned = await study(habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation'), fixture.inks[1]);
+  for (const scenario of ['unknown', 'clear', 'obstructed'] as const) {
+    const state = structuredClone(learned.state);
+    if (scenario !== 'unknown') {
+      const evidence = state.transfer!.directions[0]!.evidence;
+      state.transfer!.roles[String(fixture.inks[0])]!.exchange = { actor: evidence };
+    }
+    const game = habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation', { level: 2,
+      actorPositions: [fixture.start, fixture.peer], destinationGroups: [[fixture.goal, [10, 9]]],
+      loadPositions: scenario === 'obstructed' ? [fixture.obstruction] : [],
+    });
+    const family = createObservedActorComposition();
+    family.restore(state);
+    const entry = await game.observed();
+    const plan = await family.propose(entry.observation, entry.packet.frame_rows, [], 30);
+    assert.ok(plan, scenario);
+    const first = plan.actions[0]!;
+    assert.equal(first.action_ref === fixture.command, scenario !== 'clear', scenario);
+    assert.equal((await family.before(plan, 0, entry.packet, entry.observation)).admitted, true);
+    game.perform(first);
+    const next = await game.observed();
+    const result = await family.after(plan, 0, entry.observation, next.observation, entry.packet.frame_rows, next.packet.frame_rows);
+    assert.equal(result.matched, true, scenario);
+  }
 });
 
 test('a click that fails to transfer the selection never proves a second role', async () => {

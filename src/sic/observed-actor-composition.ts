@@ -391,21 +391,30 @@ function address(cell: Cell, shape: Shape): NativeCommand {
   return {action_ref:'ACTION6',data:{x:phase[0]+pitch*x+middle,y:phase[1]+pitch*y+middle}};
 }
 
-function alignedExchangePeer(scene: Scene, h: History, actor: Actor, from: Cell, axis: Point,
+function projectedExchangePeer(scene: Scene, h: History, actor: Actor, from: Cell, axis: Point,
   bodies?: ReadonlySet<Cell>): Actor | undefined {
-  if (!h.shape || !h.roles[actor.ink]?.exchange?.actor) return;
+  const exchange = h.roles[actor.ink]?.exchange;
+  if (!h.shape || !exchange?.actor) return;
+  const peers = scene.actors.filter(peer => peer.ink !== actor.ink);
+  if (!peers.length) return;
   const [x, y] = point(from);
-  const aligned = scene.actors.filter(peer => {
-    if (peer.ink === actor.ink) return false;
+  if (!exchange.bent && !peers.some(peer => {
     const [u, v] = point(peer.cell), dx = u - x, dy = v - y;
     return axis[0] ? dy === 0 && Math.sign(dx) === axis[0] : dx === 0 && Math.sign(dy) === axis[1];
-  });
-  if (!aligned.length) return;
-  for (let at = next(from, axis); ; at = next(at, axis)) {
-    const peer = aligned.find(part => part.cell === at);
-    if (peer) return peer;
+  })) return;
+  let ray = axis;
+  const visitedTurns = new Set<string>();
+  for (let at = next(from, ray); at !== from; at = next(at, ray)) {
     const tile = scene.tiles.get(at);
-    if (!tile || background(tile, h.shape) || tile.gate?.open === false || tile.object || tile.mirror || bodies?.has(at)) return;
+    if (!tile || background(tile, h.shape) || tile.gate?.open === false || tile.object || bodies?.has(at)) return;
+    const peer = peers.find(part => part.cell === at);
+    if (peer) return peer;
+    if (!tile.mirror) continue;
+    const turn = JSON.stringify([at, ray]);
+    const incoming = tile.mirror.findIndex(([x, y]) => x === -ray[0] && y === -ray[1]);
+    if (!exchange.bent || incoming < 0 || visitedTurns.has(turn)) return;
+    visitedTurns.add(turn);
+    ray = tile.mirror[1 - incoming]!;
   }
 }
 
@@ -420,7 +429,7 @@ function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>
       || !tile.plate&&tile.plateAccent!==null
       || !(tile.passable||scene.goals.includes(dest)||supported(scene,h,dest))
       || h.guarded.includes(JSON.stringify([actor.ink,cell,direction.action,tileKey(tile)]))
-      || alignedExchangePeer(scene,h,actor,cell,direction.axis,bodies)) continue;
+      || projectedExchangePeer(scene,h,actor,cell,direction.axis,bodies)) continue;
     paths.set(dest,{cell:dest,route:[...route,{action:command(direction.action),from:cell,to:dest,actor:actor.ink,tile:tileKey(tile)}]});
   }
   return paths;
