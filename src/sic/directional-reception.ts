@@ -198,7 +198,7 @@ function compareExposureStarts(board: ExposureBoard, route: ReturnType<typeof ex
 }
 
 function explainExposureStep(board: ExposureBoard, route: ReturnType<typeof exposureRouteDetails>, index: number,
-  evidence: string[], comparison?: ReturnType<typeof compareExposureStarts>) {
+  evidence: string[], comparison?: ReturnType<typeof compareExposureStarts>, continuedFrom?: string) {
   const { before, after, operation, summary: { filled, newMatches, lostMatches, moved, recolored } } = route[index]!;
   const movingCursor = after.actor !== before.actor;
   const heading = bearings[after.facing];
@@ -219,18 +219,22 @@ function explainExposureStep(board: ExposureBoard, route: ReturnType<typeof expo
     : moved.length === 2 ? `The model projects pieces reaching ${exposureSites(board, moved)}.`
     : `The model projects pieces occupying ${moved.length} new squares.`;
   const colors = recolored.length === 0 ? '' : recolored.length <= 2
-    ? `The model changes the piece color at ${exposureSites(board, recolored)}.`
+    ? `The model projects a change of color at ${exposureSites(board, recolored)}.`
     : `The model projects a color change in ${recolored.length} occupied squares.`;
   const progress = lostMatches.length ? `This step gives up the ${lostMatches.length === 1 ? 'match' : 'matches'} at ${exposureSites(board, lostMatches)}.${restoresAll
     ? ' The forecast route restores a piece of the required color to every receiver by its end.' : ''}`
     : newMatches.length ? `The model projects a match in position and color at ${exposureSites(board, newMatches)}.`
       : milestone ? (restoresAll ? `This route is projected to match all ${board.goals.length} receivers in position and color.` : '')
       : movement || colors || `${action} while preserving the current piece arrangement.`;
-  const why = [comparison && newMatches.length && !lostMatches.length ? '' : progress, comparison?.why ?? milestone].filter(Boolean).join(' ');
+  const continuation = continuedFrom ? 'The last return matched the projection, so SIC keeps this route.' : '';
+  const setup = milestone && !newMatches.length && !lostMatches.length ? movement || colors || `${action}.` : '';
+  const showProgress = !(continuedFrom && setup) && !(comparison && newMatches.length && !lostMatches.length);
+  const why = [continuation, showProgress ? progress : '',
+    setup, comparison?.why ?? milestone].filter(Boolean).join(' ');
   const cursor = movingCursor ? `The cursor should reach ${destination}.` : 'The cursor should stay in place.';
   const facing = before.facing !== after.facing ? ` The beam should point ${heading}.` : '';
   return { purpose, why, expected: [cursor + facing, movement, colors, `The model expects ${filled} of the ${board.goals.length} receivers to match.`].filter(Boolean).join(' '),
-    evidence, ...(comparison ? { alternatives: comparison.alternatives } : {}) };
+    evidence, ...(continuedFrom ? { primaryEvidence: continuedFrom } : {}), ...(comparison ? { alternatives: comparison.alternatives } : {}) };
 }
 
 function describeExposureReturn(board: ExposureBoard, before: ExposureState, after: ExposureState) {
@@ -442,6 +446,7 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
     const unavailable = route.findIndex(operation => !commands.has(operation));
     const routeDetails = exposureRouteDetails(board, current, unavailable < 0 ? route : route.slice(0, unavailable), rules.project);
     const comparison = memory.route.length ? undefined : compareExposureStarts(board, routeDetails, commands, rules.project);
+    const continuedFrom = memory.route.length ? memory.refs.at(-1) : undefined;
     for (const [index, { operation, before: prior, after: forecast }] of
       routeDetails.slice(0, fitted ? Math.min(remaining, maximumCommittedActions) : 1).entries()) {
       const command = commands.get(operation);
@@ -460,7 +465,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
       }
       actions.push(command);
       steps.push({ action: command, expected_after: forecast, ...(binding ? { point_binding: binding } : {}),
-        resolutionExplanation: explainExposureStep(board, routeDetails, index, evidence, index === 0 ? comparison : undefined) });
+        resolutionExplanation: explainExposureStep(board, routeDetails, index, evidence,
+          index === 0 ? comparison : undefined, index === 0 ? continuedFrom : undefined) });
       forecasts.push(forecast);
     }
     const parent = 'G_official_completion';
