@@ -6,7 +6,8 @@ import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativePro
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
-import { acquireSupplyCalibration, bindSupply, chooseSupplyCommand, consolidateSupply, observeDirectSupplyDelivery, observeSupplyRelease, supplyOutcome,
+import { acquireSupplyCalibration, bindSupply, chooseSupplyCommand, compareSupplyControls, consolidateSupply, observeDirectSupplyDelivery,
+  observeSupplyRelease, reviewSupplyReturn, supplyOutcome,
   type SupplyCalibration, type SupplyChoice, type SupplyLayout, type SupplyModel } from './supply-distribution.ts';
 
 export const fieldIsolationId = 'sic_field_isolation';
@@ -118,7 +119,8 @@ async function supplyProposal(
     parentObjective: parent, satisfactionContract: 'all_receivers_filled_without_depleting_the_supply_early' };
   const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = family + ':' + need.id;
   return { status: 'proposed', kind: family, distribution, choice, needId: need.id, actions: [action],
-    steps: [{ action, expected_after: null, point_binding: witness, resolutionExplanation: { ...choice.explanation, evidence } }],
+    steps: [{ action, expected_after: null, point_binding: witness,
+      resolutionExplanation: { ...choice.explanation, evidence, alternatives: compareSupplyControls(rows, layout, choice) } }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSituationCard: { strategy, need: 'Supply all receivers and preserve those already filled',
       mode: choice.kind === 'test_release' || choice.kind === 'release_store' ? 'exploration' : 'solving',
@@ -241,10 +243,7 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const received = supplyOutcome(proposal.choice, prior.layout, first, second);
         distribution = { ...prior, refs, stopped: received === null };
-        return { events: [], ...(received === 'upstream_relay_primed_before_storage'
-          ? { reviewEvidence: 'The source decreased and the inlet relay changed while the store and receivers stayed unchanged.' }
-          : received === 'stock_decreased_without_resolved_storage_rise'
-            ? { reviewEvidence: 'The source decreased while the visible storage height held and the outlet stayed isolated.' } : {}) };
+        return { events: [], ...(received ? reviewSupplyReturn(proposal.choice, prior.layout, first, second, frames, received) : {}) };
       }
       const { local, target } = proposal, { phase } = local;
       if (after.levels_completed > before.levels_completed && phase === 'serve') {
@@ -261,7 +260,7 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
               return returned[isolated.id]?.appearance_digest === previous[isolated.id]?.appearance_digest
                 && local.fields.some(field => field !== isolated && returned[field.id]?.appearance_digest !== previous[field.id]?.appearance_digest);
             });
-            if (proof) return { events: [], resolutionCompletion: proof,
+            if (proof) return { events: [], resolutionCompletion: { ...proof, effectOnly: true },
               reviewEvidence: 'The animation shows a change in the active field while the isolated field keeps its previous appearance. The exact winning condition remains open.' };
           }
           return { events: [], reviewEvidence: 'SIC repeated the measured field control after turning the isolating control. The separate effects on the fields remain unverified in the final return.' };

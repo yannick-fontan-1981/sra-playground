@@ -3,7 +3,7 @@ import { framedPatterns } from '../logos-engine/v6-geometric-scene.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCompletionWitness, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { firstSceneChange } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 
 type Basin = { box: NativeBox; empty: number };
 type Extent = readonly [number, number];
@@ -47,6 +47,7 @@ export type SupplyChoice = {
   target: Pump;
 } | { kind: 'release_store'; target: Gate; store: Store } | { kind: 'close_loss'; target: Gate };
 type ExplainedSupplyChoice = SupplyChoice & { explanation: { why: string; expected: string } };
+type SupplyAlternative = { id: string; applicability: 'applicable'; result: 'lower_priority' | 'no_plan'; reason: string };
 const dimensions = ([l, t, r, b]: NativeBox): Extent => [r - l + 1, b - t + 1];
 const sameExtent = (a: Extent, b: Extent) => a[0] === b[0] && a[1] === b[1];
 const sameBox = (a: NativeBox, b: NativeBox) => a.every((value, i) => value === b[i]);
@@ -268,9 +269,68 @@ const full = (rows: NativeRows, basin: Basin): boolean => {
   const paint = values(rows, basin.box);
   return paint[0] !== basin.empty && paint.every(value => value === paint[0]);
 };
+const quantity = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+const position = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
+const receiverStates = (rows: NativeRows, layout: SupplyLayout) =>
+  layout.receivers.map(basin => ({ basin, open: open(rows, basin.gate, layout), full: full(rows, basin) }));
+
+export function compareSupplyControls(rows: NativeRows, layout: SupplyLayout, selected: SupplyChoice) {
+  const alternatives: SupplyAlternative[] = [];
+  const option = (control: Pump, reason: string, usable: boolean) => {
+    if (!sameBox(control.bbox, selected.target.bbox)) alternatives.push({
+      id: `Click ${position(control.point)}`, applicability: 'applicable', result: usable ? 'lower_priority' : 'no_plan', reason,
+    });
+  };
+  const outlets = receiverStates(rows, layout);
+  for (const outlet of outlets) {
+    const { basin, open: enabled, full: filled } = outlet;
+    if (enabled === null) continue;
+    const pixels = quantity(count(rows, basin.box, basin.empty), 'empty pixel');
+    if (filled) option(basin.gate, enabled
+      ? 'This receiver is also full with its access open. Closing it would protect the delivered material.'
+      : 'This receiver is full and isolated. Opening it would expose the material already delivered.', enabled);
+    else option(basin.gate, enabled
+      ? `This would close a prepared receiver that still has ${pixels}.`
+      : `This would open another receiver with ${pixels}. It can be prepared before delivering the next supply.`, !enabled);
+  }
+  for (const outlet of layout.lossOutlets ?? []) {
+    const enabled = open(rows, outlet.gate, layout);
+    if (enabled !== null) option(outlet.gate, enabled
+      ? 'Closing this branch would isolate the grate before another transfer.'
+      : 'This branch is already isolated. Opening it risks sending material toward the grate.', enabled);
+  }
+  const ready = outlets.filter(outlet => outlet.open && !outlet.full).length;
+  const unprepared = outlets.filter(outlet => !outlet.open && !outlet.full).length;
+  const exposed = outlets.filter(outlet => outlet.open && outlet.full).length;
+  if (layout.stored) {
+    for (const store of layout.stores) {
+      const stock = count(rows, store.box, store.palette);
+      if (!stock) option(store.gate, 'The store has no visible material left to release.', false);
+      else if (open(rows, store.gate, layout) === false) option(store.gate,
+        `This store contains ${quantity(stock, 'material pixel')}.${!ready ? ' No prepared receiver is open.' : exposed || unprepared
+          ? ' The current step prepares or isolates a receiver before releasing it.' : ''}`, ready > 0);
+    }
+  } else {
+    const inlet = layout.buffered ? layout.inlet?.gate : layout.relay.gate;
+    const inletOpen = inlet && open(rows, inlet, layout);
+    if (inlet && inletOpen != null) option(inlet, inletOpen
+      ? 'This would close the access used to send material from the source.'
+      : 'Opening this inlet would prepare access from the source before a transfer.', !inletOpen);
+    const stock = count(rows, layout.stock.box, layout.stock.palette);
+    const drains = layout.lossOutlets?.some(({ gate }) => open(rows, gate, layout) === true);
+    const reason = !stock ? 'The source has no visible material left.'
+      : drains ? 'The source still has material, but a branch leading to a grate is open.'
+        : inletOpen === false ? 'The source has material, but its transfer access is still closed.'
+          : exposed ? `Access remains open at ${quantity(exposed, 'full receiver')}. The current plan protects those contents before delivery.`
+            : unprepared ? `The plan still needs to open access for ${quantity(unprepared, 'receiver')} before the transfer.`
+              : `${quantity(ready, 'receiver')} can receive material. The source still holds ${quantity(stock, 'pixel')} of material.`;
+    option(layout.pump, reason, !!stock && !drains && inletOpen !== false && !exposed && !unprepared && ready > 0);
+  }
+  return alternatives;
+}
 
 export function chooseSupplyCommand(rows: NativeRows, layout: SupplyLayout): ExplainedSupplyChoice | null {
-  const outlets = layout.receivers.map(basin => ({ basin, open: open(rows, basin.gate, layout), full: full(rows, basin) }));
+  const outlets = receiverStates(rows, layout);
   if (outlets.some(outlet => outlet.open === null)) return null;
   const lossOutlets = layout.lossOutlets?.map(({ gate }) => ({ gate, opened: open(rows, gate, layout) })) ?? [];
   if (lossOutlets.some(outlet => outlet.opened === null)) return null;
@@ -302,7 +362,7 @@ export function chooseSupplyCommand(rows: NativeRows, layout: SupplyLayout): Exp
   } };
   const closed = outlets.find(outlet => !outlet.open && !outlet.full);
   if (closed) return { kind: 'open_receiver', target: closed.basin.gate, explanation: {
-    why: 'This receiver still has room and its access is closed. Opening it prepares another place for the material.',
+    why: `The receiver at ${position(closed.basin.gate.point)} has ${quantity(count(rows, closed.basin.box, closed.basin.empty), 'empty pixel')} and its access is closed. Open it before sending material.`,
     expected: 'The selected access opens while the receiver retains its current contents.',
   } };
   const ready = outlets.filter(outlet => outlet.open && !outlet.full).length;
@@ -388,6 +448,51 @@ export function supplyOutcome(choice: SupplyChoice, layout: SupplyLayout, before
   }
   if (layout.receivers.some(basin => !full(before, basin) && full(after, basin))) return 'receiver_saturation_observed';
   return basins.some(basin => changed(before, after, basin.box)) ? 'observed_stock_delivered_to_a_basin' : null;
+}
+
+export function reviewSupplyReturn(choice: SupplyChoice, layout: SupplyLayout, before: NativeRows, after: NativeRows,
+  frames: readonly NativeRows[], outcome: string) {
+  const countShift = (box: NativeBox, ink: number) => [count(before, box, ink), count(after, box, ink)] as const;
+  const focus = [{ label: 'Clicked control', box: choice.target.bbox }];
+  const pieces: string[] = [];
+  if (choice.kind === 'close_loss' || choice.kind === 'open_receiver' || choice.kind === 'protect_receiver' || choice.kind === 'open_relay') {
+    const close = choice.kind === 'close_loss' || choice.kind === 'protect_receiver';
+    const receiver = layout.receivers.find(basin => sameBox(basin.gate.bbox, choice.target.bbox));
+    if (receiver) focus.push({ label: 'Receiver contents', box: receiver.box });
+    pieces.push(`The access at ${position(choice.target.point)} ${close ? 'closed' : 'opened'} and the measured contents stayed in place.`);
+  } else {
+    const source = choice.kind === 'release_store' ? choice.store : !layout.stored ? layout.stock : undefined;
+    if (source) {
+      focus.push({ label: 'Material source', box: source.box });
+      const [start, end] = countShift(source.box, source.palette);
+      pieces.push(`Material visible at the source went from ${start} to ${end} pixels.`);
+    }
+    if (!layout.stored && layout.buffered) {
+      const [start, end] = countShift(layout.relay.box, layout.relay.empty);
+      focus.push({ label: 'Storage', box: layout.relay.box });
+      if (start !== end) pieces.push(`Storage went from ${start} to ${end} empty pixels.`);
+      else if (outcome === 'upstream_relay_primed_before_storage' && layout.inlet) {
+        focus.push({ label: 'Inlet relay', box: layout.inlet.box });
+        pieces.push('The inlet relay changed. Storage and the receivers kept their earlier contents.');
+      } else pieces.push('Storage height stayed the same and the receivers showed no transfer.');
+    } else if (!layout.stored && changed(before, after, layout.relay.box)) {
+      const [start, end] = countShift(layout.relay.box, layout.relay.empty);
+      focus.push({ label: 'Transfer chamber', box: layout.relay.box });
+      pieces.push(start === end ? `The transfer chamber changed appearance and still has ${quantity(end, 'empty pixel')}.`
+        : `The transfer chamber went from ${start} to ${end} empty pixels.`);
+    }
+    for (const receiver of layout.receivers) {
+      const [start, end] = countShift(receiver.box, receiver.empty);
+      if (end >= start) continue;
+      focus.push({ label: `Receiver at ${position(receiver.gate.point)}`, box: receiver.box });
+      pieces.push(`The receiver linked to ${position(receiver.gate.point)} went from ${start} to ${end} empty pixels.`);
+    }
+  }
+  const bounds = encloseReturnRegions(focus[0]!.box, focus.slice(1).map(part => part.box));
+  const animation = observedCompletionFrame(frames, bounds, frame =>
+    focus.every(part => !changed(frame, after, part.box)));
+  return { reviewEvidence: pieces.join(' '),
+    ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' as const, focus } } : {}) };
 }
 
 export function observeSupplyRelease(layout: SupplyLayout, before: NativeRows, frames: readonly NativeRows[], choice?: SupplyChoice):
