@@ -1,4 +1,5 @@
 import { colorName } from './contact-discoveries.ts';
+import { recordTransition, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -43,6 +44,8 @@ type History = {
   epoch: number; shape?: Shape; directions: Direction[]; roles: Record<number, Role>; selections: Record<number, string>; transfer?: RoleTransfer;
   guarded: string[]; goals: Cell[]; plates: Cell[]; supports: Record<Cell,string>; trigger?: string; gates: Record<Cell,{accent:number;open:boolean}>; switches: Record<Cell,number>;
   reflectedRoster?: string;
+  deferredContact?: { test: string; ink: number; target: Cell; evidence: string };
+  transitions?: TransitionMemory;
   cooperativeCoverage?: Coverage;
   transport?: TransportMemory;
   lastPush?: { ink: number; direction: string; object: Cell };
@@ -224,7 +227,7 @@ function markedSupport(pixels: number[], mask: number[]) {
   return accents.length === 1 ? { floor, accent: accents[0]! } : undefined;
 }
 
-function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
+function spotSelectableRoster(o: NativeObservation, rows: NativeRows): Shape | undefined {
   if (!o.available_action_refs.includes('ACTION6') || o.available_action_refs.length<5) return;
   const proposals = new Map<string, Shape>(), markedProposals = new Map<string, Shape>();
   const backing = backingColor(rows);
@@ -239,11 +242,15 @@ function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
     const anchor = motif(pixels,mask,support?.floor);
     if (!anchor || anchor.marker!==null) continue;
     const phase: Point = [x%pitch,y%pitch], peers: { ink: number; floor: number }[] = [];
+    const unmarked = new Map<number, number>();
     let anchors = 0;
     for(let v=phase[1];v+pitch<=rows.length;v+=pitch) for(let u=phase[0];u+pitch<=rows[0]!.length;u+=pitch) {
       const tile = readTile(rows,u,v,pitch);
       const other = motif(tile,mask);
       const apparentAnchor = other ?? (support ? motif(tile,mask,markedSupport(tile,mask)?.floor) : null);
+      if (other && other.marker === null && other.floor === anchor.floor) {
+        unmarked.set(other.ink, (unmarked.get(other.ink) ?? 0) + 1);
+      }
       if (apparentAnchor?.ink === anchor.ink && apparentAnchor.floor === anchor.floor && apparentAnchor.marker === null) anchors++;
       if (other && other.ink !== anchor.ink && other.marker !== null && markerAxis(other.marker,pitch)) {
         const compatible = support ? tile[other.marker] === support.accent : other.floor === anchor.floor;
@@ -252,7 +259,9 @@ function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
     }
     const peer = peers[0];
     if (anchors!==1 || peers.length!==1 || !peer) continue;
-    const inks = [anchor.ink,peer.ink].sort((a,b)=>a-b);
+    if (unmarked.has(peer.ink)) continue;
+    const inactive = support ? [anchor.ink] : [...unmarked].filter(([, count]) => count === 1).map(([ink]) => ink);
+    const inks = [...inactive,peer.ink].sort((a,b)=>a-b);
     const results = support ? markedProposals : proposals;
     results.set(JSON.stringify([pitch,phase,mask,inks]),{pitch,phase,mask,inks,floor:peer.floor,backing,
       ...(support ? { supportAccent: support.accent } : {}) });
@@ -1026,6 +1035,14 @@ function approachStep(step: Step) {
   return JSON.stringify([step.actor, step.action.action_ref, step.select, step.from, step.to, step.tile]);
 }
 
+function observedTransition(o: NativeObservation, action: NativeCommand) {
+  return JSON.stringify([o.frame_hash, [...o.available_action_refs].sort(), action.action_ref, action.data]);
+}
+
+function preferUnrepeatedOffer(offers: Offer[], h: History, o: NativeObservation) {
+  return reviseSubgoal(offers, h.transitions, offer => observedTransition(o, offer.steps[0]!.action), [o.observation_ref]);
+}
+
 function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefined {
   const {active}=scene;
   const role = h.roles[active.ink];
@@ -1146,7 +1163,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
   const failed = (offer: Offer) => offer.approach && failedHere?.find(attempt => attempt.prefix.length <= offer.steps.length
     && attempt.prefix.every((key, i) => key === approachStep(offer.steps[i]!)))?.interruption;
   const viable = ranked.filter(offer => !failed(offer));
-  const best = viable[0];
+  const best = preferUnrepeatedOffer(viable,h,o).choice;
   const interrupted = h.interruptedApproach;
   if (interrupted?.evidence === o.observation_ref && best?.kind !== 'bring_actor_to_unoccupied_destination') {
     const updated = viable.find(offer => offer.ink === interrupted.ink && offer.approach?.kind === interrupted.approach.kind
@@ -1887,7 +1904,7 @@ function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
         const landing=scene.tiles.get(last);
         if(background(landing,h.shape!)||landing?.gate&&!landing.gate.open||isKnownMedium(landing,h,o)||scene.actors.some(a=>a.cell===last))continue;
         const test=JSON.stringify(['contact',actor.ink,cargo,dir.action,bodyKeys,tileKey(landing)]);
-        if(h.guarded.includes(test))continue;
+        if(h.guarded.includes(test)||actor.ink!==scene.active.ink&&h.guarded.includes(selectionSetupKey(o,test)))continue;
         const proved=h.roles[actor.ink]?.capacity??0;
         const extending=n>1&&n>proved;
         if(extending&&(proved<2||!(landing?.passable||supported(scene,h,last))))continue;
@@ -1898,6 +1915,20 @@ function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
     }
   }
   return pending.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
+}
+
+function measureBeforeContact(scene: Scene, h: History, direct: Offer | undefined, contact: Offer | undefined) {
+  if (direct?.kind !== 'calibrate_actor_action' || h.directions.length >= cardinal.length || !contact?.test
+    || contact.target === undefined || contact.steps[0]?.select !== contact.ink || !scene.tiles.get(contact.target)?.object) return;
+  // The other actor keeps its approach unless this probe can enter it or move one of its controls.
+  const nearby = cardinal.map(axis => next(scene.active.cell, axis)).filter(cell => {
+    const tile = scene.tiles.get(cell);
+    return tile && !(tile.uniform && tile.pixels[0] === h.shape?.backing);
+  });
+  if (nearby.some(cell => !scene.tiles.get(cell)?.passable || scene.tiles.get(cell)?.object || scene.plates.includes(cell))
+    || scene.plates.includes(scene.active.cell) || nearby.includes(contact.target)
+    || contact.steps.slice(1).some(step => nearby.includes(step.from) || step.to !== undefined && nearby.includes(step.to))) return;
+  return direct;
 }
 
 function hasComplementaryTransport(scene: Scene,h: History) {
@@ -3155,6 +3186,11 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     const selection = h.selections[step.actor];
     const verifyMovement = selection && !h.roles[step.actor]?.moved;
     const input = observedCommandLabel(step.action.action_ref) ?? 'This command';
+    const contact = h.deferredContact;
+    if (contact) return { mode: 'measurement',
+      why: `The other piece can still approach the object at ${boardSquare(contact.target)}. Test ${input} with the selected piece while its possible moves leave that approach clear.`,
+      expected: 'Measure the displacement, then check that the other piece, object and approach are still visible.',
+      evidence: [contact.evidence] };
     if (offer.preserveDestination) return { mode: 'measurement',
       why: `The selected piece has reached the closest reachable square to the remaining destination. Test ${input} from here before moving the piece already on ${boardSquare(offer.preserveDestination)}.`,
       expected: 'Check whether the selected piece, a visible object or the passage changes, and whether the other destination stays occupied.' };
@@ -3670,7 +3706,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(h.trigger&&!h.available.includes(h.trigger))delete h.trigger;
       if(!h.trigger&&h.shape&&h.transfer?.trigger&&compatibleRoles(o,h.transfer)
         && h.available.includes(h.transfer.trigger))h.trigger=h.transfer.trigger;
-      let shape=h.shape??spotPair(o,rows)??rebindKnownActors(o,rows,h.transfer);
+      let shape=h.shape??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows);
       if (!shape) return null;
       if(shape.inks.length===1&&h.transfer?.goalColor!==undefined){
         const ink=o.palette?o.palette.indexOf(h.transfer.goalColor):Number(h.transfer.goalColor);
@@ -3759,15 +3795,28 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const mobility = !planned && !directed ? verifyMovementAfterPreservedSelection(scene, h, o, direct) : undefined;
       const access = !planned && !directed ? testControlAfterPreservedFrontier(scene, h, o) : undefined;
       const exchange = !planned ? testExchangeFromIsolatedRegion(scene,h,o,remaining) : undefined;
-      const offer=[continued,planned,exchange,resumeCalibration,directed,mobility,access,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>{
+      const pending = h.deferredContact;
+      const retained = pending && frontier.find(candidate => candidate.test === pending.test
+        && candidate.ink === pending.ink && candidate.target === pending.target);
+      if (pending && !retained) delete h.deferredContact;
+      const contact = retained ?? interaction;
+      const calibration = !planned && !continued && measureBeforeContact(scene, h, direct, contact);
+      const choices=[continued,planned,exchange,resumeCalibration,calibration,retained,directed,mobility,access,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].filter((candidate): candidate is Offer=>{
         if(!candidate)return false;
         const choice=materialChoice(o,candidate.steps[0]!.action);
         return !h.rejectedLossChoices?.includes(choice)&&!h.rejectedGameOverChoices?.includes(choice);
       });
+      const revision = preferUnrepeatedOffer(choices,h,o);
+      const offer = revision.choice;
       if(!offer || remaining<1) return null;
+      if (offer === calibration && contact?.test && contact.target !== undefined && !h.deferredContact) {
+        h.deferredContact = { test: contact.test, ink: contact.ink, target: contact.target, evidence: o.observation_ref };
+      }
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const preserved = offer.preserveDestination || offer.kind === 'test_matching_control_for_remaining_access' ? h.retainedDestinationTest : undefined;
       const evidence=[...new Set([o.observation_ref,...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
+        ...(revision.evidence ?? []),
+        ...(h.deferredContact && (offer === calibration || offer === retained) ? [h.deferredContact.evidence] : []),
         ...(offer.kind===reserveSpanApproach&&h.regionalExchangeTest?[h.regionalExchangeTest]:[]),
         ...(h.spanApproach?.evidence?[h.spanApproach.evidence]:[]),
         ...(preserved ? [preserved.evidence] : []), ...(preserved?.motion ? [preserved.motion] : []), ...(preserved?.boundary ? [preserved.boundary] : []),
@@ -3935,6 +3984,11 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
     record(b,a,action,first,second,p,index,frames) {
+      if (b.level_epoch === a.level_epoch) {
+        recordTransition(h.transitions ??= {}, observedTransition(b,action), {
+          observation: JSON.stringify([a.frame_hash,[...a.available_action_refs].sort()]), reference: a.observation_ref
+        });
+      }
       if (a.state === 'GAME_OVER' && b.state !== a.state) {
         h.gameOverChoice=materialChoice(b,action);
         const landing = reportLostLanding(b, first, second, frames ?? [], h, p.steps[index]!);
@@ -4064,16 +4118,15 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           if (p.offer.selectionTargets && h.roles[actor.ink]?.moved && !h.roles[observed.ink]?.moved) {
             h.interruptedCalibration = { observation: a.observation_ref, actor: actor.ink };
           }
-          const following = p.offer.steps[1];
-          const retain = p.offer.kind === 'test_observed_object_interaction' && (h.shape.supportAccent !== undefined || h.reflectedRoster);
-          if ((p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region')
-            && following?.actor === observed.ink
-            && actorStepIsBound(after,h,a,following)) {
-            h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: p.offer.steps.slice(1) } };
-          } else if (retain && p.offer.test
+          const rest = p.offer.steps.slice(index + 1), following = rest[0];
+          const contactTrial = p.offer.test && p.offer.target !== undefined;
+          if ((contactTrial || p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region')
             && following?.actor === observed.ink && following.select === undefined) {
-            if (!actorStepIsBound(after,h,a,following)) h.guarded.push(selectionSetupKey(b,p.offer.test));
-            h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: [following], continuesSelection: true } };
+            if (actorStepIsBound(after,h,a,following)) {
+              h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: rest, continuesSelection: true } };
+            } else if (p.offer.test) {
+              h.guarded.push(selectionSetupKey(b,p.offer.test));
+            }
           }
         }else h.guarded.push(JSON.stringify([actor.ink,actor.cell,'ACTION6',step.select]));
       }else if(p.offer.kind==='calibrate_actor_action'){
@@ -4087,7 +4140,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         if(p.offer.test)h.guarded.push(p.offer.test);
       }
       const retained = h.retainedDestinationTest;
-      if (step.select === undefined && p.offer.kind === 'test_matching_control_for_remaining_access'
+      if (step.select === undefined && (p.offer.continuesSelection || p.offer.kind === 'test_matching_control_for_remaining_access')
         && observed.ink === step.actor && observed.cell === step.to
         && before.actors.every(peer=>peer.ink===step.actor||after.actors.some(part=>part.ink===peer.ink&&part.cell===peer.cell))) {
         const rest = p.offer.steps.slice(index + 1), following = rest[0];

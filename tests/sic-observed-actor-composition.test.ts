@@ -268,6 +268,42 @@ test('equally plausible matches do not establish a unique second actor', async (
   assert.equal(await family.propose(observation,packet.frame_rows,[],20),null);
 });
 
+for (const fixture of [{ pitch: 3, inks: [9,10,14], motors: directions }, { pitch: 5, inks: [14,11,9], motors: permuted }]) {
+  test(`finishes independent motion measurements before returning to a reachable contact at pitch ${fixture.pitch}`, async () => {
+    const game = habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation', { hideGoals: true, loadPositions: [[2,8]] });
+    const family = createObservedActorComposition();
+    const measurements = new Set<string>();
+    let retained: string | undefined;
+    let contactApplied = false;
+    for (let count = 0; count < 18 && !contactApplied; count++) {
+      const prior = await game.observed();
+      const plan = await family.propose(prior.observation, prior.packet.frame_rows, [], 30 - count);
+      assert.ok(plan);
+      const pending = family.state().deferredContact;
+      if (pending) retained ??= pending.test;
+      if (plan.sicLocalDecision.strategy === 'calibrate_actor_action') measurements.add(plan.actions[0]!.action_ref);
+      for (const [index, action] of plan.actions.entries()) {
+        const before = await game.observed();
+        const bound = await family.before(plan, index, before.packet, before.observation);
+        if (!bound.admitted) break;
+        game.perform(action);
+        const after = await game.observed();
+        const result = await family.after(plan, index, before.observation, after.observation, before.packet.frame_rows, after.packet.frame_rows);
+        await family.record(before.observation, after.observation, action, before.packet.frame_rows, after.packet.frame_rows, plan, index, []);
+        if (retained && family.state().guarded.includes(retained)) {
+          assert.deepEqual(measurements, new Set(fixture.motors.map(([command]) => command)));
+          assert.notEqual(action.action_ref, 'ACTION6');
+          contactApplied = true;
+          break;
+        }
+        if (result.seal_prefix) break;
+      }
+    }
+    assert.ok(retained);
+    assert.ok(contactApplied);
+  });
+}
+
 test('rebinds verified roles after the same motifs change positions on the next level', async () => {
   const prior=await study(habitat(3,[9,10],directions,'activation'),10);
   const next=habitat(3,[9,10],directions,'activation',{level:2,offset:[1,-1]});
