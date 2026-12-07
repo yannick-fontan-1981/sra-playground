@@ -199,7 +199,11 @@ type Reusable = { food: number; starter: number; activated: number; grower: numb
 type Encounter = { color: number; shape: string; latch: number[]; ref: string; attempted?: true };
 type Calibration = { layout: CompartmentLayout; threshold: number; feeding?: Pick<Reusable, 'food' | 'starter' | 'activated'> & { ref: string };
   encounter?: Encounter };
-type Choice = { gate: Gate; phase: 'feed' | 'grow' | 'connect' | 'encounter'; focus: Inhabitant[]; threshold: Inhabitant };
+export type CompartmentFeedingOption = { gate: Gate; participants: number; resources: number; links: number; score: number };
+type Choice = {
+  gate: Gate; phase: 'feed' | 'grow' | 'connect' | 'encounter'; focus: Inhabitant[]; threshold: Inhabitant;
+  feeding?: readonly CompartmentFeedingOption[];
+};
 type TurnMeter = { row: number; first: number; step: number; pending: number; spent: number; ref: string };
 type Local = { epoch: number; layout: CompartmentLayout; evidence: string[]; stopped?: boolean; clockGate?: Gate; stagedGrowth?: boolean };
 type Proposal = NativeProposal & { local: Local; choice: Choice | TimedCompartmentChoice; needId: string; food: number; grower: number;
@@ -330,15 +334,102 @@ export function selectCompartmentInteraction(layout: CompartmentLayout, rows: Na
   }).sort((a, b) => b.score - a.score);
   const next = choices[0];
   return next && next.score > (choices[1]?.score ?? 0)
-    ? { gate: next.gate, phase: 'feed', focus: [...next.pair.actors, ...next.pair.food], threshold } : null;
+    ? { gate: next.gate, phase: 'feed', focus: [...next.pair.actors, ...next.pair.food], threshold,
+      feeding: choices.map(({ gate, pair, score }) => ({ gate, participants: pair.actors.length, resources: pair.food.length, links: 1, score })) } : null;
 }
 
-export function explainCompartmentExperiment(choice: Choice | TimedCompartmentChoice, purpose: string, turns: number | null = null) {
+type CompartmentChoice = Choice | TimedCompartmentChoice;
+const gateLocation = ({ point: [x, y] }: Gate) => `column ${x + 1}, row ${y + 1}`;
+const quantity = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
+const feedingCounts = (option: CompartmentFeedingOption) =>
+  `${quantity(option.participants, 'participant')}, ${quantity(option.resources, 'resource')}, and ${quantity(option.links, 'passage')} on the route`;
+
+function plannedCompartmentChoice(choice: CompartmentChoice, layout: CompartmentLayout, rows: NativeRows) {
+  const open = openGates(layout, rows), opens = !open.includes(choice.gate);
+  const from = choice.focus[0], reference = choice.threshold;
+  const route = 'route' in choice ? choice.route : [];
+  const pending = route.filter(gate => !open.includes(gate));
+  const connected = (a: number, b: number, gates: Gate[]) => gateRegion(a, gates).has(b);
+  const referenceRegion = gateRegion(reference.room, open);
+  const toggled = (gate: Gate) => open.includes(gate) ? open.filter(other => other !== gate) : [...open, gate];
+  const meetsReference = (gates: Gate[]) => !!from && connected(from.room, reference.room, gates);
+  const reachesGroup = (gates: Gate[]) => !!from && choice.focus.slice(1).some(sprite =>
+    !connected(from.room, sprite.room, open) && connected(from.room, sprite.room, gates));
+  const expectedToggle = `Check whether the passage at ${gateLocation(choice.gate)} ${opens ? 'opens' : 'closes'}`;
+  const growthCheck = from ? ` and whether the tracked piece grows beyond ${from.area} pixels.` : '.';
+  const comparedAreas = from ? `The tracked piece covers ${from.area} pixels and the reference piece covers ${reference.area}.` : '';
+  const feeding = choice.feeding ?? [];
+  const selectedFeed = feeding[0];
+  let why: string | undefined, expected: string | undefined;
+  if (selectedFeed) {
+    why = `The route via ${gateLocation(choice.gate)} gives the best feeding score with ${feedingCounts(selectedFeed)}. The score multiplies the first two counts and divides by the number of passages.`;
+  } else if (choice.phase === 'join_candidates') {
+    why = `${comparedAreas} The passage at ${gateLocation(choice.gate)} starts a route from the growing piece to the other small pieces while keeping the reference isolated.`;
+    expected = `${expectedToggle} and whether the opening makes another group reachable.`;
+  } else if (choice.phase === 'prepare_route') {
+    const boundary = pending.find(gate => gate.rooms.some(room => referenceRegion.has(room)));
+    const isolation = boundary && boundary !== choice.gate && !meetsReference(toggled(choice.gate))
+      ? ` The passage to the reference at ${gateLocation(boundary)} stays closed.` : '';
+    why = `${comparedAreas} ${route.includes(choice.gate) ? 'Open a passage along the route to the larger resources.' : 'Use a remote passage to give the group another turn.'}${isolation} The route has ${quantity(pending.length, 'closed passage')} left.`;
+    expected = expectedToggle + growthCheck;
+  } else if (choice.phase === 'stage_growth') {
+    why = `${comparedAreas} The next passage on the approach reaches ${quantity(choice.focus.length - 1, 'smaller piece')} while keeping the reference isolated.`;
+    expected = expectedToggle + growthCheck;
+  } else if (choice.phase === 'advance_growth') {
+    why = `${comparedAreas} Toggling the passage at ${gateLocation(choice.gate)} spends one turn and preserves the links already opened along the planned approach.`;
+    expected = expectedToggle + growthCheck;
+  } else if (choice.phase === 'advance_encounter') {
+    why = `${comparedAreas} The pieces are already connected. ${choice.reusesClock ? 'Reuse the last passage that advanced a turn' : 'Use a passage outside their current route'} to spend another turn without separating them.`;
+    expected = `${expectedToggle} and whether the pieces remain connected as the board spends one turn.`;
+  }
+  const alternatives = layout.gates.filter(gate => gate !== choice.gate).map(gate => {
+    const alternativeGraph = toggled(gate), connectsReference = meetsReference(alternativeGraph);
+    const otherFeed = feeding.find(option => option.gate === gate);
+    let reason: string, suitable = false;
+    if (selectedFeed && otherFeed) {
+      suitable = true;
+      reason = `The best feeding route that starts here has ${feedingCounts(otherFeed)}. It ${otherFeed.score === selectedFeed.score
+        ? 'ties the chosen score and comes later in the search order' : 'scores lower under the same comparison'}.`;
+    } else if (choice.phase === 'advance_encounter') {
+      suitable = connectsReference;
+      reason = suitable ? 'This toggle would keep the two pieces connected. The chosen passage follows the current route and turn policy.'
+        : 'Closing this passage would separate the two pieces before their encounter.';
+    } else if (choice.phase === 'connect' || choice.phase === 'open_encounter' || choice.phase === 'encounter') {
+      reason = connectsReference ? 'This toggle also joins the two pieces. The current plan selected the recorded passage for the encounter.'
+        : 'This toggle leaves the two pieces in separate compartments.';
+      suitable = connectsReference;
+    } else if (connectsReference && !meetsReference(open)) {
+      reason = 'This toggle would connect the reference before the current preparation is complete.';
+    } else if (choice.phase === 'grow' && gate.rooms.some(room => referenceRegion.has(room))) {
+      reason = 'This toggle affects the rooms connected to the reference. This turn is reserved for growth elsewhere.';
+    } else if (route.includes(gate) && !open.includes(gate)) {
+      suitable = true;
+      reason = choice.phase === 'stage_growth'
+        ? 'This passage comes later on the approach. The selected step opens access to the group on the way there.'
+        : 'This passage belongs to the planned route. The current step prepares a different part of that route first.';
+    } else if (reachesGroup(alternativeGraph)) {
+      suitable = true;
+      reason = 'This toggle would bring a tracked piece into reach. The current plan has a different next passage.';
+    } else if (choice.phase === 'grow' || choice.phase === 'advance_growth' || choice.phase === 'prepare_route' && !route.includes(choice.gate)) {
+      const touchesGroup = !!from && gate.rooms.some(room => connected(from.room, room, open));
+      suitable = !touchesGroup || choice.phase !== 'grow';
+      reason = touchesGroup ? 'This passage touches the growth group. Toggling it changes the space they can use.'
+        : 'This toggle is remote from the growth group. The current plan uses the selected passage to spend the next turn.';
+    } else {
+      reason = selectedFeed ? 'The feeding search found no ranked route that starts with this toggle.'
+        : 'This toggle does not connect any of the additional pieces targeted by the current step.';
+    }
+    return { id: `Click ${gateLocation(gate)}`, applicability: 'applicable', result: suitable ? 'lower_priority' : 'no_plan', reason };
+  });
+  return { why, expected, alternatives };
+}
+
+export function explainCompartmentExperiment(choice: CompartmentChoice, purpose: string, turns: number | null = null,
+  current?: { layout: CompartmentLayout; rows: NativeRows }) {
   const meeting = ['encounter', 'connect', 'open_encounter', 'advance_encounter'].includes(choice.phase);
   const size = choice.focus[0]?.area;
   const reserve = turns === null ? '' : ` The reserve shows ${turns} ${turns === 1 ? 'turn' : 'turns'} left.`;
-  const [x, y] = choice.gate.point;
-  const at = `column ${x + 1}, row ${y + 1}`;
+  const at = gateLocation(choice.gate);
   const why = meeting && size !== undefined ? `The pieces measure ${size} and ${choice.threshold.area} pixels. ${purpose}`
     : choice.phase === 'grow' && size !== undefined
       ? `The largest piece in this group covers ${size} pixels and the isolated reference covers ${choice.threshold.area}. The control at ${at} gives the group another turn while the reference stays isolated.`
@@ -346,7 +437,9 @@ export function explainCompartmentExperiment(choice: Choice | TimedCompartmentCh
   const expected = meeting ? `Check whether the passage at ${at} opens and whether the grown piece reaches the isolated one.`
     : choice.phase === 'feed' || choice.phase === 'feed_route' ? `Check whether the passage at ${at} opens and the small pieces use any of the reachable resources.`
       : 'Compare the size of the growing piece and whether the planned passage stays available.';
-  return { why: `${why}${reserve}`, expected };
+  const detail = current && plannedCompartmentChoice(choice, current.layout, current.rows);
+  return { why: `${detail?.why ?? why}${reserve}`, expected: detail?.expected ?? expected,
+    ...(detail?.alternatives.length ? { alternatives: detail.alternatives } : {}) };
 }
 
 function clickInterface(observation: NativeObservation): boolean {
@@ -378,6 +471,41 @@ export function assessCompartmentInteraction(proposal: Pick<Proposal, 'local' | 
       ? 'growth_observed_after_remote_gate_opening' : null;
   }
   return null;
+}
+
+function timedPassageReturn(proposal: Proposal, first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
+  const { choice, timing, local: { layout } } = proposal;
+  if (!timing || !('expectedOpen' in choice)) return { events: [] };
+  const { gate, expectedOpen, phase } = choice, { meter, turns } = timing;
+  const [x, y] = gate.point, [dx, dy] = gate.axis;
+  const spent = meter.first + (turns - 1) * meter.step;
+  const passage: NativeBox = [x - 2 * dy, y - 2 * dx, x + 2 * dy, y + 2 * dx];
+  const reserve: NativeBox = [spent, meter.row, spent, meter.row];
+  const animation = observedCompletionFrame(frames, encloseReturnRegions(passage, [reserve]), frame =>
+    openGates(layout, frame).includes(gate) === expectedOpen && readMeter(frame, meter) === turns - 1);
+  let extra = '';
+  if (phase === 'stage_growth' || phase === 'advance_growth' || phase === 'prepare_route') {
+    const size = choice.focus[0]?.area ?? 0;
+    const largest = Math.max(0, ...readInhabitants(layout, second).filter(sprite => sprite.color === proposal.grower).map(sprite => sprite.area));
+    extra = largest > size ? ` The largest piece in the tracked growth state now covers ${largest} pixels, up from ${size}.`
+      : ' Growth is still unconfirmed.';
+  } else if (phase === 'join_candidates' && choice.focus[0]) {
+    const from = choice.focus[0].room;
+    const prior = gateRegion(from, openGates(layout, first)), current = gateRegion(from, openGates(layout, second));
+    const rooms = new Set(choice.focus.slice(1).map(sprite => sprite.room).filter(room => !prior.has(room) && current.has(room)));
+    if (rooms.size) extra = ` The measured passages now reach ${quantity(rooms.size, 'additional compartment')} where a targeted piece was seen before the click.`;
+  } else if (phase === 'feed_route') {
+    const count = (rows: NativeRows) => readInhabitants(layout, rows).filter(sprite => sprite.color === proposal.food).length;
+    const prior = count(first), current = count(second);
+    extra = prior === current ? ` The visible resource count stayed at ${prior}. Feeding remains unconfirmed.`
+      : ` The visible resource count changed from ${prior} to ${current}.`;
+  }
+  return { events: [],
+    reviewEvidence: `The passage at ${gateLocation(gate)} ${expectedOpen ? 'opened' : 'closed'}. The reserve went from ${turns} to ${turns - 1} turns.${extra}`,
+    ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' as const, focus: [
+      { label: expectedOpen ? 'Opened passage' : 'Closed passage', box: passage },
+      { label: 'Turn spent', box: reserve },
+    ] } } : {}) };
 }
 
 function observeCompartmentGate(calibration: Calibration, gate: Gate, before: NativeObservation, after: NativeObservation,
@@ -594,7 +722,7 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
         grower: reusable?.grower ?? acquiring!.encounter!.color, actions: [action],
         ...((timed || encounter) && meter && turns !== null ? { timing: { meter, turns } } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: target, expected_after: null,
-          resolutionExplanation: { ...explainCompartmentExperiment(choice, reason, turns), evidence } }],
+          resolutionExplanation: { ...explainCompartmentExperiment(choice, reason, turns, { layout, rows }), evidence } }],
         sicSituationCard: { strategy, need: encounter ? 'Test an encounter made reachable by an observed opening' : 'Grow a sprite before opening access to the isolated reference', situation: reason,
           evidence, agenda: [], mode, triggerCard: chooseLanding, target: [x, y, x, y], focus: choice.focus.map(sprite => sprite.box),
           threshold: choice.threshold.box, ...(timed ? { turnsLeft: turns, gateOpens: timed.expectedOpen,
@@ -638,20 +766,12 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
         local = { ...proposal.local, evidence: [...proposal.local.evidence, after.observation_ref].slice(-4),
           stopped: !confirmed, stagedGrowth: !!confirmed && stagedGrowth,
           ...(phase === 'advance_encounter' ? { clockGate: proposal.choice.gate } : {}) };
-        if (confirmed && stagedGrowth) {
-          const area = proposal.choice.focus[0]?.area ?? 0;
-          const grown = readInhabitants(proposal.local.layout, second).some(sprite => sprite.color === proposal.grower && sprite.area > area);
-          return { events: [], reviewEvidence: grown ? 'The return shows a larger sprite in the observed growth state'
-            : 'The passage changed and the turn was spent. Growth remains unconfirmed.' };
-        }
+        if (confirmed === 'door_changed_and_turn_spent') return timedPassageReturn(proposal, first, second, frames ?? []);
         if (confirmed === 'gate_opened_and_observed_resource_consumed') return {
           events: [], reviewEvidence: 'The passage opened and the accessible resource count went down.',
         };
         if (confirmed === 'growth_observed_after_remote_gate_opening') return {
           events: [], reviewEvidence: 'The passage opened and the growing piece increased in size.',
-        };
-        if (confirmed === 'door_changed_and_turn_spent') return {
-          events: [], reviewEvidence: 'The passage changed as predicted and the board recorded one turn spent.',
         };
       }
       return completion ?? { events: [] };

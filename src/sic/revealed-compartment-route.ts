@@ -214,13 +214,19 @@ export function nextRoomStep(route: RoomRoute, from: NativePoint): RoomStep | nu
 
 type ResourcePath = { at: NativePoint; first: ContactStep | null; distance: number };
 const edge = (a: NativePoint, b: NativePoint) => key(a) + '>' + key(b);
-function walkablePaths(start: NativePoint, route: RoomRoute, resources: RoomResources, considerDark = false): ResourcePath[] {
-  const { rooms, dark, grid } = route, { opened, refills, reserve } = resources;
+function roomWalkDomain(route: RoomRoute, resources: RoomResources, considerDark: boolean) {
+  const { rooms, dark } = route, { opened, refills } = resources;
   const floor = new Set([...rooms.flatMap(room => room.floor), ...refills, ...opened, ...(dark?.reached ?? [])].map(key));
   const refused = new Set(dark?.refused ?? []);
   const questioned = new Set([...refused].map(attempt => attempt.slice(attempt.indexOf('>') + 1)));
   const explore = !!dark && considerDark && opened.length > 0;
   const hidden = new Set(explore ? dark.candidates.filter(point => !rooms.some(room => inBox(point, room.box))).map(key) : []);
+  return { floor, refused, questioned, explore, hidden };
+}
+
+function walkablePaths(start: NativePoint, route: RoomRoute, resources: RoomResources, considerDark = false): ResourcePath[] {
+  const { grid } = route, { reserve } = resources;
+  const { floor, refused, questioned, explore, hidden } = roomWalkDomain(route, resources, considerDark);
   const paths: ResourcePath[] = [{ at: start, first: null, distance: 0 }], seen = new Set([key(start)]);
   for (const path of paths) {
     if (considerDark && path.distance + 1 >= reserve) continue;
@@ -236,6 +242,39 @@ function walkablePaths(start: NativePoint, route: RoomRoute, resources: RoomReso
     }
   }
   return paths;
+}
+
+export function roomDirectionConsequences(route: RoomRoute, from: NativePoint, selected: RoomStep) {
+  const { resources, dark, rooms, passage, phase, grid } = route;
+  const memory = resources ? roomWalkDomain(route, resources, !!dark) : null;
+  const floor = memory?.floor ?? new Set(rooms.flatMap(room => room.floor).map(key));
+  if (!resources && phase === 'traverse' && passage) floor.add(key(passage));
+  const controls = resources ? resources.controls.map(control => control.point) : rooms.flatMap(room => room.controls);
+  const movesIntoTarget = phase === 'traverse' && !resources || selected.intent === 'exit' || selected.intent === 'refill';
+  return contactDirections.filter(direction => direction[0] !== selected.direction[0]).map(direction => {
+    const at = shiftTile(from, direction, grid.side), site = key(at);
+    if (memory?.refused.has(edge(from, at))) return { input: direction[0], possible: false,
+      reason: 'An earlier test from this tile was refused. The route excludes this move.' };
+    if (controls.some(point => same(point, at)) && !same(at, selected.target)) return { input: direction[0], possible: true,
+      reason: 'This direction touches a different control from the one needed in the current step.' };
+    if (!floor.has(site)) {
+      if (memory?.hidden.has(site) && !memory.questioned.has(site)) return { input: direction[0], possible: true,
+        reason: 'The tile is still dark. It could be probed, but the recorded maps give no confirmed route through it.' };
+      return { input: direction[0], possible: false, reason: 'The recorded rooms and passages give no usable floor for this step.' };
+    }
+    if (!resources) return { input: direction[0], possible: true,
+      reason: 'This floor is already mapped. The current step starts the selected route toward its next control or exit.' };
+    const paths = walkablePaths(at, route, resources);
+    const path = movesIntoTarget ? paths.find(path => same(path.at, selected.target))
+      : paths.find(path => distance(path.at, selected.target) === grid.side);
+    if (!path) return { input: direction[0], possible: false,
+      reason: 'The step is on mapped floor, but there is no confirmed route from there to the current target.' };
+    const commands = 1 + path.distance + (movesIntoTarget ? 0 : 1);
+    const enough = movesIntoTarget ? commands <= resources.reserve : commands < resources.reserve;
+    return { input: direction[0], possible: enough,
+      reason: `This route to the current target takes ${commands} ${commands === 1 ? 'command' : 'commands'} with ${resources.reserve} moves available.`
+        + (enough ? '' : commands === resources.reserve ? ' The control would spend the last move.' : ' The current reserve would run out before reaching the target.') };
+  });
 }
 
 type ResourceOffer = { path: ResourcePath; step: RoomStep; cost: number };

@@ -1,6 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
@@ -29,9 +30,11 @@ type Pressure = { readonly body: MobileGlyph; readonly travel: number; readonly 
 type Memory = { readonly epoch: number; readonly scene: Scene; readonly recipes: readonly Recipe[];
   readonly motion: readonly Motion[]; readonly tried: readonly string[]; readonly count: number; readonly radius?: Radius;
   readonly pressure?: Pressure; readonly mobiles?: readonly Pressure[]; readonly parallelContact?: readonly string[] };
+type MaterialAlternative = { readonly id: string; readonly applicability: 'applicable'; readonly result: 'no_plan' | 'lower_priority'; readonly reason: string };
+type MaterialSelection = { readonly reason: string; readonly alternatives?: readonly MaterialAlternative[] };
 type Choice = { readonly intent: 'merge' | 'approach' | 'deliver' | 'divert'; readonly member: Piece; readonly partner: Piece | null;
   readonly point: NativePoint; readonly expected: Recipe | null; readonly delivery?: { demand: Piece; receptor: NativeBox };
-  readonly projected?: readonly Piece[]; readonly reserved?: readonly Piece[] };
+  readonly projected?: readonly Piece[]; readonly reserved?: readonly Piece[]; readonly selection?: MaterialSelection };
 type Proposal = NativeProposal & { readonly memory: Memory; readonly stock: readonly Piece[]; readonly choice: Choice;
   readonly attempt: string; readonly needId: string };
 type ContactProposal = NativeProposal & { readonly contact: ContactDemand; readonly contactChoice: ContactChoice; readonly needId: string };
@@ -56,21 +59,30 @@ function describeSquare(ink: number, side: number, palette: readonly string[]) {
   return `${colorName(ink, palette)} ${side} × ${side} square`;
 }
 
+const materialLocation = ([x, y]: NativePoint) => `column ${Math.round(x) + 1}, row ${Math.round(y) + 1}`;
+const pixelGap = (value: number) => `${Number(value.toFixed(1))} pixels`;
+const pairLabel = (a: Piece, b: Piece) => `Pair at ${materialLocation(a.point)} and ${materialLocation(b.point)}`;
+const compareMaterial = (id: string, reason: string, usable = true): MaterialAlternative =>
+  ({ id, applicability: 'applicable', result: usable ? 'lower_priority' : 'no_plan', reason });
+
 function explainMaterialClick(choice: Choice, memory: Memory, palette: readonly string[]) {
+  const why = choice.selection?.reason ? ` ${choice.selection.reason}` : '';
+  const alternatives = choice.selection?.alternatives?.length ? { alternatives: choice.selection.alternatives } : {};
   const member = describeSquare(choice.member.color, choice.member.side, palette);
   const demand = choice.delivery?.demand ?? memory.scene.demand;
-  if (choice.intent === 'divert') return { why: `A moving piece is approaching material needed for the ${describeSquare(demand.color, demand.side, palette)}. Click away from the material to draw the moving piece aside.`,
-    expected: 'The moving piece should leave more room while the material stays in place.' };
+  if (choice.intent === 'divert') return { why: `A moving piece is approaching material needed for the ${describeSquare(demand.color, demand.side, palette)}. Click away from the material to draw the moving piece aside.${why}`,
+    expected: 'The moving piece should leave more room while the material stays in place.', ...alternatives };
   if (choice.intent === 'merge') {
     const output = choice.expected && describeSquare(choice.expected.output, choice.expected.outputSide, palette);
-    return { why: output ? `An earlier merge of two ${member}s produced a ${output}. Use that effect again to make the requested material.`
-      : `Two ${member}s are close enough to test a merge. A larger square may help meet the displayed request.`,
-    expected: output ? `Look for one ${output} in place of the two inputs.` : 'Check whether the two inputs become one larger square.' };
+    const effect = output ? `An earlier merge of two ${member}s produced a ${output}. Use that effect again to make the requested material.`
+      : `Two ${member}s are close enough to test a merge. A larger square may help meet the displayed request.`;
+    return { why: effect + why,
+      expected: output ? `Look for one ${output} in place of the two inputs.` : 'Check whether the two inputs become one larger square.', ...alternatives };
   }
-  if (choice.intent === 'deliver') return { why: `The ${member} matches the request. This click is aimed to draw it toward the receiver.`,
-    expected: 'The requested square should move closer to the receiver. Check whether its arrival advances the level.' };
-  return { why: `The next merge needs two ${member}s within reach of the same click. Approach the matching partner first.`,
-    expected: 'The two matching squares should be closer after the click.' };
+  if (choice.intent === 'deliver') return { why: `The ${member} matches the request. This click is aimed to draw it toward the receiver.${why}`,
+    expected: 'The requested square should move closer to the receiver. Check whether its arrival advances the level.', ...alternatives };
+  return { why: `The next merge needs two ${member}s within reach of the same click. Approach the matching partner first.${why}`,
+    expected: 'The two matching squares should be closer after the click.', ...alternatives };
 }
 
 function checkDelivery(rows: NativeRows, receivers: readonly NativeBox[], wanted: readonly Pick<Piece, 'color' | 'side'>[],
@@ -238,7 +250,10 @@ function protectChoice(stock: readonly Piece[], memory: Memory, planned: Choice 
       bestPoint = point;
     }
   }
-  if (bestPoint) return { intent: 'divert', member: hazard, partner: null, point: bestPoint, expected: null, projected: stock };
+  if (bestPoint) return { intent: 'divert', member: hazard, partner: null, point: bestPoint, expected: null, projected: stock,
+    selection: { reason: `The projected diversion raises the clearance around the material from ${pixelGap(current)} to ${pixelGap(bestClearance)}.`,
+      alternatives: [compareMaterial(`Continue at ${materialLocation(planned.point)}`,
+        `The closer of the current and planned material positions is ${pixelGap(Math.min(safe, current))} from the moving piece. Its modeled approach needs a margin of ${pixelGap(2 * pressure.travel + margin)}.`)] } };
   return safe > pressure.travel + margin ? planned : null;
 }
 
@@ -375,7 +390,14 @@ function protectMultiple(stock: readonly Piece[], memory: Memory, planned: Choic
     }
   }
   return bestPoint ? { intent: 'divert', member: required[0] ?? planned.member, partner: null, point: bestPoint,
-    expected: null, projected: stock, reserved: required } : plannedGap > 0 ? planned : null;
+    expected: null, projected: stock, reserved: required,
+    selection: { reason: Number.isFinite(bestGap)
+      ? `This click projects ${pixelGap(bestGap)} of clearance between the moving pieces and the material needed for the requests.`
+      : 'The current stock has several ways to supply the requests. This diversion keeps that stock in place.',
+      alternatives: [compareMaterial(`Continue at ${materialLocation(planned.point)}`, plannedGap < 0
+        ? `The projected path comes within its collision margin around needed material by ${pixelGap(-plannedGap)}.`
+        : `This click projects only ${pixelGap(plannedGap)} of clearance around the material needed to complete the requests.`)] } }
+    : plannedGap > 0 ? planned : null;
 }
 
 function multiplePressureReturn(proposal: Proposal, after: NativeObservation) {
@@ -450,39 +472,67 @@ function nextSplitChoice(stock: readonly Piece[], memory: Memory): Choice | null
     used.add(best.member);
     occupied.add(best.receptor);
     reserved.push(best.member);
-    return [best];
+    return [{ ...best, alternatives: options.slice(1, 8) }];
   });
-  for (const { member, demand, receptor, gap } of placements) {
+  for (const { member, demand, receptor, gap, alternatives } of placements) {
     if (gap <= 1) continue;
     const goal = center(receptor), point = clickToward(stock, memory, [member], goal, at => distance(at, goal) < gap);
     if (point) return { intent: 'deliver', member, partner: null, point, expected: null, delivery: { demand, receptor }, reserved,
-      projected: [...stock.filter(item => item !== member), placedAt(member.color, member.side, point)] };
+      projected: [...stock.filter(item => item !== member), placedAt(member.color, member.side, point)],
+      selection: { reason: `This square and receiver are ${pixelGap(gap)} apart. The click gets closer while staying outside the estimated reach of the other squares.`,
+        alternatives: alternatives.map(other => compareMaterial(
+          `Use the square at ${materialLocation(other.member.point)} and receiver at ${materialLocation(center(other.receptor))}`,
+          other.gap === gap ? 'This pairing has the same distance. The chosen pairing came first in the search order.'
+            : `This pairing is ${pixelGap(other.gap)} apart, compared with ${pixelGap(gap)} for the chosen pairing.`)) } };
   }
   const working = stock.filter(item => !used.has(item));
   const workload = memory.mobiles ? remainingMerges(stock, requirements, memory) : Infinity;
+  const rejected: MaterialAlternative[] = [];
   const pairs = working.flatMap((a, i) => working.slice(i + 1).flatMap(b => {
     if (!matches(a, b)) return [];
     const recipe = memory.recipes.find(rule => rule.input === a.color && rule.inputSide === a.side);
-    if (!recipe || recipe.outputSide > scene.demand.side) return [];
+    const reject = (reason: string) => {
+      if (rejected.length < 8) rejected.push(compareMaterial(pairLabel(a, b), reason, false));
+      return [];
+    };
+    if (!recipe) return reject('No measured merge recipe is available for this pair.');
+    if (recipe.outputSide > scene.demand.side) return reject('The measured merge would make a square larger than any requested square.');
     const rest = stock.filter(item => item !== a && item !== b);
     const middle = center([a.point[0], a.point[1], b.point[0], b.point[1]]);
     const output = placedAt(recipe.output, recipe.outputSide, middle);
-    if (Number.isFinite(workload) && remainingMerges([...rest, output], requirements, memory) >= workload) return [];
-    return canSupply([...rest, output], requirements, memory) ? [{ a, b, recipe, rest, middle, gap: distance(a.point, b.point) }] : [];
+    if (Number.isFinite(workload) && remainingMerges([...rest, output], requirements, memory) >= workload)
+      return reject('This merge would leave at least as many merges to complete the current requests.');
+    return canSupply([...rest, output], requirements, memory) ? [{ a, b, recipe, rest, middle, gap: distance(a.point, b.point) }]
+      : reject('The projected stock would be insufficient to meet the set of requests being planned.');
   })).sort((a, b) => a.gap - b.gap);
   const destinations = receivers.filter(receptor => !occupied.has(receptor)).map(center);
-  for (const { a, b, recipe, rest, middle } of pairs) {
+  const withoutSharedClick = new Set<(typeof pairs)[number]>();
+  const describePair = (selected: (typeof pairs)[number], immediate: boolean): MaterialSelection => {
+    const alternatives = pairs.flatMap(other => other === selected ? [] : [compareMaterial(pairLabel(other.a, other.b),
+      withoutSharedClick.has(other) ? 'No new click reaches both squares while leaving the others out of range.'
+        : `This pair preserves the material for the current requests. Its centers are ${pixelGap(other.gap)} apart.`)]).slice(0, 8);
+    const matched = reserved.length === 1 ? ' One square already matches a request and stays reserved for delivery.'
+      : reserved.length > 1 ? ` ${reserved.length} squares already match requests and stay reserved for delivery.` : '';
+    const reason = immediate
+      ? `At ${pixelGap(selected.gap)} apart, this is the first pair in distance order with a shared click. Its projected result still supplies the current requests.`
+      : `The pair is ${pixelGap(selected.gap)} apart. No tested pair had a new shared click that leaves the other squares out of range.`;
+    return { reason: reason + matched, alternatives: [...alternatives, ...rejected].slice(0, 12) };
+  };
+  for (const pair of pairs) {
+    const { a, b, recipe, rest, middle } = pair;
     const toward = memory.parallelContact
       ? [...destinations].sort((a, b) => distance(a, middle) - distance(b, middle))[0] ?? middle : middle;
     const point = clickToward(stock, memory, [a, b], toward, () => true);
     if (point) return { intent: 'merge', member: a, partner: b, point, expected: recipe, reserved,
-      projected: [...rest, placedAt(recipe.output, recipe.outputSide, point)] };
+      projected: [...rest, placedAt(recipe.output, recipe.outputSide, point)], selection: describePair(pair, true) };
+    withoutSharedClick.add(pair);
   }
-  for (const { a, b, recipe, gap } of pairs) {
+  for (const pair of pairs) {
+    const { a, b, recipe, gap } = pair;
     for (const [member, partner] of [[a, b], [b, a]] as const) {
       const goal = anchor(partner), point = clickToward(stock, memory, [member], goal, at => distance(at, goal) + 1 < gap);
       if (point) return { intent: 'approach', member, partner, point, expected: recipe, reserved,
-        projected: [...stock.filter(item => item !== member), placedAt(member.color, member.side, point)] };
+        projected: [...stock.filter(item => item !== member), placedAt(member.color, member.side, point)], selection: describePair(pair, false) };
     }
   }
   return null;
@@ -509,22 +559,39 @@ function nextChoice(stock: readonly Piece[], memory: Memory): Choice | null {
   };
   const product = stock.find(item => matches(item, scene.demand));
   if (product) {
-    const point = approach(product, center(scene.receptor));
-    return point ? { intent: 'deliver', member: product, partner: null, point, expected: null } : null;
+    const goal = center(scene.receptor), point = approach(product, goal);
+    return point ? { intent: 'deliver', member: product, partner: null, point, expected: null,
+      selection: { reason: `The receiver is ${pixelGap(distance(product.point, goal))} away. SIC picks the furthest unused click it finds along that line within its current movement estimate.`,
+        alternatives: stock.filter(other => other !== product && matches(other, scene.demand)).slice(0, 8)
+          .map(other => compareMaterial(`Use the square at ${materialLocation(other.point)}`,
+            `This square also matches and is ${pixelGap(distance(other.point, goal))} from the receiving position. The chosen square comes first in the observed stock order.`)) } } : null;
   }
   for (let rank = demandRank - 1; rank >= 0; rank--) {
     const color = scene.samples[rank]!.color;
     const group = stock.filter(item => item.color === color);
     const pairs = group.flatMap((a, i) => group.slice(i + 1).filter(b => matches(a, b)).map(b => ({ a, b, separation: distance(a.point, b.point) })));
     pairs.sort((a, b) => a.separation - b.separation);
-    for (const { a, b, separation } of pairs) {
+    for (const [index, { a, b, separation }] of pairs.entries()) {
       const expected = memory.recipes.find(recipe => recipe.input === color && recipe.inputSide === a.side) ?? null;
       const mean: NativePoint = [Math.round((a.point[0] + b.point[0]) / 2), Math.round((a.point[1] + b.point[1]) / 2)];
-      if (separation <= Math.round(1.5 * limitFor(a)) && available(mean)) return { intent: 'merge', member: a, partner: b, point: mean, expected };
+      const reach = Math.round(1.5 * limitFor(a));
+      const describeChoice = (intent: 'merge' | 'approach'): MaterialSelection => {
+        const alternatives = pairs.flatMap((other, order) => order === index ? [] : [compareMaterial(pairLabel(other.a, other.b), order < index
+          ? 'SIC found no unused midpoint or direct approach for this pair.' : other.separation === separation
+            ? 'The separation is the same. The selected pair came first in the search order.'
+            : `This pair is ${pixelGap(other.separation)} apart, compared with ${pixelGap(separation)} for the chosen pair.`, order > index)]).slice(0, 12);
+        if (intent === 'approach') alternatives.unshift(compareMaterial(`Try the midpoint at ${materialLocation(mean)}`,
+          separation > reach ? `The pair is ${pixelGap(separation)} apart. The current estimate admits a midpoint test at a separation of at most ${pixelGap(reach)}.`
+            : 'This midpoint is outside the observed play area or has already been tested with the same arrangement.', false));
+        return { reason: intent === 'merge'
+          ? `The centers are ${pixelGap(separation)} apart. That is within the current estimate of ${pixelGap(reach)} for trying a midpoint click.`
+          : `The centers are ${pixelGap(separation)} apart. The selected click advances one square toward its partner before another merge test.`, alternatives };
+      };
+      if (separation <= reach && available(mean)) return { intent: 'merge', member: a, partner: b, point: mean, expected, selection: describeChoice('merge') };
       const first = approach(a, b.point);
-      if (first) return { intent: 'approach', member: a, partner: b, point: first, expected };
+      if (first) return { intent: 'approach', member: a, partner: b, point: first, expected, selection: describeChoice('approach') };
       const reverse = approach(b, a.point);
-      if (reverse) return { intent: 'approach', member: b, partner: a, point: reverse, expected };
+      if (reverse) return { intent: 'approach', member: b, partner: a, point: reverse, expected, selection: describeChoice('approach') };
     }
   }
   return null;
@@ -571,6 +638,25 @@ function measureReturn(proposal: Proposal, after: NativeObservation) {
     ? distance(added[0]!.point, added[1]!.point) : distance(shifted.point, target);
   if (newGap >= oldGap) return null;
   return { recipe: null, range: distance(member.point, choice.point) };
+}
+
+function witnessedMaterialMerge(proposal: Proposal, after: NativeObservation, frames: readonly NativeRows[], recipe: Recipe) {
+  const { memory, stock, choice: { member, partner } } = proposal;
+  if (!partner) return undefined;
+  const produced = readStock(after, memory.scene).filter(item => item.color === recipe.output && item.side === recipe.outputSide
+    && !stock.some(previous => samePiece(item, previous)));
+  const output = produced.length === 1 ? produced[0] : undefined;
+  if (!output) return undefined;
+  const focus = [{ label: 'First input', box: member.box }, { label: 'Second input', box: partner.box },
+    { label: 'Observed merged square', box: output.box }];
+  const bounds = encloseReturnRegions(member.box, [partner.box, output.box]);
+  const proof = observedCompletionFrame(frames, bounds, frame => {
+    const parts = geometricComponents(frame);
+    const seen = (square: Piece) => parts.some(part => part.color === square.color && part.rectangular
+      && part.bbox.every((value, axis) => value === square.box[axis]));
+    return seen(output) && !seen(member) && !seen(partner);
+  });
+  return proof ? { ...proof, comparison: 'tracked_sites' as const, focus } : undefined;
 }
 
 export function createSicMergeForDemand(): NativeFamily<Proposal | ContactProposal | MixedProposal> {
@@ -856,11 +942,13 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         : memory.radius;
       state = { ...memory, motion, recipes, count: memory.count + 1, tried: [...memory.tried, proposal.attempt], ...(radius ? { radius } : {}),
         ...(pressure ? { pressure } : {}), ...(crowd ? { mobiles: crowd.mobiles } : {}) };
+      const animation = recipe && proposal.choice.intent === 'merge' ? witnessedMaterialMerge(proposal, after, frames ?? [], recipe) : undefined;
+      const comparison = animation ? { resolutionAnimation: animation } : {};
       if (effect && 'parallelChange' in effect && effect.parallelChange && memory.parallelContact) {
-        return { events: [], reviewEvidence: 'The planned material changed as expected, and another piece changed during the same click.', ...completion };
+        return { events: [], reviewEvidence: 'The planned material changed as expected, and another piece changed during the same click.', ...comparison, ...completion };
       }
       return { events: [], ...(memory.pressure?.travel === 0 && mobile?.pressure.travel ?
-        { reviewEvidence: 'The mobile changed position during the material action.' } : {}), ...completion };
+        { reviewEvidence: 'The mobile changed position during the material action.' } : {}), ...comparison, ...completion };
     },
     state: () => ({ state, transfer, ...(contact ? { contact } : {}), ...(mixed ? { mixed } : {}) }),
     restore(value: NativeRecord) {

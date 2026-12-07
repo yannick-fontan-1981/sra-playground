@@ -1,5 +1,5 @@
 import { gateRegion, openGates, readInhabitants } from './compartment-growth.ts';
-import type { CompartmentLayout, Gate, Inhabitant } from './compartment-growth.ts';
+import type { CompartmentFeedingOption, CompartmentLayout, Gate, Inhabitant } from './compartment-growth.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 
 type Roles = { food: number; starter: number; activated: number; grower: number; threshold: number };
@@ -8,6 +8,8 @@ export type TimedCompartmentPhase = 'feed_route' | 'join_candidates' | 'prepare_
 export type TimedCompartmentChoice = {
   phase: TimedCompartmentPhase; gate: Gate; focus: Inhabitant[]; threshold: Inhabitant;
   expectedOpen: boolean; route: Gate[];
+  feeding?: readonly CompartmentFeedingOption[];
+  reusesClock?: boolean;
 };
 
 function routeBetween(from: ReadonlySet<number>, to: ReadonlySet<number>, allowed: (room: number) => boolean, gates: readonly Gate[]) {
@@ -80,7 +82,7 @@ export function selectTimedCompartment(layout: CompartmentLayout, rows: NativeRo
   const approach = best && planGrowthApproach(best, threshold, actors, open, closed, turns, staged);
   if (approach) return approach;
 
-  const explored = new Set<number>(), feeding: { choice: TimedCompartmentChoice; score: number }[] = [];
+  const explored = new Set<number>(), feeding: { choice: TimedCompartmentChoice; option: CompartmentFeedingOption }[] = [];
   for (const actor of activated.length ? activated : actors) {
     if (explored.has(actor.room) || !outside(actor.room)) continue;
     const source = region(actor), allies = actors.filter(sprite => source.has(sprite.room));
@@ -91,11 +93,12 @@ export function selectTimedCompartment(layout: CompartmentLayout, rows: NativeRo
       const gate = path?.find(candidate => !open.includes(candidate));
       if (!path || !gate) continue;
       const supply = region(item), targets = edible.filter(sprite => supply.has(sprite.room));
-      feeding.push({ choice: choose('feed_route', gate, [...allies, ...targets], path), score: allies.length * targets.length / path.length });
+      feeding.push({ choice: choose('feed_route', gate, [...allies, ...targets], path),
+        option: { gate, participants: allies.length, resources: targets.length, links: path.length, score: allies.length * targets.length / path.length } });
     }
   }
-  const feed = feeding.sort((a, b) => b.score - a.score)[0];
-  if (feed) return feed.choice;
+  const feed = feeding.sort((a, b) => b.option.score - a.option.score)[0];
+  if (feed) return { ...feed.choice, feeding: feeding.map(entry => entry.option) };
   if (!best) return null;
 
   const from = region(best);
@@ -106,7 +109,7 @@ export function selectTimedCompartment(layout: CompartmentLayout, rows: NativeRo
     const safe = open.filter(gate => !contact.includes(gate) && preserves(gate));
     const reused = earlierClock && layout.gates.find(gate => gate.point[0] === earlierClock.point[0] && gate.point[1] === earlierClock.point[1]);
     const clock = reused && preserves(reused) ? reused : safe.find(gate => gate.rooms.includes(best.room)) ?? safe[0];
-    return clock ? choose('advance_encounter', clock, [best], contact) : null;
+    return clock ? { ...choose('advance_encounter', clock, [best], contact), reusesClock: clock === reused } : null;
   }
 
   if (best.area < threshold.area) {

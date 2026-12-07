@@ -170,11 +170,15 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
         steps: route.map((leg, index) => {
           const count = scene.prefix.length + index, remainingCells = path.length - count;
           const alternatives = alternativesAt(path, count);
+          const onlyRoute = alternatives.every(option => option.result === 'no_plan');
+          const next = tracePosition(leg.to);
+          const reason = remainingCells === 1 ? 'The marked endpoint is the only remaining cell.'
+            : onlyRoute ? `The current passage model rules out the other neighboring clicks. Choosing ${next} keeps a route through all ${remainingCells} unvisited cells, with the marked endpoint last.`
+              : `The first complete route found starts at ${next}, visits all ${remainingCells} unvisited cells and reaches the marked endpoint last. Other neighbors still pass the local checks.`;
           return { action: leg.action, expected_after: route.length > 1 ? leg.to : null, point_binding: leg.binding,
             resolutionExplanation: {
-              why: remainingCells === 1 ? `The trace covers ${count} of ${path.length} cells. The marked endpoint is the only remaining cell.`
-                : `The trace covers ${count} of ${path.length} cells. The projected route through ${tracePosition(leg.to)} visits the ${remainingCells} remaining cells once and finishes at the marked endpoint.`,
-              expected: `The trace should extend to ${tracePosition(leg.to)} while its earlier links stay visible.`,
+              why: `The trace covers ${count} of ${path.length} cells. ${reason}`,
+              expected: `The trace should extend to ${next} while its earlier links stay visible.`,
               ...(alternatives.length ? { alternatives } : {}),
               ...(index === 0 && remainingCells > 1 ? { projectedPaths: {
                 destination: `End marker at ${tracePosition(scene.receiver_hypothesis.cell)}`,
