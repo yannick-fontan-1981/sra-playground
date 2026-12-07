@@ -2281,10 +2281,72 @@
       "source": "author_oracle :: experiments/sinking-star-ss07/validation/levels-report.json; level=8; solved=true; witnessSha256=abbf023d889eea1956fc9284e82d9d83787a4fb740faf78079f6de1c0ea4e8ca; not a SIC timing measurement"
     }
   ],
+  "SS08": [
+    {
+      "actions": 42,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 51,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 59,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 66,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 95,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 46,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 66,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 38,
+      "source": "browser_win_7e4217be"
+    }
+  ],
   "SS09": [
     {
       "actions": 154,
       "source": "v503_browser_and_chronological_ss09_level_1"
+    },
+    {
+      "actions": 35,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 49,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 117,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 22,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 120,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 128,
+      "source": "browser_win_7e4217be"
+    },
+    {
+      "actions": 135,
+      "source": "browser_win_7e4217be"
     }
   ],
   "STCK": [
