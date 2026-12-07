@@ -419,8 +419,8 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       }
       const expected = outlet ? 'The outlet should release its visible contents. Check whether the return also advances the level.'
         : concurrent ? `Check how ${chamberAt(choice)} responds and whether the contents of ${chamberAt(concurrent)} farther along the route change in the same turn.`
-          : outletToCompare ? `Check the contents of ${chamberAt(choice)} and ${outletAt} after the same command. A local change can occur without a visible change at the outlet.`
-          : `Compare the material and marking of ${chamberAt(choice)} before and after this command, and look for a response in the neighboring chambers.`;
+          : outletToCompare ? `Compare the contents of ${chamberAt(choice)} and ${outletAt} before the click and in the settled image.`
+            : `Compare the material and marking of ${chamberAt(choice)} before and after this command, and look for a response in the neighboring chambers.`;
       const review = { box: choice.box, filled: choice.filled, contents: choice.contents, mark: scene.mark, normal: scene.normal, background: scene.background,
         chambers: memory.chambers, ...(concurrent ? { concurrent } : {}), ...(outletToCompare ? { outletToCompare } : {}),
         ...(outlet ? { outlet: selected.release ?? { box: choice.box,
@@ -522,10 +522,13 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             : '';
           const outletBox = review.outletToCompare?.box;
           const returnedOutlet = outletBox && chamberAt(outletBox);
-          const outletObservation = review.outletToCompare && outletBox
-            ? describeCompartmentContents(review.outletToCompare, returnedOutlet, palette,
-              `The outlet at row ${outletBox[1] + 1}, column ${outletBox[0] + 1}`)
-            : '';
+          let outletObservation = '';
+          if (review.outletToCompare && outletBox) {
+            const label = `The outlet at row ${outletBox[1] + 1}, column ${outletBox[0] + 1}`;
+            outletObservation = review.outletToCompare.filled === 0 && returnedOutlet?.filled === 0
+              ? `${label} was empty before the click and is still empty in the settled image.`
+              : describeCompartmentContents(review.outletToCompare, returnedOutlet, palette, label);
+          }
           const resolutionAnimation = observedTrackedRegions(frames, second, [
             { label: 'Selected compartment', box: proposal.changedRegion },
             ...(downstream ? [{ label: 'Downstream compartment that also changed', box: downstream }] : []),
