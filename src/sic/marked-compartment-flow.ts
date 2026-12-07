@@ -330,8 +330,17 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       const startsBatch = (chamber: Chamber) => !!(batching && direction && readyBatch(chamber, memory, direction));
       const available = (chamber: Chamber) => chamber.filled > 0
         && (!batching || chamber.contents.some(([ink]) => ink !== scene.normal));
-      const rank = (chamber: Chamber) => 4 * Number(isOutlet(chamber)) + 3 * Number(startsBatch(chamber))
-        + 2 * Number(sourceAt(chamber) >= 0) + Number(available(chamber));
+      const priorities = [
+        { weight: 4, matches: isOutlet, label: 'a previously successful outlet with material',
+          reason: 'The selected outlet produced progress on an earlier board.' },
+        { weight: 3, matches: startsBatch, label: 'a mixture aligned with the outlet',
+          reason: 'The selected chamber has a mixture of colors and is close to the outlet along the measured axis.' },
+        { weight: 2, matches: (chamber: Chamber) => sourceAt(chamber) >= 0, label: 'an unused source for the current batch',
+          reason: 'The selected input is already part of the current batch.' },
+        { weight: 1, matches: available, label: 'material available this turn',
+          reason: 'The selected chamber has material available to process this turn.' },
+      ];
+      const rank = (chamber: Chamber) => priorities.reduce((total, rule) => total + (rule.matches(chamber) ? rule.weight : 0), 0);
       const ordered = scene.marked.filter(chamber => !attempted.includes(attemptFor(chamber)) && !batching?.used.includes(sourceAt(chamber)))
         .sort((a, b) => rank(b) - rank(a) || (downstream ? downstream(b) - downstream(a) : 0)
           || a.box[0] - b.box[0] || a.box[1] - b.box[1]);
@@ -385,16 +394,15 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
                   : `SIC tries the marked control in ${chamberAt(choice)} to see whether it changes the chamber or makes material available farther along.`;
       const alternative = marked && ordered.slice(ordered.indexOf(marked) + 1)
         .find(chamber => outletControl(scene, memory, chamber, rows) !== null);
-      const priorities = [
-        { matches: isOutlet, reason: 'The selected outlet produced progress on an earlier board.' },
-        { matches: startsBatch, reason: 'The selected chamber has a mixture of colors and is close to the outlet along the measured axis.' },
-        { matches: (chamber: Chamber) => sourceAt(chamber) >= 0, reason: 'The selected input is already part of the current batch.' },
-        { matches: available, reason: 'The selected chamber has material available to process this turn.' },
-      ];
       let alternatives;
       if (alternative) {
-        const priority = rank(choice) > rank(alternative)
-          ? priorities.find(({ matches }) => matches(choice) && !matches(alternative))?.reason : undefined;
+        const preferred = priorities.filter(({ matches }) => matches(choice) && !matches(alternative));
+        const competing = priorities.filter(({ matches }) => matches(alternative) && !matches(choice));
+        const describe = (rules: typeof priorities) => rules.map(({ label, weight }) => `${label} (${weight})`).join(' and ');
+        const advantage = rank(choice) - rank(alternative);
+        const priority = advantage > 0 && competing.length
+          ? `The selected chamber leads by ${advantage} ${advantage === 1 ? 'point' : 'points'}. It gains points for ${describe(preferred)}. The other chamber gains points for ${describe(competing)}.`
+          : advantage > 0 ? preferred[0]?.reason : undefined;
         const firstOnBoard = choice.box[0] < alternative.box[0] ? 'farther left'
           : choice.box[1] < alternative.box[1] ? 'higher in the same column' : null;
         const comparison = priority ?? (downstream && downstream(choice) > downstream(alternative)
