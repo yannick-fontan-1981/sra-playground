@@ -4,11 +4,12 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { observedCommandLabel } from './public-command-label.ts';
-import { beginRecording, chooseRecording, linkedTransfers, needsTransferPulse, observeRecording, openSupports, projectRecordedEffects, recordingActor, recordingPulseEvidence, replaySprites,
+import { beginRecording, chooseRecording, firstRecordedRouteSupport, linkedTransfers, needsTransferPulse, observeRecording, openSupports,
+  projectRecordedEffects, recordingActor, recordingPulseEvidence, replaySprites,
   transferForChoice, type Recording, type RecordingChoice, type RecordingScene } from './recorded-replay-access.ts';
 
 export const replayAccessId = 'sic_replay_access';
@@ -116,11 +117,15 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
   } else if (!recording.node && recording.paths.length && recording.paths.length >= recording.scene.slots.length - 1) {
     reason = `The recorded routes fill the slots available for replays. The plan heads for ${goal} with ${remaining} left.`;
   }
+  const support = firstRecordedRouteSupport(recording);
+  const dependency = support && `${support.index ? 'The route later lands' : 'This move lands'} at ${location(support.landing)} on step ${support.tick}. `
+    + (support.timedShift ? `That landing uses floor exposed by a shift recorded for step ${support.atStep}.`
+      : `That landing uses floor opened when the recorded piece reaches ${location(support.contact)} on step ${support.atStep}.`);
   return {
-    why: `${reason} ${replay.support
+    why: `${reason} ${dependency ?? (replay.support
       ? `This landing uses ground at ${location(replay.support)} that an earlier recording is predicted to restore.`
       : replay.hasRecordings ? `This landing fits the measured geometry and the recorded pieces’ positions on step ${tick}.`
-        : 'The next landing follows the geometry and direction commands already measured.'}`,
+        : 'The next landing follows the geometry and direction commands already measured.')}`,
     expected: [`Check the controlled piece at ${location(expected)}.`, ...replay.check.map(check => `Also check for ${check}.`)].join(' '),
   };
 }
@@ -169,7 +174,23 @@ function recordingReturn(choice: RecordingChoice, observed: Recording, before: N
     || observed.preparations?.some((item, index) => item.event?.retained && !previous.preparations?.[index]?.event?.retained);
   const landing = `The controlled piece reached ${location(choice.expected)}.`;
   if (retained) return confirmed(`${landing} The distant segment stayed displaced after the piece left its contact.`);
-  return { events: [], reviewEvidence: `${landing}${previous.paths.length ? ` The other pieces and passage changes matched the recordings at step ${previous.path.length}.` : ''}` };
+  const projection = projectRecordedEffects(previous, choice.expected);
+  const peers = new Map(projection.peers.filter(peer => !equal(peer.at, choice.expected)).map(peer => [positionKey(peer.at), peer]));
+  const positions = [...peers.values()].map(({ at, holding }) => holding
+    ? `a recorded piece at the contact at ${location(at)}` : `a recorded piece at ${location(at)}`);
+  const visibleChange = projection.due.filter(({ pixel, after: predicted }) => valueAt(before, pixel) !== predicted && valueAt(after, pixel) === predicted);
+  const opened = visibleChange.filter(change => change.after === previous.scene.body.floor);
+  const details = [landing];
+  if (positions.length) details.push(`Replay step ${previous.path.length} shows ${positions.join(' and ')}.`);
+  if (opened.length) details.push(`${countLabel(opened.length, 'exposed pixel')} changed to floor, including ${location(opened[0]!.pixel)}.`);
+  const otherChange = visibleChange.length - opened.length;
+  if (otherChange) details.push(`${countLabel(otherChange, 'other exposed pixel')} changed as projected.`);
+  const changedRegion = peerBounds(visibleChange.map(change => change.pixel));
+  const animation = changedRegion && observedTrackedRegions(frames, after, [
+    { label: 'Controlled piece', box: box(choice.expected, previous.scene.body.size) },
+    { label: 'Terrain changed during the replay', box: changedRegion },
+  ]);
+  return { events: [], reviewEvidence: details.join(' '), ...(animation ? { resolutionAnimation: animation } : {}) };
 }
 
 function replayArrival(scene: RecordingScene, from: NativePoint, to: NativePoint, before: NativeRows, frames: readonly NativeRows[]) {
