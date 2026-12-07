@@ -5,7 +5,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { placeCascadePeers, planCascadeSetup, planParallelCascadeSetup } from './cascade-setup.ts';
 import type { CascadeMilestone, CascadePeer, CascadePreparation, CascadeTile } from './cascade-setup.ts';
 
@@ -22,7 +22,8 @@ type Layout = { pitch: number; cells: NativePoint[]; cursorColor: number; gate: 
   setup?: Setup; targets?: NativePoint[]; competingLength?: number };
 type Scene = { layout: Layout; cursor: NativePoint };
 type Memory = { epoch: number; layout: Layout; routeRef: string | null; burstRef: string | null; failed: boolean;
-  focusRef?: string; focusTrials?: string[]; burstStates?: string[] };
+  focusRef?: string; focusTrials?: string[]; burstStates?: string[];
+  revealedLink?: { at: NativePoint; next: NativePoint; evidence: string } };
 type CursorStep = { ref: string; at: NativePoint };
 type Proposal = NativeProposal & { local: Memory; scene: Scene; next: NativePoint; launch: boolean; selectFocus?: true; walk?: CursorStep[]; needId: string };
 const key = (p: NativePoint) => p.join(',');
@@ -37,7 +38,7 @@ const isJunction = (c: number[]) => [1, 3, 5, 7].every(i => c[i] === c[4])
 const tilePosition = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
 
 function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, selectFocus: boolean, start: NativePoint,
-  milestone?: CascadeMilestone, path?: CursorStep[] | null, targetFocus?: NativePoint) {
+  milestone?: CascadeMilestone, path?: CursorStep[] | null, targetFocus?: NativePoint, revealed?: Memory['revealedLink']) {
   if (selectFocus) return {
     why: targetFocus ? `The planned placement needs control of the outlined piece at ${tilePosition(targetFocus)}. SIC tests the next change of focus to reach that piece.`
       : 'The planned placement needs control of another outlined piece. Changing selection lets SIC find out which piece it can move next.',
@@ -91,18 +92,30 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
       boardFocus: [{ label: 'Selected piece before this move', box: square(start) },
         { label: 'Next destination in the preparation', box: square(milestone.at) }] };
   }
-  if (covered) return {
-    why: `A piece covers the possible link at ${tilePosition(covered)}. Moving it aside can reveal whether the chain continues toward ${target}.`,
-    expected: `Check whether control moves to ${landing}.`
-      + (same(start, covered) ? ' Check whether the covered link becomes visible.' : ''), ...plannedApproach,
-  };
+  if (covered) {
+    const link = tilePosition(covered);
+    const atLink = same(start, covered);
+    const distance = path?.length ? ` The shortest approach on the measured grid takes ${path.length} ${path.length === 1 ? 'move' : 'moves'}.` : '';
+    const reason = `The piece at ${link} covers a square where a link could continue the chain toward ${target}.`;
+    return {
+      why: `${reason} ${atLink ? `Move to the free square at ${landing}, outside the proposed chain, to expose the covered square.`
+        : `Approach the piece so SIC can move it aside and inspect the square.`}${distance}`,
+      expected: atLink ? 'Check whether the exposed square shows a link pointing along the proposed chain.'
+        : `Check whether the cursor reaches ${landing} on the approach.`,
+      ...plannedApproach,
+      boardFocus: [{ label: 'Cursor before the move', box: square(start) },
+        { label: atLink ? 'Free square for the cursor' : 'Piece covering the possible link', box: square(atLink ? at : covered) }],
+    };
+  }
   const setup = preparation?.setup;
   const guards = setup?.guards.length ?? 0;
   const route = setup && guards > 0 ? `The proposed route uses ${guards} ${guards === 1 ? 'piece to hold back a competing arrival' : 'pieces to hold back competing arrivals'} at ${setup.guards.map(tilePosition).join(' and ')} and a relay at ${tilePosition(setup.gap)}.`
     : setup ? `The proposed route uses the piece at ${tilePosition(setup.gap)} to carry the reaction across a missing link.`
-      : `The marked links lead toward the target at ${target}.`;
+      : revealed ? `The earlier move revealed the link at ${tilePosition(revealed.at)}, pointing to ${tilePosition(revealed.next)}. The measured chain now reaches the target at ${target}.`
+        : `The marked links lead toward the target at ${target}.`;
   return launch ? { why: `${route} Advancing the reaction tests the route to the marked target${layout.targets && layout.targets.length > 1 ? 's' : ''}.`,
-    expected: 'Compare each marked target with its standing appearance and look for the next activated link.' }
+    expected: 'Compare each marked target with its standing appearance and look for the next activated link.',
+    ...(revealed ? { primaryEvidence: revealed.evidence } : {}) }
     : { why: `${route} Moving to ${landing} prepares that route.`,
       expected: `Check whether the selected piece reaches ${landing}.` };
 }
@@ -338,6 +351,9 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         && !prepared.relayFocused && canCycleFocus && !local.focusTrials?.includes(key(scene.cursor)));
       const launch = layout.setup ? !prepared?.step : layout.channel ? !layout.channel.covered : same(scene.cursor, layout.gate);
       const clearsChannel = !!layout.channel?.covered && same(scene.cursor, layout.gate);
+      const revealed = launch && layout.channel && local.revealedLink && layout.branch.some((at, index) =>
+        same(at, local.revealedLink!.at) && layout.branch[index + 1] && same(layout.branch[index + 1]!, local.revealedLink!.next))
+        ? local.revealedLink : undefined;
       const path = launch || prepared?.step || clearsChannel ? null : cursorPath(scene);
       const step = selectFocus ? { ref: 'ACTION6', at: scene.cursor } : launch ? { ref: 'ACTION5', at: scene.cursor }
         : prepared?.step ?? (clearsChannel ? parkCursor(scene, rows) : path?.[0]);
@@ -345,6 +361,7 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
 
       const ref = observation.observation_ref;
       const refs = [local.routeRef, local.burstRef, ...(layout.channel || layout.setup ? preceding?.evidence ?? [] : [])];
+      if (revealed) refs.push(revealed.evidence);
       if (selectFocus) refs.push(local.focusRef ?? null);
       if (layout.setup && preceding?.blockerRef) refs.push(preceding.blockerRef);
       const evidence: [string, ...string[]] = [ref, ...new Set(refs.filter((v): v is string => !!v && v !== ref))];
@@ -400,7 +417,7 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
           const at = walk?.[index]?.at ?? step.at;
           return { action, expected_after: interaction ? null : at, ...(focusWitness ? { point_binding: focusWitness } : {}),
             resolutionExplanation: explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
-              prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined) };
+              prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined, revealed) };
         }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -489,6 +506,22 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       state = { ...local, failed: !matched, routeRef: matched && !launch ? after.observation_ref : local.routeRef,
         burstRef: matched && launch ? after.observation_ref : local.burstRef,
         ...(launch && local.layout.targets ? { burstStates: [...(local.burstStates ?? []).slice(-15), cascadePhase(first, local.layout)] } : {}) };
+      const covered = local.layout.channel?.covered, rolesAtLink = local.layout.roles;
+      if (!launch && matched && covered && rolesAtLink && same(covered, proposal.scene.cursor)) {
+        const { pitch, branch } = local.layout;
+        const revealed = domino(covered, patch(second, covered), rolesAtLink.tip);
+        const nextLink = revealed && [covered[0] + revealed.dx * pitch, covered[1] + revealed.dy * pitch] as NativePoint;
+        const predicted = branch[branch.findIndex(at => same(at, covered)) + 1];
+        const follows = !!nextLink && !!predicted && same(nextLink, predicted);
+        if (follows) state.revealedLink = { at: covered, next: nextLink, evidence: after.observation_ref };
+        const observed = nextLink ? `Moving the cursor aside exposed a link at ${tilePosition(covered)} pointing toward ${tilePosition(nextLink)}.${follows
+          ? ' Its direction supports the proposed chain.' : ' Its direction differs from the proposed chain.'}`
+          : `The cursor left ${tilePosition(covered)}. The returned square provides no visible direction for the proposed link.`;
+        const animation = observedTrackedRegions(frames, second, [{ label: 'Previously covered square', box: square(covered) },
+          { label: 'Cursor after moving aside', box: square(next!.cursor) }]);
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: follows ? 'supported' : nextLink ? 'refuted' : 'undecided', observed },
+          ...(animation ? { resolutionAnimation: animation } : {}) };
+      }
       if (!launch) return { events: [], reviewEvidence: matched ? `The cursor reached ${tilePosition(next!.cursor)}.`
         : `The cursor’s landing at ${tilePosition(proposal.walk?.[index]?.at ?? proposal.next)} remains unverified.` };
       const { layout } = local;
