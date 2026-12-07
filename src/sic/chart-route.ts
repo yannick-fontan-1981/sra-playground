@@ -28,7 +28,7 @@ const graph = compileStrategyGraph({ id: 'route_by_visible_links_and_prerequisit
 const directions = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION4: [1, 0] } as const;
 type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; visited: string[]; attempts: string[];
   evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[]; chartBoardRef?: string;
-  unlocatedView?: boolean };
+  unlocatedView?: boolean; witnessedMarks?: readonly [ink: number, observation: string][] };
 type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
   goalTarget?: ChartPoint; prerequisiteInk?: number; chartBoard?: true };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
@@ -376,10 +376,14 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const updated = accepted.length ? { ...chart, unconfirmed: chart.unconfirmed.filter((key: string) => !accepted.includes(key)) } : chart;
       state = { ...basis, chart: updated, positions, open: [...new Set(open)], visited: [...new Set(visited)], frame: after.frame_hash,
         unlocatedView: changed && !atStart && !witnessedPosition && !opening,
+        witnessedMarks: reset ? [] : (basis.witnessedMarks ?? []).filter(([ink]) => to.includes(ink)),
         ...(fragment ? { chartFrame: after.frame_hash } : {}),
         ...(proposal.chartBoard ? { chartBoardRef: after.observation_ref } : {}),
         attempts: [...local.attempts, proposal.attempt], evidence: [...new Set([chart.evidence[0]!, ...local.evidence.slice(-3), after.observation_ref])] };
-      const openEvidence = opening ? `The ${colorName(opening.color, before.palette ?? [])} mark disappeared from the inventory. The animation shows the same color disappear from part of the ${opening.side} boundary.` : '';
+      const acquiredMark = opening && !reset
+        ? basis.witnessedMarks?.find(([ink]) => ink === opening.color)?.[1] : undefined;
+      const openEvidence = opening ? `The ${colorName(opening.color, before.palette ?? [])} mark disappeared from the inventory. The animation shows the same color disappear from part of the ${opening.side} boundary.`
+        + (acquiredMark ? ' The earlier test at the marker had added this color to a visible slot.' : '') : '';
       const prerequisiteInk = proposal.prerequisiteInk;
       if (prerequisiteInk !== undefined && gained.includes(prerequisiteInk)) {
         const color = colorName(prerequisiteInk, before.palette ?? []);
@@ -389,6 +393,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
             ? [{ label: `Slot that gained ${color}`, box: slot.bbox }] : [];
         });
         if (focus.length) {
+          if (!reset) state.witnessedMarks = [...(state.witnessedMarks ?? []), [prerequisiteInk, after.observation_ref]];
           const animation = observedTrackedRegions(frames, second, focus);
           const observed = `A visible slot gained ${color}, the color predicted from the chosen marker.${local.unlocatedView
             ? ' This supports the route to the marker after the earlier room change left the intermediate position unverified.' : ''}`;
@@ -413,7 +418,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const width = second[0]?.length;
       const comparedRoom = !reviewEvidence && positions.length > 1 && width && chart.field_bottom > 0
         ? observedTrackedRegions(frames, second, [{ label: 'Unchanged room view', box: [0, 0, width - 1, chart.field_bottom - 1] }]) : undefined;
-      const resolutionAnimation = opening?.animation ?? comparedRoom;
+      const resolutionAnimation = opening?.animation
+        ? { ...opening.animation, ...(acquiredMark ? { supportingObservationRef: acquiredMark } : {}) }
+        : comparedRoom;
       return { events: [], reviewEvidence: observed,
         ...(opening ? { resolutionFinding: { verdict: 'supported', observed } as const }
           : !reviewEvidence ? { resolutionFinding: { verdict: 'undecided', observed } as const } : {}),

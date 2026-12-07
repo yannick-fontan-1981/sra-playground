@@ -437,9 +437,32 @@ test('a projected finish can cite a visible earlier placement from the same pref
   const [prior, finish] = history.within(sessionId)[0]!.timeline;
   assert.equal(prior?.proof?.label, 'Observed comparison');
   assert.equal(finish?.proof?.label, 'Last observed arrangement');
-  assert.deepEqual(finish?.evidence, [{ level: 1, action: 1, primary: true }]);
+  assert.deepEqual(finish?.evidence, [{ level: 1, action: 1, primary: true, supportsReturn: true }]);
   assert.equal(read(next)[1]?.completion?.supportingObservationRef, undefined);
   assert.equal(read(placed.replace('trial', 'other'))[1]?.completion?.supportingObservationRef, undefined);
+});
+
+test('a measured comparison can cite the earlier return that supports it', () => {
+  const sessionId = 'trial';
+  const acquired = 'trial:epoch:1:revision:2:frame:acquired';
+  const cleared = 'trial:epoch:1:revision:3:frame:cleared';
+  const read = (supportingObservationRef: string) => readRecordedResolutionReturns({ sessionId, sequence: 2, trace: [{
+    kind: 'sealed_prefix', through_action: 2, acquired_actions: 2, recorded_returns: [
+      { action: 1, before: 'trial:epoch:1:revision:1:frame:start', after: acquired, effect: 'The slot gained cyan.' },
+      { action: 2, before: acquired, after: cleared, effect: 'The cyan boundary cleared.',
+        animation: { frameIndex: 0, bounds: [0, 0, 0, 0], comparison: 'tracked_sites', supportingObservationRef } },
+    ],
+  }] });
+  const history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: 1, command: 1, completed: false });
+  history.observe({ sessionId, level: 1, sequence: 2, command: 2, completed: false });
+  history.recordEffects(sessionId, read(acquired), { action: 2, before: [[1]], frames: [[[0]]] });
+  const crossing = history.within(sessionId)[0]?.timeline.find(step => step.action === 2);
+  assert.equal(crossing?.proof?.label, 'Observed comparison');
+  assert.deepEqual(crossing?.evidence, [{ level: 1, action: 1, primary: true, supportsReturn: true }]);
+  assert.equal(read(cleared)[1]?.animation?.supportingObservationRef, undefined);
+  assert.equal(read(acquired.replace('epoch:1', 'epoch:2'))[1]?.animation?.supportingObservationRef, undefined);
+  assert.equal(read(acquired.replace('trial', 'other'))[1]?.animation?.supportingObservationRef, undefined);
 });
 
 test('a completion can compare the settled group to the cleared field in the same animation', () => {

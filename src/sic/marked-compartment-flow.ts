@@ -25,6 +25,7 @@ type Flow = { sources: NativeBox[]; used: number[]; pending?: { chamber: Chamber
 type CompartmentReview = Pick<Witness, 'mark' | 'normal' | 'background' | 'chambers'> & {
   box: NativeBox; filled: number; contents?: Chamber['contents']; outlet?: OutletRelease;
   concurrent?: Pick<Chamber, 'filled' | 'contents'>;
+  outletToCompare?: Pick<Chamber, 'box' | 'filled' | 'contents'>;
 };
 type Proposal = NativeProposal & { changedRegion: NativeBox; concurrentRegion?: NativeBox; attempt: string; needId: string;
   sicSituationCard: NativeRecord & { strategy: keyof typeof markedCompartmentStrategies; chamber: NativeBox };
@@ -376,6 +377,9 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
                 : hasInput ? 'Test how the marked control affects the visible material'
                   : 'Check whether the marked control starts a change';
       const earlierDelivery = !wait && (outlet || (!startsBatchHere && !suppliesBatch && hasInput));
+      const possibleOutlets = earlierDelivery && !outlet && !concurrent
+        ? scene.frames.filter(chamber => sameChamberSite(chamber.box, memory.outlet)) : [];
+      const outletToCompare = possibleOutlets.length === 1 ? possibleOutlets[0] : undefined;
       const stocked = (chamber: Chamber) => {
         const descriptions = chamber.contents.slice(0, 2).map(([ink, pixels]) =>
           `${pixels} ${colorName(ink, observation.palette ?? [])} ${pixels === 1 ? 'pixel' : 'pixels'}`);
@@ -415,9 +419,11 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       }
       const expected = outlet ? 'The outlet should release its visible contents. Check whether the return also advances the level.'
         : concurrent ? `Check how ${chamberAt(choice)} responds and whether the contents of ${chamberAt(concurrent)} farther along the route change in the same turn.`
-          : `Compare the material and marking of ${chamberAt(choice)} before and after this command, and look for a response in the neighboring chambers.`;
+          : outletToCompare ? `Compare the contents of ${chamberAt(choice)} and ${outletAt} before the click and in the settled image.`
+            : `Compare the material and marking of ${chamberAt(choice)} before and after this command, and look for a response in the neighboring chambers.`;
       const review = { box: choice.box, filled: choice.filled, contents: choice.contents, mark: scene.mark, normal: scene.normal, background: scene.background,
-        chambers: memory.chambers, ...(concurrent ? { concurrent } : {}), ...(outlet ? { outlet: selected.release ?? { box: choice.box,
+        chambers: memory.chambers, ...(concurrent ? { concurrent } : {}), ...(outletToCompare ? { outletToCompare } : {}),
+        ...(outlet ? { outlet: selected.release ?? { box: choice.box,
           pigments: choice.contents.map(([pigment]) => pigment), empty: [scene.background, scene.normal, scene.mark] } } : {}) };
       const pointBinding = wait ? null : await ObservedInputDomain.makeLocusWitness(observation, rows, selected.choice.point, { reason: label, evidence });
       const goal = { kind: 'maintain_flow_toward_confirmed_outlet', scope: ref.split(':revision:', 1)[0]!,
@@ -440,6 +446,9 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ...(concurrent ? { boardFocus: [
               { label: 'Compartment whose control will be used', box: choice.box },
               { label: 'Compartment watched for a response', box: concurrent.box },
+            ] } : outletToCompare ? { boardFocus: [
+              { label: 'Compartment whose control will be used', box: choice.box },
+              { label: 'Previously successful outlet watched for a response', box: outletToCompare.box },
             ] } : {}),
             ...(alternatives ? { alternatives } : {}) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -494,7 +503,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
               ? { ...previous, waits: previous.waits + 1 } : previous;
           flow = { sources: proposal.flow.sources, used, ...(pending ? { pending } : {}) };
         }
-        if (review && confirmed && before.level_epoch === after.level_epoch) {
+        if (review && (confirmed || review.outletToCompare) && before.level_epoch === after.level_epoch) {
           const downstream = proposal.concurrentRegion && changed(first, second, proposal.concurrentRegion) ? proposal.concurrentRegion : null;
           const returned = await measureContextualCompartments(second, review.mark) as Scene | null;
           const tracked = returned && continuationOf(returned, review) ? returned.frames : [];
@@ -511,11 +520,21 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ? review.concurrent ? describeCompartmentContents(review.concurrent, chamberAt(downstream), palette, downstreamLabel)
               : `${downstreamLabel} also changed during this turn.`
             : '';
+          const outletBox = review.outletToCompare?.box;
+          const returnedOutlet = outletBox && chamberAt(outletBox);
+          let outletObservation = '';
+          if (review.outletToCompare && outletBox) {
+            const label = `The outlet at row ${outletBox[1] + 1}, column ${outletBox[0] + 1}`;
+            outletObservation = review.outletToCompare.filled === 0 && returnedOutlet?.filled === 0
+              ? `${label} was empty before the click and is still empty in the settled image.`
+              : describeCompartmentContents(review.outletToCompare, returnedOutlet, palette, label);
+          }
           const resolutionAnimation = observedTrackedRegions(frames, second, [
             { label: 'Selected compartment', box: proposal.changedRegion },
             ...(downstream ? [{ label: 'Downstream compartment that also changed', box: downstream }] : []),
+            ...(outletBox && returnedOutlet ? [{ label: 'Outlet compared after the same command', box: outletBox }] : []),
           ]);
-          return { events: [], reviewEvidence: [observation, downstreamObservation].filter(Boolean).join(' '),
+          return { events: [], reviewEvidence: [observation, downstreamObservation, outletObservation].filter(Boolean).join(' '),
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }
       }

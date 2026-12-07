@@ -141,6 +141,8 @@ export interface NativeReturnAnimation extends NativeAnimationWitness {
   readonly beforeFrameIndex?: number;
   /** The same board regions can be compared in the two displayed frames. */
   readonly focus?: readonly NativeBoardFocus[];
+  /** A visible earlier result on this level supports the observed effect. */
+  readonly supportingObservationRef?: string;
 }
 
 export interface NativeRecordResult extends NativeRecord {
