@@ -133,7 +133,7 @@ function profileCommand(layout: Layout, step: Step) {
   return `press ${observedCommandLabel(step.action.action_ref) ?? 'the measured control'}`;
 }
 
-function explainStep(layout: Layout, current: Sample, step: Step) {
+function explainStep(layout: Layout, current: Sample, step: Step, gain: number[] | null, inputs: Directions) {
   const readings = `Gauge heights from left to right are ${gaugeReadings(layout, current.totals)} pixels.`;
   if (!step.shifts) return {
     why: `${readings} Directional controls already move the selected pattern. Test the shared button to learn how it moves the patterns together.`,
@@ -153,40 +153,51 @@ function explainStep(layout: Layout, current: Sample, step: Step) {
     ? ` The first move temporarily increases the total difference from the marked heights from ${beforeGap} to ${afterGap} pixels.` : '';
   const next = step.next && (temporaryDetour || step.strategy === 'select_profile_for_residual')
     ? ` The route then projects that SIC will ${step.next.command}, bringing the gauges to ${gaugeReadings(layout, step.next.totals)} pixels.` : '';
-  return { why: `${readings} ${reason} ${route}${temporaryDetour}${next}`,
+  const alternatives = gain && step.routeLength ? compareFirstMoves(layout, current, step, gain, inputs, step.routeLength) : [];
+  const tieReason = alternatives.some(move => move.equalLength)
+    ? ' The search found this route first among routes with the same length.' : '';
+  return { why: `${readings} ${reason} ${route}${tieReason}${temporaryDetour}${next}`,
     expected: step.strategy === 'select_profile_for_residual' ? 'The selection should change while all gauge readings stay the same.'
-      : `After this move the gauges should read ${forecast} pixels, from left to right.` };
+      : `After this move the gauges should read ${forecast} pixels, from left to right.`,
+    alternatives: alternatives.map(({ option, reason }) =>
+      ({ id: profileCommand(layout, option), applicability: 'applicable', result: 'lower_priority', reason })) };
 }
 
-function chooseStep(layout: Layout, sample: Sample, gain: number[] | null, inputs: Directions, remaining: number): Step | null {
-  if (!gain) return { action: click(center(layout.buttons[1])), shifts: null, selected: sample.selected, box: layout.buttons[1], strategy: 'measure_collective_shift' };
-  const zero = gain.map(() => 0);
+function profileMoves(layout: Layout, gain: number[], inputs: Directions, selected: number) {
+  const box = layout.selectors[selected]!;
+  const steps: (Step & { shifts: number[] })[] = Object.entries(inputs).map(([action_ref, delta]) => ({
+    action: { action_ref, data: {} }, shifts: gain.map((_, i) => i === selected ? delta : 0),
+    selected, box, strategy: 'align_profile_sums',
+  }));
+  for (const [i, selector] of layout.selectors.entries()) if (i !== selected) {
+    steps.push({ action: click(center(selector)), shifts: gain.map(() => 0), selected: i, box: selector, strategy: 'select_profile_for_residual' });
+  }
+  for (const [i, button] of layout.buttons.entries()) {
+    steps.push({ action: click(center(button)), shifts: gain.map(value => i === 0 ? -value : value), selected, box: button, strategy: 'align_profile_sums' });
+  }
+  return steps;
+}
+
+function findRoute(layout: Layout, sample: Sample, gain: number[], inputs: Directions, remaining: number,
+  limit: number, firstMove?: ReturnType<typeof profileMoves>[number]) {
   const queue: { offsets: number[]; selected: number; depth: number; first: Step | null;
     next?: { step: Step; offsets: number[] } }[] = [
-    { offsets: zero, selected: sample.selected, depth: 0, first: null },
+    { offsets: gain.map(() => 0), selected: sample.selected, depth: 0, first: null },
   ];
   const seen = new Set<string>();
-  for (let head = 0; head < queue.length && head < 4096; head++) {
+  for (let head = 0; head < queue.length; head++) {
+    if (head === limit) return { step: null, exhausted: false };
     const current = queue[head]!;
     if (current.first && satisfied(layout, totalsAfter(layout, sample, current.offsets))) {
-      return { ...current.first, routeLength: current.depth, ...(current.next ? {
+      const step = { ...current.first, routeLength: current.depth, ...(current.next ? {
         next: { command: profileCommand(layout, current.next.step), totals: totalsAfter(layout, sample, current.next.offsets) },
       } : {}) };
+      return { step, exhausted: false };
     }
     if (current.depth >= remaining) continue;
-    const { selected } = current, box = layout.selectors[selected]!;
-    const steps: Step[] = Object.entries(inputs).map(([action_ref, delta]) => ({
-      action: { action_ref, data: {} }, shifts: zero.map((_, i) => i === selected ? delta : 0),
-      selected, box, strategy: 'align_profile_sums',
-    }));
-    layout.selectors.forEach((selector, i) => {
-      if (i !== selected) steps.push({ action: click(center(selector)), shifts: zero, selected: i, box: selector, strategy: 'select_profile_for_residual' });
-    });
-    layout.buttons.forEach((button, i) => steps.push({
-      action: click(center(button)), shifts: gain.map(value => i === 0 ? -value : value), selected, box: button, strategy: 'align_profile_sums',
-    }));
+    const steps = firstMove && current.depth === 0 ? [firstMove] : profileMoves(layout, gain, inputs, current.selected);
     for (const step of steps) {
-      const offsets = current.offsets.map((value, i) => mod(value + step.shifts![i]!, sample.profiles[i]!.length));
+      const offsets = current.offsets.map((value, i) => mod(value + step.shifts[i]!, sample.profiles[i]!.length));
       const key = JSON.stringify([offsets, step.selected]);
       if (seen.has(key)) continue;
       seen.add(key);
@@ -194,7 +205,25 @@ function chooseStep(layout: Layout, sample: Sample, gain: number[] | null, input
       queue.push({ offsets, selected: step.selected, depth: current.depth + 1, first: current.first ?? step, next });
     }
   }
-  return null;
+  return { step: null, exhausted: true };
+}
+
+function chooseStep(layout: Layout, sample: Sample, gain: number[] | null, inputs: Directions, remaining: number): Step | null {
+  if (!gain) return { action: click(center(layout.buttons[1])), shifts: null, selected: sample.selected, box: layout.buttons[1], strategy: 'measure_collective_shift' };
+  return findRoute(layout, sample, gain, inputs, remaining, 4096).step;
+}
+
+function compareFirstMoves(layout: Layout, sample: Sample, chosen: Step, gain: number[], inputs: Directions, depth: number) {
+  return profileMoves(layout, gain, inputs, sample.selected).filter(option => !equal(option.action, chosen.action)).map(option => {
+    const search = findRoute(layout, sample, gain, inputs, depth, 512, option);
+    const immediate = gaugeReadings(layout, totalsAfter(layout, sample, option.shifts));
+    const count = (moves: number) => `${moves} ${moves === 1 ? 'command' : 'commands'}`;
+    const equalLength = search.step?.routeLength === depth;
+    const reason = search.step ? `This first move also leads to a route that meets all targets in ${count(search.step.routeLength)}.`
+      : search.exhausted ? `This first move cannot meet all targets within ${count(depth)} under the measured shifts.`
+        : `The search reached its limit before establishing whether this first move can meet all targets within ${count(depth)}.`;
+    return { option, equalLength, reason: `The first readings would be ${immediate} pixels, from left to right. ${reason}` };
+  });
 }
 
 function shiftReturn(proposal: Proposal, next: Sample | null): number[] | null {
@@ -264,7 +293,7 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
       const actions = [step.action];
       return { status: 'proposed', kind: periodicProfileAlignmentId, local: state, step, current, needId: need.id, actions,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action: step.action, expected_after: null, resolutionExplanation: explainStep(layout, current, step),
+        steps: [{ action: step.action, expected_after: null, resolutionExplanation: explainStep(layout, current, step, state.gain, inputs),
           ...(binding ? { point_binding: binding } : {}) }],
         sicSituationCard: { strategy: step.strategy, mode: state.gain ? 'solving' : 'exploration',
           need: 'Make all measured sums meet their targets', situation: label, evidence, agenda: [], control: step.box,

@@ -27,6 +27,7 @@ import {chooseRelativePlan,relativeReceipt} from './relative-motion-plan.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 import { explainConfigurationTrial, reviewConfigurationTrial } from './configuration-trial-explanation.ts';
 import { explainPreparedControl, reviewPreparedControl, showPreparedControlReturn } from './prepared-control-explanation.ts';
+import { showMobilityReturn } from './test-mechanism-mobility.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type {
   NativeFamily,
@@ -296,17 +297,21 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
   if (experiment.mechanism) return mechanismExplanation(experiment.mechanism);
   const mobility = experiment.mobilityProbe;
   if (mobility) {
-    const sites = mobility.sites.map(site => pointLabel(site.at)).join(', ');
     const previous = mobility.cause.tag === 'stagnation_repeated_cycle'
       ? 'The previous sequence brought the piece back to the same local arrangement.'
       : 'The previous moves kept the piece in the same region.';
     const best = mobility.sites[0];
+    const location = best && previewPosition(best.at);
+    const peers = mobility.sites.length - 1;
     const reason = best && best.priorMove !== null
-      ? `The part at ${pointLabel(best.at)} has moved before, so SIC tests an unused control from this arrangement.`
+      ? `The part at ${location} has moved before, so SIC tests an unused control from this arrangement.`
       : best?.contact
-        ? `The part at ${pointLabel(best.at)} is within one measured move, so SIC tests an unused control from here.`
+        ? `The part at ${location} is within one measured move, so SIC tests an unused control from here.`
         : 'Nearby parts have stayed in place so far. SIC tests an unused control to see whether any can be moved.';
-    return { why: `${previous} ${reason}`, expected: `Compare the parts at ${sites} before and after the command.`, mode: 'measurement' };
+    const expected = !location ? 'Compare the tracked parts with their starting positions.'
+      : !peers ? `Check whether the part at ${location} remains there after the command.`
+        : `Compare the part at ${location} and ${peers} other tracked ${peers === 1 ? 'part' : 'parts'} with their starting positions.`;
+    return { why: `${previous} ${reason}`, expected, mode: 'measurement' };
   }
   const unread = experiment.unreadIndicator;
   if (unread) {
@@ -424,9 +429,19 @@ function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v
   const mobility = outcome.mobilityProbe;
   if (mobility && !mobility.won) {
     const moved = mobility.outcomes.flatMap(part => part.status === 'moved' && part.actual
-      ? [`from ${pointLabel(part.at)} to ${pointLabel(part.actual)}`] : []);
+      ? [`from ${previewPosition(part.at)} to ${previewPosition(part.actual)}`] : []);
     if (moved.length) return { verdict: 'supported', observed: `The command moved ${moved.length} tracked ${moved.length === 1 ? 'part' : 'parts'} ${moved.join(' and ')}.` };
     if (mobility.outcomes.every(part => part.status === 'still')) return { verdict: 'refuted', observed: 'All tracked parts stayed in place after this command.' };
+    const observed = mobility.outcomes.find(part => part.status === 'unobserved');
+    if (observed) {
+      const stationary = mobility.outcomes.filter(part => part.status === 'still').length;
+      const known = stationary === 1 ? 'One tracked part stayed in place. '
+        : stationary > 1 ? `${stationary} tracked parts stayed in place. ` : '';
+      const reason = observed.matchingCount !== observed.previousCount
+        ? `The number of matching shapes changed from ${observed.previousCount} to ${observed.matchingCount}.`
+        : 'The other matching shapes could not be located in their earlier positions.';
+      return { verdict: 'undecided', observed: `${known}SIC could not follow the part that started at ${previewPosition(observed.at)}. ${reason}` };
+    }
     return { verdict: 'undecided', observed: 'The return did not identify a moved part among the candidates.' };
   }
   const indicator = outcome.unreadIndicator;
@@ -1100,7 +1115,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       ].filter(Boolean).join(' ');
       const previewReturn = preview && `SIC projected that the piece at ${previewPosition(preview.from)} would reach the marker at ${previewPosition(preview.indicated)}.${previewChange ? ` ${previewChange}` : ''} The board transition leaves that arrival unverified.`;
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
-        ? showPreparedControlReturn(outcome?.transport, a, n, frames) : undefined);
+        ? showPreparedControlReturn(outcome?.transport, a, n, frames)
+          ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames)) : undefined);
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }

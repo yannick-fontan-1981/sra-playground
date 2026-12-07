@@ -140,17 +140,24 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     reason = `With the recorded routes in place, the controlled piece heads to ${goal} with ${remaining} left.`;
   }
   const support = firstRecordedRouteSupport(recording);
+  const watched = recording.node?.peer_support[0];
+  const arrivesAtContact = !!recording.node && equal(expected, destination);
+  const contactTest = watched && (arrivesAtContact || !choiceBasis || recording.route.length === choiceBasis.moves)
+    ? `A visible connection leads from the contact to a distant part near ${location(watched)}. Reaching the contact tests whether that part changes.`
+    : undefined;
   const dependency = support && `${support.index ? 'The route later lands' : 'This move lands'} at ${location(support.landing)} on step ${support.tick}. `
     + (support.timedShift ? `That landing uses floor exposed by a shift recorded for step ${support.atStep}.`
       : `That landing uses floor opened when the recorded piece reaches ${location(support.contact)} on step ${support.atStep}.`);
   return {
-    ...(recentCrossing && !recording.node ? { purpose: 'Continue from the verified crossing to the destination',
-      primaryEvidence: recentCrossing.ref } : {}),
-    why: `${reason} ${dependency ?? (replay.support
+    ...(recentCrossing && !recording.node ? { purpose: 'Continue from the verified crossing to the destination', primaryEvidence: recentCrossing.ref }
+      : support?.ref ? { primaryEvidence: support.ref } : {}),
+    why: [reason, contactTest, dependency ?? (replay.support
       ? `This landing uses ground at ${location(replay.support)} that an earlier recording is predicted to restore.`
       : replay.hasRecordings ? `This landing fits the measured geometry and the recorded pieces’ positions on step ${tick}.`
-        : 'The next landing follows the geometry and direction commands already measured.')}`,
-    expected: [`Check the controlled piece at ${location(expected)}.`, ...replay.check.map(check => `Also check for ${check}.`)].join(' '),
+        : 'The next landing follows the geometry and direction commands already measured.')].filter(Boolean).join(' '),
+    expected: [`Check the controlled piece at ${location(expected)}.`,
+      ...(arrivesAtContact && watched ? [`Compare the connected part near ${location(watched)} before and after contact.`] : []),
+      ...replay.check.map(check => `Also check for ${check}.`)].join(' '),
   };
 }
 

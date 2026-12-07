@@ -354,12 +354,19 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       const actions = [action];
       const outlet = isOutlet(choice);
       const chamberAt = (chamber: Chamber) => `the chamber at row ${chamber.box[1] + 1}, column ${chamber.box[0] + 1}`;
+      const outletAt = `the outlet at row ${memory.outlet[1] + 1}, column ${memory.outlet[0] + 1}`;
+      const stocked = (chamber: Chamber) => {
+        const descriptions = chamber.contents.slice(0, 2).map(([ink, pixels]) =>
+          `${pixels} ${colorName(ink, observation.palette ?? [])} ${pixels === 1 ? 'pixel' : 'pixels'}`);
+        return descriptions.length && chamber.contents.length <= 2 ? descriptions.join(' and ')
+          : `${chamber.filled} visible material pixels`;
+      };
       let why = wait ? `SIC is waiting for the process in ${chamberAt(choice)} to finish. Give it another turn to check whether the contents or marking change.`
-        : outlet ? 'This marked chamber contains material and the same outlet produced official progress on an earlier board.'
-          : startsBatch(choice) ? 'The marked chamber can start the next batch. Its position and contents match the preparation for the downstream outlet.'
-            : sourceAt(choice) >= 0 ? 'This marked source is part of the current batch and its input is still available to try.'
-              : available(choice) ? `The marked chamber contains ${choice.filled} occupied pixels. Its input can test what happens to that material.`
-                : 'The marked chamber is an available control for advancing the process, with its material effect still to be checked.';
+        : outlet ? `This marked chamber contains ${stocked(choice)}. Running the same outlet previously advanced the level.`
+          : startsBatch(choice) ? `This chamber contains ${stocked(choice)} and lines up with ${outletAt}. SIC tests whether the marked control starts processing the batch.`
+            : sourceAt(choice) >= 0 ? `This marked chamber contains ${stocked(choice)} and is one of the sources selected for the current batch. Its input is still unused.`
+              : available(choice) ? `The marked chamber contains ${stocked(choice)}. SIC tries its control to find out whether this material can move toward ${outletAt}, which previously advanced the level.`
+                : `SIC tries the marked control in ${chamberAt(choice)} to see whether it changes the chamber or makes material available farther along.`;
       const alternative = marked && ordered.slice(ordered.indexOf(marked) + 1)
         .find(chamber => outletControl(scene, memory, chamber, rows) !== null);
       const priorities = [
@@ -370,11 +377,14 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       ];
       let alternatives;
       if (alternative) {
-        const comparison = rank(choice) > rank(alternative)
-          ? priorities.find(({ matches }) => matches(choice) && !matches(alternative))!.reason
-          : downstream && downstream(choice) > downstream(alternative)
-            ? 'The chambers have equal priority, so SIC tries the one farther along the route toward the outlet first.'
-            : 'The chambers have equal priority and the board order puts the selected chamber first.';
+        const priority = rank(choice) > rank(alternative)
+          ? priorities.find(({ matches }) => matches(choice) && !matches(alternative))?.reason : undefined;
+        const firstOnBoard = choice.box[0] < alternative.box[0] ? 'farther left'
+          : choice.box[1] < alternative.box[1] ? 'higher in the same column' : null;
+        const comparison = priority ?? (downstream && downstream(choice) > downstream(alternative)
+          ? `Both controls have the same priority. SIC uses the one farther along the axis toward ${outletAt} first.`
+          : firstOnBoard ? `Both controls have the same priority. SIC uses the control ${firstOnBoard} to break the tie.`
+            : 'Both controls have the same priority and starting position. SIC tries the first one found.');
         why += ` SIC also considered ${chamberAt(alternative)}. ${comparison}`;
         alternatives = [{ id: `Use ${chamberAt(alternative)}`, applicability: 'applicable', result: 'lower_priority', reason: comparison }];
       }

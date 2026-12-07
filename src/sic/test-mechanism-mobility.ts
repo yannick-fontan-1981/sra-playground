@@ -1,8 +1,9 @@
-import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { same, diff, type XY } from './access-terrain.ts';
 import { visualLayout } from './witnessed-preview-transfer.ts';
 import { motorsFor, type ZoneRepeat } from './local-progress.ts';
 import type { Memory, Experiment } from './preparation-experiments.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 
 type Site = { role: string; at: XY; peers: XY[]; priorMove: number | null; contact: boolean };
 export type MobilityProbe = {
@@ -129,6 +130,7 @@ export function measureMobility(
       role: site.role,
       at: site.at,
       actual,
+      ...(live && !actual ? { matchingCount: group.length, previousCount: 1 + site.peers.length } : {}),
       status: !live ? 'inapplicable' : !actual ? 'unobserved' : same(actual, site.at) ? 'still' : 'moved',
     };
   });
@@ -138,4 +140,20 @@ export function measureMobility(
     moved: outcomes.filter((v) => v.status === 'moved').length,
     won: a.levels_completed > b.levels_completed || a.state === 'WIN',
   };
+}
+
+export function showMobilityReturn(
+  detail: ReturnType<typeof measureMobility>,
+  before: NativeObservation,
+  first: NativeRows,
+  settled: NativeRows,
+  frames: readonly NativeRows[] | undefined,
+) {
+  if (!frames?.length || detail.won) return undefined;
+  const layout = visualLayout(before, first);
+  const focus = detail.outcomes.filter(part => part.status !== 'inapplicable').slice(0, 4).flatMap(part => {
+    const body = layout[part.role]?.find(candidate => same(candidate.at, part.at));
+    return body ? [{ label: 'Tracked part before the command', box: body.box as NativeBox }] : [];
+  });
+  return observedTrackedRegions(frames, settled, focus);
 }
