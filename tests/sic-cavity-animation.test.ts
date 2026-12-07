@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { animationSlideDirection, observeSlideOpenings } from '../src/sic/cavity-access.ts';
+import { animationSlideDirection, observeSlideOpenings, reviewSettledOpenings } from '../src/sic/cavity-access.ts';
 import { acquireTemporalOpening, movingOpeningMask } from '../src/sic/temporal-cavity.ts';
 import { observedCommandFrontier, rememberCommandReturn, type ObservedCommandGraph } from '../src/sic/observed-command-frontier.ts';
 import { pairedOpenings } from '../src/sic/paired-opening.ts';
@@ -21,6 +21,18 @@ test('matching sides locate a slot whether its interior contains a piece or bare
   assert.deepEqual(pairedOpenings(board(0, 6)), [[3, 4, 4, 5]]);
   assert.deepEqual(pairedOpenings(board(9, 6)), [[3, 4, 4, 5]]);
   assert.deepEqual(pairedOpenings(board(9, 8)), []);
+});
+
+test('the opening comparison reports the settled appearance and points to the observed animation', () => {
+  const before = [[0, 2, 0], [0, 2, 0], [0, 0, 0]];
+  const middle = [[4, 2, 6], [4, 2, 6], [0, 0, 0]];
+  const settled = [[0, 2, 6], [0, 2, 6], [7, 0, 0]];
+  const openings = [[0, 0, 0, 1], [2, 0, 2, 1]] as const;
+  const result = reviewSettledOpenings(before, settled, [middle, settled], openings, false);
+  assert.equal(result?.reviewEvidence, 'One candidate opening changed appearance and one candidate opening kept its appearance on the settled board.');
+  assert.equal(result?.resolutionAnimation?.frameIndex, 1);
+  assert.deepEqual(result?.resolutionAnimation?.focus?.map(region => region.box), [openings[1], openings[0]]);
+  assert.equal(reviewSettledOpenings(before, before, [middle], openings, true)?.resolutionAnimation, undefined);
 });
 
 test('slide direction follows local steps across a wrap even if overall displacement reverses', () => {
