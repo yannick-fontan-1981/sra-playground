@@ -1,4 +1,4 @@
-import {bindWalkingSeries,walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-walking-series.ts';
+import {bindWalkingSeries,describeInterruptedWalk,walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-walking-series.ts';
 import { acquirePanelService, type PanelServiceAcquisition } from './observed-panel-services.ts';
 import { acquireMarkedOutlet } from './marked-compartment-flow.ts';
 import { acquireInstructionReturn, type SymbolAcquisition } from './symbol-contribution.ts';
@@ -1940,10 +1940,17 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           reason: scored ? 'official_boundary' : matched ? 'coverage_push_confirmed' : 'coverage_push_contradicted',
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
-      const step=proposal.walkingSeries?.[index];
-      if(step){
-        const matched=!!state.travel && walkingReturn(step,rows,afterRows,travelOccupies(state.travel,afterRows,step.to)&&!travelOccupies(state.travel,afterRows,step.from));
-        return {matched:scored||matched,seal_prefix:scored||!matched,reason:scored?'official_boundary':matched?'walk_confirmed':'walk_observation_changed'};
+      const step = proposal.walkingSeries?.[index];
+      if (step) {
+        const travel = state.travel;
+        const arrived = !!travel && travelOccupies(travel, afterRows, step.to) && !travelOccupies(travel, afterRows, step.from);
+        const matched = walkingReturn(step, rows, afterRows, arrived);
+        const active = !scored && !matched && !arrived ? observedTravelActor(travel, afterRows)?.split(',').map(Number) : undefined;
+        const observed = !scored && !matched && travel ? describeInterruptedWalk(arrived,
+          travelSquare(travel.grid, [step.to[0], step.to[1]]),
+          active ? travelSquare(travel.grid, [active[0]!, active[1]!]) : undefined) : undefined;
+        return { matched: scored || matched, seal_prefix: scored || !matched,
+          reason: scored ? 'official_boundary' : matched ? 'walk_confirmed' : 'walk_observation_changed', ...(observed ? { observed } : {}) };
       }
       if (!scored && proposal.contactExperiment && state.travel && state.coverage) {
         const matched = checkContactPrediction(proposal.contactExperiment, state.travel, state.coverage, afterRows);

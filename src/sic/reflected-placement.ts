@@ -11,7 +11,7 @@ import { sicNeedId } from './need-identity.ts';
 import type { DirectionalMotion } from './observed-translation.ts';
 import { checkObservedMotion, chooseObservedMotion, observedMotionModule } from './reflected-motion-card.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observeScopedWinningReaction } from './observed-role-completion.ts';
 import {
   countProjectedOrthogonalCoverage, coversOrthogonalTargets, measureOrthogonalReflection, moveOrthogonalContributor,
@@ -239,6 +239,13 @@ function orthogonalReturn(proposal: OrthogonalProposal, index: number, rows: Nat
   return expected ? reconcileOrthogonalReflection(expected, rows, previous) : selectOrthogonalContributor(previous, rows);
 }
 
+function selectedOrthogonalBox(world: OrthogonalWorld): NativeBox {
+  if (world.focus === 'piece') return orthogonalBox(world, world.pieces?.masks[world.pieces.active ?? -1] ?? world.body);
+  const line: NativePoint[] = world.focus === 0 ? [[world.axes[0], 0], [world.axes[0], world.size[1] - 1]]
+    : [[0, world.axes[1]], [world.size[0] - 1, world.axes[1]]];
+  return orthogonalBox(world, line.map(supportKey));
+}
+
 function countProjectedCoverage(world: World) {
   const body = new Set(world.bodies.flatMap(piece => [...piece]));
   const reflection = reflectCoverPoints(body, world.axis, world.dim);
@@ -312,9 +319,7 @@ function orthogonalProposal(family: string, local: OrthogonalState, ref: string,
   const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
   const id = 'reflected-placement:' + need.id;
   const action = plain(command), actions = Array.from({ length: Math.max(predictions.length, 1) }, () => action);
-  const axis = activeAxis === null ? null : orthogonalBox(world, activeAxis === 0
-    ? [supportKey([world.axes[0], 0]), supportKey([world.axes[0], world.size[1] - 1])]
-    : [supportKey([0, world.axes[1]]), supportKey([world.size[0] - 1, world.axes[1]])]);
+  const axis = activeAxis === null ? null : selectedOrthogonalBox(world);
   const target = world.targets.length;
   const shifts = layout.translation.flatMap((offset, dim) => offset ? [
     `${Math.abs(offset)} ${Math.abs(offset) === 1 ? 'cell' : 'cells'} ${dim === 0
@@ -328,8 +333,9 @@ function orthogonalProposal(family: string, local: OrthogonalState, ref: string,
     return { action: item, expected_after: prediction ?? null,
       resolutionExplanation: {
         why: `The arrangement that covers all ${target} marked cells needs SIC to ${desiredPosition}.`,
-        expected: covered === null ? 'Check whether a piece or a line of reflection receives the selection marker while the arrangement stays in place.'
+        expected: covered === null ? 'Check which piece or line receives the selection marker and whether the arrangement stays in place.'
           : `Compare the new positions of the reflected copies. The model projects coverage of ${covered} of ${target} marked cells at this step.`,
+        ...(covered === null ? { mode: 'measurement' as const } : {}),
       },
     };
   });
@@ -565,10 +571,18 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
           selections: world && !displacement ? [...local.selections, orthogonalFocusKey(local.world)] : [] };
         if (!world) return { events: [] };
         const focus = world.focus === 'piece' ? 'piece' : world.focus === 0 ? 'vertical line' : 'horizontal line';
-        const covered = countProjectedOrthogonalCoverage(world);
-        return { events: [], reviewEvidence: displacement
-          ? `The selected ${focus} reached its predicted position. The measured layout accounts for ${covered} of ${world.targets.length} marked cells under pieces or reflections.`
-          : `The selection moved to the ${focus}. The measured pieces and lines kept their positions.` };
+        if (displacement) {
+          const covered = countProjectedOrthogonalCoverage(world);
+          return { events: [],
+            reviewEvidence: `The selected ${focus} reached its predicted position. The measured layout accounts for ${covered} of ${world.targets.length} marked cells under pieces or reflections.` };
+        }
+        const animation = observedTrackedRegions(frames, rows, [
+          { label: 'Previous selection', box: selectedOrthogonalBox(local.world) },
+          { label: 'Selection after the command', box: selectedOrthogonalBox(world) },
+        ]);
+        const animatedWorld = animation && orthogonalReturn(proposal, index, frames[animation.frameIndex]!);
+        return { events: [], reviewEvidence: `The selection moved to the ${focus}. The measured pieces and lines kept their positions.`,
+          ...(animation && animatedWorld && orthogonalFocusKey(animatedWorld) === orthogonalFocusKey(world) ? { resolutionAnimation: animation } : {}) };
       }
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
       const { plan } = proposal, world = decodeReflectedWorld(local.world) as World;

@@ -72,7 +72,11 @@ test('a returned shape can change position separately from the shift shared by t
   assert.match(result?.reviewEvidence ?? '', /red shape appears 2 pixels left and 3 pixels up/);
   assert.match(result?.reviewEvidence ?? '', /2 other matched shapes share a shift of 2 pixels down/);
   assert.equal(result?.resolutionAnimation?.frameIndex, 1);
-  assert.equal(observeInputMovement(before, sameShift, [sameShift], []), undefined);
+  const shared = observeInputMovement(before, sameShift, [before, sameShift], []);
+  assert.match(shared?.reviewEvidence ?? '', /matched 3 shapes that all shifted 2 pixels down/);
+  assert.match(shared?.reviewEvidence ?? '', /Which shape responds directly to the command remains open/);
+  assert.equal(shared?.resolutionAnimation?.frameIndex, 1);
+  assert.equal(shared?.resolutionAnimation?.focus?.length, 4);
 });
 
 test('a scoped winning reaction shows the old board and leaves the predicted landing unverified', () => {

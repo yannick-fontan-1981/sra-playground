@@ -4405,7 +4405,7 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
       ? `The reflection put the first piece across the gap. Select the ${actor}, whose exchange can use that position to reach the other side.`
       : offer.kind === reserveSpanApproach
         ? `Both pieces can now reach the same region. Select the ${actor}, whose push can prepare a weight for a foothold beside the possible crossing.`
-      : actorSelectionReason(offer, index, actor),
+      : actorSelectionReason(offer, index, actor, h),
     expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
   };
   if (step.clearLinkedObstruction !== undefined) return {
@@ -4577,7 +4577,30 @@ const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' a
 
 const relaySquare = (cell: number) => boardSquare(decodeCell(cell));
 
-function actorSelectionReason(offer: Offer, index: number, actor: string) {
+function describeRelayHandoff(offer: Offer, actor: string, h: History) {
+  const leg = h.relay?.[0];
+  if (!leg || h.shape?.inks[leg.actor] !== offer.ink) return undefined;
+  const input = observedCommandLabel(leg.action);
+  const from = leg.before.actors[leg.actor], to = leg.after.actors[leg.actor];
+  if (!input || from === undefined || to === undefined) return undefined;
+  const move = from === to ? `The next command is ${input}, from ${relaySquare(from)}.`
+    : `${input} should move it from ${relaySquare(from)} to ${relaySquare(to)}.`;
+  const objectSource = leg.before.loads.filter(cell => !leg.after.loads.includes(cell));
+  const objectDestination = leg.after.loads.filter(cell => !leg.before.loads.includes(cell));
+  const support = leg.after.supports.find(cell => !leg.before.supports.includes(cell));
+  const otherEffect = support !== undefined ? ` That step is projected to create a foothold at ${relaySquare(support)}.`
+    : objectSource.length === 1 && objectDestination.length === 1
+      ? ` The projected object position changes from ${relaySquare(objectSource[0]!)} to ${relaySquare(objectDestination[0]!)}.` : '';
+  const steps = h.relay?.findIndex(step => step.actor !== leg.actor) ?? -1;
+  const handoff = steps > 0 ? ` The planned route uses this piece for ${steps} ${steps === 1 ? 'command' : 'commands'} before control changes again.` : '';
+  return `The planned route needs the ${actor} to act next. ${move}${otherEffect}${handoff}`;
+}
+
+function actorSelectionReason(offer: Offer, index: number, actor: string, h: History) {
+  if (offer.kind === 'select_actor_for_relay_plan') {
+    const handoff = describeRelayHandoff(offer, actor, h);
+    if (handoff) return handoff;
+  }
   if (offer.kind === 'resume_movement_measurement_after_control_test') {
     return `The previous click confirmed that the other piece can be selected. Return control to the ${actor}, whose movement is already observed, to measure the remaining directions from its last observed position.`;
   }

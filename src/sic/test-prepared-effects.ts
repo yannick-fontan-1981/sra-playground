@@ -1,7 +1,7 @@
 import { addressedCommandLabel, observedCommandLabel } from './public-command-label.ts';
 import {preparedSpatialSeries,spatialStance,type SpatialStep} from './prepared-spatial-series.ts';
 import {preparedWalk,preparedStance,preparedExperimentAt} from './prepared-walking-series.ts';
-import {walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-walking-series.ts';
+import {describeInterruptedWalk,walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-walking-series.ts';
 import {canCompareAnotherPreparation,nextLocalLevel,revisitedChoice,stalledLocal} from './prospective-local-use.ts';
 import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts';
 import {rememberRelayControl} from './relay-control.ts';
@@ -1061,11 +1061,14 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         const matched=spatialStance(p.experiment,spatial,i,a,next,true);
         return {matched:boundary||matched,seal_prefix:boundary||!matched,reason:boundary?'official_boundary':matched?spatial.kind+'_pose_confirmed':'participant_pose_changed'};
       }
-      const step=p.walkingSeries?.[i];
-      if(step){
-        const boundary=b.level_epoch!==a.level_epoch || a.levels_completed>b.levels_completed;
-        const matched=walkingReturn(step,first,next,preparedStance(p.experiment,i,a,next,true));
-        return {matched:boundary||matched,seal_prefix:boundary||!matched,reason:boundary?'official_boundary':matched?'walk_confirmed':'walk_observation_changed'};
+      const step = p.walkingSeries?.[i];
+      if (step) {
+        const boundary = b.level_epoch !== a.level_epoch || a.levels_completed > b.levels_completed;
+        const arrived = preparedStance(p.experiment, i, a, next, true);
+        const matched = walkingReturn(step, first, next, arrived);
+        return { matched: boundary || matched, seal_prefix: boundary || !matched,
+          reason: boundary ? 'official_boundary' : matched ? 'walk_confirmed' : 'walk_observation_changed',
+          ...(!boundary && !matched ? { observed: describeInterruptedWalk(arrived) } : {}) };
       }
       const won = a.levels_completed > b.levels_completed;
       return {
