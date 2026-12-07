@@ -71,6 +71,14 @@ function rationaleQuality(row) {
 const vague = /^(?:the (?:settled board|native check|game increased|game recorded another|game returned)|a command return was recorded|part of the board changed|this action has no comparable)/i;
 const locatedStop = /^the settled board confirms that the piece at row \d+, column \d+ (?:stops at row \d+, column \d+|stays there)\b/i;
 const vagueReturn = text => vague.test(text ?? '') && !locatedStop.test(text ?? '');
+function testQuality(row) {
+  const picturedVerdict = row.comparisonFrame && ['supported', 'refuted'].includes(row.experimentVerdict);
+  const checked = row.matched !== null || picturedVerdict;
+  const specificResult = row.result && !vagueReturn(row.result);
+  if (checked && specificResult) return 1;
+  if (row.expected && row.comparisonFrame && row.recordedEffect && specificResult) return .8;
+  return checked && row.why ? .65 : checked || row.outcome ? .4 : .1;
+}
 const roles = /\b(?:crate|water|mirror|door|gate|button|pressure plate|platform|enemy|key|furnace|carrier|switch|teleport)\b/i;
 const opaque = /\b(?:[a-z]+_[a-z_]+|(?:OP|ACTION|P)\d+|observation_ref|native check matched)\b/i;
 const alternative = /\b(?:compare|either|choose|instead|alternative|only|versus|whether|otherwise|if|failed|blocked|closer|shorter|more|less|best)\b/i;
@@ -204,12 +212,7 @@ function rate(level) {
   const rationale = onFive(mean(use.map(rationaleQuality)));
   const evidence = onFive(mean(use.map(row => row.evidence || row.prior.length && /\b(?:action|source|evidence)\b/i.test(row.why ?? '') ? 1
     : row.proof && row.why ? .8 : row.proof ? .5 : row.prior.length ? .25 : 0)));
-  const test = onFive(mean(use.map(row => {
-    const picturedVerdict = row.comparisonFrame && ['supported', 'refuted'].includes(row.experimentVerdict);
-    const checked = row.matched !== null || picturedVerdict;
-    return checked && row.result && !vagueReturn(row.result) ? 1
-      : checked && row.why ? .65 : checked || row.outcome ? .4 : .1;
-  })));
+  const test = onFive(mean(use.map(testQuality)));
   const grouping = problems.groupedNonconsecutive.count / Math.max(1, phases.length);
   const continuity = onFive(Math.max(0, .6 * ratio(ranked.length, use.length) + .4 * ratio(phases.filter(phase => phase.rationale).length, Math.max(1, phases.length))
     - .25 * grouping - (problems.terminalGap.count ? .2 : 0)));
