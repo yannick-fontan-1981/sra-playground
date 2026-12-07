@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chooseSupplyCommand, supplyOutcome, type SupplyLayout } from '../src/sic/supply-distribution.ts';
+import { chooseSupplyCommand, reviewSupplyReturn, supplyOutcome, type SupplyLayout } from '../src/sic/supply-distribution.ts';
 
 function paintGate(rows: number[][], point: readonly [number, number], isOpen: boolean) {
   const halves = [[-3, -1], [-3, 0], [-3, 1], [-2, -1], [-1, -1],
@@ -22,8 +22,13 @@ test('a flat storage reading permits another charge only with the loss outlet is
   };
   assert.equal(chooseSupplyCommand(render(true, false), layout)?.kind, 'close_loss');
   const charge = { kind: 'charge_storage', target: pump } as const;
-  assert.equal(supplyOutcome(charge, layout, render(false, false), render(false, true)), 'stock_decreased_without_resolved_storage_rise');
-  assert.equal(supplyOutcome(charge, layout, render(false, false), render(true, true)), null);
+  const before = render(false, false), after = render(false, true);
+  const outcome = supplyOutcome(charge, layout, before, after);
+  assert.equal(outcome, 'stock_decreased_without_resolved_storage_rise');
+  const review = reviewSupplyReturn(charge, layout, before, after, [after], outcome!);
+  assert.equal(review.resolutionFinding?.verdict, 'undecided');
+  assert.match(review.reviewEvidence, /went from 26 to 22 pixels.*Where the material went remains unverified/);
+  assert.equal(supplyOutcome(charge, layout, before, render(true, true)), null);
 });
 
 test('priming a buffered inlet requires its gate open and the other branch isolated', () => {

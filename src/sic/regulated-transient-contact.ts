@@ -26,6 +26,8 @@ export type RegulatedChoice = {
   strategy: Strategy; action: NativeCommand; source: NativeBox; peer: NativeBox; meter: NativeBox; projected: NativePoint | null;
   count: number; expectedSign: number | null; shot: string | null; evidence: string[];
   sourceCandidate?: string; impact?: Impact; avoidedPortals?: NativeBox[];
+  deferredAim?: { kind: 'no_contact' } | { kind: 'unstable'; lowerSetting: number }
+    | { kind: 'already_tried'; point: NativePoint };
 };
 
 const nearbyAimOffsets = [1, -1, 2, -2, 3, -3].map(step => step * (2 * Math.PI / 72));
@@ -112,7 +114,8 @@ export function chooseRegulatedContact(witness: CurveWitness, observation: Nativ
       available.includes(opposites[input]!) && (newContext || !witness.controls[opposites[input]!]));
     const input = increase ?? (adjustment && opposites[adjustment[0]]);
     return input ? { ...view, strategy: increase ? 'raise_trajectory_clearance' : 'measure_trajectory_adjustment',
-      action: { action_ref: input, data: {} }, projected: null, expectedSign: increase ? 1 : null, shot: null } : null;
+      action: { action_ref: input, data: {} }, projected: null, expectedSign: increase ? 1 : null, shot: null,
+      deferredAim: { kind: 'no_contact' } } : null;
   }
   const excludedAims = recalibrateObservedTrajectory ? witness.attempted.flatMap(shot => {
     const [magnitude, x, y] = shot.split(',').map(Number);
@@ -184,8 +187,11 @@ export function chooseRegulatedContact(witness: CurveWitness, observation: Nativ
   const input = increase?.[0] ?? available.find(action => /^ACTION[1-4]$/.test(action) && !witness.controls[action]);
   if (!input) return null;
   const strategy = increase ? 'raise_trajectory_clearance' : 'measure_trajectory_adjustment';
+  const deferredAim: RegulatedChoice['deferredAim'] = !point ? { kind: 'no_contact' }
+    : !guard.contact_solution ? { kind: 'unstable', lowerSetting: guardCount }
+      : { kind: 'already_tried', point: [point[1], point[0]] };
   return { ...view, strategy, action: { action_ref: input, data: {} }, projected: null,
-    expectedSign: increase ? 1 : null, shot: null, ...(sourceCandidate ? { sourceCandidate } : {}) };
+    expectedSign: increase ? 1 : null, shot: null, deferredAim, ...(sourceCandidate ? { sourceCandidate } : {}) };
 }
 
 export function measureRegulatedAdjustment(choice: RegulatedChoice, first: NativeRows, second: NativeRows): number | null {
