@@ -10,7 +10,7 @@ import { visualLayout, type PreviewLearning, type VisualLayout } from './witness
 import { previewLaw, transform, type ProbePattern } from './reachable-preview-configurations.ts';
 import { contactProject, edgeKey, stepCell, type Board, type Project, type Step } from './contact-frontier-search.ts';
 
-type Ground = { role: string; actor: string; origin: XY; pitch: XY; width: number };
+type Ground = { role: string; actor: string; origin: XY; pitch: XY; width: number; scoringObservationRef?: string };
 type RelayRun = { ground:Ground; plan:RelayPlan; pivotRole:string; cargoRole:string; transfer:string; witness:string; expected:string };
 export type FrontierContact = Ground & {
   controlRole?: string;
@@ -294,7 +294,7 @@ function fittedTransport(
 function contactBoard(m: ContactMemory, l: PreviewLearning, o: NativeObservation, rows: NativeRows, paired = false) {
   const layout = visualLayout(o, rows),
     available = new Set(o.available_action_refs);
-  const targets: { actor: string; marker: string; offset?: XY }[] = [...(l.terminal ?? [])];
+  const targets: { actor: string; marker: string; offset?: XY; after?: string }[] = [...(l.terminal ?? [])];
   if (m.explorer) targets.push({ actor: m.explorer.actor, marker: '' });
   for (const goal of targets) {
     const partial = m.partialSubject;
@@ -310,7 +310,8 @@ function contactBoard(m: ContactMemory, l: PreviewLearning, o: NativeObservation
       origin: XY = [anchor[0] % pitch[0], anchor[1] % pitch[1]];
     const width = Math.ceil((2 * rows[0]!.length - origin[0]) / pitch[0]),
       height = Math.ceil((2 * rows.length - origin[1]) / pitch[1]);
-    const g: Ground = { actor: goal.actor, role: goal.marker, origin, pitch, width };
+    const g: Ground = { actor: goal.actor, role: goal.marker, origin, pitch, width,
+      ...(goal.after ? { scoringObservationRef: goal.after } : {}) };
     const actor = cell(bodies[0]!.at, g),
       goals = markers.map((v) => cell([v.at[0] - (goal.offset?.[0] ?? 0), v.at[1] - (goal.offset?.[1] ?? 0)], g));
     const motors = controls.motors.map((m) => ({
