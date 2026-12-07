@@ -119,6 +119,13 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
 
 export const forecastRelayReflection = (model:RelayModel,state:RelayState):number[] => reflection(model,state)?.keys??[];
 
+export function projectRelayReflection(model: RelayModel, before: RelayState, actor: number): RelayStep | undefined {
+  if (!model.trigger) return undefined;
+  const result = reflection(model, before);
+  if (!result || model.refutedTransitions?.has(relayTransitionKey(before, actor, model.trigger, result.state))) return undefined;
+  return { actor, action: model.trigger, before, after: result.state, projected: result.keys };
+}
+
 function jointMoves(model: RelayModel, state: RelayState, start: number, axis: number,
   ranges: NonNullable<RelayModel['jointMotion']>[number]) {
   const moving = new Map([[start, start + axis]]);
