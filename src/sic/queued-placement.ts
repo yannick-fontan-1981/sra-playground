@@ -81,7 +81,7 @@ function contrastBestPlacement(comparison: QueuedFieldComparison | undefined, me
   const other = observedCommandLabel(best.firstInput) ?? best.firstInput;
   const firstDifference = selected.rank.findIndex((score, i) => score !== best.rank[i]);
   if (firstDifference === 0) return measured
-    ? ` The best evaluated plan starting with ${other} forecasts ${best.rank[0]} clears in its least favorable case.`
+    ? ` SIC chose this start because the best plan starting with ${other} has a lower minimum of ${best.rank[0]} cleared cells.`
     : ` The best plan starting with ${other} clears cells immediately under ${best.rank[0]} of the same rules.`;
   if (firstDifference === 1) {
     if (!measured) return ` Starting with ${other} works under as many rules and forecasts fewer total clears across them.`;
@@ -295,9 +295,9 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
       const rule = measuredRules?.length === 1 ? measuredLineRule(measuredRules[0]) : '';
       const alternatives = comparison ? placementComparison(comparison, directOutcomes.length, alreadyMeasured, !!horizon) : [];
       const reason = horizon
-        ? `The plan forecasts ${horizon.projected} clears across ${horizon.groups} visible ${horizon.groups === 1 ? 'group' : 'groups'}${measuredRules?.length === 1 ? '' : ' even under the least favorable rule evaluated'}.`
+        ? `The plan forecasts ${horizon.projected} clears across ${horizon.groups} visible ${horizon.groups === 1 ? 'group' : 'groups'}${measuredRules?.length === 1 ? '' : ' in the lowest forecast among the tested clearing rules'}.`
         : alreadyMeasured && direct
-          ? `The lowest forecast clears ${direct.rank[0]} cells for the current group${direct.depth_bound > 1 ? ` and up to ${direct.depth_bound - 1} later ${direct.depth_bound === 2 ? 'group' : 'groups'}` : ''}.`
+          ? `Across the tested clearing rules${direct.depth_bound > 1 ? ' and readings of the next groups' : ''}, the lowest forecast clears ${direct.rank[0]} cells for the current group${direct.depth_bound > 1 ? ` and up to ${direct.depth_bound - 1} later ${direct.depth_bound === 2 ? 'group' : 'groups'}` : ''}.`
           : `This placement is forecast to clear cells immediately under ${directOutcomes.filter(outcome => outcome.removed > 0).length} of ${directOutcomes.length} tested rules. SIC favors placements that work under more of those rules.`;
       const probeAlternatives = !first ? [...ambiguous, ...untried].filter(input => input !== action_ref && unmeasuredHere(input)).map(input => ({
         id: observedCommandLabel(input) ?? input, applicability: 'applicable', result: 'lower_priority',
@@ -314,7 +314,8 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
           const previousValues: readonly number[] = preparations[index - 1]?.values ?? mark.values;
           const primaryEvidence = control?.evidence?.at(-1);
           const options = index === 0 ? (first ? alternatives : probeAlternatives) : [];
-          const motive = index === 0 ? reason + contrastBestPlacement(comparison, alreadyMeasured, !!horizon) + rule : '';
+          const motive = index === 0 ? reason + contrastBestPlacement(comparison, alreadyMeasured, !!horizon) + rule
+            : `This continues the placement chosen before preparing the group. ${reason}`;
           const resolutionExplanation = change && control?.kind === 'translate' ? {
             why: `Shift the group from column ${previousColumn + 1} to ${change.column + 1} to reach the planned placement in column ${placementColumn + 1}. ${motive}`.trim(),
             expected: `The group should shift to column ${change.column + 1} and keep the same order.`,
