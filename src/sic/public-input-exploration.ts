@@ -1535,6 +1535,13 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
+      const previousDirection = inputExplanation && frontier.depth === 0 && command.action_ref === inputChoice?.probe
+        ? execution?.readPriorDirectionalScene?.((_rows, before) =>
+          before.level_epoch === observation.level_epoch && before.frame_hash === observation.frame_hash
+          && before.available_action_refs.length === observation.available_action_refs.length
+          && before.available_action_refs.every(ref => observation.available_action_refs.includes(ref)) ? true : null)
+        : null;
+      const repeatedDirection = previousDirection?.command === command.action_ref ? addressedCommandLabel(command.action_ref) : undefined;
       const frontierTest = inputChoice && frontier.depth > 0 && frontier.first?.destination
         ? addressedCommandLabel(inputChoice.probe) : undefined;
       const comparisonExplanation = inputExplanation && frontierTest && frontier.first ? {
@@ -1543,6 +1550,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ? 'Match the playing area, panel and available commands from the earlier return of this command.'
           : 'Match the board and available commands from the earlier return of this command.',
         primaryEvidence: frontier.first.evidence,
+      } : inputExplanation && repeatedDirection && previousDirection ? {
+        ...inputExplanation,
+        purpose: `Repeat ${repeatedDirection} on the same visible board`,
+        why: `The preceding ${repeatedDirection} returned to the same visible board with the same commands. ${inputExplanation.why}`,
+        primaryEvidence: previousDirection.afterRef,
       } : inputExplanation;
       const repeatedProbe = box && (selected.id === 'test_repeated_marker' ? { target: box, kind: 'marker' as const }
         : selected.id === 'test_repeated_target' ? { target: box, kind: 'rectangle' as const } : undefined);
@@ -2091,7 +2103,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const scope = proposal.panel ? 'playing area, panel and available commands' : 'board and available commands';
         const next = setupCommands
           ? `The route to test ${test} has ${setupCommands} known ${setupCommands === 1 ? 'step' : 'steps'} left.`
-          : `${test} remains untried in this arrangement.`;
+          : `${test} remains pending in this comparison.`;
         observed = matched ? `The ${scope} match the earlier return. ${next}`
           : `The ${scope} differ from the earlier return. This step did not reproduce the arrangement needed for the route to test ${test}.`;
       }
