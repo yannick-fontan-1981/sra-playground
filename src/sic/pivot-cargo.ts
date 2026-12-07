@@ -2,7 +2,7 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
@@ -18,7 +18,9 @@ type Layout = { origin: NativePoint; pitch: number; floor: string[]; destination
 type Position = { actor: NativePoint; cargo: NativePoint[][]; held: number; delivered: number };
 type Intent = 'move' | 'attach' | 'turn' | 'drop';
 type Move = { input: string; intent: Intent; next: Position; subject: number };
-type Memory = { epoch: number; layout: Layout; at: Position; steps: Move[]; refs: string[]; moves: boolean; interactions: Intent[]; failed: boolean };
+type CargoPlan = { length: number; method: 'shorter_sequences_first' | 'compare_placements' };
+type Memory = { epoch: number; layout: Layout; at: Position; steps: Move[]; plan?: CargoPlan;
+  refs: string[]; moves: boolean; interactions: Intent[]; failed: boolean };
 type Landing = { point: NativePoint; pixels?: number[] };
 type Proposal = NativeProposal & { local: Memory; move: Move; needId: string; landings?: Landing[][]; floorSamples?: string[] };
 type ReceiverBinding = { cargo: number; receiver: number };
@@ -125,6 +127,18 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
   return { alternatives, comparison };
 }
 
+function explainDeliveryOrder({ steps, plan }: Memory, index: number): string {
+  if (index !== 0 || plan?.length !== steps.length) return '';
+  const deliveries = steps.filter(step => step.intent === 'drop');
+  const first = deliveries[0];
+  if (!first || deliveries.length < 2) return '';
+  const placement = cargoCells(first.next.cargo[first.subject]!);
+  const basis = plan.method === 'shorter_sequences_first'
+    ? `The first complete route found while checking shorter sequences first takes ${steps.length} commands.`
+    : `Of the complete routes found while comparing placements, this one uses the fewest commands (${steps.length}).`;
+  return ` ${basis} Placing the first group at ${placement} leaves a route to deliver the remaining groups.`;
+}
+
 function explainCargoStep(local: Memory, move: Move, index: number) {
   const at = local.steps[index - 1]?.next ?? local.at;
   const interactionIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
@@ -162,21 +176,22 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
   const comparison = move.intent === 'move' && index === 0 && stance && approach
     ? compareCargoApproaches(local.layout, at, move.input, stance, approach) : undefined;
   const walk = approach ? ` The approach takes ${moveCount(approach)}.` : '';
+  const deliveryOrder = explainDeliveryOrder(local, index);
   switch (move.intent) {
     case 'attach': return { purpose: 'Attach the nearby group of tiles for transport',
-      why: `The only undelivered group within reach has tiles at ${cargoCells(at.cargo[move.subject]!)}.${deliveredAt || ' Attach it so it can be moved to a compatible receiving area.'}`,
-      expected: `Look for a color change on ${tiles} that indicates attachment. Their positions should stay the same.` };
+      why: `The only undelivered group within reach has tiles at ${cargoCells(at.cargo[move.subject]!)}.${deliveryOrder || deliveredAt || ' Attach it so it can be moved to a compatible receiving area.'}`,
+      expected: `Look for ${tileCount === 1 ? 'the tile' : `all ${tileCount} tiles`} to take on the attachment color while staying in place.` };
     case 'turn': {
       const rotated = move.next.cargo[move.subject]!;
       const fits = placement && cargoFootprint(placement) === cargoFootprint(rotated)
         && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!);
       return { purpose: 'Turn the attached group around the marked cell',
         why: `The controlled piece is on a marked turning cell at ${cellPosition(at.actor)}. A turn here puts the held tiles into free cells at ${cargoCells(rotated)}.${fits
-        ? ' This orientation fits the receiving cells later in the plan.' : ''}${deliveredAt}`,
+        ? ' This orientation fits the receiving cells later in the plan.' : ''}${deliveredAt}${deliveryOrder}`,
         expected: `The controlled piece should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.`, ...rotationFocus };
     }
     case 'drop': return { purpose: 'Release the group over its receiving cells',
-      why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
+      why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.${deliveryOrder}`,
       expected: 'Look for the attachment color to clear while the tiles stay on the receiving cells.' };
     case 'move': return { purpose: nextGoal, why: (nextInteraction?.intent === 'attach'
       ? `Reach ${destination} so the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} is within reach for attachment.`
@@ -185,7 +200,7 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
         : nextInteraction?.intent === 'drop'
           ? `Move the attached group onto the receiving cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}. From ${destination}, the controlled piece can release it in place.`
           : 'The route gives the controlled piece and any attached tiles enough space for the next move.')
-      + walk + (comparison ? ` ${comparison.comparison}` : ''),
+      + walk + (comparison ? ` ${comparison.comparison}` : '') + deliveryOrder,
     expected: `The controlled piece should reach ${cellPosition(move.next.actor)}.`
       + (at.held < 0 ? ' The other tiles should stay where they are.' : ` The attached group should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`),
     ...rotationFocus, ...(projectedPaths ? { projectedPaths } : {}),
@@ -432,7 +447,7 @@ function observeAttachmentSplit(layout: Layout, at: Position, move: Move, before
     freeColors: [...layout.freeColors, ...parts.map(() => free)],
     ...(layout.receiverColors ? { receiverColors: [...layout.receiverColors, ...parts.map(() => layout.receiverColors![subject]!)] } : {}),
   };
-  return { layout: refined, next };
+  return { layout: refined, next, changed, resting };
 }
 
 function witnessed(rows: NativeRows, layout: Layout, at: Position, move: Move): boolean {
@@ -494,7 +509,9 @@ function initial(rows: NativeRows, epoch: number, witness: CargoWitness | null):
     const steps = search(layout, layout.initial);
     return steps?.length ? [{ layout, steps }] : [];
   });
+  let method: CargoPlan['method'] = 'shorter_sequences_first';
   if (!options.length && witness?.receivers?.length) {
+    method = 'compare_placements';
     const bindingLayouts = measure(rows, !ordinary.length, witness.receivers)
       .filter(layout => witness.pitch === layout.pitch && witness.actorColor === layout.actorColor && witness.core === layout.core);
     for (const varyPlacements of [false, true]) {
@@ -509,7 +526,8 @@ function initial(rows: NativeRows, epoch: number, witness: CargoWitness | null):
   const { layout, steps } = options[0]!;
   const prior = witness?.pitch === layout.pitch && witness.actorColor === layout.actorColor && witness.core === layout.core ? witness : null;
   if (!ordinary.length && !prior) return null;
-  return { epoch, layout, steps, at: layout.initial, refs: prior?.refs ?? [], moves: !!prior, interactions: prior?.interactions ?? [], failed: false };
+  return { epoch, layout, steps, at: layout.initial, plan: { length: steps.length, method },
+    refs: prior?.refs ?? [], moves: !!prior, interactions: prior?.interactions ?? [], failed: false };
 }
 
 function acquireMotion(rows: NativeRows, ref: string, epoch: number, execution: NativeExecution | undefined): Memory | null {
@@ -527,7 +545,9 @@ function acquireMotion(rows: NativeRows, ref: string, epoch: number, execution: 
     return steps?.length ? [{ layout, at: next, steps }] : [];
   });
   if (options.length !== 1) return null;
-  return { ...options[0]!, epoch, moves: true, interactions: [], failed: false, refs: [receipt.beforeRef, ref] };
+  const option = options[0]!;
+  return { ...option, epoch, plan: { length: option.steps.length, method: 'shorter_sequences_first' },
+    moves: true, interactions: [], failed: false, refs: [receipt.beforeRef, ref] };
 }
 
 export function createSicPivotCargo(family = pivotCargoId, transferObservedMotion = false): NativeFamily<Proposal> {
@@ -654,10 +674,22 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
       const matched = witnessed(second, local.layout, local.at, move);
       const split = !matched ? observeAttachmentSplit(local.layout, local.at, move, first, second) : null;
       if (split) {
-        const steps = search(split.layout, split.next) ?? searchByDelivery(split.layout, split.next, true);
-        state = { ...local, layout: split.layout, at: split.next, steps: steps ?? [], failed: !steps,
+        const direct = search(split.layout, split.next);
+        const steps = direct ?? searchByDelivery(split.layout, split.next, true);
+        const plan: CargoPlan | undefined = steps ? {
+          length: steps.length, method: direct ? 'shorter_sequences_first' : 'compare_placements',
+        } : undefined;
+        state = { ...local, layout: split.layout, at: split.next, steps: steps ?? [], plan, failed: !steps,
           interactions: [...new Set<Intent>([...local.interactions, 'attach'])], refs: [...local.refs.slice(-5), after.observation_ref] };
-        return { events: [], reviewEvidence: 'Only the adjacent portion changed to the carried color. The rest of the touching tiles stayed in place.' };
+        const changed = split.changed.length, total = changed + split.resting.length;
+        const observed = `Only ${changed} of the ${total} touching tiles took on the attachment color. The rest kept their color and position. SIC now treats them as separate groups.`
+          + (steps ? ` It found a new route with ${steps.length} commands from this arrangement.`
+            : ' It found no complete route from this arrangement within its search limits.');
+        const resolutionAnimation = observedTrackedRegions(frames, second, [
+          { label: 'Tiles that attached', box: tileGroupBox(local.layout, split.changed) },
+          { label: 'Tiles that stayed separate', box: tileGroupBox(local.layout, split.resting) },
+        ]);
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed }, resolutionAnimation };
       }
       state = { ...local, failed: !matched, at: matched ? move.next : local.at, steps: matched ? local.steps.slice(1) : local.steps,
         moves: local.moves || matched && move.intent === 'move',
