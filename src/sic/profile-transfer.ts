@@ -11,6 +11,7 @@ import { describeRankOrder, observeHeightInversion, observeRankOrder, projectHei
 import type { HeightInversion, RankOrder } from './profile-rank-order.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { publicActionLabels } from './public-command-label.ts';
 
 export const profileTransferId = 'sic_profile_transfer';
 export const verifyProfileTransferId = 'sic_verify_profile_transfer';
@@ -66,6 +67,52 @@ const fitFrom = ({ profile, receiver }: Band) => profile.box[2] < receiver.box[0
   : profile.box[0] > receiver.box[2] ? 'ACTION3' : '';
 const station = (index: number) => `row ${index + 1} from the top`;
 const heights = (values: readonly number[]) => values.join(', ');
+
+function compareProfileInputs(scene: Scene, chosen: NativeCommand, inputs: readonly NativeCommand[], target: number,
+  toolControl?: string) {
+  const { bands, focus, held, tools } = scene, current = bands[focus]!;
+  const receiver = bands[target]!.receiver.values;
+  const gap = (pattern: readonly number[], wanted: readonly number[]) => {
+    if (equal(pattern, wanted)) return `The tooth heights match in order, ${heights(wanted)}.`;
+    if (pattern.length !== wanted.length) return `It has ${pattern.length} teeth and the receiver has ${wanted.length} cuts.`;
+    if (heightMultiset(pattern) === heightMultiset(wanted)) return 'The heights are present in a different order.';
+    const tooth = pattern.findIndex((height, index) => height !== wanted[index]);
+    return `Tooth ${tooth + 1} has height ${pattern[tooth]} and the receiver needs ${wanted[tooth]} there.`;
+  };
+  return inputs.flatMap(({ action_ref: input }) => {
+    const id = publicActionLabels[input];
+    if (!id || !/^ACTION[1-5]$/.test(input) || input === chosen.action_ref) return [];
+    let possible = false, reason: string;
+    if (input === 'ACTION1' || input === 'ACTION2') {
+      const neighbor = focus + (input === 'ACTION1' ? -1 : 1), row = bands[neighbor];
+      if (!row) reason = 'There is no visible row in this direction.';
+      else {
+        possible = true;
+        reason = held ? `This would carry the current profile to ${station(neighbor)}.`
+          + (neighbor === target ? ` ${gap(current.profile.values, receiver)}` : ` The planned receiver is in ${station(target)}.`)
+          : `This would select the profile in ${station(neighbor)}. ${gap(row.profile.values, receiver)}`;
+      }
+    } else if (input === 'ACTION5') {
+      possible = true;
+      reason = held ? 'This would release the profile in its current row.' : 'This would grip the currently selected profile.';
+      if (focus !== target || !held) reason += ` ${gap(current.profile.values, receiver)}`;
+    } else if (input === toolControl && tools.some(tool => tool.band === focus)) {
+      possible = held && tools.filter(tool => tool.band === focus).length === 1;
+      reason = possible ? 'The measured control can operate the tool in this row. Testing it could change the held profile before the next fit.'
+        : 'The tool needs a held profile at a row with a unique tool.';
+    } else if (receiverFilled(current.receiver)) {
+      reason = 'The receiver in this row is already filled.';
+    } else if (!held) {
+      reason = 'The profile must be held before insertion.';
+    } else if (input !== fitFrom(current)) {
+      reason = 'The open receiver lies on the other side of the profile.';
+    } else {
+      possible = equal(current.profile.values, current.receiver.values);
+      reason = gap(current.profile.values, current.receiver.values);
+    }
+    return [{ id, applicability: 'applicable', result: possible ? 'lower_priority' : 'no_plan', reason }];
+  });
+}
 
 function explainProfileStep(scene: Scene, phase: Strategy, target: number, preparation?: Preparation | null, label?: string) {
   const { bands, focus } = scene;
@@ -507,8 +554,11 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
         ? continuation.map(step => step.preparation.command) : [command];
       const explanations = actions.map((_, index) => {
         const step = continuation.length > 1 ? continuation[index] : undefined;
-        return step ? explainProfileStep(step.scene, step.preparation.phase, step.preparation.target, step.preparation,
-          index === 0 ? label : undefined) : explainProfileStep(scene, phase, target, preparation, label);
+        const context = step?.scene ?? scene, prepared = step?.preparation ?? preparation;
+        const destination = prepared?.nextReceiver ?? step?.preparation.target ?? target;
+        return { ...explainProfileStep(context, step?.preparation.phase ?? phase, step?.preparation.target ?? target, prepared,
+          index === 0 ? label : undefined),
+        alternatives: compareProfileInputs(context, actions[index]!, inputs, destination, acquired?.toolControl) };
       });
       return { status: 'proposed', kind: verifyProfileTransferId, actions, local, scene, strategy: phase, target, attempt, needId: need.id,
         ...(preparation ? { preparation } : {}), ...(continuation.length > 1 ? { continuation } : {}),

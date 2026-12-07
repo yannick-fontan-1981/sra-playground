@@ -333,11 +333,15 @@ function observeWinningMarkedWalk(proposal: Proposal, travel: ObservedTravel | u
   if (!travel || !step || !mark || step.to[0] !== mark[0] || step.to[1] !== mark[1]) return undefined;
   const location = travelSquare(travel.grid, mark);
   const active = completionAnimationOnOldBoard(before, after, first, second, frames);
-  const arrival = observedCompletionFrame(active, encloseReturnRegions(step.from, [step.to]), frame =>
+  const bounds = encloseReturnRegions(step.from, [step.to]);
+  const arrival = observedCompletionFrame(active, bounds, frame =>
     walkingReturn(step, first, frame, travelOccupies(travel, frame, step.to) && !travelOccupies(travel, frame, step.from)));
   return arrival ? { events: [], resolutionCompletion: { ...arrival, effectOnly: true as const },
     reviewEvidence: `The animation shows the piece reaching the mark at ${location} on the command that advanced the level.` }
-    : { events: [], reviewEvidence: `This measured step was expected to put the piece on the mark at ${location}. The contact remains unverified in the available images.` };
+    : { events: [], reviewEvidence: `This measured step was expected to put the piece on the mark at ${location}. The contact remains unverified in the available images.`,
+      ...(travelOccupies(travel, first, step.from) ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const, bounds,
+        focus: [{ label: 'Controlled piece before the move', box: step.from }, { label: 'Target tile before the move', box: step.to }],
+      } } : {}) };
 }
 
 function changedWithin(before: NativeRows, after: NativeRows, [l, t, r, b]: NativeBox) {
@@ -2140,7 +2144,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? observeWinningMarkedWalk(proposal, state.travel, index, before, after, rows, afterRows, frames)
           ?? (state.panelWalker ? observeWinningPanelWalk(proposal, state.panelWalker, index, before, after, rows, afterRows, frames) : undefined)
         : undefined;
-      const reaction = !evidence && !fallbackCompletion && !walked?.resolutionCompletion && scored
+      const reaction = !evidence && !fallbackCompletion && walked?.resolutionCompletion?.frameIndex == null && scored
         ? observeFinalInputReaction(rows, frames, { clicked: proposal.selectedBox, command, palette: before.palette,
           settledNext: before.level_epoch === after.level_epoch && before.level === after.level ? undefined : afterRows }) : undefined;
       const completion = evidence ? { events: [], ...evidence } : fallbackCompletion ?? (reaction ? {

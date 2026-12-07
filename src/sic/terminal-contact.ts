@@ -1,4 +1,5 @@
 import type { NativeBox, NativeCommand, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { add, diff, same, size, type XY } from './access-terrain.ts';
 import { aligned, type PartMotion } from './controlled-parts.ts';
 import { cellMatches, spatialControls, surfaceFromVisits } from './calibrate-spatial-controls.ts';
@@ -76,7 +77,8 @@ export function reviewPreparedContact(trial: Experiment, before: NativeObservati
   if (subjects?.length !== 1) return;
   const body = subjects[0]!;
   const atPlannedMark = same(to, goal);
-  if (atPlannedMark && !layout[marker]?.some(part => cellMatches(part.at, markerAt, pitch))) return;
+  const marks = atPlannedMark ? layout[marker]?.filter(part => cellMatches(part.at, markerAt, pitch)) : undefined;
+  if (atPlannedMark && !marks?.length) return;
   const otherMark = !atPlannedMark && measured.some(contact => contact.before === before.observation_ref && contact.actor === actor
     && same(contact.from, body.at) && cellMatches(contact.destination, to, pitch)
     && layout[contact.marker]?.some(part => same(part.at, contact.at)));
@@ -97,7 +99,13 @@ export function reviewPreparedContact(trial: Experiment, before: NativeObservati
   if (!atPlannedMark) return {
     reviewEvidence: `This was an approach step with more moves planned toward the visible mark${location}. The winning contact remains unverified.`,
   };
+  const visibleMark = marks?.length === 1 ? before.entities.find(entity => entity.signature === marks[0]!.form
+    && entity.bbox.every((coordinate, i) => coordinate === marks[0]!.box[i])) : undefined;
   return {
+    ...(visibleMark ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const,
+      bounds: encloseReturnRegions(oldBody.bbox, [visibleMark.bbox]),
+      focus: [{ label: 'Controlled piece before the move', box: oldBody.bbox }, { label: 'Visible target mark', box: visibleMark.bbox }],
+    } } : {}),
     reviewEvidence: `The last board shows the controlled piece one projected move from the visible mark${location}. The contact itself remains unverified in the animation.`,
   };
 }

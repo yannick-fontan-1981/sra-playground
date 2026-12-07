@@ -1,5 +1,6 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -9,7 +10,7 @@ import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { counterValue, observeLinearCounter, projectedCounterWrite, type LinearCounter } from './linear-counter.ts';
 import { observedPatternArrival } from './completion-evidence.ts';
 import { publicActionLabels } from './public-command-label.ts';
-import { assessRoomStep, contactDirections as directions, nextRoomStep, shiftTile as shift, startRoomRoute,
+import { assessRoomStep, contactDirections as directions, nextRoomStep, roomDirectionConsequences, shiftTile as shift, startRoomRoute,
   tileBox as footprint, type ContactStep as Step, type RoomIntent, type RoomRoute, type RoomStep } from './revealed-compartment-route.ts';
 
 export const seatedContactId = 'sic_seated_contact';
@@ -83,6 +84,54 @@ function plan(rows: NativeRows, local: State): Step[] | null {
   return null;
 }
 
+function contactDistances(rows: NativeRows, local: State): ReadonlyMap<string, number> {
+  const { scene, avoid, blocked } = local, goal = origin(scene.frame.bbox), { side } = scene;
+  const usable = (at: NativePoint) => !avoid.includes(key(at)) && visibleFloor(rows, footprint(at, side), scene.floor.color);
+  const queue = directions.map(direction => shift(goal, direction, side)).filter(usable);
+  const distances = new Map(queue.map(at => [key(at), 0]));
+  for (const at of queue) {
+    const cost = distances.get(key(at))!;
+    for (const [input, dx, dy] of directions) {
+      const previous: NativePoint = [at[0] - side * dx, at[1] - side * dy], id = key(previous);
+      if (distances.has(id) || !usable(previous) || blockedRouteStep(blocked, previous, input)) continue;
+      distances.set(id, cost + 1);
+      queue.push(previous);
+    }
+  }
+  return distances;
+}
+
+function compareFrameSteps(rows: NativeRows, local: State, from: NativePoint, selected: Step, remaining: number,
+  distances?: ReadonlyMap<string, number>) {
+  const { scene, seated, tried, blocked, avoid } = local;
+  return directions.filter(direction => direction[0] !== selected.direction[0]).map(direction => {
+    const input = direction[0], target = shift(from, direction, scene.side);
+    const other = distances?.get(key(target));
+    let reason: string, viable = false;
+    if (seated && tried.includes(input) || blockedRouteStep(blocked, from, input)) {
+      reason = 'An earlier return from this tile left this direction without confirmed movement.';
+    } else if (!seated && avoid.includes(key(target))) {
+      reason = 'Earlier contact on this side redirected the piece. The current approach avoids that tile.';
+    } else if (!visibleFloor(rows, footprint(target, scene.side), scene.floor.color)) {
+      reason = `The footprint at ${tilePosition(target)} does not fit on visible floor.`;
+    } else if (seated) {
+      viable = true;
+      reason = same(selected.at, origin(scene.frame.bbox))
+        ? 'This visible floor tile leads away from contact. The selected direction tests entry into the frame.'
+        : 'This visible floor tile would also separate the piece from the frame. The selected direction came first among untried ways to separate.';
+    } else if (other === undefined) {
+      reason = 'This tile has no route across the measured floor to a tile beside the frame.';
+    } else {
+      viable = true;
+      const moves = other + 1;
+      const count = `${moves} ${moves === 1 ? 'move' : 'moves'}`;
+      reason = moves === remaining ? `This direction also reaches contact in ${count}. The selected direction comes first in the route search.`
+        : `The route starting in this direction takes ${count} to reach contact. The chosen route takes ${remaining}.`;
+    }
+    return { id: publicActionLabels[input] ?? input, applicability: 'applicable', result: viable ? 'lower_priority' : 'no_plan', reason };
+  });
+}
+
 function outcome(rows: NativeRows, local: State, step: Step) {
   const { piece, frame, side } = local.scene;
   const parts = geometricComponents(rows);
@@ -103,6 +152,27 @@ function outcome(rows: NativeRows, local: State, step: Step) {
 
 function routeState(proposal: Proposal, index: number): State {
   return index === 0 ? proposal.local : { ...proposal.local, at: proposal.path[index - 1]!.at };
+}
+
+function observedRouteRefusal(first: NativeRows, second: NativeRows, frames: readonly NativeRows[], local: State,
+  selected: Step, result: ReturnType<typeof outcome>) {
+  const { side, piece } = local.scene;
+  const start = footprint(local.at, side), expected = footprint(selected.at, side), landed = footprint(result.at, side);
+  const bounds = encloseReturnRegions(start, [expected, landed]);
+  const [l, t, r, b] = bounds;
+  if (l < 0 || t < 0 || b >= first.length || r >= (first[0]?.length ?? 0)) return undefined;
+  const focus = [{ label: 'Projected tile', box: expected }, { label: 'Observed tile', box: landed }];
+  if (result.kind === 'redirected') {
+    const witness = observedPatternArrival(first, frames, { source: start, destination: landed, mask: piece.mask, ink: piece.color });
+    return witness ? { ...witness, bounds, comparison: 'tracked_sites' as const, focus } : undefined;
+  }
+  if (result.kind !== 'blocked' || !frames.length) return undefined;
+  const frameIndex = frames.length - 1, last = frames[frameIndex]!;
+  if (last.length !== second.length || last[0]?.length !== second[0]?.length) return undefined;
+  for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) {
+    if (last[y]?.[x] !== second[y]?.[x]) return undefined;
+  }
+  return { frameIndex, bounds, comparison: 'tracked_sites' as const, focus };
 }
 
 const roomExperiment = {
@@ -250,12 +320,21 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
           : 'Approach the frame through the visible surface and revise the route if a step is refused';
       const path = strategy === 'P07' && !roomRoute ? planned!.slice(0, Math.min(remaining, maximumCommittedActions, 36 - local.count)) : [step];
       const actions = path.map(leg => ({ action_ref: leg.direction[0], data: {} }));
+      const distances = !roomRoute && !local.seated ? contactDistances(rows, local) : undefined;
       return {
         status: 'proposed', kind: family, local, path, needId: need.id, ...(roomStep ? { roomStep } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
-        steps: path.map((leg, index) => ({ action: actions[index], expected_after: leg.at,
-          resolutionExplanation: explainFrameStep(local, leg, path[index - 1]?.at ?? local.at, roomStep,
-            { contact: planned!.at(-1)!.at, remaining: planned!.length - index }, probe, evidence) })),
+        steps: path.map((leg, index) => {
+          const from = path[index - 1]?.at ?? local.at, remaining = planned!.length - index;
+          const alternatives = roomRoute && roomStep && !local.seated
+            ? roomDirectionConsequences(roomRoute, from, roomStep).map(({ input, possible, reason }) => ({
+              id: publicActionLabels[input] ?? input, applicability: 'applicable', result: possible ? 'lower_priority' : 'no_plan', reason,
+            }))
+            : compareFrameSteps(rows, local, from, leg, remaining, distances);
+          return { action: actions[index], expected_after: leg.at,
+            resolutionExplanation: { ...explainFrameStep(local, leg, from, roomStep, { contact: planned!.at(-1)!.at, remaining }, probe, evidence),
+              alternatives } };
+        }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -318,10 +397,17 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         if (proof) return { events: [], resolutionCompletion: proof,
           reviewEvidence: 'The winning animation shows the piece’s pattern inside the receiving frame and a change at its previous tile.' };
         if (changedLevel && local.seated && outcome(first, local, { ...step, at: local.at }).kind === 'contact') return { events: [],
+          resolutionCompletion: { frameIndex: null, effectOnly: true, bounds: encloseReturnRegions(frame.bbox, [footprint(local.at, side)]),
+            focus: [{ label: 'Piece touching the frame before the move', box: footprint(local.at, side) },
+              { label: 'Receiving frame', box: frame.bbox }] },
           reviewEvidence: 'Before the winning move, the piece touched the receiving frame from the adjacent tile. SIC sent the direction into the frame. The piece’s arrival inside the frame remains unverified.' };
       }
       if (changedLevel) return { events: [] };
-      const { kind: result, at } = outcome(second, local, step);
+      const observed = outcome(second, local, step);
+      const { kind: result, at } = observed;
+      const animation = result === 'blocked' || result === 'redirected'
+        ? observedRouteRefusal(first, second, frames ?? [], local, step, observed) : undefined;
+      const comparison = animation ? { resolutionAnimation: animation } : {};
       if (local.roomRoute && proposal.roomStep) {
         const assessment = assessRoomStep(local.roomRoute, proposal.roomStep, first, second, local.at, at, result);
         state = { ...local, at, seated: result === 'contact', count: local.count + 1,
@@ -329,7 +415,7 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
           refs: assessment ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
         const reviewEvidence = assessment ? roomOutcome[assessment.reason]
           : 'The return did not establish the expected movement or effect of the room control.';
-        return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+        return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...comparison };
       }
       const moved = result === 'landing' || result === 'contact';
       const side = local.scene.side;
@@ -344,10 +430,10 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
       if (result === 'changed' && !local.seated) state = { ...state, count: 36 };
       return { events: [], reviewEvidence: {
         landing: `The piece reached the predicted tile at ${tilePosition(at)}.`, contact: 'The piece and frame now touch. The game stayed on this level.',
-        blocked: `The piece stayed at ${tilePosition(local.at)}. SIC records this direction as refused from that tile.`,
+        blocked: `The piece ended at its starting tile at ${tilePosition(local.at)}. SIC records this direction as refused from that tile.`,
         redirected: `The piece reached ${tilePosition(at)}. The projected landing was ${tilePosition(step.at)}.`,
         changed: 'The board changed without establishing the predicted landing.',
-      }[result] };
+      }[result], ...comparison };
     },
     state: () => ({ state, previousWin }),
     restore(value: NativeRecord) {
