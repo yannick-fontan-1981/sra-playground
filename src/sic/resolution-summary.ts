@@ -128,6 +128,23 @@ const maxPhases = 9;
 function explanationText(value: string): string {
   return plain(value).replace(/\bcrates\b/gi, 'movable objects').replace(/\bcrate\b/gi, 'movable object');
 }
+
+const sentenceSegmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
+
+function mergeReturnSentences(texts: readonly string[]): string {
+  const sentences = new Map<string, string>();
+  for (const text of texts) {
+    for (const { segment } of sentenceSegmenter.segment(explanationText(text))) {
+      const sentence = segment.trim();
+      const key = sentence.toLowerCase().replace(/[.!?]+$/, '');
+      if (key && !sentences.has(key)) {
+        sentences.set(key, /[.!?]$/.test(sentence) ? sentence : sentence + '.');
+      }
+    }
+  }
+  return [...sentences.values()].join(' ');
+}
+
 const checkDescriptions: Readonly<Record<string, string>> = {
   walk_confirmed: 'The actor arrived at the expected position.',
   camera_registration_ambiguous: 'SIC could not line up the old and new views well enough to track the pieces.',
@@ -567,14 +584,13 @@ export class ResolutionHistory {
         const recovery = record.recoveries.get(step.action);
         const effect = record.recordedEffects.get(step.action);
         if (!effect) return { priority, step: recovery ? { ...step, recovery } : step };
-        const texts = [...(measured ?? []), effect.text].map(explanationText);
-        const unique = [...new Map(texts.map(value => [value.toLowerCase().replace(/[.!?]+$/, ''), value])).values()];
-        if (step.completed) unique.push('The game recorded another completed level.');
+        const texts = [...(measured ?? []), effect.text];
+        if (step.completed) texts.push('The game recorded another completed level.');
         return { priority: Math.max(priority, effect.proof ? 101 : 82), step: { ...step,
           ...(recovery ? { recovery } : {}),
           ...(effect.proof ? { proof: effect.proof, decisionBoard: undefined } : {}),
           recordedEffect: true as const,
-          result: unique.map(value => /[.!?]$/.test(value) ? value : value + '.').join(' '),
+          result: mergeReturnSentences(texts),
         } };
       });
       const { actions, decisions, reasons, checks, contradictions, completedAt, stop, stopEvidenceAction } = record;
