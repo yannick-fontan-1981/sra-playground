@@ -4,12 +4,12 @@ import { readFile } from 'node:fs/promises';
 import { createNativeV6Runtime, NATIVE_V6_REFERENCE_COMMIT } from '../src/logos-engine/v6-native-runtime.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { recoveryRevision, readRecoveryRevision } from '../src/sic/recovery-pack.ts';
-import { hasExperimentOpportunity, isUnwitnessedDirectionalPreparation,
+import { continuePreparedControlGroup, evidencedPlanGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation,
   recordReturn, mayPursueWitnessedEffect, transferredPreviewGroup } from '../src/sic/experiment-arbitration.ts';
 import { initialMemory } from '../src/sic/preparation-experiments.ts';
 import { planningGroupsWithExperiments } from '../src/sic/experiment-selection-groups.ts';
 import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
-import { publicInputExplorationId } from '../src/sic/public-input-exploration.ts';
+import { observedPressureRecoveryGroup, publicInputExplorationId } from '../src/sic/public-input-exploration.ts';
 import { compositionFamily } from '../src/sic/test-observed-compositions.ts';
 import { preparedEffectsId } from '../src/sic/test-prepared-effects.ts';
 import { continueMarkedField, learnMarkedLatticeId, verifyMarkedLatticeId } from '../src/sic/marked-lattice.ts';
@@ -54,17 +54,26 @@ test('all original fallback entries retain their order and experiments share the
       && ![continueMarkedField, continueCatalogueViewsGroup, continuePanelChainGroup, continueCrossingRowsGroup].includes(group.entryPoints?.[index] ?? '')), original.families);
     if (group.entryPoints) assert.equal(group.families.length, group.entryPoints.length);
   }
-  const markerGroup = groups.find(group => group.entryPoints?.includes(continueMarkedField))!;
+  const markerGroup = groups.find(group => group.id === observedPressureRecoveryGroup)!;
+  const priorGroup = standalonePlanningGroups.find(group => group.id === observedPressureRecoveryGroup)!;
+  const exactContinuation = markerGroup.entryPoints!.indexOf(continuePreparedControlGroup);
+  const generalExperiment = markerGroup.entryPoints!.indexOf(evidencedPlanGroup);
+  assert.equal(markerGroup.families[0], priorGroup.families[0]);
+  assert.equal(markerGroup.entryPoints![0], priorGroup.entryPoints?.[0] ?? null);
+  assert.equal(exactContinuation, 1);
+  assert.equal(markerGroup.families[exactContinuation], preparedEffectsId);
+  assert.ok(generalExperiment > exactContinuation);
+  assert.equal(markerGroup.families[generalExperiment], preparedEffectsId);
   const continuations = markerGroup.families.filter((_id, index) => markerGroup.entryPoints?.[index] === continueMarkedField);
   assert.deepEqual(continuations, [verifyMarkedLatticeId, learnMarkedLatticeId]);
-  assert.ok(markerGroup.entryPoints!.lastIndexOf(continueMarkedField) < markerGroup.families.indexOf(preparedEffectsId));
+  assert.ok(markerGroup.entryPoints!.lastIndexOf(continueMarkedField) < generalExperiment);
   assert.equal(markerGroup.families[markerGroup.entryPoints!.indexOf(continueCatalogueViewsGroup)], catalogueComparisonId);
-  assert.ok(markerGroup.entryPoints!.indexOf(continueCatalogueViewsGroup) < markerGroup.families.indexOf(preparedEffectsId));
+  assert.ok(markerGroup.entryPoints!.indexOf(continueCatalogueViewsGroup) < generalExperiment);
   assert.equal(markerGroup.families[markerGroup.entryPoints!.indexOf(continuePanelChainGroup)], verifyPanelConfigurationId);
-  assert.ok(markerGroup.entryPoints!.indexOf(continuePanelChainGroup) < markerGroup.families.indexOf(preparedEffectsId));
+  assert.ok(markerGroup.entryPoints!.indexOf(continuePanelChainGroup) < generalExperiment);
   assert.deepEqual(markerGroup.families.filter((_id, index) => markerGroup.entryPoints?.[index] === continueCrossingRowsGroup),
     [verifyCrossingRowsId, learnCrossingRowsId]);
-  assert.ok(markerGroup.entryPoints!.lastIndexOf(continueCrossingRowsGroup) < markerGroup.families.indexOf(preparedEffectsId));
+  assert.ok(markerGroup.entryPoints!.lastIndexOf(continueCrossingRowsGroup) < generalExperiment);
   const explore = groups.find(group => group.id === 'explore_available_inputs')!;
   assert.ok(explore.families.indexOf(preparedEffectsId) < explore.families.indexOf(publicInputExplorationId));
   assert.ok(explore.families.lastIndexOf(preparedEffectsId) > explore.families.indexOf(publicInputExplorationId));
