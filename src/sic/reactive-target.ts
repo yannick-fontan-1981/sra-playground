@@ -357,7 +357,8 @@ function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readon
   const remaining = route.length - index;
   const distance = `${remaining} ${remaining === 1 ? 'move' : 'moves'}`;
   const visits = destination ? local.visits[pairKey(destination.plan.target)] ?? 0 : 0;
-  const nextTest = destination?.plan.condition === 'contact' ? `This step follows the shortest modeled route to a possible contact, ${distance} away.`
+  const nextTest = destination?.plan.condition === 'contact'
+    ? `If the target responds as projected, the shortest route to contact takes ${distance} and reaches it at ${location(destination.plan.target.peer)}.`
     : destination ? `The search weighs how many moves the test takes and how often its predicted arrangement has appeared. This test takes ${distance} and leads to ${visits ? `an arrangement seen ${visits} ${visits === 1 ? 'time' : 'times'}` : 'a new arrangement'}.`
       : 'SIC takes the first supported direction with an untested response from this arrangement.';
   const receipt = local.edges[edgeKey(from, plan.input)];

@@ -135,7 +135,7 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
       reason = `The route SIC chose to ${goal} takes ${remaining}. The shortest route to another contact takes ${countLabel(choiceBasis.alternative, 'move')}.`;
     }
   } else if (recentCrossing) {
-    reason = `The animation confirmed arrival at ${location(recentCrossing.arrival)} through the entrance at ${location(recentCrossing.entrance)}. Continue to ${goal} with ${remaining} left.`;
+    reason = `The earlier animation showed the crossing signal. After entry at ${location(recentCrossing.entrance)}, the settled board showed the piece at ${location(recentCrossing.arrival)}. Continue to ${goal} with ${remaining} left.`;
   } else if (!recording.node && recording.paths.length && recording.paths.length >= recording.scene.slots.length - 1) {
     reason = `With the recorded routes in place, the controlled piece heads to ${goal} with ${remaining} left.`;
   }
