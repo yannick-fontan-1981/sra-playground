@@ -666,19 +666,22 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         return { events, ...(animation ? { resolutionAnimation: animation } : {}),
           reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
       }
-      if (withinScene && proposal.measuresDirection && !movement) {
+      if (withinScene && proposal.measuresDirection) {
         const measured = state.directions[command.action_ref];
         if (measured?.ref === after.observation_ref) {
           const [row, column] = measured.delta;
           const direction = row ? (row < 0 ? 'up' : 'down') : (column < 0 ? 'left' : 'right');
-          const observed = `The ordered animation frames show the matching piece moving ${direction} during the slide.`;
           const sample = learned?.sample;
           const body = state.body;
-          return { events, reviewEvidence: observed, ...(sample && body ? {
-            resolutionFinding: { verdict: 'supported' as const, observed },
-            resolutionAnimation: explainSlideSample(sample, body[1], body[2]),
-          } : {}) };
+          const observedSlide = sample && body
+            ? `The rectangle SIC is tracking moves ${direction} between the two highlighted positions.`
+            : `The ordered animation frames show the matching piece moving ${direction} during the slide.`;
+          const observed = [movement?.reviewEvidence, observedSlide].filter(Boolean).join(' ');
+          return { events, ...movement, reviewEvidence: observed,
+            ...(!movement && sample && body ? { resolutionFinding: { verdict: 'supported' as const, observed } } : {}),
+            ...(sample && body ? { resolutionAnimation: explainSlideSample(sample, body[1], body[2]) } : {}) };
         }
+        if (movement) return { events, ...movement, ...(repeatEvidence ? { reviewEvidence: repeatEvidence } : {}) };
         if (sameBoard) {
           const label = addressedCommandLabel(command.action_ref) ?? 'this command';
           const unchanged = frames.length > 0 && frames.every(frame => frame.length === first.length && frame.every((row, y) =>
