@@ -591,7 +591,7 @@ export class ResolutionHistory {
         if (support && support.level === level && support.action < captured.action) {
           const key = `${support.level}:${support.action}`;
           const primary = evidence.get(key)?.primary || ![...evidence.values()].some(source => source.primary);
-          evidence.set(key, { ...support, ...(primary ? { primary: true as const } : {}) });
+          evidence.set(key, { ...support, supportsReturn: true, ...(primary ? { primary: true as const } : {}) });
         }
         const revision = captured.revision;
         const step = evidence.size || revision ? { ...captured,

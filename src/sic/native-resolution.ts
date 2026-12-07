@@ -174,6 +174,7 @@ export interface ResolutionEvidenceSource {
   readonly action: number | null;
   readonly observationRef?: string;
   readonly primary?: true;
+  readonly supportsReturn?: true;
 }
 
 export interface ResolutionEvidence {

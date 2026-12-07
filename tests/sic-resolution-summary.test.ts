@@ -437,7 +437,7 @@ test('a projected finish can cite a visible earlier placement from the same pref
   const [prior, finish] = history.within(sessionId)[0]!.timeline;
   assert.equal(prior?.proof?.label, 'Observed comparison');
   assert.equal(finish?.proof?.label, 'Last observed arrangement');
-  assert.deepEqual(finish?.evidence, [{ level: 1, action: 1, primary: true }]);
+  assert.deepEqual(finish?.evidence, [{ level: 1, action: 1, primary: true, supportsReturn: true }]);
   assert.equal(read(next)[1]?.completion?.supportingObservationRef, undefined);
   assert.equal(read(placed.replace('trial', 'other'))[1]?.completion?.supportingObservationRef, undefined);
 });
@@ -459,7 +459,7 @@ test('a measured comparison can cite the earlier return that supports it', () =>
   history.recordEffects(sessionId, read(acquired), { action: 2, before: [[1]], frames: [[[0]]] });
   const crossing = history.within(sessionId)[0]?.timeline.find(step => step.action === 2);
   assert.equal(crossing?.proof?.label, 'Observed comparison');
-  assert.deepEqual(crossing?.evidence, [{ level: 1, action: 1, primary: true }]);
+  assert.deepEqual(crossing?.evidence, [{ level: 1, action: 1, primary: true, supportsReturn: true }]);
   assert.equal(read(cleared)[1]?.animation?.supportingObservationRef, undefined);
   assert.equal(read(acquired.replace('epoch:1', 'epoch:2'))[1]?.animation?.supportingObservationRef, undefined);
   assert.equal(read(acquired.replace('trial', 'other'))[1]?.animation?.supportingObservationRef, undefined);

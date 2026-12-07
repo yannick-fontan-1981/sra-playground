@@ -2828,7 +2828,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       }
       if (phase.evidence?.length) {
         const cited = phase.evidence.filter(ref => !linkedRevision || ref.action !== linkedRevision.action || ref.level !== linkedRevision.level);
-        const primary = cited.find(ref => ref.primary && ref.action !== null);
+        const decisionEvidence = cited.filter(ref => !ref.supportsReturn);
+        const primary = decisionEvidence.find(ref => ref.primary && ref.action !== null);
         const showEvidence = (name: string, refs: NonNullable<typeof phase.evidence>) => {
           if (!refs.length) return;
           const line = document.createElement('p'), caption = document.createElement('span');
@@ -2850,8 +2851,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           });
           row.append(line);
         };
+        showEvidence('Earlier evidence for this result', cited.filter(ref => ref.supportsReturn));
         if (primary) showEvidence('Key earlier observation', [primary]);
-        showEvidence(primary ? 'Other cited observations' : 'Earlier observations cited', cited.filter(ref => ref !== primary));
+        showEvidence(primary ? 'Other cited observations' : 'Earlier observations cited', decisionEvidence.filter(ref => ref !== primary));
       }
       if (phase.contactFindings?.length) {
         const contact = document.createElement('details'), caption = document.createElement('summary');
