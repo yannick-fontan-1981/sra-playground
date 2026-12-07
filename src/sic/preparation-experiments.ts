@@ -243,8 +243,8 @@ export type Outcome = {
   witnessedPreview?:ReturnType<typeof checkWitnessedPreview>;
   occupancy?:Record<string,unknown>;
   instrument?:Record<string,unknown>;
-  retained?:Record<string,unknown>;
-  transport?:Record<string,unknown>;
+  retained?:ReturnType<typeof recordRetained>['detail'];
+  transport?:ReturnType<typeof recordContext>['detail'];
   exchange?: Record<string, unknown>;
   transfer?: ReturnType<typeof recordTransfer>['detail'];
 };

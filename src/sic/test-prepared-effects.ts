@@ -26,6 +26,7 @@ import {observeRelativeMotion} from './relative-motion-learning.ts';
 import {chooseRelativePlan,relativeReceipt} from './relative-motion-plan.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 import { explainConfigurationTrial, reviewConfigurationTrial } from './configuration-trial-explanation.ts';
+import { explainPreparedControl, reviewPreparedControl } from './prepared-control-explanation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type {
   NativeFamily,
@@ -197,7 +198,8 @@ function contactReturn(trial: Experiment['contactProject'], result?: string) {
   return undefined;
 }
 
-function preparedExplanation(experiment: Experiment, configurations: ConfigurationMemory | undefined, palette?: readonly string[]) {
+function preparedExplanation(experiment: Experiment, configurations: ConfigurationMemory | undefined, observation: NativeObservation) {
+  const { palette } = observation;
   const tested = observedCommandLabel(experiment.b), preparation = observedCommandLabel(experiment.a);
   if (tested && preparation) {
     switch (experiment.phase) {
@@ -236,6 +238,8 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
       };
     }
   }
+  const preparedControl = explainPreparedControl(experiment, observation);
+  if (preparedControl) return preparedControl;
   const local = experiment.localCapacity;
   if (local) {
     const first = observedCommandLabel(local.a) ?? 'the preparation command';
@@ -983,7 +987,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
           why: `The selected experiment uses a specific stance. This measured move is step ${index + 1} toward the stance fixed by that plan.`,
           expected: 'The piece should reach the next square while the experiment’s other conditions stay in place.',
         } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
-          resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment, m.configurations, o.palette) ?? null }],
+          resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment, m.configurations, o) ?? null }],
         binding: { observation_ref: ref, level_epoch: o.level_epoch },
         sicSituationCard: {
           strategy: phase,
@@ -1062,7 +1066,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
         && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
       const returnFinding = outcome && a.level_epoch === b.level_epoch && a.state === b.state && a.levels_completed === b.levels_completed
-        ? measuredPreparationFinding(outcome) : undefined;
+        ? reviewPreparedControl(outcome, { before: r, after: n }) ?? measuredPreparationFinding(outcome) : undefined;
       const unresolvedPreview = returnFinding?.verdict === 'undecided' && outcome?.witnessedPreview?.status === 'unobserved'
         ? compareUnobservedPreview(outcome.witnessedPreview.forecast, b, n, frames) : undefined;
       const measuredFinding = returnFinding && unresolvedPreview
