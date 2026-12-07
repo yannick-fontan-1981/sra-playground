@@ -2002,7 +2002,10 @@ function recordBatteryOutcome(h: History, before: Scene, after: Scene, b: Native
   }));
   for(const cell of new Set([...before.tiles.keys(),...after.tiles.keys()])){
     if(actorFootprints.has(cell)||describedCells.has(cell))continue;
-    if(tileKey(before.tiles.get(cell))!==tileKey(after.tiles.get(cell)))changes.push('visible_surface@'+cell+':appearance_changed');
+    if(tileKey(before.tiles.get(cell))!==tileKey(after.tiles.get(cell))){
+      changes.push('visible_surface@'+cell+':appearance_changed');
+      describedCells.add(cell);
+    }
   }
   const beforePositions = before.actors.every(actor => after.actors.some(other => other.ink===actor.ink && other.cell===actor.cell));
   const otherActorsStayed = before.actors.filter(actor=>actor.ink!==before.active.ink)
@@ -2019,6 +2022,7 @@ function recordBatteryOutcome(h: History, before: Scene, after: Scene, b: Native
   }else signature.push('selected_actor_changes');
   recordElementTest(memory,decision,batteryState(b),batteryState(a),a.observation_ref,
     [...prior.keys()],batteryInputs(before,h,b),changes,condition,signature);
+  if (decision.phase === 'measure') return [...describedCells];
 }
 
 function recordRepeatedTransition(h:History,b:NativeObservation,a:NativeObservation,action:NativeCommand){
@@ -4197,6 +4201,66 @@ function boardSquare(cell: Cell) {
   return `row ${y + 1}, column ${x + 1}`;
 }
 
+function actorDestinations(offer: Offer, history: History): readonly Cell[] {
+  return offer.destinations ?? history.relayField?.goals.map(decodeCell)
+    ?? (history.platformField ? [decodeCell(history.platformField.goal)] : []);
+}
+
+function actorCellBounds({ phase: [x, y], pitch }: Shape, cell: Cell): NativeBox {
+  const [column, row] = point(cell), left = x + column * pitch, top = y + row * pitch;
+  return [left, top, left + pitch - 1, top + pitch - 1];
+}
+
+function describeBatteryStep(trial: BatteryDecision, step: Step, actor: string) {
+  const untried = trial.alternatives === 1 ? 'One input still awaits a test'
+    : `${trial.alternatives} inputs still await tests`;
+  if (trial.phase === 'return') {
+    const known = trial.recovery === 'witnessed_return_path';
+    const commands = trial.returnCommands ?? 1;
+    return {
+      purpose: 'Restore the starting arrangement for a fair comparison',
+      why: `${untried} from the original arrangement. ${known
+        ? `An observed route returns there in ${commands} ${commands === 1 ? 'command' : 'commands'}.`
+        : 'SIC tests the control that may reverse the last change.'}`,
+      expected: trial.expectedAfter === trial.anchor ? 'Check that the board and available commands match the original arrangement.'
+        : known ? 'Check that this step reaches the next observed arrangement on the way back.'
+          : 'Check whether this command reverses the recent change.',
+      evidence: trial.evidence,
+      ...(known && trial.evidence[0] ? { primaryEvidence: trial.evidence[0] } : {}),
+    };
+  }
+  if (trial.comparison) {
+    const change = trial.comparison.condition === 'selected_actor' ? 'the selected piece' : 'the selected piece’s position';
+    return { purpose: 'Compare the same command in two arrangements', mode: 'measurement',
+      why: `SIC measured this command before changing ${change}. Repeating it here tests whether the effect depends on that change.`,
+      expected: 'Compare the movement and changes away from the controlled piece with the earlier return.',
+      primaryEvidence: trial.comparison.evidence, evidence: trial.evidence };
+  }
+  const control = step.testedPhaseControl, contact = step.contact;
+  const recovery = trial.recovery === 'witnessed_return_from_predicted_outcome'
+    ? ' SIC has an observed route back if the board reaches the predicted arrangement.'
+    : trial.inverse ? ' SIC can test an inverse command before trying another input from this arrangement.' : '';
+  const counter = trial.alternatives > 0 ? ` ${untried} from here.` : '';
+  const test = step.select !== undefined ? {
+    purpose: 'Test which changes follow a selection',
+    why: `Select the ${actor} to see whether changing control also affects the board.`,
+    expected: 'Check whether only the selection mark changes or if any other visible element also changes.',
+  } : control !== undefined ? {
+    purpose: 'Test whether the marked control changes a distant element',
+    why: `The selected piece can reach the mark at ${boardSquare(control)}. Test it and compare the rest of the board.`,
+    expected: 'Check for an effect at the control and for a change away from it.',
+  } : contact !== undefined ? {
+    purpose: 'Test the response at the neighboring site',
+    why: `This command can bring the selected piece into contact with ${boardSquare(contact)}.`,
+    expected: 'Compare the element at that site and the controlled piece before and after the input.',
+  } : {
+    purpose: 'Measure what the candidate command affects',
+    why: 'This command gives SIC a comparison from the current arrangement.',
+    expected: 'Compare the selected piece and the other tracked elements. Check whether any of them move or change appearance.',
+  };
+  return { ...test, why: test.why + recovery + counter, mode: 'measurement', evidence: trial.evidence };
+}
+
 function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index: number, h: History) {
   if (offer.kind === 'test_exchange_from_isolated_region') {
     const exchange = offer.steps.at(-1)?.cargoReceipt;
@@ -4219,8 +4283,22 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
         : step.select !== undefined ? 'Check that control transfers while both pieces keep their positions.' : 'Check that the controlled piece reaches the next square on the approach.' };
   }
   const actor = appearance(o, step.select ?? step.actor);
+  if (offer.battery) return describeBatteryStep(offer.battery, step, actor);
   const landing = step.to === undefined ? undefined : boardSquare(step.to);
   const target = offer.target === undefined ? undefined : boardSquare(offer.target);
+  if (offer.kind === 'measure_motion_for_cooperative_coverage') {
+    const finalStep = offer.steps.at(-1)!;
+    const stance = boardSquare(finalStep.from);
+    if (index < offer.steps.length - 1) return {
+      purpose: 'Reach the position for comparing joint movement',
+      why: `The next test starts at ${stance}. Reaching it prepares a comparison of the controlled piece and any movable objects nearby.`,
+      expected: landing ? `Check that the ${actor} reaches ${landing} on the approach.` : 'Check the next position on the way to the test.',
+    };
+    return { purpose: 'Measure which pieces this direction moves', mode: 'measurement',
+      why: `SIC tests this direction from ${stance} to learn how movable pieces can be positioned on the marked controls. It favors positions near more movable pieces, short approaches and directions whose movement still needs measuring.`,
+      expected: 'Compare the controlled piece and the positions of the nearby movable pieces with the starting board.',
+    };
+  }
   const routeLength = offer.steps.length - index;
   const commandsLeft = `${routeLength} ${routeLength === 1 ? 'command' : 'commands'}`;
   const supportRoute = offer.supportRoute;
@@ -4544,8 +4622,8 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   const platformTransfer = platformSuffix?.find(next => next.projected.length
     && next.before.actor !== next.after.actor);
   const alignment = relayTransfer && relay ? relayTransfer.before.actors[relay.actor] : platformTransfer?.before.actor;
-  const destinations = offer.destinations ?? h.relayField?.goals.map(decodeCell)
-    ?? (h.platformField ? [decodeCell(h.platformField.goal)] : []);
+  const destinations = actorDestinations(offer, h);
+  const destination = step.to && step.to !== step.from && destinations.includes(step.to) ? step.to : undefined;
   const actorLanding = step.to && step.to !== step.from ? encode(step.to) : undefined;
   const departure = encode(step.from);
   const swap = relay && actorLanding !== undefined && (
@@ -4619,7 +4697,7 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   else if (transfer.length) why = `The measured reflection predicts ${transfer.length === 1 ? 'a landing' : 'landings'} at ${cellsNamed(transfer)} from the current arrangement.`;
   else if (loaded.length) why = `This move prepares the route by shifting the ${loaded.length === 1 ? 'weight' : 'weights'} to ${cellsNamed(loaded)}.`;
   else if (held && relayControlOccupied(relay!.after, held.control)) why = `The control at ${relaySquare(held.control)} keeps an available crossing in the model. Continue toward a marked destination while it stays held.`;
-  else if (step.to && destinations.includes(step.to)) why = `The measured move reaches the marked destination at ${boardSquare(step.to)}.`;
+  else if (destination) why = `The movement measured earlier predicts a landing on the marked destination at ${boardSquare(destination)}.`;
   else if (alignment !== undefined) why = `The later reflection needs the ${actor} aligned at ${relaySquare(alignment)}. This move follows the approach to that square.`;
   else {
     const endpoint = relay ? relaySuffix?.at(-1)?.after.actors[relay.actor] : platformSuffix?.at(-1)?.after.actor;
@@ -4668,12 +4746,15 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   const singular = { open: 'opens', close: 'closes', 'become available': 'becomes available', retract: 'retracts' };
   const detailed = [...expected, ...changes.map(({ cell, subject, effect }) =>
     `Check whether the ${subject} at ${relaySquare(cell)} ${singular[effect]}.`)].join(' ');
-  if (detailed.length <= maximumResolutionExplanationLength) return { purpose, why, expected: detailed };
+  const decisionBoard = destination && h.shape ? { retainDecisionBoard: true,
+    boardFocus: [{ label: 'Controlled piece before this command', box: actorCellBounds(h.shape, step.from) },
+      { label: 'Marked destination predicted for this command', box: actorCellBounds(h.shape, destination) }] } : {};
+  if (detailed.length <= maximumResolutionExplanationLength) return { purpose, why, expected: detailed, ...decisionBoard };
   const groups = groupLinkedFieldChanges(changes);
   const compact = [...expected, ...groups.map(group =>
     `Check the ${linkedFieldCount(group)} predicted to ${group.effect} at ${linkedFieldSites(group.cells)}.`)].join(' ');
   return { purpose, why, expected: compact.length <= maximumResolutionExplanationLength ? compact
-    : [...expected, ...groups.map(group => `Check the ${linkedFieldCount(group)} predicted to ${group.effect}.`)].join(' ') };
+    : [...expected, ...groups.map(group => `Check the ${linkedFieldCount(group)} predicted to ${group.effect}.`)].join(' '), ...decisionBoard };
 }
 
 function reflectedRoute(field: RelayField | undefined, relay: RelayStep, origin: number, landing: number) {
@@ -5074,6 +5155,13 @@ function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[]
   return proof ? { resolutionCompletion: proof, reviewEvidence: goals.length === 1
     ? 'The winning animation shows the controlled piece on the marked destination.'
     : 'The winning animation shows all of the marked destinations occupied together in one frame.' } : undefined;
+}
+
+function describeUnverifiedActorArrival(proposal: Proposal, index: number, history: History) {
+  const step = proposal.steps[index];
+  const destination = step?.to;
+  if (!destination || destination === step.from || !actorDestinations(proposal.offer, history).includes(destination)) return;
+  return { reviewEvidence: `The last move was projected to place the controlled piece on the mark at ${boardSquare(destination)}. The images of the return leave that arrival unverified before the game advanced.` };
 }
 
 function occupiedCoverageFrame(coverage: Coverage, frames: readonly NativeRows[]) {
@@ -5707,8 +5795,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if (p.offer.battery && !boundary) {
         const trial=p.offer.battery;
         const matched=!!scene && (trial.phase==='measure' || trial.expectedAfter===batteryState(a));
+        const observed = !scene ? 'The return does not show the tracked elements clearly enough for this comparison.'
+          : trial.phase === 'return' ? (matched ? trial.expectedAfter === trial.anchor
+            ? 'The board and available commands match the arrangement used for the first test.'
+            : 'The next arrangement matches the expected step on the return route.'
+            : 'The returned arrangement differs from the predicted step back. The first test’s arrangement is still needed for the comparison.')
+          : batteryState(b) === batteryState(a) ? 'The tested command leaves the same final board and the same available commands.' : undefined;
         return {matched,seal_prefix:true,reason:!scene?'element_observation_incomplete':trial.phase==='measure'
-          ?'element_responses_measured':matched?'return_step_verified':'return_prediction_refuted'};
+          ?'element_responses_measured':matched?'return_step_verified':'return_prediction_refuted', ...(observed ? { observed } : {})};
       }
       const reversed = step.exchangeTrial && prior && scene && reversedExchange(prior,scene,step.exchangeTrial);
       const matched=boundary|| (step.exchangeTrial ? !!reversed : step.circuitTrial!==undefined?!!circuitPressed:step.pressureTrial?!!moved
@@ -5731,17 +5825,19 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       const proof = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
         ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
-        ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined) : undefined;
+        ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined)
+        ?? describeUnverifiedActorArrival(p, index, h) : undefined;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[],...proof};
+      let changedTestSites: readonly Cell[] | undefined;
       if (p.offer.battery && (a.state==='GAME_OVER' || !after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed))
         recordInterruptedTest(h.battery??=observedBattery(h),p.offer.battery,a.observation_ref,
           a.state==='GAME_OVER'?'game_over':'element_observation_incomplete',
           [...batteryElements(before,h,b).keys()],batteryInputs(before,h,b));
       else if(after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed)
-        recordBatteryOutcome(h,before,after,b,a,action,p.offer.battery);
+        changedTestSites = recordBatteryOutcome(h,before,after,b,a,action,p.offer.battery);
       if(a.state==='GAME_OVER' && b.state!=='GAME_OVER'){
         const failedRoute = movementLossRoute(before,step,action);
         if(failedRoute)h.terminalMovement={evidence:a.observation_ref,route:failedRoute};
@@ -6217,6 +6313,19 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const reviewEvidence = describeActorReturn(a, step, before, after, true) + ' ' + changedApproachResult;
         const witness = showObservedCells(h.shape, after, [step.from, after.active.cell, interruption.landing], frames);
         return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: witness } : {}) };
+      }
+      if (changedTestSites?.length) {
+        const tested = step.testedPhaseControl ?? step.contact;
+        const firstSite = tested && changedTestSites.includes(tested) ? tested : changedTestSites[0]!;
+        const count = changedTestSites.length - 1;
+        const reviewEvidence = `${describeActorReturn(a, step, before, after, true)} The comparison detected a change at ${boardSquare(firstSite)}${count
+          ? ` and at ${count} other tracked ${count === 1 ? 'site' : 'sites'}` : ''}.`;
+        const cells = [...new Set([step.from, after.active.cell, firstSite])];
+        const witness = showObservedCells(h.shape, after, cells, frames);
+        return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: { ...witness, comparison: 'tracked_sites' as const,
+          focus: [{ label: 'Piece before this command', box: actorCellBounds(h.shape, step.from) },
+            ...(after.active.cell === step.from ? [] : [{ label: 'Controlled piece in the return', box: actorCellBounds(h.shape, after.active.cell) }]),
+            { label: 'Changed site in the return', box: actorCellBounds(h.shape, firstSite) }] } } : {}), ...proof };
       }
       return {events:[],...proof};
     },
