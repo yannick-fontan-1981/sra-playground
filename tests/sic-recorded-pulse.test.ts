@@ -24,9 +24,20 @@ test('the planner uses the entry at the recorded tick and does not turn the puls
   const second = { ...contribution, contact: [13, 4] as NativePoint };
   const withPulse = (tick: number) => ({ ...startRecording(), paths: [{ ...contribution, pulse: { tick, ref: 'pulse' } }, second] });
   const crossing = chooseRecording(observation(start), rows, withPulse(1));
-  assert.deepEqual(crossing?.entry, entrance);
-  assert.deepEqual(crossing?.expected, landing);
+  assert.ok(crossing);
+  assert.deepEqual(crossing.entry, entrance);
+  assert.deepEqual(crossing.expected, landing);
   assert.equal(chooseRecording(observation(start), rows, withPulse(0)), null);
+
+  const arrived = observation(landing);
+  const replay = { ...observation([1, 4]).entities[0]!, signature: 'replayed piece', mask: scene.body.mask };
+  const observed = { ...arrived, observation_ref: 'crossing return', entities: [...arrived.entities, replay] };
+  assert.equal(observeRecording(crossing, observed, rows, rows, [rows, rows]), null);
+  const pulse = structuredClone(rows);
+  pulse[1]![7] = 3;
+  pulse[1]![8] = 3;
+  const crossed = observeRecording(crossing, observed, rows, rows, [rows, pulse, pulse, rows]);
+  assert.deepEqual(crossed?.lastTransfer, { entrance, arrival: landing, ref: 'crossing return' });
 });
 
 test('a contact must produce an animated change inside the link to be recorded as a pulse', () => {
@@ -107,12 +118,12 @@ test('one recording preserves distinct ticks for two obstacle shifts before hold
     [[1, 'first-shift', true], [2, 'second-shift', true]]);
   assert.equal(saved.paths[0]?.changed.length, 1);
   const firstReplay = projectRecordedEffects(saved, [7, 1]);
-  assert.deepEqual(firstReplay.peers, [{ at: firstContact, holding: false }]);
+  assert.deepEqual(firstReplay.peers, [{ at: firstContact, holding: false, contributesNow: true }]);
   assert.deepEqual(firstReplay.preparedLanding?.pixel, [7, 1]);
   assert.ok(firstReplay.due.some(change => change.pixel[0] === 10 && change.pixel[1] === 1));
   assert.equal(projectRecordedEffects(saved, [10, 4]).preparedLanding, undefined);
   const secondReplay = projectRecordedEffects({ ...saved, path: [start, firstContact] }, [10, 4]);
-  assert.deepEqual(secondReplay.peers, [{ at: secondContact, holding: false }]);
+  assert.deepEqual(secondReplay.peers, [{ at: secondContact, holding: false, contributesNow: true }]);
   assert.deepEqual(secondReplay.preparedLanding?.pixel, [10, 4]);
 });
 

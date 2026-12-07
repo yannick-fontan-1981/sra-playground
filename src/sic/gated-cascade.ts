@@ -96,15 +96,28 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
     const link = tilePosition(covered);
     const atLink = same(start, covered);
     const distance = path?.length ? ` The shortest approach on the measured grid takes ${path.length} ${path.length === 1 ? 'move' : 'moves'}.` : '';
-    const reason = `The piece at ${link} covers a square where a link could continue the chain toward ${target}.`;
+    const coveredIndex = layout.channel?.covered && same(layout.channel.covered, covered)
+      ? layout.branch.findIndex(point => same(point, covered)) : -1;
+    const incoming = coveredIndex > 0 ? layout.branch[coveredIndex - 1] : undefined;
+    const following = coveredIndex > 0 ? layout.branch[coveredIndex + 1] : undefined;
+    const reason = incoming && following
+      ? `The visible link at ${tilePosition(incoming)} points into the square covered by the piece at ${link}. `
+        + (same(following, layout.target) ? `A link beneath the piece could point directly to the target at ${target}.`
+          : `A link beneath the piece could connect to ${tilePosition(following)}, where the chain continues toward ${target}.`)
+      : `The piece at ${link} covers a square where a link could continue the chain toward ${target}.`;
     return {
       why: `${reason} ${atLink ? `Move to the free square at ${landing}, outside the proposed chain, to expose the covered square.`
         : `Approach the piece so SIC can move it aside and inspect the square.`}${distance}`,
-      expected: atLink ? 'Check whether the exposed square shows a link pointing along the proposed chain.'
+      expected: atLink
+        ? following ? `Check whether the exposed square shows a link pointing toward ${tilePosition(following)}.`
+          : 'Check whether the exposed square shows a link pointing along the proposed chain.'
         : `Check whether the cursor reaches ${landing} on the approach.`,
       ...plannedApproach,
-      boardFocus: [{ label: 'Cursor before the move', box: square(start) },
-        { label: atLink ? 'Free square for the cursor' : 'Piece covering the possible link', box: square(atLink ? at : covered) }],
+      retainDecisionBoard: true,
+      boardFocus: [{ label: atLink ? 'Free square for the cursor' : 'Cursor before the move', box: square(atLink ? at : start) },
+        { label: 'Possible link under the outlined piece', box: square(covered) },
+        ...(incoming ? [{ label: 'Visible link pointing toward the covered square', box: square(incoming) }] : []),
+        ...(following ? [{ label: 'Next visible site in the proposed chain', box: square(following) }] : [])],
     };
   }
   const setup = preparation?.setup;

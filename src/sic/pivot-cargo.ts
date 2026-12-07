@@ -139,6 +139,17 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
   const tiles = tileCount === 1 ? 'the tile' : `the ${tileCount} tiles`;
   const nextGoal = nextInteraction?.intent === 'attach' ? 'Reach the tiles to attach'
     : nextInteraction?.intent === 'turn' ? 'Reach space for the turn' : 'Reach the receiving cells';
+  const turn = move.intent === 'turn' ? move : nextInteraction?.intent === 'turn' ? nextInteraction : undefined;
+  const pivot = turn && (move.intent === 'turn' ? at.actor : stance);
+  const rotated = turn?.next.cargo[turn.subject];
+  const rotationFocus = pivot && rotated?.length && placement?.length ? {
+    retainDecisionBoard: true,
+    boardFocus: [
+      { label: 'Position for turning the group', box: tileBox(local.layout, pivot) },
+      { label: 'Projected position immediately after the turn', box: tileGroupBox(local.layout, rotated) },
+      { label: 'Planned placement on the receiving cells', box: tileGroupBox(local.layout, placement) },
+    ],
+  } : {};
   const projectedPaths = move.intent === 'move' && nextInteraction && destination ? {
     destination: `${nextGoal} at ${destination}`,
     paths: [[at.actor, ...local.steps.slice(index, interactionIndex).map(step => step.next.actor)].map(point => {
@@ -158,7 +169,7 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
         && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!);
       return { why: `A turn from ${cellPosition(at.actor)} projects the held tiles into free cells at ${cargoCells(rotated)}.${fits
         ? ' This orientation fits the receiving cells later in the plan.' : ''}${deliveredAt}`,
-        expected: `The controlled piece should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.` };
+        expected: `The controlled piece should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.`, ...rotationFocus };
     }
     case 'drop': return { why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
       expected: 'Look for the attachment color to clear while the tiles stay on the receiving cells.' };
@@ -172,7 +183,7 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
       + walk + (comparison ? ` ${comparison.comparison}` : ''),
     expected: `The controlled piece should reach ${cellPosition(move.next.actor)}.`
       + (at.held < 0 ? ' The other tiles should stay where they are.' : ` The attached group should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`),
-    ...(projectedPaths ? { projectedPaths } : {}),
+    ...rotationFocus, ...(projectedPaths ? { projectedPaths } : {}),
     ...(comparison ? { alternatives: comparison.alternatives } : {}) };
   }
 }
@@ -184,6 +195,10 @@ function patch(rows: NativeRows, [x, y]: NativePoint, pitch: number) {
 function tileBox({ origin, pitch }: Layout, [x, y]: NativePoint): NativeBox {
   const a = origin[0] + x * pitch, b = origin[1] + y * pitch;
   return [a, b, a + pitch - 1, b + pitch - 1];
+}
+
+function tileGroupBox(layout: Layout, [first, ...rest]: readonly NativePoint[]): NativeBox {
+  return encloseReturnRegions(tileBox(layout, first!), rest.map(point => tileBox(layout, point)));
 }
 
 function groups(points: NativePoint[]): NativePoint[][] {
@@ -650,10 +665,11 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
       const focus = [controlled];
       if (move.intent === 'move') focus.push({ label: 'Projected position', box: tileBox(layout, move.next.actor) });
       if (move.subject >= 0) {
-        const box = (points: NativePoint[]) => encloseReturnRegions(tileBox(layout, points[0]!), points.slice(1).map(point => tileBox(layout, point)));
         const from = local.at.cargo[move.subject]!, to = move.next.cargo[move.subject]!;
-        focus.push({ label: aligned(from, to) ? 'Group of tiles' : 'Starting group of tiles', box: box(from) });
-        if (!aligned(from, to)) focus.push({ label: 'Observed group of tiles', box: box(to) });
+        focus.push({ label: aligned(from, to) ? 'Group of tiles' : 'Starting group of tiles', box: tileGroupBox(layout, from) });
+        if (!aligned(from, to)) focus.push({ label: 'Observed group of tiles', box: tileGroupBox(layout, to) });
+        const placement = move.intent === 'turn' ? local.steps.find(step => step.intent === 'drop' && step.subject === move.subject)?.next.cargo[move.subject] : undefined;
+        if (placement?.length) focus.push({ label: 'Planned placement on the receiving cells', box: tileGroupBox(layout, placement) });
       }
       const animation = observedCompletionFrame(frames, encloseReturnRegions(controlled.box, focus.slice(1).map(site => site.box)),
         frame => witnessed(frame, layout, local.at, move));

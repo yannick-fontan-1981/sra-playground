@@ -84,10 +84,29 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
       : `The contact at ${contact} changed ${countLabel(recording.pending.length, 'distant pixel')}${measuredArea}. Saving the route lets one piece hold that contact while the controlled piece moves on.`,
     expected: `Check that the controlled piece returns to ${location(expected)} and the board shows one more recorded route.`,
   };
-  if (choice.entry) return {
-    why: `The linked frame is expected to activate on step ${tick}. This move reaches the entrance at ${location(choice.entry)} on that step.`,
-    expected: `Look for the brief signal between the frames and check for the piece at ${location(expected)}.`,
-  };
+  const crossingIndex = recording.route.findIndex(step => step.entry);
+  const crossing = recording.route[crossingIndex];
+  if (crossing?.entry) {
+    const link = transferForChoice({ ...choice, entry: crossing.entry });
+    const entryStep = tick + crossingIndex;
+    const pulse = link && recording.paths.find(path => equal(path.contact, link.contact) && path.pulse?.tick === entryStep)?.pulse;
+    const activates = link && pulse ? `The signal measured at the contact at ${location(link.contact)} is due to repeat on step ${entryStep}.`
+      : link ? `A piece is predicted to reach the contact at ${location(link.contact)} and briefly activate the frames on step ${entryStep}.`
+        : `The route predicts a brief activation of the two frames on step ${entryStep}.`;
+    const entry = `The route reaches the entrance at ${location(crossing.entry)} on that step and expects the piece to emerge at ${location(crossing.position)}.`;
+    if (choice.entry) return {
+      purpose: 'Enter the linked frame while the connection is active',
+      why: `${activates} ${entry}`,
+      expected: `Look for the brief signal between the frames and check for the piece at ${location(expected)}.`,
+      ...(pulse ? { primaryEvidence: pulse.ref } : {}),
+    };
+    if (!pulseProbe && !shiftBlock) return {
+      purpose: 'Reach the linked entrance in time to cross',
+      why: `${activates} ${entry} This move approaches the entrance via ${location(expected)}.`,
+      expected: `Check that the moving piece reaches ${location(expected)} before the crossing.`,
+      ...(pulse ? { primaryEvidence: pulse.ref } : {}),
+    };
+  }
   const approach = !equal(expected, destination) ? `Check the controlled piece at ${location(expected)} on the approach to the contact.` : undefined;
   if (pulseProbe) return {
     why: `The contact at ${contact} is visibly connected to ${frames ? `the frames at ${frames}` : 'two frames'}. Reaching it tests whether the connection transmits a signal.`,
@@ -97,9 +116,10 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     why: `The contact at ${contact} and the solid segment near ${location(shiftBlock)} are parts of the same visible shape. Reaching the contact tests whether the distant segment can move.`,
     expected: approach ?? `Check the segment near ${location(shiftBlock)} for a displacement that exposes its former footprint.`,
   };
-  const goal = recording.node ? `the contact at ${location(destination)}` : `the receiver at ${location(destination)}`;
+  const goal = recording.node ? `the contact at ${location(destination)}` : `the marked destination at ${location(destination)}`;
   const remaining = countLabel(recording.route.length, 'move');
   const replay = replayCheck(recording, expected);
+  const recentCrossing = recording.lastTransfer;
   const choiceBasis = recording.node ? recording.contactChoice : undefined;
   let reason = `The route to ${goal} has ${remaining} left.`;
   if (choiceBasis) {
@@ -114,14 +134,18 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     } else if (choiceBasis.alternative !== undefined) {
       reason = `The route SIC chose to ${goal} takes ${remaining}. The shortest route to another contact takes ${countLabel(choiceBasis.alternative, 'move')}.`;
     }
+  } else if (recentCrossing) {
+    reason = `The earlier animation showed the crossing signal. After entry at ${location(recentCrossing.entrance)}, the settled board showed the piece at ${location(recentCrossing.arrival)}. Continue to ${goal} with ${remaining} left.`;
   } else if (!recording.node && recording.paths.length && recording.paths.length >= recording.scene.slots.length - 1) {
-    reason = `The recorded routes fill the slots available for replays. The plan heads for ${goal} with ${remaining} left.`;
+    reason = `With the recorded routes in place, the controlled piece heads to ${goal} with ${remaining} left.`;
   }
   const support = firstRecordedRouteSupport(recording);
   const dependency = support && `${support.index ? 'The route later lands' : 'This move lands'} at ${location(support.landing)} on step ${support.tick}. `
     + (support.timedShift ? `That landing uses floor exposed by a shift recorded for step ${support.atStep}.`
       : `That landing uses floor opened when the recorded piece reaches ${location(support.contact)} on step ${support.atStep}.`);
   return {
+    ...(recentCrossing && !recording.node ? { purpose: 'Continue from the verified crossing to the destination',
+      primaryEvidence: recentCrossing.ref } : {}),
     why: `${reason} ${dependency ?? (replay.support
       ? `This landing uses ground at ${location(replay.support)} that an earlier recording is predicted to restore.`
       : replay.hasRecordings ? `This landing fits the measured geometry and the recorded pieces’ positions on step ${tick}.`
