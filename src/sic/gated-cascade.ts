@@ -138,7 +138,7 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
   const guards = setup?.guards.length ?? 0;
   const route = setup && guards > 0 ? `The proposed route uses ${guards} ${guards === 1 ? 'piece to hold back a competing arrival' : 'pieces to hold back competing arrivals'} at ${setup.guards.map(tilePosition).join(' and ')} and a relay at ${tilePosition(setup.gap)}.`
     : setup ? `The proposed route uses the piece at ${tilePosition(setup.gap)} to carry the reaction across a missing link.`
-      : revealed ? `The earlier move revealed the link at ${tilePosition(revealed.at)}, pointing to ${tilePosition(revealed.next)}. The measured chain now reaches the target at ${target}.`
+      : revealed ? describeRevealedRoute(revealed, layout.target)
         : `The marked links lead toward the target at ${target}.`;
   return launch ? { purpose: 'Start the reaction and check the marked targets',
     why: `${route} Advancing the reaction tests the route to the marked target${layout.targets && layout.targets.length > 1 ? 's' : ''}.`,
@@ -148,13 +148,19 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
       expected: `Check whether the selected piece reaches ${landing}.` };
 }
 
-function explainContinuingReaction({ ref, effect, links, activated, remaining }: CascadeAdvance) {
+function describeRevealedRoute(revealed: NonNullable<Memory['revealedLink']>, target: NativePoint) {
+  return `The earlier move revealed the link at ${tilePosition(revealed.at)}, pointing to ${tilePosition(revealed.next)}. The measured chain now reaches the target at ${tilePosition(target)}.`;
+}
+
+function explainContinuingReaction({ ref, effect, links, activated, remaining }: CascadeAdvance,
+  target: NativePoint, revealed?: Memory['revealedLink']) {
   const observed = effect ?? (activated
     ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the activated appearance on the last advance.`
     : `${links} ${links === 1 ? 'cell changed' : 'cells changed'} along the projected branch on the last advance.`);
   const question = remaining > 0 ? 'Check whether another advance changes the next link or activates a remaining target.'
     : 'Check whether another advance changes a tracked target or completes the level.';
-  return { purpose: 'Continue the reaction after a measured change', why: `${observed} ${question}`,
+  const route = revealed ? describeRevealedRoute(revealed, target) + ' ' : '';
+  return { purpose: 'Continue the reaction after a measured change', why: `${route}${observed} ${question}`,
     expected: remaining > 0 ? 'Compare the next link and the marked targets whose activation is still unverified.'
       : 'Compare the tracked targets and check whether the level counter advances.',
     primaryEvidence: ref };
@@ -450,7 +456,7 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const actions = walk && walk.length > 1 ? walk.map(leg => ({ action_ref: leg.ref, data: {} })) : [action];
       const earlier = local.latestAdvance;
       const continuation = launch && !selectFocus && earlier && earlier.ref === local.burstRef
-        ? explainContinuingReaction(earlier) : undefined;
+        ? explainContinuingReaction(earlier, layout.target, revealed) : undefined;
       return {
         status: 'proposed', kind: family, local, scene, next: step.at, launch, needId: need.id,
         ...(selectFocus ? { selectFocus: true } : {}),
@@ -458,9 +464,10 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => {
           const at = walk?.[index]?.at ?? step.at;
+          const explanation = explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
+            prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined, revealed);
           return { action, expected_after: interaction ? null : at, ...(focusWitness ? { point_binding: focusWitness } : {}),
-            resolutionExplanation: continuation ?? explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
-              prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined, revealed) };
+            resolutionExplanation: continuation ? { ...explanation, ...continuation } : explanation };
         }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
