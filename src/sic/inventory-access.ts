@@ -9,7 +9,8 @@ import { observedPatternArrival } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { planInventoryRoute, slotContents, type InventoryPosition, type InventoryRouteStep } from './inventory-route-plan.ts';
+import { inventoryStarts, planInventoryRoute, slotContents, type InventoryPosition, type InventoryRouteStep } from './inventory-route-plan.ts';
+import { publicActionLabels } from './public-command-label.ts';
 import { inventoryPositionMatches, readInventoryReserve, readInventoryRoute, reusableKeyAt, verifyInventoryReturn,
   type InventoryEvidence, type InventoryRouteScene } from './inventory-route-observation.ts';
 
@@ -63,6 +64,48 @@ const inventoryPurpose = {
   deposit: 'free an inventory slot for the object needed first', unlock: 'reach the marked passage that the held object fits',
   charge: 'reach a refill before the reserve runs out', finish: 'reach the marked exit',
 } as const;
+const inventorySquare = ([row, column]: NativePoint) => `row ${row + 1}, column ${column + 1}`;
+
+function compareInventoryInputs(scene: InventoryRouteScene, previous: InventoryPosition, selected: string, available: readonly string[]) {
+  const { map } = scene;
+  const maximumStride = Math.max(1, ...scene.moves.map(({ delta: [dy, dx] }) => Math.abs(dy) + Math.abs(dx)));
+  const refills = map.nodes.filter(node => node.charge);
+  const at = (index: number) => inventorySquare(map.nodes[index]!.at);
+  return inventoryStarts(map, previous, scene.moves, scene.interaction)
+    .filter(option => option.input !== selected && available.includes(option.input))
+    .map(option => {
+      const id = publicActionLabels[option.input] ?? option.input;
+      if ('rejected' in option) {
+        const refusal = option.rejected;
+        let reason: string;
+        switch (refusal.kind) {
+          case 'outside_map': reason = `The direction leads to ${inventorySquare(refusal.site)}, outside the mapped route.`; break;
+          case 'missing_object': {
+            const source = previous.objects[refusal.object];
+            reason = `The passage at ${at(refusal.at)} requires a matching object that is absent from the inventory.${source !== undefined && source >= 0
+              ? ` The matching object is at ${at(source)}.` : ''}`;
+            break;
+          }
+          case 'depleted': reason = 'This command would use the last reserve unit before reaching a refill or the exit.'; break;
+          case 'full_slots': reason = 'The object here needs a free inventory slot. All visible slots are occupied.'; break;
+          case 'no_transfer': reason = 'The current square and inventory do not support a pickup or placement in the model.'; break;
+        }
+        return { id, applicability: 'inapplicable', result: 'no_plan', reason };
+      }
+      const { step } = option, { position } = step;
+      const [row, col] = map.nodes[position.at]!.at;
+      const destinations = [map.nodes[map.goal]!, ...(position.charged ? [] : refills)];
+      const leastMoves = Math.min(...destinations.map(({ at: [y, x] }) => Math.ceil((Math.abs(row - y) + Math.abs(col - x)) / maximumStride)));
+      if (leastMoves > position.energy) return { id, applicability: 'applicable', result: 'no_plan',
+        reason: `This leaves ${position.energy} reserve. Even a direct approach needs at least ${leastMoves} moves to reach ${position.charged ? 'the exit' : 'a refill or the exit'}.` };
+      const effect = step.kind === 'pick' ? 'It would put the object here into a free slot.'
+        : step.kind === 'deposit' ? 'It would free a slot by placing the object here.'
+          : step.kind === 'charge' ? 'It would refill the reserve on arrival.'
+            : step.kind === 'unlock' ? 'It would use a matching object to enter the passage.' : '';
+      return { id, applicability: 'applicable', result: 'lower_priority',
+        reason: `This command would leave the piece at ${at(position.at)} with ${position.energy} reserve.${effect ? ` ${effect}` : ''} The checked route starts with ${publicActionLabels[selected] ?? selected}.` };
+    });
+}
 
 function explainInventoryStep(scene: InventoryRouteScene, previous: InventoryPosition, step: InventoryRouteStep, rest: readonly InventoryRouteStep[]) {
   const [row, col] = scene.map.nodes[step.position.at]!.at;
@@ -70,14 +113,23 @@ function explainInventoryStep(scene: InventoryRouteScene, previous: InventoryPos
   const meter = `The predicted reserve after this move is ${step.position.energy}.`;
   const reusable = reusableKeyAt(scene, step) !== null;
   switch (step.kind) {
-    case 'pick': return { why: 'The object here matches a marking at a later passage, and there is a free slot for it.',
+    case 'pick': {
+      const picked = previous.objects.indexOf(previous.at);
+      const crossing = rest.find(candidate => {
+        const gate = scene.map.nodes[candidate.position.at]!.gate;
+        return candidate.kind === 'unlock' && gate !== null && (scene.map.gateKeys?.[gate] ?? gate) === picked;
+      });
+      return { why: crossing
+        ? `The planned route uses this object at the matching passage at ${inventorySquare(scene.map.nodes[crossing.position.at]!.at)}. Taking it now uses an available slot.`
+        : 'A free slot lets the piece take this object along the planned route.',
       expected: 'Check whether its shape appears in the free inventory slot.' };
+    }
     case 'deposit': return { why: 'The route needs a different object first. Leaving this one at a reachable tile frees a slot and keeps it available for a later passage.',
       expected: 'Check that the slot empties and the matching shape appears on the floor.' };
     case 'unlock': return { why: `The held object matches the mark at this passage. ${reusable
       ? 'The object may be needed at another passage, so check whether it stays in the slot.' : 'Opening this passage would make the next part of the route reachable.'}`,
       expected: `${landing} ${reusable ? 'Look for the object to remain in the slot.' : 'Look for the crossing to open and the object to leave the slot.'}` };
-    case 'charge': return { why: 'Reaching the refill now leaves a reserve for the remaining moves and inventory operations.',
+    case 'charge': return { why: `The planned route still needs ${rest.length} ${rest.length === 1 ? 'command' : 'commands'} after this refill. The refill is expected to leave ${step.position.energy} units of reserve.`,
       expected: `${landing} The reserve should increase from ${previous.energy} to ${step.position.energy}.` };
     case 'finish': return { why: 'The gates on the chosen route have been dealt with. The measured move reaches the marked exit within the remaining reserve.',
       expected: `${landing} Check whether the game advances after the arrival.` };
@@ -293,12 +345,14 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
     const legs = scene.opaqueSlotInk !== undefined && firstInteraction > 0
       ? route!.slice(0, Math.min(remaining, maximumCommittedActions, firstInteraction)) : [next];
     const actions = legs.map(step => ({ action_ref: step.input, data: {} }));
+    const alternatives = compareInventoryInputs(scene, position, next.input, observation.available_action_refs);
     const meter = scene.meter, [l, t, r, b] = scene.slot.bounds;
     const display: NativeBox = [l, t, scene.slots?.at(-1)?.bounds[2] ?? r, b];
     return { status: 'proposed', kind: verifyInventoryTransferId, actions, routeState: { ...local, route: route! }, next, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       steps: actions.map((action, index) => ({ action, expected_after: scene.map.nodes[legs[index]!.position.at]!.at,
-        resolutionExplanation: explainInventoryStep(scene, index ? legs[index - 1]!.position : position, legs[index]!, route!.slice(index + 1)) })),
+        resolutionExplanation: { ...explainInventoryStep(scene, index ? legs[index - 1]!.position : position, legs[index]!, route!.slice(index + 1)),
+          ...(index === 0 && alternatives.length ? { alternatives } : {}) } })),
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: scene.slots ? 'Open the gates with the available inventory slots' : 'Open the gates in order with one inventory slot',
