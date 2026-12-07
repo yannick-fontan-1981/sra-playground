@@ -1504,12 +1504,21 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       const actions = walk?.map(step => ({ action_ref: step.input, data: {} })) ?? [action];
       return { status: 'proposed', kind: family, actions,
         steps: actions.map((action, index) => {
-          const origin = walk?.[index]?.before ?? scene;
-          const destination = walk?.[index]?.after;
+          const walkStep = walk?.[index];
+          const origin = walkStep?.before ?? scene;
+          const destination = walkStep?.after;
           const expected_after = deliveryWait && destination
             ? { pose: destination.pose, face: destination.face, cargo: null } : destination ?? prediction;
-          const motion = destination ? { pose: destination.pose, face: destination.face, cargo: walk?.[index]?.cargoAfter ?? null } : prediction;
+          const motion = destination ? { pose: destination.pose, face: destination.face, cargo: walkStep?.cargoAfter ?? null } : prediction;
           const due = contactForecastDue(step, index);
+          let partsForecast = '';
+          if (walkStep?.withdrawnContact) {
+            partsForecast = ` The part at ${deliveryPosition(walkStep.withdrawnContact)} should return to its resting appearance after contact.`;
+          } else if (walkStep && peerGuard?.protectedCells.some(site => Object.hasOwn(walkStep.after.boxes, key(site)))) {
+            partsForecast = ' Parts tracked for this route should match their projected positions and borders.';
+          } else if (walkStep && !peerGuard && Object.keys(walkStep.after.boxes).length > Number(!!walkStep.cargoAfter)) {
+            partsForecast = ' Parts outside the move should keep their positions and borders.';
+          }
           const expected = step.intercept
             ? 'Check whether the other moving piece leaves the contact square while the controlled piece keeps its position and facing.'
             : due ? `${deliveryMovement(origin, motion)} Check whether the other moving piece is visible at the contact square at ${deliveryPosition(due)} this turn.`
@@ -1518,7 +1527,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
               : 'Watch whether an undelivered part moves.'}`
             : step.intent === 'attach' ? 'The part in front should change at the contact while the controlled piece stays in place.'
             : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(step.target)}` : ' in place'} after detaching.`
-            : deliveryMovement(origin, motion);
+            : deliveryMovement(origin, motion) + partsForecast;
           const why = explainDeliveryChoice(local, origin, step, index, !!known);
           const alternatives = index === 0 ? explainDeliveryAlternatives(step) : [];
           return { action, expected_after, resolutionExplanation: { why, expected, evidence,
