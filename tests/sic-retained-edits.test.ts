@@ -4,6 +4,7 @@ import { observedEdit, projectEdit, imageKey } from '../src/sic/relative-edits.t
 import { transferDisplacement } from '../src/sic/instrument-sites.ts';
 import { compareSiteArms } from '../src/sic/instrument-experiment.ts';
 import { newRetainedMemory, recordRetained, type RetainedTrial } from '../src/sic/retained-edits.ts';
+import { explainPreparedControl, reviewPreparedControl } from '../src/sic/prepared-control-explanation.ts';
 import type { Memory } from '../src/sic/preparation-experiments.ts';
 import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
 import type { XY } from '../src/sic/access-terrain.ts';
@@ -17,33 +18,36 @@ test('retaining a preparation-independent edit predicts the return before the in
     retained: newRetainedMemory(),
     turns: 15,
     edges: [
-      { ref: 2, s: 0, t: 1, cmd: 'A', stable: true, manipulation: { edit: observedEdit(root, site) } },
-      { ref: 3, s: 0, t: 0, cmd: 'B', stable: true },
-      { ref: 4, s: 1, t: 0, cmd: 'U', stable: true },
-      { ref: 5, s: 0, t: 0, cmd: 'C', stable: true },
+      { ref: 2, s: 0, t: 1, cmd: 'ACTION4', stable: true, manipulation: { edit: observedEdit(root, site) } },
+      { ref: 3, s: 0, t: 0, cmd: 'ACTION6:3,0', stable: true },
+      { ref: 4, s: 1, t: 0, cmd: 'ACTION3', stable: true },
+      { ref: 5, s: 0, t: 0, cmd: 'ACTION1', stable: true },
     ],
   } as unknown as Memory;
   const start: RetainedTrial = {
     entry: {
       origin: 0,
       site: 1,
-      a: { cmd: 'A', ref: 2 },
-      b: { cmd: 'B', ref: 3 },
-      undo: [{ cmd: 'U', ref: 4 }],
+      a: { cmd: 'ACTION4', ref: 2 },
+      b: { cmd: 'ACTION6:3,0', ref: 3 },
+      undo: [{ cmd: 'ACTION3', ref: 4 }],
     },
     index: 0,
     prediction: null,
   };
   const at = (revision: number) =>
     ({ level_epoch: 'e', state: 'PLAYING', levels_completed: 0, revision }) as NativeObservation;
+  const explanation = explainPreparedControl({ b: start.entry.b.cmd, retained: start }, at(6));
+  assert.match(explanation?.why ?? '', /stayed the same after Click at row 1, column 4.*Right changed the arrangement/);
   const probe = recordRetained(m, start, at(6), at(7), site, operand, 2);
   assert.equal(probe.detail.forecast?.image, imageKey(destination));
   const returning = m.retained!.active!;
-  assert.equal(
-    recordRetained(m, returning, at(7), at(8), operand, destination, 3).result,
-    'retained_landing_verified'
-  );
-  assert.equal(m.retained!.active!.prediction!.use, 'C');
+  assert.match(explainPreparedControl({ b: 'ACTION3', retained: returning }, at(7))?.expected ?? '',
+    /starting arrangement returns with the added change still in place/);
+  const returned = recordRetained(m, returning, at(7), at(8), operand, destination, 3);
+  assert.equal(returned.result, 'retained_landing_verified');
+  assert.equal(reviewPreparedControl({ ...returned, retained: returned.detail })?.verdict, 'supported');
+  assert.equal(m.retained!.active!.prediction!.use, 'ACTION1');
   assert.equal(
     recordRetained(m, returning, at(7), at(8), operand, root, 0).result,
     'retained_landing_refuted'
