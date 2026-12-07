@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inferRelayBindings, type RelayScene } from '../src/sic/relay-configuration.ts';
 import type { NativeBox, NativePoint } from '../src/logos-engine/v6-native-types.ts';
+import { findRelayPlan, relayTransitionKey, type RelayModel, type RelayState } from '../src/sic/observed-relay-plan.ts';
 
 test('visible wire pixels bind controllers even when the frame covers part of each wire', () => {
   const support = (ref: string, x: number, y: number) => ({
@@ -23,4 +24,23 @@ test('visible wire pixels bind controllers even when the frame covers part of ea
   assert.deepEqual(inferRelayBindings(scene, source, rows), { 0: 'left', 1: 'right' });
   rows[10]![4] = scene.background;
   assert.deepEqual(inferRelayBindings(scene, source, rows), {});
+});
+
+test('a witnessed exchange stays available from another stance after a specific forecast is contradicted', async () => {
+  const start: RelayState = { actors: [65, 72], loads: [67], reflectors: [], supports: [] };
+  const model: RelayModel = {
+    floor: new Set([65, 66, 67, 72, 129, 130, 131]), water: new Set(), gates: [], plate: null,
+    goals: [67, 72], arms: [], controls: [[{ action: 'right', axis: 1 }, { action: 'down', axis: 64 },
+      { action: 'up', axis: -64 }], []], trigger: '', capacity: [0, 0], exchanges: [{ cargo: 'measured-exchange' }],
+  };
+  const options = { maxNodes: 80, yieldControl: async () => {} };
+  const first = (await findRelayPlan(model, start, options))?.[0];
+  assert.equal(first?.action, 'right');
+  assert.deepEqual(first?.after.actors, [67, 72]);
+  assert.deepEqual(first?.after.loads, [65]);
+  const refuted = relayTransitionKey(first!.before, first!.actor, first!.action, first!.after);
+  const revised = await findRelayPlan({ ...model, refutedTransitions: new Set([refuted]) }, start, options);
+  assert.equal(revised?.[0]?.action, 'down');
+  assert.deepEqual(revised?.at(-1)?.after.actors, [67, 72]);
+  assert.deepEqual(revised?.at(-1)?.after.loads, [131]);
 });

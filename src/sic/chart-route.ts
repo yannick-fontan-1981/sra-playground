@@ -28,7 +28,7 @@ const directions = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION
 type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; visited: string[]; attempts: string[];
   evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[]; chartBoardRef?: string };
 type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
-  goalTarget?: ChartPoint; chartBoard?: true };
+  goalTarget?: ChartPoint; prerequisiteInk?: number; chartBoard?: true };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
 const chartLocation = (point: ChartPoint) => boardPixelLocation(...point);
 const positionList = new Intl.ListFormat('en', { type: 'conjunction' });
@@ -137,19 +137,34 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const blocked = chart.links.filter(edge => !held.includes(edge.annotation) && !local.open.includes(chartEdgeKey(edge))
         && dependencies.some(node => node.inside === edge.annotation)).map(chartEdgeKey);
       const targets = [...dependencies.filter(node => !held.includes(node.inside!) && !visited.includes(chartPointKey(node.center))), goals[0]!];
+      const excludedTargets: { target: MeasuredChart['nodes'][number]; reason: string }[] = [];
       const offers = targets.flatMap(target => {
         const excluded = new Set(chart.nodes.filter(node => node.inside !== null && node !== target
           && !same(node.center, chart.origin) && !positions.some(point => same(node.center, point))
           && !chartRooms.has(chartPointKey(node.center))
           && !visited.includes(chartPointKey(node.center))).map(node => chartPointKey(node.center)));
         const routes = positions.map(point => routeChart(chart, point, target.center, excluded, blocked));
-        if (routes.some(path => !path?.length)) return [];
+        if (routes.some(path => !path?.length)) {
+          excludedTargets.push({ target, reason: positions.length === 1
+            ? 'The usable chart links leave this room without a route to the marker.'
+            : 'The usable chart links leave at least one possible room without a route to the marker.' });
+          return [];
+        }
         const edges = routes.map(path => path![0]!);
-        if (!edges.every(edge => same(edge.delta, edges[0]!.delta))) return [];
+        if (!edges.every(edge => same(edge.delta, edges[0]!.delta))) {
+          excludedTargets.push({ target, reason: 'The possible starting rooms require different first moves.' });
+          return [];
+        }
         const match = Object.entries(directions).find(([action, delta]) => same(delta, edges[0]!.delta) && observation.available_action_refs.includes(action));
-        if (!match) return [];
+        if (!match) {
+          excludedTargets.push({ target, reason: 'The next direction on the chart has no available command.' });
+          return [];
+        }
         const attempt = JSON.stringify([observation.frame_hash, positions, match[0], local.open, held]);
-        if (local.attempts.includes(attempt)) return [];
+        if (local.attempts.includes(attempt)) {
+          excludedTargets.push({ target, reason: 'SIC already tried this first move from the same chart positions and inventory.' });
+          return [];
+        }
         return [{ target, edges, routes, action: { action_ref: match[0], data: {} } satisfies NativeCommand, attempt,
           distance: Math.max(...routes.map(path => path!.length)) }];
       }).sort((a, b) => a.distance - b.distance);
@@ -203,6 +218,22 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       } : {};
       const projectedPaths = { destination: isPrerequisite ? `the ${ink} marker with the matching link color` : goalMarker,
         paths: offer.routes.map((route, index) => [positions[index]!, ...route!.map(edge => edge.to)]) };
+      const targetName = (node: MeasuredChart['nodes'][number]) => node === goals[0]
+        ? `Head to the ${colorName(node.inside!, observation.palette ?? [])} marker matching the start`
+        : `Visit the ${colorName(node.inside!, observation.palette ?? [])} marker at ${chartLocation(node.center)}`;
+      const alternatives = [
+        ...offers.filter(candidate => candidate !== offer).map(candidate => ({
+          id: targetName(candidate.target), applicability: 'applicable', result: 'lower_priority',
+          reason: candidate === destination
+            ? `The chart gives a route of up to ${candidate.distance} ${candidate.distance === 1 ? 'move' : 'moves'}. SIC first checks the marker whose color matches a link still to be tested.`
+            : candidate.distance === offer.distance
+              ? 'The longest projected routes take the same number of moves. SIC uses the order in which the chart markers were read.'
+              : `From the remaining possible rooms, the longest route to this marker takes ${candidate.distance} moves, compared with ${offer.distance} for the chosen marker.`,
+        })),
+        ...excludedTargets.map(({ target, reason }) => ({
+          id: targetName(target), applicability: 'inapplicable', result: 'skipped', reason,
+        })),
+      ];
       const startingRoom = fresh && chart.nodes.find(node => same(node.center, chart.origin));
       const boardFocus: NativeBoardFocus[] | null = startingRoom ? [
         { label: 'Starting room on the chart', box: startingRoom.bbox },
@@ -210,8 +241,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ...(isPrerequisite ? [{ label: 'Marker to test before heading to the destination', box: offer.target.bbox }] : []),
       ] : null;
       return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
-        ...(goalTarget ? { goalTarget } : {}), ...(boardFocus ? { chartBoard: true as const } : {}),
-        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths,
+        ...(goalTarget ? { goalTarget } : {}), ...(isPrerequisite && offer.distance === 1 ? { prerequisiteInk: offer.target.inside! } : {}),
+        ...(boardFocus ? { chartBoard: true as const } : {}),
+        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths, alternatives,
           ...(boardFocus ? { boardFocus, retainDecisionBoard: true } : {}),
           ...(local.chartBoardRef ? { primaryEvidence: local.chartBoardRef } : {}),
         } }],
@@ -320,6 +352,21 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
                   ? `The room display changed. The route leaves ${positions.length} possible chart positions, so the landing is still uncertain.`
                   : 'The room display changed after that input. The chart predicts one location, which still needs a visible position mark.'
                   : 'The room display stayed the same. The return leaves the position unresolved.');
+      const prerequisiteInk = proposal.prerequisiteInk;
+      if (prerequisiteInk !== undefined && gained.includes(prerequisiteInk)) {
+        const color = colorName(prerequisiteInk, before.palette ?? []);
+        const focus = chart.slots.flatMap(slot => {
+          const oneSlot = { ...chart, slots: [slot] };
+          return chartInventory(second, oneSlot).includes(prerequisiteInk) && !chartInventory(first, oneSlot).includes(prerequisiteInk)
+            ? [{ label: `Slot that gained ${color}`, box: slot.bbox }] : [];
+        });
+        if (focus.length) {
+          const animation = observedTrackedRegions(frames, second, focus);
+          const observed = `A visible slot gained ${color}, the color predicted from the chosen marker.`;
+          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+            ...(animation ? { resolutionAnimation: animation } : {}) };
+        }
+      }
       return { events: [], reviewEvidence, ...(opening?.animation ? { resolutionAnimation: opening.animation } : {}) };
     },
     state: () => ({ state }),

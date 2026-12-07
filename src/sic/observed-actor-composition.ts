@@ -3,7 +3,7 @@ import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
-import { findRelayPlan, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
+import { findRelayPlan, relayTransitionKey, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
 import { planHydraulicRelay } from './observed-hydraulic-relay.ts';
 import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformRelayModel, type PlatformStep } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -27,7 +27,7 @@ type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floo
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string; exchanges?: RemoteExchange[];
-  jointMotion?: { reach: number; evidence: string; pieceReach?: number } };
+  jointMotion?: { reach: number; evidence: string; pieceReach?: number }; exchange?: {actor?:string;cargo?:string;bent?:string} };
 type ExchangePair = readonly [Cell, Cell];
 type RemoteExchange = { action: string; offsets: readonly [Point, Point]; patterns: readonly [string, string]; evidence: string };
 type ExchangeTrial = { cells: ExchangePair; glyphs: readonly [string, string]; sample: RemoteExchange };
@@ -67,6 +67,7 @@ type History = {
   controlContrasts?: Record<Cell, { control: Cell; closedWhenPressed: boolean; evidence: string; provisional?: true }>;
   hydraulic?:{bindings:Record<number,PlatformBinding>;platforms:RelayPlatform[]};
   relayPurpose?:string;
+  relayRefutations?: Record<string, string>;
   materialLoss?:{evidence:string;choice:string;test?:string};
   rejectedLossChoices?:string[];
   exchangeTrial?: ExchangeTrial;
@@ -1533,6 +1534,12 @@ function reversedExchange(before: Scene, after: Scene, trial: ExchangeTrial) {
   return boundExchange(before, trial) && !!remoteSwap(before, after)?.every((cell, index) => cell === trial.cells[index]);
 }
 
+function actorCellFocus(shape: Shape, cell: Cell, label: string) {
+  const { phase, pitch } = shape;
+  const [column, row] = point(cell), left = phase[0] + column * pitch, top = phase[1] + row * pitch;
+  return { label, box: [left, top, left + pitch - 1, top + pitch - 1] as NativeBox };
+}
+
 function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], frames: readonly NativeRows[]) {
   if (cells.some(cell => !scene.tiles.has(cell))) return;
   const visible = cells.map(cell => {
@@ -1837,6 +1844,8 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
     const spare=h.available?.filter(ref=>ref!=='ACTION6'&&!h.directions.some(direction=>direction.action===ref))??[];
     const model:RelayModel={...field,floor:new Set(field.floor),water:new Set(field.water),trigger:h.trigger??(spare.length===1?spare[0]!:'') ,
       controls:h.shape!.inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
+      ...(h.relayRefutations ? { refutedTransitions: new Set(Object.keys(h.relayRefutations)) } : {}),
+      exchanges:h.shape!.inks.map(ink=>h.roles[ink]?.exchange),
       capacity:h.shape!.inks.map(ink=>h.roles[ink]?.capacity||(field.learnedMobility&&!field.independentControls&&!h.roles[ink]?.pull?1:0)),
       ...(field.learnedMobility?{pull:h.shape!.inks.map(ink=>!!h.roles[ink]?.pull),nearestReflection:true,
         ...(field.plate===null||field.subjectPatterns||field.platforms?{activeActor:h.shape!.inks.indexOf(scene.active.ink)}:{})}: {}),
@@ -1993,6 +2002,45 @@ function transportOutcome(m:TransportMemory,scene:Scene,first:NativeRows,second:
   return transportPose(updated,scene,second);
 }
 
+
+function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:string,o:NativeObservation) {
+  const actor=before.active, moved=after.active;
+  if((before.actors.length<3&&!h.transport&&!h.roles[actor.ink]?.exchange)||actor.ink!==moved.ink||actor.cell===moved.cell)return;
+  const dir=observedDirections(h,actor.ink).find(direction=>direction.action===action);
+  if(!dir)return;
+  let axis=dir.axis, bent=false;
+  const visited=new Set<string>();
+  for(let at=next(actor.cell,axis);at!==moved.cell;at=next(at,axis)){
+    const tile=before.tiles.get(at);
+    const mark=[at,...axis].join(',');
+    if(visited.has(mark)||!tile||tile.gate?.open===false||tile.object
+      ||before.actors.some(peer=>peer.cell===at)||background(tile,h.shape!))return;
+    visited.add(mark);
+    if(tile.mirror){
+      const incoming=tile.mirror.findIndex(([x,y])=>x===-axis[0]&&y===-axis[1]);
+      if(incoming<0)return;
+      axis=tile.mirror[1-incoming]!;
+      bent=true;
+    }
+  }
+  const peer=before.actors.find(part=>part.ink!==actor.ink&&part.cell===moved.cell);
+  const load=before.tiles.get(moved.cell);
+  const actorSwap=peer&&after.actors.some(part=>part.ink===peer.ink&&part.cell===actor.cell);
+  const cargoSwap=portable(load)&&tileKey(load)===tileKey(after.tiles.get(actor.cell));
+  if(!actorSwap&&!cargoSwap)return;
+  const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
+  const exchange=role.exchange??={};
+  const roleKey=actorSwap?'actor':'cargo';
+  const newRole=!exchange[roleKey];
+  if(!newRole&&(!bent||exchange.bent))return;
+  exchange[roleKey]??=o.observation_ref;
+  if(bent)exchange.bent??=o.observation_ref;
+  if(h.transfer)h.transfer.roles[color(o,actor.ink)]=role;
+  if(h.relayField&&(newRole||h.relayField.platforms)){
+    delete h.relay;
+    h.relayChecked=[];
+  }
+}
 
 function learnTransport(h:History,before:Scene,after:Scene,first:NativeRows,second:NativeRows,command:NativeCommand,
   b:NativeObservation,a:NativeObservation,step?:TransportStep) {
@@ -2326,6 +2374,12 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   const destinations = offer.destinations ?? h.relayField?.goals.map(decodeCell)
     ?? (h.platformField ? [decodeCell(h.platformField.goal)] : []);
   const actorLanding = step.to && step.to !== step.from ? encode(step.to) : undefined;
+  const departure = encode(step.from);
+  const swap = relay && actorLanding !== undefined && (
+    (relay.before.loads.includes(actorLanding) && relay.after.loads.includes(departure))
+      ? 'object'
+      : relay.before.actors.some((cell, index) => index !== relay.actor && cell === actorLanding && relay.after.actors[index] === departure)
+        ? 'other piece' : undefined);
   const reflection = transfer.length === 1 && transfer[0] === actorLanding && actorLanding !== undefined && relay
     ? reflectedRoute(h.relayField, relay, encode(step.from), actorLanding) : undefined;
   const purpose = offer.kind === 'prepare_reserved_loads_and_hold_crossing' ? 'Put the crossing under control and leave room to move the weights'
@@ -2347,6 +2401,7 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   else if (supports.length) why = h.transfer?.support
     ? 'An earlier placement showed how a weight can form a foothold on a matching surface. This move applies that effect to extend the crossing.'
     : 'The model predicts that placing a weight here can form a foothold. Test that effect to see whether it extends the route.';
+  else if (swap) why = `Use the measured exchange to switch the ${actor} with the ${swap} at ${boardSquare(step.to!)}. This advances the route toward the marked destinations.`;
   else if (reflection) why =
     `From ${boardSquare(step.from)}, the reflection around the diagonal piece at ${relaySquare(reflection.center)} projects the ${actor} to ${boardSquare(step.to!)}${destinations.includes(step.to!) ? ', on a marked destination' : ''}.`;
   else if (transfer.length) why = `The measured reflection predicts ${transfer.length === 1 ? 'a landing' : 'landings'} at ${cellsNamed(transfer)} from the current arrangement.`;
@@ -2371,7 +2426,8 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
   const expected = [step.to === step.from ? `The ${actor} should stay on its present square.`
     : `Check the ${actor} at ${boardSquare(step.to!)}.`];
   const otherLandings = transfer.filter(cell => cell !== actorLanding);
-  if (otherLandings.length) expected.push(`Check the reflected ${otherLandings.length === 1 ? 'piece' : 'pieces'} at ${cellsNamed(otherLandings)}.`);
+  if (swap) expected.push(`Check that the ${swap} appears at the ${actor}’s previous square, ${boardSquare(step.from)}.`);
+  else if (otherLandings.length) expected.push(`Check the reflected ${otherLandings.length === 1 ? 'piece' : 'pieces'} at ${cellsNamed(otherLandings)}.`);
   else if (loaded.length) expected.push(`Check the ${loaded.length === 1 ? 'weight' : 'weights'} at ${cellsNamed(loaded)}.`);
   if (supports.length) expected.push(`Check for ${supports.length === 1 ? 'a stable foothold' : 'stable footholds'} at ${cellsNamed(supports)}.`);
   const changes: LinkedFieldChange[] = [];
@@ -2724,7 +2780,8 @@ function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prio
       const closed = relayGateClosed(gate, step.relay.after, h.relayField.plate);
       if (observed?.open === closed) effects.push(`The model expected the passage at ${boardSquare(cell)} to be ${closed ? 'closed' : 'open'}. The return shows it ${observed.open ? 'open' : 'closed'}.`);
     }
-    effects.push('The observed arrangement differs from the route forecast. SIC stops this plan.');
+    effects.push(step.relay ? 'The return contradicts this projected step. SIC searches again from the observed arrangement.'
+      : 'The observed arrangement differs from the route forecast. SIC stops this plan.');
   }
   const past = { open: 'opened', close: 'closed', 'become available': 'became available', retract: 'retracted' };
   const groups = groupLinkedFieldChanges(changes);
@@ -2873,10 +2930,12 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
   const explainedSteps = steps.map((step, index) => {
     const explanation = describeActorStep(o, offer, step, index, h);
     const plannedTest = plannedActorTest(offer, index);
-    const selectionReason = offer.continuesSelection && explanation?.why
-      ? { why: `The click confirmed which piece receives the controls. Continue the intended test with that piece. ${explanation.why}` } : {};
+    const continued = offer.continuesSelection && explanation?.why
+      ? `The click confirmed which piece receives the controls. Continue the intended test with that piece. ${explanation.why}` : explanation?.why;
+    const refutedHere = index === 0 && continued && Object.values(h.relayRefutations ?? {}).includes(o.observation_ref);
+    const why = refutedHere ? `SIC excludes the effect contradicted by the last return and replans from this board. ${continued}` : continued;
     return { ...step, expected_after: step.to ? point(step.to) : null,
-      resolutionExplanation: explanation || plannedTest ? { ...explanation, ...selectionReason, ...(plannedTest ? { plannedTest } : {}) } : null };
+      resolutionExplanation: explanation || plannedTest ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
   });
   return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
@@ -3044,6 +3103,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const evidence=[...new Set([o.observation_ref,...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
         ...(h.reflectedRoster ? [h.reflectedRoster] : []), ...(offer.supportRoute?.evidence ?? []),
+        ...Object.values(h.relayRefutations ?? {}).slice(-3),
+        ...Object.values(h.roles).flatMap(role => Object.values(role.exchange ?? {})),
         ...(offer.resumedApproach ? [offer.resumedApproach.evidence] : []),
         ...(offer.alternativeTo ? [offer.alternativeTo.evidence] : []),
         ...(offer.contactContrast ? [offer.contactContrast] : []),...(offer.exchangeScope ? [offer.exchangeScope] : []),
@@ -3222,6 +3283,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         reviewEvidence: 'The animation shows the changed passage with all matching controls occupied.' } : undefined;
       if(!before||!after) return {events:[],...proof,...openingWitness};
       learnTransport(h,before,after,first,second,action,b,a,step.transport);
+      learnDirectionalExchange(h,before,after,action.action_ref,a);
       const transport = step.transport, model = h.transport;
       const footprint = transport && model && transportPose(model, after, second);
       const createdSupports = transport && model && footprint && poseId(footprint) === poseId(transport.after)
@@ -3409,7 +3471,18 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
               &&after.tiles.get(decodeCell(gate.cell))?.gate?.open))h.transfer.gateReaction=a.observation_ref;
           }
         }
-        else delete h.relay;
+        else {
+          delete h.relay;
+          const key = relayTransitionKey(step.relay.before, step.relay.actor, step.relay.action, step.relay.after);
+          const ruledOut = h.relayRefutations ??= {};
+          if (!Object.hasOwn(ruledOut, key)) {
+            ruledOut[key] = a.observation_ref;
+            const unchangedPose = sameRelayPose(relayPose(after,h),step.relay.before);
+            const learnedTransport = h.shape.inks.some(ink => h.roles[ink]?.exchange?.cargo);
+            // Reopen an unchanged position when observed transport can support a different route.
+            if (unchangedPose && learnedTransport) h.relayChecked = [];
+          }
+        }
       }
       if(p.offer.kind==='test_reachable_pressure_composition'&&p.offer.target===step.to&&p.offer.test){
         h.guarded.push(p.offer.test);
@@ -3506,14 +3579,26 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if (!proof && createdSupports.length) {
         const sites = createdSupports.map(boardSquare).join(' and ');
         const reviewEvidence = `A new foothold appeared at ${sites} where the route placed the object, so SIC keeps this board for the crossing.`;
-        const { phase, pitch } = h.shape;
-        const tracked = [...new Set([...createdSupports, step.from, after.active.cell])].map(cell => {
-          const [column, row] = point(cell), left = phase[0] + column * pitch, top = phase[1] + row * pitch;
-          const label = createdSupports.includes(cell) ? 'New foothold' : cell === after.active.cell ? 'Active piece' : 'Previous position';
-          return { label, box: [left, top, left + pitch - 1, top + pitch - 1] as NativeBox };
-        });
+        const tracked = [...new Set([...createdSupports, step.from, after.active.cell])].map(cell =>
+          actorCellFocus(h.shape!, cell, createdSupports.includes(cell) ? 'New foothold'
+            : cell === after.active.cell ? 'Active piece' : 'Previous position'));
         const witness = observedTrackedRegions(frames, second, tracked);
         return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: witness } : {}) };
+      }
+      const relay = step.relay;
+      const refuted = relay && h.relayRefutations?.[relayTransitionKey(relay.before, relay.actor, relay.action, relay.after)];
+      if (!proof && relay && refuted === a.observation_ref) {
+        const reviewEvidence = describeLinkedReturn(a, h, step, before, after, false, false);
+        const projected = relay.after.actors[relay.actor];
+        const predictedCell = projected === undefined ? step.from : decodeCell(projected);
+        const actualCell = after.actors.find(actor => actor.ink === step.actor)?.cell ?? after.active.cell;
+        const changedSites = [...new Set([...relay.after.loads, ...relay.after.supports])]
+          .filter(site => !relay.before.loads.includes(site) && !relay.before.supports.includes(site)).map(decodeCell);
+        const tracked = [...new Set([actualCell, predictedCell, ...changedSites])].map(cell =>
+          actorCellFocus(h.shape!, cell, cell === actualCell ? 'Observed position' : 'Projected change'));
+        const comparison = observedTrackedRegions(frames, second, tracked);
+        return { events: [], reviewEvidence, resolutionFinding: { verdict: 'refuted', observed: reviewEvidence },
+          ...(comparison ? { resolutionAnimation: comparison } : {}) };
       }
       return {events:[],...proof,...(animation ? { resolutionAnimation: animation } : {}),...openingWitness};
     },
