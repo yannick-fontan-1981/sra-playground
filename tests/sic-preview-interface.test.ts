@@ -11,7 +11,8 @@ import { createPreparedEffects } from '../src/sic/test-prepared-effects.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { createSicPivotCargo } from '../src/sic/pivot-cargo.ts';
 import { acceptPreviewCarry, carryPreviewBindings, checkWitnessedPreview, compareUnobservedPreview, newPreviewLearning,
-  observePreviewBindings, observeWinningPreviewArrival, observeWinningPreviewReaction, offerWitnessedPreview, visualLayout } from '../src/sic/witnessed-preview-transfer.ts';
+  measureWitnessedArrival, observePreviewBindings, observeWinningPreviewArrival, observeWinningPreviewReaction,
+  offerWitnessedPreview, showRefutedPreview, visualLayout } from '../src/sic/witnessed-preview-transfer.ts';
 
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-preview-transfer-public.json.gz', import.meta.url))).toString());
 
@@ -221,6 +222,28 @@ test('an unresolved preview presents the changed silhouette and the indicated si
   markerChanged[v.target[1]]![v.target[0]] = 0;
   assert.match(compareUnobservedPreview(offer, current, markerChanged, [currentRows, markerChanged])?.observed ?? '',
     /(?:1 of the \d+ pixels|The single pixel) of the arrival marker changed/);
+});
+
+test('a refuted preview shows the actual piece position alongside the indicated site', async () => {
+  const v = variants[0]!, sample = await acquire(v, 'refuted-preview-comparison');
+  const { current, currentRows } = sample;
+  const learning = acceptPreviewCarry(carryPreviewBindings(sample.family.state!().previewLearning, sample.after, current), current);
+  const layout = visualLayout(current, currentRows);
+  const offer = offerWitnessedPreview(learning, current, layout, new Set(current.available_action_refs));
+  assert.ok(offer);
+  const stayed = measureWitnessedArrival(offer, current, current, layout, layout);
+  assert.deepEqual(showRefutedPreview(stayed, current, current, currentRows, [currentRows])?.focus?.map(region => region.label),
+    ['Tracked piece before and after', 'Indicated arrival position']);
+
+  const movedElsewhere = raster(v, [15, 19], v.target, true);
+  const after = await sample.observe(movedElsewhere, 2, 4);
+  const displaced = measureWitnessedArrival(offer, current, after, layout, visualLayout(after, movedElsewhere));
+  assert.equal(displaced.status, 'contradicted');
+  assert.equal(showRefutedPreview(displaced, current, after, movedElsewhere, [currentRows]), undefined);
+  const proof = showRefutedPreview(displaced, current, after, movedElsewhere, [currentRows, movedElsewhere]);
+  assert.equal(proof?.frameIndex, 1);
+  assert.deepEqual(proof?.focus?.map(region => region.label),
+    ['Starting position of the tracked piece', 'Indicated arrival position', 'Observed position of the tracked piece']);
 });
 
 test('an unchanged command refutes duplicate bindings of the same identified interface without erasing another learned role', async () => {

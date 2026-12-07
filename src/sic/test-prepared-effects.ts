@@ -8,7 +8,7 @@ import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts
 import {rememberRelayControl} from './relay-control.ts';
 import { contactCellBox, proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
 import { continuePreparedControlGroup, coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
-import {acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,visualLayout} from './witnessed-preview-transfer.ts';
+import {acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,showRefutedPreview,visualLayout} from './witnessed-preview-transfer.ts';
 import {repeatedFrameCommand} from './inverse-frame-experiment.ts';
 import {offerCursorTrial,newCursorMemory,measuredReturnSelection} from './marked-cursor-selection.ts';
 import {observeLandmarks,observeLandmarkAccess,proposeLandmark,refreshedSelection} from './paired-landmark-placement.ts';
@@ -1142,7 +1142,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const walkingImage = walkChange && observedTrackedRegions(frames, n, walkChange.focus);
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)
-          ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames)) : undefined)
+          ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames))
+          ?? (outcome?.witnessedPreview && showRefutedPreview(outcome.witnessedPreview, b, a, n, frames)) : undefined)
         ?? walkingImage;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence

@@ -4,6 +4,7 @@ import type { NativeBoardFocus, NativeBox, NativeExecution, NativeFamily, Native
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -117,7 +118,7 @@ function explainDeliveryAlternatives(step: Step) {
   return [];
 }
 
-function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: number, known: boolean) {
+function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: number, known: boolean, palette: readonly string[]) {
   const { geometry, held } = local;
   if (step.delivery) {
     const { part, receiver, approach, actions, count } = step.delivery;
@@ -125,10 +126,16 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
       return `The part is already over the receiving cell at ${deliveryPosition(receiver)}. Releasing it tests whether it stays there in its resting state.`;
     }
     const required = actions - index;
-    const stance = approach && index === 0 ? ` First approach the part from ${deliveryPosition(approach)}.` : '';
+    const stance = approach && index === 0
+      ? same(scene.pose, approach) && same(add(scene.pose, scene.face), part)
+        ? ' The controlled piece is already facing the part from the required position.'
+        : ` First approach the part from ${deliveryPosition(approach)}.`
+      : '';
     const comparison = index > 0 ? '' : count === 1 ? ' This is the only complete route the model found.'
       : ` It has the fewest commands among ${count} routes the model could complete.`;
-    return `Deliver the part at ${deliveryPosition(part)} to the receiver at ${deliveryPosition(receiver)}.${stance} `
+    const ink = index === 0 ? scene.boxes[key(part)] : undefined;
+    const appearance = ink === undefined ? '' : ` with the ${colorName(ink, palette)} border`;
+    return `Deliver the part${appearance} at ${deliveryPosition(part)} to the receiving cell at ${deliveryPosition(receiver)}.${stance} `
       + `${required} ${required === 1 ? 'command remains' : 'commands remain'} on the selected route.${comparison}`;
   }
   if (step.interceptApproach && step.target) {
@@ -1564,9 +1571,20 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             : step.intent === 'attach' ? 'The part in front should change at the contact while the controlled piece stays in place.'
             : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(step.target)}` : ' in place'} after detaching.`
             : deliveryMovement(origin, motion) + partsForecast;
-          const why = explainDeliveryChoice(local, origin, step, index, !!known);
+          const why = explainDeliveryChoice(local, origin, step, index, !!known, observation.palette ?? []);
           const alternatives = index === 0 ? explainDeliveryAlternatives(step) : [];
+          const delivery = index === 0 ? step.delivery : undefined;
+          const reachesApproach = delivery?.approach && motion && same(motion.pose, delivery.approach);
+          const showDeliveryBoard = delivery && (reachesApproach || step.intent !== 'motion');
+          const deliveryFocus = showDeliveryBoard && Object.hasOwn(origin.boxes, key(delivery.part)) ? [
+            { label: 'Controlled piece', box: tileBox(geometry, origin.pose) },
+            { label: same(delivery.part, delivery.receiver) ? 'Part over the receiving cell' : 'Part selected for delivery',
+              box: tileBox(geometry, delivery.part) },
+            ...(!same(delivery.part, delivery.receiver)
+              ? [{ label: 'Proposed receiving cell', box: tileBox(geometry, delivery.receiver) }] : []),
+          ] : [];
           return { action, expected_after, resolutionExplanation: { why, expected, evidence,
+            ...(deliveryFocus.length ? { boardFocus: deliveryFocus, retainDecisionBoard: true } : {}),
             ...(index === 0 && revision ? { revision: { ...revision,
               explanation: `${revision.explanation} SIC recalculated the route from the returned board.` } } : {}),
             ...(alternatives.length ? { alternatives } : {}) } };
