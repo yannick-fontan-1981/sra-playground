@@ -1,7 +1,7 @@
 import { measureSubsetScene, subsetFeedback } from '../logos-engine/v6-subset-diagnosis.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import type { NativeBoardFocus, NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRecordResult } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
@@ -174,20 +174,29 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         const discrepancy = matchesGroup ? '' : ' The animation started in a different group from the one this click was meant to test.';
         const [first, ...others] = scene.boxes as NativeBox[];
         const animation = first && frames[frameIndex] ? { frameIndex, bounds: encloseReturnRegions(first, others) } : null;
-        let onset = -1;
+        const startsGroup = (frame: NativeRows, index: number) => {
+          if (index >= frameIndex) return false;
+          const start = subsetFeedback(rows, [frame], scene);
+          return start?.label === 'LOCAL' && start.tested.length === observed.size && start.tested.every((member: number) => observed.has(member));
+        };
+        const onset = animation && feedback.label === 'GLOBAL' ? frames.findIndex(startsGroup) : -1;
         const [selected] = proposal.choice.group;
-        if (animation && after.levels_completed === before.levels_completed + 1 && feedback.label === 'GLOBAL'
-          && !shape && proposal.choice.group.length === 1 && observed.size === 1 && observed.has(selected!)) {
-          const visible = new Set(publicCompletionFrames(before, after, returned, frames));
-          if (visible.has(frames[frameIndex]!)) onset = frames.findIndex((frame, index) => {
-            if (index >= frameIndex || !visible.has(frame)) return false;
-            const start = subsetFeedback(rows, [frame], scene);
-            return start?.label === 'LOCAL' && start.tested.length === 1 && start.tested[0] === selected;
-          });
-        }
-        const resolutionCompletion = animation && onset >= 0 ? { ...animation, beforeFrameIndex: onset } : undefined;
+        const finishing = animation && onset >= 0 && after.levels_completed === before.levels_completed + 1
+          && !shape && proposal.choice.group.length === 1 && observed.size === 1 && observed.has(selected!);
+        const visible = finishing ? new Set(publicCompletionFrames(before, after, returned, frames)) : undefined;
+        const winningOnset = visible?.has(frames[frameIndex]!)
+          ? frames.findIndex((frame, index) => visible.has(frame) && startsGroup(frame, index)) : -1;
+        const resolutionCompletion = animation && winningOnset >= 0 ? { ...animation, beforeFrameIndex: winningOnset } : undefined;
+        const testedCell = scene.boxes[feedback.tested[0]!] as NativeBox;
+        const outside = (scene.boxes as NativeBox[]).find((_, member) => !observed.has(member));
+        const resolutionAnimation = animation ? { ...animation, comparison: 'tracked_sites' as const,
+          ...(onset >= 0 ? { beforeFrameIndex: onset } : {}),
+          focus: [{ label: 'Example from the first responding group', box: testedCell }, ...(outside
+            ? [{ label: feedback.label === 'GLOBAL' ? 'Example reached later' : 'Example outside the observed response', box: outside }] : [])] } : undefined;
         const measured = resolutionCompletion
-          ? `The clicked cell changes first in frame ${onset + 1}. By frame ${frameIndex + 1}, all ${scene.boxes.length} cells have responded.`
+          ? `The clicked cell responds in frame ${winningOnset + 1}. By frame ${frameIndex + 1}, all ${scene.boxes.length} cells have responded.`
+          : onset >= 0
+          ? `In frame ${onset + 1}, ${cells(observed.size)} ${observed.size === 1 ? 'responds' : 'respond'}. By frame ${frameIndex + 1}, all ${scene.boxes.length} cells have responded.`
           : response;
         let verdict: 'refuted' | 'undecided' | 'supported' = 'supported';
         if (!remaining.length || (strategy === 'confirm_candidate' && matchesGroup && feedback.label === 'LOCAL')) verdict = 'refuted';
@@ -195,7 +204,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         return { events: [{ kind: 'sic_observed_scope_feedback', result: feedback.label, tested: observed.size,
           candidates: memory.possible.length, modelRefuted: !remaining.length, observation: after.observation_ref }],
           ...finding(verdict, `${measured}${discrepancy} ${result}${finalCandidate}`), ...(resolutionCompletion ? { resolutionCompletion }
-            : animation ? { resolutionAnimation: animation } : {}) };
+            : resolutionAnimation ? { resolutionAnimation } : {}) };
       }
       const next = measureSubsetScene(returned);
       if (shape && next && next.universe_ref === scene.universe_ref && JSON.stringify(next.focus) !== JSON.stringify(scene.focus)) {
