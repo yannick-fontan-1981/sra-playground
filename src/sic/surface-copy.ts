@@ -10,6 +10,7 @@ import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 
 export const surfaceCopyId = 'sic_surface_copy';
 export const learnSurfaceCopyId = 'sic_copy_surface_after_observed_tool_effect';
@@ -37,6 +38,7 @@ type State = { epoch: number; scene: Scene; goal: number[]; keys: string[]; mode
 type Proposal = NativeProposal & { local: State; current: SurfaceState; command: NativeCommand;
   expected: SurfaceState | null; attempt: string; route?: SurfaceLeg[]; reference?: NativeRows; needId: string; attachmentPose: number | null };
 type SurfaceLeg = { command: NativeCommand; current: SurfaceState; expected: SurfaceState | null; attempt: string };
+type SurfaceExperiment = { predictions: readonly SurfaceState[]; tied?: { command: string; variants: number } };
 const key = (value: unknown) => JSON.stringify(value);
 const equal = (a: unknown, b: unknown) => key(a) === key(b);
 const boxWidth = ([x, , r]: NativeBox) => r - x + 1;
@@ -46,6 +48,7 @@ const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2
 const region = (rows: NativeRows, [l, t, r, b]: NativeBox) => rows.slice(t, b + 1).map(row => row.slice(l, r + 1));
 const toolPosition = (pose: number) => ['right', 'lower right', 'bottom', 'lower left', 'left', 'upper left', 'top', 'upper right'][pose];
 const incorrect = (grid: readonly number[], goal: readonly number[]) => grid.filter((color, i) => color !== goal[i]).length;
+const possibleResponses = new Intl.ListFormat('en', { type: 'disjunction' });
 
 function describeSurfaceChange(before: SurfaceState, after: SurfaceState, goal: readonly number[], palette: readonly string[]) {
   const [from, oldHue, oldGrid] = before, [to, hue, grid] = after;
@@ -59,21 +62,43 @@ function describeSurfaceChange(before: SurfaceState, after: SurfaceState, goal: 
   return 'The tool and the working surface stayed the same.';
 }
 
+function describeSurfaceTest(current: SurfaceState, predictions: readonly SurfaceState[]) {
+  const [pose, , pixels] = current;
+  const changes = predictions.map(([, , next]) => next.filter((ink, index) => ink !== pixels[index]).length);
+  const positions = [...new Set(predictions.filter(([next]) => next !== pose).map(([next]) => toolPosition(next)))];
+  const writing = changes.filter(count => count > 0);
+  const low = Math.min(...writing), high = Math.max(...writing);
+  const alternatives = [
+    ...(positions.length ? [`the tool moves to ${possibleResponses.format(positions.map(position => 'the ' + position))}`] : []),
+    ...(writing.length ? [low === high ? `${low} ${low === 1 ? 'pixel changes' : 'pixels change'} on the copy`
+      : `between ${low} and ${high} pixels change on the copy`] : []),
+    ...(predictions.some((next, index) => next[0] === pose && changes[index] === 0) ? ['the tool and copy stay as they are'] : []),
+  ];
+  return `Check whether ${possibleResponses.format(alternatives)}.`;
+}
+
 function explainSurfaceStroke(step: SurfaceLeg, goal: readonly number[], footprint: number, hue: number, palette: readonly string[],
-  measuredAttachment: boolean, experiment?: { variants: number; tied: boolean }) {
+  measuredAttachment: boolean, experiment?: SurfaceExperiment) {
   const color = colorName(hue, palette), wanted = footprint % 8, position = toolPosition(wanted);
   if (step.current[1] !== hue && step.expected?.[1] === hue) return {
     purpose: `Set the tool color for the next ${color} mark in the copy`,
     why: `The next planned mark needs ${color}. Choose that swatch before applying it.`,
     expected: `The tool should become ${color} while the work stays as it is.`,
   };
-  if (!step.expected) return {
-    purpose: `Learn how to prepare the ${color} mark needed in the copy`,
-    why: `The next ${color} mark needs the tool at the ${position}. ` + (experiment?.tied
-      ? `This command is among the best for setting up that mark and tests ${experiment.variants} possible responses.`
-      : `This command gives the best predicted progress toward that mark across the effects SIC is still considering.`),
-    expected: 'Check whether the command moves the tool, paints the work, or leaves both as they are.',
-  };
+  if (!step.expected) {
+    const tied = experiment?.tied;
+    const label = tied && (observedCommandLabel(tied.command) ?? tied.command);
+    const comparison = tied && experiment ? experiment.predictions.length > tied.variants
+      ? `This command and ${label} offer the same projected progress. This one distinguishes ${experiment.predictions.length} possible returns, compared with ${tied.variants} for ${label}.`
+      : `This command and ${label} offer the same projected progress and distinguish the same number of responses. The usual command order puts this one first.`
+      : 'This command gives the best predicted progress toward that mark across the effects SIC is still considering.';
+    return {
+      purpose: `Learn how to prepare the ${color} mark needed in the copy`,
+      why: `The next ${color} mark needs the tool at the ${position}. ${comparison}`,
+      expected: experiment ? describeSurfaceTest(step.current, experiment.predictions)
+        : 'Check whether the command moves the tool, paints the work, or leaves both as they are.',
+    };
+  }
   const change = step.expected[2].filter((ink, i) => ink !== step.current[2][i]).length;
   if (change) {
     const before = incorrect(step.current[2], goal), after = incorrect(step.expected[2], goal);
@@ -132,14 +157,16 @@ function rankControls(current: SurfaceState, named: readonly string[], models: M
     const attempt = key([current, action_ref]);
     if (tried.includes(attempt)) return [];
     const predictions = models.map(model => predict(current, model, index, masks[Number(model.inclusive)]!));
-    const variants = new Set(predictions.map(key)).size;
+    const distinct = [...new Map(predictions.map(next => [key(next), next])).values()];
+    const variants = distinct.length;
     const gain = predictions.reduce((sum, next, i) => {
       const writing = models[i]!.labels[index] === 'write';
       if (pose === want) return sum + Number(writing);
       if (writing) return sum - Number(!equal(grid, next[2]));
       return sum + turnDistance(pose, want) - turnDistance(next[0], want);
     }, 0) / models.length;
-    return [{ command: { action_ref, data: {} }, gain, variants, expected: variants === 1 ? predictions[0]! : null, attempt }];
+    return [{ command: { action_ref, data: {} }, gain, variants, predictions: distinct,
+      expected: variants === 1 ? predictions[0]! : null, attempt }];
   }).sort((a, b) => b.gain - a.gain || b.variants - a.variants);
 }
 
@@ -238,7 +265,9 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       const command: NativeCommand = selected.plan.command;
       const palette = observation.palette ?? [];
       const route: SurfaceLeg[] = [{ command, current, expected, attempt }];
-      const experiment = best && !swatch && !stamp ? { variants: best.variants, tied: alternative?.gain === best.gain } : undefined;
+      const experiment = best && !swatch && !stamp ? { predictions: best.predictions,
+        ...(alternative?.gain === best.gain ? { tied: { command: alternative.command.action_ref, variants: alternative.variants } } : {}),
+      } : undefined;
       const explanations = [explainSurfaceStroke(route[0]!, goal, footprint, color, palette, agreed, experiment)];
       if (!swatch && !stamp && expected && agreed) {
         const tried = [...local.tried, attempt];
@@ -330,7 +359,9 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       } : local.attachment ?? null;
       state = { ...local, models, attachment, stopped: !next || (attachmentPose === null && contradicted),
         tried: [...local.tried, attempt], evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      const excluded = models.length < local.models.length ? ' This rules out interpretations that gave the command a different effect.' : '';
+      const excluded = models.length < local.models.length ? models.length === 0
+        ? ' None of the earlier tool models predicts this return.'
+        : ` ${models.length} of the ${local.models.length} earlier tool models predict this return.` : '';
       return { events: [], ...(next ? { reviewEvidence: describeSurfaceChange(current, next, local.goal, before.palette ?? []) + excluded } : {}) };
     },
     state: () => ({ state }),
