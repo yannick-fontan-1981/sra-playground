@@ -21,7 +21,9 @@ type Layout = { pitch: number; cells: NativePoint[]; cursorColor: number; gate: 
   target: NativePoint; branch: NativePoint[]; roles?: CascadeRoles; channel?: { covered: NativePoint | null; floorColor: number };
   setup?: Setup; targets?: NativePoint[]; competingLength?: number };
 type Scene = { layout: Layout; cursor: NativePoint };
+type CascadeAdvance = { ref: string; links: number; activated: number; remaining: number; effect?: string };
 type Memory = { epoch: number; layout: Layout; routeRef: string | null; burstRef: string | null; failed: boolean;
+  latestAdvance?: CascadeAdvance;
   focusRef?: string; focusTrials?: string[]; burstStates?: string[];
   revealedLink?: { at: NativePoint; next: NativePoint; evidence: string } };
 type CursorStep = { ref: string; at: NativePoint };
@@ -136,7 +138,7 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
   const guards = setup?.guards.length ?? 0;
   const route = setup && guards > 0 ? `The proposed route uses ${guards} ${guards === 1 ? 'piece to hold back a competing arrival' : 'pieces to hold back competing arrivals'} at ${setup.guards.map(tilePosition).join(' and ')} and a relay at ${tilePosition(setup.gap)}.`
     : setup ? `The proposed route uses the piece at ${tilePosition(setup.gap)} to carry the reaction across a missing link.`
-      : revealed ? `The earlier move revealed the link at ${tilePosition(revealed.at)}, pointing to ${tilePosition(revealed.next)}. The measured chain now reaches the target at ${target}.`
+      : revealed ? describeRevealedRoute(revealed, layout.target)
         : `The marked links lead toward the target at ${target}.`;
   return launch ? { purpose: 'Start the reaction and check the marked targets',
     why: `${route} Advancing the reaction tests the route to the marked target${layout.targets && layout.targets.length > 1 ? 's' : ''}.`,
@@ -144,6 +146,24 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
     ...(revealed ? { primaryEvidence: revealed.evidence } : {}) }
     : { purpose: 'Move the selected piece to prepare the reaction', why: `${route} Moving to ${landing} prepares that route.`,
       expected: `Check whether the selected piece reaches ${landing}.` };
+}
+
+function describeRevealedRoute(revealed: NonNullable<Memory['revealedLink']>, target: NativePoint) {
+  return `The earlier move revealed the link at ${tilePosition(revealed.at)}, pointing to ${tilePosition(revealed.next)}. The measured chain now reaches the target at ${tilePosition(target)}.`;
+}
+
+function explainContinuingReaction({ ref, effect, links, activated, remaining }: CascadeAdvance,
+  target: NativePoint, revealed?: Memory['revealedLink']) {
+  const observed = effect ?? (activated
+    ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the activated appearance on the last advance.`
+    : `${links} ${links === 1 ? 'cell changed' : 'cells changed'} along the projected branch on the last advance.`);
+  const question = remaining > 0 ? 'Check whether another advance changes the next link or activates a remaining target.'
+    : 'Check whether another advance changes a tracked target or completes the level.';
+  const route = revealed ? describeRevealedRoute(revealed, target) + ' ' : '';
+  return { purpose: 'Continue the reaction after a measured change', why: `${route}${observed} ${question}`,
+    expected: remaining > 0 ? 'Compare the next link and the marked targets whose activation is still unverified.'
+      : 'Compare the tracked targets and check whether the level counter advances.',
+    primaryEvidence: ref };
 }
 
 function domino(point: NativePoint, colors: number[], ink: number): Domino | null {
@@ -434,6 +454,9 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const walk = strategy === 'P07' && !layout.setup && !layout.channel
         ? path?.slice(0, Math.min(remaining, maximumCommittedActions)) : null;
       const actions = walk && walk.length > 1 ? walk.map(leg => ({ action_ref: leg.ref, data: {} })) : [action];
+      const earlier = local.latestAdvance;
+      const continuation = launch && !selectFocus && earlier && earlier.ref === local.burstRef
+        ? explainContinuingReaction(earlier, layout.target, revealed) : undefined;
       return {
         status: 'proposed', kind: family, local, scene, next: step.at, launch, needId: need.id,
         ...(selectFocus ? { selectFocus: true } : {}),
@@ -441,9 +464,10 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => {
           const at = walk?.[index]?.at ?? step.at;
+          const explanation = explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
+            prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined, revealed);
           return { action, expected_after: interaction ? null : at, ...(focusWitness ? { point_binding: focusWitness } : {}),
-            resolutionExplanation: explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
-              prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined, revealed) };
+            resolutionExplanation: continuation ? { ...explanation, ...continuation } : explanation };
         }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -557,12 +581,18 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const activated = roles ? pending.filter(at => cascadeTargetState(second, at, roles) === 'activated').length : 0;
       const remaining = pending.length - activated;
       const links = layout.branch.filter(at => channelChanged(first, second, [at])).length;
+      const offBranch = matched && !links && !activated && !layout.channel && !layout.setup
+        ? observeOffBranchChange(first, second, layout) : undefined;
+      const effect = activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.`
+        : links ? `The reaction changed ${links} ${links === 1 ? 'cell' : 'cells'} along the projected branch.` : offBranch?.effect;
+      if (matched && effect) state.latestAdvance = { ref: after.observation_ref, links, activated, remaining, ...(offBranch ? { effect: offBranch.effect } : {}) };
       const observed = pending.length === 0 ? 'All tracked targets already showed the activated appearance before this command.'
-        : activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.${remaining
-          ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
-        : links ? `The reaction changed ${links} ${links === 1 ? 'cell' : 'cells'} along the projected branch. A new target activation remains unverified.`
+        : activated ? `${effect}${remaining ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
+        : effect ? `${effect} A new target activation remains unverified.`
           : 'The return did not show a change along the projected branch. Whether it reaches the target remains open.';
+      const resolutionAnimation = offBranch && observedTrackedRegions(frames, second, offBranch.focus);
       return { events: [], reviewEvidence: observed,
+        ...(resolutionAnimation ? { resolutionAnimation } : {}),
         ...(remaining > 0 || pending.length === 0 ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
     },
     state: () => ({ state, knowledge }),
@@ -613,6 +643,27 @@ function cascadeTargetState(rows: NativeRows, at: NativePoint, roles: CascadeRol
   const piece = domino(at, colors, roles.tip);
   if (piece?.color === roles.target) return 'standing';
   return piece?.color === roles.source ? 'activated' : 'changed';
+}
+
+function observeOffBranchChange(first: NativeRows, second: NativeRows, layout: Layout) {
+  const landmarks = [
+    { label: 'Junction', at: layout.junction },
+    { label: 'Target', at: layout.target },
+  ];
+  const changedLandmark = landmarks.find(({ at }) => channelChanged(first, second, [at]));
+  if (changedLandmark) {
+    const { label, at } = changedLandmark;
+    return { effect: `The ${label.toLowerCase()} at ${tilePosition(at)} changed appearance while the projected branch stayed unchanged.`,
+      focus: [{ label: `Changed ${label.toLowerCase()}`, box: square(at) }] };
+  }
+  const changed = layout.cells.filter(point => patch(first, point)[4] !== patch(second, point)[4]);
+  const lead = changed[0];
+  if (!lead) return undefined;
+  return {
+    effect: changed.length === 1 ? `The center of a cell outside the projected branch changed color at ${tilePosition(lead)}.`
+      : `The centers of ${changed.length} cells outside the projected branch changed color, including the cell at ${tilePosition(lead)}.`,
+    focus: changed.slice(0, 3).map(at => ({ label: `Changed cell at ${tilePosition(at)}`, box: square(at) })),
+  };
 }
 
 function burstChanged(first: NativeRows, second: NativeRows, layout: Layout) {

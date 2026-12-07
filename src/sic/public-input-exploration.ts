@@ -235,6 +235,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   slotTransfer?: { layout: VisibleSlotLayout; ref: string };
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
+  replayedInput?: { test: string; setupCommands: number };
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
   contextProbe?: { terrain?: NativeBox; actor?: NativeBox };
   landingOutline?: LandingOutline;
@@ -1525,9 +1526,18 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           } : {}),
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
-      const comparisonExplanation = inputChoice &&
+      const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
+      const frontierTest = inputChoice && frontier.depth > 0 && frontier.first?.destination
+        ? addressedCommandLabel(inputChoice.probe) : undefined;
+      const comparisonExplanation = inputExplanation && frontierTest && frontier.first ? {
+        ...inputExplanation,
+        expected: panelBounds
+          ? 'Match the playing area, panel and available commands from the earlier return of this command.'
+          : 'Match the board and available commands from the earlier return of this command.',
+        primaryEvidence: frontier.first.evidence,
+      } : inputExplanation;
       const repeatedProbe = box && (selected.id === 'test_repeated_marker' ? { target: box, kind: 'marker' as const }
         : selected.id === 'test_repeated_target' ? { target: box, kind: 'rectangle' as const } : undefined);
       const matchingClickSites = repeatedProbe ? repeatedClickSites(repeatedProbe, rows) : [];
@@ -1665,6 +1675,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(transport?.bridge ? { bridgeTarget: { tool: transport.motion.tool, target: transport.bridge.target } } : {}),
         ...(opening ? { accessGoal: opening.goal } : {}),
         ...(frontier.first?.destination ? { expected: frontier.first.destination } : {}),
+        ...(frontierTest && comparisonExplanation && resolutionExplanation === comparisonExplanation
+          ? { replayedInput: { test: frontierTest, setupCommands: frontier.depth - 1 } } : {}),
         steps: (coverageExplanation && steps ? steps.map(step => ({ ...step, resolutionExplanation: coverageExplanation })) : steps)
           ?? [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
           ...(resolutionExplanation ? { resolutionExplanation } : {}) }],
@@ -2053,6 +2065,15 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           : actor ? ' The piece’s position remains unresolved.' : '';
         const elsewhere = terrain && !changed && changedWithin(rows, afterRows, area) ? ' The playing surface changed elsewhere.' : '';
         observed = `${region} ${changed ? 'changed' : 'kept its appearance'}.${movement}${elsewhere}`;
+      }
+      if (!scored && proposal.replayedInput && matched !== null && before.level_epoch === after.level_epoch && before.state === after.state) {
+        const { test, setupCommands } = proposal.replayedInput;
+        const scope = proposal.panel ? 'playing area, panel and available commands' : 'board and available commands';
+        const next = setupCommands
+          ? `The route to test ${test} has ${setupCommands} known ${setupCommands === 1 ? 'step' : 'steps'} left.`
+          : `${test} remains untried in this arrangement.`;
+        observed = matched ? `The ${scope} match the earlier return. ${next}`
+          : `The ${scope} differ from the earlier return. This step did not reproduce the arrangement needed for the route to test ${test}.`;
       }
       return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
         : expected ? (matched ? 'collection_edit_confirmed' : 'collection_edit_contradicted')

@@ -97,10 +97,20 @@ function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush
   const routeReason = shortestRouteLength === undefined ? ''
     : ` Under the current push model, a shortest route to fill all marked sites takes ${shortestRouteLength} ${shortestRouteLength === 1 ? 'command' : 'commands'} from here.`;
   if (!leg.push) return {
-    purpose: 'Walk to the next position without pushing',
-    why: nextPush ? `The next push starts from ${transportSquare(nextPush.stance)} and should move the piece at ${transportSquare(nextPush.from)} to ${transportSquare(nextPush.to)}. This approach takes ${movesToPush} ${movesToPush === 1 ? 'move' : 'moves'}.${later}${routeReason}`
+    purpose: nextPush ? 'Get into position for the next push' : 'Test a move without pushing',
+    why: nextPush ? `To push the piece at ${transportSquare(nextPush.from)} toward ${transportSquare(nextPush.to)}, the controlled piece needs to stand behind it at ${transportSquare(nextPush.stance)}. This approach takes ${movesToPush} ${movesToPush === 1 ? 'move' : 'moves'}.${later}${routeReason}`
       : 'This move tests the approach while leaving the other bodies in place.',
     expected: `Check that the controlled piece reaches ${transportSquare(leg.predicted[0])} and the other pieces stay in place.`,
+    ...(nextPush && shortestRouteLength !== undefined ? {
+      boardFocus: [
+        { label: 'Position needed for the push', box: sprite(geometry, nextPush.stance) },
+        { label: 'Piece to push', box: sprite(geometry, nextPush.from) },
+        { label: 'Projected position immediately after the push', box: sprite(geometry, nextPush.to) },
+        ...(destination && !equal(destination, nextPush.to)
+          ? [{ label: 'Marked site for this piece', box: sprite(geometry, destination) }] : []),
+      ],
+      retainDecisionBoard: true,
+    } : {}),
   };
   const occupied = sitesOccupied(geometry, leg.before[1]), projected = sitesOccupied(geometry, leg.predicted[1]);
   const landing = leg.predicted[1].find(target => !leg.before[1].some(from => equal(from, target)));
