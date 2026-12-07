@@ -7,8 +7,16 @@ import { pythonEqual as equal, pythonTruthy as truth } from './v6-operations.ts'
 type R = Record<string, any>;
 type Clock = () => number;
 type Preparation = [number[], number, R[]];
+export type QueuedFieldRankedPlacement = {
+  firstInput: string; column: number; commands: number; rank: readonly number[];
+};
+export type QueuedFieldComparison = {
+  selected: QueuedFieldRankedPlacement;
+  alternatives: readonly QueuedFieldRankedPlacement[];
+};
+
 const key = (value: unknown): string => JSON.stringify(value);
-const rankGreater = (a: number[], b: number[]): boolean => {
+const rankGreater = (a: readonly number[], b: readonly number[]): boolean => {
   for (let i = 0; i < a.length; i++) { if (a[i]! > b[i]!) return true; if (a[i]! < b[i]!) return false; }
   return false;
 };
@@ -37,7 +45,7 @@ export function queuedFieldPreparations(bundle: readonly number[], column: numbe
 }
 
 export function chooseQueuedField(scene: R, state: R, remaining: number, deadlineMs: number, nodeBound = 24000, depthBound = 3,
-  now: Clock = () => performance.now()): R | null {
+  now: Clock = () => performance.now(), explain?: (comparison: QueuedFieldComparison) => void): R | null {
   if (truth(state.closure_incompatible)) return null;
   const initial = queuedFieldBoard(scene, state.empty), mark = scene.mark, controls = state.controls, gravity = state.gravity;
   const drops = Object.keys(controls).filter(action => controls[action].kind === 'receive');
@@ -100,6 +108,20 @@ export function chooseQueuedField(scene: R, state: R, remaining: number, deadlin
   if (!offers.length) return null;
   let selected = offers[0]!;
   for (const offer of offers.slice(1)) if (rankGreater(offer.rank, selected.rank)) selected = offer;
+  if (explain) {
+    const summarize = (offer: R): QueuedFieldRankedPlacement => ({
+      firstInput: offer.actions[0].action_ref, column: offer.column, commands: offer.actions.length, rank: offer.rank,
+    });
+    const choice = summarize(selected);
+    const byInput = new Map<string, QueuedFieldRankedPlacement>();
+    for (const offer of offers) {
+      const alternative = summarize(offer);
+      const earlier = byInput.get(alternative.firstInput);
+      if (alternative.firstInput !== choice.firstInput && (!earlier || rankGreater(alternative.rank, earlier.rank)))
+        byInput.set(alternative.firstInput, alternative);
+    }
+    explain({ selected: choice, alternatives: [...byInput.values()] });
+  }
   return { actions: selected.actions, bundle: selected.values, column: selected.column, placed: selected.placed, outcomes: selected.outcomes,
     model_alternatives: hypotheses, rank: selected.rank, nodes, node_bound: nodeBound, depth_bound: depth, bounded,
     scope: 'Finite conditional queue contribution estimate, not a terminal solution certificate. Unknown line predicates remain alternatives. Future queue/spawn readings are revalidated after each receipt.' };

@@ -1,6 +1,6 @@
 import { queuedFieldClosure, queuedFieldPlacement, type QueuedFieldValues } from '../logos-engine/v6-queued-field-mechanics.ts';
 import { queuedFieldBoard } from '../logos-engine/v6-queued-field-observation.ts';
-import { queuedFieldPreparations } from '../logos-engine/v6-queued-field-search.ts';
+import { queuedFieldPreparations, type QueuedFieldComparison } from '../logos-engine/v6-queued-field-search.ts';
 import type { NativeCommand } from '../logos-engine/v6-native-types.ts';
 
 type QueueRecord = Record<string, any>;
@@ -12,7 +12,7 @@ const compare = (a: Projection, b: Projection) => b.removed - a.removed || b.cle
 
 /** Extend only a measured queue ordering and evaluate the retained closure alternatives. */
 export function seekQueueHorizon(scene: QueueRecord, state: QueueRecord, remaining: number, deadline: number,
-  now: () => number = () => performance.now()): QueueHorizon | null {
+  now: () => number = () => performance.now(), explain?: (comparison: QueuedFieldComparison) => void): QueueHorizon | null {
   const mark = scene.mark, { gravity, controls, closure_models: models } = state;
   const orientations = new Set((state.preview_orientations ?? []).map((value: unknown) => JSON.stringify(value)));
   const previews = scene.preview_alternatives.filter((item: QueueRecord) => orientations.has(JSON.stringify(item.orientation)));
@@ -74,8 +74,27 @@ export function seekQueueHorizon(scene: QueueRecord, state: QueueRecord, remaini
   }
   const offers = roots.flatMap((root, i) => {
     const measured = scores[i]!, projected = Math.min(...measured);
-    return projected < 0 ? [] : [{ actions: root.actions, projected, groups: queue.length,
+    return projected < 0 ? [] : [{ actions: root.actions, column: root.column, projected, groups: queue.length,
       total: measured.reduce((sum, value) => sum + value, 0) }];
   });
-  return offers.sort((a, b) => b.projected - a.projected || b.total - a.total || a.actions.length - b.actions.length)[0] ?? null;
+  const selected = offers.sort((a, b) => b.projected - a.projected || b.total - a.total || a.actions.length - b.actions.length)[0];
+  if (!selected) return null;
+  if (explain) {
+    const summarize = (offer: typeof selected) => ({
+      firstInput: offer.actions[0]!.action_ref, column: offer.column, commands: offer.actions.length,
+      rank: [offer.projected, offer.total, -offer.actions.length],
+    });
+    const choice = summarize(selected);
+    const seen = new Set([choice.firstInput]);
+    const alternatives = offers.flatMap(offer => {
+      const summary = summarize(offer);
+      if (seen.has(summary.firstInput)) return [];
+      seen.add(summary.firstInput);
+      return [summary];
+    });
+    explain({ selected: choice, alternatives });
+  }
+  const { actions, projected, groups, total } = selected;
+  const result = { actions, projected, groups, total };
+  return result;
 }
