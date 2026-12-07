@@ -1825,14 +1825,16 @@ export class NativeV6Runtime implements NativeV6Backend {
       if (selectedFamily.id === preparedEffectsId && record?.events.length) this.note(record.events[0] as R);
       if (record?.resolutionFinding) this.note({ kind: 'sic_resolution_finding', family: prefix.family.id,
         observation_ref: transition.after.observation_ref, index: transition.index, ...record.resolutionFinding });
-      if (prefix.sicPlan?.authority === 'sicOnly' && typeof record?.reviewEvidence === 'string') {
-        recordedEffects.set(transition.after.observation_ref, record.reviewEvidence);
-        const completion = record.resolutionCompletion;
-        if (completion && transition.after.levels_completed > transition.before.levels_completed
-          && (completion.frameIndex === null || transition.second.frame_packet[completion.frameIndex])) {
-          resolutionCompletions.set(transition.after.observation_ref, completion);
+      if (prefix.sicPlan?.authority === 'sicOnly') {
+        if (typeof record?.reviewEvidence === 'string') {
+          recordedEffects.set(transition.after.observation_ref, record.reviewEvidence);
+          const completion = record.resolutionCompletion;
+          if (completion && transition.after.levels_completed > transition.before.levels_completed
+            && (completion.frameIndex === null || transition.second.frame_packet[completion.frameIndex])) {
+            resolutionCompletions.set(transition.after.observation_ref, completion);
+          }
         }
-        const animation = record.resolutionAnimation;
+        const animation = record?.resolutionAnimation;
         if (animation && transition.second.frame_packet[animation.frameIndex]) {
           resolutionAnimations.set(transition.after.observation_ref, animation);
         }
@@ -1940,10 +1942,13 @@ export class NativeV6Runtime implements NativeV6Backend {
       const settled = scored && !witnessedCompletion
         ? observeSettledWinningResponse(transition.before, transition.after, transition.first.frame_rows,
           transition.second.frame_rows, transition.second.frame_packet, transition.command) : undefined;
-      const effect = settled ? [selectedEffect, settled.reviewEvidence].filter(Boolean).join(' ')
-        : selectedEffect ?? reaction?.reviewEvidence;
       const completion = witnessedCompletion ?? settled?.resolutionCompletion;
       const animation = resolutionAnimations.get(transition.after.observation_ref);
+      // A selected owner can supply the crop in its record and the measured
+      // wording in its checked outcome. Join them only for the public review.
+      const describedAnimation = animation && typeof transition.outcome.observed === 'string' ? transition.outcome.observed.trim() : undefined;
+      const effect = settled ? [selectedEffect, settled.reviewEvidence].filter(Boolean).join(' ')
+        : selectedEffect ?? reaction?.reviewEvidence ?? describedAnimation;
       return effect ? [{ action: this.actions - prefix.witnessed.length + offset + 1, before: transition.before.observation_ref,
         after: transition.after.observation_ref, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }] : [];
     }) : [];
