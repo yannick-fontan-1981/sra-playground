@@ -21,7 +21,7 @@ type Layout = { pitch: number; cells: NativePoint[]; cursorColor: number; gate: 
   target: NativePoint; branch: NativePoint[]; roles?: CascadeRoles; channel?: { covered: NativePoint | null; floorColor: number };
   setup?: Setup; targets?: NativePoint[]; competingLength?: number };
 type Scene = { layout: Layout; cursor: NativePoint };
-type CascadeAdvance = { ref: string; links: number; activated: number; remaining: number };
+type CascadeAdvance = { ref: string; links: number; activated: number; remaining: number; effect?: string };
 type Memory = { epoch: number; layout: Layout; routeRef: string | null; burstRef: string | null; failed: boolean;
   latestAdvance?: CascadeAdvance;
   focusRef?: string; focusTrials?: string[]; burstStates?: string[];
@@ -148,13 +148,13 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
       expected: `Check whether the selected piece reaches ${landing}.` };
 }
 
-function explainContinuingReaction({ ref, links, activated, remaining }: CascadeAdvance) {
-  const effect = activated
+function explainContinuingReaction({ ref, effect, links, activated, remaining }: CascadeAdvance) {
+  const observed = effect ?? (activated
     ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the activated appearance on the last advance.`
-    : `${links} ${links === 1 ? 'cell changed' : 'cells changed'} along the projected branch on the last advance.`;
+    : `${links} ${links === 1 ? 'cell changed' : 'cells changed'} along the projected branch on the last advance.`);
   const question = remaining > 0 ? 'Check whether another advance changes the next link or activates a remaining target.'
     : 'Check whether another advance changes a tracked target or completes the level.';
-  return { purpose: 'Continue the reaction after a measured change', why: `${effect} ${question}`,
+  return { purpose: 'Continue the reaction after a measured change', why: `${observed} ${question}`,
     expected: remaining > 0 ? 'Compare the next link and the marked targets whose activation is still unverified.'
       : 'Compare the tracked targets and check whether the level counter advances.',
     primaryEvidence: ref };
@@ -574,15 +574,18 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const activated = roles ? pending.filter(at => cascadeTargetState(second, at, roles) === 'activated').length : 0;
       const remaining = pending.length - activated;
       const links = layout.branch.filter(at => channelChanged(first, second, [at])).length;
-      if (matched && (links > 0 || activated > 0)) {
-        state.latestAdvance = { ref: after.observation_ref, links, activated, remaining };
-      }
+      const offBranch = matched && !links && !activated && !layout.channel && !layout.setup
+        ? observeOffBranchChange(first, second, layout) : undefined;
+      const effect = activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.`
+        : links ? `The reaction changed ${links} ${links === 1 ? 'cell' : 'cells'} along the projected branch.` : offBranch?.effect;
+      if (matched && effect) state.latestAdvance = { ref: after.observation_ref, links, activated, remaining, ...(offBranch ? { effect: offBranch.effect } : {}) };
       const observed = pending.length === 0 ? 'All tracked targets already showed the activated appearance before this command.'
-        : activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.${remaining
-          ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
-        : links ? `The reaction changed ${links} ${links === 1 ? 'cell' : 'cells'} along the projected branch. A new target activation remains unverified.`
+        : activated ? `${effect}${remaining ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
+        : effect ? `${effect} A new target activation remains unverified.`
           : 'The return did not show a change along the projected branch. Whether it reaches the target remains open.';
+      const resolutionAnimation = offBranch && observedTrackedRegions(frames, second, offBranch.focus);
       return { events: [], reviewEvidence: observed,
+        ...(resolutionAnimation ? { resolutionAnimation } : {}),
         ...(remaining > 0 || pending.length === 0 ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
     },
     state: () => ({ state, knowledge }),
@@ -633,6 +636,27 @@ function cascadeTargetState(rows: NativeRows, at: NativePoint, roles: CascadeRol
   const piece = domino(at, colors, roles.tip);
   if (piece?.color === roles.target) return 'standing';
   return piece?.color === roles.source ? 'activated' : 'changed';
+}
+
+function observeOffBranchChange(first: NativeRows, second: NativeRows, layout: Layout) {
+  const landmarks = [
+    { label: 'Junction', at: layout.junction },
+    { label: 'Target', at: layout.target },
+  ];
+  const changedLandmark = landmarks.find(({ at }) => channelChanged(first, second, [at]));
+  if (changedLandmark) {
+    const { label, at } = changedLandmark;
+    return { effect: `The ${label.toLowerCase()} at ${tilePosition(at)} changed appearance while the projected branch stayed unchanged.`,
+      focus: [{ label: `Changed ${label.toLowerCase()}`, box: square(at) }] };
+  }
+  const changed = layout.cells.filter(point => patch(first, point)[4] !== patch(second, point)[4]);
+  const lead = changed[0];
+  if (!lead) return undefined;
+  return {
+    effect: changed.length === 1 ? `The center of a cell outside the projected branch changed color at ${tilePosition(lead)}.`
+      : `The centers of ${changed.length} cells outside the projected branch changed color, including the cell at ${tilePosition(lead)}.`,
+    focus: changed.slice(0, 3).map(at => ({ label: `Changed cell at ${tilePosition(at)}`, box: square(at) })),
+  };
 }
 
 function burstChanged(first: NativeRows, second: NativeRows, layout: Layout) {
