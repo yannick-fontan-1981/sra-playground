@@ -1,7 +1,8 @@
 import { addressedCommandLabel, observedCommandLabel } from './public-command-label.ts';
 import {preparedSpatialSeries,spatialStance,type SpatialStep} from './prepared-spatial-series.ts';
 import {preparedWalk,preparedStance,preparedExperimentAt} from './prepared-walking-series.ts';
-import {describeInterruptedWalk,walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-walking-series.ts';
+import {describeInterruptedWalk,reviewInterruptedWalk,walkingPremise,walkingReturn,walkingRevision,type BoundWalkingStep} from './verified-walking-series.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 import {canCompareAnotherPreparation,nextLocalLevel,revisitedChoice,stalledLocal} from './prospective-local-use.ts';
 import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts';
 import {rememberRelayControl} from './relay-control.ts';
@@ -600,6 +601,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
   const seekAccess=planAfterSelection || comparePreparations && informationPreference?.strategy==='indicated_access';
   const prepareArrival=seekAccess || comparePreparations && informationPreference?.strategy==='paired_arrival';
   let m = initialMemory(0);
+  const interruptedWalks = new WeakMap<Offer, { ref: string; focus: NonNullable<ReturnType<typeof reviewInterruptedWalk>['focus']> }>();
   let checkpoint: typeof m | undefined;
   let borrowed = false;
   function restoreCopiedMemory(value: typeof m) {
@@ -938,6 +940,9 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const walking=spatial?undefined:preparedWalk(experiment,o,rows,remaining);
       const series=spatial??walking;
       const actions=series?.map(step=>step.command)??[command];
+      const revision = experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined;
+      const explainStep = (index: number, explanation: Record<string, unknown> | null) =>
+        explanation && index === 0 && revision && !explanation.revision ? { ...explanation, revision } : explanation;
       return {
         status: 'proposed',
         kind: preparedEffectsId,
@@ -999,13 +1004,13 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         ...(experiment.frontier ? { reachable_experiment: experiment.frontier } : {}),
         ...(experiment.condition ? { conditional_placement: experiment.condition } : {}),
         ...(capability ? { capability_equation: capability } : {}),
-        steps: series ? series.map((step, index) => ({ action: step.command, expected_after: step.to, resolutionExplanation: contactGoalExplanation(experiment, index)
+        steps: series ? series.map((step, index) => ({ action: step.command, expected_after: step.to, resolutionExplanation: explainStep(index, contactGoalExplanation(experiment, index)
           ?? (experiment.contactProject ? passagePreparation(experiment.contactProject, index) : undefined)
           ?? (experiment.mechanism ? mechanismExplanation(experiment.mechanism, index) : undefined) ?? {
           why: `The selected experiment uses a specific stance. This measured move is step ${index + 1} toward the stance fixed by that plan.`,
           expected: 'The piece should reach the next square while the experiment’s other conditions stay in place.',
-        } })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
-          resolutionExplanation: contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment, m.configurations, o) ?? null }],
+        }) })) : [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
+          resolutionExplanation: explainStep(0, contactGoalExplanation(experiment, 0) ?? preparedExplanation(experiment, m.configurations, o) ?? null) }],
         binding: { observation_ref: ref, level_epoch: o.level_epoch },
         ...(continuation ? { prepared_control_continuation: { observation_ref: ref, level_epoch: o.level_epoch, command } } : {}),
         sicSituationCard: {
@@ -1066,9 +1071,19 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         const boundary = b.level_epoch !== a.level_epoch || a.levels_completed > b.levels_completed;
         const arrived = preparedStance(p.experiment, i, a, next, true);
         const matched = walkingReturn(step, first, next, arrived);
+        let observed: string | undefined;
+        if (!boundary && !matched) {
+          const contact = p.experiment.contactProject;
+          const target = contact && !contact.acquired ? contact.project.steps[i]?.to : undefined;
+          const square = contact && target !== undefined
+            ? `row ${Math.floor(target / contact.width) + 1}, column ${target % contact.width + 1}` : undefined;
+          const review = b.state === a.state ? reviewInterruptedWalk(step, first, next, arrived, square) : undefined;
+          observed = review?.observed ?? describeInterruptedWalk(arrived, square);
+          if (review?.focus) interruptedWalks.set(p, { ref: a.observation_ref, focus: review.focus });
+        }
         return { matched: boundary || matched, seal_prefix: boundary || !matched,
           reason: boundary ? 'official_boundary' : matched ? 'walk_confirmed' : 'walk_observation_changed',
-          ...(!boundary && !matched ? { observed: describeInterruptedWalk(arrived) } : {}) };
+          ...(observed ? { observed } : {}) };
       }
       const won = a.levels_completed > b.levels_completed;
       return {
@@ -1117,9 +1132,14 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         previewReaction.markerPreserved ? 'The indicated marker keeps its appearance.' : '',
       ].filter(Boolean).join(' ');
       const previewReturn = preview && `SIC projected that the piece at ${previewPosition(preview.from)} would reach the marker at ${previewPosition(preview.indicated)}.${previewChange ? ` ${previewChange}` : ''} The board transition leaves that arrival unverified.`;
+      const interrupted = interruptedWalks.get(p);
+      const walkChange = interrupted?.ref === a.observation_ref ? interrupted : undefined;
+      if (walkChange) m.lastWalkInterruption = walkChange.ref;
+      const walkingImage = walkChange && observedTrackedRegions(frames, n, walkChange.focus);
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)
-          ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames)) : undefined);
+          ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames)) : undefined)
+        ?? walkingImage;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }

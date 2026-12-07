@@ -155,7 +155,7 @@ const checkDescriptions: Readonly<Record<string, string>> = {
   carrier_and_population_projection_confirmed: 'The platform and pieces were found where the plan predicted.',
   tracked_population_or_carrier_motion_refuted: 'The new view disagreed with the predicted platform motion or piece positions.',
   carrier_or_population_projection_refuted: 'The returned platform or piece positions differed from the forecast.',
-  walk_observation_changed: 'The returned position differed from the planned walk.',
+  walk_observation_changed: 'The observed return interrupted the planned walk.',
   push_pose_confirmed: 'The actor reached the predicted pushing position.',
   approach_pose_confirmed: 'The actor reached the predicted approach position.',
   check_transfer_selection: 'The click selected the expected exposed member.',

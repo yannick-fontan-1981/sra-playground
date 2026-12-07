@@ -1,4 +1,4 @@
-import {bindWalkingSeries,describeInterruptedWalk,walkingPremise,walkingReturn,type BoundWalkingStep} from './verified-walking-series.ts';
+import {bindWalkingSeries,describeInterruptedWalk,reviewInterruptedWalk,walkingPremise,walkingReturn,walkingRevision,type BoundWalkingStep} from './verified-walking-series.ts';
 import { acquirePanelService, type PanelServiceAcquisition } from './observed-panel-services.ts';
 import { acquireMarkedOutlet } from './marked-compartment-flow.ts';
 import { acquireInstructionReturn, type SymbolAcquisition } from './symbol-contribution.ts';
@@ -150,6 +150,7 @@ type PanelAccessGoal = { peer: NativeBox; source: KnownPanelSource; tool: string
   access: NonNullable<ReturnType<typeof comparePanelSupportAccess>> };
 export type ControlledMotion = { from: NativeBox; to: NativeBox; command: string; evidence: readonly [string, string]; destination: string };
 type State = { epoch: number; experiments: number; transitions: ObservedCommandGraph; options: Record<string, string[]>;
+  lastWalkInterruption?: string;
   landingOutline?: { outline: LandingOutline; frame: string; evidence: string };
   reflectedSupport?: { site: NativeBox; mechanism: ObservedMechanism };
   reflectiveSelection?: { outline: LandingOutline; frame: string; trigger: string; outlineColor: string; evidence: string };
@@ -703,6 +704,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
   let state = initial();
   let decide: NativeProgramHandle | undefined;
   const entryReturns = new WeakMap<EntryProposal, Promise<OrderedEntry>>();
+  const interruptedWalks = new WeakMap<Proposal, { ref: string; focus: NonNullable<ReturnType<typeof reviewInterruptedWalk>['focus']> }>();
   function fieldCarryForEpoch(epoch: number) {
     if (!state.fieldCarry || state.epoch === epoch) return state.fieldCarry;
     const { supportAt: _supportAt, seenFloor: _seenFloor, gateReturns: _gateReturns, ...retained } = state.fieldCarry;
@@ -1502,7 +1504,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
               : `The marker at ${panelPosition(walkTarget)} has an alternating pattern that includes the panel control’s color. That match suggests a connection to test once the measured walk puts the piece over the marker.`
               : `The object at ${panelPosition(walkTarget)} sits at the edge of the measured floor. Reaching it lets SIC test whether contact changes access.`);
       const travelExplanation = frontier === travelFrontier && travel && 'explanation' in travel ? travel.explanation : undefined;
-      const steps = series ? series.map(step => {
+      const revisedWalk = travelExplanation && walkingRevision(local.lastWalkInterruption, ref);
+      const steps = series ? series.map((step, index) => {
         const landing: NativePoint = [step.to[0], step.to[1]];
         const reachesMark = walkingMark && walkingMark[0] === landing[0] && walkingMark[1] === landing[1];
         return { action: step.command, expected_after: step.to, ...(travelExplanation && local.travel ? {
@@ -1510,7 +1513,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
             expected: `Check whether the piece reaches ${travelSquare(local.travel.grid, landing)}. ${reachesMark
               ? 'If contact changes the board, check whether it opens access or advances the level.'
               : 'The walk assumes that the rest of the board stays the same.'}`,
-            evidence: proof, ...(reachesMark ? {
+            evidence: proof, ...(index === 0 && revisedWalk ? { revision: revisedWalk } : {}), ...(reachesMark ? {
               boardFocus: [{ label: 'Controlled piece', box: step.from }, { label: 'Marked destination', box: step.to }],
             } : {}) },
         } : {}) };
@@ -1635,7 +1638,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       } : selectedFallback?.explanation ? { ...selectedFallback.explanation, evidence: proof }
         : coverageExplanation ?? (panelExplanation ? { ...panelExplanation, evidence: proof }
           : probeExplanation ? { ...probeExplanation, evidence: proof }
-            : travelExplanation ? { ...travelExplanation, evidence: proof } : placementExplanation ?? comparisonExplanation ?? repeatedProbeExplanation ?? exchangeExplanation);
+            : travelExplanation ? { ...travelExplanation, evidence: proof, ...(revisedWalk ? { revision: revisedWalk } : {}) }
+              : placementExplanation ?? comparisonExplanation ?? repeatedProbeExplanation ?? exchangeExplanation);
       const witness = command.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof })
         : null;
@@ -1948,9 +1952,15 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const arrived = !!travel && travelOccupies(travel, afterRows, step.to) && !travelOccupies(travel, afterRows, step.from);
         const matched = walkingReturn(step, rows, afterRows, arrived);
         const active = !scored && !matched && !arrived ? observedTravelActor(travel, afterRows)?.split(',').map(Number) : undefined;
-        const observed = !scored && !matched && travel ? describeInterruptedWalk(arrived,
-          travelSquare(travel.grid, [step.to[0], step.to[1]]),
-          active ? travelSquare(travel.grid, [active[0]!, active[1]!]) : undefined) : undefined;
+        let observed: string | undefined;
+        if (!scored && !matched && travel) {
+          const expected = travelSquare(travel.grid, [step.to[0], step.to[1]]);
+          const returned = active ? travelSquare(travel.grid, [active[0]!, active[1]!]) : undefined;
+          const review = before.state === after.state && before.level_epoch === after.level_epoch
+            ? reviewInterruptedWalk(step, rows, afterRows, arrived, expected, returned) : undefined;
+          observed = review?.observed ?? describeInterruptedWalk(arrived, expected, returned);
+          if (review?.focus) interruptedWalks.set(proposal, { ref: after.observation_ref, focus: review.focus });
+        }
         return { matched: scored || matched, seal_prefix: scored || !matched,
           reason: scored ? 'official_boundary' : matched ? 'walk_confirmed' : 'walk_observation_changed', ...(observed ? { observed } : {}) };
       }
@@ -2587,9 +2597,14 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           && /^ACTION[1-4]$/.test(command.action_ref)
         ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [])
           ?? observeInputMovement(rows, afterRows, frames ?? [], before.palette ?? []) : undefined;
+      const interrupted = interruptedWalks.get(proposal);
+      const walkChange = interrupted?.ref === after.observation_ref ? interrupted : undefined;
+      if (walkChange) state.lastWalkInterruption = walkChange.ref;
+      const walkingImage = walkChange && observedTrackedRegions(frames ?? [], afterRows, walkChange.focus);
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),
-        ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement };
+        ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement,
+        ...(walkingImage ? { resolutionAnimation: walkingImage } : {}) };
     },
     requestedStopReason(observation) {
       if (state.fieldLoss?.ref === observation.observation_ref) {

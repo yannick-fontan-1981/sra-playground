@@ -249,6 +249,7 @@ export type Outcome = {
   transfer?: ReturnType<typeof recordTransfer>['detail'];
 };
 export type Memory = {
+  lastWalkInterruption?: string;
   transportRetry?:{epoch:number;edges:string[];repair?:import('./contact-frontier.ts').ContactRepair};
   contactFrontier?: import('./contact-frontier.ts').ContactMemory;
   placementVisits?:import('./recurrent-placement.ts').PlacementVisits;
