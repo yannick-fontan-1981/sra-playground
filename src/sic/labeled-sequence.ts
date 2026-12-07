@@ -2,7 +2,7 @@ import { inferComposedLabeledSequence } from '../logos-engine/v6-labeled-sequenc
 import { measureLabeledSequence } from '../logos-engine/v6-labeled-sequence-observation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
@@ -37,9 +37,27 @@ type Button = Bounds & { label: number; point: NativePoint };
 type TrainingCache = NativeRecord & { epoch: number; context_ref: string; controls: Button[] };
 type Submission = { query: string; beforeRef: string; afterRef: string };
 type State = { cache: TrainingCache; ref: string; attempted: string[]; submission?: Submission;
-  progress?: { observationRef: string; filled: number; marks: number } };
+  progress?: { observationRef: string; filled: number; marks: number; bounds?: NativeBox } };
 type Proposal = NativeProposal & { cache: TrainingCache; attempt: string; needId: string; query?: string;
   submitted: { color: string; bounds: NativeBox; sequence?: string; ink?: number; queryBounds?: NativeBox } };
+
+function labelCompletion(proposal: Proposal, progress: State['progress'], beforeRef: string,
+  first: NativeRows, frames: readonly NativeRows[]) {
+  const { ink, color } = proposal.submitted;
+  const bounds = progress?.bounds;
+  if (ink !== undefined && bounds && progress.observationRef === beforeRef && progress.filled + 1 === progress.marks) {
+    const labels = proposal.cache.controls.map(control => control.label);
+    const strip = cropReturn(first, bounds, 1);
+    const complete = observedCompletionFrame(frames, bounds, frame => {
+      const measured = measureLabeledSequenceProgress(strip, cropReturn(frame, bounds, 1), null, labels, ink);
+      return measured?.filled === progress.marks && measured.marks === progress.marks;
+    });
+    if (complete) return { resolutionCompletion: { ...complete, focus: [{ label: 'Progress marks', box: bounds }] },
+      reviewEvidence: `The animation shows the last progress mark fill with ${color}. All ${progress.marks} marks are filled, and the game confirms completion.` };
+  }
+  return { resolutionCompletion: { frameIndex: null, bounds: proposal.submitted.bounds },
+    reviewEvidence: `The game accepted the ${color} label for the sequence shown at submission.` };
+}
 
 export function createSicLabeledSequence(config: NativeRecord, now: () => number, family = labeledSequenceId): NativeFamily<Proposal> {
   const learns = family === learnLabeledSequenceId;
@@ -143,17 +161,15 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
         : 'labeled_submission_left_observation_unchanged' };
     },
     record(before, after, _command, first, second, proposal, _index, frames = []) {
-      const completion = after.levels_completed > before.levels_completed ? {
-        resolutionCompletion: { frameIndex: null, bounds: proposal.submitted.bounds },
-        reviewEvidence: `The game accepted the ${proposal.submitted.color} label for the sequence shown at submission.`,
-      } : {};
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const prior = state?.cache.epoch === before.level_epoch ? state : null;
+      const completion = after.levels_completed > before.levels_completed
+        ? labelCompletion(proposal, prior?.progress, before.observation_ref, first, frames) : undefined;
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       state = { cache: proposal.cache, ref: prior && prior.cache.context_ref === proposal.cache.context_ref ? prior.ref : before.observation_ref,
         attempted: [...(prior?.attempted.slice(-63) ?? []), proposal.attempt],
         ...(proposal.query && before.frame_hash !== after.frame_hash
           ? { submission: { query: proposal.query, beforeRef: before.observation_ref, afterRef: after.observation_ref } } : {}) };
-      if (completion.reviewEvidence) return { events: [], ...completion };
+      if (completion) return { events: [], ...completion };
       if (before.frame_hash === after.frame_hash) return { events: [],
         reviewEvidence: `The sequence and visible controls stayed the same after the ${proposal.submitted.color} submission. Acceptance remains unverified.` };
       const returned = measureLabeledSequence(second, proposal.cache.controls);
@@ -166,7 +182,7 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
         && returned?.context_ref === proposal.cache.context_ref) {
         const progress = measureLabeledSequenceProgress(first, second, queryBounds, proposal.cache.controls.map(control => control.label), ink);
         if (progress) {
-          state.progress = { observationRef: after.observation_ref, filled: progress.filled, marks: progress.marks };
+          state.progress = { ...progress, observationRef: after.observation_ref };
           const observed = `The board displayed the next sequence and filled the next progress mark with ${proposal.submitted.color}. ${progress.filled} of ${progress.marks} marks in that sequence counter are now filled.`;
           const strip = JSON.stringify(cropReturn(second, progress.bounds, 1));
           const animation = observedCompletionFrame(frames, progress.bounds,
