@@ -44,7 +44,7 @@ function roomsOnChart(edges: readonly ChartEdge[]) {
 }
 
 function describeUnlocatedRoom(first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
-  fieldBottom: number, positions: readonly ChartPoint[]) {
+  fieldBottom: number, positions: readonly ChartPoint[], unregisteredMark: boolean) {
   const width = first[0]?.length;
   const height = Math.min(fieldBottom, first.length, second.length);
   const bounds: NativeBox | undefined = width && height > 0
@@ -64,7 +64,8 @@ function describeUnlocatedRoom(first: NativeRows, second: NativeRows, frames: re
   return {
     events: [],
     reviewEvidence: [roomChange, inference,
-      'This view has no position mark that verifies where the move ended.'].join(' '),
+      unregisteredMark ? 'The new position mark could not be matched to a room on the earlier chart.'
+        : 'This view has no position mark that verifies where the move ended.'].join(' '),
     ...(resolutionAnimation ? { resolutionAnimation } : {}),
   };
 }
@@ -391,7 +392,13 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         : located?.inside != null && gained.includes(located.inside)
           ? `A visible slot gained ${colorName(located.inside, before.palette ?? [])}, matching the marker at the inferred map position.`
           : reset ? 'The starting chart returned. SIC resumed from its starting marker.' : '');
-      if (!reviewEvidence && changed) return describeUnlocatedRoom(first, second, frames, local.chart.field_bottom, positions);
+      if (!reviewEvidence && atStart) {
+        const marker = anchor.nodes.find(node => same(node.center, anchor.current));
+        const resolutionAnimation = marker && observedTrackedRegions(frames, second, [{ label: 'Position mark at the starting room', box: marker.bbox }]);
+        return { events: [], reviewEvidence: `The returned chart marks the starting room at ${chartLocation(anchor.current)} as the current position.`,
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      }
+      if (!reviewEvidence && changed) return describeUnlocatedRoom(first, second, frames, local.chart.field_bottom, positions, !!anchor);
       const unchanged = `The room display stayed the same. SIC keeps ${positions.length} possible ${positions.length === 1 ? 'position' : 'positions'} because this view cannot confirm whether the move crossed the chart link.`;
       return { events: [], reviewEvidence: reviewEvidence || unchanged, ...(opening?.animation ? { resolutionAnimation: opening.animation } : {}) };
     },

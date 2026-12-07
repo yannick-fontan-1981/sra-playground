@@ -43,6 +43,10 @@ function describeCompartmentContents(review: CompartmentReview, chamber: Chamber
     const from = before.get(ink) ?? 0, to = after.get(ink) ?? 0;
     return from === to ? [] : [{ ink, from, to }];
   }).sort((a, b) => Math.abs(b.to - b.from) - Math.abs(a.to - a.from));
+  const [only] = differences;
+  if (differences.length === 1 && only?.from === review.filled && only.to === chamber.filled) {
+    return `The compartment’s ${colorName(only.ink, palette)} material went from ${only.from} visible pixels to ${only.to}.`;
+  }
   const colors = differences.slice(0, 2).map(({ ink, from, to }) =>
     `${colorName(ink, palette)} went from ${from} to ${to} pixels`);
   const detail = colors.length ? ` In that compartment, ${colors.join(' and ')}${differences.length > colors.length ? ', alongside other color changes' : ''}.`
