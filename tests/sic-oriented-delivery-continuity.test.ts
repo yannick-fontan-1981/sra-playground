@@ -207,6 +207,13 @@ for (const parallel of [false, true])
       assert.equal(trace.findLast(event => event.kind === 'actual_outcome')?.matched, true);
       assert.equal(trace.findLast(event => event.kind === 'before_guard')?.admitted, false);
     } else assert.equal(trace.findLast(event => event.kind === 'actual_outcome')?.matched, false);
+    if (condition === 'lostCargo') {
+      const recorded = trace.findLast(event => event.kind === 'sealed_prefix')?.recorded_returns?.[0];
+      assert.match(recorded?.effect ?? '', /reached row 3, column 4 as predicted.*No attached part was detected.*row 3, column 5/);
+      assert.equal(recorded?.animation?.frameIndex, 0);
+      assert.deepEqual(recorded?.animation?.focus?.map(({ label }: { label: string }) => label),
+        ['Controlled piece on return', 'Expected attached part']);
+    }
   });
 
 test('a settled parallel route uses the remaining action budget beyond its ordinary local horizon', async () => {
