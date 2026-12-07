@@ -2028,11 +2028,13 @@ function recordControlSurvey(before: Scene,after: Scene,h: History,b: NativeObse
     h.relayChecked=[];
     reviewEvidence=`The piece left the mark at ${boardSquare(control)}. The foothold at ${boardSquare(support)} stayed in place and the marking at ${boardSquare(passage)} took on its open appearance. The next test checks whether a piece can enter it.`;
     focus=[[control,'Released control'],[support,'Foothold still present'],[passage,'Open appearance']];
-  }else if(step.surveyStep==='cross'&&survey.press&&survey.opening&&after.active.cell===survey.press.passage){
+  }else if(step.surveyStep==='cross'&&survey.press&&survey.opening&&after.active.cell===survey.press.passage
+    &&!pressureHeld(after,control)){
     const {support,passage}=survey.press;
     survey.crossing=a.observation_ref;
-    reviewEvidence=`The piece entered ${boardSquare(passage)} by way of the observed foothold at ${boardSquare(support)}. This verifies access while the control is released.`;
-    focus=[[support,'Foothold used'],[passage,'Piece on the passage']];
+    const approach=step.from===support?` from the observed foothold at ${boardSquare(support)}`:'';
+    reviewEvidence=`The piece entered ${boardSquare(passage)}${approach}. This verifies access while the control is released.`;
+    focus=step.from===support?[[support,'Foothold used'],[passage,'Piece on the passage']]:[[passage,'Piece on the passage']];
   }else{
     if(step.surveyStep&&before.active.cell===after.active.cell)
       h.guarded.push(JSON.stringify([step.actor,step.from,step.action.action_ref,step.tile]));
