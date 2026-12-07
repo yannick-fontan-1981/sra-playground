@@ -226,6 +226,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const direction = publicActionLabels[offer.action.action_ref];
       const goalMarker = `the ${ink} marker matching the start`;
       const locationsAtGoal = `${landingOptions} of the ${offer.edges.length} possible locations`;
+      const uncertainReturn = positions.length > 1 || local.unlocatedView ? local.evidence.at(-1) : undefined;
+      const primaryEvidence = uncertainReturn ?? local.chartBoardRef;
       const room = fresh ? 'the starting room' : 'the inferred room';
       const why = isPrerequisite
         ? `Visit the ${ink} marker before the destination. Its color matches a link and is absent from the visible slots. ${direction} starts the ${offer.distance === 1 ? 'one-move' : `${offer.distance}-move`} route to the marker.`
@@ -277,7 +279,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ...(boardFocus ? { chartBoard: true as const } : {}),
         steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths, alternatives,
           ...(boardFocus ? { boardFocus, retainDecisionBoard: true } : {}),
-          ...(local.chartBoardRef ? { primaryEvidence: local.chartBoardRef } : {}),
+          ...(primaryEvidence ? { primaryEvidence } : {}),
+          ...(uncertainReturn && local.chartBoardRef && local.chartBoardRef !== uncertainReturn ? { evidence: [local.chartBoardRef] } : {}),
         } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -407,10 +410,14 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       if (!reviewEvidence && changed) return describeUnlocatedRoom(first, second, frames, local.chart.field_bottom, positions, !!anchor);
       const unchanged = `The room display stayed the same. SIC keeps ${positions.length} possible ${positions.length === 1 ? 'position' : 'positions'} because this view cannot confirm whether the move crossed the chart link.`;
       const observed = reviewEvidence || unchanged;
+      const width = second[0]?.length;
+      const comparedRoom = !reviewEvidence && positions.length > 1 && width && chart.field_bottom > 0
+        ? observedTrackedRegions(frames, second, [{ label: 'Unchanged room view', box: [0, 0, width - 1, chart.field_bottom - 1] }]) : undefined;
+      const resolutionAnimation = opening?.animation ?? comparedRoom;
       return { events: [], reviewEvidence: observed,
         ...(opening ? { resolutionFinding: { verdict: 'supported', observed } as const }
           : !reviewEvidence ? { resolutionFinding: { verdict: 'undecided', observed } as const } : {}),
-        ...(opening?.animation ? { resolutionAnimation: opening.animation } : {}) };
+        ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as Local | null); },
