@@ -63,6 +63,7 @@ type History = {
   pendingCrossing?: AccessPlan;
   selectedObjectTrial?: { readonly observation: string; readonly offer: Offer };
   interruptedCalibration?: { readonly observation: string; readonly actor: number };
+  retainedDestinationTest?: { readonly cell: Cell; readonly selected: number; readonly evidence: string };
   destinationGroups?:Cell[][];
   mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
   circuitTrials?:Record<number,string>;
@@ -105,6 +106,7 @@ type FailedApproach = { prefix: string[]; interruption: InterruptedApproach };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; access?: AccessPlan;
   alignment?: TransferAlignment;
   selectionTargets?: readonly Cell[];
+  preserveDestination?: Cell;
   supportRoute?: { purpose: string; remaining: number; evidence: readonly string[] };
   continuesSelection?: true;
   contactContrast?: string; exchangeScope?: string; approach?: Approach; resumedApproach?: InterruptedApproach; alternativeTo?: InterruptedApproach };
@@ -1116,8 +1118,10 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
     }
     if (selection.length && !h.selections[actor.ink]) {
       const selectionTargets = !bestKnown?.moved ? matchingDestinations : undefined;
-      if (selectionTargets) offers.push({ ink: actor.ink, steps: selection, kind: 'verify_transfer_of_control',
-        score: 1020, selectionTargets });
+      const preserveDestination = o.available_action_refs.includes('ACTION6') && parked.has(active.ink)
+        && openGoals.length > 0 && scene.goals.length === scene.actors.length ? active.cell : undefined;
+      if (preserveDestination || selectionTargets) offers.push({ ink: actor.ink, steps: selection, kind: 'verify_transfer_of_control',
+        score: 1020, ...(selectionTargets ? { selectionTargets } : {}), ...(preserveDestination ? { preserveDestination } : {}) });
       else add([],'verify_transfer_of_control',bestKnown?.contact?80:155);
     }
     if (actor.ink===active.ink) for (const action of inputs) {
@@ -1452,6 +1456,26 @@ async function platformOffer(scene:Scene,h:History,o:NativeObservation,remaining
 
 function actorSwitch(scene:Scene,h:History,actor:Actor):Step {
   return {action:address(actor.cell,h.shape!),from:scene.active.cell,actor:scene.active.ink,select:actor.ink};
+}
+
+function verifyMovementAfterPreservedSelection(scene: Scene, h: History, observation: NativeObservation): Offer | undefined {
+  const selected = h.retainedDestinationTest, actor = scene.active;
+  if (selected?.evidence !== observation.observation_ref || selected.selected !== actor.ink
+    || !scene.actors.some(peer => peer.cell === selected.cell)) return;
+  const open = scene.goals.filter(cell => !scene.actors.some(peer => peer.cell === cell));
+  if (!open.length) return;
+  const ranked = observedDirections(h, actor.ink).flatMap(direction => {
+    const cell = next(actor.cell, direction.axis), tile = scene.tiles.get(cell);
+    if (!tile || background(tile, h.shape!) || tile.object || tile.mirror || tile.gate?.open === false
+      || scene.actors.some(peer => peer.cell === cell) || isKnownMedium(tile, h, observation)) return [];
+    const supportedHere = tile.passable || supported(scene, h, cell);
+    return [{ direction, cell, supportedHere, distanceToOpenGoal: Math.min(...open.map(goal => distance(cell, goal))) }];
+  }).sort((a, b) => Number(b.supportedHere) - Number(a.supportedHere) || a.distanceToOpenGoal - b.distanceToOpenGoal);
+  const choice = ranked[0];
+  if (!choice) return;
+  return { ink: actor.ink, kind: 'test_movement_after_preserving_destination', score: 900,
+    steps: [{ action: command(choice.direction.action), actor: actor.ink, from: actor.cell }],
+    preserveDestination: selected.cell, target: choice.cell };
 }
 
 function actorStepIsBound(scene: Scene, h: History, observation: NativeObservation, step: Step): boolean {
@@ -2468,6 +2492,7 @@ const relaySquare = (cell: number) => boardSquare(decodeCell(cell));
 const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' and ');
 
 const controlPlanTitles: Readonly<Record<string, string>> = {
+  test_movement_after_preserving_destination: 'Test movement while the other piece stays on its marked destination',
   test_reflector_move_for_access: 'Test moving the diagonal piece to reach the far side',
   verify_gate_release_on_blocking_object: 'Test whether releasing the marked control clears an obstruction',
   place_weight_for_shared_gate: 'Keep the linked passage available with an object on the control',
@@ -2479,6 +2504,9 @@ const controlPlanTitles: Readonly<Record<string, string>> = {
 function actorSelectionReason(offer: Offer, index: number, actor: string) {
   if (offer.kind === 'resume_movement_measurement_after_control_test') {
     return `The previous click confirmed that the other piece can be selected. Return control to the ${actor}, whose movement is already observed, to measure the remaining directions from its last observed position.`;
+  }
+  if (offer.preserveDestination) {
+    return `A piece already occupies the marked destination at ${boardSquare(offer.preserveDestination)}. Another destination is still open. Test whether clicking the ${actor} transfers control while preserving that placement.`;
   }
   if (offer.selectionTargets) {
     const count = offer.selectionTargets.length;
@@ -2829,6 +2857,10 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
       expected: `Watch where the ${actor} goes, or whether its selection mark changes while it stays put.`,
       ...(verifyMovement ? { evidence: [selection] } : {}),
     };
+  }
+  if (offer.kind === 'test_movement_after_preserving_destination' && offer.target && offer.preserveDestination) {
+    return { mode: 'measurement', why: `The click transferred control to the ${actor}. Test its movement toward ${boardSquare(offer.target)} with the other piece still on the destination at ${boardSquare(offer.preserveDestination)}.`,
+      expected: `Check whether the ${actor} enters the adjacent square and whether the other destination stays occupied.` };
   }
   if (step.expectedActors?.length) return {
     why: 'The plan predicts that one interaction can move several pieces. That is worth checking before planning their routes separately.',
@@ -3365,11 +3397,13 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const resumeCalibration: Offer | undefined = direct && priorController && !h.guarded.includes(JSON.stringify([scene.active.ink, scene.active.cell, 'ACTION6', priorController.ink]))
         ? { ink: priorController.ink, kind: 'resume_movement_measurement_after_control_test', score: direct.score,
           steps: [actorSwitch(scene, h, priorController)] } : undefined;
-      const offer=[continued,planned,resumeCalibration,directed,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
+      const mobility = !planned && !directed ? verifyMovementAfterPreservedSelection(scene, h, o) : undefined;
+      const offer=[continued,planned,resumeCalibration,directed,mobility,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const evidence=[...new Set([o.observation_ref,...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
+        ...(offer.kind === 'test_movement_after_preserving_destination' && h.retainedDestinationTest ? [h.retainedDestinationTest.evidence] : []),
         ...(h.nearestRelayReflection?[h.nearestRelayReflection]:[]),
         ...(h.relayField?.platforms?Object.values(h.hydraulic?.evidence??{}):[]),
         ...(offer===survey&&h.controlSurvey?[h.controlSurvey.ref,...(h.controlSurvey.press?[h.controlSurvey.press.evidence]:[]),
@@ -3633,6 +3667,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(step.select!==undefined){
         if(observed.ink===step.select && before.actors.every(part=>after.actors.some(end=>part.ink===end.ink&&part.cell===end.cell))){
           h.selections[observed.ink]=a.observation_ref;
+          if (p.offer.kind === 'verify_transfer_of_control' && p.offer.preserveDestination) {
+            h.retainedDestinationTest = { cell: p.offer.preserveDestination, selected: observed.ink, evidence: a.observation_ref };
+          }
           if (p.offer.selectionTargets && h.roles[actor.ink]?.moved && !h.roles[observed.ink]?.moved) {
             h.interruptedCalibration = { observation: a.observation_ref, actor: actor.ink };
           }
