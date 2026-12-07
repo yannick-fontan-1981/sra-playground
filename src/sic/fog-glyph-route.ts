@@ -23,6 +23,7 @@ export type FogGlyphCarry = {
   display: { box: NativeBox; scale: number };
   stations: { role: Role; image: string }[];
   rotation: FramedRotation;
+  rotationWitness?: string;
   shapes: Effect[];
   colors: Effect[];
   oriented?: { anchor: number; side: number; rim: number; dots: number[];
@@ -102,6 +103,7 @@ export function carryOrientedFogGlyph(state: OrientedCycleState, rows: NativeRow
       reserve: { row: line, left: dots[0]!, right: dots.at(-1)! + 1, active, depleted, cost: perMove, samples: observations } },
     display: { box: [x, y, x + size - 1, y + size - 1], scale: display.scale },
     stations, rotation: { shape: layout.wanted.mask, peerScale: 1, delta: rotation, station: layout.orientationStamp, evidence },
+    ...(state.rotationEvidence ? { rotationWitness: state.rotationEvidence } : {}),
     shapes: [], colors: [], oriented: { anchor: anchorInk, side: display.side, rim: exitRim, dots, shapes: transitions.shape, colors },
   };
 }
@@ -386,7 +388,8 @@ export function observeFogGlyphStep(rows: NativeRows, local: FogGlyphRoute, step
   const forecast = fogGlyphPrediction(local, step);
   const glyphContradicted = !!forecast && (step.effect !== 'rotation' || step.rotationConfidence === 1) && !match(forecast.glyph, next);
   const position = pointKey(at);
-  const state = scanFog(rows, { ...local, carry, at, glyph: next, units: Math.floor(pixels / cost), reservePixels: pixels,
+  const state = scanFog(rows, { ...local, carry: rotationContact ? { ...carry, rotationWitness: ref } : carry,
+    at, glyph: next, units: Math.floor(pixels / cost), reservePixels: pixels,
     shapes, colors, tick: local.tick + 1,
     visited: local.visited.includes(position) ? local.visited : [...local.visited, position],
     spent: charged ? [...local.spent, position] : local.spent,

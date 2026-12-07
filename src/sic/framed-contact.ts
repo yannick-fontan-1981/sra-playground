@@ -91,10 +91,11 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
   const refill = step.refills?.length === 1 ? ` The route includes the refill at ${position(step.refills[0]!)}.`
     : step.refills?.length ? ` The route includes ${step.refills.length} refills.` : '';
   const route = `The route to ${position(step.target)} takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.${refill} The plan projects ${moves(step.units)} left on arrival.`;
-  const evidence = [local.target?.evidence, contacts ? local.carry.rotation.evidence : undefined]
-    .filter((ref): ref is string => !!ref);
+  const turnEvidence = contacts
+    ? local.carry.rotationWitness ?? (local.carry.oriented ? undefined : local.carry.rotation.evidence) : undefined;
+  const evidence = [local.target?.evidence, turnEvidence].filter((ref): ref is string => !!ref);
   return { why: `${objective} ${route}`,
-    ...(evidence.length ? { evidence, primaryEvidence: contacts ? local.carry.rotation.evidence : evidence[0] } : {}),
+    ...(evidence.length ? { evidence, primaryEvidence: turnEvidence ?? evidence[0] } : {}),
     expected: step.wait ? 'Check which options become available while the piece waits in place.'
       : `Check the piece at ${position(step.to)}. ${effect ?? (effectKnown
         ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
@@ -857,7 +858,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         if (proposal.composite && transitions) {
           const { local } = proposal.composite;
           const { pitch, body, floor, gauge, fullReserve, exitRim, display, anchorInk, shape } = local.layout;
-          const rotation = hasOrientation(local) && local.rotation ? { advance: local.rotation, stamp: local.layout.orientationStamp } : undefined;
+          const rotation = hasOrientation(local) && local.rotation
+            ? { advance: local.rotation, stamp: local.layout.orientationStamp, evidence: local.rotationEvidence } : undefined;
           compositeModel = { epoch: before.level_epoch, ref: after.observation_ref, pitch, body, floor, gauge, fullReserve, exitRim, display,
             patternStation: pixelsAt(first, shape, pitch), observed: { anchorInk, transitions, ...(rotation ? { rotation } : {}) } };
           if (hasOrientation(local)) {
@@ -967,8 +969,15 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       if (proposal.composite) {
         const { local, step } = proposal.composite;
         if (hasOrientation(local)) {
-          const observed = observeOrientedCycleStep(first, second, local, step);
+          const observed = observeOrientedCycleStep(first, second, local, step, after.observation_ref);
           composite = { ...(observed?.state ?? local), stopped: !observed, refs: [...local.refs.slice(-5), after.observation_ref] };
+          if (observed?.reason === 'rotation_preserved_shape_and_color') {
+            const { point: [x, y], side, scale } = local.layout.display, size = side * scale;
+            const animation = observedTrackedRegions(frames ?? [], second, [
+              { label: 'Displayed motif', box: [x, y, x + size - 1, y + size - 1] },
+            ]);
+            return { events: [], reviewEvidence: observed.evidence, resolutionAnimation: animation };
+          }
           return { events: [], ...(observed?.evidence ? { reviewEvidence: observed.evidence } : {}) };
         }
         const observed = observeCompositeCycleStep(first, second, local, step);

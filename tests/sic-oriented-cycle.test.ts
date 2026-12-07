@@ -106,6 +106,7 @@ test('a matching request is confirmed only when its marker disappears after depa
 test('partial visibility preserves the oriented motif and counts only the learned reserve dots', () => {
   const { rows, state } = cycleFixture();
   state.rotation = 1;
+  state.rotationEvidence = 'turn-measured';
   state.layout.gauge.dots = [1, 3, 5, 7];
   state.colorEffects = { left: { 10: 11, 12: 13 }, right: { 10: 14, 12: 13 } };
   rows[0]![3] = 15;
@@ -120,6 +121,7 @@ test('partial visibility preserves the oriented motif and counts only the learne
   const carry = carryOrientedFogGlyph(state, rows, 'exit-confirmed');
   assert.ok(carry);
   assert.deepEqual(carry.oriented?.colors, { 12: 13 });
+  assert.equal(carry.rotationWitness, 'turn-measured');
   assert.equal(readFogGlyphRoute(rows, carry, 2, 'background-without-occlusion'), null);
   rows[8]![4] = 3;
   const fog = readFogGlyphRoute(rows, carry, 2, 'fog-entry');
