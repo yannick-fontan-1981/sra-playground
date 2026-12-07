@@ -79,11 +79,11 @@ const otherButton = (button: 0 | 1): 0 | 1 => button === 0 ? 1 : 0;
 const movedBy = (lengths: readonly number[], { index, delta }: Move) => lengths.map((length, i) => i === index ? length + delta : length);
 const edgeKey = (lengths: readonly number[], { index, delta }: Move) => `${lengths.join(',')}|${index}|${delta}`;
 
-const position = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
+const position = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const routeLength = (count: number) => `${count} ${count === 1 ? 'press remains' : 'presses remain'} on the route to alignment.`;
-const changedBars = (start: readonly NativeBox[], end: readonly NativeBox[]) =>
-  end.filter((box, index) => !same(box, start[index]!)).length;
 const barText = (count: number) => `${count} ${count === 1 ? 'bar' : 'bars'}`;
+const barCorner = ([left, top]: NativeBox) => `row ${top + 1}, column ${left + 1}`;
+const barDimensions = ([l, t, r, b]: NativeBox) => [r - l + 1, b - t + 1] as const;
 
 function markerChanges(start: readonly (NativePoint | null)[], end: readonly (NativePoint | null)[], targets: readonly NativePoint[]) {
   return end.flatMap((marker, index) => {
@@ -98,28 +98,62 @@ function clearanceMarkers(layout: ClearanceLayout, projection: ClearanceProjecti
   return layout.targets.map(({ body }) => projection.markers[body] ?? null);
 }
 
-function describeBarChanges(count: number, markers: readonly string[]) {
-  return (count ? `The press changes the shape or position of ${barText(count)}.` : 'The bars remain in the same arrangement.')
-    + (markers.length ? ` ${markers.join(' ')}` : ' The markers stay in place.');
+function describeBarChange(before: NativeBox, after: NativeBox) {
+  const [w0, h0] = barDimensions(before), [w1, h1] = barDimensions(after);
+  const from = Math.max(w0, h0), to = Math.max(w1, h1);
+  const axis = (width: number, height: number) => width === height ? '' : width > height ? 'horizontal' : 'vertical';
+  const axisBefore = axis(w0, h0), axisAfter = axis(w1, h1);
+  const start = `The bar starting at ${barCorner(before)}`;
+  if (axisBefore && axisAfter && axisBefore !== axisAfter) return `${start} turns from ${axisBefore} to ${axisAfter}.`;
+  if (from !== to) return `${start} ${to > from ? 'lengthens' : 'shortens'} from ${from} to ${to} pixels.`;
+  if (before[0] !== after[0] || before[1] !== after[1]) return `${start} shifts to ${barCorner(after)}.`;
+  return `${start} changes from ${w0} × ${h0} to ${w1} × ${h1} pixels.`;
+}
+
+function describeBarChanges(start: readonly NativeBox[], end: readonly NativeBox[], markers: readonly string[]) {
+  const bars = end.flatMap((box, i) => same(start[i]!, box) ? [] : [describeBarChange(start[i]!, box)]);
+  const examples = bars.slice(0, 2);
+  if (bars.length > examples.length) examples.push(`${barText(bars.length - examples.length)} also ${bars.length - examples.length === 1 ? 'changes' : 'change'}.`);
+  if (!bars.length) examples.push('The bars remain in the same arrangement.');
+  return [...examples, ...(markers.length ? markers : ['The markers stay in place.'])].join(' ');
 }
 
 function turningTargets(layout: TurningLayout) {
   return layout.alignments?.map(({ target }) => target) ?? [layout.target];
 }
 
-function predictTurning(layout: TurningLayout, step: TurningStep, presses: number, probe: boolean) {
+function predictTurning(layout: TurningLayout, step: TurningStep, presses: number, opposite?: TurningPose) {
   const a = projectTurningPose(layout, step.before), b = projectTurningPose(layout, step.after);
   const targets = turningTargets(layout);
   const markers = markerChanges(a.markers, b.markers, targets);
-  const count = changedBars(a.parts.map(part => part.box), b.parts.map(part => part.box));
   const pivot = position(a.parts[step.move.body]!.pivot);
   const group = step.move.receivers?.length ?? 1;
-  const why = probe ? `The route requires a turn at the pivot at ${pivot}. Its direction is still unknown.`
+  const why = opposite ? `The route requires a turn at the pivot at ${pivot}. Its direction is still unknown.`
     : step.move.operation === 'turn'
       ? `Turning at ${pivot} puts the linked bars into the orientation needed for the route around the obstacle. ${routeLength(presses)}`
       : `This control ${step.move.operation === 'extend' ? 'lengthens' : 'shortens'} ${barText(group)} at the current alignment and keeps the remaining route clear. ${routeLength(presses)}`;
-  return { why, expected: probe ? `Compare the bars around the pivot at ${pivot} to determine the direction and sweep of the turn.`
-    : describeBarChanges(count, markers) };
+  if (opposite) {
+    const c = projectTurningPose(layout, opposite);
+    const marker = b.markers.findIndex((point, index) => !same(point, c.markers[index]!));
+    const bar = b.parts.findIndex((part, index) => !same(part.box, c.parts[index]!.box));
+    const shapeAt = (box: NativeBox) => `${barDimensions(box).join(' × ')} pixels starting at ${barCorner(box)}`;
+    const distinction = marker >= 0
+      ? `The moving marker would finish at ${position(b.markers[marker]!)} in one direction or at ${position(c.markers[marker]!)} in the reverse direction.`
+      : bar >= 0 ? `The same bar would occupy ${shapeAt(b.parts[bar]!.box)} in one direction or ${shapeAt(c.parts[bar]!.box)} in the reverse direction.`
+        : 'Both directions project the same final arrangement. The intermediate sweep may distinguish them.';
+    const boardFocus = marker >= 0 ? [
+      { label: 'Marker before the turn', box: dot(a.markers[marker]!) },
+      { label: 'Projected marker in one direction', box: dot(b.markers[marker]!) },
+      { label: 'Projected marker in the other direction', box: dot(c.markers[marker]!) },
+    ] : bar >= 0 ? [
+      { label: 'Bar before the turn', box: a.parts[bar]!.box },
+      { label: 'Projected bar in one direction', box: b.parts[bar]!.box },
+      { label: 'Projected bar in the other direction', box: c.parts[bar]!.box },
+    ] : [];
+    return { why, expected: `Compare the bars around the pivot at ${pivot}. ${distinction}`,
+      ...(boardFocus.length ? { boardFocus, retainDecisionBoard: true } : {}) };
+  }
+  return { why, expected: describeBarChanges(a.parts.map(part => part.box), b.parts.map(part => part.box), markers) };
 }
 
 function matchesAlignedMarker(scene: Scene, start: Layout, end: Layout, first: NativeRows, rows: NativeRows) {
@@ -412,7 +446,8 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const step = { move, before: pose, after: next };
       actions.push(action);
       steps.push({ action, point_binding: point, expected_after: probe ? null : projectTurningPose(layout, next),
-        resolutionExplanation: predictTurning(layout, step, route.length - turns.length, probe) });
+        resolutionExplanation: predictTurning(layout, step, route.length - turns.length,
+          probe ? moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1) : undefined) });
       turns.push(step);
       pose = next;
     }
@@ -491,7 +526,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       return position([left, top]);
     };
     const alternatives = clearancePressAlternatives(layout, current.lengths, current.blocked, move).map(other => {
-      const reason = other.kind === 'fits' ? `${describeBarChanges(changedBars(geometry.boxes, other.projected.boxes),
+      const reason = other.kind === 'fits' ? `${describeBarChanges(geometry.boxes, other.projected.boxes,
         markerChanges(clearanceMarkers(layout, geometry), clearanceMarkers(layout, other.projected), layout.targets.map(({ at }) => at)))} The prepared route starts with the selected control.`
         : other.kind === 'overlap' ? `The model predicts an overlap between the bars currently starting at ${barPosition(other.bars[0])} and ${barPosition(other.bars[1])}.`
           : other.kind === 'contradicted' ? 'The earlier return from this arrangement contradicted the predicted movement.'
@@ -513,7 +548,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, point_binding: witness, expected_after: expected, resolutionExplanation: {
         why: `${why} ${routeLength(route.length)}`,
-        expected: describeBarChanges(changedBars(geometry.boxes, expected.boxes), markers),
+        expected: describeBarChanges(geometry.boxes, expected.boxes, markers),
         ...(alternatives.length ? { alternatives } : {}),
       } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
@@ -593,7 +628,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         : step.kind === 'reverse'
           ? 'The previous press extended the bar and moved the marker. Test its companion button before planning to use that motion in reverse.'
           : `A shortest route to the target at ${position(scene.target)} starts by ${step.move?.delta === 1 ? 'extending' : 'shortening'} the bar at ${position([barLeft, barTop])}. The projected movement keeps the bars clear of the divider. ${routeLength(memory.route.length)}`;
-      const change = step.expected && describeBarChanges(changedBars(layout.bodies, step.expected.bodies),
+      const change = step.expected && describeBarChanges(layout.bodies, step.expected.bodies,
         markerChanges([layout.marker], [step.expected.marker], [scene.target]));
       const companion = scene.controls[step.index]!.buttons[otherButton(step.button)];
       const alternatives = step.kind === 'measure' ? [{ id: `Press the other button at ${position(companion.point)}`,
@@ -638,7 +673,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       if (isClearance(proposal)) {
         const { layout, lengths } = proposal.clearance, previous = clearanceProject(layout, lengths);
         const matched = clearanceObserved(second, layout, proposal.expected);
-        const observed = matched ? describeBarChanges(changedBars(previous.boxes, proposal.expected.boxes),
+        const observed = matched ? describeBarChanges(previous.boxes, proposal.expected.boxes,
           markerChanges(clearanceMarkers(layout, previous), clearanceMarkers(layout, proposal.expected), layout.targets.map(({ at }) => at)))
           : clearanceObserved(second, layout, previous)
             ? 'The bars and marks stayed in the previous arrangement. This change is ruled out from this configuration.'
@@ -651,7 +686,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         if (proposal.probe) return { matched: null, seal_prefix: true, reason: 'compare_quarter_turn_and_carried_bars' };
         const { layout } = proposal.turning;
         const matched = turningObserved(second, layout, step.after);
-        const observed = matched ? predictTurning(layout, step, proposal.turning.route.length - index, false).expected
+        const observed = matched ? predictTurning(layout, step, proposal.turning.route.length - index).expected
           : turningObserved(second, layout, step.before)
             ? 'The bars and the moving markers remained at their previous positions. This press did not continue the route.'
             : 'The bars or the markers differ from the projected arrangement. The remaining presses need a new check.';
@@ -668,7 +703,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         : step.kind === 'reverse' && matched
         ? 'The companion button restored the original positions of the bars and the marker. This confirms that the measured motion can be reversed.'
         : layout
-        ? describeBarChanges(changedBars(previous.bodies, layout.bodies), markerChanges([previous.marker], [layout.marker], [memory.scene.target]))
+        ? describeBarChanges(previous.bodies, layout.bodies, markerChanges([previous.marker], [layout.marker], [memory.scene.target]))
         : 'The return does not identify the same marker and bars reliably enough to check their movement.';
       return { matched, seal_prefix: true, reason: 'compare_marker_and_linked_piece_positions', ...(observed ? { observed } : {}) };
     },
@@ -751,7 +786,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         else if (memory.ineffective === null && sameLayout(scene.base, layout)) {
           state = { ...state, ineffective: step.button, stopped: false };
           const comparison = buttonTrialComparison(memory, step, layout, second, frames);
-          if (comparison) return { events: [], reviewEvidence: describeBarChanges(0, []), resolutionAnimation: comparison };
+          if (comparison) return { events: [], reviewEvidence: describeBarChanges([], [], []), resolutionAnimation: comparison };
         }
         else if (!sameLayout(scene.base, layout)) return { events: [],
           reviewEvidence: 'The arrangement changed. The bar, marker and other pieces did not follow the same extension pattern, so this return cannot establish a reusable motion.' };

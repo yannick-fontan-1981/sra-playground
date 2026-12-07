@@ -5,6 +5,7 @@ import { same, diff, type XY } from './access-terrain.ts';
 import { poseRole } from './occupancy-programs.ts';
 import { observedPatternArrival, observedTrackedRegions } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
+import { colorName } from './contact-discoveries.ts';
 
 import {
   rememberMotion,
@@ -547,12 +548,25 @@ export function compareUnobservedPreview(x: ReadOffer, before: NativeObservation
   if (preserved[0]) focus.push({ label: 'Matching shape still visible at its earlier position', box: preserved[0].bbox });
   const originEvidence = changed
     ? `${changed} of the ${origin.mask.length} pixels in the piece’s starting silhouette differ in the settled return.`
-    : 'The original pixels of the tracked piece are still visible at its starting position.';
-  const markerEvidence = marker && (visibleAtRecordedPosition(returned, marker)
-    ? 'The original marker pixels are still visible at the indicated position.'
-    : 'The marker’s appearance also changed at the indicated position.');
-  const peerEvidence = preserved.length === 1 ? 'One matching shape is still visible at its earlier position.'
-    : preserved.length > 1 ? `${preserved.length} matching shapes are still visible at their earlier positions.` : '';
+    : `All ${origin.mask.length} pixels of the tracked silhouette are still visible at its starting position.`;
+  const markerVisible = marker && returned[marker.bbox[3]]?.[marker.bbox[2]] !== undefined;
+  const markerPixels = markerVisible && marker.mask.flatMap(([dx, dy]) => {
+    const pixel = returned[marker.bbox[1] + dy]?.[marker.bbox[0] + dx];
+    return pixel === undefined || pixel === marker.palette_value ? [] : [pixel];
+  });
+  const replacement = markerPixels && markerPixels.length && new Set(markerPixels).size === 1
+    ? ` to ${colorName(markerPixels[0]!, before.palette ?? [])}` : '';
+  const changeCount = markerPixels && marker && markerPixels.length === marker.mask.length
+    ? markerPixels.length === 1 ? 'The single pixel' : `All ${markerPixels.length} pixels`
+    : markerPixels && marker ? `${markerPixels.length} of the ${marker.mask.length} pixels` : '';
+  const markerEvidence = marker && (markerPixels
+    ? markerPixels.length ? `${changeCount} of the arrival marker changed${replacement}.`
+      : 'The original marker pixels are still visible at the indicated position.'
+    : 'The return has no comparable image of the entire arrival marker.');
+  const peerEvidence = peers.length === 1 ? preserved.length
+    ? 'The other matching shape kept its visible pattern at its earlier position.'
+    : 'The other matching shape’s original pixels are no longer intact at its earlier position.'
+    : peers.length ? `${preserved.length} of ${peers.length} matching shapes kept their visible patterns at their earlier positions.` : '';
   return { observed: [originEvidence, markerEvidence, peerEvidence].filter(Boolean).join(' '),
     resolutionAnimation: observedTrackedRegions(frames, returned, focus) };
 }
