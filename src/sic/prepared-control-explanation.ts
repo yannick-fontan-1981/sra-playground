@@ -57,7 +57,8 @@ export function explainPreparedControl(experiment: Pick<Experiment, 'b' | 'retai
   };
   if (index === 1) return {
     purpose: 'Test which piece responds in the prepared arrangement',
-    why: `On the starting board, ${comparison} moved the piece at ${position(plan.initial[0])} to ${position(plan.bare[0])}. ${hint} SIC uses the same input here to see whether the preparation changes which piece responds.`,
+    why: (transport.observedAt === observation.observation_ref ? 'The last return matches the measured preparation. ' : '')
+      + `On the starting board, ${comparison} moved the piece at ${position(plan.initial[0])} to ${position(plan.bare[0])}. ${hint} SIC uses the same input here to see whether the preparation changes which piece responds.`,
     expected: 'Compare the two tracked pieces with their earlier positions before restoring the starting arrangement.',
     mode: 'measurement', ...visual,
   };
