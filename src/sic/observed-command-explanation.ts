@@ -8,6 +8,7 @@ import { observedTrackedRegions } from './completion-evidence.ts';
 type CommandChoiceTarget = {
   marker: boolean;
   repeated: boolean;
+  markerDistanceToCenter?: number;
   shape?: { color: number; area: number };
 };
 
@@ -37,19 +38,23 @@ function questionForInput(key: string, label: string, target?: CommandChoiceTarg
 
 export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
   change: { readonly action: string; readonly evidence: string } | null | undefined,
-  candidates: ReadonlyMap<string, CommandChoiceTarget> | undefined, palette: readonly string[]) {
+  candidates: ReadonlyMap<string, CommandChoiceTarget> | undefined, palette: readonly string[],
+  test?: ReturnType<typeof questionForInput>) {
   const probe = addressedCommandLabel(choice.probe);
   const alternate = choice.alternative && addressedCommandLabel(choice.alternative);
   if (!probe || (choice.alternative && !alternate)) return undefined;
   const distance = depth === 1 ? 'one known step' : `${depth} known steps`;
   const target = depth === 0 ? candidates?.get(choice.probe) : undefined;
   const peer = depth === 0 && choice.alternative ? candidates?.get(choice.alternative) : undefined;
-  const purpose = questionForInput(choice.probe, probe, target, palette);
+  const purpose = test ?? questionForInput(choice.probe, probe, target, palette);
   const location = depth ? `The closest previously observed arrangement where ${probe} remains untested is ${distance} away.`
     : purpose.goal;
   const tied = choice.witnessedReturns === 0 ? `SIC has recorded no tests of ${probe} or ${alternate} in the boards it checked.`
     : `SIC has recorded the same number of tests for ${probe} and ${alternate} (${choice.witnessedReturns} each).`;
-  const visibleOrder = target?.shape && peer?.shape && !target.repeated && !peer.repeated
+  const markerFirst = (candidate?: CommandChoiceTarget) => target?.markerDistanceToCenter !== undefined
+    && candidate?.markerDistanceToCenter !== undefined && target.markerDistanceToCenter < candidate.markerDistanceToCenter;
+  const visibleOrder = markerFirst(peer) ? 'The test order tries the mark closer to the center of the visible board first.'
+    : target?.shape && peer?.shape && !target.repeated && !peer.repeated
     && !target.marker && !peer.marker && target.shape.area > peer.shape.area
     ? `The test order puts the larger visible shape first (${target.shape.area} versus ${peer.shape.area} pixels).`
     : `The test order breaks the tie by putting ${probe} first.`;
@@ -64,6 +69,7 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
     const reason = candidate.deferred ? (prior ? `This direction could undo the change observed after ${prior}.`
       : 'SIC deferred this command in the current arrangement.')
       : candidate.returns > choice.witnessedReturns ? `${candidate.returns} recorded ${candidate.returns === 1 ? 'test' : 'tests'} across explored boards. SIC tests ${probe} first because it has ${choice.witnessedReturns}.`
+        : depth === 0 && markerFirst(candidates?.get(candidate.action)) ? 'This mark has the same number of tests and is farther from the center of the board.'
         : `SIC has recorded the same number of tests for this input and ${probe}. This input comes later in the test order.`;
     return [{ id: name, applicability: 'applicable', result: 'lower_priority', reason }];
   });
