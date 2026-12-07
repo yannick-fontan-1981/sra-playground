@@ -27,7 +27,8 @@ const graph = compileStrategyGraph({ id: 'route_by_visible_links_and_prerequisit
 }, ['prerequisite', 'destination']);
 const directions = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION4: [1, 0] } as const;
 type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; visited: string[]; attempts: string[];
-  evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[]; chartBoardRef?: string };
+  evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[]; chartBoardRef?: string;
+  unlocatedView?: boolean };
 type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
   goalTarget?: ChartPoint; prerequisiteInk?: number; chartBoard?: true };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
@@ -61,11 +62,13 @@ function describeUnlocatedRoom(first: NativeRows, second: NativeRows, frames: re
   const inference = positions.length === 1 ? `The link predicts the room at ${locations} on the chart.`
     : positions.length > 3 ? `The chart leaves ${positions.length} rooms possible, including ${locations}.`
       : positions.length > 1 ? `The chart still allows the rooms at ${locations}.` : 'The chart gives no confirmed position.';
+  const observed = [roomChange, inference,
+    unregisteredMark ? 'The new position mark could not be matched to a room on the earlier chart.'
+      : 'This view has no position mark that verifies where the move ended.'].join(' ');
   return {
     events: [],
-    reviewEvidence: [roomChange, inference,
-      unregisteredMark ? 'The new position mark could not be matched to a room on the earlier chart.'
-        : 'This view has no position mark that verifies where the move ended.'].join(' '),
+    reviewEvidence: observed,
+    resolutionFinding: { verdict: 'undecided' as const, observed },
     ...(resolutionAnimation ? { resolutionAnimation } : {}),
   };
 }
@@ -234,6 +237,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         : landingOptions > 0 ? `This move reaches ${goalMarker} on the chart only from ${roomsOnChart(endingBranches)}. Check for a position mark at the destination or an advance to the next level.`
         : provisional ? 'Check whether this direction really leads through the suggested connection.'
         : isPrerequisite && offer.distance === 1 ? `Check whether reaching this marker adds ${ink} to a visible slot.`
+          : isPrerequisite ? `Look for a position mark on this step. The planned arrival at the marker should add ${ink} to a visible slot.`
           : 'Compare the returned room and any visible position mark with the next link in the chart.';
       const goal = { kind: 'reach_corresponding_chart_marker', scope: chart.evidence[0]!, subjects: ['linked_nodes', 'matching_marker'],
         parentObjective: parent, satisfactionContract: 'official_progress_after_following_visible_links' };
@@ -368,6 +372,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ? edges.filter(edge => same(edge.to, positions[0]!)).map(chartEdgeKey) : [];
       const updated = accepted.length ? { ...chart, unconfirmed: chart.unconfirmed.filter((key: string) => !accepted.includes(key)) } : chart;
       state = { ...basis, chart: updated, positions, open: [...new Set(open)], visited: [...new Set(visited)], frame: after.frame_hash,
+        unlocatedView: changed && !atStart && !witnessedPosition && !opening,
         ...(fragment ? { chartFrame: after.frame_hash } : {}),
         ...(proposal.chartBoard ? { chartBoardRef: after.observation_ref } : {}),
         attempts: [...local.attempts, proposal.attempt], evidence: [...new Set([chart.evidence[0]!, ...local.evidence.slice(-3), after.observation_ref])] };
@@ -382,7 +387,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         });
         if (focus.length) {
           const animation = observedTrackedRegions(frames, second, focus);
-          const observed = `A visible slot gained ${color}, the color predicted from the chosen marker.`;
+          const observed = `A visible slot gained ${color}, the color predicted from the chosen marker.${local.unlocatedView
+            ? ' This supports the route to the marker after the earlier room change left the intermediate position unverified.' : ''}`;
           return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
             ...(animation ? { resolutionAnimation: animation } : {}) };
         }
@@ -400,7 +406,11 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       }
       if (!reviewEvidence && changed) return describeUnlocatedRoom(first, second, frames, local.chart.field_bottom, positions, !!anchor);
       const unchanged = `The room display stayed the same. SIC keeps ${positions.length} possible ${positions.length === 1 ? 'position' : 'positions'} because this view cannot confirm whether the move crossed the chart link.`;
-      return { events: [], reviewEvidence: reviewEvidence || unchanged, ...(opening?.animation ? { resolutionAnimation: opening.animation } : {}) };
+      const observed = reviewEvidence || unchanged;
+      return { events: [], reviewEvidence: observed,
+        ...(opening ? { resolutionFinding: { verdict: 'supported', observed } as const }
+          : !reviewEvidence ? { resolutionFinding: { verdict: 'undecided', observed } as const } : {}),
+        ...(opening?.animation ? { resolutionAnimation: opening.animation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as Local | null); },
