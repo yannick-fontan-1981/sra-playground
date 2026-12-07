@@ -1,4 +1,4 @@
-import { findRelayPlan, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep } from './observed-relay-plan.ts';
+import { findRelayPlan, projectRelayReflection, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep } from './observed-relay-plan.ts';
 
 const axes=[-64,64,-1,1];
 const distance=(a:number,b:number)=>Math.abs(a%64-b%64)+Math.abs((a>>6)-(b>>6));
@@ -64,6 +64,80 @@ function assignment(loads:number[],targets:readonly ReadonlyMap<number,number>[]
 type HydraulicPlan = { steps:RelayStep[]; purpose:string; trial?:number };
 type Execution = { yieldControl:()=>Promise<void>; signal?:AbortSignal };
 
+export const reflectedControlAccess = 'reach_the_other_side_by_reflecting_the_control_holder';
+export const reserveSpanApproach = 'prepare_a_foothold_beside_the_possible_crossing';
+export const releaseForSharedDestinations = 'release_the_control_to_reach_both_destinations';
+
+export async function planSpanApproachFoothold(model: RelayModel, pose: RelayState, markers: ReadonlySet<number>,
+  active: number, remaining: number, execution: Execution): Promise<HydraulicPlan | undefined> {
+  if (pose.actors.length !== 2 || !model.trigger || markers.size < 2 || remaining < 3) return;
+  const terrain = new Set([...model.floor, ...pose.supports]);
+  const shared = bankFrom(terrain, pose.actors[0]!);
+  if (!shared.has(pose.actors[1]!) || model.goals.some(goal => shared.has(goal))) return;
+  const pusher = model.capacity.findIndex((capacity, actor) => capacity > 0 && !model.exchanges?.[actor]?.cargo);
+  if (pusher < 0) return;
+  const peer = 1 - pusher;
+  const explored = new Set([...terrain, ...markers]);
+  const farBank = new Set(model.goals.flatMap(goal => [...bankFrom(explored, goal)]));
+  const edge = [...markers].filter(at => farBank.has(at));
+  const candidates = new Map<number, number[]>();
+  for (const landing of model.water) {
+    if (!edge.some(at => distance(at, landing) === 1) || markers.has(landing) || pose.supports.includes(landing)) continue;
+    for (const [index, mirror] of pose.reflectors.entries()) {
+      const [a, b] = model.arms[index]!;
+      if (a === undefined || b === undefined) continue;
+      for (const [arrival, departure] of [[a,b],[b,a]] as const) {
+        const span = (landing - mirror) / arrival;
+        const stance = mirror + departure * span;
+        if (!Number.isInteger(span) || span < 1 || !shared.has(stance)) continue;
+        const alignments = candidates.get(landing) ?? [];
+        alignments.push(stance);
+        candidates.set(landing, alignments);
+      }
+    }
+  }
+  if (!candidates.size) return;
+  const alignments = [...candidates.values()].flat();
+  const steps = await findRelayPlan({ ...model, activeActor: active, nearestReflection: true,
+    controls: model.controls.map((inputs, actor) => actor === pusher ? inputs : []), finishAtPlate: false },
+  pose, { ...execution, maxNodes: 2600, objective: {
+      accept: state => state.supports.some(cell => candidates.has(cell)),
+      admit: state => state.actors[peer] === pose.actors[peer] && shared.has(state.actors[pusher]!)
+        && state.supports.every(cell => pose.supports.includes(cell) || candidates.has(cell)),
+      rank: state => Math.min(30, ...state.loads.flatMap(load => alignments.map(at => distance(load, at)))) * 3,
+    } });
+  if (!steps?.length || steps.length + Number(pusher !== active) > remaining) return;
+  return { steps, purpose: reserveSpanApproach };
+}
+
+export async function planReflectedControlAccess(model: RelayModel, pose: RelayState, active: number,
+  visible: ReadonlySet<number>, remaining: number, execution: Execution): Promise<HydraulicPlan | undefined> {
+  if (pose.actors.length !== 2 || active < 0 || remaining < 2) return;
+  const peer = 1 - active;
+  const control = pose.actors[active]!;
+  const available = (model.platforms ?? []).filter(mark => relayPlatformAvailable(mark, pose));
+  const held = available.filter(mark => mark.control === control && mark.activeWhenPressed && !pose.supports.includes(mark.cell));
+  if (!held.length || !model.exchanges?.[peer]?.actor) return;
+  const peerBank = bankFrom(new Set([...model.floor, ...pose.supports, ...available.map(mark => mark.cell)]), pose.actors[peer]!);
+  if (held.some(mark => peerBank.has(mark.cell)) || model.goals.some(goal => peerBank.has(goal))) return;
+  const reflection = projectRelayReflection(model, pose, active);
+  if (!reflection || reflection.after.actors[active] === control || reflection.after.actors[peer] !== pose.actors[peer]
+    || !reflection.projected.every(cell => visible.has(cell))) return;
+  const destination = reflection.after.actors[active]!;
+  // The projected landing gives the holder a place the disconnected piece can
+  // reach by its already observed exchange. Keep every new move conditional on
+  // the returned pose, including the deliberate release of the old control.
+  if (peerBank.has(destination)) return;
+  const continuation = await findRelayPlan({ ...model, activeActor: active, finishAtPlate: false, trigger: '',
+    controls: model.controls.map((inputs, actor) => actor === peer ? inputs : []), observedTargets: [destination] },
+  reflection.after, { ...execution, maxNodes: 1800, objective: {
+      accept: state => state.actors[peer] === destination, rank: () => 0,
+    } });
+  const last = continuation?.at(-1);
+  if (!continuation || !last || last.after.actors[active] !== last.before.actors[peer] || continuation.length + 2 > remaining) return;
+  return { steps: [reflection, ...continuation], purpose: reflectedControlAccess };
+}
+
 /** Keep the occupied control, its dependent crossing, and the cargo needed to
  * replace that crossing in the same model. Physical changes at an untested
  * control are observed at a boundary before planning from the new pose. */
@@ -80,7 +154,12 @@ export async function planHydraulicRelay(model:RelayModel,pose:RelayState,untest
   }
   const steps=await findRelayPlan({...model,...(!temporary.length?{platforms:undefined}:{}),plate:null},pose,
     {...execution,maxNodes:16000});
-  if(steps?.length)return {steps,purpose:temporary.length?'compose_group_destination_after_access':'complete_destinations_after_permanent_crossing'};
+  if(steps?.length){
+    const held=temporary.find(mark=>mark.activeWhenPressed&&pose.actors.includes(mark.control));
+    const releases=held&&steps.some(step=>!relayPlatformAvailable(held,step.after));
+    return {steps,purpose:releases?releaseForSharedDestinations
+      :temporary.length?'compose_group_destination_after_access':'complete_destinations_after_permanent_crossing'};
+  }
 }
 
 async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
