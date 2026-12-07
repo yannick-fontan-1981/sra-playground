@@ -1574,7 +1574,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           const why = explainDeliveryChoice(local, origin, step, index, !!known, observation.palette ?? []);
           const alternatives = index === 0 ? explainDeliveryAlternatives(step) : [];
           const delivery = index === 0 ? step.delivery : undefined;
-          const deliveryFocus = delivery && Object.hasOwn(origin.boxes, key(delivery.part)) ? [
+          const reachesApproach = delivery?.approach && motion && same(motion.pose, delivery.approach);
+          const showDeliveryBoard = delivery && (reachesApproach || step.intent !== 'motion');
+          const deliveryFocus = showDeliveryBoard && Object.hasOwn(origin.boxes, key(delivery.part)) ? [
             { label: 'Controlled piece', box: tileBox(geometry, origin.pose) },
             { label: same(delivery.part, delivery.receiver) ? 'Part over the receiving cell' : 'Part selected for delivery',
               box: tileBox(geometry, delivery.part) },
