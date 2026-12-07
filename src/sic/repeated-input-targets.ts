@@ -1,5 +1,6 @@
 import type { NativeBoardFocus, NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { GeometricComponent } from '../logos-engine/v6-native-observer.ts';
+import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { boardPixelLocation } from './public-command-label.ts';
 
 export function repeatedRectangleSize(part: GeometricComponent): string | null {
@@ -12,7 +13,8 @@ export const repeatedSitePosition = ([l, t, r, b]: NativeBox) =>
 
 export function observedRepeatedInputChange(before: NativeRows, after: NativeRows, target: NativeBox,
   sites: readonly NativeBox[], peers: string, position = repeatedSitePosition) {
-  if (!sites.length || before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
+  if (!sites.length || !before[0]?.length || before.length !== after.length
+    || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
   const changedWithin = ([l, t, r, b]: NativeBox) => {
     for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (before[y]?.[x] !== after[y]?.[x]) return true;
     return false;
@@ -24,18 +26,15 @@ export function observedRepeatedInputChange(before: NativeRows, after: NativeRow
     ? `${changed.length} of the ${sites.length} other ${peers} showed a change at their original positions, including ${examples}.`
     : `The ${sites.length} other ${peers} looked the same at their original positions.`;
   const compared = [target, ...sites];
-  let outside: NativeBox | undefined;
-  before.some((row, y) => row.some((ink, x) => {
-    if (ink === after[y]![x] || compared.some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b)) return false;
-    outside = [x, y, x, y];
-    return true;
-  }));
-  const observed = `${clicked} ${comparison}${outside ? ' The settled board changed outside these positions.' : ''}`;
+  const outside = measureChangedRegions(before, after, compared);
+  const other = outside.regions[0];
+  const description = other && describeMeasuredPatch(previewChangedRegions(before, after, outside));
+  const observed = `${clicked} ${comparison}${description ? ` Elsewhere on the board, ${description[0]!.toLowerCase()}${description.slice(1)}` : ''}`;
   const focus: NativeBoardFocus[] = [{ label: 'Clicked spot', box: target }];
-  focus.push(...changed.slice(0, 2).map(box => ({ label: 'Changed matching site', box })));
   const unchanged = sites.find(box => !changed.includes(box));
+  focus.push(...changed.slice(0, other && unchanged ? 1 : 2).map(box => ({ label: 'Changed matching site', box })));
   if (unchanged) focus.push({ label: 'Unchanged matching site', box: unchanged });
-  if (outside && focus.length < 4) focus.push({ label: 'Visible change elsewhere', box: outside });
+  if (other) focus.push({ label: 'Visible change elsewhere', box: other.box });
   return { observed, focus };
 }
 
