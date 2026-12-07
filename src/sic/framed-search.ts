@@ -2,6 +2,7 @@ import { measureFramedWindow } from '../logos-engine/v6-framed-window-observatio
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
@@ -21,6 +22,12 @@ type Proposal = NativeProposal & { local: State; command: NativeCommand; attempt
 const directions = ['ACTION3', 'ACTION4', 'ACTION1', 'ACTION2'];
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const crop = (rows: NativeRows, [l, t, r, b]: NativeBox) => rows.slice(t, b + 1).map(row => row.slice(l, r + 1));
+
+function matchedWindow(image: NativeBox, [x, y]: NativePoint, width: number, height: number): NativeBox {
+  const left = image[0] + 1 + x;
+  const top = image[1] + 1 + y;
+  return [left, top, left + width - 1, top + height - 1];
+}
 
 function explainStableView(width: number, height: number, examined: number, command: NativeCommand,
   window: NativeBox | null, repeat: boolean, options: readonly string[], local: State) {
@@ -73,10 +80,8 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       if (!prior && (scene.reference.length < 4 || scene.reference[0].length < 4)) return null;
       const [width, height] = [scene.reference[0].length as number, scene.reference.length as number];
       const displayPosition = scene.matches[0] as NativePoint | undefined;
-      const left = displayPosition ? image[0] + 1 + displayPosition[0] : 0;
-      const top = displayPosition ? image[1] + 1 + displayPosition[1] : 0;
-      const window: NativeBox | null = displayPosition ? [left, top, left + width - 1, top + height - 1] : null;
-      const point: NativePoint = [left + Math.floor(width / 2), top + Math.floor(height / 2)];
+      const window = displayPosition ? matchedWindow(image, displayPosition, width, height) : null;
+      const point: NativePoint = [(window?.[0] ?? 0) + Math.floor(width / 2), (window?.[1] ?? 0) + Math.floor(height / 2)];
       const key = (action: string) => JSON.stringify([observation.frame_hash, action]);
       const supported = [...new Set([...(local.priorDirection ? [local.priorDirection] : []), ...directions])]
         .filter(action => observation.available_action_refs.includes(action) && !local.tried.includes(key(action)));
@@ -131,7 +136,7 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       }
       return { matched: proposal.window ? false : null, seal_prefix: true, reason: proposal.window ? 'exact_window_not_accepted' : 'compare_framed_view_return' };
     },
-    record(before, after, _command, first, second, proposal) {
+    record(before, after, _command, first, second, proposal, _index, frames = []) {
       const { local, window } = proposal;
       if (after.levels_completed > before.levels_completed && window) {
         const [left, top, right, bottom] = local.reference;
@@ -157,19 +162,30 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
         return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed } };
       }
       const scene = measureFramedWindow(second, true);
-      const matches = scene && equal(scene.image_box, local.image) && equal(scene.reference_box, local.reference)
-        ? scene.matches : null;
+      const measured = scene && equal(scene.image_box, local.image) && equal(scene.reference_box, local.reference)
+        ? scene : null;
       let match = '';
-      if (matches?.length === 1) {
-        const [x, y] = matches[0]!;
-        match = ` The only exact match starts at row ${local.image[1] + y + 2}, column ${local.image[0] + x + 2}.`;
-      } else if (matches?.length === 0) {
-        match = ' There is still no exact match in this view.';
-      } else if (matches) {
-        match = ` The ${matches.length} exact matches leave the location unresolved.`;
+      let found: NativeBox | undefined;
+      if (measured) {
+        const matches = measured.matches as NativePoint[];
+        const examined = measured.examined_windows as number;
+        if (matches.length === 1) {
+          const [left, top, right, bottom] = local.reference;
+          found = matchedWindow(local.image, matches[0]!, right - left - 1, bottom - top - 1);
+          match = ` Of ${examined} positions checked, only the area starting at row ${found[1] + 1}, column ${found[0] + 1} matches the sample pixel for pixel.`;
+        } else if (matches.length === 0) {
+          match = ` None of the ${examined} positions in the new view matches the sample pixel for pixel.`;
+        } else {
+          match = ` The ${matches.length} exact matches leave the location unresolved.`;
+        }
       }
       const observed = `The larger view changed and the framed sample stayed in place.${match}`;
-      return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed } };
+      const animation = observedTrackedRegions(frames, second, [
+        { label: 'Unchanged framed sample', box: local.reference },
+        found ? { label: 'Only exact match', box: found } : { label: 'New view searched for the sample', box: local.image },
+      ]);
+      return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+        ...(animation ? { resolutionAnimation: animation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

@@ -2,10 +2,10 @@ import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { acquireQueuedField, activeQueueMemberCount, portableQueueHypothesis } from '../logos-engine/v6-queued-field-models.ts';
 import { queuedFieldClosure, queuedFieldPlacement, type QueuedFieldValues } from '../logos-engine/v6-queued-field-mechanics.ts';
 import { measureQueuedField, queuedFieldBoard, queuedFieldGrid } from '../logos-engine/v6-queued-field-observation.ts';
-import { chooseQueuedField } from '../logos-engine/v6-queued-field-search.ts';
+import { chooseQueuedField, type QueuedFieldComparison } from '../logos-engine/v6-queued-field-search.ts';
 import { seekQueueHorizon } from './queue-horizon.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -30,9 +30,10 @@ const graph = compileStrategyGraph({ id: 'place_groups_in_a_visible_field', vers
 type Model = Parameters<typeof acquireQueuedField>[0];
 type Grid = number[][];
 type Preparation = { grid: Grid; column: number; values: number[] };
-type Control = { kind: 'translate'; delta: number } | { kind: 'reorder'; permutations: number[][] } | { kind: 'receive' };
+type Control = { kind: 'translate'; delta: number } | { kind: 'reorder'; permutations: number[][] }
+  | { kind: 'receive'; phase_index: number };
 type Proposal = NativeProposal & { model: Model; geometry: NativeRecord; preparations: (Preparation | null)[];
-  preview: unknown; needId: string; visibleInks?: number[] };
+  preview: unknown; needId: string; visibleInks?: number[]; forecastClears: readonly number[] };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 function explainObservedControl(control: Control, previous: Control | undefined): string {
@@ -48,6 +49,25 @@ function explainObservedControl(control: Control, previous: Control | undefined)
     : count === 1 ? 'One reordering fits the observed groups.'
     : `${count} reorderings still fit the observed groups.`;
   return `The group changed order within its column. The settled cells stayed in place. ${evidence}`;
+}
+
+function placementComparison(comparison: QueuedFieldComparison, rules: number, measured: boolean, horizon: boolean) {
+  const choice = comparison.selected;
+  const describeScore = (rank: readonly number[]) => measured
+    ? `${rank[0]} cells cleared in the least favorable forecast`
+    : `an immediate clear under ${rank[0]} of ${rules} tested rules`;
+  const criteria = measured
+    ? ['It forecasts fewer clears under the least favorable rule.',
+      horizon ? 'Its combined forecast across the retained rules is lower.' : 'Its average forecast across the tested futures is lower.',
+      'It takes more commands to place the current group.']
+    : ['An immediate clear works under fewer of the rules still in play.',
+      'It clears fewer cells across those rules.', 'It takes more commands to place the current group.'];
+  return comparison.alternatives.map(alternative => {
+    const contrast = choice.rank.findIndex((value, index) => value !== alternative.rank[index]);
+    const difference = criteria[contrast] ?? 'The evaluated scores tie, and the selected placement came first in the search order.';
+    return { id: observedCommandLabel(alternative.firstInput) ?? alternative.firstInput, applicability: 'applicable', result: 'lower_priority',
+      reason: `Its best evaluated placement is in column ${alternative.column + 1} in ${alternative.commands} ${alternative.commands === 1 ? 'command' : 'commands'}, with ${describeScore(alternative.rank)}. ${difference}` };
+  });
 }
 
 function projectPreparation(width: number, rows: readonly number[], empty: number, law: Control | undefined, current: Preparation): Preparation | null {
@@ -103,6 +123,35 @@ function receivedGroup(proposal: Proposal, first: NativeRows, frames: readonly N
   return { placement, column: mark.column + 1, count: mark.values.length };
 }
 
+function controlReturn(control: Control, proposal: Proposal, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
+  empty: number): { animation?: NativeReturnAnimation; cleared?: number } | undefined {
+  const scene = measureQueuedField(first, proposal.geometry, activeQueueMemberCount(proposal.model));
+  if (!scene?.mark) return;
+  const count = scene.mark.values.length;
+  const after = measureQueuedField(second, proposal.geometry, count);
+  if (control.kind === 'receive') {
+    const placedFrame = frames[control.phase_index];
+    if (!placedFrame) return;
+    const bounds = fieldBounds(scene.geometry);
+    const placement = { frameIndex: control.phase_index, bounds, comparison: 'tracked_sites' as const };
+    const placed = measureQueuedField(placedFrame, proposal.geometry, count);
+    if (!placed || placed.mark || !after?.mark || !Number.isInteger(empty)) return { animation: placement };
+    const occupied = (field: QueuedFieldValues) => field.flat().filter(cell => cell !== null).length;
+    const final = queuedFieldBoard(after, empty);
+    const cleared = occupied(queuedFieldBoard(placed, empty)) - occupied(final);
+    const finalWitness = observedCompletionFrame(frames, bounds, (frame, index) =>
+      index > control.phase_index && equal(queuedFieldGrid(frame, proposal.geometry), after.grid));
+    const animation = finalWitness ? { ...placement, frameIndex: finalWitness.frameIndex, beforeFrameIndex: control.phase_index } : placement;
+    return { animation, ...(cleared >= 0 ? { cleared } : {}) };
+  }
+  if (!after?.mark) return;
+  const focus = control.kind === 'translate' ? [
+    { label: `Starting column ${scene.mark.column + 1}`, box: scene.mark.bbox as NativeBox },
+    { label: `Observed column ${after.mark.column + 1}`, box: after.mark.bbox as NativeBox },
+  ] : [{ label: `Group reordered in column ${after.mark.column + 1}`, box: after.mark.bbox as NativeBox }];
+  return { animation: observedTrackedRegions(frames, second, focus) };
+}
+
 export function createSicQueuedPlacement(family = queuedPlacementId): NativeFamily<Proposal> {
   const learns = family === learnQueuedPlacementId;
   let state: Model = null;
@@ -143,16 +192,20 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
         && move.some(law => law.delta! < 0) && move.some(law => law.delta! > 0);
       if (learns && !prior && !complete) return null;
       const now = execution?.now ?? (() => performance.now());
+      let comparison: QueuedFieldComparison | undefined;
+      const explain = (result: QueuedFieldComparison) => { comparison = result; };
       const horizon = local?.wholeQueue && complete ? seekQueueHorizon(scene, local,
-        Math.min(execution?.remainingLevelActions ?? remaining, 64), Math.min(execution?.deadlineMs ?? Infinity, now() + 1800), now) : null;
+        Math.min(execution?.remainingLevelActions ?? remaining, 64), Math.min(execution?.deadlineMs ?? Infinity, now() + 1800), now, explain) : null;
       const direct = !horizon && local && complete ? chooseQueuedField(scene, local, Math.min(remaining, 16),
-        Math.min(execution?.deadlineMs ?? Infinity, now() + 1200), 24000, 3, now) : null;
+        Math.min(execution?.deadlineMs ?? Infinity, now() + 1200), 24000, 3, now, explain) : null;
       const plan = horizon ?? direct;
       const first = plan?.actions[0]?.action_ref as string | undefined;
       const ambiguous = available.filter(action => controls[action]?.kind === 'reorder' && controls[action].permutations.length > 1);
       const untried = available.filter(action => !Object.hasOwn(controls, action));
-      const probe = !complete ? (ambiguous.length ? ambiguous : untried).find(action =>
-        !(local?.attempts ?? []).includes(symbolicDigest([scene.grid, scene.mark.column, { action_ref: action }]))) : undefined;
+      const probeCandidates = !complete ? (ambiguous.length ? ambiguous : untried) : [];
+      const unmeasuredHere = (action: string) =>
+        !(local?.attempts ?? []).includes(symbolicDigest([scene.grid, scene.mark.column, { action_ref: action }]));
+      const probe = probeCandidates.find(unmeasuredHere);
       const action_ref = first ?? probe;
       if (!action_ref || !available.includes(action_ref)) return null;
       const ref = observation.observation_ref;
@@ -194,33 +247,51 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
         }
       }
       const field = fieldBounds(scene.geometry);
-      const placementColumn = direct?.column ?? mark.column;
+      const placementColumn = comparison?.selected.column ?? direct?.column ?? mark.column;
       const inputLabel = observedCommandLabel(action_ref) ?? 'This input';
       const directOutcomes: readonly { removed: number }[] = direct?.outcomes ?? [];
+      const clears = [...new Set(directOutcomes.map(outcome => outcome.removed))].sort((a,b) => a-b);
+      const nextClear = clears.length === 1
+        ? `The surviving rule projections agree that ${clears[0]} ${clears[0] === 1 ? 'cell clears' : 'cells clear'} immediately.`
+        : clears.length > 1 ? `The remaining rules predict different immediate clears, from ${clears[0]} to ${clears.at(-1)} cells.`
+          : 'Watch which occupied cells clear.';
+      const alreadyMeasured = !!local?.closure_models?.length;
+      const alternatives = comparison ? placementComparison(comparison, directOutcomes.length, alreadyMeasured, !!horizon) : [];
       const reason = horizon
-        ? horizon.groups === 1
-          ? `This placement leads the options evaluated. It is projected to clear ${horizon.projected} cells with the current group.`
-          : `This placement starts the best plan found for the ${horizon.groups} visible groups. The plan projects ${horizon.projected} cleared cells across those placements.`
-        : local?.closure_models?.length && direct
-          ? `Column ${placementColumn + 1} starts the plan that clears the most cells under the least favorable rule still in play. SIC projects ${direct.rank[0]} cleared cells, including later placements it could evaluate.`
-          : `In column ${placementColumn + 1}, this arrangement clears cells under ${directOutcomes.filter(outcome => outcome.removed > 0).length} of ${directOutcomes.length} tested rules. The planner favors placements that work under more of those rules.`;
+        ? `Among the placements evaluated, this choice forecasts ${horizon.projected} cleared cells under the least favorable rule, looking up to ${horizon.groups} visible ${horizon.groups === 1 ? 'group' : 'groups'} ahead.`
+        : alreadyMeasured && direct
+          ? `Among the placements evaluated, this choice forecasts ${direct.rank[0]} cleared cells under the least favorable rule, including the later placements SIC could evaluate.`
+          : `This placement is forecast to clear cells immediately under ${directOutcomes.filter(outcome => outcome.removed > 0).length} of ${directOutcomes.length} tested rules. SIC favors placements that work under more of those rules.`;
+      const probeAlternatives = !first ? [...ambiguous, ...untried].filter(input => input !== action_ref && unmeasuredHere(input)).map(input => ({
+        id: observedCommandLabel(input) ?? input, applicability: 'applicable', result: 'lower_priority',
+        reason: ambiguous.length && !ambiguous.includes(input)
+          ? `${inputLabel} can distinguish reorderings already supported by earlier trials. This input still has an unknown effect.`
+          : `No return breaks the tie between these eligible tests on the current board. ${inputLabel} comes first in the test order.`,
+      })) : [];
       return { status: 'proposed', kind: family, actions, model: local, geometry: scene.geometry, preparations,
         ...(visibleInks ? { visibleInks } : {}),
-        preview: scene.preview_alternatives, needId: need.id,
+        preview: scene.preview_alternatives, needId: need.id, forecastClears: clears,
         steps: actions.map((action, index) => {
           const change = preparations[index], control = controls[action.action_ref];
+          const previousColumn = preparations[index - 1]?.column ?? mark.column;
+          const primaryEvidence = control?.evidence?.at(-1);
+          const options = index === 0 ? (first ? alternatives : probeAlternatives) : [];
           const resolutionExplanation = change && control?.kind === 'translate' ? {
-            why: reason, expected: `The group should shift to column ${change.column + 1} and keep the same order.`,
+            why: `Shift the group from column ${previousColumn + 1} to ${change.column + 1} to reach the planned placement in column ${placementColumn + 1}. ${reason}`,
+            expected: `The group should shift to column ${change.column + 1} and keep the same order.`,
           } : change && control?.kind === 'reorder' ? {
-            why: reason, expected: `The group should reorder within column ${change.column + 1} while the settled cells stay in place.`,
+            why: `Change the order of the group in column ${change.column + 1} to prepare the arrangement evaluated for column ${placementColumn + 1}. ${reason}`,
+            expected: `The group should reorder within column ${change.column + 1} while the settled cells stay in place.`,
           } : control?.kind === 'receive' ? {
-            why: reason, expected: `The group should settle in column ${(preparations[index - 1]?.column ?? mark.column) + 1}. Watch which occupied cells clear.`,
+            why: `Place the prepared group in column ${previousColumn + 1}. ${reason}`,
+            expected: `The group should settle in column ${previousColumn + 1}. ${nextClear}`,
           } : { why: control?.kind === 'reorder' && control.permutations.length > 1
             ? `Earlier returns still fit ${control.permutations.length} ways for ${inputLabel} to reorder the group. SIC tests that ambiguity first, using the group now in column ${mark.column + 1}.`
             : control ? 'The earlier return identifies this control, but its effect on the current group still needs checking.'
-              : `${inputLabel} comes first among the unmeasured controls that SIC can still test on this group in column ${mark.column + 1}. Finding which inputs move, reorder or place the group is needed to plan where it lands.`,
+              : `${inputLabel} comes first in the order for testing unmeasured controls on the group in column ${mark.column + 1}. Before planning a placement, SIC needs to know which controls move the group, change its order, or make it settle.`,
           expected: 'Compare the column, the order of the group and the settled cells after this input.' };
-          return { action, expected_after: null, resolutionExplanation };
+          return { action, expected_after: null, resolutionExplanation: { ...resolutionExplanation,
+            ...(options.length ? { alternatives: options } : {}), ...(primaryEvidence ? { primaryEvidence } : {}) } };
         }), binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Place each incoming group where it contributes to the field', mode: first ? 'solving' : 'exploration',
           situation: horizon ? 'Prepare this group for the projected clears across the visible queue' : label,
@@ -271,7 +342,17 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
       const control = state?.controls?.[command.action_ref];
       const observation = control && equal(control.evidence, [before.observation_ref, after.observation_ref])
         ? explainObservedControl(control, previous?.controls?.[command.action_ref]) : undefined;
-      return { events: [], ...(observation ? { reviewEvidence: observation } : {}), ...resolution };
+      const visual = observation ? controlReturn(control, proposal, first, second, frames, state?.empty) : undefined;
+      const cleared = visual?.cleared;
+      const clearResult = cleared === undefined ? '' : cleared === 0 ? ' The settled field has the same number of occupied cells.'
+        : ` After it settles, the field has ${cleared} fewer occupied ${cleared === 1 ? 'cell' : 'cells'}.`;
+      const observedResult = observation ? observation + clearResult : undefined;
+      const forecast = proposal.forecastClears ?? [];
+      const verdict = observedResult && cleared !== undefined && forecast.length
+        ? { resolutionFinding: { verdict: forecast.includes(cleared) ? 'supported' as const : 'refuted' as const,
+          observed: observedResult } } : {};
+      return { events: [], ...(observedResult ? { reviewEvidence: observedResult } : {}), ...verdict,
+        ...(visual?.animation ? { resolutionAnimation: visual.animation } : {}), ...resolution };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as Model); },

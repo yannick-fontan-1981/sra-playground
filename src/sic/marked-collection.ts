@@ -49,12 +49,31 @@ function instructionMovement(dx: number, dy: number) {
   return [vertical, horizontal].filter(Boolean).join(' and ');
 }
 
+function editAndRunCount(cost: { edits: number; runs: number }) {
+  const edit = cost.edits === 1 ? 'edit' : 'edits', runs = cost.runs === 1 ? 'run' : 'runs';
+  return `${cost.edits} ${edit} and ${cost.runs} ${runs}`;
+}
+
 function commandCost(choice: ProgramChoice) {
   const cost = choice.searchCost;
   if (!cost) return '';
-  const edit = cost.edits === 1 ? 'edit' : 'edits', runs = cost.runs === 1 ? 'run' : 'runs';
-  return ` It takes ${cost.edits} ${edit} and ${cost.runs} ${runs} in the model. ${cost.deadlineReached
+  return ` It takes ${editAndRunCount(cost)} in the model. ${cost.deadlineReached
     ? 'This was the cheapest option found before the search paused.' : 'This costs the fewest commands among the sequences SIC checked.'}`;
+}
+
+function programAlternatives(choice: ProgramChoice) {
+  const chosen = choice.searchCost;
+  if (!chosen) return [];
+  return (choice.searchAlternatives ?? []).map(({ region, checked, cost }) => {
+    const id = region ? `Add the instruction at board position (${Math.floor((region[0] + region[2]) / 2)}, ${Math.floor((region[1] + region[3]) / 2)})`
+      : 'Run the current sequence';
+    if (!cost) return { id, applicability: 'applicable', result: 'no_plan', reason: `SIC found no complete reduction of the neighbouring stacks in the ${checked} ${checked === 1 ? 'sequence checked' : 'sequences checked'} from this first command.` };
+    const comparison = cost.edits + cost.runs > chosen.edits + chosen.runs ? 'The selected sequence takes fewer commands.'
+      : cost.edits > chosen.edits ? 'The selected sequence uses fewer edits at the same total cost.'
+        : 'Both sequences have the same cost. The selected sequence comes first in the search order.';
+    return { id, applicability: 'applicable', result: 'lower_priority',
+      reason: `The cheapest sequence found from this command takes ${editAndRunCount(cost)}. ${comparison}` };
+  });
 }
 
 function editReason(choice: ProgramChoice, witness: ProgramWitness) {
@@ -169,9 +188,11 @@ async function programProposal(observation: NativeObservation, rows: NativeRows,
   const id = `marked-collection:${need.id}`, actions = [choice.action];
   const point = choice.region && [Number(choice.action.data.x), Number(choice.action.data.y)] as NativePoint;
   const pointBinding = point && await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
+  const alternatives = programAlternatives(choice);
   return { status: 'proposed', kind: markedCollectionId, actions, strategy: choice.kind, expected: null, needId: need.id, followUp: choice,
     steps: [{ action: choice.action, expected_after: choice.respondents ?? choice.respondentProbe?.origin ?? null,
-      resolutionExplanation: { why: choice.region ? editReason(choice, witness) : executeReason(choice), expected: programEffect(choice, false), evidence },
+      resolutionExplanation: { why: choice.region ? editReason(choice, witness) : executeReason(choice), expected: programEffect(choice, false), evidence,
+        ...(alternatives.length ? { alternatives } : {}) },
       ...(pointBinding ? { point_binding: pointBinding } : {}) }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSituationCard: { strategy: choice.kind, need: 'Reach the remaining pieces with the observed program operators',
