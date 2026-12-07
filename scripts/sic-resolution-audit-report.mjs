@@ -51,10 +51,19 @@ const normalize = text => text?.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const distinct = (why, title) => Boolean(normalize(why) && normalize(why) !== normalize(title));
 const causes = /\b(?:because|evidence|earlier|suggest|reference|observed|shown|showed|only|needs?|keeps?|compare|permits?|allows?|reachable|before|after|leave|opens?|would|predicted|if|blocked|shorter|closer|required|first in a sequence)\b/i;
 const explicitChoice = /\b(?:can distinguish|tests? whether|fewest|nearest|least visible exposure|(?:model|projection) predicts|(?:uses|needs) (?:it|this piece) to (?:move|reach|open|prepare|test)|so it can|to enable|enables|at the cost of)\b/i;
+const orderedChoice = /\b(?:first among (?:untested|available|controls? with no recorded effect)|first (?:\w+ )?in (?:(?:the|its) )?(?:reading|test) order|remaining (?:directions|controls|inputs) in order|(?:test|reading) order breaks (?:the|a) tie)\b/i;
+const routeCriterion = /\bshortest (?:usable |reachable |projected |known )?(?:route|path)\b/i;
+const measuredCost = /\b\d+ (?:moves?|commands?|jumps?|clicks?|steps?)\b/i;
+const visibleAssociation = /\b(?:visible link|match|color match|repeated pattern) suggests\b/i;
+const sceneFeature = /\b(?:color|shape|pattern|line|position|mark|pixels?)\b/i;
+const repeatMeasuredEffect = /\balready changed [^.!?]{1,90} while [^.!?]{1,100} stayed (?:fixed|the same)\.\s+SIC repeats\b/i;
 const routeProgressOnly = /^the route toward [^.]+ has \d+ moves? left in this leg\. the route (?:leaves the other parts in place|allows room for both the carrier and its part)\.$/i;
 function rationaleQuality(row) {
   if (!distinct(row.why, row.title)) return 0;
-  const clue = !routeProgressOnly.test(row.why) && (causes.test(row.why) || explicitChoice.test(row.why));
+  const hasCriterion = [causes, explicitChoice, orderedChoice, repeatMeasuredEffect].some(pattern => pattern.test(row.why))
+    || (routeCriterion.test(row.why) && measuredCost.test(row.why))
+    || (visibleAssociation.test(row.why) && sceneFeature.test(row.why));
+  const clue = hasCriterion && !routeProgressOnly.test(row.why);
   if (!clue) return .45;
   return row.prior.length && row.evidence ? 1 : .8;
 }
@@ -247,6 +256,7 @@ const rounds = manifest.games.map(game => {
 });
 
 const summary = {
+  rationaleRubric: 'explicit-choice-criteria',
   ...Object.fromEntries(['source', 'auditCommit', 'referenceHash', 'historicalHash', 'solver', 'startLevel', 'parallelWorkers'].map(key => [key, manifest[key]])),
   gamesExpected: rounds.length, gamesReceived: results.size, gamesWithRatings: rounds.filter(game => game.notes.objective !== null).length,
   levelsListed: rounds.reduce((n, game) => n + game.listed, 0), levelsVisited: rounds.reduce((n, game) => n + game.reached, 0),
@@ -356,7 +366,7 @@ const md = [
   'La note de fin vaut 5 pour l’effet attendu visible, 3 pour une réaction partielle ou l’état observé à la dernière commande, 2 pour une transition ou le plateau avant la dernière commande, 1 pour une prévision explicite encore à vérifier et 0 pour un verdict ou une affirmation sans preuve associée. Une image de l’effet attendu ne suffit pas à établir une règle de victoire universelle.',
   'Les observations de fin, les images associées et les prévisions sont listées dans [preuves-de-fin.csv](preuves-de-fin.csv).',
   'Les images de comparaison montrent l’état des sites suivis. La note de fin continue de refléter l’effet prévu qui a pu être vérifié.',
-  'La note de justification distingue le titre répété, un motif à relire, un lien explicite et un lien également rattaché à un retour antérieur. Les signalements orientent la lecture humaine des exemples.',
+  'La note de justification distingue le titre répété, un motif à relire, un lien explicite et un lien également rattaché à un retour antérieur. Cette grille reconnaît aussi un ordre de test annoncé, un trajet choisi pour sa longueur, une association visible et la répétition d’un effet mesuré. Les signalements orientent la lecture humaine des exemples.',
   '',
   'Sur ' + summary.projectedActions + ' actions projetées : ' + summary.publicPlans + ' plans retenus, ' + summary.statedReasons
     + ' raisons affichées et ' + summary.checkedReturns + ' retours vérifiés dans la synthèse.',
