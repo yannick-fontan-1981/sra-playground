@@ -336,6 +336,74 @@ export function turningObserved(rows: NativeRows, layout: TurningLayout, pose: T
 type SearchNode = { pose: TurningPose; previous: SearchNode | null; move: TurningMove | null; depth: number };
 type ClearBox = (box: NativeBox) => boolean;
 
+function turningMoves(layout: TurningLayout): TurningMove[] {
+  const operations: ExtensionOperation[] = ['extend', 'retract', 'turn'];
+  return layout.segments.flatMap((segment, body) => operations.flatMap(operation => {
+    const button = segment.buttons[operation];
+    if (!button) return [];
+    const receivers = layout.panels && operation !== 'turn' ? layout.segments.flatMap((other, index) =>
+      other.buttons[operation] && equal(button.at, other.buttons[operation]!.at) ? [index] : []) : [body];
+    return receivers[0] === body ? [{ body, operation, ...(receivers.length > 1 ? { receivers } : {}) }] : [];
+  }));
+}
+
+function turningClearArea(layout: TurningLayout): ClearBox {
+  const stride = layout.width + 1, sum = new Int16Array(stride * (layout.field[3] + 2));
+  for (const [y, row] of layout.obstacles.entries()) for (let x = 0; x < row.length; x++) {
+    const at = (y + 1) * stride + x + 1;
+    sum[at] = Number(row[x] !== '.') + sum[at - 1]! + sum[at - stride]! - sum[at - stride - 1]!;
+  }
+  return ([l, t, r, b]) =>
+    sum[(b + 1) * stride + r + 1]! + sum[t * stride + l]! === sum[t * stride + r + 1]! + sum[(b + 1) * stride + l]!;
+}
+
+function turningObstruction(layout: TurningLayout, { parts, markers }: Projection, goals: readonly Alignment[], clear: ClearBox) {
+  if (goals.some(({ body }, i) => !contains(parts[body]!.box, dot(markers[i]!)))) return 'marker_outside_bar';
+  const boxes: NativeBox[] = [];
+  for (const [i, part] of parts.entries()) {
+    const box = visibleBox(layout, joined(part.box, part.cap), i);
+    if (!box) return 'outside_field';
+    if (!clear(box)) return 'obstacle';
+    if (boxes.some(other => overlap(box, other))) return 'overlap';
+    boxes.push(box);
+  }
+}
+
+function foldedIntoParent(layout: TurningLayout, pose: TurningPose, body: number, parent: number) {
+  const [x, y] = layout.segments[parent]!.direction;
+  return equal(quarterTurn(layout.segments[body]!.direction, pose[body]!.turns), [-x, -y]);
+}
+
+type TurningRefusal = NonNullable<ReturnType<typeof turningObstruction>> | 'recorded' | 'length' | 'folded' | 'unmeasured';
+type TurningOption = { button: NativePoint } & (
+  { reason: TurningRefusal } | { projection: Projection; reachesTarget: boolean });
+
+export function turningPressAlternatives(layout: TurningLayout, pose: TurningPose,
+  direction: TurnSign | null, rejected: readonly string[], selected: TurningMove): TurningOption[] {
+  const selectedButton = layout.segments[selected.body]!.buttons[selected.operation]!.at;
+  const goals = alignmentsOf(layout), clear = turningClearArea(layout);
+  return turningMoves(layout).flatMap((move): TurningOption[] => {
+    const button = layout.segments[move.body]!.buttons[move.operation]!.at;
+    if (equal(button, selectedButton)) return [];
+    if (rejected.includes(turningEdge(pose, move))) return [{ button, reason: 'recorded' }];
+    if (direction === null && move.operation === 'turn') return [{ button, reason: 'unmeasured' }];
+    const sign = direction ?? 1;
+    let next = moveTurningPose(pose, move, sign);
+    if (move.operation === 'turn' && layout.alignments && !layout.panels) {
+      const parent = parentOf(layout.segments[move.body]!, move.body);
+      if (parent >= 0 && foldedIntoParent(layout, next, move.body, parent)) {
+        next = moveTurningPose(pose, { ...move, quarterTurns: 2 }, sign);
+        if (foldedIntoParent(layout, next, move.body, parent)) return [{ button, reason: 'folded' }];
+      }
+    }
+    if ((move.receivers ?? [move.body]).some(i => layout.segments[i]!.length + next[i]!.added * layout.quantum < 1)) {
+      return [{ button, reason: 'length' }];
+    }
+    const projection = projectTurningPose(layout, next), reason = turningObstruction(layout, projection, goals, clear);
+    return reason ? [{ button, reason }] : [{ button, projection, reachesTarget: goals.every(({ target }, i) => equal(projection.markers[i]!, target)) }];
+  });
+}
+
 function goalPoses(layout: TurningLayout, start: TurningPose, clear: ClearBox): TurningPose[] {
   const targets = new Map(alignmentsOf(layout).map(goal => [goal.body, goal]));
   const viewLength = Math.max(layout.width, layout.field[3] + 1);
@@ -394,26 +462,12 @@ async function routeBetweenPoses(layout: TurningLayout, start: TurningPose, dire
   };
   const goalAlignments = alignmentsOf(layout);
   const fitByPose = new Map<string, boolean>();
-  const fits = ({ parts, markers }: Projection) => {
-    const boxes: NativeBox[] = [];
-    if (goalAlignments.some(({ body }, i) => !contains(parts[body]!.box, dot(markers[i]!)))) return false;
-    for (const [i, part] of parts.entries()) {
-      const box = visibleBox(layout, joined(part.box, part.cap), i);
-      if (!box || !clear(box) || boxes.some(other => overlap(box, other))) return false;
-      boxes.push(box);
-    }
-    return true;
-  };
   const canOccupy = (pose: TurningPose, key: string) => {
     const cached = fitByPose.get(key);
     if (cached !== undefined) return cached;
-    const fit = fits(projectTurningPose(layout, pose));
+    const fit = !turningObstruction(layout, projectTurningPose(layout, pose), goalAlignments, clear);
     if (fitByPose.size < 150_000) fitByPose.set(key, fit);
     return fit;
-  };
-  const foldedIntoParent = (pose: TurningPose, body: number, parent: number) => {
-    const [x, y] = layout.segments[parent]!.direction;
-    return equal(quarterTurn(layout.segments[body]!.direction, pose[body]!.turns), [-x, -y]);
   };
   const oppositeSign = direction === 1 ? -1 : 1;
   while (forward.length && backward.length && expanded < 150_000) {
@@ -442,7 +496,7 @@ async function routeBetweenPoses(layout: TurningLayout, start: TurningPose, dire
           if (reverse && blocked.has(turningEdge(pose, move))) continue;
           // A linked joint can skip over the orientation that would fold its
           // bar into its parent. Walls and independent obstacles still stop it.
-          if (!reverse && parent >= 0 && foldedIntoParent(pose, move.body, parent)) continue;
+          if (!reverse && parent >= 0 && foldedIntoParent(layout, pose, move.body, parent)) continue;
           const key = poseKey(pose);
           if (known.has(key)) {
             if (reverse) continue;
@@ -452,7 +506,7 @@ async function routeBetweenPoses(layout: TurningLayout, start: TurningPose, dire
             if (reverse) continue;
             break;
           }
-          if (reverse && quarterTurns > 1 && !foldedIntoParent(moveTurningPose(pose, operation, direction), move.body, parent)) continue;
+          if (reverse && quarterTurns > 1 && !foldedIntoParent(layout, moveTurningPose(pose, operation, direction), move.body, parent)) continue;
           const next = { pose, previous: node, move, depth: node.depth + 1 }, joinedAt = opposite.get(key);
           if (joinedAt && next.depth + joinedAt.depth <= remaining) {
             return reverse ? route(joinedAt, next) : route(next, joinedAt);
@@ -471,37 +525,13 @@ async function routeBetweenPoses(layout: TurningLayout, start: TurningPose, dire
 
 export async function chooseTurningRoute(layout: TurningLayout, start: TurningPose, direction: TurnSign, rejected: readonly string[],
   remaining: number, execution?: NativeExecution): Promise<TurningMove[]> {
-  const stride = layout.width + 1, sum = new Int16Array(stride * (layout.field[3] + 2));
-  for (const [y, row] of layout.obstacles.entries()) for (let x = 0; x < row.length; x++) {
-    const at = (y + 1) * stride + x + 1;
-    sum[at] = Number(row[x] !== '.') + sum[at - 1]! + sum[at - stride]! - sum[at - stride - 1]!;
-  }
-  const clear = ([l, t, r, b]: NativeBox) =>
-    sum[(b + 1) * stride + r + 1]! + sum[t * stride + l]! === sum[t * stride + r + 1]! + sum[(b + 1) * stride + l]!;
+  const clear = turningClearArea(layout);
   const blocked = new Set(rejected), frontier: SearchNode[][] = [], explored = new Map([[poseKey(start), 0]]);
-  const operations: ExtensionOperation[] = ['extend', 'retract', 'turn'];
-  const moves = layout.segments.flatMap((segment, body) => operations.flatMap(operation => {
-    const button = segment.buttons[operation];
-    if (!button) return [];
-    const receivers = layout.panels && operation !== 'turn' ? layout.segments.flatMap((other, index) =>
-      other.buttons[operation] && equal(button.at, other.buttons[operation]!.at) ? [index] : []) : [body];
-    return receivers[0] === body ? [{ body, operation, ...(receivers.length > 1 ? { receivers } : {}) }] : [];
-  }));
+  const moves = turningMoves(layout);
   if (layout.alignments && !layout.panels) return routeBetweenPoses(layout, start, direction, moves, clear, remaining, blocked, execution);
   const goals = alignmentsOf(layout);
   const estimate = (markers: NativePoint[]) => Math.ceil(Math.max(...goals.map(({ target }, i) =>
     distance(markers[i]!, target))) / layout.quantum);
-  const feasible = (projection: Projection) => {
-    const { parts, markers } = projection;
-    if (goals.some(({ body }, i) => !contains(parts[body]!.box, dot(markers[i]!)))) return false;
-    const boxes: NativeBox[] = [];
-    for (const [i, { box, cap }] of parts.entries()) {
-      const outer = visibleBox(layout, joined(box, cap), i);
-      if (!outer || !clear(outer) || boxes.some(other => overlap(outer, other))) return false;
-      boxes.push(outer);
-    }
-    return true;
-  };
   let best = 0, lastYield = execution?.now?.() ?? performance.now();
   const push = (node: SearchNode, markers: NativePoint[]) => {
     const score = node.depth + estimate(markers);
@@ -525,7 +555,7 @@ export async function chooseTurningRoute(layout: TurningLayout, start: TurningPo
       const next = moveTurningPose(node.pose, move, direction);
       if ((move.receivers ?? [move.body]).some(i => layout.segments[i]!.length + next[i]!.added * layout.quantum < 1)) continue;
       const projected = projectTurningPose(layout, next);
-      if (!feasible(projected)) continue;
+      if (turningObstruction(layout, projected, goals, clear)) continue;
       const key = poseKey(next), depth = node.depth + 1;
       if ((explored.get(key) ?? Infinity) <= depth) continue;
       if (goals.every(({ target }, i) => equal(projected.markers[i]!, target))) {
